@@ -222,11 +222,16 @@ test('adapter.py: strict stdin/stdout/exit contract', async t => {
   const {opsLockPath: _dropped, ...withoutLock} = rawInstall;
   fs.writeFileSync(omitCfg, JSON.stringify(withoutLock));
   assert.equal(loadInstallConfig(omitCfg).opsLockPath, DEFAULT_OPS_LOCK_PATH);
-  for (const badLock of ['relative/global.lock', path.join(roots.dirs.content, 'global.lock')]) {
+  for (const badLock of ['/', 'relative/global.lock', path.join(roots.dirs.content, 'global.lock')]) {
     const badCfg = path.join(roots.dirs.etc, 'bad-lock.json');
     fs.writeFileSync(badCfg, JSON.stringify({...rawInstall, opsLockPath: badLock}));
     assert.throws(() => loadInstallConfig(badCfg), /opsLockPath/);
   }
+  const linkDir = path.join(roots.base, 'lock-link');
+  fs.symlinkSync(roots.dirs.content, linkDir);
+  const linkCfg = path.join(roots.dirs.etc, 'link-lock.json');
+  fs.writeFileSync(linkCfg, JSON.stringify({...rawInstall, opsLockPath: path.join(linkDir, 'global.lock')}));
+  assert.throws(() => loadInstallConfig(linkCfg), /opsLockPath/);
 });
 
 test('adapter.py passes the publish release_id through unchanged; qr keeps its old success shape', async t => {

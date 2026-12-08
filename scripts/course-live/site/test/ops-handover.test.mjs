@@ -21,7 +21,7 @@ const last = text => JSON.parse(text.trim().split('\n').pop());
 
 const DRIVER = String.raw`
 import fcntl, json, os, subprocess, sys, threading, urllib.request
-ops_dir, cfg_path, gw, site_adapter, front, content = sys.argv[1:7]
+ops_dir, cfg_path, gw, site_adapter, front, content, site_cfg = sys.argv[1:8]
 sys.path.insert(0, ops_dir)
 import store as S
 st = S.Store(json.load(open(cfg_path)))
@@ -54,7 +54,7 @@ def ops(op, target):
     res['lockFreeAfter'] = lock_free()
     return res
 def run(adapter, req, fds=()):
-    p = subprocess.run([sys.executable, '-B', adapter], input=json.dumps(req).encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env={'PATH': '/usr/bin:/bin', 'HOME': os.environ['HOME'], 'LANG': 'C.UTF-8'}, pass_fds=fds)
+    p = subprocess.run([sys.executable, '-B', adapter], input=json.dumps(req).encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env={'PATH': '/usr/bin:/bin', 'HOME': os.environ['HOME'], 'LANG': 'C.UTF-8', 'JCV_COURSE_SITE_CONFIG': site_cfg}, pass_fds=fds)
     return json.loads(p.stdout)
 def edit(mark):
     src = os.path.join(content, 'lecture/新手投資講座/估值三把尺_九堂互動課.html')
@@ -137,22 +137,24 @@ test('real Ops run_adapter → #153 front door → #154 site adapter: direct/unl
     sh('tar', ['-xf', tar, '-C', codeRoot]);
     const content = path.join(base, 'content');
     assert.equal(last(sh(python, [path.join(codeRoot, 'scripts/course-live/content/live_root.py'), 'init', '--source', SOURCE_REPO, '--commit', JC120_SHA, '--root', content], {env: {...env, HOME: home}})).ok, true);
-    // 隔離 P4 安裝設定（預設路徑在 HOME 底下；Ops 啟動 adapter 時只給固定 PATH／HOME／LANG）
+    // 隔離 P4 安裝設定（放在 site/etc/site-install.json 與隔離 opsLockPath；經 JCV_COURSE_SITE_CONFIG／adapter_env 傳入）
     const site = path.join(base, 'site');
-    for (const d of ['public', 'runtime', 'state', 'secrets', 'logs']) fs.mkdirSync(path.join(site, d), {recursive: true, mode: 0o700});
+    const opsStateDir = path.join(base, 'ops-state');
+    fs.mkdirSync(opsStateDir, {recursive: true, mode: 0o700});
+    const opsLockPath = path.join(opsStateDir, 'locks', 'global.lock');
+    for (const d of ['public', 'runtime', 'state', 'secrets', 'logs', 'etc']) fs.mkdirSync(path.join(site, d), {recursive: true, mode: 0o700});
     const gw = await freePort();
-    const install = {version: 1, codeRoot, contentRoot: fs.realpathSync(content), publicRoot: path.join(site, 'public'), runtimeRoot: path.join(site, 'runtime'), stateRoot: path.join(site, 'state'), secretsDir: path.join(site, 'secrets'), logsDir: path.join(site, 'logs'), node, python, mapRoot: null, forwardedProto: 'https', allowedHosts: [PUBLIC_HOST, `127.0.0.1:${gw}`], ports: {gateway: gw}};
-    const cfg = path.join(home, 'app/jcv-course-site/etc/site-install.json');
-    fs.mkdirSync(path.dirname(cfg), {recursive: true});
+    const install = {version: 1, codeRoot, contentRoot: fs.realpathSync(content), publicRoot: path.join(site, 'public'), runtimeRoot: path.join(site, 'runtime'), stateRoot: path.join(site, 'state'), secretsDir: path.join(site, 'secrets'), logsDir: path.join(site, 'logs'), opsLockPath, node, python, mapRoot: null, forwardedProto: 'https', allowedHosts: [PUBLIC_HOST, `127.0.0.1:${gw}`], ports: {gateway: gw}};
+    const cfg = path.join(site, 'etc/site-install.json');
     fs.writeFileSync(cfg, JSON.stringify(install, null, 2));
     const front = path.join(codeRoot, 'live-edit/adapter.py');
     // 課程入口（讀回用）
     children.push(spawn(node, [path.join(codeRoot, 'scripts/course-live/site/gateway.mjs'), '--config', cfg], {env: {PATH: '/usr/bin:/bin', HOME: home}, stdio: 'ignore'}));
     for (let i = 0; i < 100; i++) { const ok = await new Promise(res => http.get({host: '127.0.0.1', port: gw, path: '/', headers: {host: `127.0.0.1:${gw}`}}, r => { r.resume(); res(true); }).on('error', () => res(false))); if (ok) break; await new Promise(r => setTimeout(r, 100)); }
-    // Ops 設定（隔離 state_dir＝HOME 底下預設位置）
+    // Ops 設定（隔離 state_dir，並以 adapter_env 傳 JCV_COURSE_SITE_CONFIG）
     const opsCfg = path.join(base, 'ops-config.json');
     fs.writeFileSync(path.join(base, 'routes.json'), sh('git', ['-C', OPS_REPO, 'show', `${OPS_SHA}:live-edit/templates/routes.json.example`]));
-    fs.writeFileSync(opsCfg, JSON.stringify({server: {state_dir: path.join(home, '.local/state/jcv-live-edit'), python, routes_file: path.join(base, 'routes.json'), public_origin: 'https://mac-mini.taila0e378.ts.net'}, repos: {courses: {root: install.contentRoot, public: true, public_prefixes: ['/invest-class/', '/industry-map/'], adapter: front, adapter_timeout: 600, adapter_path_env: '/usr/bin:/bin', targets: {build: ['student-pages', 'materials-920'], publish: ['course-public'], qr: {'course-hub': '/invest-class/materials/course-hub.html'}}}}}));
+    fs.writeFileSync(opsCfg, JSON.stringify({server: {state_dir: opsStateDir, python, routes_file: path.join(base, 'routes.json'), public_origin: 'https://mac-mini.taila0e378.ts.net'}, repos: {courses: {root: install.contentRoot, public: true, public_prefixes: ['/invest-class/', '/industry-map/'], adapter: front, adapter_timeout: 600, adapter_path_env: '/usr/bin:/bin', adapter_env: {JCV_COURSE_SITE_CONFIG: cfg}, targets: {build: ['student-pages', 'materials-920'], publish: ['course-public'], qr: {'course-hub': '/invest-class/materials/course-hub.html'}}}}}));
     fs.writeFileSync(path.join(base, 'status-cmd.json'), JSON.stringify([node, path.join(codeRoot, 'scripts/course-live/site/site-tool.mjs'), 'status', '--config', cfg]));
     receipt.commands = {
       ops: `Store(config).run_adapter('courses','publish','course-public')  # ops ${OPS_SHA}`,
@@ -160,7 +162,7 @@ test('real Ops run_adapter → #153 front door → #154 site adapter: direct/unl
       siteAdapter: `python3 -B <same install>/scripts/course-live/site/adapter.py  # #154 ${p4Head}`,
       test: 'TMPDIR=/Volumes/JCV-Projects/cache/jc121-tmp JC121_OPS_REPO=… JC121_OPS_SHA=… JC121_JC120_SHA=… node --test scripts/course-live/site/test/ops-handover.test.mjs',
     };
-    const run = spawnSync(python, ['-c', DRIVER, opsDir, opsCfg, String(gw), path.join(codeRoot, 'scripts/course-live/site/adapter.py'), front, install.contentRoot], {env: {PATH: '/usr/bin:/bin', HOME: home, LANG: 'C.UTF-8'}, encoding: 'utf8', maxBuffer: 1 << 26, timeout: 25 * 60 * 1000});
+    const run = spawnSync(python, ['-c', DRIVER, opsDir, opsCfg, String(gw), path.join(codeRoot, 'scripts/course-live/site/adapter.py'), front, install.contentRoot, cfg], {env: {PATH: '/usr/bin:/bin', HOME: home, LANG: 'C.UTF-8'}, encoding: 'utf8', maxBuffer: 1 << 26, timeout: 25 * 60 * 1000});
     assert.equal(run.status, 0, run.stderr.slice(-2000));
     const result = last(run.stdout);
     receipt.steps = result.steps;

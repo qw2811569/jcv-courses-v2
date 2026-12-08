@@ -1,5 +1,5 @@
---- a/store.py	2026-12-08 23:52:33
-+++ b/store.py	2026-12-08 23:53:15
+--- a/store.py	2026-12-09 00:15:13
++++ b/store.py	2026-12-09 00:15:41
 @@ -29,6 +29,13 @@
  
  REPO_IDS = ('courses', 'self-media')
@@ -36,7 +36,7 @@
 +            raise ValueError(f'adapter_env key not allowed: {key!r}')
 +        if (not isinstance(value, str) or not value or any(c in value for c in ('\x00', '\r', '\n'))
 +                or not value.startswith('/') or value.startswith('//')
-+                or os.path.normpath(value) != value or (value != '/' and value.endswith('/'))
++                or os.path.normpath(value) != value or value.endswith('/')
 +                or '..' in value.split('/')):
 +            raise ValueError(f'adapter_env[{key}] must be an absolute normalized path')
 +        cleaned[key] = value
@@ -56,13 +56,13 @@
 +    if not stat.S_ISREG(resolved_info.st_mode) or not os.access(resolved, os.X_OK):
 +        raise ValueError('server.python target must be an executable regular file')
      return value
-+
-+
+ 
+ 
 +def resolve_interpreter(value):
 +    """唯一受信 interpreter 的已解析（realpath）可執行路徑；mcp_server 啟動驗身用。"""
 +    return os.path.realpath(configured_interpreter(value))
- 
- 
++
++
  class Repo:
 -    def __init__(self, name, spec, state_dir, public_origin, python=None, lock_path=None):
 +    def __init__(self, name, spec, state_dir, public_origin, python=None, lock_path=None, adapter_env=None):
@@ -77,7 +77,7 @@
          self.state_dir = Path(state_dir)
          # 全服務單一全域鎖（所有 repo 共用同一個檔）；P4 adapter 依此驗證 publish 經 Ops。
          self.lock_path = Path(lock_path) if lock_path else self.state_dir / 'locks' / GLOBAL_LOCK_NAME
-@@ -438,6 +473,9 @@
+@@ -438,9 +473,14 @@
          for value in (r.adapter, r.adapter_python):
              if value:
                  trusted.append(os.path.realpath(os.path.expanduser(value)))
@@ -87,7 +87,12 @@
      for key in ('token_file', 'state_dir', 'routes_file'):
          if server.get(key):
              trusted.append(os.path.realpath(os.path.expanduser(server[key])))
-@@ -470,8 +508,10 @@
++    if server.get('python'):
++        trusted.append(os.path.normpath(os.path.expanduser(server['python'])))
+     if config.get('_config_path'):
+         trusted.append(os.path.realpath(config['_config_path']))
+     for path in trusted:
+@@ -470,8 +510,10 @@
          self.public_origin = server.get('public_origin', 'https://mac-mini.taila0e378.ts.net')
          self.python = resolve_interpreter(server.get('python'))
          self.lock_path = state_dir / 'locks' / GLOBAL_LOCK_NAME
@@ -99,7 +104,7 @@
                        for name, spec in config['repos'].items() if spec.get('enabled', True) is not False}
          validate_deployment(config, self.repos)
          self.public_paths = load_public_paths(server.get('routes_file'))
-@@ -889,6 +929,7 @@
+@@ -889,6 +931,7 @@
              raise ToolError('adapter_not_installed')
          env = {'PATH': r.adapter_path_env, 'HOME': os.path.expanduser('~'), 'LANG': 'C.UTF-8',
                 'LC_ALL': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1'}
@@ -107,8 +112,8 @@
          published_problem = None
          with r.transaction() as lock_fd:
              # 三種 op 都由 Ops 父程序持同一把全域鎖。只有 publish 把鎖交給子程序：JSON 附 lock_fd、
---- a/deploy.py	2026-12-08 23:52:33
-+++ b/deploy.py	2026-12-08 23:54:13
+--- a/deploy.py	2026-12-09 00:15:13
++++ b/deploy.py	2026-12-09 00:15:41
 @@ -98,8 +98,8 @@
      out = Path(args.out)
      out.mkdir(parents=True, exist_ok=True)
@@ -140,12 +145,10 @@
      return problems
  
  
-@@ -230,8 +232,108 @@
-         results.append({k: v for k, v in entry.items() if v is not None})
-     del token
+@@ -232,6 +234,115 @@
      return results
-+
-+
+ 
+ 
 +MCP_TOKEN_RE = re.compile(r'^[A-Za-z0-9_-]{32,256}$')
 +
 +
@@ -181,14 +184,23 @@
 +    message = {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': tool_name, 'arguments': arguments}}
 +    connection = http.client.HTTPConnection(address, port, timeout=timeout)
 +    try:
-+        connection.request('POST', '/mcp/' + secret, body=json.dumps(message).encode('utf-8'),
-+                           headers={'Host': host, 'Content-Type': 'application/json',
-+                                    'Accept': 'application/json'})
-+        response = connection.getresponse()
-+        body = response.read()
-+    except OSError as error:
-+        return 2, {'ok': False, 'error': 'mcp_unreachable', 'kind': type(error).__name__,
-+                   'hint': 'mcp daemon unavailable; retry with --via store if daemon is stopped'}
++        try:
++            connection.connect()
++        except OSError as error:
++            return 2, {'ok': False, 'error': 'mcp_unreachable', 'kind': type(error).__name__,
++                       'hint': 'mcp daemon unavailable; retry with --via store if daemon is stopped'}
++        try:
++            connection.request('POST', '/mcp/' + secret, body=json.dumps(message).encode('utf-8'),
++                               headers={'Host': host, 'Content-Type': 'application/json',
++                                        'Accept': 'application/json'})
++            response = connection.getresponse()
++            body = response.read()
++        except TimeoutError:
++            return 2, {'ok': False, 'error': 'mcp_timeout',
++                       'hint': 'request may have been dispatched; check public page, history, and status before any retry'}
++        except (OSError, http.client.HTTPException) as error:
++            return 2, {'ok': False, 'error': 'mcp_transport_error', 'kind': type(error).__name__,
++                       'hint': 'request may have been dispatched; check public page, history, and status before any retry'}
 +    finally:
 +        del secret
 +        connection.close()
@@ -215,8 +227,8 @@
 +    if isinstance(parsed, dict) and images:
 +        parsed['image_count'] = images
 +    return 0, parsed
- 
- 
++
++
 +def run_local_tool(config_path, command, args):
 +    import store
 +    config = store.load_config(config_path)
@@ -249,7 +261,7 @@
  def _port_free(host, port):
      family = socket.AF_INET6 if ':' in host else socket.AF_INET
      with socket.socket(family, socket.SOCK_STREAM) as probe:
-@@ -386,6 +488,18 @@
+@@ -386,6 +497,18 @@
      p = sub.add_parser('funnel-status', help='唯讀：即時讀 serve status，只印指紋與 443 歸屬判斷')
      p.add_argument('--tailscale', required=True, help='tailscale CLI 絕對路徑')
      p.add_argument('--host', default='mac-mini.taila0e378.ts.net')
@@ -268,7 +280,7 @@
      p = sub.add_parser('preflight')
      p.add_argument('--serve-json', default='-')
      p.add_argument('--host', default='mac-mini.taila0e378.ts.net')
-@@ -412,7 +526,7 @@
+@@ -412,7 +535,7 @@
          python = None
          if args.config:
              import store
@@ -277,7 +289,7 @@
          problems = check_plists(args.directory, args.install_dir, python)
          print('\n'.join(problems) if problems else 'plists OK')
          return 1 if problems else 0
-@@ -435,6 +549,10 @@
+@@ -435,6 +558,10 @@
          return code
      elif args.command == 'preflight':
          return preflight(args)

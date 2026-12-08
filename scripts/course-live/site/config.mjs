@@ -117,8 +117,14 @@ export function loadInstallConfig(file) {
   }
   if (install.mapRoot != null && !ABS(install.mapRoot)) fail('install.mapRoot must be absolute or null');
   if (install.opsLockPath != null) {
-    if (!ABS(install.opsLockPath)) fail('install.opsLockPath must be an absolute normalized path');
+    if (!ABS(install.opsLockPath) || install.opsLockPath === '/') fail('install.opsLockPath must be an absolute normalized path');
     if (inside(install.opsLockPath, install.contentRoot)) fail('install.opsLockPath must not be inside contentRoot');
+    if (fs.existsSync(install.contentRoot)) {
+      const realRoot = fs.realpathSync(install.contentRoot);
+      if (fs.existsSync(install.opsLockPath) && inside(fs.realpathSync(install.opsLockPath), realRoot)) fail('install.opsLockPath must not be inside contentRoot');
+      const lockParent = path.dirname(install.opsLockPath);
+      if (fs.existsSync(lockParent) && inside(path.join(fs.realpathSync(lockParent), path.basename(install.opsLockPath)), realRoot)) fail('install.opsLockPath must not be inside contentRoot');
+    }
   } else {
     install.opsLockPath = DEFAULT_OPS_LOCK_PATH;
   }

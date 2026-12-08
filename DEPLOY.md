@@ -31,26 +31,37 @@
    ```
    預期：Node 為 `v24.13.1`，Python 為 `3.14.x`，SSD 目錄存在。
 
-2. **唯讀盤點舊 `site-install.json` 與 `~/.config/jcv-live-edit/{config,routes}.json` 的路徑欄位**（只印非秘密路徑鍵名與路徑值，不讀 `.env`、`credentials.json`、`token_file` 內容）：
+2. **唯讀盤點舊 `site-install.json` 與 `~/.config/jcv-live-edit/{config,routes}.json` 的路徑與路由欄位**（只印非秘密路徑鍵名與路由摘要，不讀 `.env`、`credentials.json`、`token_file` 或 `mcp_token_file` 內容）：
    ```sh
    /opt/homebrew/opt/python@3.14/bin/python3.14 -c '
    import json, os
-   for p in ("/Users/chenkuichen/app/jcv-course-site/etc/site-install.json", os.path.expanduser("~/.config/jcv-live-edit/config.json")):
+   paths = (
+       "/Users/chenkuichen/app/jcv-course-site/etc/site-install.json",
+       os.path.expanduser("~/.config/jcv-live-edit/config.json"),
+       os.path.expanduser("~/.config/jcv-live-edit/routes.json"),
+   )
+   for p in paths:
        if not os.path.isfile(p):
-           print("MISSING:", p); continue
+           print("MISSING:", p)
+           continue
        d = json.load(open(p, encoding="utf-8"))
        print("===", p, "===")
        if "version" in d:
-           for k in ("codeRoot","contentRoot","publicRoot","runtimeRoot","stateRoot","secretsDir","logsDir","mapRoot","opsLockPath","node","python"):
-               print(f"  {k}: {d.get(k)}")
+           for k in ("codeRoot", "contentRoot", "publicRoot", "runtimeRoot", "stateRoot", "secretsDir", "logsDir", "mapRoot", "opsLockPath", "node", "python"):
+               print("  %s: %s" % (k, d.get(k)))
+       elif "routes" in d:
+           print("  public_origin: %s" % d.get("public_origin"))
+           print("  upstreams: %s" % d.get("upstreams"))
+           print("  mcp_token_file: %s" % d.get("mcp_token_file"))
+           print("  routes: %s" % [(r.get("id"), r.get("access")) for r in d.get("routes", [])])
        else:
            srv = d.get("server", {})
-           for k in ("python","state_dir","routes_file","token_file","public_origin"):
-               print(f"  server.{k}: {srv.get(k)}")
+           for k in ("python", "state_dir", "routes_file", "token_file", "public_origin"):
+               print("  server.%s: %s" % (k, srv.get(k)))
            for r, spec in (d.get("repos") or {}).items():
-               print(f"  repos.{r}.root: {spec.get(\"root\")}")
-               print(f"  repos.{r}.adapter: {spec.get(\"adapter\")}")
-               print(f"  repos.{r}.adapter_env_keys: {sorted((spec.get(\"adapter_env\") or {}).keys())}")
+               print("  repos.%s.root: %s" % (r, spec.get("root")))
+               print("  repos.%s.adapter: %s" % (r, spec.get("adapter")))
+               print("  repos.%s.adapter_env_keys: %s" % (r, sorted((spec.get("adapter_env") or {}).keys())))
    '
    ```
    檢查重點：確認原本哪些目錄仍在 `/Users/chenkuichen/app/jcv-course-site` 或 `/Users/chenkuichen/app/jcv-live/courses` 或內碟 `~/.local/state/jcv-live-edit`，以及 `presenter-sync.env` 的 `NOTES_FILE` 路徑鍵（僅確認路徑，不印 `PRESENTER_INVITE`／`HOST_TOKEN`）。
@@ -177,27 +188,27 @@ git -C /Volumes/JCV-Projects/runtime/live-edit/ops-app tag pre-w2-2
    - `repos.courses.adapter`: `"/Volumes/JCV-Projects/runtime/live-edit/course-adapters/courses/current/live-edit/adapter.py"`
    - `repos.courses.adapter_env`:
      - `"JCV_COURSE_SITE_CONFIG": "/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json"`
-2. 驗證設定並重產 2 份 `ops-app` plist：
+2. 驗證設定並重產 2 份 `ops-app` plist（staging 目錄建於 `$BACKUP/launchd-staging`，避免在 `ops-app` git 工作樹留下未追蹤目錄）：
    ```sh
    /opt/homebrew/opt/python@3.14/bin/python3.14 -B /Volumes/JCV-Projects/runtime/live-edit/ops-app/deploy.py check-config ~/.config/jcv-live-edit/config.json
-   mkdir -p /Volumes/JCV-Projects/runtime/live-edit/ops-app/launchd-staging
-   rm -f /Volumes/JCV-Projects/runtime/live-edit/ops-app/launchd-staging/com.jcv.live-edit.*.plist
+   mkdir -p "$BACKUP/launchd-staging"
+   rm -f "$BACKUP/launchd-staging/com.jcv.live-edit."*.plist
    /opt/homebrew/opt/python@3.14/bin/python3.14 -B /Volumes/JCV-Projects/runtime/live-edit/ops-app/deploy.py render-launchd \
      --install-dir /Volumes/JCV-Projects/runtime/live-edit/ops-app \
      --config ~/.config/jcv-live-edit/config.json \
      --routes ~/.config/jcv-live-edit/routes.json \
      --log-dir /Volumes/JCV-Projects/runtime/live-edit/logs \
-     --out /Volumes/JCV-Projects/runtime/live-edit/ops-app/launchd-staging
+     --out "$BACKUP/launchd-staging"
    /opt/homebrew/opt/python@3.14/bin/python3.14 -B /Volumes/JCV-Projects/runtime/live-edit/ops-app/deploy.py check-plists \
-     /Volumes/JCV-Projects/runtime/live-edit/ops-app/launchd-staging \
+     "$BACKUP/launchd-staging" \
      --install-dir /Volumes/JCV-Projects/runtime/live-edit/ops-app \
      --config ~/.config/jcv-live-edit/config.json
    ```
 3. `plutil -lint` 驗證後重載 `mcp` 與 `router`：
    ```sh
-   plutil -lint /Volumes/JCV-Projects/runtime/live-edit/ops-app/launchd-staging/com.jcv.live-edit.mcp.plist
-   plutil -lint /Volumes/JCV-Projects/runtime/live-edit/ops-app/launchd-staging/com.jcv.live-edit.router.plist
-   cp /Volumes/JCV-Projects/runtime/live-edit/ops-app/launchd-staging/com.jcv.live-edit.*.plist ~/Library/LaunchAgents/
+   plutil -lint "$BACKUP/launchd-staging/com.jcv.live-edit.mcp.plist"
+   plutil -lint "$BACKUP/launchd-staging/com.jcv.live-edit.router.plist"
+   cp "$BACKUP/launchd-staging/com.jcv.live-edit."*.plist ~/Library/LaunchAgents/
    launchctl bootout "gui/$(id -u)/com.jcv.live-edit.mcp"
    launchctl bootout "gui/$(id -u)/com.jcv.live-edit.router"
    launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.jcv.live-edit.mcp.plist
@@ -249,7 +260,7 @@ done
 
 4. **殘留舊路徑與 `PRODUCTION-INVENTORY` 掃描（零殘留）**：
    ```sh
-   grep -En '/Users/chenkuichen/app/|/\.nvm/|Cellar/python@3\.14/3\.14\.5' \
+   grep -En '/Users/chenkuichen/app/|/\.nvm/|Cellar/python@3\.14/' \
      ~/Library/LaunchAgents/tw.jcv.course-site.*.plist \
      ~/Library/LaunchAgents/com.jcv.live-edit.*.plist \
      /Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json \

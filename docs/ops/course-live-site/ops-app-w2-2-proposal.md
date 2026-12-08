@@ -41,9 +41,9 @@
   python3 -B /Volumes/JCV-Projects/runtime/live-edit/ops-app/deploy.py <build|publish|qr|undo> \
     --config ~/.config/jcv-live-edit/config.json [--repo courses] [--via mcp|store] ...
   ```
-  - `--via mcp`（預設）：讀 `config.json` 的 `server.token_file`（驗 `0600`），打本機 `127.0.0.1:18209/mcp/<token>` JSON-RPC `tools/call`；拒絕非 loopback 與禁用埠（`18080`/`18081`/`3000`/`8088`/`8443`）；全程不印出 token 或 `/mcp/` 路徑。若 daemon 停機回 `mcp_unreachable`（exit 2），可改加 `--via store`。
+  - `--via mcp`（預設）：讀 `config.json` 的 `server.token_file`（驗 `0600`），打本機 `127.0.0.1:18209/mcp/<token>` JSON-RPC `tools/call`；拒絕非 loopback 與禁用埠（`18080`/`18081`/`3000`/`8088`/`8443`）；全程不印出 token 或 `/mcp/` 路徑。僅在 `connect()` 階段連不上時回 `mcp_unreachable`（exit 2）並提示改加 `--via store`；請求送出後若逾時或斷線則回 `mcp_timeout`／`mcp_transport_error`，明確要求先檢查公開頁與 `history`/`status` 再決定是否重試（遵守 `PUBLISH_RULES`）。
   - `--via store`：直接載入 `store.Store(config)`，走同一把 `global.lock`（`flock` + `lock_handoff.stamp` + `pass_fds`），絕不繞過全域鎖或直接操作 `publicRoot`。
-  - `check-config` 輸出增列 `adapter_env_keys`（只印鍵名，不印設定值以外資訊）。
+  - `check-config` 輸出增列 `adapter_env_keys`（只印鍵名，不印設定值以外資訊）；`validate_deployment()` 亦驗證 `server.python` 與 `adapter_env` 值（含拒絕 `'/'`）皆不落在任何 `content_root` 內。
 
 ---
 

@@ -28,7 +28,21 @@ REPO = HERE.parents[4]
 PATCH_PATH = REPO / "docs" / "ops" / "course-live-site" / "patches" / "ops-app-w2-2.patch"
 DEFAULT_RUNTIME_DIR = REPO / ".agy-context" / "pack-courses" / "live-edit-runtime"
 SITE_DIR = REPO / "scripts" / "course-live" / "site"
-NODE = shutil.which("node")
+
+
+def _resolve_node():
+    for cand in (
+        os.environ.get("LIVE_EDIT_NODE"),
+        os.environ.get("JCV_LIVE_NODE"),
+        "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node",
+        shutil.which("node"),
+    ):
+        if cand and os.path.isabs(cand) and os.access(cand, os.X_OK):
+            return cand
+    return None
+
+
+NODE = _resolve_node()
 
 
 def _runtime_source_dir():
@@ -242,6 +256,7 @@ class OpsAppPatchedTests(unittest.TestCase):
             d.mkdir(mode=0o700 if d in (course_secrets, course_state) else 0o755)
         site_cfg_file = course_etc / "site-install.json"
         ops_lock_path = state_dir / "locks" / "global.lock"
+        node_bin = NODE or "/usr/bin/true"
         site_install = {
             "version": 1,
             "python": os.path.realpath(sys.executable),
@@ -252,7 +267,7 @@ class OpsAppPatchedTests(unittest.TestCase):
             "secretsDir": str(course_secrets),
             "logsDir": str(course_logs),
             "opsLockPath": str(ops_lock_path),
-            "node": NODE,
+            "node": node_bin,
             "mapRoot": None,
             "forwardedProto": "https",
             "allowedHosts": ["mac-mini.taila0e378.ts.net"],
@@ -260,19 +275,21 @@ class OpsAppPatchedTests(unittest.TestCase):
         site_cfg_file.write_text(json.dumps(site_install, indent=2), "utf-8")
 
         adapter_path = str(REPO / "live-edit" / "adapter.py")
+        seen_env_file = root / "seen-env.json"
         if with_stub_env_echo:
             stub = root / "stub_adapter.py"
             stub.write_text(
-                "import json, os, sys\n"
+                "import json, os, pathlib, sys\n"
                 "req = json.loads(sys.stdin.read())\n"
-                "seen = {k: os.environ.get(k) for k in ('JCV_COURSE_SITE_CONFIG', 'PLAYWRIGHT_BROWSERS_PATH', 'LIVE_EDIT_NODE', 'GITHUB_TOKEN')}\n"
+                "keys = ('JCV_COURSE_SITE_CONFIG', 'PLAYWRIGHT_BROWSERS_PATH', 'LIVE_EDIT_NODE', 'JCV_LIVE_SCRATCH', 'GITHUB_TOKEN')\n"
+                "seen = {k: os.environ.get(k) for k in keys}\n"
+                f"pathlib.Path({str(seen_env_file)!r}).write_text(json.dumps(seen), 'utf-8')\n"
                 "out = {'ok': True, 'artifacts': [], 'public_paths': []}\n"
                 "if req['op'] == 'publish':\n"
                 "    out['release_id'] = 'rel-stub-1'\n"
                 "    out['public_paths'] = ['/invest-class/materials/course-hub.html']\n"
                 "elif req['op'] == 'qr':\n"
                 "    out['public_paths'] = ['/invest-class/materials/course-hub.html']\n"
-                "out['seen_env'] = seen\n"
                 "print(json.dumps(out))\n",
                 "utf-8",
             )
@@ -292,7 +309,7 @@ class OpsAppPatchedTests(unittest.TestCase):
                 "public_origin": "https://mac-mini.taila0e378.ts.net",
                 "adapter_env": {
                     "PLAYWRIGHT_BROWSERS_PATH": str(browsers_dir),
-                    "LIVE_EDIT_NODE": NODE,
+                    "LIVE_EDIT_NODE": "/opt/test/server-node",
                 },
             },
             "repos": {
@@ -305,6 +322,7 @@ class OpsAppPatchedTests(unittest.TestCase):
                     "adapter_path_env": "/usr/bin:/bin",
                     "adapter_env": {
                         "JCV_COURSE_SITE_CONFIG": str(site_cfg_file),
+                        "LIVE_EDIT_NODE": node_bin,
                     },
                     "targets": {
                         "build": ["student-pages", "enrollment-pdf"],
@@ -328,17 +346,20 @@ class OpsAppPatchedTests(unittest.TestCase):
             "ops_cfg_file": ops_cfg_file,
             "ops_cfg": ops_cfg,
             "browsers_dir": browsers_dir,
+            "seen_env_file": seen_env_file,
+            "node_bin": node_bin,
         }
 
     def test_store_adapter_env_validation_and_whitelist(self):
         S = self.store_mod
         env_info = self._make_isolated_env("env-val", with_stub_env_echo=True)
+        node_val = env_info["node_bin"]
         # 允許 5 個白名單鍵
         valid = S.validate_adapter_env({
             "JCV_COURSE_SITE_CONFIG": str(env_info["site_cfg_file"]),
             "PLAYWRIGHT_BROWSERS_PATH": str(env_info["browsers_dir"]),
-            "LIVE_EDIT_NODE": NODE,
-            "JCV_LIVE_NODE": NODE,
+            "LIVE_EDIT_NODE": node_val,
+            "JCV_LIVE_NODE": node_val,
             "JCV_LIVE_SCRATCH": str(env_info["root"] / "scratch"),
         })
         self.assertEqual(len(valid), 5)
@@ -348,16 +369,30 @@ class OpsAppPatchedTests(unittest.TestCase):
             with self.assertRaises(ValueError, msg=bad_key):
                 S.validate_adapter_env({bad_key: "/tmp/x"})
 
-        # 拒絕非正規絕對路徑或含換行
-        for bad_val in ("relative/path", "/tmp/a/../b", "/tmp/trailing/", "//double/slash", "/tmp/x\nEVIL=1", ""):
+        # 拒絕非正規絕對路徑、'/' 或含換行
+        for bad_val in ("/", "relative/path", "/tmp/a/../b", "/tmp/trailing/", "//double/slash", "/tmp/x\nEVIL=1", ""):
             with self.assertRaises(ValueError, msg=repr(bad_val)):
                 S.validate_adapter_env({"JCV_COURSE_SITE_CONFIG": bad_val})
 
-        # 拒絕 adapter_env 值落在 content_root 之內
+        # 拒絕 repos.<name>.adapter_env 值落在 content_root 之內
         bad_cfg = json.loads(json.dumps(env_info["ops_cfg"]))
         bad_cfg["repos"]["courses"]["adapter_env"]["JCV_COURSE_SITE_CONFIG"] = str(env_info["courses_root"] / "site-install.json")
         with self.assertRaises(ValueError):
             S.Store(bad_cfg)
+
+        # 拒絕 server.adapter_env 值落在 content_root 之內
+        bad_srv_env = json.loads(json.dumps(env_info["ops_cfg"]))
+        bad_srv_env["server"]["adapter_env"]["PLAYWRIGHT_BROWSERS_PATH"] = str(env_info["courses_root"] / "browsers")
+        with self.assertRaises(ValueError):
+            S.Store(bad_srv_env)
+
+        # 拒絕 server.python symlink 本體落在 content_root 之內
+        bad_py_cfg = json.loads(json.dumps(env_info["ops_cfg"]))
+        inside_py = env_info["courses_root"] / "py-link"
+        os.symlink(os.path.realpath(sys.executable), inside_py)
+        bad_py_cfg["server"]["python"] = str(inside_py)
+        with self.assertRaises(ValueError):
+            S.Store(bad_py_cfg)
 
     def test_symlink_python_render_and_check_plists(self):
         S = self.store_mod
@@ -515,6 +550,12 @@ class OpsAppPatchedTests(unittest.TestCase):
                 self.assertTrue(payload["ok"])
                 if cmd == "publish":
                     self.assertEqual(payload["release_id"], "rel-stub-1")
+            # 驗證 server.adapter_env 傳入且 repos.courses.adapter_env 覆蓋生效、無秘密鍵外洩
+            seen = json.loads(env_info["seen_env_file"].read_text("utf-8"))
+            self.assertEqual(seen["PLAYWRIGHT_BROWSERS_PATH"], str(env_info["browsers_dir"]))
+            self.assertEqual(seen["JCV_COURSE_SITE_CONFIG"], str(env_info["site_cfg_file"]))
+            self.assertEqual(seen["LIVE_EDIT_NODE"], env_info["node_bin"])
+            self.assertIsNone(seen["GITHUB_TOKEN"])
 
             head = _git(env_info["courses_root"], "rev-parse", "HEAD")
             (env_info["courses_root"] / "note.txt").write_text("x\n", "utf-8")
@@ -546,6 +587,35 @@ class OpsAppPatchedTests(unittest.TestCase):
         res = json.loads(out)
         self.assertEqual(res["error"], "mcp_unreachable")
         self.assertIn("--via store", res["hint"])
+
+        # 已連上並送出請求後發生逾時或斷線：不得誤報 mcp_unreachable 或叫人重試 --via store
+        import time
+        for mode, expected_err in (("timeout", "mcp_timeout"), ("drop", "mcp_transport_error")):
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv_sock:
+                srv_sock.bind(("127.0.0.1", 0))
+                srv_sock.listen(1)
+                ep_port = srv_sock.getsockname()[1]
+
+                def serve_once(sock=srv_sock, m=mode):
+                    conn, _ = sock.accept()
+                    try:
+                        conn.recv(4096)
+                        if m == "timeout":
+                            time.sleep(2.5)
+                    finally:
+                        conn.close()
+
+                th = threading.Thread(target=serve_once, daemon=True)
+                th.start()
+                code, reply = self.deploy_mod._call_mcp_tool(
+                    env_info["ops_cfg"], "publish", {"repo": "courses", "target": "course-public"},
+                    endpoint=f"127.0.0.1:{ep_port}", timeout=0.5,
+                )
+                th.join(timeout=5)
+            self.assertEqual(code, 2, (mode, reply))
+            self.assertEqual(reply["error"], expected_err, (mode, reply))
+            self.assertNotIn("--via store", reply.get("hint", ""))
+            self.assertIn("check public page", reply.get("hint", ""))
 
 
 if __name__ == "__main__":
