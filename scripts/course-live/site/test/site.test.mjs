@@ -710,3 +710,56 @@ test('content rollback = git restore + publish again: two release_ids, each read
     if (process.env.JC121_EVIDENCE_DIR) { fs.mkdirSync(process.env.JC121_EVIDENCE_DIR, {recursive: true}); fs.writeFileSync(path.join(process.env.JC121_EVIDENCE_DIR, 'content-rollback.json'), JSON.stringify(steps.map(x => ({...x, served: x.served.match(/JC121-[AB]/)[0]})), null, 2) + '\n'); }
   } finally { await close(gateway); }
 });
+
+test('oauth static pages: strict CSP, anonymous GET/HEAD 200, contactEmail validation and placeholder replacement', async () => {
+  const roots = await makeRoots();
+  seedContent(roots.dirs.content);
+  publish(site, roots.install, 'course-public', roots.dirs.content);
+  const gateway = createGateway({site, install: roots.install});
+  await new Promise(resolve => gateway.listen(roots.ports.gateway, '127.0.0.1', resolve));
+  try {
+    const gw = roots.ports.gateway;
+    const expectedCsp = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
+    for (const route of ['/invest-class/oauth/index.html', '/invest-class/oauth/privacy.html']) {
+      const getRes = await request(gw, {path: route});
+      assert.equal(getRes.status, 200, route);
+      assert.equal(getRes.headers['content-type'], 'text/html; charset=utf-8', route);
+      assert.equal(getRes.headers['content-security-policy'], expectedCsp, route);
+      const html = getRes.body.toString('utf8');
+      assert.ok(!/<script/i.test(html), `${route} must have no script tag`);
+      assert.ok(html.includes('{{CONTACT_EMAIL}}'), `${route} keeps placeholder when contactEmail is unset`);
+      if (route.endsWith('index.html')) assert.ok(html.includes('privacy.html'));
+      else {
+        assert.ok(html.includes('Limited Use'));
+        assert.ok(html.includes('myaccount.google.com/permissions'));
+      }
+      const headRes = await request(gw, {method: 'HEAD', path: route});
+      assert.equal(headRes.status, 200, `HEAD ${route}`);
+      assert.equal(headRes.body.length, 0, `HEAD ${route} has empty body`);
+    }
+    for (const unlisted of ['/invest-class/oauth/', '/invest-class/oauth/other.html']) {
+      assert.equal((await request(gw, {path: unlisted})).status, 404, unlisted);
+    }
+
+    const rawInstall = JSON.parse(fs.readFileSync(roots.configFile, 'utf8'));
+    const at = String.fromCharCode(64);
+    const validEmail = `placeholder-contact${at}example.invalid`;
+    const emailCfg = path.join(roots.dirs.etc, 'email-install.json');
+    fs.writeFileSync(emailCfg, JSON.stringify({...rawInstall, contactEmail: validEmail}, null, 2));
+    const installWithEmail = loadInstallConfig(emailCfg);
+    assert.equal(installWithEmail.contactEmail, validEmail);
+    publish(site, installWithEmail, 'course-public', roots.dirs.content);
+
+    for (const route of ['/invest-class/oauth/index.html', '/invest-class/oauth/privacy.html']) {
+      const html = (await request(gw, {path: route})).body.toString('utf8');
+      assert.ok(!html.includes('{{CONTACT_EMAIL}}'), `${route} replaces placeholder`);
+      assert.ok(html.includes(`mailto:${validEmail}`), `${route} renders mailto link`);
+    }
+
+    for (const badEmail of ['', 'not-an-email', `a${at}b`, `a${at}b.`, `a${at}${at}b.c`, `<script>${at}b.c`, `a b${at}c.d`, `a${at}b.c\n`]) {
+      const badCfg = path.join(roots.dirs.etc, 'bad-email-install.json');
+      fs.writeFileSync(badCfg, JSON.stringify({...rawInstall, contactEmail: badEmail}, null, 2));
+      assert.throws(() => loadInstallConfig(badCfg), /contactEmail/);
+    }
+  } finally { await close(gateway); }
+});

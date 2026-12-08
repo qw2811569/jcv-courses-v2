@@ -160,6 +160,12 @@ function publishBound(site, install, target, entries, root, lockFd) {
       if (count === 1) bytes = Buffer.from(text.replace(from, to), 'utf8');
       else if (!(count === 0 && text.split(to).length - 1 === 1)) throw new SiteError('source_drift', entry.path);
     }
+    if (entry.trusted && entry.path.endsWith('.html') && install.contactEmail) {
+      const text = bytes.toString('utf8');
+      if (text.includes('{{CONTACT_EMAIL}}')) {
+        bytes = Buffer.from(text.replaceAll('{{CONTACT_EMAIL}}', install.contactEmail), 'utf8');
+      }
+    }
     if (entry.path.endsWith('.html')) {
       const {text, stats} = rewriteLegacyUrls(bytes.toString('utf8'), site);
       if (stats.replaced) bytes = Buffer.from(text, 'utf8');

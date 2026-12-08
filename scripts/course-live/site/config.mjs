@@ -143,6 +143,18 @@ export function loadInstallConfig(file) {
   if (!['https', 'http'].includes(install.forwardedProto)) fail('forwardedProto must be https or http');
   install.ports ??= {};
   install.allowedHosts ??= null;
+  if (install.contactEmail != null) {
+    if (
+      typeof install.contactEmail !== 'string' ||
+      install.contactEmail.length > 254 ||
+      /[\u0000-\u001f\u007f]/.test(install.contactEmail) ||
+      !/^[^\s<>"'&@]+@[^\s<>"'&@.]+(?:\.[^\s<>"'&@.]+)+$/.test(install.contactEmail)
+    ) {
+      fail('install.contactEmail must be a valid email address without HTML metacharacters');
+    }
+  } else {
+    install.contactEmail = null;
+  }
   return install;
 }
 

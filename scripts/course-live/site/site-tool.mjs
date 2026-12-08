@@ -56,6 +56,8 @@ export const HEALTH = [
   ['/invest-class/materials/course-hub.html', 200],
   ['/invest-class/materials/after-class.html', 200],
   ['/invest-class/materials/brochure-2026-09-20.pdf', 200],
+  ['/invest-class/oauth/index.html', 200],
+  ['/invest-class/oauth/privacy.html', 200],
   ['/invest-class/materials/after-class-929.html', 404],
   ['/invest-class/game-929/player.html', 200],
   ['/invest-class/game-929/api/state', 200],

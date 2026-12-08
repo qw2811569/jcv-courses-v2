@@ -47,6 +47,10 @@ node --test scripts/course-live/site/test/two-layer.test.mjs
 | `/invest-class/materials/brochure-2026-09-20.pdf` | 內容根 `…/新手投資講座-招生簡章-2026-09-20.pdf` | 內層另收舊路徑 `招生簡章-2026-09-20.pdf`（瀏覽器編碼後也可），外層只開 ASCII 路徑 |
 | `/invest-class/materials/pen-market-game.html` | 受信程式（安裝樹）`game-live/projection.html`，輪詢改 `/invest-class/api/pen-game/state` | 原 CSP，不設 `frame-ancestors` |
 | `/invest-class/materials/pen-game-control.html`（內層、要登入） | 受信程式 `game-live/controller.html` | 外層不開 |
+| `/invest-class/oauth/index.html` | 受信程式 `scripts/course-live/site/static/oauth/index.html` | 純靜態 HTML／CSS，零腳本 CSP |
+| `/invest-class/oauth/privacy.html` | 受信程式 `scripts/course-live/site/static/oauth/privacy.html` | 純靜態 HTML／CSS，零腳本 CSP |
+
+OAuth 同意畫面用靜態頁的發布與外網驗收手冊見 [oauth-pages/DEPLOY.md](oauth-pages/DEPLOY.md)。
 
 - **綁定來源版本**：publish 開始時讀內容根 git 的 `HEAD`，並要求 `lecture/` 底下沒有未提交改動（否則 `source_uncommitted`）。每個 build 收據的 `source_commit` 都必須等於這個 `HEAD`，否則回 `rebuild_required`，要重建的目標寫在發布根的 `last-publish.json`（`site-tool.mjs status` 會印出）。切換前再讀一次 `HEAD`，來源在發布途中變了就回 `source_changed`、不切換。改稿後沒 build、或 build 失敗只剩舊成品，都不會回成功。
 - **讀 build 成品**：有 build 目標的頁，publish 只讀 `live-build/<target>/`，不退回讀 `分享教材/` 舊頁。收據要 `ok`、`target` 相符、`source_matches_commit: true`、40 位 `source_commit`；該檔在收據的 `audience` 必須是 `public`，`sha256` 必須等於實際檔案。任一不符回 `missing_build`／`build_rejected`／`build_mismatch`，上一版照常服務。收據只能否決，不能擴權：收據多列的成品不會發布。發布紀錄（`release.json` 的 `builds`）寫各 target 的 `source_commit`。

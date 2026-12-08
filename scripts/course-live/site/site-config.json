@@ -116,6 +116,20 @@
           ]
         ],
         "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"
+      },
+      {
+        "path": "/invest-class/oauth/index.html",
+        "trusted": "scripts/course-live/site/static/oauth/index.html",
+        "access": "public",
+        "csp": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        "note": "Google OAuth 同意畫面用個人 Podcast 同步工具首頁（純靜態 HTML/CSS，無任何腳本）。"
+      },
+      {
+        "path": "/invest-class/oauth/privacy.html",
+        "trusted": "scripts/course-live/site/static/oauth/privacy.html",
+        "access": "public",
+        "csp": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        "note": "Google OAuth 同意畫面用隱私權政策頁（純靜態 HTML/CSS，無任何腳本）。"
       }
     ]
   },
