@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>個人 Podcast Google Drive 同步工具｜應用程式首頁</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1b2430;
+      --muted: #526071;
+      --border: #dce2ea;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --badge-bg: #eef2f6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141b;
+        --surface: #171e28;
+        --text: #e6edf5;
+        --muted: #9aa7b8;
+        --border: #2a3444;
+        --accent: #6ea8fe;
+        --accent-soft: #1b2840;
+        --badge-bg: #222c3a;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+    .nav-link {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+    .nav-link.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 22px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 18px;
+      line-height: 1.45;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    p {
+      margin: 0 0 12px;
+    }
+    ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .cta-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn {
+        color: #0b1220;
+      }
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 14px;
+    }
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 520px) {
+      section.card {
+        padding: 20px 16px;
+      }
+      h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <nav aria-label="主導覽與語言切換">
+        <div class="nav-group">
+          <a class="nav-link active" href="index.html" aria-current="page">首頁 Home</a>
+          <a class="nav-link" href="privacy.html">隱私權政策 Privacy Policy</a>
+        </div>
+        <div class="nav-group">
+          <a class="nav-link" href="#zh">中文版</a>
+          <a class="nav-link" href="#en">English</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="zh" class="card" lang="zh-Hant">
+        <span class="badge">個人自用本機同步工具</span>
+        <h1>個人 Podcast Google Drive 同步工具</h1>
+        <p>這是維護者個人自用的命令列同步工具，在本人自己管理的電腦上執行，透過 Google Drive API 協助上傳、收件與歸檔個人錄製的 Podcast 音檔及製作檔案。</p>
+
+        <h2>誰在使用這個工具</h2>
+        <p>本工具只供擁有者本人單一 Google 帳戶使用，不開放對外註冊，也不向公眾或任何第三方提供服務。</p>
+
+        <h2>主要用途</h2>
+        <ul>
+          <li>把本機錄製與後製完成的 Podcast 音檔及相關製作檔，上傳到擁有者自己的 Google Drive 指定資料夾。</li>
+          <li>從擁有者自己的 Google Drive 指定資料夾讀取錄音素材與每週歸檔檔案，供本機整理、鏡像備份與後續剪輯流程使用。</li>
+          <li>支援發送、收件、備份與每週整理四條個人製作線的檔案搬運工作。</li>
+        </ul>
+
+        <h2>隱私與資料邊界</h2>
+        <p>本工具只依循授權同意畫面顯示的 Google Drive API 範圍讀寫相關檔案，不會存取 Gmail、Google 日曆、聯絡人或相簿等其他個人帳戶資料。所有檔案與本機憑證都只留在擁有者本人管理的機器與個人 Google Drive 中，不分享也不販售給任何第三方。這個網頁本身是純靜態頁面，不載入任何第三方追蹤或分析腳本。</p>
+
+        <div class="cta-row">
+          <a class="btn" href="privacy.html">查看完整隱私權政策</a>
+        </div>
+
+        <p class="meta">
+          聯絡信箱：<a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a><br>
+          生效日期：2026 年 12 月 9 日
+        </p>
+      </section>
+
+      <section id="en" class="card" lang="en">
+        <span class="badge">Personal Self-Hosted Sync Utility</span>
+        <h1>Personal Podcast Google Drive Sync Tool</h1>
+        <p>This is a private command-line synchronization utility operated by its owner on self-managed local hardware. It uses the Google Drive API to upload, receive, mirror, and archive the owner's own podcast audio recordings and production files.</p>
+
+        <h2>Intended Users</h2>
+        <p>This application is strictly for single-owner personal use with the owner's own Google account. Public registration is not offered, and no services are provided to external users or third parties.</p>
+
+        <h2>Purpose of Use</h2>
+        <ul>
+          <li>Upload locally recorded and edited podcast episodes and production assets to designated folders in the owner's personal Google Drive.</li>
+          <li>Read incoming recording materials and weekly archive files from designated folders in the owner's personal Google Drive for local editing and backup workflows.</li>
+          <li>Automate file transfers across the owner's personal feed, receive, mirror, and weekly podcast pipelines.</li>
+        </ul>
+
+        <h2>Privacy and Security Summary</h2>
+        <p>This tool accesses only Google Drive data within the scopes shown on the Google OAuth consent screen. It does not access Gmail, Google Calendar, Contacts, Photos, or other unrelated Google account services. Files and authorization credentials stay exclusively on the owner's local computer and personal Google Drive, and are never shared with or sold to third parties. This static page loads no external scripts, trackers, or analytics.</p>
+
+        <div class="cta-row">
+          <a class="btn" href="privacy.html#en">Read Full Privacy Policy</a>
+        </div>
+
+        <p class="meta">
+          Contact: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a><br>
+          Effective Date: December 9, 2026
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      Personal Podcast Google Drive Sync Tool · <a href="privacy.html">隱私權政策 / Privacy Policy</a>
+    </footer>
+  </div>
+</body>
+</html>

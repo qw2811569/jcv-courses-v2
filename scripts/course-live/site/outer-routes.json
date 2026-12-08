@@ -277,6 +277,20 @@
    ]
   },
   {
+   "id": "oauth-pages",
+   "upstream": "courses",
+   "base": "/invest-class/oauth/",
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "access": "public",
+   "paths": [
+    "index.html",
+    "privacy.html"
+   ]
+  },
+  {
    "id": "industry-map",
    "upstream": "courses",
    "methods": [
