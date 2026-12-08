@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-research-intake/v2",
+  "$ref": "#/$defs/manifest",
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "version",
+        "provenance",
+        "status",
+        "ownerRuling",
+        "researchCommit",
+        "asOf",
+        "files",
+        "researchQuarter",
+        "valuationCutoff",
+        "valuationDate",
+        "valuationCalendars"
+      ],
+      "properties": {
+        "schema": {"const": "imap.rotation-research-intake/v2"},
+        "version": {"const": 2},
+        "provenance": {"const": "RESEARCH_CANDIDATE"},
+        "status": {"const": "pending"},
+        "ownerRuling": {"type": "null"},
+        "researchCommit": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/manifest/properties/researchCommit"
+        },
+        "asOf": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/timestamp"},
+        "files": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/manifest/properties/files"},
+        "researchQuarter": {"$ref": "#/$defs/quarter"},
+        "valuationCutoff": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/timestamp"},
+        "valuationDate": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+        "valuationCalendars": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/ref"},
+          "maxItems": 2,
+          "uniqueItems": true
+        }
+      }
+    },
+    "quarter": {"type": "string", "pattern": "^[0-9]{4}-Q[1-4]$"},
+    "decimal": {"type": "string", "maxLength": 40, "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"},
+    "fraction": {"type": "string", "maxLength": 100, "pattern": "^-?(0|[1-9][0-9]*)/[1-9][0-9]*$"},
+    "originalRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "location"],
+      "properties": {
+        "path": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/refPath"},
+        "sha256": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/sha"},
+        "location": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "url", "publishedAt", "firstObservedAt", "fetchedAt", "validUntil", "invalidatedAt"],
+      "properties": {
+        "path": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/refPath"},
+        "sha256": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/sha"},
+        "url": {"type": "string", "format": "source-url"},
+        "publishedAt": {
+          "anyOf": [
+            {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/timestamp"},
+            {"type": "null"}
+          ]
+        },
+        "firstObservedAt": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/timestamp"},
+        "fetchedAt": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/timestamp"},
+        "validUntil": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/validUntil"
+        },
+        "invalidatedAt": {
+          "anyOf": [
+            {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/timestamp"},
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "fieldEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "provenance", "sources", "rows", "marketObservations"],
+      "properties": {
+        "schema": {"const": "imap.rotation-field-evidence/v2"},
+        "version": {"const": 2},
+        "provenance": {"const": "RESEARCH_CANDIDATE"},
+        "sources": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/source"}},
+        "rows": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/row"}},
+        "marketObservations": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/observation"}, "maxItems": 38}
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "directionId",
+        "code",
+        "field",
+        "value",
+        "sourceUrl",
+        "sourceSha256",
+        "fetchedAt",
+        "validFrom",
+        "validUntil"
+      ],
+      "properties": {
+        "directionId": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/directionId"
+        },
+        "code": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/code"
+        },
+        "field": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/field"
+        },
+        "value": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/value"
+        },
+        "sourceUrl": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/sourceUrl"
+        },
+        "sourceSha256": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/sourceSha256"
+        },
+        "fetchedAt": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/fetchedAt"
+        },
+        "validFrom": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/validFrom"
+        },
+        "validUntil": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/fieldEvidence/properties/rows/items/properties/validUntil"
+        },
+        "disclosures": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "漲": {"$ref": "#/$defs/disclosure"},
+            "缺": {"$ref": "#/$defs/disclosure"},
+            "profitLink": {"$ref": "#/$defs/disclosure"}
+          }
+        },
+        "comparison": {"$ref": "#/$defs/comparison"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"field": {"const": "factors"}}},
+          "then": {
+            "properties": {
+              "value": {"$ref": "https://schemas.jcv.invalid/imap/judgment/v2#/$defs/direction/properties/factors"},
+              "disclosures": {"required": ["漲", "缺"], "maxProperties": 2},
+              "comparison": false
+            },
+            "required": ["disclosures"]
+          }
+        },
+        {
+          "if": {"properties": {"field": {"const": "catalyst"}}},
+          "then": {
+            "properties": {
+              "value": {"$ref": "https://schemas.jcv.invalid/imap/judgment/v2#/$defs/catalyst"},
+              "disclosures": {"required": ["profitLink"], "maxProperties": 1},
+              "comparison": false
+            },
+            "required": ["disclosures"]
+          }
+        },
+        {
+          "if": {"properties": {"field": {"const": "valuation"}}},
+          "then": {
+            "properties": {
+              "value": {"$ref": "https://schemas.jcv.invalid/imap/judgment/v2#/$defs/valuation"},
+              "disclosures": false
+            },
+            "required": []
+          }
+        },
+        {
+          "if": {"properties": {"field": {"const": "headlineTemplate"}}},
+          "then": {
+            "properties": {
+              "value": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+              "disclosures": false,
+              "comparison": false
+            }
+          }
+        }
+      ]
+    },
+    "disclosure": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "originals"],
+          "properties": {
+            "status": {"const": "direct"},
+            "originals": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/originalRef"}, "uniqueItems": true}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason", "scope", "issuerHost", "reviewRef", "queries", "recheck", "proxy"],
+          "properties": {
+            "status": {"const": "official-not-disclosed"},
+            "reason": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+            "scope": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+            "issuerHost": {"type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"},
+            "reviewRef": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/ref"},
+            "queries": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/query"}, "maxItems": 5},
+            "recheck": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["date", "trigger"],
+              "properties": {
+                "date": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+                "trigger": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"}
+              }
+            },
+            "proxy": {"anyOf": [{"$ref": "#/$defs/proxy"}, {"type": "null"}]},
+            "eventAnnouncement": {"$ref": "#/$defs/originalRef"}
+          }
+        }
+      ]
+    },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entrance", "from", "through", "queriedAt", "conditions", "result", "readback", "originals"],
+      "properties": {
+        "entrance": {
+          "enum": [
+            "mops-conference",
+            "mops-material",
+            "issuer-conference",
+            "issuer-product",
+            "mops-financial",
+            "issuer-event"
+          ]
+        },
+        "from": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+        "through": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+        "queriedAt": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/timestamp"},
+        "conditions": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+        "result": {"enum": ["read", "no-match"]},
+        "readback": {"$ref": "#/$defs/originalRef"},
+        "originals": {"type": "array", "items": {"$ref": "#/$defs/originalRef"}, "uniqueItems": true}
+      }
+    },
+    "proxy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "formula", "original", "periodStart", "periodEnd", "unit", "inputs", "result"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "asp-change",
+            "asp-rise",
+            "announced-increase",
+            "lead-time-delta",
+            "lead-time-extension",
+            "full-utilization",
+            "full-capacity",
+            "event-milestone"
+          ]
+        },
+        "formula": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+        "original": {"$ref": "#/$defs/originalRef"},
+        "periodStart": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+        "periodEnd": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+        "unit": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+        "inputs": {"type": "object"},
+        "result": {
+          "anyOf": [
+            {"$ref": "#/$defs/fraction"},
+            {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"}
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "asp-change"}}},
+          "then": {
+            "properties": {
+              "formula": {"const": "percent-change"},
+              "inputs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["previous", "current", "baseStart", "baseEnd"],
+                "properties": {
+                  "previous": {"$ref": "#/$defs/decimal"},
+                  "current": {"$ref": "#/$defs/decimal"},
+                  "baseStart": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+                  "baseEnd": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"}
+                }
+              },
+              "result": {"$ref": "#/$defs/fraction"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "asp-rise"}}},
+          "then": {
+            "properties": {
+              "formula": {"const": "official-statement"},
+              "inputs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["text"],
+                "properties": {"text": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"}}
+              },
+              "result": {"const": "increase"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "announced-increase"}}},
+          "then": {
+            "properties": {
+              "formula": {"const": "as-published"},
+              "inputs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["percent"],
+                "properties": {"percent": {"$ref": "#/$defs/decimal"}}
+              },
+              "result": {"$ref": "#/$defs/fraction"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "lead-time-delta"}}},
+          "then": {
+            "properties": {
+              "formula": {"const": "difference-in-weeks"},
+              "inputs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["previousWeeks", "currentWeeks"],
+                "properties": {"previousWeeks": {"$ref": "#/$defs/decimal"}, "currentWeeks": {"$ref": "#/$defs/decimal"}}
+              },
+              "result": {"$ref": "#/$defs/fraction"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "lead-time-extension"}}},
+          "then": {
+            "properties": {
+              "formula": {"const": "official-statement"},
+              "inputs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["text"],
+                "properties": {"text": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"}}
+              },
+              "result": {"const": "extended"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "full-utilization"}}},
+          "then": {
+            "properties": {
+              "formula": {"const": "as-published"},
+              "inputs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["percent", "capacityBasis"],
+                "properties": {
+                  "percent": {"$ref": "#/$defs/decimal"},
+                  "capacityBasis": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"}
+                }
+              },
+              "result": {"$ref": "#/$defs/fraction"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "full-capacity"}}},
+          "then": {
+            "properties": {
+              "formula": {"const": "official-statement"},
+              "inputs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["text"],
+                "properties": {"text": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"}}
+              },
+              "result": {"const": "full"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "event-milestone"}}},
+          "then": {
+            "properties": {
+              "formula": {"const": "as-published"},
+              "inputs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["milestone", "timing", "date", "recognitionBasis"],
+                "properties": {
+                  "milestone": {"enum": ["shipment", "acceptance", "recognition"]},
+                  "timing": {"enum": ["planned", "actual"]},
+                  "date": {
+                    "oneOf": [
+                      {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+                      {"$ref": "#/$defs/quarter"},
+                      {"type": "string", "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2]))?$"}
+                    ]
+                  },
+                  "recognitionBasis": {"enum": ["revenue", "profit", null]}
+                }
+              },
+              "result": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"}
+            }
+          }
+        }
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["peerCode", "peerMarket", "businessComparable", "reason", "reviewRef"],
+      "properties": {
+        "peerCode": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/code"},
+        "peerMarket": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/market"},
+        "businessComparable": {"type": "boolean"},
+        "reason": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+        "reviewRef": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/ref"}
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "directionId",
+        "code",
+        "market",
+        "date",
+        "dailyTable",
+        "rowsFound",
+        "multiple",
+        "close",
+        "closeOriginal",
+        "denominator",
+        "missingReason"
+      ],
+      "properties": {
+        "directionId": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/directionId"},
+        "code": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/code"},
+        "market": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/market"},
+        "date": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+        "dailyTable": {"$ref": "#/$defs/peLocator"},
+        "rowsFound": {"type": "integer", "minimum": 0},
+        "multiple": {"anyOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "close": {"anyOf": [{"$ref": "#/$defs/decimal"}, {"type": "null"}]},
+        "closeOriginal": {"$ref": "#/$defs/originalRef"},
+        "denominator": {"anyOf": [{"$ref": "#/$defs/denominator"}, {"type": "null"}]},
+        "missingReason": {
+          "anyOf": [
+            {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "peLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "location", "date", "code", "column"],
+      "properties": {
+        "path": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/refPath"},
+        "sha256": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/sha"},
+        "location": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+        "date": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+        "code": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/code"},
+        "column": {"const": "pe"}
+      }
+    },
+    "denominator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rules",
+        "appliedWindow",
+        "periodEnd",
+        "scope",
+        "epsBasis",
+        "companyActions",
+        "decimals",
+        "rounding",
+        "quarters"
+      ],
+      "properties": {
+        "rules": {"$ref": "#/$defs/originalRef"},
+        "appliedWindow": {"$ref": "#/$defs/originalRef"},
+        "periodEnd": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+        "scope": {"enum": ["consolidated", "standalone"]},
+        "epsBasis": {"enum": ["basic", "fully-diluted"]},
+        "companyActions": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+        "decimals": {"type": "integer", "minimum": 0, "maximum": 12},
+        "rounding": {"enum": ["half-up", "truncate", "half-even"]},
+        "quarters": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/epsQuarter"}, "maxItems": 4}
+      }
+    },
+    "reviewReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "reviewer", "reviewedAt", "directionId", "code", "market", "researchCommit", "sliceSha256", "groups"],
+      "properties": {
+        "schema": {"const": "imap.rotation-intake-independent-review/v2"},
+        "reviewer": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/nonblank"},
+        "reviewedAt": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/timestamp"},
+        "directionId": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/directionId"},
+        "code": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/code"},
+        "market": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/market"},
+        "researchCommit": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/manifest/properties/researchCommit"},
+        "sliceSha256": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/sha"},
+        "groups": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "factors": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/sha"},
+            "valuation": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/sha"},
+            "catalyst": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/sha"},
+            "headlineTemplate": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/sha"}
+          }
+        }
+      }
+    },
+    "epsQuarter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["periodEnd", "eps", "eligibleFrom", "original"],
+      "properties": {
+        "periodEnd": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/date"},
+        "eps": {"$ref": "#/$defs/decimal"},
+        "eligibleFrom": {"$ref": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1#/$defs/timestamp"},
+        "original": {"$ref": "#/$defs/originalRef"}
+      }
+    }
+  }
+}

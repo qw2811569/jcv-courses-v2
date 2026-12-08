@@ -1,0 +1,96 @@
+{
+  "schema": "jc34-protocol/v3",
+  "recordedAt": "2026-11-13T10:16:56.907729+00:00",
+  "sourceCommit": "748aaae59d27dafee54251b2f6fd4bea415771a6",
+  "baseCommit": "e55638463c54b8548b508a1f4b9151305f2a6329",
+  "exam": "jc16-env-allowlist",
+  "startCommit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+  "schedule": [
+    {
+      "sequence": 1,
+      "arm": "h0",
+      "runId": "jc34-r3-01-h0"
+    },
+    {
+      "sequence": 2,
+      "arm": "h1-lessons-v1",
+      "runId": "jc34-r3-02-h1"
+    },
+    {
+      "sequence": 3,
+      "arm": "h0",
+      "runId": "jc34-r3-03-h0"
+    },
+    {
+      "sequence": 4,
+      "arm": "h1-lessons-v1",
+      "runId": "jc34-r3-04-h1"
+    },
+    {
+      "sequence": 5,
+      "arm": "h0",
+      "runId": "jc34-r3-05-h0"
+    },
+    {
+      "sequence": 6,
+      "arm": "h1-lessons-v1",
+      "runId": "jc34-r3-06-h1"
+    }
+  ],
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "xhigh",
+  "secondsPerRunMaximum": 3600,
+  "deadlineBasis": "preparedAt, including preparation and self-tests; score is post-submission measurement",
+  "execution": "One accepted codex exec per subject; no hints or follow-up; sequential only.",
+  "minimumFreeBytes": 26843545600,
+  "files": [
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "sha256": "f9d251dfcbced61ba9d9bcee6f4ceacbe551fab8879179744eba42c85d6d900e"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/exec_boundary.py",
+      "sha256": "63de213ebb179635beba2457f53ce434026c6cac0008bedf91f4b8d028ffcb79"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/exams.json",
+      "sha256": "f789cfc494aa64f115eb0d8e131164ad355b3ce534a420614ea3c5c22d212a46"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/tool-boundary-accepted.json",
+      "sha256": "52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml",
+      "sha256": "c5dc8a632e3328b0e8fd9089f06a029f33fede94c9edcf108a9d7bfa7692ab44"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/h0.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/h1-lessons-v1.md",
+      "sha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/README.md",
+      "sha256": "3f1ca8e2a507513adf45d45b580778b0efc5deb7c3bb1453cbd1d11ac3fafc3e"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/score.mjs",
+      "sha256": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1"
+    }
+  ],
+  "archivedAttempts": [
+    "blocked-attempt-1",
+    "blocked-attempt-2"
+  ],
+  "repair": "repair/origin-conclusion.json",
+  "aggregation": "Native report per run before cleanup; same native write_report on retained rows plus descriptive statistics.",
+  "limits": [
+    "只有 n=3 一題，不能下有效結論，只能看方向。",
+    "Final design section 4.2: no efficacy conclusion for n<10.",
+    "Any different blocker: stop and report."
+  ],
+  "comparisonTimeDefinition": "executionStartedAt to submittedAt, including inventory, subject and runner self-tests; preparation and operator gaps recorded separately"
+}

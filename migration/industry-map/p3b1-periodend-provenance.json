@@ -1,0 +1,782 @@
+{
+  "schema": "imap.p3b1-periodend-provenance/v1",
+  "author": "codex",
+  "status": "pending-review",
+  "basedOn": {
+    "kind": "judgment-v2",
+    "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-a.json",
+    "sha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc"
+  },
+  "values": [
+    {
+      "code": "3231",
+      "direction": "ODM／伺服器",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/wistron-forward-model.json",
+      "sourceSha256": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+      "jsonPath": "/sources/h1_financial_pdf/period",
+      "originalValue": "2026H1 and 2026Q2",
+      "lineStart": 459,
+      "lineEnd": 459,
+      "originalSnippet": "      \"period\": \"2026H1 and 2026Q2\",",
+      "periodLabels": [
+        "2026H1",
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "3231",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/wistron-forward-model.json",
+        "jsonPath": "/results/base/forward_eps_plus_cb_employee_no_interest_addback",
+        "sourceSha256": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+        "originalValue": 17.94062071108976,
+        "decimalValue": "17.94062071108976"
+      },
+      "modelLinks": [],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "2345",
+      "direction": "高速交換器",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/challengers-frozen-inputs.json",
+      "sourceSha256": "b8a63d6c65a559c76df8813f548abb9b908001e13a6fa48aaa5ecc6914476cf9",
+      "jsonPath": "/companies/2345/official_H1",
+      "originalValue": {
+        "出表日期": "1150916",
+        "年度": "115",
+        "季別": "2",
+        "公司代號": "2345",
+        "公司名稱": "智邦",
+        "營業收入": "165658435.00",
+        "營業成本": "133132194.00",
+        "原始認列生物資產及農產品之利益（損失）": "",
+        "生物資產當期公允價值減出售成本之變動利益（損失）": "",
+        "營業毛利（毛損）": "32526241.00",
+        "未實現銷貨（損）益": "2608.00",
+        "已實現銷貨（損）益": "",
+        "營業毛利（毛損）淨額": "32523633.00",
+        "營業費用": "8143626.00",
+        "其他收益及費損淨額": "",
+        "營業利益（損失）": "24380007.00",
+        "營業外收入及支出": "550063.00",
+        "稅前淨利（淨損）": "24930070.00",
+        "所得稅費用（利益）": "5549864.00",
+        "繼續營業單位本期淨利（淨損）": "19380206.00",
+        "停業單位損益": "",
+        "合併前非屬共同控制股權損益": "",
+        "本期淨利（淨損）": "19380206.00",
+        "其他綜合損益（淨額）": "491110.00",
+        "合併前非屬共同控制股權綜合損益淨額": "",
+        "本期綜合損益總額": "19871316.00",
+        "淨利（淨損）歸屬於母公司業主": "19394289.00",
+        "淨利（淨損）歸屬於共同控制下前手權益": "",
+        "淨利（淨損）歸屬於非控制權益": "-14083.00",
+        "綜合損益總額歸屬於母公司業主": "19885960.00",
+        "綜合損益總額歸屬於共同控制下前手權益": "",
+        "綜合損益總額歸屬於非控制權益": "-14644.00",
+        "基本每股盈餘（元）": "34.70"
+      },
+      "lineStart": 142,
+      "lineEnd": 149,
+      "originalSnippet": "      \"official_H1\": {\n        \"出表日期\": \"1150916\",\n        \"年度\": \"115\",\n        \"季別\": \"2\",\n        \"公司代號\": \"2345\",\n        \"公司名稱\": \"智邦\",\n        \"營業收入\": \"165658435.00\",\n        \"營業成本\": \"133132194.00\",",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "2345",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/challengers-models.json",
+        "jsonPath": "/companies/2345/base/common_window_EPS",
+        "sourceSha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+        "originalValue": 102.59080609809223,
+        "decimalValue": "102.59080609809223"
+      },
+      "modelLinks": [
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/challengers-models.json",
+          "sourceSha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+          "jsonPath": "/input_hashes/challengers-frozen-inputs.json",
+          "originalValue": "b8a63d6c65a559c76df8813f548abb9b908001e13a6fa48aaa5ecc6914476cf9"
+        }
+      ],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "3017",
+      "direction": "散熱",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/cooling-common-window.json",
+      "sourceSha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+      "jsonPath": "/sources/0/local",
+      "originalValue": "cooling-sources/3017-2026Q2-financial.pdf",
+      "lineStart": 566,
+      "lineEnd": 566,
+      "originalSnippet": "      \"local\": \"cooling-sources/3017-2026Q2-financial.pdf\",",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "3017",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/cooling-common-window.json",
+        "jsonPath": "/results/base/forward_eps",
+        "sourceSha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+        "originalValue": 135.71640842342066,
+        "decimalValue": "135.71640842342066"
+      },
+      "modelLinks": [],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "2344",
+      "direction": "NOR／一般DRAM",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/winbond-common-window.json",
+      "sourceSha256": "b4d6d8fc8fbeba4fefe32c58232785a7b121fb39c2938e804f9406484f77b07b",
+      "jsonPath": "/forecast_known_through",
+      "originalValue": "2026-08 actual revenue; 2026Q2 actual financials",
+      "lineStart": 7,
+      "lineEnd": 7,
+      "originalSnippet": "  \"forecast_known_through\": \"2026-08 actual revenue; 2026Q2 actual financials\",",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "2344",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/latest-comparison.json",
+        "jsonPath": "/comparable_models/1/current_base/forward_eps",
+        "sourceSha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331",
+        "originalValue": 29.427812334894355,
+        "decimalValue": "29.427812334894355"
+      },
+      "modelLinks": [
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/latest-comparison.json",
+          "sourceSha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331",
+          "jsonPath": "/comparable_models/1/model_forward_eps",
+          "originalValue": 30.175977055273027
+        }
+      ],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "6213",
+      "direction": "CCL",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/iteq-common-window.md",
+      "sourceSha256": "8a89c358677c37ff8df69d63bd3e56e13da4c35b6bf661ffe8895a5212dd340e",
+      "lineStart": 11,
+      "lineEnd": 11,
+      "originalSnippet": "| 2026Q2 營收／毛利／營業利益 | 115.30007／25.39078／18.48093 億元 | 公司 Q2 財報，損益表第 5 頁 |",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "6213",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/iteq-common-window.json",
+        "jsonPath": "/scenarios/base/forward_eps",
+        "sourceSha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+        "originalValue": 27.566918902287536,
+        "decimalValue": "27.566918902287536"
+      },
+      "modelLinks": [],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "6442",
+      "direction": "光通訊／矽光子",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/optical-common-window.json",
+      "sourceSha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+      "jsonPath": "/actuals_billion/2026Q2",
+      "originalValue": {
+        "revenue": 3.6809680000000005,
+        "gross_profit": 2.301025,
+        "opex": 1.121075,
+        "operating_profit": 1.17995,
+        "nonoperating": -0.02316900000000001,
+        "pretax_profit": 1.156781,
+        "tax": 0.266366,
+        "net_profit": 0.8904150000000001,
+        "nci_profit": 0.0,
+        "parent_profit": 0.8904149999999998,
+        "basic_eps": null,
+        "eps_note": "Q2 basic EPS not obtained by subtracting H1 and Q1 EPS because weighted average share counts differ. Use profits."
+      },
+      "lineStart": 23,
+      "lineEnd": 30,
+      "originalSnippet": "    \"2026Q2\": {\n      \"revenue\": 3.6809680000000005,\n      \"gross_profit\": 2.301025,\n      \"opex\": 1.121075,\n      \"operating_profit\": 1.17995,\n      \"nonoperating\": -0.02316900000000001,\n      \"pretax_profit\": 1.156781,\n      \"tax\": 0.266366,",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "6442",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/optical-common-window.json",
+        "jsonPath": "/cases/base/proforma_eps",
+        "sourceSha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+        "originalValue": 52.685533081002056,
+        "decimalValue": "52.685533081002056"
+      },
+      "modelLinks": [],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "3661",
+      "direction": "ASIC",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "sourceSha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "jsonPath": "/models/3/official_actuals/2026Q2_EPS",
+      "originalValue": 20.01,
+      "lineStart": 435,
+      "lineEnd": 435,
+      "originalSnippet": "        \"2026Q2_EPS\": 20.01,",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "3661",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+        "jsonPath": "/models/3/eps",
+        "sourceSha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+        "originalValue": 191.36,
+        "decimalValue": "191.36"
+      },
+      "modelLinks": [],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "6781",
+      "direction": "BBU備援電源",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/challengers-frozen-inputs.json",
+      "sourceSha256": "b8a63d6c65a559c76df8813f548abb9b908001e13a6fa48aaa5ecc6914476cf9",
+      "jsonPath": "/companies/6781/official_H1",
+      "originalValue": {
+        "出表日期": "1150916",
+        "年度": "115",
+        "季別": "2",
+        "公司代號": "6781",
+        "公司名稱": "AES-KY",
+        "營業收入": "9337903.00",
+        "營業成本": "5824420.00",
+        "原始認列生物資產及農產品之利益（損失）": "",
+        "生物資產當期公允價值減出售成本之變動利益（損失）": "",
+        "營業毛利（毛損）": "3513483.00",
+        "未實現銷貨（損）益": "",
+        "已實現銷貨（損）益": "",
+        "營業毛利（毛損）淨額": "3513483.00",
+        "營業費用": "1108124.00",
+        "其他收益及費損淨額": "",
+        "營業利益（損失）": "2405359.00",
+        "營業外收入及支出": "136182.00",
+        "稅前淨利（淨損）": "2541541.00",
+        "所得稅費用（利益）": "538667.00",
+        "繼續營業單位本期淨利（淨損）": "2002874.00",
+        "停業單位損益": "",
+        "合併前非屬共同控制股權損益": "",
+        "本期淨利（淨損）": "2002874.00",
+        "其他綜合損益（淨額）": "526396.00",
+        "合併前非屬共同控制股權綜合損益淨額": "",
+        "本期綜合損益總額": "2529270.00",
+        "淨利（淨損）歸屬於母公司業主": "2002864.00",
+        "淨利（淨損）歸屬於共同控制下前手權益": "",
+        "淨利（淨損）歸屬於非控制權益": "10.00",
+        "綜合損益總額歸屬於母公司業主": "2529229.00",
+        "綜合損益總額歸屬於共同控制下前手權益": "",
+        "綜合損益總額歸屬於非控制權益": "41.00",
+        "基本每股盈餘（元）": "23.45"
+      },
+      "lineStart": 347,
+      "lineEnd": 354,
+      "originalSnippet": "      \"official_H1\": {\n        \"出表日期\": \"1150916\",\n        \"年度\": \"115\",\n        \"季別\": \"2\",\n        \"公司代號\": \"6781\",\n        \"公司名稱\": \"AES-KY\",\n        \"營業收入\": \"9337903.00\",\n        \"營業成本\": \"5824420.00\",",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "6781",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/challengers-models.json",
+        "jsonPath": "/companies/6781/base/common_window_EPS",
+        "sourceSha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+        "originalValue": 56.797779735119775,
+        "decimalValue": "56.797779735119775"
+      },
+      "modelLinks": [
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/challengers-models.json",
+          "sourceSha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+          "jsonPath": "/input_hashes/challengers-frozen-inputs.json",
+          "originalValue": "b8a63d6c65a559c76df8813f548abb9b908001e13a6fa48aaa5ecc6914476cf9"
+        }
+      ],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "1560",
+      "direction": "半導體製程耗材",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/challengers-frozen-inputs.json",
+      "sourceSha256": "b8a63d6c65a559c76df8813f548abb9b908001e13a6fa48aaa5ecc6914476cf9",
+      "jsonPath": "/companies/1560/official_H1",
+      "originalValue": {
+        "出表日期": "1150916",
+        "年度": "115",
+        "季別": "2",
+        "公司代號": "1560",
+        "公司名稱": "中砂",
+        "營業收入": "4785896.00",
+        "營業成本": "2985139.00",
+        "原始認列生物資產及農產品之利益（損失）": "",
+        "生物資產當期公允價值減出售成本之變動利益（損失）": "",
+        "營業毛利（毛損）": "1800757.00",
+        "未實現銷貨（損）益": "",
+        "已實現銷貨（損）益": "",
+        "營業毛利（毛損）淨額": "1800757.00",
+        "營業費用": "752660.00",
+        "其他收益及費損淨額": "",
+        "營業利益（損失）": "1048097.00",
+        "營業外收入及支出": "148234.00",
+        "稅前淨利（淨損）": "1196331.00",
+        "所得稅費用（利益）": "218421.00",
+        "繼續營業單位本期淨利（淨損）": "977910.00",
+        "停業單位損益": "",
+        "合併前非屬共同控制股權損益": "",
+        "本期淨利（淨損）": "977910.00",
+        "其他綜合損益（淨額）": "-50699.00",
+        "合併前非屬共同控制股權綜合損益淨額": "",
+        "本期綜合損益總額": "927211.00",
+        "淨利（淨損）歸屬於母公司業主": "959735.00",
+        "淨利（淨損）歸屬於共同控制下前手權益": "",
+        "淨利（淨損）歸屬於非控制權益": "18175.00",
+        "綜合損益總額歸屬於母公司業主": "922085.00",
+        "綜合損益總額歸屬於共同控制下前手權益": "",
+        "綜合損益總額歸屬於非控制權益": "5126.00",
+        "基本每股盈餘（元）": "6.44"
+      },
+      "lineStart": 553,
+      "lineEnd": 560,
+      "originalSnippet": "      \"official_H1\": {\n        \"出表日期\": \"1150916\",\n        \"年度\": \"115\",\n        \"季別\": \"2\",\n        \"公司代號\": \"1560\",\n        \"公司名稱\": \"中砂\",\n        \"營業收入\": \"4785896.00\",\n        \"營業成本\": \"2985139.00\",",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "1560",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/challengers-models.json",
+        "jsonPath": "/companies/1560/base/common_window_EPS",
+        "sourceSha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+        "originalValue": 17.933660989440003,
+        "decimalValue": "17.933660989440003"
+      },
+      "modelLinks": [
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/challengers-models.json",
+          "sourceSha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+          "jsonPath": "/input_hashes/challengers-frozen-inputs.json",
+          "originalValue": "b8a63d6c65a559c76df8813f548abb9b908001e13a6fa48aaa5ecc6914476cf9"
+        }
+      ],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "2330",
+      "direction": "先進封裝",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "sourceSha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "jsonPath": "/models/6/official_actuals/2026Q2_EPS",
+      "originalValue": 27.25,
+      "lineStart": 832,
+      "lineEnd": 832,
+      "originalSnippet": "        \"2026Q2_EPS\": 27.25,",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "2330",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+        "jsonPath": "/models/6/eps",
+        "sourceSha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+        "originalValue": 111.13,
+        "decimalValue": "111.13"
+      },
+      "modelLinks": [],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "3037",
+      "direction": "ABF載板",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "sourceSha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "jsonPath": "/models/7/official_actuals/2026Q2_EPS",
+      "originalValue": 8.45,
+      "lineStart": 941,
+      "lineEnd": 941,
+      "originalSnippet": "        \"2026Q2_EPS\": 8.45,",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "3037",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+        "jsonPath": "/models/7/eps",
+        "sourceSha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+        "originalValue": 22.01,
+        "decimalValue": "22.01"
+      },
+      "modelLinks": [],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "1519",
+      "direction": "重電／電網",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "sourceSha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "jsonPath": "/models/8/official_actuals/2026Q2_EPS",
+      "originalValue": 3.23,
+      "lineStart": 1091,
+      "lineEnd": 1091,
+      "originalSnippet": "        \"2026Q2_EPS\": 3.23,",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "1519",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+        "jsonPath": "/models/8/eps",
+        "sourceSha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+        "originalValue": 14.27,
+        "decimalValue": "14.27"
+      },
+      "modelLinks": [],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "2404",
+      "direction": "先進製程廠務",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r80-hantang-model.json",
+      "sourceSha256": "ebd41060a8b3dfab93fc6704779842fb0296b66bc74a14a294a8e651d61379aa",
+      "jsonPath": "/base_assumptions/1/what_it_is",
+      "originalValue": "2026H1 實績營益率。",
+      "lineStart": 110,
+      "lineEnd": 110,
+      "originalSnippet": "   \"what_it_is\": \"2026H1 實績營益率。\",",
+      "periodLabels": [
+        "2026H1"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "2404",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/latest-comparison.json",
+        "jsonPath": "/comparable_models/6/forward_eps",
+        "sourceSha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331",
+        "originalValue": 62.30909451474612,
+        "decimalValue": "62.30909451474612"
+      },
+      "modelLinks": [
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r80-hantang-model.json",
+          "sourceSha256": "ebd41060a8b3dfab93fc6704779842fb0296b66bc74a14a294a8e651d61379aa",
+          "jsonPath": "/EPS/base_unrounded",
+          "originalValue": "62.30909451474612358826921809"
+        }
+      ],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "2327",
+      "direction": "被動元件",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json",
+      "sourceSha256": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099",
+      "jsonPath": "/models/0/actuals/H1_2026",
+      "originalValue": {
+        "revenue_twd": 82621975000,
+        "operating_profit_twd": 21361624000,
+        "pretax_twd": 22547105000.0,
+        "tax_twd": 5053224000.0,
+        "net_income_total_twd": 17493881000.0,
+        "minority_twd": 74742000.0,
+        "net_income_attributable_twd": 17419139000.0,
+        "eps_basic": 8.48,
+        "note": "三條淨利列分開：本期淨利(合計) 17,493.881M／歸屬母公司 17,419.139M／少數股權 74.742M"
+      },
+      "lineStart": 24,
+      "lineEnd": 31,
+      "originalSnippet": "        \"H1_2026\": {\n          \"revenue_twd\": 82621975000,\n          \"operating_profit_twd\": 21361624000,\n          \"pretax_twd\": 22547105000.0,\n          \"tax_twd\": 5053224000.0,\n          \"net_income_total_twd\": 17493881000.0,\n          \"minority_twd\": 74742000.0,\n          \"net_income_attributable_twd\": 17419139000.0,",
+      "periodLabels": [
+        "2026H1"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "2327",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json",
+        "jsonPath": "/companies/0/cases/base/forward_eps",
+        "sourceSha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+        "originalValue": 18.480267295653555,
+        "decimalValue": "18.480267295653555"
+      },
+      "modelLinks": [
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json",
+          "sourceSha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+          "jsonPath": "/source_pins/0/sha256",
+          "originalValue": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099"
+        },
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json",
+          "sourceSha256": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099",
+          "jsonPath": "/models/0/scenarios/4/eps_unrounded",
+          "originalValue": 18.480267295653555
+        }
+      ],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "6446",
+      "direction": "藥品／CDMO",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/pec-common-window.json",
+      "sourceSha256": "bc73acc0823f6f33bfd39d7a79bf4cf1484955a691a17bb2c63434b38245cd40",
+      "jsonPath": "/assumptions/base_operating_margin",
+      "originalValue": "2026 H1 actual 43.772010%",
+      "lineStart": 23,
+      "lineEnd": 23,
+      "originalSnippet": "    \"base_operating_margin\": \"2026 H1 actual 43.772010%\",",
+      "periodLabels": [
+        "2026H1"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "6446",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/pec-common-window.json",
+        "jsonPath": "/results/base/forward_eps",
+        "sourceSha256": "bc73acc0823f6f33bfd39d7a79bf4cf1484955a691a17bb2c63434b38245cd40",
+        "originalValue": 28.59592811379899,
+        "decimalValue": "28.59592811379899"
+      },
+      "modelLinks": [],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "3029",
+      "direction": "資訊服務",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json",
+      "sourceSha256": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099",
+      "jsonPath": "/models/1/actuals/H1_2026",
+      "originalValue": {
+        "revenue_twd": 14119278000,
+        "gross_profit_twd": 1741847000,
+        "opex_twd": 849091000,
+        "operating_profit_twd": 892756000,
+        "net_income_total_twd": 765000000.0,
+        "net_income_attributable_twd": 604049000,
+        "eps_basic": 3.63,
+        "note": "歸母604,049仟元，直接取官方H1財報；與合併淨利分開。"
+      },
+      "lineStart": 282,
+      "lineEnd": 289,
+      "originalSnippet": "        \"H1_2026\": {\n          \"revenue_twd\": 14119278000,\n          \"gross_profit_twd\": 1741847000,\n          \"opex_twd\": 849091000,\n          \"operating_profit_twd\": 892756000,\n          \"net_income_total_twd\": 765000000.0,\n          \"net_income_attributable_twd\": 604049000,\n          \"eps_basic\": 3.63,",
+      "periodLabels": [
+        "2026H1"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "3029",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json",
+        "jsonPath": "/companies/1/cases/base/forward_eps",
+        "sourceSha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+        "originalValue": 7.352766487278464,
+        "decimalValue": "7.352766487278464"
+      },
+      "modelLinks": [
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json",
+          "sourceSha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+          "jsonPath": "/source_pins/0/sha256",
+          "originalValue": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099"
+        },
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json",
+          "sourceSha256": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099",
+          "jsonPath": "/models/1/scenarios/3/eps_unrounded",
+          "originalValue": 7.352766487278464
+        }
+      ],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "6782",
+      "direction": "醫材／隱形眼鏡",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r73-visco-bridge.json",
+      "sourceSha256": "2f91ba3a44e26e48bd6b11763903f146730ad8b96f89148023d0e9c134625a0f",
+      "jsonPath": "/official_actuals/q2_2026_eps_ntd",
+      "originalValue": 4.63,
+      "lineStart": 30,
+      "lineEnd": 30,
+      "originalSnippet": "    \"q2_2026_eps_ntd\": 4.63,",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "6782",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r115-visco-policy-audit/verified-inputs.json",
+        "jsonPath": "/conditional_four_quarter_eps",
+        "sourceSha256": "aba48e92e45ac1c7f6cd860617bb96e621a83784d6fc229105d1886b201629b7",
+        "originalValue": 20.984739084132055,
+        "decimalValue": "20.984739084132055"
+      },
+      "modelLinks": [
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r115-visco-policy-audit/verified-inputs.json",
+          "sourceSha256": "aba48e92e45ac1c7f6cd860617bb96e621a83784d6fc229105d1886b201629b7",
+          "jsonPath": "/source_sha256",
+          "originalValue": "2f91ba3a44e26e48bd6b11763903f146730ad8b96f89148023d0e9c134625a0f"
+        },
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r73-visco-bridge.json",
+          "sourceSha256": "2f91ba3a44e26e48bd6b11763903f146730ad8b96f89148023d0e9c134625a0f",
+          "jsonPath": "/same_window_comparison/1/same_window_eps",
+          "originalValue": 20.984739084132055
+        }
+      ],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    },
+    {
+      "code": "1303",
+      "direction": "塑化",
+      "field": "valuation.eps.periodEnd",
+      "decisionValue": "2026-06-30",
+      "sourceFile": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r92-nanya-forward/historical-bridge.json",
+      "sourceSha256": "daeccacd2a95bae1942ec601a911c84b5d18a369970debdbe1f9d9fa4c3d422f",
+      "jsonPath": "/actuals/2026Q2",
+      "originalValue": {
+        "revenue": 83646883,
+        "operating_profit": 11357281,
+        "equity_method_income": 19088131,
+        "nonoperating_income": 19406602,
+        "pretax": 30763883,
+        "tax": 3213702,
+        "net_income": 27550181,
+        "parent_net": 26753199,
+        "noncontrolling": 796982,
+        "eps": 3.37,
+        "other_nonoperating_ex_equity": 318471,
+        "eps_unrounded": 3.3733198147682546,
+        "operating_margin": 0.13577649988464005,
+        "reported_effective_tax_rate": 0.10446347101242064,
+        "tax_over_pretax_ex_equity_proxy": 0.27524582570784306
+      },
+      "lineStart": 29,
+      "lineEnd": 36,
+      "originalSnippet": "    \"2026Q2\": {\n      \"revenue\": 83646883,\n      \"operating_profit\": 11357281,\n      \"equity_method_income\": 19088131,\n      \"nonoperating_income\": 19406602,\n      \"pretax\": 30763883,\n      \"tax\": 3213702,\n      \"net_income\": 27550181,",
+      "periodLabels": [
+        "2026Q2"
+      ],
+      "periodEnd": "2026-06-30",
+      "periodEndDisplay": "2026-06-30(Tue)",
+      "modelValueProvenance": {
+        "code": "1303",
+        "field": "valuation.eps.value",
+        "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/proposal.json",
+        "jsonPath": "/scenarios/2/eps",
+        "sourceSha256": "87aaf7d9b4a6987d1b321637455157b8e4228018013e7f09263b50d916ec4194",
+        "originalValue": 16.01717628088236,
+        "decimalValue": "16.01717628088236"
+      },
+      "modelLinks": [
+        {
+          "sourceFile": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/proposal.json",
+          "sourceSha256": "87aaf7d9b4a6987d1b321637455157b8e4228018013e7f09263b50d916ec4194",
+          "jsonPath": "/sources/2/sha256",
+          "originalValue": "daeccacd2a95bae1942ec601a911c84b5d18a369970debdbe1f9d9fa4c3d422f"
+        }
+      ],
+      "reason": "原模型已公告財報實績期別；預測窗口終點與月營收日期不作財報期別。"
+    }
+  ],
+  "unchanged": [
+    {
+      "code": "2883",
+      "field": "valuation.bvps.periodEnd",
+      "periodEnd": "2026-06-30",
+      "reason": "基底判斷包已填；原件 comparison.json /balance_period 明示 2026Q2"
+    },
+    {
+      "code": "2883",
+      "field": "valuation.pb.peerBvps.periodEnd",
+      "periodEnd": "2026-06-30",
+      "reason": "基底判斷包已填；原件 comparison.json /balance_period 明示 2026Q2"
+    },
+    {
+      "code": "3491",
+      "reason": "method: none，不需要 periodEnd"
+    }
+  ]
+}

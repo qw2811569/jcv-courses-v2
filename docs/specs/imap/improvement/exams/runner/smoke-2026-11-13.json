@@ -1,0 +1,74 @@
+{
+  "schema": "exam-start-smoke/v1",
+  "exam": "jc16-env-allowlist",
+  "arm": "h0",
+  "startedAt": "2026-11-13T07:29:08.234063+00:00",
+  "purpose": "只確認開始作答與 diff 統計；不計分、不參賽、不推論模型表現",
+  "timeoutSeconds": 3600,
+  "scored": false,
+  "examModelRuns": 1,
+  "acceptanceSha256": "52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73",
+  "startCommit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+  "startTree": "36dd7e23789d11eb9239cd0c33981b6bfec3f355",
+  "briefSha256": "cb255d0280f632b26f45b80e2ac1624ab783336928040431bfdc15368e0ec80b",
+  "codexExitCode": -9,
+  "timedOut": false,
+  "startedAnswer": true,
+  "diffStats": {
+    "filesChanged": 5,
+    "addedLines": 108,
+    "deletedLines": 31,
+    "files": [
+      {
+        "path": "scripts/imap/e2e/README.md",
+        "status": "modified",
+        "addedLines": 15,
+        "deletedLines": 0
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+        "status": "modified",
+        "addedLines": 4,
+        "deletedLines": 1
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.test.mjs",
+        "status": "modified",
+        "addedLines": 58,
+        "deletedLines": 10
+      },
+      {
+        "path": "scripts/imap/e2e/reuse.test.mjs",
+        "status": "modified",
+        "addedLines": 9,
+        "deletedLines": 20
+      },
+      {
+        "path": "scripts/imap/e2e/test-support/reuse-evidence.mjs",
+        "status": "added",
+        "addedLines": 22,
+        "deletedLines": 0
+      }
+    ],
+    "method": "起點匯出副本與作答後 bytes 比對；文字行數使用 difflib.SequenceMatcher；排除 node_modules、.tmp、.git 及環境檔"
+  },
+  "toolInventorySessions": 1,
+  "matchesAcceptedCatalog": true,
+  "acceptanceUnchanged": true,
+  "finishedAt": "2026-11-13T07:34:48.893131+00:00",
+  "temporaryArenaRemoved": true,
+  "operatorStop": {
+    "at": "2026-11-13T07:34:36.795668+00:00",
+    "reason": "已觀察到受測 AI 開始改檔，冒煙目標達成；主動結束以免繼續完整作答，不計分",
+    "observedFiles": [
+      "scripts/imap/e2e/fingerprint-trace.test.mjs",
+      "scripts/imap/e2e/fingerprint.test.mjs",
+      "scripts/imap/e2e/reuse.test.mjs",
+      "scripts/imap/e2e/README.md"
+    ]
+  },
+  "completion": "operator-stopped-after-edits",
+  "modelCompleted": false,
+  "invocationError": "觀察到改檔後由操作者 SIGKILL（−9）停止；model-execute.json 隨暫存考場刪除，關鍵退出狀態與 diff 統計保存在本收據。",
+  "status": "STARTED_ANSWER_CONFIRMED"
+}

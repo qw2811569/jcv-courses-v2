@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "all_lanes_byte_equal": true,
+  "lanes": [
+    {
+      "lane": "A",
+      "mode": "long path (/code/artifact/<uuid>, no path arg)",
+      "executed": true,
+      "served_version": "1789935762-e749",
+      "file_kept": true,
+      "file": "readback-laneA-long-url.html",
+      "sha256": "22e6a1b5ea06a2d596cab44e44a83361210d5f92f44d603422613103d29c1897",
+      "bytes": 2540168,
+      "core_bytes": 2539798,
+      "core_sha256": "498ba7068d8951aec853d439cb3f9c89397d7f1dc15f7819705cd092b3f29794",
+      "core_equals_source": true
+    },
+    {
+      "lane": "B",
+      "mode": "short path (/artifact/<code>) + path=index.html",
+      "executed": true,
+      "served_version": "1789935762-e749",
+      "file_kept": true,
+      "file": "readback-laneB-short-url-path.html",
+      "sha256": "22e6a1b5ea06a2d596cab44e44a83361210d5f92f44d603422613103d29c1897",
+      "bytes": 2540168,
+      "core_bytes": 2539798,
+      "core_sha256": "498ba7068d8951aec853d439cb3f9c89397d7f1dc15f7819705cd092b3f29794",
+      "core_equals_source": true
+    }
+  ],
+  "source": {
+    "path": "奎叔完整備課-2026-09-15.html",
+    "sha256": "498ba7068d8951aec853d439cb3f9c89397d7f1dc15f7819705cd092b3f29794",
+    "bytes": 2539798
+  },
+  "claim": "two independent retained Artifact entry-point readbacks have identical wrapped bytes and identical dewrapped core"
+}

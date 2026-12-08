@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "id": "E01",
+      "direct_formula_matches_chain": true,
+      "date_order_valid": true,
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E02",
+      "direct_formula_matches_chain": true,
+      "date_order_valid": true,
+      "same_symbol_events": [
+        "E04"
+      ],
+      "overlapping_same_symbol_events": [
+        "E04"
+      ]
+    },
+    {
+      "id": "E03",
+      "direct_formula_matches_chain": true,
+      "date_order_valid": true,
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E04",
+      "direct_formula_matches_chain": true,
+      "date_order_valid": true,
+      "same_symbol_events": [
+        "E02"
+      ],
+      "overlapping_same_symbol_events": [
+        "E02"
+      ]
+    },
+    {
+      "id": "E05",
+      "direct_formula_matches_chain": true,
+      "date_order_valid": true,
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E06",
+      "direct_formula_matches_chain": true,
+      "date_order_valid": true,
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E07",
+      "direct_formula_matches_chain": true,
+      "date_order_valid": true,
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E08",
+      "direct_formula_matches_chain": true,
+      "date_order_valid": true,
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    }
+  ],
+  "all_eight_complete": true,
+  "each_factor_n": 2,
+  "scope": "Arithmetic, date order and same-stock overlaps; not verification of event causality or representativeness"
+}

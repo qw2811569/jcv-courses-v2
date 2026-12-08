@@ -1,0 +1,24 @@
+{
+  "verifiedAt": "2026-10-08T08:25:07.773272+00:00",
+  "sourceManifest": "verify-retired-manifest-final.log",
+  "sourceManifestExit": 0,
+  "manifestMutationTests": {
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "log": "verify-retired-manifest-tests.log"
+  },
+  "fullLocalStatic": {
+    "exit": 0,
+    "log": "p5-local-static.log",
+    "lintErrors": 0,
+    "lintWarnings": 144,
+    "boundary": "Run started before incoming legacy files were staged. After final commit, affected file-inventory gates were rerun: doc-freshness, content-boundary, doc-link-targets, owner-decision-refs, dead-invocations; parseable and append-only gates also passed. This is accumulated local evidence, not a second frozen full CI run."
+  },
+  "postCommitGateExit": 0,
+  "preCommitExit": 0,
+  "prScopeExit": 0,
+  "gitBlobReceipt": "p5-copy-receipt.json",
+  "independentReview": "PENDING_CLAUDE",
+  "remoteCI": "NOT_RUN_SKIP_CI_PRODUCTION_RUNNER_BOUNDARY"
+}

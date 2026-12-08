@@ -1,0 +1,2007 @@
+{
+  "schema": "p4.rs24-fg-input-inventory/v1",
+  "asOfDate": "2026-11-14",
+  "sourceHead": "352d9db556f7687b9c7f2de0a06bc431b985f7aa",
+  "repository": "qw2811569/jcv-courses",
+  "summary": {
+    "formalF": 0,
+    "formalG": 0,
+    "formalUnion": 0,
+    "diagnosticGroups": 6,
+    "unusableGroups": 0,
+    "countUnit": "六組候選檔案組，含一組 runtime 真 full 歷史輸入；不是獨立樣本或預測數。formalF/G 指今日正式核對，不是已取得真實輸入的件數。",
+    "ownerActionRequired": false,
+    "missing": [
+      "G 必要來源逐件 sources[].validUntil 未保留；只核對父層有效期與新季報旗標。",
+      "沒有今日 full／forecast 或本票 F 獨立重算結果。"
+    ],
+    "realFullInputF": 1,
+    "realFullInputG": 0,
+    "realFullInputUnion": 1,
+    "rs24InputHandoffPrerequisiteSatisfied": true
+  },
+  "scope": {
+    "candidateRoots": [
+      "lecture/新手投資講座/industry-map/research/",
+      "lecture/新手投資講座/industry-map/archive/legacy-929/",
+      "lecture/新手投資講座/industry-map/test/fixtures/",
+      "lecture/新手投資講座/industry-map/pipeline/"
+    ],
+    "trackedPathsInRoots": 1593,
+    "method": "git ls-files -z；候選與引用均比對 HEAD bytes 並用 sha256sum 實算；不以工作目錄未提交資料充數。",
+    "committedRuntimeOutputPathMatches": [],
+    "historicalInputsNameMatches": [
+      "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/3491/inputs.json",
+      "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/inputs.json",
+      "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/3491/inputs.json",
+      "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/inputs.json"
+    ],
+    "exclusions": [
+      "其餘 archive 原始內容不逐檔重新研究；挑四份既有模型與其獨立收據作一組。",
+      "charts-cases.json／import-plan-cases.json／packet-cases.json 不提供 F／G 原始觀測。",
+      "原五組只讀已提交內容；追加 runtime 見 runtimeCustody。全程不讀憑證或 .env，不推論未查位置沒有 full 快照。"
+    ],
+    "limitations": [
+      "sourceHead 是本票盤點截點，不代表未來分支狀態。",
+      "檔案 lastChangeCommit 只證明保管；未取得 producer commit／run 的項目明列 unknown。",
+      "批准 hash 與 metadata 核對不代替完整 approval gate 或原生帳本核對。"
+    ],
+    "appendixAuthorization": "Assistant 同票追加開發機 runtime 唯讀定位；不需要 JC-44 原生結果，找到最小一組真 full 即停。"
+  },
+  "candidates": [
+    {
+      "id": "C1",
+      "title": "已採用 judgment c 與 a／b／legacy 祖先鏈",
+      "identity": {
+        "kind": "judgment-only",
+        "fullPreviewStatus": "unknown; 無完整 snapshot 身分證據",
+        "historicalEvidence": true
+      },
+      "files": [
+        {
+          "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-08-legacy929.json",
+          "sha256": "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c",
+          "role": "judgment"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-a.json",
+          "sha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc",
+          "role": "judgment"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-b.json",
+          "sha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7",
+          "role": "judgment"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+          "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+          "role": "judgment"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+          "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5",
+          "role": "rubric"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+          "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+          "role": "rubric"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/research/decisions/owner-rulings.jsonl",
+          "sha256": "78ac13e0a1a18ca0b9c3106745252b36f605a69c31f99858a4ae098a40901314",
+          "role": "owner ruling locator; no owner words copied"
+        }
+      ],
+      "producer": {
+        "commit": "unknown",
+        "runReceipt": "unknown",
+        "custodyCommit": "21e3411894ea8f9cbc36480c47222a9f1027a2b4",
+        "note": "lastChangeCommit 是保管／改檔紀錄，不能代替 producer run。"
+      },
+      "approvalChain": [
+        {
+          "approval": {
+            "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a-dates-v2.json",
+            "sha256": "f17a409aad1cd2076594c61a0acc912ccdf7c0a8c940c42cccc6e3a0a0bfae14",
+            "role": "active adopted approval"
+          },
+          "bundleSha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc",
+          "rubricSha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5",
+          "status": "adopted",
+          "scope": [
+            "directions[code=3231].headlineTemplate",
+            "directions[code=3661].headlineTemplate",
+            "directions[code=2330].headlineTemplate",
+            "directions[code=2404].headlineTemplate",
+            "directions[code=2327].headlineTemplate",
+            "directions[code=3029].headlineTemplate",
+            "directions[code=1560].headlineTemplate",
+            "directions[code=3037].headlineTemplate",
+            "directions[code=1519].headlineTemplate",
+            "directions[code=6446].headlineTemplate",
+            "directions[code=6782].headlineTemplate",
+            "directions[code=3491].headlineTemplate"
+          ],
+          "ownerRulings": [
+            {
+              "id": "IMAP-R006",
+              "scope": "four-special-valuations"
+            }
+          ],
+          "validFrom": "2026-10-08",
+          "validUntil": "2026-12-31",
+          "decidedAt": "2026-10-09",
+          "references": [
+            {
+              "path": "docs/specs/imap/reviews/2026-10-09-p2-claude-review.md",
+              "sha256": "da352dd1d736a20f7232eea27d4846a009c694753059db320b4fb3bd2179ed31",
+              "role": "reviews"
+            },
+            {
+              "path": "lecture/新手投資講座/industry-map/research/reviews/2026-10-09-headlines-codex-review.md",
+              "sha256": "778da2092ee2fc79ef6503b17f72f7eb652d45866232f3c65cc655a2300823b8",
+              "role": "reviews"
+            },
+            {
+              "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-headlines.json",
+              "sha256": "ffec54bee5e2d8e5f13d9ec649b5ccebd5bda4684d7b25a8af8c96beecdc8ed0",
+              "role": "proposals"
+            },
+            {
+              "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a.json",
+              "sha256": "3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae",
+              "role": "superseded approval"
+            }
+          ],
+          "referenceHashes": "PASS",
+          "validationLimit": "只驗 bytes、引用與紀錄欄位；未執行 approval gate 或重作簽核。"
+        },
+        {
+          "approval": {
+            "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b-dates-v2.json",
+            "sha256": "459eed2a941c0fc6bc0782a36053fba4ce932baaa67c71ebca5f94b4d922ee48",
+            "role": "active adopted approval"
+          },
+          "bundleSha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7",
+          "rubricSha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5",
+          "status": "adopted",
+          "scope": [
+            "directions[code=3231].valuation.eps.periodEnd",
+            "directions[code=2345].valuation.eps.periodEnd",
+            "directions[code=3017].valuation.eps.periodEnd",
+            "directions[code=2344].valuation.eps.periodEnd",
+            "directions[code=6213].valuation.eps.periodEnd",
+            "directions[code=6442].valuation.eps.periodEnd",
+            "directions[code=3661].valuation.eps.periodEnd",
+            "directions[code=6781].valuation.eps.periodEnd",
+            "directions[code=1560].valuation.eps.periodEnd",
+            "directions[code=2330].valuation.eps.periodEnd",
+            "directions[code=3037].valuation.eps.periodEnd",
+            "directions[code=1519].valuation.eps.periodEnd",
+            "directions[code=2404].valuation.eps.periodEnd",
+            "directions[code=2327].valuation.eps.periodEnd",
+            "directions[code=6446].valuation.eps.periodEnd",
+            "directions[code=3029].valuation.eps.periodEnd",
+            "directions[code=6782].valuation.eps.periodEnd",
+            "directions[code=1303].valuation.eps.periodEnd"
+          ],
+          "ownerRulings": [
+            {
+              "id": "IMAP-R006",
+              "scope": "four-special-valuations"
+            }
+          ],
+          "validFrom": "2026-10-08",
+          "validUntil": "2026-12-31",
+          "decidedAt": "2026-10-09",
+          "references": [
+            {
+              "path": "docs/specs/imap/reviews/2026-10-09-periodend-claude-review.md",
+              "sha256": "062e8df34dea339dec748d38077db9c15e7a76866f0a76564ac40768b30055cc",
+              "role": "reviews"
+            },
+            {
+              "path": "docs/specs/imap/reviews/2026-10-09-periodend-claude-review.md",
+              "sha256": "062e8df34dea339dec748d38077db9c15e7a76866f0a76564ac40768b30055cc",
+              "role": "reviews"
+            },
+            {
+              "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-periodend-adopted.json",
+              "sha256": "510f2ebeff5626c28b62a4e1d11c67e864b5f06133e9f5a07714a08c4217d064",
+              "role": "proposals"
+            },
+            {
+              "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b.json",
+              "sha256": "23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0",
+              "role": "superseded approval"
+            }
+          ],
+          "referenceHashes": "PASS",
+          "validationLimit": "只驗 bytes、引用與紀錄欄位；未執行 approval gate 或重作簽核。"
+        },
+        {
+          "approval": {
+            "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-c.json",
+            "sha256": "b89442c2977be7c97a4cf750352337fad73b12ca637b1e9d05c7fabd2fa35837",
+            "role": "active adopted approval"
+          },
+          "bundleSha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+          "rubricSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+          "status": "adopted",
+          "scope": [
+            "rubricVersion"
+          ],
+          "ownerRulings": [
+            {
+              "id": "IMAP-R011",
+              "scope": "rubricVersion"
+            }
+          ],
+          "validFrom": "2026-10-08",
+          "validUntil": "2026-12-31",
+          "decidedAt": "2026-10-09",
+          "references": [
+            {
+              "path": "lecture/新手投資講座/industry-map/research/reviews/2026-10-09-rubric-v2-codex-review-r2.md",
+              "sha256": "70e09937c5a16f8b5b33dd049af548b1ffec95b9f694a868a2e86579ff16153f",
+              "role": "reviews"
+            },
+            {
+              "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-negval-adopted.json",
+              "sha256": "fe5fb02e57110c0395181c8b69c5e10d928e584347197831dc04300efc679b4a",
+              "role": "proposals"
+            }
+          ],
+          "referenceHashes": "PASS",
+          "validationLimit": "只驗 bytes、引用與紀錄欄位；未執行 approval gate 或重作簽核。"
+        }
+      ],
+      "verdict": {
+        "F": "只能 diagnostic",
+        "G": "只能 diagnostic",
+        "formalF": false,
+        "formalG": false,
+        "diagnosticUse": "可唯讀核對已採用欄位、祖先／批准引用 hash 與 validUntil；完整 F／G 結果未證。"
+      },
+      "missing": [
+        "最新 c 缺配對 full inputs.json／assembled.json；祖先 b 的已保管真 full 見 C6，不補猜成 c 的輸出。",
+        "F 缺同日 market.close（含 PB peer）與 frozen 精確分數、thresholds、rankingSensitivity。",
+        "G 缺相同 evaluationDate／filings.periodEnd 與 assembled.expiry 對應；舊 fixture 不可補成今日資料。",
+        "legacy929 祖先沒有自己的 imap.approval/v1；a／b 的 mechanical-migration review 不等於補發 legacy 批准。",
+        "P4 原生帳本核對結果尚未取得；它不是本次 RS-24 真實輸入交接的必要條件。"
+      ],
+      "availableFields": {
+        "validUntilValues": [
+          "2026-11-14",
+          "2026-12-31"
+        ],
+        "epsPeriodEndValues": [
+          "2026-06-30"
+        ],
+        "ownerRulingMetadata": [
+          {
+            "id": "IMAP-R006",
+            "status": "current",
+            "owner_words_verbatim": true,
+            "evidencePresent": true
+          },
+          {
+            "id": "IMAP-R011",
+            "status": "current",
+            "owner_words_verbatim": true,
+            "evidencePresent": true
+          }
+        ],
+        "rootBasedOn": {
+          "path": "lecture/新手投資講座/industry-map/test/fixtures/legacy-929-assembled-input.json",
+          "sha256": "9bd643e023503f021b927fbdde22b43f59ca1c133c34ebb0cb401b8e5a5a2889",
+          "role": "legacy migration fixture"
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "title": "legacy-929 估值模型與舊市場獨立重算收據",
+      "identity": {
+        "kind": "歷史 archive",
+        "fullPreviewStatus": "非今日 full／preview"
+      },
+      "files": [
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/asic-valuation-inputs.json",
+          "sha256": "4d8a95e70eadc1b0a155f4fb2f3955b918cbfd2cc6e2bef49f6db13080254d0f",
+          "role": "historical valuation input"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/cooling-ccl-valuation-inputs.json",
+          "sha256": "ec6f2fe535c464f33d29bdaa7882d3bede4ee3a1dd9edd26133b7f52bb7d1944",
+          "role": "historical valuation input"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/independent-challenger-inputs.json",
+          "sha256": "8995b2210eb85eff650befcd2ac3d1ed07ac1acba4d6421e34a9bc88d4fa722c",
+          "role": "historical valuation input"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/new-sector-inputs.json",
+          "sha256": "fc20e32a80e41da0f28ca357225d85ebad4c6c2e1464c246963dbad402f32641",
+          "role": "historical valuation input"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/independent-formula-receipt.json",
+          "sha256": "b9e61494d863146e9d4bbd23c6efb4656406cac330c17c4ccceddb0ee722f6d7",
+          "role": "existing independent receipt"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/verify-market.py",
+          "sha256": "fe63fefbaba040227e79597c2f4482506fc91efa3257de50696aefbaeda04c99",
+          "role": "independent verifier"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/build-market.py",
+          "sha256": "600491628cb14725baa101ffaaae8caea4e53b147eb66d846dd48d1cbd88ffc3",
+          "role": "historical producer source"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/derived/manifest.json",
+          "sha256": "420c963c32bbc47c88d6f18ea71e0841a9ae2badac33d6a7db93e55d00750131",
+          "role": "historical derived manifest"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/3491/inputs.json",
+          "sha256": "2ca6382bee3fea1fc0c6376ce61b000d72aea28b35d801515c4d14e302c4c6bd",
+          "role": "historical operating inputs; not full snapshot"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/inputs.json",
+          "sha256": "ba056d658099bff8f0ec1be0e62867c1c46a54e5df767ee4a7cad83972c6d7f0",
+          "role": "historical operating inputs; not full snapshot"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/3491/inputs.json",
+          "sha256": "2ca6382bee3fea1fc0c6376ce61b000d72aea28b35d801515c4d14e302c4c6bd",
+          "role": "historical operating inputs; not full snapshot"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/inputs.json",
+          "sha256": "ba056d658099bff8f0ec1be0e62867c1c46a54e5df767ee4a7cad83972c6d7f0",
+          "role": "historical operating inputs; not full snapshot"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/coverage-approval.json",
+          "sha256": "5f4e13a4e366662dfc54d8385278582666abe72a3587976f61a7a26c394d4182",
+          "role": "historical operating comparison approval"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/coverage-approval.json",
+          "sha256": "5f4e13a4e366662dfc54d8385278582666abe72a3587976f61a7a26c394d4182",
+          "role": "historical operating comparison approval"
+        }
+      ],
+      "producer": {
+        "commit": "unknown",
+        "runReceipt": {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/independent-formula-receipt.json",
+          "sha256": "b9e61494d863146e9d4bbd23c6efb4656406cac330c17c4ccceddb0ee722f6d7",
+          "role": "verifier receipt, not producer run"
+        },
+        "producerSource": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/build-market.py",
+        "custodyCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+      },
+      "approvalChain": {
+        "status": "unknown for modern F/G adoption",
+        "note": "封存研究與方法 review 不等同現行 judgment＋rubric 的完整批准；不複製研究內容。",
+        "operatingInputsScope": "APPROVED_FOR_OBSERVER_OPERATING_COMPARISON; historical financial bridge only; no score or future EPS changes"
+      },
+      "verdict": {
+        "F": "只能 diagnostic",
+        "G": "只能 diagnostic",
+        "formalF": false,
+        "formalG": false,
+        "diagnosticUse": "可追舊估值來源；既有收據驗舊市場公式，不能證明四份估值模型、現行門檻或 G 已通過。"
+      },
+      "missing": [
+        "歷史資料，不是今日 full 或 forecast。",
+        "四份估值模型不在該 formula receipt 的 source_hashes，不能宣稱已由它重算。",
+        "缺現行 F／G 的批准 judgment＋rubric、同日完整 inputs／assembled、來源有效期及 evaluationDate／filings 對應。",
+        "r94 inputs.json 是歷史營運橋，不是 calculations/<releaseId>/inputs.json；coverage approval 只准歷史比較，不准改分數或 future EPS。"
+      ],
+      "existingReceipt": {
+        "status": "PASS",
+        "scope": "full-formula-recomputation",
+        "checksReported": 144122,
+        "failuresReported": 0,
+        "formula": "Decimal (end - start) * 100 / start; no import from producer",
+        "economic_assumptions_verified": false,
+        "sourceHashCount": 144,
+        "sourceHashesCheckedNow": 144,
+        "mismatches": [],
+        "verifierHashMatchedNow": true,
+        "recomputedNow": false,
+        "coverage": "舊 market 的報酬、相對基準、財務衍生欄位、分組統計與 research queue；非 IMAP F 門檻／G 有效期。"
+      }
+    },
+    {
+      "id": "C3",
+      "title": "9/18 observer 評分 fixture",
+      "identity": {
+        "kind": "fixture",
+        "fullPreviewStatus": "非 full／preview；內嵌 APPROVED_FOR_OBSERVER 不是現行批准"
+      },
+      "files": [
+        {
+          "path": "lecture/新手投資講座/industry-map/test/fixtures/legacy-929-assembled-input.json",
+          "sha256": "9bd643e023503f021b927fbdde22b43f59ca1c133c34ebb0cb401b8e5a5a2889",
+          "role": "observer fixture"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/test/fixtures/legacy-929-prices-0918.json",
+          "sha256": "3e1d0fded8cdbe6fb9d8e9ffcecdf6f0a4eccf7c2202f25ab4046c79736013a8",
+          "role": "observer fixture"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/test/fixtures/legacy-929-scored.json",
+          "sha256": "00cfa22dc45c79ab78ee35184408ceceeb3057660cc20fa101e782efe98ec9a6",
+          "role": "observer fixture"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/score-rubric.json",
+          "sha256": "66270785f1fb3064ab04a571e1e33461545995dc28875126d13039cb6803efef",
+          "role": "historical score rubric"
+        }
+      ],
+      "producer": {
+        "commit": "unknown",
+        "runReceipt": "unknown",
+        "consumer": {
+          "path": "lecture/新手投資講座/industry-map/test/legacy-929-oracle.test.mjs",
+          "sha256": "ba7151fd4852990178f161388e9fe6ef45d2574e7f571bd40dea749613ece7b1",
+          "role": "fixture consumer"
+        }
+      },
+      "approvalChain": {
+        "status": "沒有本組配套 imap.approval/v1",
+        "note": "judgment legacy 的 basedOn 綁此輸入，但不授予 fixture 正式發布身分。"
+      },
+      "verdict": {
+        "F": "只能 diagnostic",
+        "G": "只能 diagnostic",
+        "formalF": false,
+        "formalG": false,
+        "diagnosticUse": "只能比較舊評分 fixture；檔名 assembled-input 與現行 imap.assembled/v1 格式不同。"
+      },
+      "missing": [
+        "缺真 full market／filings／evaluationDate 與發布 receipt。",
+        "缺現行核准 judgment＋rubric 與 assembled.expiry／精確門檻整套對應。"
+      ]
+    },
+    {
+      "id": "C4",
+      "title": "10/08 cached-scoring fixture",
+      "identity": {
+        "kind": "fixture",
+        "schema": "imap.cached-scoring-input/v1",
+        "fullPreviewStatus": "無 scope／full 發布證據"
+      },
+      "files": [
+        {
+          "path": "lecture/新手投資講座/industry-map/test/fixtures/rubric-v2-20261008.json",
+          "sha256": "fc48ae88928020b4e1dbb75ab3fc8037f1a3127496486f3d32a4356c41e25865",
+          "role": "cached fixture"
+        }
+      ],
+      "producer": {
+        "commit": "unknown",
+        "runReceipt": "unknown",
+        "claimedSourceInputsSha256": "2bafb5bce8c83707489058577078c8b9adb80e600c0930025c46f4bcc7f09473",
+        "claimedSourcePath": "unknown",
+        "note": "sourceInputsSha256 沒有配對已保管 inputs 路徑，不能由名稱補猜。"
+      },
+      "approvalChain": {
+        "status": "無本 fixture 的 full 採用證據",
+        "relatedJudgmentChain": "C1"
+      },
+      "verdict": {
+        "F": "只能 diagnostic",
+        "G": "只能 diagnostic",
+        "formalF": false,
+        "formalG": false,
+        "diagnosticUse": "market.close、filings.periodEnd 可供離線診斷；不能與 C1 拼成真實 full 收據。"
+      },
+      "missing": [
+        "缺被 sourceInputsSha256 指向的原始 inputs 路徑與 producer run。",
+        "market 沒有 imap.market/v1 完整封套、原始來源 hash、全市場 windows／benchmarks 契約。",
+        "date／market.tradeDate 為 2026-10-08，filings.observedOn 為 2026-10-09；無同日完整 assembled 對應。"
+      ],
+      "availableFields": {
+        "date": "2026-10-08",
+        "marketTradeDate": "2026-10-08",
+        "filingsObservedOn": "2026-10-09",
+        "filingsPeriodEnds": [
+          "2026-06-30"
+        ],
+        "assembledPresent": false,
+        "evaluationDatePresent": false
+      }
+    },
+    {
+      "id": "C5",
+      "title": "估值算式正負件 oracle fixture",
+      "identity": {
+        "kind": "fixture",
+        "fullPreviewStatus": "synthetic test cases；非 full／preview"
+      },
+      "files": [
+        {
+          "path": "lecture/新手投資講座/industry-map/test/fixtures/valuation-cases.json",
+          "sha256": "1f7158e926bb623f118796de601069db71b6f39b9b9cadc3cd545ceaa2576d01",
+          "role": "synthetic valuation cases"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/test/fixtures/valuation-cases-v2.json",
+          "sha256": "41c9991018a6dcd226b3ac608549ce3186af4ce944646238b7315703b50d6b45",
+          "role": "synthetic valuation cases"
+        },
+        {
+          "path": "lecture/新手投資講座/industry-map/test/oracle/valuation_oracle.py",
+          "sha256": "b0d32bd8089653130b7d849ce85643979ddfc7c4798397086bb2b94c47efc053",
+          "role": "fixture generator"
+        }
+      ],
+      "producer": {
+        "commit": "unknown",
+        "runReceipt": "unknown",
+        "generator": "industry-map/test/oracle/valuation_oracle.py"
+      },
+      "approvalChain": {
+        "status": "不適用；測試案例不是採用包"
+      },
+      "verdict": {
+        "F": "只能 diagnostic",
+        "G": "只能 diagnostic",
+        "formalF": false,
+        "formalG": false,
+        "diagnosticUse": "可診斷估值公式與邊界分級；不能算真實研究輸入或 G 觀測。"
+      },
+      "missing": [
+        "缺真實 judgment／approval、完整行情／季報快照及 assembled 對應。",
+        "不能以合成正負件通過宣稱真 F／G 驗收。"
+      ]
+    },
+    {
+      "id": "C6",
+      "title": "開發機 runtime 已保管：最小一組真 full F",
+      "identity": {
+        "kind": "full",
+        "schemaGeneration": "legacy pre-scope",
+        "historicalEvidence": true,
+        "asOfDate": "2026-10-08",
+        "notToday": true,
+        "notForecast": true,
+        "notPreview": true,
+        "notFixture": true
+      },
+      "files": [
+        {
+          "role": "producer run receipt",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/runs/latest.json",
+          "sha256": "f333bad91e16e6bfff34fefbe0bb0b0a78e179ae03b8558bbba7ade3708e17a6"
+        },
+        {
+          "role": "inputs",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/calculations/20261008-0000-989c3048/inputs.json",
+          "sha256": "2bafb5bce8c83707489058577078c8b9adb80e600c0930025c46f4bcc7f09473"
+        },
+        {
+          "role": "assembled",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/calculations/20261008-0000-989c3048/assembled.json",
+          "sha256": "989c3048ef8d4d49a44d09a6a71e1d49925d34cd3d1be140e9481154bb43b61d"
+        },
+        {
+          "role": "manifest",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/manifests/20261008-0000-989c3048.json",
+          "sha256": "9c0b7a0f793d0356abaf1b6a06d9c2675f1f81449e2df85b3a5f8f8899e0f17a"
+        },
+        {
+          "role": "approved judgment",
+          "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-46-rs-24/lecture/新手投資講座/industry-map/research/judgment/2026-10-09-b.json",
+          "sha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7"
+        },
+        {
+          "role": "approved rubric",
+          "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-46-rs-24/lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+          "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5"
+        },
+        {
+          "role": "published release",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/site/releases/20261008-0000-989c3048/release.json",
+          "sha256": "4813fae3998b514d37e135625db42eac4281c9fc1675027fb6bae2cdc47bea8a"
+        }
+      ],
+      "producer": {
+        "commit": "unknown",
+        "runReceipt": {
+          "role": "producer run receipt",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/runs/latest.json",
+          "sha256": "f333bad91e16e6bfff34fefbe0bb0b0a78e179ae03b8558bbba7ade3708e17a6"
+        },
+        "compatibleCodeCommit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918",
+        "codeBindings": [
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/publish.mjs",
+            "sha256": "a2550b82cf867115d2b2b6ec7c4c5fa1056061e9f93585163f76225de3a8c8b2",
+            "commit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918"
+          },
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+            "sha256": "5de819f31a1c1779395cea279144606f012e796ce501c902b814ec15cb09457e",
+            "commit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918"
+          },
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+            "sha256": "4c020065d63675cda99a8173484b3c091f17c8284efceffe0c38ece7cdba84d8",
+            "commit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918"
+          }
+        ]
+      },
+      "approvalChain": {
+        "approvedBundle": "2026-10-09-b",
+        "approvedRubric": "2026-09-27-legacy929",
+        "relatedChain": "C1 的 b 採用紀錄與 a／legacy 祖先",
+        "activeApprovalPath": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b-dates-v2.json",
+        "approvalHashesChecked": "C1 已實核；runtime judgmentBytes／rubricBytes 與 repo、manifest、assembled 引用的 SHA 全同。",
+        "producerApprovalGate": "run receipt 包含 G-ENG-02；本票只重驗 hash 與記錄，不重作完整 approval gate。"
+      },
+      "verdict": {
+        "F": "可做 F（真 full 歷史完整輸入，核對用途仍為 diagnostic）",
+        "G": "只能 diagnostic（父層有效期／新季報旗標可核；逐來源有效期不齊）",
+        "completeInputF": true,
+        "completeInputG": false,
+        "formalF": false,
+        "formalG": false,
+        "diagnosticUse": "交 RS-24 離線真實輸入定位，不等於今日 full、forecast 或 F 已重算通過。"
+      },
+      "missing": [
+        "G 的 sources[].validUntil 全缺；不把父層 validUntil 冒稱每件來源已有獨立有效期。",
+        "舊 schema 沒有 scope；full 身分由同 hash producer 的單一完整市場路徑、完整資料 gates、1982 檔母體及實際已發布 payload 共同證實，不能當新版 full schema。",
+        "缺今日快照與本票 F 獨立重算結果；RS-24 本次只要完整真實輸入，不以 JC-44 結果為前提。"
+      ],
+      "fieldLocations": {
+        "judgment": "inputs.json: judgment／judgmentBytes",
+        "rubric": "inputs.json: rubric／rubricBytes",
+        "F": [
+          "market.stocks[].close",
+          "judgment.directions[].valuation",
+          "rubric.valuationBands",
+          "assembled.directions[].valuation.fairValue",
+          "assembled.directions[].valuation.upsidePct",
+          "assembled.directions[].valuation.thresholds",
+          "assembled.directions[].scores",
+          "assembled.directions[].rankingSensitivity"
+        ],
+        "G": [
+          "judgment.directions[].{factors,valuation,catalyst}.validUntil",
+          "inputs.evaluationDate",
+          "filings.stocks[].periodEnd",
+          "assembled.directions[].expiry.expired",
+          "assembled.directions[].expiry.epsWindowStale"
+        ],
+        "selectedDirectionId": 1
+      }
+    }
+  ],
+  "nativeReconciliation": {
+    "status": "P4 原生帳本核對結果：JC-44 合併後可用；非本次 RS-24 完整真實輸入交接前提。",
+    "resultPath": null,
+    "executed": false,
+    "candidateImplementationCommit": "e2bf46b9db2f98e22c3b24df4bcd1d4322c4d964",
+    "candidateDoc": "docs/specs/imap/2026-11-14-prediction-ledger-v0a.md",
+    "implementationBoundary": "只讀 JC-44 已 commit 候選說明／入口；未執行、不列為本票可用輸入。合併後重驗 CLI。",
+    "commandAfterMerge": "node lecture/新手投資講座/industry-map/ledger/daily.mjs --root <accepted-data-root> --ledger-root <git-managed-ledger-root> --as-of-date <YYYY-MM-DD>",
+    "outputAfterMerge": [
+      "<git-managed-ledger-root>/reconciliation/<sha256>.json",
+      "<git-managed-ledger-root>/daily/<sha256>.json",
+      "<git-managed-ledger-root>/snapshot/<sha256>.json"
+    ],
+    "conditions": [
+      "JC-44 合併並通過其原驗收；本票不合併、不安裝或執行候選核對器。",
+      "另有授權時，P4 以既存 accepted-data-root 定位同日 full LOCAL_PUBLISHED receipt、manifests/<releaseId>.json、calculations/<releaseId>/{inputs,assembled}.json、raw/<sha256>.json.gz。",
+      "原批准鏈、judgment／rubric bytes、原始 CAS 與 manifest hash 全部一致；evaluationDate、market.tradeDate、filings.observedOn、runDate 同日。",
+      "真採用／登錄紀錄與完整快照齊全才可核對；只出缺件或停更報告不是 F／G 通過。",
+      "結果保留實際 SHA 及路徑交 RS；歷史重播持續標 diagnostic，不變成 forecast。"
+    ],
+    "requiredForRs24InputHandoff": false
+  },
+  "fileCatalog": [
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a-dates-v2.json",
+      "sha256": "f17a409aad1cd2076594c61a0acc912ccdf7c0a8c940c42cccc6e3a0a0bfae14",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "40beec37545c74b774bfe20f9a92127c96243f5e"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-p2-claude-review.md",
+      "sha256": "da352dd1d736a20f7232eea27d4846a009c694753059db320b4fb3bd2179ed31",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "97d94c4bdb9ddcc261e0b9f87fbd5f8b7dbf63dc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/reviews/2026-10-09-headlines-codex-review.md",
+      "sha256": "778da2092ee2fc79ef6503b17f72f7eb652d45866232f3c65cc655a2300823b8",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "97d94c4bdb9ddcc261e0b9f87fbd5f8b7dbf63dc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-headlines.json",
+      "sha256": "ffec54bee5e2d8e5f13d9ec649b5ccebd5bda4684d7b25a8af8c96beecdc8ed0",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "97d94c4bdb9ddcc261e0b9f87fbd5f8b7dbf63dc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a.json",
+      "sha256": "3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "97d94c4bdb9ddcc261e0b9f87fbd5f8b7dbf63dc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-a.json",
+      "sha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "97d94c4bdb9ddcc261e0b9f87fbd5f8b7dbf63dc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+      "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "03f664076647a84d59f585be4ceca4f2990e8baf"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-08-legacy929.json",
+      "sha256": "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "03f664076647a84d59f585be4ceca4f2990e8baf"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b-dates-v2.json",
+      "sha256": "459eed2a941c0fc6bc0782a36053fba4ce932baaa67c71ebca5f94b4d922ee48",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "40beec37545c74b774bfe20f9a92127c96243f5e"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-periodend-claude-review.md",
+      "sha256": "062e8df34dea339dec748d38077db9c15e7a76866f0a76564ac40768b30055cc",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "cd09ac20790d39fa7753aca097fa96035ac34105"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-periodend-adopted.json",
+      "sha256": "510f2ebeff5626c28b62a4e1d11c67e864b5f06133e9f5a07714a08c4217d064",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "cd09ac20790d39fa7753aca097fa96035ac34105"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b.json",
+      "sha256": "23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "cd09ac20790d39fa7753aca097fa96035ac34105"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-b.json",
+      "sha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "cae2baeaf7768dbdcb092f30b6d235e91379a369"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-c.json",
+      "sha256": "b89442c2977be7c97a4cf750352337fad73b12ca637b1e9d05c7fabd2fa35837",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "21e3411894ea8f9cbc36480c47222a9f1027a2b4"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/reviews/2026-10-09-rubric-v2-codex-review-r2.md",
+      "sha256": "70e09937c5a16f8b5b33dd049af548b1ffec95b9f694a868a2e86579ff16153f",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "21e3411894ea8f9cbc36480c47222a9f1027a2b4"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-negval-adopted.json",
+      "sha256": "fe5fb02e57110c0395181c8b69c5e10d928e584347197831dc04300efc679b4a",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "21e3411894ea8f9cbc36480c47222a9f1027a2b4"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "21e3411894ea8f9cbc36480c47222a9f1027a2b4"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+      "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "21e3411894ea8f9cbc36480c47222a9f1027a2b4"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/decisions/owner-rulings.jsonl",
+      "sha256": "78ac13e0a1a18ca0b9c3106745252b36f605a69c31f99858a4ae098a40901314",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "10c45ce4557ba641ff3bf0ada35baa5ef5578377"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/legacy-929-assembled-input.json",
+      "sha256": "9bd643e023503f021b927fbdde22b43f59ca1c133c34ebb0cb401b8e5a5a2889",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "79694b3ca98ee42099d4aead361ad1c060850a52"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-01.json.gz",
+      "sha256": "9d7fba8f086dbe15159582478d0c00c95f1f64a474de011d5979e5e8fc66c14a",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-25.json.gz",
+      "sha256": "bbf2ffe8b826d951ada03b2ff8c6dc9c4c0028b25a6ef21bff56b42c0b5ec7ff",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-14.json.gz",
+      "sha256": "d99c6925460be167e3b674f64b480560af6869141d60d546033929e9811bf10d",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-17.json.gz",
+      "sha256": "dbf9da2606a82117086793b53d3afe95bd83da7f4c6476ad16461cd3c66b2cda",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/build-market.py",
+      "sha256": "600491628cb14725baa101ffaaae8caea4e53b147eb66d846dd48d1cbd88ffc3",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-06-24.json.gz",
+      "sha256": "9de5683ddff08b17303b7472d33b70b5544761b60e0e6b305a6af378f2cf84a9",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-01.json.gz",
+      "sha256": "2a68767ba7cd720df80a9d13d010d79f2c9285e9f0a6d32d1e231dc4041715cb",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-06-24.json.gz",
+      "sha256": "c9e0a2630cb7401f97235a3c1cc3194928ae0be785b422431328afb591fce485",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-07.json.gz",
+      "sha256": "597b123b077a2859bdae63029a6b03e82391b1cdeb3c347011f524e78614db95",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-03.json.gz",
+      "sha256": "f3cf8767d690690baf122fe0ad9810bffdd61f6d3cb707bcdd418d85cf7b6ae1",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-04.json.gz",
+      "sha256": "25ef391327d596fad9ca1bbbc9ca96643a047b69558ddf48ea1b1cef8114dfa3",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-21.json.gz",
+      "sha256": "0e33b8deb267c321cb1a335273e86024853ea70fbd5654eb82076c43f4f3d145",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/isin-listed-rows.json",
+      "sha256": "1186163cbb29ea93004fcf5df542e0e7a28bc5397b43f2ae58eafc51593f8cfc",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-06-23.json.gz",
+      "sha256": "ea0062023d68d4b15c6ae67ff32c6432aebd0597d1eb54020bec10aacbad1a2a",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/derived/research-queue.json",
+      "sha256": "94524d643691011d7e3e081ea3d836b9f4bfbeca815c91377bfc8b32f141a175",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "d8582191b260c7103d54efcbd4d6782bbc82de87"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-21.json.gz",
+      "sha256": "ef64af26746e8aa16e65fed50c50c602cf51a4c6d69d4dac62a1136f06b31079",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-15.json.gz",
+      "sha256": "2bd1b99894a8e9b12781c9b35b3f8ecb20edb293968442e3f1d99830d33defc6",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-27.json.gz",
+      "sha256": "8141a851f7c056c69fe4b10282e3afdf9c2dbf3070aa00f222cd1179b5f9e1c3",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-19.json.gz",
+      "sha256": "9b5e00feccb895cefd4bb527eacd54849c6a01de19c5557c73c6fb41e1e247c1",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/close-listed.json.gz",
+      "sha256": "4306ba94de864b8975b19b1586ce31ae0db28240771415248d9c2d0f448e0dde",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw-counter/6782-ir-20260821.txt",
+      "sha256": "7a7bdde2c9ceaecf66b26dcb9a01894e71367e5f1e12c936706221f1dac96af2",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-20.json.gz",
+      "sha256": "dd004e2894e57ea0e95429683ed15960019da71a110d3b889f5148e75753f66f",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-08.json.gz",
+      "sha256": "f946ff5322f4792ceb7adcc7ffcffc8bafd86b45d5993085b94d4837169289a6",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-10.json.gz",
+      "sha256": "6de2f45fa04413f0328aee2093e5ffde74b2ab3f84f4d2951038bd8ef6881a77",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/derived/stocks.json",
+      "sha256": "941c6d5bfceb6750372bd57b2a5ea708cb36a7c622f045318af84e212fa44873",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "d8582191b260c7103d54efcbd4d6782bbc82de87"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-18.json.gz",
+      "sha256": "5477dc1d3bd5f3784a01bb14e954a8f7e85861d7d41da6a380ced19507b88735",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-11.json.gz",
+      "sha256": "7cf75da0fcd47d272405a3b48434d6f176ea67bcc6efb145e9d8923fd87f46e6",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-06-29.json.gz",
+      "sha256": "9107c69525a2aff69115a80c1ed02a5423d08382156dae8730e527ca1f779b78",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-07.json.gz",
+      "sha256": "6af939cb8806eb8eb0f2d1b5dce5504a79873a27a9d2778ebe6bbbd2ad4ea0e6",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-30.json.gz",
+      "sha256": "efe214c5ae55d4b7511b260528c49ccc2b88c5c848d51630dceba7d2aa1e0ebc",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-06-22.json.gz",
+      "sha256": "c2082ed3901ed129829a65d2a9fb36b2d95c9154de0b54b5a87e591ecfd70130",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-02.json.gz",
+      "sha256": "b5186fc989181d975979dc5a4608c8f3dd37e54cb206df1c5657750beedec3d4",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-15.json.gz",
+      "sha256": "ca70a719c2439823aa25cf6512bb87312166fcb92745ab59de0fcc424181a98c",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-09.json.gz",
+      "sha256": "e1fa5d03000f16b8fef536d72a5c0405d57e8ce46abd3341b1e7367cdb66fc81",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-06.json.gz",
+      "sha256": "4071410ef812a86287828ba5a2b77766581dfa3c2a24c41814ebed69b375a134",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-17.json.gz",
+      "sha256": "39111383a41f37cb65e2230e6bcb0125d529121edd295441621f78b6f5ff490f",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-08.json.gz",
+      "sha256": "90489d8ab5fa9a1840793fcb88f451103e2cb17ea5453cf7c245e6f66b4feb13",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-13.json.gz",
+      "sha256": "11c9ebd0f4a7d0035e991fd2063e0b485cdca741faed02764dcfbb15b7d0818d",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-29.json.gz",
+      "sha256": "f87e24198b8b8f86256533d1d1825c2840e04cecfbb3ab669cb921d79d3d1691",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-06.json.gz",
+      "sha256": "01db7c42c0ef881b28049fd3cb3024a63770269bf885cafde9672751a81fb97c",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-01.json.gz",
+      "sha256": "4b81da515a32c90a2e6422ccf4ad36dfac00ba99252ae02286fa428f6b40936e",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw-asic/guc-q2-ir.txt",
+      "sha256": "4e274eb060695e76263c2c4715e2ac68552ab08546a7c61a54f1c1cde60da897",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-12.json.gz",
+      "sha256": "e6f593de7c7eaa2b57dfc4e4a3c2faf071e159c6163bb5ebe8c078063ef5fd11",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-02.json.gz",
+      "sha256": "2863a863908020831156b3712aceb7660cec712677cda590782c221ca3f82da0",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-14.json.gz",
+      "sha256": "a207a89efa15fa311a15d53512fee0c91a8205f9960338cd798f7346823c3ea6",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-24.json.gz",
+      "sha256": "eb71365cd9abaea2c90c694e5e2818a3b9faa10884ec79f49db31f2ac3e79184",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-03.json.gz",
+      "sha256": "ac860925a61e783024292664bc935f4e5cac6f75493d913e337ab262d8117a9c",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-03.json.gz",
+      "sha256": "f8e9bee6fb1d9807ff61d7c18907061b3e3008c99ab1586bc5859d020ffa6ca7",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/benchmark-tpex-price.json.gz",
+      "sha256": "23e7e5a0c6468cc2d0b4e314b176f54e45265af71333f5758c215826f7defe8f",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-06-25.json.gz",
+      "sha256": "f6ec93ca7e19a912c377230a8acdc8b5134f14c2f3352be65b79dd546f59cc47",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-05.json.gz",
+      "sha256": "67b8ba235d9a33e9e113a83db507d4de5f55d5b1c8cade855a68a2c85cc92fc8",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-13.json.gz",
+      "sha256": "3c3df22f1d07d1021fdee3aefe5705b628434d27bd3e3ebc938c97b454629d6d",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-29.json.gz",
+      "sha256": "1f4480fc4b1e84f0fd82d5572b0464fdee9df12cb0513049dd28685aac7eca87",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/derived/manifest.json",
+      "sha256": "420c963c32bbc47c88d6f18ea71e0841a9ae2badac33d6a7db93e55d00750131",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-09.json.gz",
+      "sha256": "378973b0c48d940beb4a203876bd8dade06d0438545078bb43ae222090391aec",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/calendar.json.gz",
+      "sha256": "9aa472dfd68b7db9aac70ffc867dc048c4f294b82740221c5dcb00abc95c8d59",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-31.json.gz",
+      "sha256": "62ee2bd5e4433547a80edcc54c42ad05fa604a21e7dd2f02fb0ba8e22f2fa1a2",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-17.json.gz",
+      "sha256": "d0850a7f9d58a1c59a409a2c99c04d40d373e2dadba5e89ab94b94d05544e956",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-11.json.gz",
+      "sha256": "61d46d70933dc947051defc6fc1cae84a4139ef2fcf0546ae41b8c9a54d73034",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-19.json.gz",
+      "sha256": "b3f8ad7f94bf583519047501a625364a994dff24982c2ce7c9de8c744747ea9d",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-17.json.gz",
+      "sha256": "158addaedb783d14af842931fad21b51e575f9a5e0f5a0f5dbea8bf049649270",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-03.json.gz",
+      "sha256": "e783ead758c15c60647cd8b6ba6fde2c3d3d81e001c4730b2e45701715595ded",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-15.json.gz",
+      "sha256": "cd5082567c5825ac07af82658cf1484e7650f7289cbf29fe0f90f1108a4f64b0",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-06-30.json.gz",
+      "sha256": "c647226a902b63f037f43e47a289c23b8a8a4213d9afe4dc748de85e4b51d2a7",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-04.json.gz",
+      "sha256": "8f82daa925bc79e2c978ff5b93a24d199a6ad42eee964de7f81bb22cb915b9cb",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-04.json.gz",
+      "sha256": "00669a50106f8e89c2440cf6bb87d19581921b2096740f21940d766055d19445",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-20.json.gz",
+      "sha256": "1503d4eea7f6b612c15e73aea36f3aa97475eb52b4c082c2e43caabfe2e9a38d",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/benchmark-tpex-return.json.gz",
+      "sha256": "ff83c8f7b8e6a5126b6bd855ebb56db9cc5fed2203f0b684a960fdb3724331af",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-26.json.gz",
+      "sha256": "a85fa728d032411f70e721aa6a28d444ce869a1218d67a80e8bed742ec114af4",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-14.json.gz",
+      "sha256": "ac12c2effb179864ed5f6bfc82a8d2487693e2ff7e6569f6048b38a1d7a10a05",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-31.json.gz",
+      "sha256": "05739f7ef07d75f51be7951a0b4018bea0eb7e3a88412edbe8d5dd6b1f5ac833",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-10.json.gz",
+      "sha256": "039f0520af0b9d5b117e22a89e1addbc46f746f811ad4fd51b5cab5e835f406c",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-18.json.gz",
+      "sha256": "7dd2d37db026602b9106713311a075d079d6933b405db917633d69e524c129c3",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/income-all-q1.json.gz",
+      "sha256": "875dacf099fddc573cda29959639c8d828d4e930138061d481e9063e8348217b",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-07.json.gz",
+      "sha256": "a9b6cf19aa67fdd938f011cb89ff61a4aa6c96d5d6f2c03f6182de8d234d08a6",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/benchmark-taiex-price.json.gz",
+      "sha256": "5666f86bc9df8820469b1e28293a9bb0fc6b4c0fde9afcaa19e3167d2a1b5b88",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-06-22.json.gz",
+      "sha256": "28d56480e980afaa752c877ccf4ce9f23fbcce6b3e718149b618ffedc8d06b7e",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-02.json.gz",
+      "sha256": "1fffeb9ee5efa64bd9ce29158d413fa658932f9c90fdedcc6240436c78794985",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-12.json.gz",
+      "sha256": "88cf5dcc51e360d4d16c4a9d5558863d43237894cb0237e55c017e29cec8c696",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-28.json.gz",
+      "sha256": "ee6cd1408845b03641470e3861b3c30e39dacf39bf9dfc531d2ec0291a0ed7a4",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-26.json.gz",
+      "sha256": "ecf9cbb049d40b44b030cd4be20462fd53ca22ad76a6c09cd12a1134ae6eb6ac",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-27.json.gz",
+      "sha256": "9e5d9342a84a36c059cb3b0a968f67e3888becaaf0ebfcfba503094005ea303e",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-07.json.gz",
+      "sha256": "8483cfd4153cddcef1edb8c70d65b53a285c5ec84576b6e22c5e372461d11708",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/window-plan.json",
+      "sha256": "f424e4762276565298d5c3e62cffa6043b2dca3a7dcce3120b908f468cbc2eb6",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-28.json.gz",
+      "sha256": "4507832f9679a1a0c5bcd03f5bdc6c49910fc44cdaf60d43b3c3a723f5eaf978",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-21.json.gz",
+      "sha256": "993c15c6071546fe3a933ddb9d6a23a85fde37788e899182aff72d4543ed109a",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-21.json.gz",
+      "sha256": "9de8ab22d82075e8889f96dd0a50c54f068d41bf722fe52726ba3e7c17d76517",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-14.json.gz",
+      "sha256": "44ddeac1b979da1c8659e4be381258483eb49ae80f4ae2874b6b5a11f322ed1d",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-08.json.gz",
+      "sha256": "71fe82a0ba62a04708ae198a8bee7abcf1488a5e4377e14d7ea3b421533a6c51",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/isin-otc-rows.json",
+      "sha256": "3a9b137282f7c24cf34edf52c2f2d709155f9634f10016c50046989fc2539d48",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-13.json.gz",
+      "sha256": "53aca9c85d6e0868aca08ca0da9d83395150380d8e908194476c6ab8dd4e47d2",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-23.json.gz",
+      "sha256": "60d2fb6b44abfc91db343fc20bdbe8e478ffe7aa31d3a6c99b72dca6d1a59ddd",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-27.json.gz",
+      "sha256": "373f8e1697bb362dbaf60d36edd56088490946f8c678a510866a223c39ad6ebb",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-16.json.gz",
+      "sha256": "c2b0073b73834dc87e69a3b1f33a94a9ba20b139b19296279f5a8cac90ec84a3",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-01.json.gz",
+      "sha256": "43dd589a135f688a8f6d80284c11ca93b81a9c726033b6a083903d221e3a7363",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-25.json.gz",
+      "sha256": "d196a8d51be89bde46624c5e2f966cfac7d98cd0bab3460c6f207eef7a36ca3d",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-06-29.json.gz",
+      "sha256": "5a4d3b3cd128f08d2dcaab54c8f216f98b9ad3e21ebf469d886d53392547ff3f",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-06-26.json.gz",
+      "sha256": "4f2ad54f81a189910e7cd1efe6f7adb938a362f2fd28b579880af93c11603d0f",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-16.json.gz",
+      "sha256": "7e89b0accc4b10ef9fcce77cd6471ae920dfa42830b233008efd99aa908d33e2",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/close-otc.json.gz",
+      "sha256": "9d7bf126cd9e213e82962951819f11c12b1183bb886b17981138e2f66d2a2179",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-06-23.json.gz",
+      "sha256": "f68eea884c81bc89eb94c13fc65afef5be9673ee21b79cac84a28ec31612ae20",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-14.json.gz",
+      "sha256": "922fc0d843445174ffeca2b28a4c5c5d54b6c4cb816749783101eea841beb20d",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-27.json.gz",
+      "sha256": "b59c09a9eb3c182a19a6736b78d875aa6cd395d4c94fd01f065b8a2670fce655",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-08.json.gz",
+      "sha256": "6d4311dd216d0f27db0b8b1c3ed5b9ef5318eeea6004db3f0f0ab999243897b4",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-24.json.gz",
+      "sha256": "9a042877bd03b01ed34e72fe51ea3e77605a4e73092d8a417a82f98211c9fda8",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-31.json.gz",
+      "sha256": "e46aa1c5994a26c8476de0d9c673e0b3b5cf321f508d8fd789fdf52753f48433",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-14.json.gz",
+      "sha256": "0ef8f57ecca68c9e47d12be22eac750b7b740372e2f70f7ef4657e3e7af27040",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-28.json.gz",
+      "sha256": "eed7c07032462b6a0cf2f9a2363bd52c794485880e809cd85c60e5dd63b7e5cd",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/independent-financial-anchors.json",
+      "sha256": "c7d6954966cdc7f08e284c32a9f823e13249cf6b82aa8200151ce9cb0b8e4703",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/official-tpex-daily-20260622.json.gz",
+      "sha256": "d2219e3b73114b2f57f0932e47633c18cfa0437bf70cab1ee186046a7491d9a8",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-22.json.gz",
+      "sha256": "8ac912e4f2ad9f81320e6c28f65283d3727bdfe93c1a5fbd350d0ffd8841469a",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/derived/industries.json",
+      "sha256": "cfd2a581b1d82ba3818937cefe8e4deaf844419db12f0ba77c710a1cd0682115",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-11.json.gz",
+      "sha256": "4632b2950139e8c82e492ed56512be130eab2a850d6f2532ae8afa43cdb1602c",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/income-all-q2-probe.json.gz",
+      "sha256": "16e5b08e60662539b7d63229aa5fad2fa315717853499dc54fb72c9884f4fda1",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-31.json.gz",
+      "sha256": "77d2b250290e13967ff1c4544bb3b05fa86a0329e921be8e6fd0b3cecf976169",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-06-30.json.gz",
+      "sha256": "ad1bc66909894b5a9680655414a8a109b02b79010e4472e3a12b20f5196a58d4",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/official-anchor-2330-202606.json.gz",
+      "sha256": "583c731e951f603e1867a8c6fddf77a8854db19625a1ece60db3f0aa76d5c597",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-07.json.gz",
+      "sha256": "95023593ec325e574ed0f471e5f0a96cad00e062405e155bf4d42e3546dd1964",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-28.json.gz",
+      "sha256": "d347a5c5f2932ca7457118d178702821df5b9367dbf355e76a7cf334975fe50f",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-02.json.gz",
+      "sha256": "d7660e6401d8da46fc64068c2ea05be947abe8f9d45ddbf477c99b747b20fa85",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-09.json.gz",
+      "sha256": "e2db25de06b6dd8090a18a929904e52e8e9f572e8fc0c6f03e3e5f9b8009d8bd",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-15.json.gz",
+      "sha256": "c80ab55cda4667235a41c1fe1aea565ccf140a3f956b5fe7a77b6684434f5e22",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-06-26.json.gz",
+      "sha256": "b8d66f6784db6094d1e8d8f54f43927eaea03c338d427605475b6eaf73cf0ef1",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-22.json.gz",
+      "sha256": "e61a409b0a2a1311ed77daa12564f2a86ee1916165e2cde0ff23c8efad3b517b",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-23.json.gz",
+      "sha256": "b96163c46587c919f37cff45400c8787ea95f5b1d99621ff6ef862f16dd3e9a4",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-03.json.gz",
+      "sha256": "2ee75404b5218018dd96f5977666d51d2f3fdfe36c78de01044b3734dc3ac053",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-24.json.gz",
+      "sha256": "cf8357a1abb2aab21ce2b1f5b9a28fa37f955e245299430f5df561ae04f31889",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-09-03.json.gz",
+      "sha256": "6b7962b1822b202951b7ea127729fce566773f1c894fed09c809a198c4f7fabe",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-20.json.gz",
+      "sha256": "5f4e255f0c1f138d46d814a76614d8fa8347df37bfe72304d26b89f7a59768ce",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-24.json.gz",
+      "sha256": "89f8085cc07efc1ff6275858fa01e827e301644e729c94c146c2209e89261a6a",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-20.json.gz",
+      "sha256": "11c0da8927ccaa1de6f1556fe8c1697be2728fbe7de2b2820f4cb9a6ce51fb40",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-05.json.gz",
+      "sha256": "ed74fb32987240cc52777eec744b0e908a176dcc684d108dc67159ea369de8ec",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/coverage-data.json",
+      "sha256": "986e8eccf808b709f459308490320f0897cd2bf55ca637362a0570c8485b5603",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "d8582191b260c7103d54efcbd4d6782bbc82de87"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-06-25.json.gz",
+      "sha256": "02341798f09d902c216260087dbe9d932cc10619cd7b9562b5db82fd2b1831df",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-11.json.gz",
+      "sha256": "d6600add5651fd01eb1cf81a4b9418db6ba9ac49959b96d2d688385daa0c17b5",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-04.json.gz",
+      "sha256": "342ef8657e9eb1aa55fac4e91015d66372e0d111666274aa527e850af8e897d9",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-13.json.gz",
+      "sha256": "1644c719a704edc967f711733888acf27e7ccd283baef002063955af02f870ee",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-10.json.gz",
+      "sha256": "90c10bc2fb05a06627c72757a0398dc9ed617b7157dc7f2ee1262bd5b052989b",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-06.json.gz",
+      "sha256": "db27e2497b4e79033d5335b703ba45eb3da3b2d8ccb831ecd00ea22a50eeeb7e",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-09-09.json.gz",
+      "sha256": "c5aabf4c9a567cd2e7f3924b355223ff878af4a1da20441a7eb100fbfe564d4a",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-07-30.json.gz",
+      "sha256": "7baf0998622cc7ea18bca29d88dfc76882cabb9fa064c0de0cf1b6c8aa7d71d2",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/price-2026-08-07.json.gz",
+      "sha256": "e117dbe3e6589e35d0aa4244145ce7bea46bb84ffce391e1a693fcf6eca7f573",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-08-10.json.gz",
+      "sha256": "337ad32c8e2f644b245b605c962c3759db0edc273624dcb05abc3859489782d5",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/raw/adj-2026-07-06.json.gz",
+      "sha256": "cc4d30ea47fe08b88e50419b2668b8f37049b8375690136271b369a5edb3657e",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/verify-market.py",
+      "sha256": "fe63fefbaba040227e79597c2f4482506fc91efa3257de50696aefbaeda04c99",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/asic-valuation-inputs.json",
+      "sha256": "4d8a95e70eadc1b0a155f4fb2f3955b918cbfd2cc6e2bef49f6db13080254d0f",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/cooling-ccl-valuation-inputs.json",
+      "sha256": "ec6f2fe535c464f33d29bdaa7882d3bede4ee3a1dd9edd26133b7f52bb7d1944",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/independent-challenger-inputs.json",
+      "sha256": "8995b2210eb85eff650befcd2ac3d1ed07ac1acba4d6421e34a9bc88d4fa722c",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/new-sector-inputs.json",
+      "sha256": "fc20e32a80e41da0f28ca357225d85ebad4c6c2e1464c246963dbad402f32641",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/independent-formula-receipt.json",
+      "sha256": "b9e61494d863146e9d4bbd23c6efb4656406cac330c17c4ccceddb0ee722f6d7",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/legacy-929-prices-0918.json",
+      "sha256": "3e1d0fded8cdbe6fb9d8e9ffcecdf6f0a4eccf7c2202f25ab4046c79736013a8",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "03f664076647a84d59f585be4ceca4f2990e8baf"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/legacy-929-scored.json",
+      "sha256": "00cfa22dc45c79ab78ee35184408ceceeb3057660cc20fa101e782efe98ec9a6",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "79694b3ca98ee42099d4aead361ad1c060850a52"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/score-rubric.json",
+      "sha256": "66270785f1fb3064ab04a571e1e33461545995dc28875126d13039cb6803efef",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/legacy-929-oracle.test.mjs",
+      "sha256": "ba7151fd4852990178f161388e9fe6ef45d2574e7f571bd40dea749613ece7b1",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "79694b3ca98ee42099d4aead361ad1c060850a52"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/rubric-v2-20261008.json",
+      "sha256": "fc48ae88928020b4e1dbb75ab3fc8037f1a3127496486f3d32a4356c41e25865",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "21e3411894ea8f9cbc36480c47222a9f1027a2b4"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/valuation-cases.json",
+      "sha256": "1f7158e926bb623f118796de601069db71b6f39b9b9cadc3cd545ceaa2576d01",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "03f664076647a84d59f585be4ceca4f2990e8baf"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/valuation-cases-v2.json",
+      "sha256": "41c9991018a6dcd226b3ac608549ce3186af4ce944646238b7315703b50d6b45",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "21e3411894ea8f9cbc36480c47222a9f1027a2b4"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/oracle/valuation_oracle.py",
+      "sha256": "b0d32bd8089653130b7d849ce85643979ddfc7c4798397086bb2b94c47efc053",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "21e3411894ea8f9cbc36480c47222a9f1027a2b4"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/3491/inputs.json",
+      "sha256": "2ca6382bee3fea1fc0c6376ce61b000d72aea28b35d801515c4d14e302c4c6bd",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/inputs.json",
+      "sha256": "ba056d658099bff8f0ec1be0e62867c1c46a54e5df767ee4a7cad83972c6d7f0",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/3491/inputs.json",
+      "sha256": "2ca6382bee3fea1fc0c6376ce61b000d72aea28b35d801515c4d14e302c4c6bd",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/inputs.json",
+      "sha256": "ba056d658099bff8f0ec1be0e62867c1c46a54e5df767ee4a7cad83972c6d7f0",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/coverage-approval.json",
+      "sha256": "5f4e13a4e366662dfc54d8385278582666abe72a3587976f61a7a26c394d4182",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/coverage-approval.json",
+      "sha256": "5f4e13a4e366662dfc54d8385278582666abe72a3587976f61a7a26c394d4182",
+      "identity": "committed bytes at sourceHead",
+      "lastChangeCommit": "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+    }
+  ],
+  "notProven": [
+    "今日 full F／G 正式核對或 forecast",
+    "C6 逐來源有效期完整性",
+    "本票 F 獨立重算通過；本票只驗真實完整輸入與 G 既有父層旗標",
+    "JC-44 合併、原生結果、每日實際執行或部署",
+    "跨 App／可攜包驗收",
+    "預測準確度或經濟假設"
+  ],
+  "runtimeCustody": {
+    "authorizationBoundary": "開發機 local bytes 唯讀；跳過任何路徑片段含 env/token/secret/credential 的檔名；不改、不搬、不刪 runtime，不複製原始內容進 repo。",
+    "searchStoppedAfterOne": true,
+    "checkedRoots": [
+      {
+        "root": "/home/chenkuichen/.local/share/jcv-imap",
+        "checked": "四個 manifest／calculation metadata；選 runs/latest 的一組完整輸入深入核對。"
+      },
+      {
+        "root": "/home/chenkuichen/.local/share/jcv-imap-r031-full-20261030",
+        "checked": "根目錄與 bounded 收據 metadata、source-snapshots 名稱、tar 成員名稱；其本地驗證摘要不代替原始 full inputs。"
+      },
+      {
+        "root": "/home/chenkuichen/.local/share/jcv-imap-r031-early-20261030",
+        "checked": "僅頂層名稱；未讀深層原件。"
+      },
+      {
+        "root": "/home/chenkuichen/.local/share/jcv-imap-r030-20261028",
+        "checked": "僅頂層名稱；未讀深層原件。"
+      },
+      {
+        "root": "/mnt/data/jcv-imap-research",
+        "checked": "package1-run1/run2 與 phaseA/B/C 直接子項名稱；不是本次選用輸入。"
+      }
+    ],
+    "otherDiscovery": "只列 ~/.local/share/jcv-imap-* 名稱、直接 calculations 子項與存在的 runs/latest metadata；未逐根遞迴掃描。",
+    "selected": {
+      "root": "/home/chenkuichen/.local/share/jcv-imap",
+      "releaseId": "20261008-0000-989c3048",
+      "identity": "legacy full published snapshot; pre-scope schema",
+      "historical": true,
+      "notToday": true,
+      "files": [
+        {
+          "role": "producer run receipt",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/runs/latest.json",
+          "sha256": "f333bad91e16e6bfff34fefbe0bb0b0a78e179ae03b8558bbba7ade3708e17a6"
+        },
+        {
+          "role": "inputs",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/calculations/20261008-0000-989c3048/inputs.json",
+          "sha256": "2bafb5bce8c83707489058577078c8b9adb80e600c0930025c46f4bcc7f09473"
+        },
+        {
+          "role": "assembled",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/calculations/20261008-0000-989c3048/assembled.json",
+          "sha256": "989c3048ef8d4d49a44d09a6a71e1d49925d34cd3d1be140e9481154bb43b61d"
+        },
+        {
+          "role": "manifest",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/manifests/20261008-0000-989c3048.json",
+          "sha256": "9c0b7a0f793d0356abaf1b6a06d9c2675f1f81449e2df85b3a5f8f8899e0f17a"
+        },
+        {
+          "role": "approved judgment",
+          "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-46-rs-24/lecture/新手投資講座/industry-map/research/judgment/2026-10-09-b.json",
+          "sha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7"
+        },
+        {
+          "role": "approved rubric",
+          "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-46-rs-24/lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+          "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5"
+        },
+        {
+          "role": "published release",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/site/releases/20261008-0000-989c3048/release.json",
+          "sha256": "4813fae3998b514d37e135625db42eac4281c9fc1675027fb6bae2cdc47bea8a"
+        }
+      ],
+      "fullEvidence": {
+        "status": "LOCAL_PUBLISHED",
+        "cacheComplete": true,
+        "provider": "finmind",
+        "sourceStatus": "complete",
+        "universeN": 1982,
+        "marketStockCount": 1982,
+        "listed": 1089,
+        "otc": 893,
+        "scopeFieldPresent": false,
+        "fullMeaning": "producer 尚無 critical-early 分支；完整市場、完整資料 gates 與已發布 payload hash 共同證明舊版 full，不把缺少 scope 偷補為新 schema。",
+        "notPreview": "雜湊綁定的 producer 將 preview 回報為 PREVIEW_GATES_PASS_NOT_PUBLISHED；本 receipt 為 LOCAL_PUBLISHED。",
+        "publishedPayloadHashMatches": [
+          "data/stocks.json",
+          "index.html",
+          "packet.json",
+          "release.json"
+        ],
+        "rawCasHashesVerified": 23,
+        "requiredGates": true
+      },
+      "producer": {
+        "commit": "unknown",
+        "runReceipt": {
+          "role": "producer run receipt",
+          "path": "/home/chenkuichen/.local/share/jcv-imap/runs/latest.json",
+          "sha256": "f333bad91e16e6bfff34fefbe0bb0b0a78e179ae03b8558bbba7ade3708e17a6"
+        },
+        "compatibleCodeCommit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918",
+        "codeBindings": [
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/publish.mjs",
+            "sha256": "a2550b82cf867115d2b2b6ec7c4c5fa1056061e9f93585163f76225de3a8c8b2",
+            "commit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918"
+          },
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+            "sha256": "5de819f31a1c1779395cea279144606f012e796ce501c902b814ec15cb09457e",
+            "commit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918"
+          },
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+            "sha256": "4c020065d63675cda99a8173484b3c091f17c8284efceffe0c38ece7cdba84d8",
+            "commit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918"
+          }
+        ]
+      },
+      "bindings": {
+        "market": {
+          "field": "inputs.marketSha256",
+          "sha256": "edf2f60c4792872c579171d0ae2d2f43b7398f145f49429fad952ccc5f01a006",
+          "match": true
+        },
+        "filings": {
+          "field": "inputs.filingsSha256",
+          "sha256": "71b0b53847caa03b2fe21aad2f1c835128c8006e1d81a946724d051be09f98b6",
+          "match": true
+        },
+        "calendar": {
+          "field": "inputs.calendarSha256",
+          "sha256": "877fb0a2deb465623613d104f427a404c007357c7527710b241b0ebb2833975d",
+          "match": true
+        },
+        "judgment": {
+          "sha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7",
+          "match": true
+        },
+        "rubric": {
+          "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5",
+          "match": true
+        }
+      },
+      "approvedBundle": "2026-10-09-b",
+      "approvedRubric": "2026-09-27-legacy929",
+      "evaluationDate": "2026-10-08",
+      "runDate": "2026-10-09",
+      "filingsObservedOn": "2026-10-09",
+      "filingsPeriodEnds": [
+        "2026-06-30"
+      ],
+      "G": {
+        "frozenRowsMatched": 20,
+        "rows": 20,
+        "parentValidUntilFields": 120,
+        "sourceLevelValidUntilFields": 0,
+        "limit": "父層有效期與 EPS 季報旗標可重算；sources[].validUntil 全缺，不宣稱必要來源逐件有效期已齊。"
+      },
+      "F": {
+        "completeRows": 19,
+        "selectedDirectionId": 1,
+        "subjectFields": [
+          "market.stocks[].close",
+          "judgment.directions[].valuation",
+          "rubric.valuationBands",
+          "assembled.directions[].valuation.fairValue",
+          "assembled.directions[].valuation.upsidePct",
+          "assembled.directions[].valuation.thresholds",
+          "assembled.directions[].scores",
+          "assembled.directions[].rankingSensitivity"
+        ],
+        "recomputedF": false
+      },
+      "frozenProofStable": true,
+      "sha256sumVerified": true
+    },
+    "privacy": "收據只留定位、雜湊、欄位、日期 metadata 與判定；沒有輸入原文、價格、付費原始資料、本人交易或個資。"
+  }
+}

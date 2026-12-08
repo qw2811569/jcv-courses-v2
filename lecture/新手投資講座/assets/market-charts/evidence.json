@@ -1,0 +1,157 @@
+{
+  "as_of": "2026-09-16(Wed)",
+  "ohlc_file": ".tmp/course-r61-stage/chart-ohlc.json",
+  "stocks": [
+    {
+      "symbol": "1303",
+      "name": "南亞",
+      "story": "先看到富邦新店大量買入，才回頭研究塑化轉機；觀察幾個重要分點是否轉賣，決定下車。",
+      "story_sources": [
+        {
+          "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-17-需求再審/owner-prompts.md",
+          "line": 195,
+          "quote": "先看分點資訊，特別看富邦新店大量買入南亞"
+        },
+        {
+          "path": "docs/self-media/podcast/ep33/ep33-逐字稿.md",
+          "line": 124,
+          "quote": "5 月底的時候，我觀察到富邦新店這個分點呢，有大量買進南亞。"
+        }
+      ],
+      "trade_dates_status": "權證日期已找到，現股買賣日未找到；不能互換標示",
+      "events": [
+        {
+          "date": "2026-06-02(Tue)",
+          "label": "本人自述買南亞權證（非現股買點）",
+          "source": "ep33-逐字稿.md:120"
+        },
+        {
+          "date": "2026-06-22(Mon)",
+          "label": "權證先賣九成；本人自述獲利157%",
+          "source": "ep33-逐字稿.md:120"
+        },
+        {
+          "date": "2026-07-01(Wed)",
+          "label": "權證剩餘一成出清；本人自述獲利475%",
+          "source": "ep33-逐字稿.md:122；ep33/research.md:233 確認當日日期"
+        }
+      ],
+      "chart_window": [
+        "2026-05-18",
+        "2026-07-10"
+      ],
+      "chart_story": "五月底發現線索，六月中旬曾回落，後來價格上行。看真實波動，比只說「買到就漲」更能講決策。"
+    },
+    {
+      "symbol": "3481",
+      "name": "群創",
+      "story": "從籌碼集中度與散戶持股變化找線索，搭配熱門股和急跌後反彈的判斷；本人曾說賣在69。",
+      "story_sources": [
+        {
+          "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-17-需求再審/owner-prompts.md",
+          "line": 196,
+          "quote": "看到群創剛好有主力在偷偷吃貨，散戶在變少"
+        },
+        {
+          "path": "docs/self-media/podcast/ep35/ep35-逐字稿.md",
+          "line": 122,
+          "quote": "你看我那時候賣在 69，大家說你賣早了。"
+        }
+      ],
+      "trade_dates_status": "未找到確切買賣日期；不得把69元任一天當成本人賣出日",
+      "events": [],
+      "chart_window": [
+        "2026-03-16",
+        "2026-05-20"
+      ],
+      "chart_story": "可拿三月底、四月底兩個低點及五月突破畫W底，與本人交易故事分開標示。",
+      "w_example": {
+        "classification": "回顧性的兩次探低／突破教學例，非本人進場紀錄，也不證明主力吸籌",
+        "left_low": {
+          "date": "2026-03-30(Mon)",
+          "low": 23.65
+        },
+        "right_low": {
+          "date": "2026-04-27(Mon)",
+          "low": 22.95
+        },
+        "neckline": {
+          "date": "2026-04-16(Thu)",
+          "high": 28.9
+        },
+        "first_later_close_above_neckline": {
+          "date": "2026-05-07(Thu)",
+          "close": 29.75
+        }
+      }
+    },
+    {
+      "symbol": "2344",
+      "name": "華邦電",
+      "story": "本人認為記憶體需求仍在，急跌與原來的產業判斷不一致，因此抱約一個月，自述獲利40%。",
+      "story_sources": [
+        {
+          "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-17-需求再審/owner-prompts.md",
+          "line": 189,
+          "quote": "當時他下殺也不合理，結果我抱一個月獲利40%"
+        },
+        {
+          "path": "docs/self-media/podcast/ep31/ep31-逐字稿.md",
+          "line": 42,
+          "quote": "大家都知道我已經賣掉華邦電。"
+        }
+      ],
+      "trade_dates_status": "EP31研究資料確認2026-06-24(Wed)時已賣出；買賣精確日未找到，不可從40%回推日期",
+      "events": [],
+      "chart_window": [
+        "2026-04-01",
+        "2026-07-10"
+      ],
+      "chart_story": "圖上看四月至六月的真實震盪與上行，旁邊講本人判斷；不標虛構買點，也不把圖中任意區間報酬當本人40%。"
+    }
+  ],
+  "verification": {
+    "primary": "TWSE STOCK_DAY",
+    "rows_per_stock": {
+      "1303": 128,
+      "3481": 128,
+      "2344": 128
+    },
+    "checks": [
+      "所有日K低價≤開收盤≤高價",
+      "每股日期不重複",
+      "最後交易日2026-09-16(Wed)",
+      "每個原始月資料附SHA256"
+    ],
+    "secondary_crosscheck": [
+      {
+        "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/raw/2344-price.json",
+        "matched_rows": 74,
+        "comparison": "exact OHLC and traded shares"
+      },
+      {
+        "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/2344-prices.json",
+        "matched_rows": 2,
+        "comparison": "exact OHLC and traded shares"
+      }
+    ]
+  },
+  "chart_boundaries": [
+    "全部未還原日K，跨除權息應查事件；不能直接宣称總報酬。",
+    "K線呈現價格與量；吸籌派籌是搭配分點/集中度資料的解讀，不能由W形或漲跌直接證明。",
+    "不把回顧看見的形狀說成當時必定可知。",
+    "南亞權證獲利不是現股區間報酬；群創與華邦電不造本人交易箭頭。"
+  ],
+  "chip_data_available": [
+    {
+      "symbol": "1303",
+      "path": "docs/self-media/podcast/.cache/official/pre-spike-chip-study/TaiwanStockHoldingSharesPer/1303-2026-06-20-to-2026-08-30.json",
+      "description": "現存FinMind持股分級快取，從2026-06-26開始；沒有覆蓋五月底，不能驗證本人當時吸籌判斷。"
+    },
+    {
+      "symbol": "3481",
+      "path": "docs/self-media/podcast/.cache/official/pre-spike-chip-study/TaiwanStockHoldingSharesPer/3481-2026-06-20-to-2026-08-30.json",
+      "description": "現存FinMind持股分級快取，從2026-06-26開始；沒有覆蓋五月底，不能驗證本人當時吸籌判斷。"
+    }
+  ]
+}

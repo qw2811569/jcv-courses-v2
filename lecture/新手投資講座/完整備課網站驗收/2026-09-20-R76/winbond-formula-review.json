@@ -1,0 +1,82 @@
+{
+  "result": "formula_review",
+  "as_of": "2026-09-20",
+  "scope": "只讀重算；不修改 source",
+  "sources": [
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json",
+      "sha256": "b4d6d8fc8fbeba4fefe32c58232785a7b121fb39c2938e804f9406484f77b07b"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/conditional-candidate-basket-20260918.json",
+      "sha256": "64744d6806772a6511afc777e21bcce092c27a1dbf98a41f4721771e560cb2fc"
+    }
+  ],
+  "inputs": {
+    "window": "2026-07-01(Wed) to 2027-06-30(Wed)",
+    "price_date": "2026-09-15(Tue)",
+    "price_ntd": 169,
+    "base_forward_eps_before_new_cb": 30.175977055273027,
+    "existing_diluted_shares_bn": 4.72,
+    "scenario_pe": 8,
+    "attributable_profit_bn": 142.43061170088868,
+    "new_cb_amount_bn_ntd": 18,
+    "new_cb_conversion_price_range_ntd": [
+      150,
+      220
+    ]
+  },
+  "formulae": {
+    "incremental_shares_bn": "new CB face amount (TWD bn) / conversion price (TWD/share)",
+    "new_total_shares_bn": "existing diluted shares + incremental shares",
+    "new_eps_ntd": "unchanged attributable profit / new total diluted shares",
+    "condition_price_ntd": "new EPS × 8x"
+  },
+  "results": [
+    {
+      "case": "without_new_cb",
+      "new_cb_amount_bn_ntd": 0,
+      "conversion_price_ntd": null,
+      "incremental_shares_bn": 0,
+      "total_diluted_shares_bn": 4.72,
+      "attributable_profit_bn": 142.43061170088868,
+      "forward_eps_ntd": 30.175977055273027,
+      "pe": 8,
+      "condition_price_ntd": 241.4078164421842,
+      "upside_vs_9_16_price_pct": 42.844861800109
+    },
+    {
+      "case": "new_cb_180bn_full_conversion_at_150ntd",
+      "new_cb_amount_bn_ntd": 18,
+      "conversion_price_ntd": 150,
+      "incremental_shares_bn": 0.12,
+      "total_diluted_shares_bn": 4.84,
+      "attributable_profit_bn": 142.43061170088868,
+      "forward_eps_ntd": 29.427812334894355,
+      "pe": 8,
+      "condition_price_ntd": 235.42249867915484,
+      "upside_vs_9_16_price_pct": 39.30325365630465
+    },
+    {
+      "case": "new_cb_180bn_full_conversion_at_220ntd",
+      "new_cb_amount_bn_ntd": 18,
+      "conversion_price_ntd": 220,
+      "incremental_shares_bn": 0.08181818181818182,
+      "total_diluted_shares_bn": 4.801818181818182,
+      "attributable_profit_bn": 142.43061170088868,
+      "forward_eps_ntd": 29.66180857080226,
+      "pe": 8,
+      "condition_price_ntd": 237.2944685664181,
+      "upside_vs_9_16_price_pct": 40.41092814580951
+    }
+  ],
+  "finding": {
+    "mixed_basis": "241.41 = 30.175977 EPS × 8 uses existing diluted 4.72bn shares and is pre-new-CB. 235.42 = same profit divided by 4.84bn after 180bn/150 full conversion, then ×8; it is not a mix of undiluted EPS and diluted price.",
+    "boundary": "150 conversion gives 39.30% at 9/16 price 169; 220 gives 40.41%. Thus 40% is only the upper conversion-price sensitivity boundary, not a fixed target.",
+    "no_new_assumptions": [
+      "No change to revenue, margins, tax, profit, PE, or timing.",
+      "No extra shares beyond the explicitly stated 180bn / 150–220 conversion sensitivity.",
+      "The 4.72bn denominator is taken exactly from winbond-common-window base quarters as the existing diluted denominator."
+    ]
+  }
+}

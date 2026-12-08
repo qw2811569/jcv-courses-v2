@@ -1,0 +1,25 @@
+**結論：N-58 這一小段修改，靜態複審 PASS。我上一份抓到的 N-1 已經修好，沒找到新的具體 bug。** 但這不等於完整驗收：本機、HTTPS 和回歸測試都還沒跑過。
+
+報告只寫了一份：`docs/specs/imap/reviews/2026-10-10-v32-resume2-claude-anchor-readback-terminal.md`（SHA256 `3dd80264…eec5`，尚未 commit）。工作樹裡的 `receipt.json` 是別人改的，我沒有動。
+
+**目前的 source SHA：`v32-checks.mjs` = `bcf5f7daaee9591c3463ef7866442e3e245e5d73bbad3764ac0d1ae923a45b9e`**（HEAD `e689d25`）。其他 9 個相關檔的 SHA 和上一輪相同。
+
+**N-1 為什麼算修好**
+- **原本的問題**：測試失敗時要讀 `#status` 當診斷資料，舊寫法會先等這個節點出現，最多 3 秒。錯誤頁上根本沒有這個節點，等滿就丟錯，原本的錯誤訊息和路徑跟著被吃掉。
+- **改成什麼**：同一次 `evaluate` 一起讀 `readyState` 和 `statusText`，當下有什麼就拿什麼，不等。節點不存在時回 `null`。
+- **不會被誤判成 PASS**：`/^正常/.test(null)` 結果是 false，缺節點只會 FAIL。
+
+**原生 Firefox 證據對得上**
+- 第三次注入：受控回 403 之後到 entry FAIL 只隔 3046ms，正好是 3 秒狀態讀回超時加上 46ms 讀診斷。如果還是舊寫法會多等約 3 秒，所以光看時間就知道沒有卡在舊的等待點。evidence 裡 `statusText:null`、`detailCount:0` 和原始 timeout 訊息都在。
+- 三次注入跑的都是新版：`v32-checks.mjs` 最後修改在 18:28，三次注入在 18:30 到 18:32 之間。
+- 前兩次注入只打到 reload，guard 照設計判 FAIL，不採認是對的。
+
+**兩個不擋路的觀察**
+- **O-3**：第三次的 reload 其實沒有真的重新整理，它是在卸載舊頁前的等待就超時了。問題是這兩種失敗的 evidence 長得一模一樣，只看 reload 那條分不出 reload 到底有沒有發生。想更好查，可以加一個 `step` 欄位記錄失敗在哪一步，要不要做由主責決定。
+- **O-4**：anchor 失敗後頁面停在 403 錯誤頁，這時 `layout.after-interaction` 會 PASS，但那頁只有一行標題，PASS 沒有意義。整個 case 照樣是 FAIL。
+
+**主責下一步**
+- 現有的三引擎 smoke 收據（6 cases、651 checks、0 FAIL）跑的是前一版 `2b8ada22…`，我沒拿它來證明新版。
+- 還要跑：新版 `bcf5f7da…` 的三引擎 smoke、完整本機兩輪、HTTPS 和回歸。
+
+我沒跑任何 browser 或 test，沒看 Pi 的報告，也沒碰主責正在跑的 smoke。

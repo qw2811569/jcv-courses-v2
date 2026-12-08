@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-15(Thu) 18:26:35 +0800",
+  "cgroup": "/sys/fs/cgroup/user.slice/user-1001.slice/user@1001.service/app.slice/run-u5122.scope",
+  "nice": 10,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "files": {
+    "cpu.weight": "1000",
+    "cpu.stat": "usage_usec 47226\nuser_usec 36394\nsystem_usec 10831\nnice_usec 35982\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "cpuset.cpus": null,
+    "cpuset.cpus.effective": null,
+    "cgroup.controllers": "cpu memory pids"
+  }
+}

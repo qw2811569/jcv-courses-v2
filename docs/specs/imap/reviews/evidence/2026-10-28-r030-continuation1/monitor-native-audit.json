@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-28(Wed) 12:38:18 +0800",
+  "paths": {
+    "/opt/jcv-imap/current/scripts/imap/production-monitor.mjs": {
+      "exists": false
+    },
+    "/etc/systemd/system/jcv-imap-monitor.service": {
+      "exists": false
+    },
+    "/etc/systemd/system/jcv-imap-monitor.timer": {
+      "exists": false
+    },
+    "/run/jcv-imap-alert/sender.sock": {
+      "exists": false
+    },
+    "/var/lib/jcv-imap-monitor": {
+      "exists": false
+    }
+  },
+  "uid": null,
+  "groups": {
+    "jcv-imap-monitor": null,
+    "jcv-imap-readers": null,
+    "imap-alert-callers": null
+  }
+}

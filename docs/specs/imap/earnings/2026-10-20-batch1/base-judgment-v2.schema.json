@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "imap.judgment/v2",
+  "title": "IMAP 判斷包 v2",
+  "description": "研究判斷的 canonical 格式（規格 v1.3 §4.3）。合理價只存組成，不存某日算好的空間；所有數字為十進位字串。Claude 凍結於 2026-10-08。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "bundleId", "rubricVersion", "basedOn", "directions"],
+  "properties": {
+    "schema": { "const": "imap.judgment/v2" },
+    "bundleId": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9-]+$" },
+    "rubricVersion": { "type": "string", "minLength": 1 },
+    "basedOn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "sha256"],
+      "properties": {
+        "kind": { "enum": ["legacy-929-assembled", "judgment-v2"] },
+        "path": { "type": "string" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "directions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/direction" }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "decimal": { "type": "string", "pattern": "^-?\\d+(\\.\\d+)?$" },
+    "positiveDecimal": { "type": "string", "pattern": "^(0\\.\\d*[1-9]\\d*|[1-9]\\d*(\\.\\d+)?)$" },
+    "code": { "type": "string", "pattern": "^[0-9A-Z]{4,6}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "anyOf": [{ "required": ["url"] }, { "required": ["internalRef"] }],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "internalRef": { "type": "string", "minLength": 1, "description": "內部檔路徑或識別；不進公開投影" },
+        "date": { "$ref": "#/$defs/date" },
+        "validUntil": { "$ref": "#/$defs/date" }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "factor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "reason", "sources", "observedAt", "validUntil"],
+      "properties": {
+        "level": { "enum": [0, 0.5, 1] },
+        "gapStatus": { "enum": ["pending", "outlook", "opposing", "not_applicable"] },
+        "reason": { "type": "string", "minLength": 1 },
+        "sources": { "$ref": "#/$defs/sources" },
+        "observedAt": { "$ref": "#/$defs/date" },
+        "validUntil": { "$ref": "#/$defs/date" }
+      },
+      "allOf": [
+        { "if": { "properties": { "level": { "enum": [0.5, 1] } } }, "then": { "properties": { "sources": { "minItems": 1 } } } },
+        { "if": { "properties": { "level": { "const": 1 } } }, "then": { "not": { "required": ["gapStatus"] } } }
+      ]
+    },
+    "eps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "window"],
+      "properties": {
+        "value": { "$ref": "#/$defs/decimal" },
+        "window": { "type": "string", "minLength": 1, "description": "例：four-quarter、normalized、2026H2-2027H1-scenario、core-same-window" },
+        "periodEnd": { "$ref": "#/$defs/date" },
+        "dilution": { "enum": ["basic", "fully-diluted"] },
+        "note": { "type": "string" }
+      }
+    },
+    "multiple": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "sourceTier"],
+      "properties": {
+        "value": { "$ref": "#/$defs/positiveDecimal" },
+        "sourceTier": { "type": "string", "minLength": 1 }
+      }
+    },
+    "valuationCommon": {
+      "type": "object",
+      "required": ["method", "comparable", "quality", "sources", "validUntil"],
+      "properties": {
+        "comparable": { "type": "boolean" },
+        "quality": { "enum": ["anchored", "research", null] },
+        "sources": { "$ref": "#/$defs/sources" },
+        "validUntil": { "$ref": "#/$defs/date" },
+        "legacyBasis": { "type": "string", "description": "9/29 頁的 basis 原文，只作 provenance，不參與計算" }
+      },
+      "if": { "properties": { "comparable": { "const": true } } },
+      "then": { "properties": { "quality": { "enum": ["anchored", "research"] }, "sources": { "minItems": 1 } } }
+    },
+    "valuation": {
+      "oneOf": [
+        {
+          "allOf": [{ "$ref": "#/$defs/valuationCommon" }],
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["eps", "multiple"],
+          "properties": {
+            "method": { "const": "pe" },
+            "comparable": true, "quality": true, "sources": true, "validUntil": true, "legacyBasis": true,
+            "eps": { "$ref": "#/$defs/eps" },
+            "multiple": { "$ref": "#/$defs/multiple" }
+          }
+        },
+        {
+          "allOf": [{ "$ref": "#/$defs/valuationCommon" }],
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["eps", "multiple", "scenario"],
+          "properties": {
+            "method": { "const": "conditional" },
+            "comparable": true, "quality": true, "sources": true, "validUntil": true, "legacyBasis": true,
+            "eps": { "$ref": "#/$defs/eps" },
+            "multiple": { "$ref": "#/$defs/multiple" },
+            "scenario": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "assumptions"],
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "assumptions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+              }
+            }
+          }
+        },
+        {
+          "allOf": [{ "$ref": "#/$defs/valuationCommon" }],
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bvps", "pb"],
+          "properties": {
+            "method": { "const": "pb" },
+            "comparable": true, "quality": true, "sources": true, "validUntil": true, "legacyBasis": true,
+            "bvps": {
+              "type": "object", "additionalProperties": false, "required": ["value"],
+              "properties": { "value": { "$ref": "#/$defs/positiveDecimal" }, "periodEnd": { "$ref": "#/$defs/date" } }
+            },
+            "pb": {
+              "oneOf": [
+                {
+                  "type": "object", "additionalProperties": false, "required": ["mode", "value"],
+                  "properties": { "mode": { "const": "fixed" }, "value": { "$ref": "#/$defs/positiveDecimal" } }
+                },
+                {
+                  "type": "object", "additionalProperties": false, "required": ["mode", "peer", "peerBvps"],
+                  "description": "同日同業 PB：PB = 同業當日收盤 ÷ 同業每股淨值；同業收盤取自當日行情快照（IMAP-R006 凱基金）",
+                  "properties": {
+                    "mode": { "const": "peer-same-day" },
+                    "peer": {
+                      "type": "object", "additionalProperties": false, "required": ["code", "name"],
+                      "properties": { "code": { "$ref": "#/$defs/code" }, "name": { "type": "string" } }
+                    },
+                    "peerBvps": {
+                      "type": "object", "additionalProperties": false, "required": ["value"],
+                      "properties": { "value": { "$ref": "#/$defs/positiveDecimal" }, "periodEnd": { "$ref": "#/$defs/date" } }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "comparable", "quality", "reason", "sources", "validUntil"],
+          "properties": {
+            "method": { "const": "none" },
+            "comparable": { "const": false },
+            "quality": { "const": null },
+            "reason": { "type": "string", "minLength": 1 },
+            "sources": { "$ref": "#/$defs/sources" },
+            "validUntil": { "$ref": "#/$defs/date" },
+            "legacyBasis": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "catalyst": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event", "dated", "profitLink", "reason", "sources", "validUntil"],
+      "properties": {
+        "event": { "type": "boolean" },
+        "dated": { "type": "boolean" },
+        "profitLink": { "type": "boolean" },
+        "window": {
+          "type": "object", "additionalProperties": false, "required": ["start", "end"],
+          "properties": { "start": { "$ref": "#/$defs/date" }, "end": { "$ref": "#/$defs/date" } }
+        },
+        "reason": { "type": "string", "minLength": 1 },
+        "sources": { "$ref": "#/$defs/sources" },
+        "validUntil": { "$ref": "#/$defs/date" }
+      },
+      "allOf": [
+        { "if": { "properties": { "event": { "const": false } } }, "then": { "properties": { "dated": { "const": false }, "profitLink": { "const": false } } } },
+        { "if": { "anyOf": [{ "properties": { "event": { "const": true } } }, { "properties": { "dated": { "const": true } } }, { "properties": { "profitLink": { "const": true } } }] }, "then": { "properties": { "sources": { "minItems": 1 } } } }
+      ]
+    },
+    "direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "direction", "status", "representative", "members", "factors", "valuation", "catalyst", "headlineTemplate"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "direction": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["scored", "provisional", "initial"] },
+        "representative": {
+          "type": "object", "additionalProperties": false, "required": ["code", "name"],
+          "properties": { "code": { "$ref": "#/$defs/code" }, "name": { "type": "string", "minLength": 1 } }
+        },
+        "members": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/code" } },
+        "factors": {
+          "type": "object", "additionalProperties": false, "required": ["轉", "缺", "漲", "財"],
+          "properties": {
+            "轉": { "$ref": "#/$defs/factor" }, "缺": { "$ref": "#/$defs/factor" },
+            "漲": { "$ref": "#/$defs/factor" }, "財": { "$ref": "#/$defs/factor" }
+          }
+        },
+        "valuation": { "$ref": "#/$defs/valuation" },
+        "catalyst": { "$ref": "#/$defs/catalyst" },
+        "headlineTemplate": { "type": "string", "minLength": 1 },
+        "legacy": {
+          "type": "object", "additionalProperties": false,
+          "description": "9/29 原文 provenance，不參與計算",
+          "properties": { "headline": { "type": "string" }, "basis": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "jc30-checks/v1",
+  "checks": [
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "stdoutTail": "ℹ tests 64\nℹ suites 0\nℹ pass 64\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 28738.743968\n\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n",
+      "passed": true
+    },
+    {
+      "command": "npm run check:frozen",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n",
+      "evidenceSource": "Observed exec result 80a6b6; check:frozen completed independently after collector syntax error"
+    },
+    {
+      "command": "python3 docs/specs/imap/improvement/exams/runner/check-runner.py",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "Ran 11 tests in 1.175s\nOK\n",
+      "scope": "existing runner rejection/comparison checks; not a model-boundary proof"
+    }
+  ]
+}

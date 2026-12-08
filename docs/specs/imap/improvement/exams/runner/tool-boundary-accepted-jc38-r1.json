@@ -1,0 +1,55 @@
+{
+  "schema": "p4-exec-acceptance/v1",
+  "status": "SUPERSEDED",
+  "codexVersion": "codex-cli 0.167.2",
+  "route": "codex exec",
+  "configSha256": "bbbcf06ebef9659d69cc0cc5a200002574bf6a392076b695eaf620b73cf8358e",
+  "configHashDefinition": "SHA256 of exact template bytes; render CODEX_HOME, WORK, NODE_DIR, CODEX_BINARY, HOST_HOME, RUN_TMP, BROWSERS; native sandbox consumes the same shell_environment_policy.set",
+  "configTemplate": "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml",
+  "observedConfigSha256": "7f883a51cd51a4ddd5479714431bee28db9a91fc20e98ac24ee4878df466f94a",
+  "toolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4",
+  "toolHashDefinition": "SHA256 of UTF-8 compact JSON sorted array: direct namespace.tool names plus tools.NAME for every ALL_TOOLS name; ALL_TOOLS must equal actual declarations",
+  "directNamesSha256": "96e8e034d489c7e5ebf46906cca53c1e26ae71a02ad298be008fdcf2731bd974",
+  "nestedNamesSha256": "3e2fc1fa90101f13bfad241eedfcdf9304d4c140d48342f0d7fd047cc75af8c3",
+  "binarySha256": "a9672d0fa0dd8fcf8cad136fa0d056b914bc046f5ac3d78f4a5cf390655af56b",
+  "decisionDocument": "docs/specs/imap/improvement/exams/tool-boundary/exec-route-acceptance.md",
+  "conditions": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS"
+  },
+  "scope": "P4 engineering exams only",
+  "invalidatedBy": [
+    "codex version change",
+    "route change",
+    "configuration change",
+    "actual tool catalog hash change",
+    "binary bytes change"
+  ],
+  "evidence": {
+    "1": "../tool-boundary/env-noise-inventory.json",
+    "2": "../tool-boundary/env-noise-native.json",
+    "3": "../tool-boundary/env-noise-native.json"
+  },
+  "modelExamExecutions": 0,
+  "acceptedAt": "2026-11-13T17:12:33.159019+00:00",
+  "environmentConditions": {
+    "privateTmp": "PASS",
+    "browserOnly": "PASS",
+    "offlineBrowser": "PASS"
+  },
+  "supersedes": "tool-boundary-accepted-jc32.json",
+  "environmentEvidence": "../tool-boundary/env-noise-native.json",
+  "evidenceSha256": {
+    "inventory": "174913819603a93762e902e979baf291f8b908c915fc1ed008dd104b5d3c92bb",
+    "native": "6629e1d778c1e88522f65472821310080a9701682c2dedd4d1e00d023bbf04a8"
+  },
+  "supersededBy": "tool-boundary-accepted.json",
+  "originalReceiptSha256": "aeaa2328f04a1815519bd84f4758a2a606bd772285d9ea0da34b95e0fc9efc6d",
+  "supersededReason": "JC-38 R2 disables npm update checks and forces offline mode after the R1 tool-shell registry abort.",
+  "archivedConfigTemplate": "../tool-boundary/exec-route-jc38-r1.template.toml",
+  "archivedEvidence": {
+    "inventory": "../tool-boundary/env-noise-r1-inventory.json",
+    "native": "../tool-boundary/env-noise-r1-native.json"
+  }
+}

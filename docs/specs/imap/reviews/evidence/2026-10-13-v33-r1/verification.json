@@ -1,0 +1,33 @@
+{
+  "status": "PASS_LOCAL_TESTS_STAGING_NO_GO",
+  "sourceCommit": "1035486a77116d1601cf000f501aa204bb328231",
+  "candidateSha256": "68bd405e3a5a8f8471f1637c73ae4ffdbfad2652c4e0bd75da9bab8110e2f09e",
+  "imapRegression": {
+    "tests": 494,
+    "pass": 494,
+    "exit": 0,
+    "log": "imap-tests-final.log"
+  },
+  "monitorMock": {
+    "tests": 6,
+    "pass": 6,
+    "exit": 0,
+    "log": "monitor-final-r3.log"
+  },
+  "offlineFaultAndContinuousRunner": {
+    "cases": 12,
+    "pass": 12,
+    "externalFinmindCalls": 0,
+    "externalMarketNetworkCalls": 0,
+    "receipt": "p0-continuous-receipt.json",
+    "note": "executed before final report-accounting additions; final hash-bound rerun waits for resource admission"
+  },
+  "frozenInputs": {
+    "files": 105,
+    "pass": 105
+  },
+  "stagingCurrentMatrix": "NOT_EXECUTED",
+  "vmReboot": "NOT_EXECUTED",
+  "actualTodayEarly": "NOT_YET_RELEASED",
+  "realTelegramCalls": 0
+}

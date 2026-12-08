@@ -1,0 +1,15 @@
+{"path": "/var/lib/jcv-imap-staging/site/releases/20261008-1830-49fc3a4c", "uid": 995, "gid": 33, "mode": "0o2750", "symlink": false, "link": null}
+{"path": "/var/lib/jcv-imap-staging/site/releases/20261008-1830-49fc3a4c/data", "uid": 995, "gid": 33, "mode": "0o2750", "symlink": false, "link": null}
+{"path": "/var/lib/jcv-imap-staging/candidate-early", "uid": 995, "gid": 33, "mode": "0o750", "symlink": false, "link": null}
+{"path": "/var/lib/jcv-imap-staging/candidate-early/fee08f273dc6-8BdDVk", "uid": 995, "gid": 33, "mode": "0o700", "symlink": false, "link": null}
+{"path": "/var/lib/jcv-imap-staging/candidate-early/fee08f273dc6-8BdDVk/site/releases/20261008-1830-49fc3a4c", "uid": 995, "gid": 33, "mode": "0o750", "symlink": false, "link": null}
+{"path": "/var/lib/jcv-imap-staging/candidate-early/fee08f273dc6-8BdDVk/site/releases/20261008-1830-49fc3a4c/data", "uid": 995, "gid": 33, "mode": "0o750", "symlink": false, "link": null}
+uid=995(jcv-imap-staging) gid=33(www-data) groups=33(www-data)
+
+User=jcv-imap-staging
+Group=www-data
+DynamicUser=no
+ReadWritePaths=/var/lib/jcv-imap-staging /srv/jcv-imap-staging/site
+ProtectSystem=strict
+NoNewPrivileges=yes
+

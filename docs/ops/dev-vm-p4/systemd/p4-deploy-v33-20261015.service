@@ -1,0 +1,6 @@
+[Unit]
+Description=P4 IMAP v3.3 production deploy via O1 (IMAP-R022)
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/chenkuichen/.local/share/jcv-p4-scheduled/deploy-v33/run.sh
+TimeoutStartSec=4h

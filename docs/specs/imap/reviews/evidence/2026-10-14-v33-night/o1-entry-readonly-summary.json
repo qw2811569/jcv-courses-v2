@@ -1,0 +1,44 @@
+{
+  "clock": "2026-10-13(Tue) 13:55:36 +0800",
+  "vm": {
+    "name": "jcv-dev",
+    "id": "6713727124463636319",
+    "status": "RUNNING"
+  },
+  "projectSshKeyCount": 0,
+  "instanceSshKeyCount": 1,
+  "localGeneralManagementKeyPresent": false,
+  "dedicatedDeployStatusExit": 0,
+  "dedicatedReaderStatusExit": 0,
+  "rootAdaptersSourceMatches": {
+    "imap-admin": {
+      "localSha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+      "liveSha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+      "matches": true
+    },
+    "imap-deploy-gate": {
+      "localSha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+      "liveSha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+      "matches": true
+    }
+  },
+  "currentProgramTarSha256": "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+  "currentProgramManifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+  "permissions": {
+    "compute.instances.get": true,
+    "compute.instances.setMetadata": true,
+    "compute.projects.get": true,
+    "compute.projects.setCommonInstanceMetadata": true
+  },
+  "privilegedSessionOpened": false,
+  "productionMutation": false,
+  "loginAssessment": "Joyce current login and metadata-management permissions verified. Dedicated forced-command status works; no existing general root session proven and local general management key absent. O1 must reopen the authorized privileged window. No user login needed now; recheck token at Thursday window and ask login only on reauthentication failure.",
+  "instanceSshKeyMetadata": [
+    {
+      "userAndAlgorithm": "chenkuichen:ssh-rsa",
+      "expireOn": null,
+      "userName": null
+    }
+  ],
+  "evidenceFreshness": "Historical 2026-10-13 readonly receipt; Thursday must refresh. No production access in this night run."
+}

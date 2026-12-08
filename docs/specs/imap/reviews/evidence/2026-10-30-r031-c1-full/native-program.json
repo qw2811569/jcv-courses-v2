@@ -1,0 +1,385 @@
+{
+  "at": "2026-10-30(Fri) 18:51:22 +0800",
+  "identity": {
+    "project/project-id": "jcv-dev-joyce-20260605",
+    "instance/name": "jcv-dev",
+    "instance/id": "6713727124463636319"
+  },
+  "shared": {
+    "status": "PASS",
+    "revision": 113,
+    "stateSha256": "280583282fa6f395eae5c0ff6b66124c62959987d1696a6271d9d51e1bbf921d",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+  },
+  "program": {
+    "pointer": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o777",
+      "type": 40960,
+      "dev": 2049,
+      "ino": 66142,
+      "link": "/opt/jcv-imap/releases/7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+      "acl": {}
+    },
+    "sha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+    "manifestSha256": "dd9852f1713cc4f44499971af98c3a7e0fd3b74e303829bb2c12cc083a033a78",
+    "manifestEntries": 1366,
+    "sourceCommit": "7322426749e678205681b244a00ddad599c0d286",
+    "allManifestBytesExact": true,
+    "commit": {
+      "schema": "imap.r031-c1.commit/v1",
+      "authorization": "[REDACTED]",
+      "status": "STATIC_PROGRAM_INSTALLED_FULL_PENDING",
+      "receiptSha256": "125528945116b1783987a056d06ceb27b180fee394b86aa05c3787c9a4d8bc0a",
+      "tarSha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+      "manifestSha256": "dd9852f1713cc4f44499971af98c3a7e0fd3b74e303829bb2c12cc083a033a78",
+      "checkedAt": "2026-10-30(Fri) 00:16:51 +0800"
+    },
+    "receiptSha256": "125528945116b1783987a056d06ceb27b180fee394b86aa05c3787c9a4d8bc0a"
+  },
+  "protected": {
+    "/opt/jcv-imap/active-judgment-id": {
+      "sha256": "b3eedd454845dc44193c2f3e595e43fe0d0771dc1306f964a2b2338ac8c610c0",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 56821,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/opt/jcv-imap/bin/boundary-probe.py": {
+      "sha256": "96b176bde0ce69eb7591794e5443ea424b385ae4f8d0e7cb99a8fed7ff028eb5",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 51486,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/opt/jcv-imap/bin/imap-deploy-gate": {
+      "sha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 39358,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/opt/jcv-imap/bin/run-production.sh": {
+      "sha256": "468947ede9902894537b2d50e0b78031f6f4cb97282ecf4cf6ae8a9d72def17f",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 39359,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/opt/jcv-imap/bin/imap-reader-command": {
+      "sha256": "ebd4083dbc9cb186bbe3cfa16a27f12d46d7a1f70ef4460ba4340c4b00f97929",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 56296,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/opt/jcv-imap/bin/imap-admin": {
+      "sha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 54779,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/opt/jcv-imap/bin/imap-reader-gate.py": {
+      "sha256": "4bbd543e5818944b65a75c49644ed4111ef821bb0a0438e5b6ba568db8b3edba",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 56311,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/opt/jcv-imap/bin/site-permissions.py": {
+      "sha256": "ded76dd470e27cda6b95e703dace3625cfc76220a0ac536d94c262ffb4111957",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 39363,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/opt/jcv-imap/bin/production-maintenance.mjs": {
+      "sha256": "201e53f4978cbdd87645ebdb0ce5b5bfec08acf40609e422169f2b79c662e542",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 39361,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/systemd/system/jcv-imap.service": {
+      "sha256": "39dcf1bf88e9dff0e4776967fe707859b9da1c0ca28356f0626de5c07fa0f19b",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 39364,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/systemd/system/jcv-imap-watchdog.service": {
+      "sha256": "7eb92da7f196c4aa4194d3a6841e175f202437e772019ce70935b4b314aa8d10",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 39366,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/systemd/system/jcv-imap.timer": {
+      "sha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 63566,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/systemd/system/jcv-imap-watchdog.timer": {
+      "sha256": "5023393846abaa6cdd759b4bcbd8167ddbda706ab339cf4c8b44426596cdaf56",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 63840,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/systemd/system/pm2-chenkuichen.service": {
+      "sha256": "0f295411044f70ab72fa98b3c7b7cd640591df4ef1e1d5151a320aa2d3e1d6c3",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 69897,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/nginx/snippets/industry-map-location.conf": {
+      "sha256": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 823033,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/systemd/system/jcv-imap.service.d/30-imap-r026-timeout.conf": {
+      "sha256": "0b13053e626479961c63ff2533845e5fd4672f687c70c8ca7615d6b53595ba0f",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 65804,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/systemd/system/jcv-imap-rollback.service": {
+      "sha256": "0c482b3aef0881edb46bd75254c9fe7fd74f3bb1e31357e628630a8fda30f25c",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 39371,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/systemd/system/jcv-podcast-snapshot.service": {
+      "sha256": "eaab5bd646acaa932bfe097b646b22a3788e14371d5904a265eae547caa75efd",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 2201,
+        "link": null,
+        "acl": {}
+      }
+    },
+    "/etc/systemd/system/jcv-podcast-snapshot.timer": {
+      "sha256": "11c7890d8c27bf24f350cb1de31e03733c367b1a8e098e0c8d194eb84387bbc3",
+      "metadata": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644",
+        "type": 32768,
+        "dev": 2049,
+        "ino": 3180,
+        "link": null,
+        "acl": {}
+      }
+    }
+  },
+  "locks": {
+    "/opt/jcv-imap/.deployment.lock": {
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "type": 32768,
+      "dev": 2049,
+      "ino": 48553,
+      "link": null,
+      "acl": {}
+    },
+    "/var/lib/jcv-imap/state/run.lock": {
+      "uid": 998,
+      "gid": 33,
+      "mode": "0o664",
+      "type": 32768,
+      "dev": 2049,
+      "ino": 47637,
+      "link": null,
+      "acl": {}
+    },
+    "/var/lib/jcv-imap/state/publish.flock": {
+      "uid": 998,
+      "gid": 998,
+      "mode": "0o640",
+      "type": 32768,
+      "dev": 2049,
+      "ino": 52626,
+      "link": null,
+      "acl": {}
+    },
+    "/var/lib/jcv-imap/state/finmind-budget.flock": {
+      "uid": 998,
+      "gid": 998,
+      "mode": "0o640",
+      "type": 32768,
+      "dev": 2049,
+      "ino": 5537,
+      "link": null,
+      "acl": {}
+    }
+  },
+  "service": {
+    "rc": 0,
+    "stdout": "TimeoutStartUSec=30min\nMainPID=0\nResult=success\nExecMainStartTimestamp=Fri 2026-10-30 10:30:00 UTC\nExecMainExitTimestamp=Fri 2026-10-30 10:31:51 UTC\nExecMainStatus=0\nId=jcv-imap.service\nActiveState=inactive\nSubState=dead\nDropInPaths=/etc/systemd/system/jcv-imap.service.d/30-imap-r026-timeout.conf\nInvocationID=e37fcb237a91458f9ed65ef18f8afd1d\n\nTimeoutStartUSec=1min\nMainPID=0\nResult=success\nExecMainStartTimestamp=Fri 2026-10-30 10:35:00 UTC\nExecMainExitTimestamp=Fri 2026-10-30 10:35:01 UTC\nExecMainStatus=0\nId=jcv-imap-watchdog.service\nActiveState=inactive\nSubState=dead\nDropInPaths=\nInvocationID=bef83b15fa9648318521fd1c3ac010e9\n\nTimeoutStartUSec=45s\nMainPID=0\nResult=success\nExecMainStartTimestamp=n/a\nExecMainExitTimestamp=n/a\nExecMainStatus=0\nId=jcv-imap-rollback.service\nActiveState=inactive\nSubState=dead\nDropInPaths=\nInvocationID=\n",
+    "stderr": ""
+  },
+  "timers": {
+    "rc": 0,
+    "stdout": "TimersCalendar={ OnCalendar=Sat *-*-* 10:00:00 Asia/Taipei ; next_elapse=Sat 2026-10-31 02:00:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 22:40:00 Asia/Taipei ; next_elapse=Fri 2026-10-30 14:40:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 20:00:00 Asia/Taipei ; next_elapse=Fri 2026-10-30 12:00:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 18:30:00 Asia/Taipei ; next_elapse=Mon 2026-11-02 10:30:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 16:40:00 Asia/Taipei ; next_elapse=Mon 2026-11-02 08:40:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 16:10:00 Asia/Taipei ; next_elapse=Mon 2026-11-02 08:10:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 15:40:00 Asia/Taipei ; next_elapse=Mon 2026-11-02 07:40:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 15:10:00 Asia/Taipei ; next_elapse=Mon 2026-11-02 07:10:00 UTC }\nNextElapseUSecRealtime=Fri 2026-10-30 12:00:00 UTC\nLastTriggerUSec=Fri 2026-10-30 10:30:00 UTC\nId=jcv-imap.timer\nActiveState=active\nUnitFileState=enabled\n\nTimersCalendar={ OnCalendar=*-*-* *:05,35:00 Asia/Taipei ; next_elapse=Fri 2026-10-30 11:05:00 UTC }\nNextElapseUSecRealtime=Fri 2026-10-30 11:05:00 UTC\nLastTriggerUSec=Fri 2026-10-30 10:35:00 UTC\nId=jcv-imap-watchdog.timer\nActiveState=active\nUnitFileState=enabled\n",
+    "stderr": ""
+  },
+  "counter": {
+    "calls": 15,
+    "date": "2026-10-30",
+    "dateLabel": "2026-10-30(Fri)",
+    "limit": 40
+  },
+  "quotaCached": {
+    "/var/lib/jcv-imap/state/finmind-quota.json": {
+      "sha256": "dfc4350ad3eeb6dde971de39df5690202e205e6435979fe888e345e6c337cc59",
+      "value": {
+        "checkedAt": "2026-10-30T10:30:01.455Z",
+        "limit": 6000,
+        "remaining": 5706,
+        "reserve": 100,
+        "used": 294
+      }
+    }
+  },
+  "p2": {
+    "rc": 0,
+    "stdout": "MainPID=683\nNRestarts=0\nActiveState=active\n",
+    "stderr": ""
+  },
+  "p2Health": {
+    "rc": 0,
+    "stdout": "200",
+    "stderr": ""
+  },
+  "p3": {
+    "rc": 0,
+    "stdout": "MainPID=0\nNRestarts=0\nId=jcv-podcast-snapshot.service\nActiveState=inactive\nUnitFileState=disabled\n\nTimersCalendar={ OnCalendar=Fri *-*-* 16:00:00 Asia/Taipei ; next_elapse=Fri 2026-11-06 08:00:00 UTC }\nTimersCalendar={ OnCalendar=Thu *-*-* 16:00:00 Asia/Taipei ; next_elapse=Thu 2026-11-05 08:00:00 UTC }\nTimersCalendar={ OnCalendar=Wed *-*-* 16:00:00 Asia/Taipei ; next_elapse=Wed 2026-11-04 08:00:00 UTC }\nTimersCalendar={ OnCalendar=Tue *-*-* 16:00:00 Asia/Taipei ; next_elapse=Tue 2026-11-03 08:00:00 UTC }\nTimersCalendar={ OnCalendar=Mon *-*-* 16:40:00 Asia/Taipei ; next_elapse=Mon 2026-11-02 08:40:00 UTC }\nId=jcv-podcast-snapshot.timer\nActiveState=active\nUnitFileState=enabled\n",
+    "stderr": ""
+  },
+  "monitor": {
+    "/run/jcv-imap-alert/sender.sock": false,
+    "/opt/jcv-imap-monitor": false,
+    "/var/lib/jcv-imap-monitor": false,
+    "/etc/systemd/system/jcv-imap-monitor.service": false,
+    "/etc/systemd/system/jcv-imap-reader.service": false,
+    "/etc/systemd/system/jcv-imap-monitor.timer": false
+  },
+  "policySource": "// Shared publisher/monitor policy; no runtime I/O on import.\nexport const DAILY_LIMIT = 40;\n"
+}

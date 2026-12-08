@@ -1,0 +1,7 @@
+[Unit]
+Description=Start P4 IMAP v3.3 deploy at 2026-10-15 08:50
+[Timer]
+OnCalendar=2026-10-15 08:50:00 Asia/Taipei
+Persistent=true
+[Install]
+WantedBy=timers.target

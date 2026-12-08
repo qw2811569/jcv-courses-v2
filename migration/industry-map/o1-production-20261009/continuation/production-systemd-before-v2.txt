@@ -1,0 +1,82 @@
+# /etc/systemd/system/jcv-imap.service
+[Unit]
+Description=JCV IMAP production publisher
+ConditionHost=jcv-dev*
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+User=jcv-imap
+Group=www-data
+WorkingDirectory=/opt/jcv-imap/current
+Environment=PATH=/opt/jcv-imap/runtime/bin:/usr/bin:/bin
+ExecStart=/bin/bash /opt/jcv-imap/bin/run-production.sh live
+TimeoutStartSec=20min
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/jcv-imap /srv/jcv-imap/site
+RestrictSUIDSGID=true
+
+# /etc/systemd/system/jcv-imap-watchdog.service
+[Unit]
+Description=JCV IMAP production watchdog
+ConditionHost=jcv-dev*
+[Service]
+Type=oneshot
+User=jcv-imap
+Group=www-data
+WorkingDirectory=/opt/jcv-imap/current
+Environment=PATH=/opt/jcv-imap/runtime/bin:/usr/bin:/bin
+ExecStart=/bin/bash /opt/jcv-imap/bin/run-production.sh watchdog
+TimeoutStartSec=1min
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/jcv-imap /srv/jcv-imap/site
+
+# /etc/systemd/system/jcv-imap-rollback.service
+[Unit]
+Description=JCV IMAP release rollback
+[Service]
+Type=oneshot
+User=jcv-imap
+Group=www-data
+WorkingDirectory=/opt/jcv-imap/current
+Environment=IMAP_DATA_ROOT=/var/lib/jcv-imap
+ExecStart=/opt/jcv-imap/runtime/bin/node /opt/jcv-imap/bin/production-maintenance.mjs rollback
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/jcv-imap /srv/jcv-imap/site
+
+# /etc/systemd/system/jcv-imap.timer
+[Unit]
+Description=JCV IMAP production trial schedule
+[Timer]
+OnCalendar=Mon..Fri *-*-* 18:30:00 Asia/Taipei
+OnCalendar=Mon..Fri *-*-* 20:00:00 Asia/Taipei
+OnCalendar=Mon..Fri *-*-* 22:40:00 Asia/Taipei
+OnCalendar=Sat *-*-* 10:00:00 Asia/Taipei
+Persistent=false
+AccuracySec=1s
+Unit=jcv-imap.service
+[Install]
+WantedBy=timers.target
+
+# /etc/systemd/system/jcv-imap-watchdog.timer
+[Unit]
+Description=JCV IMAP production watchdog schedule
+[Timer]
+OnCalendar=*-*-* *:00,30:00 Asia/Taipei
+Persistent=false
+AccuracySec=1s
+Unit=jcv-imap-watchdog.service
+[Install]
+WantedBy=timers.target

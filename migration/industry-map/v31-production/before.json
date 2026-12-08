@@ -1,0 +1,69 @@
+{
+  "observedAt": "2026-10-10(Sat) 01:19:59+0800",
+  "host": "jcv-dev",
+  "vm": "jcv-dev",
+  "project": "jcv-dev-joyce-20260605",
+  "backupRoot": "/opt/jcv-imap/backups/v31-window-20261010T011959",
+  "programBefore": "/opt/jcv-imap/releases/e43083cdcbad56532574431b00403639928b7e4b00954d10f3713dcb1046944a",
+  "programPointer": "/opt/jcv-imap/releases/e43083cdcbad56532574431b00403639928b7e4b00954d10f3713dcb1046944a",
+  "siteBefore": "/srv/jcv-imap/site/releases/20261009-2240-c3ff3c51",
+  "sitePointer": "releases/20261009-2240-c3ff3c51",
+  "files": {
+    "approved-bundles": {
+      "source": "/opt/jcv-imap/approved-bundles.json",
+      "sha256": "d63cae42e61bb43773c522ca4e56d2ea36371e047edc92d96a6d5bdd980ee639"
+    },
+    "selector": {
+      "source": "/opt/jcv-imap/active-judgment-id",
+      "sha256": "b3eedd454845dc44193c2f3e595e43fe0d0771dc1306f964a2b2338ac8c610c0"
+    },
+    "packet-before": {
+      "source": "/srv/jcv-imap/site/current/packet.json",
+      "sha256": "898f71cca7ea790dfba944c1860fc4513330075003de41719479f8c3dff84894"
+    },
+    "release-before": {
+      "source": "/srv/jcv-imap/site/current/release.json",
+      "sha256": "0ee0be5cdfbf05bb6a77bbf4d1b59ff984669b96929649ae07b039ba787e06b4"
+    },
+    "status-before": {
+      "source": "/srv/jcv-imap/site/status.json",
+      "sha256": "95ca813668e3d2b0b30a3827b119a22f95cf1c3a052c6440c272f13754316922"
+    },
+    "manifest-before": {
+      "source": "/opt/jcv-imap/current/bundle-manifest.json",
+      "sha256": "051e48aeeeb5db655b0a75d20c735ffbd6a857282e6d7df647a054f60b79921a"
+    }
+  },
+  "nginxSha256": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e",
+  "nginxConfigShas": {
+    "/etc/nginx/fastcgi.conf": "dc4a3e6f16eb08000fb4a4ba6aaf9faeb50d55a3eaf152907938632f5b85b3aa",
+    "/etc/nginx/nginx.conf": "4869cddce1030ceffb99bf88b1a64a0ec2b5d51c0c2377958f48533bae320522",
+    "/etc/nginx/snippets/invest-class-presenter-sync-location.conf": "3cc49bd1d863f24d698cb3801b7356113be68f6c2056e9e8cafec3ac248664e0",
+    "/etc/nginx/snippets/jcv-api-auth-secret.conf": "8ea6bc17b897ad150a3fd190fd628cae65ea29e0dc11710f7bf934fa931425e4",
+    "/etc/nginx/snippets/fastcgi-php.conf": "a9dd98bf9631d727f0a846a9c7f4fe6193468a714c782df26d5cc9a7756411f2",
+    "/etc/nginx/snippets/podcast-cron-location.conf": "ada6dd5956a2242c0268a81a1aff8cd8ea9acfabb853be7a691e55b234c0c169",
+    "/etc/nginx/snippets/invest-class-location.conf": "ba172536c119873848ca77d55feab7089f4a2c3d3122262e4fde7808955707b7",
+    "/etc/nginx/snippets/stock-game-929-v2-location.conf": "ac6e4debbe464f7ce07bbbb9b70b3b04156e9e27360b557b30800933be8c6b6e",
+    "/etc/nginx/snippets/stock-game-929-location.conf": "9fcbba82411ef2288e57111bcd0b7b683decf94665a3acdfc0fe6aaf877ca5de",
+    "/etc/nginx/snippets/snakeoil.conf": "69de463039725a6636b5a3ca87a0968dde646279bc8bb4419d200f547448a55a",
+    "/etc/nginx/snippets/industry-map-location.conf": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e",
+    "/etc/nginx/snippets/jcv-dashboard-basic-auth.conf": "fbd55223ebe1e1551ed328e756432e435cef24ad77de7a28b40a9eada5e8da25",
+    "/etc/nginx/snippets/pen-game-location.conf": "e894f2b4c230c29a6fd2c12288c86eb5a6f65526279c2dc5e5458a3a5270ed75",
+    "/etc/nginx/sites-enabled/jcv-dev.conf": "1b89607a5c97af090255974b7324462a2f61367a2b9c7b43e098f4fcc36a5968",
+    "/etc/nginx/modules-enabled/50-mod-http-xslt-filter.conf": "9a66703196a121300eb20c4fcbdbffca8ab662793d9b16eac6c10d65cc2733a3",
+    "/etc/nginx/modules-enabled/50-mod-stream.conf": "a1bf6e1e25eedbd7e6f816bd608f0a54adc1f2cdb238580890d03574296b81eb",
+    "/etc/nginx/modules-enabled/70-mod-stream-geoip2.conf": "8600573de6c41876bd679b89f4e8f298b19bfa9d51701e348206c92c0747c492",
+    "/etc/nginx/modules-enabled/50-mod-http-image-filter.conf": "1c155b881a2ccec0d14a7ea4569d5791e4998aa94ea1efef5080641216774c7f",
+    "/etc/nginx/modules-enabled/50-mod-http-geoip2.conf": "fcf0f66b8668ce6969314b16c5be6437bb0954b809238617eeb3cb075e084d4b",
+    "/etc/nginx/modules-enabled/50-mod-mail.conf": "5e3838f1653ca24c82d0dee5b3db7de73221fbfff8aed8c2fc157fa6252f5f9d",
+    "/etc/nginx/sites-available/jcv-dev-https.conf": "1b89607a5c97af090255974b7324462a2f61367a2b9c7b43e098f4fcc36a5968",
+    "/etc/nginx/sites-available/jcv-dev.conf": "d7cbe73604650c12595dc948bf12a1c3b900d36f756ea89588260993babbf61f"
+  },
+  "timerSha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+  "timerContent": "[Unit]\nDescription=JCV IMAP critical early and full production trial schedule\n[Timer]\nOnCalendar=Mon..Fri *-*-* 15:10:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 15:40:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 16:10:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 16:40:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 18:30:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 20:00:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 22:40:00 Asia/Taipei\nOnCalendar=Sat *-*-* 10:00:00 Asia/Taipei\nPersistent=false\nAccuracySec=1s\nUnit=jcv-imap.service\n[Install]\nWantedBy=timers.target\n",
+  "timer": "NextElapseUSecRealtime=Sat 2026-10-10 02:00:00 UTC\nActiveState=active\nUnitFileState=enabled",
+  "service": "MainPID=0\nControlPID=0\nExecMainStatus=0\nActiveState=inactive",
+  "dfRoot": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root        49G   32G   17G  65% /",
+  "freeBytes": 18150424576,
+  "runLockAvailable": true
+}

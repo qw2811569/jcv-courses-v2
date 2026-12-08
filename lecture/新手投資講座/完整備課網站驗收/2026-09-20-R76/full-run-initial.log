@@ -1,0 +1,675 @@
+PASS  build-course-materials.mjs        rebuild every artefact from 課堂主稿.json
+PASS  build-course-hub.mjs              course hub is generated from the current local content round and all required links are current
+FAIL  check-pen-market-game.mjs         game arithmetic, schedule and deck contract
+----- check-pen-market-game.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 教案必須保留：學員只有一個身份：股民
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-pen-market-game.mjs:159:4
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.1
+----- check-pen-market-game.mjs stdout tail -----
+
+PASS  rehearse-pen-market-game.mjs      scripted 15-minute run sheet: 35 quick actions, four table windows, demo/actual separation
+PASS  check-runbook-slide-map.mjs       the run-sheet slide numbers and titles resolve against the built deck, and every timing row has a line
+PASS  check-runbook-slide-map.test.mjs  wrong printed page, title, missing section, missing slide and empty cue are rejected using isolated fixtures
+PASS  build-runsheet-print.mjs          the printed A4 run-sheet fallback is still generated from the current master
+FAIL  check-shipped-materials.mjs       string contract on the built artefacts
+----- check-shipped-materials.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 
+  - 私人備課 缺少必要內容「優先看緯創、智邦、奇鋐」
+  - 私人備課 缺少必要內容「這是研究順位」
+  - 私人備課 缺少必要內容「吸籌，就是主力持倉增加」
+  - 私人備課 缺少必要內容「派籌，就是主力持倉減少」
+  - 私人備課 缺少必要內容「三輪的增減，不等於長期意圖的證明」
+  - 私人備課 缺少必要內容「本輪課程資料沒有取得分點進出的資料」
+  - 私人備課 缺少必要內容「早期人工16＋後續新增4」
+  - 課堂投影 缺少必要內容「順位判準」
+  - 課堂投影 缺少必要內容「緯創列的是基準試算」
+  - 課堂投影 缺少必要內容「每股營收約264.80元，採用PS約5.18倍」
+  - 課堂投影 缺少必要內容「完整模型條件價1,372.32元」
+  - 課堂投影 缺少必要內容「對9/16收盤1,415元：<b>−3.02%</b>」
+  - 課堂投影 缺少必要內容「5.18倍PS與25倍PE採同一獲利假設」
+  - 課堂投影 缺少必要內容「頁上輸入取概數，條件價按未四捨五入模型計算」
+  - 課堂投影 缺少必要內容「本輪五檔籃子」
+----- check-shipped-materials.mjs stdout tail -----
+
+PASS  check-stock-reasoning.mjs         seven named stocks have a long-form explanation plus explicit failure conditions
+PASS  check-candidate-board.mjs         original A/B challengers are all on the same comparison table with current candidates
+PASS  check-candidate-board-mutation.mjscandidate price and derived-space mutations must fail before publication
+PASS  check-conditional-appendix.mjs    private and after-class conditional appendix rows retain canonical qualifiers
+PASS  check-conditional-appendix-mutation.mjsbare conditional appendix rows must fail before publication
+PASS  check-conditional-surface.mjs     every conditional headline in private, after-class and projector semantic blocks retains its canonical anchor
+FAIL  check-conditional-surface-mutation.mjsbare conditional prose mutations must fail on all three shipped surfaces
+----- check-conditional-surface-mutation.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface-mutation.mjs:41
+  if (!changed) throw new Error(`could not find the 3661 conditional block in ${name}`);
+                      ^
+
+Error: could not find the 3661 conditional block in 分享教材/classroom.html
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface-mutation.mjs:41:23
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-conditional-surface-mutation.mjs stdout tail -----
+
+PASS  check-temp-mutation-mutation.mjs  restore verification rejects a truncated write-back
+PASS  check-rendered-tag-leak.mjs       no shipped surface prints an escaped HTML tag as visible text
+PASS  check-content-seams.mjs           owner language, stale research source, interaction parity and PS multiple bridge
+FAIL  check-final-checklist.mjs         final checklist rows, current VM/Artifact receipts and Podcast handoff point to the same release
+----- check-final-checklist.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-final-checklist.mjs:32
+if(!artifactRound || !/^course-artifact-sync-\d{8}-r\d+$/.test(artifactRound))throw new Error('manifest does not pin native Artifact receipt round');
+                                                                                    ^
+
+Error: manifest does not pin native Artifact receipt round
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-final-checklist.mjs:32:85
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-final-checklist.mjs stdout tail -----
+
+PASS  check-flow-layout.mjs             flow diagrams at 1440/1280/1024 and projector sizes
+PASS  check-flow-locations.test.mjs     missing chains, duplicate substitutions and wrong teaching locations fail in isolated DOM fixtures
+FAIL  check-deck-fits.mjs               every classroom slide fits the frame at 5 viewports
+----- check-deck-fits.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 
+  - 1024x768 第34頁「南亞：先看到買盤，才追問為何買」超出畫面 3px，現場要捲動才看得到結尾
+  - 1024x768 第35頁「群創：熱門股回落，我先看籌碼」超出畫面 3px，現場要捲動才看得到結尾
+  - 1024x768 第36頁「華邦電：需求的故事還在，我買回落」超出畫面 3px，現場要捲動才看得到結尾
+  - 1024x768 第37頁「W底：先認兩隻腳，再看頸線」超出畫面 3px，現場要捲動才看得到結尾
+  - 1280x800 第25頁「轉｜旺宏：首季營業利益轉正」超出畫面 4px，現場要捲動才看得到結尾
+  - 1280x800 第26頁「轉｜群創：面板廠封裝轉型已有客戶出貨」超出畫面 34px，現場要捲動才看得到結尾
+  - 1280x800 第27頁「缺｜華邦電：管理層稱2026及2027產」超出畫面 34px，現場要捲動才看得到結尾
+  - 1280x800 第28頁「缺｜京元電子：測試產能滿載，擴產預算提高」超出畫面 34px，現場要捲動才看得到結尾
+  - 1280x800 第29頁「漲｜南亞科：DRAM第四季平均售價提高」超出畫面 34px，現場要捲動才看得到結尾
+  - 1280x800 第30頁「漲｜台塑：公司確認3月主要產品均價月增9」超出畫面 34px，現場要捲動才看得到結尾
+  - 1280x800 第31頁「財｜南亞科：第一季每股賺8.41元」超出畫面 34px，現場要捲動才看得到結尾
+  - 1280x800 第32頁「財｜緯穎：首季淨利年增44.1%」超出畫面 34px，現場要捲動才看得到結尾
+  - 1280x800 第34頁「南亞：先看到買盤，才追問為何買」超出畫面 71px，現場要捲動才看得到結尾
+  - 1280x800 第35頁「群創：熱門股回落，我先看籌碼」超出畫面 71px，現場要捲動才看得到結尾
+  - 1280x800 第36頁「華邦電：需求的故事還在，我買回落」超出畫面 71px，現場要捲動才看得到結尾
+----- check-deck-fits.mjs stdout tail -----
+
+PASS  check-deck-diagram-scale.mjs      valuation diagrams conserve amounts and render faithful proportions and readable labels
+PASS  check-figures-render.mjs          the shipped illustrations are the reviewed bytes and actually decode
+PASS  check-figures-render.test.mjs     isolated fixtures reject wrong images, truncation, missing sources and incorrect tier identities
+PASS  check-outreach-facts.mjs          current outreach, registration, traffic, HTML and PDF facts agree
+FAIL  check-doc-counts.mjs              the navigation docs state the counts the master actually has
+----- check-doc-counts.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 每張課後卡必須明確標示 audience=public 或 private
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-doc-counts.mjs:36:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.1
+----- check-doc-counts.mjs stdout tail -----
+
+FAIL  check-valuation-units.mjs         %/張/倍 arithmetic holds inside every sentence that states it
+----- check-valuation-units.mjs stderr -----
+check-valuation-units FAIL：7 條
+  - V9: 課堂主稿.json｜豐兩份年度預估橋接到 2026H2–2027H1，11–14 倍的價格區間是 213.37–293.79 元，對 9/18 收盤：情境句 293.79÷14=20.99 既不是這句話裡寫出來的每股，也不是決選表任何一列的 EPS；293.79 也不是任何一列現價
+  - V9: 課堂主稿.json｜|-32.70%||||基準情境||7.35元||16.9倍|||124.26元|||-0.59%||||高情境||8.07元||19倍|||15：情境句 8.07÷9=0.90 既不是這句話裡寫出來的每股，也不是決選表任何一列的 EPS；8.07 也不是任何一列現價
+  - V9: 奎叔完整備課-2026-09-15.html｜豐兩份年度預估橋接到 2026H2–2027H1，11–14 倍的價格區間是 213.37–293.79 元，對 9/18 收盤：情境句 293.79÷14=20.99 既不是這句話裡寫出來的每股，也不是決選表任何一列的 EPS；293.79 也不是任何一列現價
+  - V9: 奎叔完整備課-2026-09-15.html｜|||||||估值驗算||基準：四季EPS30.176×8倍，CB全轉低緣235.42元：句子宣告 30.176×8=241.41，但印出 235.42（235.42 也不是任何一列現價）
+  - V9: 奎叔完整備課-2026-09-15.html｜|-32.70%||||基準情境||7.35元||16.9倍|||124.26元|||-0.59%||||高情境||8.07元||19倍|||15：情境句 8.07÷9=0.90 既不是這句話裡寫出來的每股，也不是決選表任何一列的 EPS；8.07 也不是任何一列現價
+  - V9: 分享教材/after-class.html｜|||||||估值驗算||基準：四季EPS30.176×8倍，CB全轉低緣235.42元：句子宣告 30.176×8=241.41，但印出 235.42（235.42 也不是任何一列現價）
+  - V9: 分享教材/after-class.html｜|-32.70%||||基準情境||7.35元||16.9倍|||124.26元|||-0.59%||||高情境||8.07元||19倍|||15：情境句 8.07÷9=0.90 既不是這句話裡寫出來的每股，也不是決選表任何一列的 EPS；8.07 也不是任何一列現價
+----- check-valuation-units.mjs stdout tail -----
+  "V9: 奎叔完整備課-2026-09-15.html｜|-32.70%||||基準情境||7.35元||16.9倍|||124.26元|||-0.59%||||高情境||8.07元||19倍|||15：情境句 8.07÷9=0.90 既不是這句話裡寫出來的每股，也不是決選表任何一列的 EPS；8.07 也不是任何一列現價",
+  "V9: 分享教材/after-class.html｜|||||||估值驗算||基準：四季EPS30.176×8倍，CB全轉低緣235.42元：句子宣告 30.176×8=241.41，但印出 235.42（235.42 也不是任何一列現價）",
+  "V9: 分享教材/after-class.html｜|-32.70%||||基準情境||7.35元||16.9倍|||124.26元|||-0.59%||||高情境||8.07元||19倍|||15：情境句 8.07÷9=0.90 既不是這句話裡寫出來的每股，也不是決選表任何一列的 EPS；8.07 也不是任何一列現價"
+ ],
+ "notes": [
+  "V4：本輪教材沒有 PS→PE 換算句（若之後補回來，這條會自動生效）",
+  "V5：本輪教材沒有帶自帶例子的「差 N 倍」句"
+ ],
+ "claim": "只驗「同一句話裡的數字彼此成立」與「敘述對得上主稿決選表」；不驗數字對不對得上外部來源、不驗版面、不驗發布"
+}
+PASS  recompute-candidate-space.mjs     the twelve-row core/conditional/watch authority is self-consistent and matches the after-class decision table row by row
+FAIL  check-recompute-surface-mutation.mjsthe recompute CLI must not print a conditional seat as an unconditional 40% pass
+----- check-recompute-surface-mutation.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-recompute-surface-mutation.mjs:39
+  if (hits !== 1) throw new Error(`mutation anchor 在 ${path.basename(file)} 命中 ${hits} 次，預期 1 次：${from.slice(0, 60)}`);
+                        ^
+
+Error: mutation anchor 在 課堂主稿.json 命中 0 次，預期 1 次："note": "未計 2026-09-16 決議的兩筆國內 CB；納入後為 39.30%-40.41%"
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-recompute-surface-mutation.mjs:39:25
+    at withTemporaryEdits (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/temp-mutation.mjs:98:5)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-recompute-surface-mutation.mjs:72:19
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-recompute-surface-mutation.mjs stdout tail -----
+
+PASS  check-episode-checkpoint-settlement.mjspublic checkpoint blocks match the podcast settlement receipt
+FAIL  check-research-support-claims.mjs every 已建模型 row is backed by its model contract and comparison arithmetic
+----- check-research-support-claims.mjs stderr -----
+
+----- check-research-support-claims.mjs stdout tail -----
+  "modeled_rows": 0,
+  "unmodeled_rows": 0,
+  "model_files": 0,
+  "contract_rows": 0,
+  "arithmetic_bound": 0
+ },
+ "failures": [
+  "R0: 帶 20 方向表的卡有 0 張（應為 1）"
+ ]
+}
+PASS  check-direction-evidence-matrix.mjsall 20 directions expose the same evidence questions and explicit pending states
+FAIL  verify-pen-market-projection.cjs  game projection at three viewports
+----- verify-pen-market-projection.cjs stderr -----
+AssertionError [ERR_ASSERTION]: static page counter differs from actual slide count
+    at /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs:26:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+----- verify-pen-market-projection.cjs stdout tail -----
+
+PASS  sync-current-prep-game.mjs        private coach page parity
+PASS  sync-pen-projection.mjs           game projection public copy
+PASS  check-prep-sync.mjs               historical 90-minute coach untouched
+FAIL  check-interaction-time.mjs        sector interaction seconds match coach budget
+----- check-interaction-time.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 產業段正文互動應為0.5分鐘／30秒
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-interaction-time.mjs:6:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '<p><b>先把產業科普和最新順位分開。</b>散熱、記憶體、CCL用來理解AI硬體的三個瓶頸；最新優先名單則用20方向評分排出：<b>CCL／聯茂66分、高速交換器／智邦56分、光通訊／光聖54分</b>。<b>華邦57分已扣除催化分，仍因缺Q4事件不進優先名單。</b>緯創47.05%保留作估值示範，不當成最新順位。</p><p class="note"><b>先把三個一直會出現的詞講成白話，後面就不再解釋。</b>「<b>同窗</b>」＝把每一檔都放在<b>同一個獲利期間（2026H2–2027H1）、同一天的收盤價（9/16）</b>底下算，不然兩個數字根本不能比。「<b>核心／條件／觀察</b>」＝用目前的基準假設試算、空間就達到我的門檻／要改用表上另一組獲利、股數或倍數條件，才算得到那個空間／同一組假設算過了、空間還不到門檻，先留著追。<b>三層每一列都在估未來，差別只在「要不要先換掉一個假設才算得到」，不是「已經發生」跟「還沒發生」的差別。</b>「<b>條件橋</b>」＝從公開數字接到那個目標價，中間我必須自己補上的那串假設。<b>講到條件的時候不能只說「有條件」，要說清楚是哪一個條件成立才有這個上漲空間，以及什麼新資料會讓我改口。</b></p><p>最新優先順序是<b>聯茂、智邦、光聖</b>。華邦雖有57分，但Q4事件這格是空的，所以先不進優先名單。緯創、奇鋐、AES-KY等案例保留，用來比較產品、估值與查證方法。</p><h3>這些案例是從哪裡挑出來的</h3><p>先說範圍，不然「優先看這三家」聽起來像我本來就只看這幾家。這一輪的起點是<b>全市場1,975檔普通股</b>（上市1,084、上櫃891；60個市場×官方分類組、34種產業名稱），從裡面查了<b>20個人工方向</b>（早期16個＋後續新增BBU、低軌衛星、高速交換器、半導體製程耗材4個），其中<b>10家</b>建立同窗口模型，<b>9家有可比倍數</b>；創意只保留模型、估值待補。五檔透明候選中，只有緯創與華邦來自這10家同窗模型；世芯、技嘉、勤誠是R18條件橋，證據層級不同。台上先講聯茂／智邦／光聖的最新評分；40–50%條件籃子是另一把估值尺。</p><p><b>舊版30檔池留作背景對照。</b>這一輪候選從1,975檔重新篩出；沒有完成同窗模型的方向標成「待補」，代表研究深度還沒到同一刻度，補齊後再比較。全部20個方向的評分放在課後的全市場觀察表，學員可以沿著同一個問題逐列檢查。</p><p><b>9/15固定快照的熱門觀察席：</b>20個交易間隔的全市場原始報酬前五是聯一光＋96.64%、倉和＋90.10%、大甲＋76.65%、世紀*＋74.94%、光鼎＋72.04%；產業中位數前五是上市金融保險＋10.34%、上市資訊服務＋5.62%、上櫃金融保險＋2.62%、上市塑膠＋1.72%、上櫃油電燃氣＋1.65%。這只回答「哪裡最近有動能」，不回答Q4誰能賺錢；要再回看需求、獲利、估值與籌碼。完整排行可在課後全市場觀察器切換20日排序。</p><h3>順位判準：三個不同的問題，不要混成一個</h3><p>排順位的時候，我其實同時在問三件不一樣的事。它們不會一起給同一個答案。</p><div class="flow"><span class="flow-step">① 研究支持度<br>我查到多深、能不能重算</span><span class="flow-op">＋</span><span class="flow-step">② 現股空間<br>同一天的價格，基準價高多少</span><span class="flow-op">＋</span><span class="flow-step">③ Q4可核對催化<br>年底前有沒有一件驗得到對錯的事</span><span class="flow-op">＝</span><span class="flow-step out">研究順位</span></div><p class="flow-cap">三項各自獨立。查得深不代表空間大；空間大不代表年底驗得到。把它們混成一句「我比較看好誰」，就再也講不清楚順位為什麼會變。</p><p>華邦總分57，高於智邦與光聖，但它沒有具名Q4事件，因此催化得0分並留下重大缺口。優先名單先看沒有重大缺口、估值也有分的方向，所以是聯茂、智邦、光聖。</p><p>這就是研究順位。「基準空間」是用可重算假設算出的價格差；兩三個月是否到價，要等交貨、財報與籌碼逐項驗證。老大／老二只是一個待驗的比較方法：先在同一個子族群確認老大真的有訂單、規格或獲利創高，再查老二是否有相同客戶與認證、尚未反映的獲利，以及自己的Q4催化；三件事少一件，就不能把「還沒漲」叫作補漲。譬如同看CCL，就比較同一產品層的公司，不拿台積電和材料商硬湊成老大老二。台上只要問一句：「老大上漲的原因，老二是否也能在財報裡收到？」答案要回到產品、客戶、毛利和價格。課堂把這兩種問題分開，學員才知道每個數字要怎麼使用。</p><p><b>老大／老二示範題（不是買進訊號）：</b>先把奇鋐當作散熱中已收到液冷訂單、營益率由24.51%升到27.44%的領先觀察席，再把雙鴻放到比較席；雙鴻Q2 EPS由12.61降到10.41、營益率由17.77%降到15.98%，所以「還沒漲」不能直接叫補漲。只有雙鴻也出現相同客戶／認證、Q4交貨和獲利回升，才把它升成候選；少一格就留在觀察。</p><h3>同一座機房：預算分到哪些環節</h3><p>雲端業者擴充AI機房，需要整機、交換器、散熱、板材、光連接和備援電源。下面六家代表不同分工；實際由誰向誰下單，取決於客戶的平台與採購安排。</p><div class="industry-roles"><span class="role-item">整機／緯創</span><span class="role-item">交換器／智邦</span><span class="role-item">散熱／奇鋐</span><span class="role-item">板材／聯茂</span><span class="role-item">光連接／光聖</span><span class="role-item">備援電池／AES-KY</span></div><p class="flow-cap">這張圖呈現平行分工，公司名之間不表示直接採購關係。六個環節多數同時受雲端資本支出影響；客戶放慢建設時，它們可能一起受影響。分買不同公司，還要檢查需求是否來自同一批客戶。</p><p>華邦另外追蹤NOR與特殊型DRAM的報價、成本與供給變化；NOR可比作機器儲存開機程式的位置，DRAM則是運作時暫存資料的位置。兩者功能不同，都不能直接拿HBM的成長代替各自的訂單證據。</p><h3>大家最常問的三條——散熱、記憶體、CCL——AI為什麼帶得動</h3><p><b>先各一句因果，講為什麼AI會帶動它：</b></p><ul><li><b>散熱</b>：晶片算得越快、吃的電越多，熱就越多；熱散不掉，晶片會自己降速，所以功耗越高的平台，一台設備願意花在散熱上的錢就越多。</li><li><b>記憶體</b>：運算晶片一秒要吃進大量資料，一般記憶體餵不夠快，所以要把多層DRAM疊起來、放到運算晶片旁邊，這個叫HBM。<b>但「記憶體」這三個字要先分清楚是哪一種</b>：HBM是SK hynix、三星、美光在做，台灣這一段主要是台積電的先進封裝把它跟運算晶片接在一起；<b>華邦做的NOR和特殊型DRAM不是HBM</b>，它靠的是報價週期，不是機房建置。所以「AI帶動記憶體」這句話對HBM成立，套到華邦要換一套理由。</li><li><b>CCL</b>：訊號跑得越快，在板子上跑就越容易衰減、越耗電，所以底下那層材料要能把損耗壓住，高階規格才賣得到價錢。</li></ul><p><b>三條因果是產業科普，不是固定勝出名單。</b>最新評分把四因子、估值與Q4催化一起算，優先是聯茂、智邦、光聖；華邦因缺Q4事件不進優先。緯創47.05%仍是好用的估值案例。</p><p><b>方向由產業需求提出，順位由同一套評分決定。</b>奇鋐的30倍、華邦的8倍、台燿的25倍都保留原假設；換倍數時，把理由與敏感度一起公開。</p><h3>公司怎麼賺到錢：幾個案例各看一件事</h3><h4>緯創：把零件裝成能交付的設備，重點是留下多少錢</h4><p>緯創交出去的，是一整櫃插電就能開機的AI伺服器：處理器、電路板、電源、散熱先裝進機櫃，測過再送到客戶機房。買的人是自己蓋機房的雲端業者，他們要能直接上線的設備，不是一箱零件。八月營收已經站上新的一階（<b>已發生</b>），公司也說第四季會比第三季好（<b>公司展望</b>），所以新機櫃的交貨有機會在Q4的報表上看見。要盯的只有一件事：每100元營收最後留給緯創股東多少。</p><p>我假設毛利5.5%、歸母58.6%，四季每股獲利17.94元——這一整串是<b>分析假設</b>，是我算的，不是公司講的。配上15倍，得到269元；對九月十六日的183元，基準空間<b>47.05%</b>，是這批候選裡最大的。15倍不是我自己編的：九月十日科技新報轉述美銀，同一個獲利期間、15倍、目標265元（<b>外部轉述</b>，不是我拿到美銀原文）。所以我的269元跟它的265元接近，是<b>對帳</b>，不是兩套獨立驗證。毛利和歸母這兩格假設一起往下走，四成七會縮得很快。</p><h4>智邦：晶片之間的路口，升級已經進了報表</h4><p>智邦賣的是交換器，也就是資料中心裡調度車流的路口設備。AI晶片越多，彼此要交換的資料就越大，客戶得把路口一起加寬。這門生意已經走進報表：第二季每股賺19.78元、七八月營收合計803.45億元（<b>已發生</b>）；公司說龜山廠第三季放量（<b>公司展望</b>）。</p><p>同一套算法得到四季每股102.59元、給25倍是2,564.77元，對1,840元是<b>39.39%</b>（<b>分析假設</b>）。接近四成，但沒跨過去，<b>我不四捨五入成「已達標」</b>。反例也要一起記：九月十一日鉅亨轉述FactSet把2026年EPS中位數從89.16下調為87.47（<b>外部轉述</b>）——<b>需求成長，不等於共識一路上修。</b></p><h4>奇鋐：功耗越高，一台設備願意花在散熱上的錢越多</h4><p>奇鋐做的是把晶片的熱帶走的零件：冷板、分歧管、冷卻分配單元，一路做到機箱機櫃。晶片一直運算就會發熱，散不掉就得降速，所以功耗越高的平台，一台設備願意花在散熱上的錢就越多。</p><p>講奇鋐要小心一個很常見的重複計算。幾家雲端公司，有的買輝達，有的做自己的晶片，但只要運算更密集，都要把熱帶出去。所以它的冷板賣進的是<b>兩條</b>路：輝達的通用GPU平台，以及Google TPU這類客製ASIC平台——TPU本來就是Google自己設計的ASIC，不是第三個籃子。多入口的好處是「單一平台延後，整家不會停擺」，<b>不是需求乘以三，也不是保證漲價</b>。</p><p>它的基準是四季每股135.72元配30倍、4,071元，對3,175元是<b>28.24%</b>（<b>分析假設</b>；30倍參考九月十日科技新報轉述大和，該報導的12個月目標4,465元是更長的期限，不能拿來當第四季目標）。反例在同一份看多報告裡：券商自己提醒集中採購可能壓低冷板價格。要往上走，毛利還不能被擴產的折舊吃掉。</p><h3>轉、缺、漲、財：這七家各自是哪一項</h3><p>我用四個字看改變：<b>轉</b>，新產品或經營改善帶來新的獲利；<b>缺</b>，客戶想買的規格，合格供應不夠；<b>漲</b>，同樣的產品賣比較貴；<b>財</b>，前面這些改變真的進了報表。四項不必全有，公司最明確的是哪一項，就把那一項查深。</p><div class="table-wrap"><table><thead><tr><th>公司</th><th>主要因子</th><th>白話邏輯</th><th>Q4要等的那件事（查證落點）</th></tr></thead><tbody><tr><td>緯創</td><td>轉＋財</td><td>更高價值的AI機櫃交貨，收入要轉成歸母獲利</td><td>月營收、Q3毛利與歸母比例、Q4交貨展望</td></tr><tr><td>智邦</td><td>轉＋財</td><td>晶片間的資料交通升級，新規格多賣一些，利潤要留住</td><td>九月營收、Q3毛利與費用率、800G／1.6T出貨進度</td></tr><tr><td>奇鋐</td><td>轉＋財</td><td>晶片功耗提高，液冷零件與整套方案價值增加</td><td>十月、十一月營收與液冷產品組合；ASIC水冷是否真的大批量</td></tr><tr><td>華邦</td><td>漲＋缺＋財</td><td>供給調整與特定產品需求讓報價上去，再看它轉成每股盈利</td><td>產品別合約價、Q4量價、<b>國內可轉債的實際條款</b></td></tr><tr><td>AES-KY</td><td>財</td><td>機櫃功率越高，備援電池配置越厚，金額越大</td><td>九月、十月每月約17.8億元底座守不守得住、Q3毛利是否≥38%</td></tr><tr><td>聯茂</td><td>漲＋財</td><td>這一季更直接的是一般伺服器用較低階材料在漲價</td><td>收入與毛利有沒有同向、收款與存貨</td></tr><tr><td>光聖</td><td>轉（缺是阻力）</td><td>機器之間的光連接已經在出貨、已經賺錢</td><td>光纖料源、月營收與約六成毛利</td></tr></tbody></table></div><h3>華邦與AES：一個壓在線上，一個等外部對帳</h3><p>華邦做的NOR，可以想成機器不能忘掉的那份開機說明書；另外還有服務各種設備的特殊型DRAM。高容量NOR需求變多，新產能要先過良率和客戶認證，供給一時跟不上，報價就撐得住，第二季的營業利益率也確實比第一季高（<b>已發生</b>）。但九月十六日董事會決議發兩筆國內可轉債，上限合計180億元（<b>公司重訊</b>）。<b>假設全額發行、而且全部轉成股票，轉換價取150元到220元</b>，光算多出來的股數，四成二就掉到<b>39.30%至40.41%</b>（<b>分析假設</b>）。轉換價還沒公告，這是敏感度試算，不是已經稀釋。</p><p>AES做的是BBU，機櫃裡的備援電池。雲端業者最怕電力瞬斷讓整批運算中止，所以機櫃功率越高、備援配置越厚，這門生意的金額就越大。它的獲利已經發生，不是故事：第二季毛利率39.06%、每股賺12.81元，七八月營收34.74億元（<b>已發生</b>）。它留作比較不是生意差，而是<b>24倍只是我們的假設</b>，短期評價要怎麼提高，外部支持仍薄。</p><h3>現在這個價格，還剩多少空間</h3><p>聯茂做銅箔基板，也就是電路板底下那層材料。訊號跑得越快，損耗越要壓下來。不過本季更直接的不是高階升級，而是一般伺服器用的較低階材料在漲價，這條比較快反映到毛利上。同樣一份獲利，倍數從25倍退到20倍，兩成五就只剩個位數。M9材料通過驗證，也不等於已經量產。</p><p>光聖做的是機器之間傳資料的光連接元件。它的高密度光被動產品已經在出貨、已經賺錢，九月的公司採訪也談到訂單和料源。問題出在買價：同一份獲利配35倍，現價下只剩<b>17.08%</b>。而且它缺的是光纖原料——訂單拿到，料沒到一樣交不出去，所以「缺」對它是阻力，不是助力。</p><p><b>兩個反例，是今天最想讓你帶走的一件事。</b>台燿做的是更高階的CCL，產品競爭力我們沒有否定。但用同一個獲利期間、同一套25倍假設算出來，基準價比現價還低<b>3.02%</b>。中砂更極端：它的四個因子看起來幾乎都齊了，但一條一條的分量不一樣——第二季毛利40.05%、每股賺3.49元是<b>已發生</b>；先進製程帶動產品升級、年底產能滿載是<b>公司展望</b>；ABU部門第三季調價5–15%只有<b>投顧報導</b>，沒有公司原件。同一個獲利窗算出來的基準價538元，比741元的現價低了<b>27.39%</b>。</p><p><b>這個產業有沒有生意，跟現在這個價格買下去還剩多少空間，是兩個要分開回答的問題。</b>四個因子全出現，仍然可能已經反映在股價裡；估值就是要把這一步算出來。</p><h3>那紅的族群呢？光通訊、矽光子與ASIC</h3><p><b>先回答族群，再比公司。</b>單一公司只代表自己的營收、毛利與估值證據；同一主題的其他公司要各自走完同一套比較。</p><h4>光通訊與矽光子：時程在窗口裡，但時程不等於營收</h4><p>族群層的因果是這樣：AI訓練要把上萬顆晶片連成一台機器，訊號在銅線上跑，距離一長就衰減又耗電。當交換器容量推到每秒102.4 Tb這個級別，銅接頭的損耗已經大到不划算。解法叫CPO——把光引擎直接封裝在交換晶片旁邊，訊號一出晶片就變成光。付錢的還是買交換器的雲端大廠。</p><p>時程我用<b>現行官方產品頁</b>，不用媒體轉述：NVIDIA的InfiniBand光子版本標示「Available now」；乙太網路的Spectrum-X光子版標示「2026下半年推出」。<b>所以Q4就在這個窗口裡，我不能說光通訊「今年沒事」。</b>但那一頁也一個字都沒提台廠拿到多少、什麼時候認列、毛利多少。<b>上市時程不等於營收。</b></p><p>這裡我要更正我自己查錯的一件事，因為它剛好是最好的教材：我第一輪把NVIDIA生態系名單上的「TFC Communication」對應成上詮，<b>這是錯的</b>——TFC是中國的蘇州天孚，上詮的英文名是FOCI。那份名單上確認是台灣公司的只有四家：台積電、<b>波若威</b>、鴻海、矽品。而且那是2025年3月的舊稿，2026年的現行產品頁只點名台積電一家。<b>被點過名，證明資格曾經被列出，不證明現在的份額。</b></p><p>再比公司。這一輪只有<b>光聖</b>做完同窗營運模型，結論在上一段：生意成立，但買價把空間吃掉大半，只剩17.08%。<b>聯亞、上詮、波若威本輪沒有建模型，標「待補」。</b>可是有一個現成的數字說明為什麼不能拿一檔代表整群——用九月十五日凍結的二十日報酬：<b>上詮＋10.58%、光聖−2.89%、聯亞−8.55%、波若威−10.69%</b>。波若威和上詮同屬官方「通信網路業」，同一個主題底下，兩家的市場評價是反的。</p><p><b>「待補」表示還要補哪一格。</b>光通訊這一線現在最需要的是財報：新產品小量出貨期可能營收先長、毛利先被試產良率吃掉。我們要看到獲利，再決定它能否往核心席位移動。</p><h4>ASIC：創意、世芯、巨有，三家的差別在哪</h4><p>先講為什麼我沒把它排進優先，<b>而且這個理由不是「它漲太多」或「我查不到所以它不行」</b>。三家的位置很不一樣：</p><div class="table-wrap"><table><thead><tr><th>公司</th><th>已發生的獲利</th><th>Q4可核對催化</th><th>可比估值</th></tr></thead><tbody><tr><td>創意 3443</td><td>Q2營收138.96億元（季增21%、年增128%）、Turnkey年增188%、EPS 11.61元；但毛利率21.5%，低於前季27.2%與去年同季33.3%，公司自述原因是產品組合（<b>公司原件</b>）</td><td>10/05九月營收、<b>10/29 Q3業績</b>：毛利額與營業利益跟不跟得上、圖靈中心折舊吃掉多少</td><td>同窗每股約58.28元算得出來，<b>卡在倍數</b>——本輪重建不出可靠的前瞻倍數，所以不列情境目標價</td></tr><tr><td>世芯-KY 3661</td><td>Q2營收US$241.7M、毛利US$84.2M、淨利US$51.8M；H1 EPS37.56；7／8月營收74.33／87.76億元，8月年增273.61%（<b>官方Q2新聞稿與法說摘要</b>）</td><td>10/05九月營收、Q3毛利是否守住21–27%、N2 tape-out</td><td>R18條件橋：EPS191.36×25倍＝4,784元／<b>+43.02%</b>；20倍只剩+14.4%，25倍是研究定價，倍數必須對決</td></tr><tr><td>巨有科技 8227</td><td>ASIC／SoC設計服務與量產統包，官方法說可核至4nm Design-In（<b>公司原件</b>）</td><td>本輪未建Q4事件表，標待補</td><td>本輪未建模型</td></tr></tbody></table></div><p>學員最可能問的是：「創意跟巨有都漲成這樣，你怎麼不選？」我把數字擺出來——同一段二十日窗口（八月十八日到九月十五日凍結）：<b>巨有＋66.89%、創意＋9.03%、世芯−9.69%</b>。<b>同一個ASIC主題，一家漲六成六，一家跌快一成。</b>「ASIC很紅」一樣不是一個可以下單的句子。</p><p>創意真正卡住的地方是倍數：統一投顧媒體轉述的8,600元（<b>外部轉述</b>），對九月十六日的6,170元是<b>39.38%</b>——上一版我用九月十五日價格寫的42.50%已經不能沿用。這個目標要接到哪一年的獲利、怎麼橋，我這輪沒重建出來，所以我不列情境目標價。<b>我不會把「我重建不出來」講成「它一定錯」，也不拿資料缺口判它的生意不行。</b>10月5日營收、10月29日Q3出來，它可以重新往前排。</p><p>還有一個ASIC共通的閱讀紀律：這門生意的毛利率高低，<b>幾乎只反映當期收入落在NRE還是Turnkey</b>，它不告訴你公司變好還是變壞。所以看ASIC不能只看毛利率、也不能只看營收，要<b>毛利額、營業利益、費用</b>三個一起看。對照台積電同一季毛利率67.7%——<b>同一條AI鏈上，晶圓廠67.7%、設計服務21.5%，「這檔是AI概念股」完全不能告訴你它賺多少錢。</b></p><h3>接下來：先看故事之後的股價，再看籌碼</h3><p>到這裡我回答的都是「為什麼是這個方向」。方向對了，還有一個問題沒答：<b>什麼時候有人真的開始買。</b>先用上半年新聞案例看故事之後的股價，再用我的交易看買賣變化。</p><div class="activity"><b>簡短互動（參考30秒）：</b>你想研究「基準空間最大、但要盯歸母利潤」的緯創，還是「交貨最明確、但空間只有二成八」的奇鋐？請一位學員說選哪個、下一個要等的證據是什麼。把答案接到四因子歷史案例，再進籌碼。</div><h3>把門檻說完整：五檔候選要分核心與條件</h3><p>我給自己的門檻是兩到三個月、至少三到五支、現股本身預估40–50%空間，而且不能單壓一個產業。現在五檔透明候選已列出：緯創是核心同窗基準；華邦的對外空間採新CB敏感度39.30–40.41%；世芯、技嘉、勤誠各有一個必須在Q4前驗證的條件。五檔中只有緯創、華邦出自10家同窗模型，其餘三檔來自R18條件橋，不能讀成五檔同等強度。這代表「候選籃子已完成」，不代表五檔都同等可靠或保證到價。即使把五檔放在不同環節，<b>也不是五個獨立風險</b>：多數仍受同一批雲端資本支出影響。</p>',
+  expected: /最後0\.5分鐘（30秒）/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.13.1
+----- check-interaction-time.mjs stdout tail -----
+
+PASS  check-source-provenance.mjs       research and candidate sources point to current proof anchors
+FAIL  check-cross-doc-facts.mjs         current numbers and release facts agree across entry, handouts and podcast
+----- check-cross-doc-facts.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 主稿缺目前藥華藥官方口徑
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-cross-doc-facts.mjs:19:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '<p>回到當初那份名單：A級是技嘉、緯創、宏捷科；B級是英業達、雙鴻、勤誠、創見、藥華藥。研究基準為<strong>2026-05-27(Wed)</strong>，報告於<strong>2026-05-28(Thu)</strong>發布，下表統一追到<strong>2026-09-18(Fri)</strong>。</p><p><strong>八檔中四漲、四跌。</strong>A級漲幅最高的是緯創+28.62%；全名單漲幅最高的卻是B級雙鴻+43.00%。所以今天重看的是：原來的故事發展到哪裡、獲利有沒有跟上、用今天的買價還剩多少空間。</p><div class="table-wrap"><table><thead><tr><th>原級別</th><th>公司</th><th>研究基準價</th><th>9/18收盤</th><th>研究基準起漲跌</th><th>發布日起漲跌</th><th>本輪選擇與理由</th></tr></thead><tbody><tr><td>A</td><td>2376 技嘉</td><td>332.5</td><td>356</td><td><b>+7.07%</b></td><td>+5.48%</td><td>保留挑戰；利潤額增加但營益率下降，舊目標不直接沿用。</td></tr><tr><td>A</td><td>3231 緯創</td><td>145</td><td>186.5</td><td><b>+28.62%</b></td><td>+29.07%</td><td>現行研究總分44分、全體第6順位；交貨、利潤與前瞻價格都接得上，9月16日基準空間47.05%。</td></tr><tr><td>A</td><td>8086 宏捷科</td><td>173.5</td><td>111</td><td><b>-36.02%</b></td><td>-32.93%</td><td>追新應用；公司Q3近持平展望、近期獲利降溫，不用蘋果壓價傳聞結案。</td></tr><tr><td>B</td><td>2356 英業達</td><td>62</td><td>61.7</td><td><b>-0.48%</b></td><td>-3.44%</td><td>缺料影響交付，利潤率尚未改善，追料件齊套。</td></tr><tr><td>B</td><td>3324 雙鴻</td><td>1,035</td><td>1,480</td><td><b>+43.00%</b></td><td>+47.26%</td><td>年底有交貨事件；當期利潤未跟上，各家高低估值採相同核對標準。</td></tr><tr><td>B</td><td>8210 勤誠</td><td>1,395</td><td>902</td><td><b>-35.34%</b></td><td>-31.92%</td><td>九月下旬拉貨是挑戰點；前期延遲與外部跨年度估值要分開。</td></tr><tr><td>B</td><td>2451 創見</td><td>321</td><td>283</td><td><b>-11.84%</b></td><td>-12.11%</td><td>漲價與利潤已有證據；低價庫存耗盡後能賺多少是關鍵，不只取較舊高目標。</td></tr><tr><td>B</td><td>6446 藥華藥</td><td>877</td><td>1,180</td><td><b>+34.55%</b></td><td>+36.89%</td><td>ET已核准；從等藥證改追病患、給付及銷售，健康需求持續比較。</td></tr></tbody></table></div><p>價差公式＝（期末收盤÷起點收盤−1）×100%。這是約四個月的未還原收盤價差，未計現金股利、配股、稅費與交易成本。研究基準日起算與發布日起算分開列，不混用。</p><p><b>藥華藥回答：</b>研究基準877元→1,180元，+34.55%；若從報告發布日862元起算，則是+36.89%。</p>',
+  expected: /862→1,180元未還原\+36\.89%/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.13.1
+----- check-cross-doc-facts.mjs stdout tail -----
+
+PASS  check-current-course-sync.mjs     current local/published/VM labels, exact shipped hashes and U01-U70 matrix stay closed
+FAIL  check-native-receipt-evidence.mjs verify exact current Artifact version against retained raw bytes; distinguish recorded reads from independently reverified lanes
+----- check-native-receipt-evidence.mjs stderr -----
+
+----- check-native-receipt-evidence.mjs stdout tail -----
+    {
+      "name": "Filesystem loader top-level: exact current receipt beats stale archive",
+      "pass": true
+    }
+  ],
+  "current_evidence": {
+    "status": "FAIL",
+    "error": "Native receipt evidence: core equality receipt mismatch"
+  }
+}
+FAIL  check-owner-status-behavior.mjs   owner status branches flip OPEN when their closing evidence is removed
+----- check-owner-status-behavior.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-owner-status-behavior.mjs:43
+if (!classroomRaw.includes(marker)) throw new Error('classroom no-guarantee marker is missing');
+                                          ^
+
+Error: classroom no-guarantee marker is missing
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-owner-status-behavior.mjs:43:43
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-owner-status-behavior.mjs stdout tail -----
+
+FAIL  check-tracked-validation-assets.mjsvalidation gates and the canonical basket survive a clean checkout
+----- check-tracked-validation-assets.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-tracked-validation-assets.mjs:110
+  throw new Error(
+        ^
+
+Error: validation assets are reachable from the runner but a clean checkout of /Users/chenkuichen/app/test/docs/self-media would not reproduce them:
+not tracked at all:
+lecture/新手投資講座/assets/pen-game-story.json
+lecture/新手投資講座/build-story-game.mjs
+lecture/新手投資講座/check-figures-render.test.mjs
+lecture/新手投資講座/check-flow-locations.test.mjs
+lecture/新手投資講座/check-native-receipt-evidence.mjs
+lecture/新手投資講座/check-runbook-slide-map.test.mjs
+lecture/新手投資講座/deck-editorial-r69.mjs
+lecture/新手投資講座/deck-layout-r74.mjs
+lecture/新手投資講座/deck-valuation-r69.mjs
+lecture/新手投資講座/factor-status-view.mjs
+lecture/新手投資講座/lib/figure-integrity.mjs
+lecture/新手投資講座/lib/flow-locations.mjs
+lecture/新手投資講座/lib/native-receipt-evidence.mjs
+lecture/新手投資講座/lib/runbook-slide-evidence.mjs
+----- check-tracked-validation-assets.mjs stdout tail -----
+
+FAIL  check-run-all-wiring-mutation.mjs a gate that exists but is not wired into STEPS must fail the consistency gate
+----- check-run-all-wiring-mutation.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-run-all-wiring-mutation.mjs:62
+if (baseline.status !== 0) throw new Error(`baseline is already red, so every mutant would look killed: ${decisive(baseline.output)}`);
+                                 ^
+
+Error: baseline is already red, so every mutant would look killed: Error: entry rebuild label does not match the manifest local content release
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-run-all-wiring-mutation.mjs:62:34
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-run-all-wiring-mutation.mjs stdout tail -----
+
+FAIL  check-user-requirements-consistency.mjsU01-U70 statuses, current release, Artifact receipt and conditional-candidate boundary agree
+----- check-user-requirements-consistency.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:34
+const fail = (message) => { throw new Error(message); };
+                                  ^
+
+Error: entry rebuild label does not match the manifest local content release
+    at fail (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:34:35)
+    at check (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:35:57)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:234:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-user-requirements-consistency.mjs stdout tail -----
+
+{
+ "result": "FAIL",
+ "ran": 46,
+ "failed": 17,
+ "steps": [
+  {
+   "script": "build-course-materials.mjs",
+   "why": "rebuild every artefact from 課堂主稿.json",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.4
+  },
+  {
+   "script": "build-course-hub.mjs",
+   "why": "course hub is generated from the current local content round and all required links are current",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-pen-market-game.mjs",
+   "why": "game arithmetic, schedule and deck contract",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.2
+  },
+  {
+   "script": "rehearse-pen-market-game.mjs",
+   "why": "scripted 15-minute run sheet: 35 quick actions, four table windows, demo/actual separation",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-runbook-slide-map.mjs",
+   "why": "the run-sheet slide numbers and titles resolve against the built deck, and every timing row has a line",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-runbook-slide-map.test.mjs",
+   "why": "wrong printed page, title, missing section, missing slide and empty cue are rejected using isolated fixtures",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "build-runsheet-print.mjs",
+   "why": "the printed A4 run-sheet fallback is still generated from the current master",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-shipped-materials.mjs",
+   "why": "string contract on the built artefacts",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-stock-reasoning.mjs",
+   "why": "seven named stocks have a long-form explanation plus explicit failure conditions",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-candidate-board.mjs",
+   "why": "original A/B challengers are all on the same comparison table with current candidates",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-candidate-board-mutation.mjs",
+   "why": "candidate price and derived-space mutations must fail before publication",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.3
+  },
+  {
+   "script": "check-conditional-appendix.mjs",
+   "why": "private and after-class conditional appendix rows retain canonical qualifiers",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-conditional-appendix-mutation.mjs",
+   "why": "bare conditional appendix rows must fail before publication",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.2
+  },
+  {
+   "script": "check-conditional-surface.mjs",
+   "why": "every conditional headline in private, after-class and projector semantic blocks retains its canonical anchor",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-conditional-surface-mutation.mjs",
+   "why": "bare conditional prose mutations must fail on all three shipped surfaces",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.4
+  },
+  {
+   "script": "check-temp-mutation-mutation.mjs",
+   "why": "restore verification rejects a truncated write-back",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.3
+  },
+  {
+   "script": "check-rendered-tag-leak.mjs",
+   "why": "no shipped surface prints an escaped HTML tag as visible text",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-content-seams.mjs",
+   "why": "owner language, stale research source, interaction parity and PS multiple bridge",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.5
+  },
+  {
+   "script": "check-final-checklist.mjs",
+   "why": "final checklist rows, current VM/Artifact receipts and Podcast handoff point to the same release",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-flow-layout.mjs",
+   "why": "flow diagrams at 1440/1280/1024 and projector sizes",
+   "ok": true,
+   "status": 0,
+   "seconds": 2.9
+  },
+  {
+   "script": "check-flow-locations.test.mjs",
+   "why": "missing chains, duplicate substitutions and wrong teaching locations fail in isolated DOM fixtures",
+   "ok": true,
+   "status": 0,
+   "seconds": 1.1
+  },
+  {
+   "script": "check-deck-fits.mjs",
+   "why": "every classroom slide fits the frame at 5 viewports",
+   "ok": false,
+   "status": 1,
+   "seconds": 1.7
+  },
+  {
+   "script": "check-deck-diagram-scale.mjs",
+   "why": "valuation diagrams conserve amounts and render faithful proportions and readable labels",
+   "ok": true,
+   "status": 0,
+   "seconds": 2.1
+  },
+  {
+   "script": "check-figures-render.mjs",
+   "why": "the shipped illustrations are the reviewed bytes and actually decode",
+   "ok": true,
+   "status": 0,
+   "seconds": 1.3
+  },
+  {
+   "script": "check-figures-render.test.mjs",
+   "why": "isolated fixtures reject wrong images, truncation, missing sources and incorrect tier identities",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-outreach-facts.mjs",
+   "why": "current outreach, registration, traffic, HTML and PDF facts agree",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.8
+  },
+  {
+   "script": "check-doc-counts.mjs",
+   "why": "the navigation docs state the counts the master actually has",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-valuation-units.mjs",
+   "why": "%/張/倍 arithmetic holds inside every sentence that states it",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "recompute-candidate-space.mjs",
+   "why": "the twelve-row core/conditional/watch authority is self-consistent and matches the after-class decision table row by row",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-recompute-surface-mutation.mjs",
+   "why": "the recompute CLI must not print a conditional seat as an unconditional 40% pass",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.2
+  },
+  {
+   "script": "check-episode-checkpoint-settlement.mjs",
+   "why": "public checkpoint blocks match the podcast settlement receipt",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-research-support-claims.mjs",
+   "why": "every 已建模型 row is backed by its model contract and comparison arithmetic",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-direction-evidence-matrix.mjs",
+   "why": "all 20 directions expose the same evidence questions and explicit pending states",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "verify-pen-market-projection.cjs",
+   "why": "game projection at three viewports",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.5
+  },
+  {
+   "script": "sync-current-prep-game.mjs",
+   "why": "private coach page parity",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "sync-pen-projection.mjs",
+   "why": "game projection public copy",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-prep-sync.mjs",
+   "why": "historical 90-minute coach untouched",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-interaction-time.mjs",
+   "why": "sector interaction seconds match coach budget",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-source-provenance.mjs",
+   "why": "research and candidate sources point to current proof anchors",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-cross-doc-facts.mjs",
+   "why": "current numbers and release facts agree across entry, handouts and podcast",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-current-course-sync.mjs",
+   "why": "current local/published/VM labels, exact shipped hashes and U01-U70 matrix stay closed",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-native-receipt-evidence.mjs",
+   "why": "verify exact current Artifact version against retained raw bytes; distinguish recorded reads from independently reverified lanes",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-owner-status-behavior.mjs",
+   "why": "owner status branches flip OPEN when their closing evidence is removed",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-tracked-validation-assets.mjs",
+   "why": "validation gates and the canonical basket survive a clean checkout",
+   "ok": false,
+   "status": 1,
+   "seconds": 4.1
+  },
+  {
+   "script": "check-run-all-wiring-mutation.mjs",
+   "why": "a gate that exists but is not wired into STEPS must fail the consistency gate",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-user-requirements-consistency.mjs",
+   "why": "U01-U70 statuses, current release, Artifact receipt and conditional-candidate boundary agree",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  }
+ ],
+ "claim": "arithmetic, string contracts and local Chromium layout only; not a rehearsal, not a projector, not a publication receipt"
+}

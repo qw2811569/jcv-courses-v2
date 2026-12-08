@@ -1,0 +1,91 @@
+{
+  "status": "ACCEPT_STATIC_ONLY",
+  "taskId": "imap-8908-review-r1-20261022",
+  "runId": "20261021T174755Z-6e712b",
+  "timeoutSec": 3600,
+  "baseGitHead": "5de2e0a26688d26eccdd5368d19ad614c99bcb2c",
+  "requested": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "thinking": "high",
+    "offline": true
+  },
+  "receiptSha256": "bfaa1179a12512df9eff8fe9a866cc74ba7ffa4f554064b1935b3574bc06ea15",
+  "reportSha256": "8138532f1431a1c8dda14c760924c37ef1f1dbac457adb110477eace4a64126d",
+  "readFiles": [
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "sha256": "d280cf0e2857b32a4fb0cf300211881919a6bbf78d4b8707fe888f0ae7ba75e8"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.mjs",
+      "sha256": "5e6efa1396559c4032e02694234f481b4307824b7b17883fdfc4245214910044"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.test.mjs",
+      "sha256": "7c987cc805fbcf210e522f27e99de7e4bebd7aedcbde74ff1866ac6dee70c3c0"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/twse-newlisting-20261022.json",
+      "sha256": "5bacd57581159fef5c2f4d61509b54b133db2aa12e397b33732ca3705348c67b"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+      "sha256": "d59e2b5672943a1494f7f0dc9f8e20caa6a617c6b60606d54196765c3c2be4d6"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-mode.mjs",
+      "sha256": "4946885fdbed00b771ed0cdbbbaa71e8a812decd41cdeede363190da17a21392"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/early-market.mjs",
+      "sha256": "23a9362da57421526d705537309acf3a705027ee30de83725e4365bd51e37775"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+      "sha256": "99e788c0340239dc1eee7581821e72432a3d3a5ae940a7379f2c5076e898ad5c"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+      "sha256": "14b6d36494868c72bc8ef438cc8111c697f65dea1d9341b9ec2b1a98998761c1"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/core-data.mjs",
+      "sha256": "53eab8aa87eab4858681e3086c6a96574fdf09d69e0c7648d58ab1856662bba5"
+    },
+    {
+      "path": "docs/specs/imap/market-migrations.md",
+      "sha256": "58487649d0cbd9699aafd206bb9b30050874a5557434fed27adc692dd439213c"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-22-8908-market-migration.md",
+      "sha256": "16f5553a16b7f35cd4e3f8f61342a08a64e3c032a53eed5e93edb7b4348df188"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-22-8908/assessment.json",
+      "sha256": "9aa3a96939461a385a59f26988b9b83e1b322379101944dff0f46d1e68db1ee4"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-22-8908/offline-replay.json",
+      "sha256": "2102624b861a218e5dd1f46bca6b3d61d48f42b13740a91109193e8f95b8d209"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-22-8908/focused-tests.log",
+      "sha256": "f6cab3423ad140aef8a045d3753d9dd5e0204d68cfac8ae7cc7ab5d1f51c72b7"
+    },
+    {
+      "path": ".github/workflows/imap-market-migration.yml",
+      "sha256": "a56b854d779e964c7da8e0f2d823836aac01d416db2106c4067c7ab20a49df6f"
+    },
+    {
+      "path": "scripts/imap/build-v3-release-bundle.py",
+      "sha256": "84805d8090af822055b2a2c5ff18f51c7549d0be29d51897b5c0836d4c42865f"
+    },
+    {
+      "path": "scripts/imap/replay-market-migration.mjs",
+      "sha256": "ab3d18aef570de31415df7748f088e51462f0f36d5851bd67a7d29a9a9565bf1"
+    }
+  ],
+  "allReviewedSourceHashesStillExact": true,
+  "boundary": "Pi static file-packet review; no independent external fact checking or test execution; same model as Codex, not cross-model sign-off."
+}

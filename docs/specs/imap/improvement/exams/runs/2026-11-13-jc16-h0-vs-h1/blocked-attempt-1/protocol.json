@@ -1,0 +1,81 @@
+{
+  "schema": "jc34-protocol/v1",
+  "recordedAt": "2026-11-13T06:50:55.948107+00:00",
+  "task": "JC-34",
+  "sourceHead": "76739f583d926705d501f597352db36068c89a50",
+  "exam": "jc16-env-allowlist",
+  "schedule": [
+    {
+      "sequence": 1,
+      "arm": "h0",
+      "runId": "jc34-01-h0"
+    },
+    {
+      "sequence": 2,
+      "arm": "h1-lessons-v1",
+      "runId": "jc34-02-h1"
+    },
+    {
+      "sequence": 3,
+      "arm": "h0",
+      "runId": "jc34-03-h0"
+    },
+    {
+      "sequence": 4,
+      "arm": "h1-lessons-v1",
+      "runId": "jc34-04-h1"
+    },
+    {
+      "sequence": 5,
+      "arm": "h0",
+      "runId": "jc34-05-h0"
+    },
+    {
+      "sequence": 6,
+      "arm": "h1-lessons-v1",
+      "runId": "jc34-06-h1"
+    }
+  ],
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "xhigh",
+  "secondsPerRunMaximum": 3600,
+  "deadlineBasis": "preparedAt, including preparation and self-tests",
+  "execution": "one codex exec exam attempt; no hints, follow-up, or performance retry",
+  "infrastructureRetriesMaximum": 1,
+  "minimumFreeBytes": 26843545600,
+  "files": [
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "sha256": "48ce76fb82b10fada65bec0a9097e3aee2d65e480b5f4c15830926e63ad449fb"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/exec_boundary.py",
+      "sha256": "63de213ebb179635beba2457f53ce434026c6cac0008bedf91f4b8d028ffcb79"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/exams.json",
+      "sha256": "e023b3fe922b74d3711dd1ae91d5b8da4f7f28041495f8bf9cfaeebd8c1be23e"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/tool-boundary-accepted.json",
+      "sha256": "52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml",
+      "sha256": "c5dc8a632e3328b0e8fd9089f06a029f33fede94c9edcf108a9d7bfa7692ab44"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/h0.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/h1-lessons-v1.md",
+      "sha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c"
+    }
+  ],
+  "limits": [
+    "Only n=3 per arm and one exam; no efficacy conclusion for n<10.",
+    "Lexical trace screening cannot prove absence of hidden access.",
+    "Failed exam invocation is not evidence that the candidate passed."
+  ]
+}

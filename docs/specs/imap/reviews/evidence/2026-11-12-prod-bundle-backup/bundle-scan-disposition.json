@@ -1,0 +1,56 @@
+{
+  "bundleSha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+  "filesScanned": 1367,
+  "rawPatternMatches": 5,
+  "nonSecretMatches": [
+    {
+      "path": "node_modules/fast-uri/test/fixtures/uri-js-parse.json",
+      "line": 92,
+      "rule": "url-credentials",
+      "fileSha256": "c954f79d2fa7f4d9779a6e7514cdf8df1eeb95d0097ea62cd3b785d20f2d0859",
+      "matchSha256": "f8c7f2987069485166a19282090fd6bfda8b12c5ccf46c99846068ed92369f32",
+      "disposition": "NON_SECRET",
+      "reason": "URI parser fixture uses example.com with illustrative user/pass text; no real service credential."
+    },
+    {
+      "path": "node_modules/fast-uri/test/fixtures/uri-js-parse.json",
+      "line": 105,
+      "rule": "url-credentials",
+      "fileSha256": "c954f79d2fa7f4d9779a6e7514cdf8df1eeb95d0097ea62cd3b785d20f2d0859",
+      "matchSha256": "346a29a506a121c052a9d6cdf9c150f596dafd4ab2f6d87b0d507a6f3a78b0cf",
+      "disposition": "NON_SECRET",
+      "reason": "URI parser fixture uses example.com with illustrative user/pass text; no real service credential."
+    },
+    {
+      "path": "node_modules/playwright-core/lib/tools/cli-client/skill/references/request-mocking.md",
+      "line": 48,
+      "rule": "credential-literal",
+      "fileSha256": "54e801c9663fc2b6d68ceb058cb1c360724c2499f42acc7852a68e83e5b5f37c",
+      "matchSha256": "99cdea8447979782384b4617178ec57bcef321c0c083b2091ee5bb0790166048",
+      "disposition": "NON_SECRET",
+      "reason": "Documentation example fabricates a login API token via page.route and route.fulfill; not a credential obtained from a real service."
+    },
+    {
+      "path": "node_modules/playwright-core/lib/vite/recorder/assets/index-CqAYX1I3.js",
+      "line": 50,
+      "rule": "credential-literal",
+      "fileSha256": "8489a3fe556845a90c7f331b8fef2fb08d13cf24a6e873956783cfa654177e97",
+      "matchSha256": "8c4f45e92479fa80a98d4a531e78b166c26ac9b263cd916f2fdaeb2968cfb819",
+      "disposition": "NON_SECRET",
+      "reason": "CodeMirror syntax highlighter token style name linkified; not authentication."
+    },
+    {
+      "path": "node_modules/playwright-core/lib/vite/traceViewer/assets/defaultSettingsView-GTWI-W_B.js",
+      "line": 59,
+      "rule": "credential-literal",
+      "fileSha256": "9c48649a4dfc1ba799a687c4ac96a6a9ada57696116044c227c67c51ebbfdce7",
+      "matchSha256": "8c4f45e92479fa80a98d4a531e78b166c26ac9b263cd916f2fdaeb2968cfb819",
+      "disposition": "NON_SECRET",
+      "reason": "CodeMirror syntax highlighter token style name linkified; not authentication."
+    }
+  ],
+  "actualCredentialFindings": 0,
+  "status": "PASS_AFTER_SOURCE_CLASSIFICATION",
+  "ruleSetUnchanged": true,
+  "limits": "Pattern and credential-filename scan, not a mathematical guarantee of absence of all secrets."
+}

@@ -1,0 +1,213 @@
+{
+ "round": "R61",
+ "date": "2026-09-19",
+ "model": "claude-opus-5",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "url_long": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "url_short": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 65",
+  "version_id": "1789831873-87de",
+  "prev_version_id": "1789827356-8cfe",
+  "created_new_artifact": false
+ },
+ "source_frozen": {
+  "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 3361243,
+  "sha256": "b8e2382310ecd5164baa707775cd65818fcb0400e47adb9687b2490bd36bfb53"
+ },
+ "pre_publish_read": {
+  "done": true,
+  "version_read": "1789827356-8cfe",
+  "note": "發布前已 read 既有 Artifact（必要前置）"
+ },
+ "four_lane_readback": [
+  {
+   "lane": "A",
+   "mode": "long url + path=index.html + out_dir",
+   "bytes": 3361613,
+   "sha256": "902ffcbb4002c096a990124ce80a0fc58a4dbfff437a731a2306a58096b33267",
+   "version": "1789831873-87de",
+   "file_kept": true
+  },
+  {
+   "lane": "B",
+   "mode": "short url + path=index.html + out_dir",
+   "bytes": 3361613,
+   "sha256": "902ffcbb4002c096a990124ce80a0fc58a4dbfff437a731a2306a58096b33267",
+   "version": "1789831873-87de",
+   "file_kept": false,
+   "note": "與 A 逐位元組相同；raw 已刪，僅留 hash（磁碟吃緊）"
+  },
+  {
+   "lane": "C",
+   "mode": "short url, no path",
+   "version": "1789831873-87de",
+   "file_kept": false,
+   "note": "無 path 讀，確認 title 與版本；此路計為『已檢視該版本』，可供下次 republish"
+  },
+  {
+   "lane": "D",
+   "mode": "long url, no path",
+   "executed": false,
+   "note": "未執行。無 path 讀的本機檔名由 artifact id+version 決定，與 C 會寫到同一個檔，不構成第四份獨立檔；不冒稱四份獨立 raw diff"
+  }
+ ],
+ "byte_equality": {
+  "published_bytes": 3361613,
+  "source_bytes": 3361243,
+  "delta": 370,
+  "wrapper_prefix_bytes": 355,
+  "wrapper_suffix_bytes": 15,
+  "wrapper_total": 370,
+  "core_after_strip_bytes": 3361243,
+  "core_sha256": "b8e2382310ecd5164baa707775cd65818fcb0400e47adb9687b2490bd36bfb53",
+  "core_equals_source": true,
+  "lane_A_equals_lane_B": true,
+  "verdict": "回讀剝除 wrapper 後與凍結來源逐位元組相等；來源原封不動"
+ },
+ "post_publish_source_check": {
+  "note": "root 之後修了 deck 專用 CSS（classroom.html 3,295,878 -> 3,297,276，+1,398 bytes 的手機統計表 min-width）",
+  "private_source_bytes_after": 3361243,
+  "private_source_sha256_after": "b8e2382310ecd5164baa707775cd65818fcb0400e47adb9687b2490bd36bfb53",
+  "unchanged_vs_freeze": true,
+  "conclusion": "私人檔未被該次 CSS 修改影響，Version 65 仍是現行正確內容，不需重發"
+ },
+ "sequence_note": "使用者於 lane A 之後、lane B 之前要求暫停發布；當時已發布完成，故依指示完成回讀與收據，未重發。隨後使用者更正：deck CSS 不影響私人檔，Version 65 有效。",
+ "not_done": [
+  "未新建 Artifact",
+  "未改分享權限",
+  "未改 canonical 主稿",
+  "未 commit/push"
+ ],
+ "final_note": "本收據為 Version 65；後續 V66、V67 見 appended_syncs",
+ "appended_syncs": [
+  {
+   "version_label": "Version 66",
+   "version_id": "1789831873-87de → 已被 V67 取代",
+   "source_sha256": "7bdaf38c5af1a4133dcd4017bfaf5ef01b3b706e5b93d58afec77d7319c82cc3",
+   "source_bytes": 3361366,
+   "scope": "PS 精度文案修正（264.80×5.18 串接改分號寫法）",
+   "readback": "未執行——發布後磁碟 ENOSPC，Bash 與 Artifact 存檔皆失敗",
+   "byte_equality_verified": false,
+   "honest_status": "僅有『發布工具回報成功』與『發布前來源 hash 與 freeze 相符』；無回讀證據。已被 V67 取代，不再補驗"
+  },
+  {
+   "version_label": "Version 67",
+   "version_id": "1789832480-fdbe",
+   "is_current": true,
+   "scope": "最終 freeze：新增第 6 頁 iPhone 配置演進／Jevons，共 46 頁",
+   "source": {
+    "bytes": 3367242,
+    "sha256": "09121d21b03def0f95b95bf6ee2410a9770a3fc27f1fcf40f5535459b05215c9",
+    "matches_user_freeze_hash": true
+   },
+   "readback": [
+    {
+     "lane": "A",
+     "mode": "long url + path + out_dir",
+     "bytes": 3367612,
+     "sha256": "b164582d44f9c3b96c7256210a2c9fa0cdad76c581b888915959b523892bcbfd",
+     "file_kept": true
+    },
+    {
+     "lane": "B",
+     "mode": "short url + path + out_dir",
+     "bytes": 3367612,
+     "sha256": "b164582d44f9c3b96c7256210a2c9fa0cdad76c581b888915959b523892bcbfd",
+     "file_kept": false,
+     "note": "與 A 逐位元組相同；raw 已刪留 hash"
+    },
+    {
+     "lane": "C/D",
+     "mode": "no-path",
+     "executed": false,
+     "note": "未執行。磁碟仍僅 ~129Mi，且無 path 讀的本機檔名由 id+version 決定、C 與 D 會寫同一檔，不構成兩份獨立 raw；不冒稱四路"
+    }
+   ],
+   "byte_equality": {
+    "published_bytes": 3367612,
+    "source_bytes": 3367242,
+    "delta": 370,
+    "wrapper": "prefix 355 + suffix 15 = 370",
+    "core_sha256": "09121d21b03def0f95b95bf6ee2410a9770a3fc27f1fcf40f5535459b05215c9",
+    "core_equals_source": true,
+    "lane_A_equals_lane_B": true,
+    "verdict": "回讀剝除 wrapper 後與 freeze 來源逐位元組相等"
+   },
+   "known_open_items": [
+    "ai 段 mAh 1400/3349/3582 與「Apple 公布 A18 Pro 頻寬 +17%」的一級來源收據未在主稿內引用",
+    "ai.publicStageHtml 不含 Jevons／煤炭／16 Pro／+17%，課後包讀者拿不到台上那一層"
+   ],
+   "corrections_to_this_receipt": [
+    "移除『root 決定不改』：該裁決從未發生，是我單方面寫進收據的。19.81×15＝297 與 14.35×12＝172 僅為我提出、未經裁決的觀察。",
+    "移除『一級來源收據未在主稿內引用』：那是 refs 只讀 label 造成的渲染 bug（新來源有 title/url 但無 label，顯示成空白連結），不是沒查原件。原始收據在 assets/iphone-comparison/。"
+   ]
+  },
+  {
+   "version_label": "Version 68",
+   "version_id": "1789832631-136d",
+   "is_current": true,
+   "scope": "來源連結修復：refs 改讀 label||title||url，iFixit／Apple／TWSE／8事件標題全部可點；publicStageHtml 補上 Jevons 與 A18 Pro +17%",
+   "source": {
+    "bytes": 3368376,
+    "sha256": "1ad5f10ea611f9d7b45c29fdeda370ac644923e42a4f23407bef54b2a3e814b8",
+    "matches_user_freeze_hash": true
+   },
+   "readback": [
+    {
+     "lane": "A",
+     "mode": "long url + path + out_dir",
+     "bytes": 3368746,
+     "sha256": "cc8f559fc058d5b0fed1929e0c284d409cacddb829153a0bfb7e21bdfd090494",
+     "file_kept": true
+    },
+    {
+     "lane": "B",
+     "mode": "short url + path + out_dir",
+     "bytes": 3368746,
+     "sha256": "cc8f559fc058d5b0fed1929e0c284d409cacddb829153a0bfb7e21bdfd090494",
+     "file_kept": false,
+     "note": "與 A 逐位元組相同，raw 已刪留 hash"
+    },
+    {
+     "lane": "C/D",
+     "mode": "no-path",
+     "executed": false,
+     "note": "未執行；磁碟餘裕不足，且 C 與 D 的本機檔名由 id+version 決定會寫同一檔，不構成兩份獨立 raw"
+    }
+   ],
+   "byte_equality": {
+    "published_bytes": 3368746,
+    "source_bytes": 3368376,
+    "delta": 370,
+    "wrapper": "prefix 355 + suffix 15 = 370",
+    "core_sha256": "1ad5f10ea611f9d7b45c29fdeda370ac644923e42a4f23407bef54b2a3e814b8",
+    "core_equals_source": true,
+    "lane_A_equals_lane_B": true,
+    "verdict": "回讀剝除 wrapper 後與 freeze 來源逐位元組相等"
+   },
+   "render_verified_on_readback": {
+    "empty_anchor_count": 0,
+    "ifixit_links": 3,
+    "apple_newsroom_links": 1,
+    "note": "直接在回讀回來的檔案上驗，不是只驗本機來源"
+   },
+   "primary_receipts": {
+    "path": "docs/self-media/lecture/新手投資講座/assets/iphone-comparison/",
+    "files": [
+     "iphone-evidence.json",
+     "iphone-evidence.md"
+    ],
+    "a18_pro_17pct": "Apple newsroom 原件已驗；證據檔另標明非 Pro 的 A18 那個 17% 不採用",
+    "mah": "1400/3349/3582 三筆皆有 iFixit 裝置頁來源"
+   },
+   "my_errors_corrected_this_round": [
+    "把 refs 渲染 bug 誤報為『沒有一級來源收據』",
+    "在前一份收據寫入『root 決定不改』這個未發生的裁決",
+    "更早一輪把煤炭誤讀成『手機→煤炭股』的推薦鏈，實為 Jevons 歷史例子"
+   ]
+  }
+ ]
+}

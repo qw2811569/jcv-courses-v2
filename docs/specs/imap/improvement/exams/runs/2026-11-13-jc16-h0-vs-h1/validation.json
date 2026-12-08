@@ -1,0 +1,86 @@
+{
+  "schema": "jc34-delivery-validation/v1",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "startedAt": "2026-11-13T14:43:28.329029+00:00",
+      "finishedAt": "2026-11-13T14:43:59.204256+00:00",
+      "exitCode": 0,
+      "stdout": "\n> jcv-courses@0.0.0 test\n> npm run test:games && npm run check:frozen\n\n\n> jcv-courses@0.0.0 test:games\n> node --test --test-concurrency=1 \"lecture/新手投資講座/game-live/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/live-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/real-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/server.test.mjs\" \"lecture/新手投資講座/presenter-sync/server.test.mjs\"\n\n✔ public state does not leak options, future prices, or unchosen news (162.764372ms)\n✔ teacher control and actions work without a login or bearer token (65.025717ms)\n✔ opening price can be set only while ready and reset restores the rounds initial price (87.592545ms)\n✔ invalid opening prices are rejected without advancing revision (156.200341ms)\n✔ five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides (205.59552ms)\n✔ settlement price is required and must be a positive number without advancing revision on rejection (220.410729ms)\n✔ state survives restart and reset advances revision (79.213685ms)\n✔ same-origin CORS and body limit are enforced (45.710388ms)\n✔ direct entry through a symlink starts the real HTTP server (287.754555ms)\n✔ requires the server invite to create a room, then only the room key (264.752187ms)\n✔ refuses to start without a valid invite (4.724229ms)\n✔ requires the room and write key for state and private notes (86.684136ms)\n✔ isolates multiple rooms and reclaims expired rooms (94.761105ms)\n✔ caps active rooms at 16 without changing existing rooms (248.403607ms)\n✔ accepts only 1–44 and persists revisions across restart (101.520285ms)\n✔ rejects oversized, malformed, query credentials and cross-origin requests (68.711697ms)\n✔ serves deck and notes shell with self-connect CSP and no-store (20.082419ms)\n✔ five rounds publish teacher-selected news and quoted price together; other news stays private until finish (517.209223ms)\n✔ five-by-two suggested prices are host-only, manual, and include two counter-news moves (130.424174ms)\n✔ quoted price is visible before order and is its exact fill; quarter uses 250,000 starting capital (112.774314ms)\n✔ 20% warning is server enforced; unaffordable quarter buy is rejected without spending an action (162.152482ms)\n✔ four executed buy/sell actions total; hold is free, with no groups or public scoreboard (319.967293ms)\n✔ mounted /live routes reuse existing 8794 server and isolate files/state (115.263464ms)\n✔ live player record survives service restart; reset requires explicit typed confirmation (102.496835ms)\n✔ one current-round reopen restores every ledger, clears orders, then permits corrected quote and resubmission (261.196037ms)\n✔ corrupt live-state in a separate server process gives only /live 503 while six-round API still serves (298.691545ms)\n✔ five stages are r1, r2, r4, r5, r6 and every trade price equals the TWSE bar (618.478358ms)\n✔ a price that drifts from the TWSE bar stops the game from starting (8.496119ms)\n✔ no future price, stock identity, main identity or undisclosed news leaks before its time (638.573987ms)\n✔ 20 lots are conserved in randomized games, across three independent views (11664.692885ms)\n✔ a state file that breaks the 20-lot total is refused at startup (75.710906ms)\n✔ four trades counts only filled trades; a lost lottery or missing cash does not consume one (770.48706ms)\n✔ lottery clears in one batch, puts last round losers first, and sells the main release before the pool (2870.265694ms)\n✔ unsold main release returns to the main player; sells refill the pool for same-round buyers (230.699928ms)\n✔ delayed news: hidden in its own stage, labelled when published next stage, capped at two, never in the last stage (255.655687ms)\n✔ the last stage cannot be delayed even when delays are left (215.511199ms)\n✔ host proxies an absent main player: publish, release nothing, and the main player cannot act afterwards (349.129492ms)\n✔ main draw: needs two players, happens once, uses the random source, and roles cannot cross (118.667305ms)\n✔ reopen restores the exact pre-settlement books once; reset needs typed confirmation (219.318799ms)\n✔ ranking excludes the main player and late joiners and shows lottery luck (267.032837ms)\nreal-mode initialization failed; other games remain available Error: invalid state\n    at validateState (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:94:274)\n    at createRealGameHandler (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:296:3)\n    at createStockGameServer (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/server.mjs:250:17)\n    at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.test.mjs:351:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Test.run (node:internal/test_runner/test:1110:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n✔ mounted beside the other games: a broken real-mode state or module leaves six-round and live games running (488.549455ms)\n✔ public API and static whitelist hide all future prices and verdicts before settlement (218.853479ms)\n✔ join, reconnect, one current allocation, and unauthenticated host rejection (133.083973ms)\n✔ six rounds execute at hidden next open; hold is default; final delayed mark determines wealth winner (358.199692ms)\n✔ quarter actions spend available cash and sell existing shares at the next open (128.039403ms)\n✔ buying a quarter with no available cash records zero shares traded (149.464523ms)\n✔ quarter actions also update the normalized comeback book without whole-share rounding (212.467609ms)\n✔ cash target sells at open, late joins are unranked, and false answer wins the separate fact award (375.7012ms)\n✔ a correct rumor answer alone does not earn the fact award without six explicit orders (270.590026ms)\n✔ comeback baseline uses R4 execution open before orders, so an upward gap cannot favor existing holders (364.357951ms)\n✔ real Wan Hai prices: identical R4–R6 decisions tie on the normalized comeback book despite earlier holdings (418.816379ms)\n✔ comeback half means half cash and half fractional shares; reset clears both comeback records (196.84926ms)\n✔ R4+ persisted state missing comeback book fails closed instead of inventing results (128.807023ms)\n✔ state persists through restart and host action rejects stale phase without a revision race from player orders (89.100396ms)\n✔ the shipped Wan Hai case reveals six real executions only after each decision closes (241.239417ms)\n✔ older pre-R4 lobby state migrates without losing its revision or players (26.512279ms)\n✔ reset replaces a legacy state without carrying poolLots into the new lobby (15.045839ms)\n✔ scenario gate verifies every branch, next session, initial cash and chronology (16.03549ms)\n✔ four-factor labels are validated but hidden until the final reveal (11.04445ms)\n✔ all 32 branch paths advance with nonnegative accounts and use the next trading day after round five (74.626846ms)\n✔ orders require integer lots, use cash and holdings, and record partial fills (5.77961ms)\n✔ phase conflicts, main-only choice, and concurrent guesses (3.01122ms)\n✔ HTTP responses and static assets do not expose unchosen/future card before finish (256.127077ms)\n✔ 20 simultaneous orders and guesses accept one shared revision; settled public state has no rankings (877.192556ms)\nℹ tests 64\nℹ suites 0\nℹ pass 64\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 29204.19421\n\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n",
+      "stderr": "",
+      "timedOut": false,
+      "cleanupIncomplete": false
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:frozen"
+      ],
+      "startedAt": "2026-11-13T14:43:59.204505+00:00",
+      "finishedAt": "2026-11-13T14:43:59.830212+00:00",
+      "exitCode": 0,
+      "stdout": "\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n",
+      "stderr": "",
+      "timedOut": false,
+      "cleanupIncomplete": false
+    },
+    {
+      "command": [
+        "python3",
+        "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/docs/specs/imap/improvement/exams/runner/check-runner.py"
+      ],
+      "startedAt": "2026-11-13T14:43:59.830538+00:00",
+      "finishedAt": "2026-11-13T14:44:40.822070+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "test_brief_git_commands_rejected_before_prepare (__main__.RunnerChecks.test_brief_git_commands_rejected_before_prepare) ... ok\ntest_environment_file_is_rejected_without_reading (__main__.RunnerChecks.test_environment_file_is_rejected_without_reading) ... ok\ntest_exited_parent_orphan_pipe_is_bounded_and_cannot_pass (__main__.RunnerChecks.test_exited_parent_orphan_pipe_is_bounded_and_cannot_pass) ... ok\ntest_external_symlink_is_rejected (__main__.RunnerChecks.test_external_symlink_is_rejected) ... ok\ntest_mixed_reports_rejected_before_writing (__main__.RunnerChecks.test_mixed_reports_rejected_before_writing) ... ok\ntest_model_gate_never_starts_a_process (__main__.RunnerChecks.test_model_gate_never_starts_a_process) ... ok\ntest_nested_git_and_author_section_are_rejected (__main__.RunnerChecks.test_nested_git_and_author_section_are_rejected) ... ok\ntest_new_empty_root_codex_is_removed_before_submission (__main__.RunnerChecks.test_new_empty_root_codex_is_removed_before_submission) ... ok\ntest_nonempty_root_codex_is_preserved_and_rejected (__main__.RunnerChecks.test_nonempty_root_codex_is_preserved_and_rejected) ... ok\ntest_noop_reference_uses_complete_start_baseline (__main__.RunnerChecks.test_noop_reference_uses_complete_start_baseline) ... ok\ntest_normal_exit_cleans_orphan_without_inherited_pipe (__main__.RunnerChecks.test_normal_exit_cleans_orphan_without_inherited_pipe) ... ok\ntest_only_new_empty_root_git_can_be_cleared (__main__.RunnerChecks.test_only_new_empty_root_git_can_be_cleared) ... ok\ntest_path_and_example_arm_rejected_before_prepare (__main__.RunnerChecks.test_path_and_example_arm_rejected_before_prepare) ... ok\ntest_rebuilt_start_tree_is_verified_and_conflicts_rejected (__main__.RunnerChecks.test_rebuilt_start_tree_is_verified_and_conflicts_rejected) ... HEAD is now at 9f46a81 base\nWarning: you are leaving 2 commits behind, not connected to\nany of your branches:\n\n  509ac3b right conflict\n  e383b6d right\n\nIf you want to keep them by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 509ac3b\n\nHEAD is now at 2073cde left\nok\ntest_start_snapshot_has_fingerprint_and_reuse (__main__.RunnerChecks.test_start_snapshot_has_fingerprint_and_reuse) ... ok\ntest_timeout_stops_child_in_another_session (__main__.RunnerChecks.test_timeout_stops_child_in_another_session) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 40.493s\n\nOK\n",
+      "timedOut": false,
+      "cleanupIncomplete": false
+    },
+    {
+      "command": [
+        "python3",
+        "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/docs/specs/imap/improvement/exams/runner/check-exec-acceptance.py"
+      ],
+      "startedAt": "2026-11-13T14:44:40.822302+00:00",
+      "finishedAt": "2026-11-13T14:44:45.917241+00:00",
+      "exitCode": 0,
+      "stdout": "{\n  \"schema\": \"p4-exec-binding-checks/v1\",\n  \"modelSessionsStarted\": 0,\n  \"receiptUnchanged\": true,\n  \"acceptanceSha256\": \"52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73\",\n  \"cases\": [\n    {\n      \"case\": \"unaltered bindings\",\n      \"result\": \"PASS\"\n    },\n    {\n      \"case\": \"codexVersion changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: codexVersion\"\n    },\n    {\n      \"case\": \"configSha256 changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: configSha256\"\n    },\n    {\n      \"case\": \"route changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: route/scope/conditions\"\n    },\n    {\n      \"case\": \"binarySha256 changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: binarySha256\"\n    },\n    {\n      \"case\": \"actual catalog hash mismatch\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: actual toolNamesSha256\"\n    },\n    {\n      \"case\": \"reused home with sqlite\",\n      \"result\": \"REFUSED\",\n      \"error\": \"HOME_NOT_EMPTY: thread/rollout/sqlite must all be zero\"\n    },\n    {\n      \"case\": \"candidate project .codex\",\n      \"result\": \"REFUSED\",\n      \"error\": \"PREFLIGHT_REJECTED_PROJECT_CONFIG: .codex\"\n    },\n    {\n      \"case\": \"ancestor project .codex\",\n      \"result\": \"REFUSED\",\n      \"error\": \"PROJECT_CONFIG_REJECTED: <TEMP>/ancestor/.codex\"\n    },\n    {\n      \"case\": \"child stdin explicitly closed\",\n      \"result\": \"PASS\",\n      \"command\": {\n        \"command\": [\n          \"/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin/node\",\n          \"-e\",\n          \"process.stdin.resume();let s=\\\"\\\";process.stdin.on(\\\"data\\\",d=>s+=d);process.stdin.on(\\\"end\\\",()=>console.log(s.length));\"\n        ],\n        \"startedAt\": \"2026-11-13T14:44:45.587080+00:00\",\n        \"finishedAt\": \"2026-11-13T14:44:45.803718+00:00\",\n        \"exitCode\": 0,\n        \"stdout\": \"0\\n\",\n        \"stderr\": \"\",\n        \"timedOut\": false,\n        \"cleanupIncomplete\": false\n      }\n    }\n  ],\n  \"timeoutSeconds\": 2400\n}\n",
+      "stderr": "",
+      "timedOut": false,
+      "cleanupIncomplete": false
+    },
+    {
+      "command": [
+        "python3",
+        "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/docs/specs/imap/improvement/exams/runner/arms/check-arm-leak.py"
+      ],
+      "startedAt": "2026-11-13T14:44:45.917495+00:00",
+      "finishedAt": "2026-11-13T14:44:47.778958+00:00",
+      "exitCode": 0,
+      "stdout": "{\"status\": \"PASS\", \"hitCount\": 0, \"hits\": []}\n",
+      "stderr": "",
+      "timedOut": false,
+      "cleanupIncomplete": false
+    },
+    {
+      "command": [
+        "df",
+        "-h",
+        "/"
+      ],
+      "startedAt": "2026-11-13T14:44:47.779110+00:00",
+      "finishedAt": "2026-11-13T14:44:47.933288+00:00",
+      "exitCode": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  195G   47G  81% /\n",
+      "stderr": "",
+      "timedOut": false,
+      "cleanupIncomplete": false
+    }
+  ],
+  "allPassed": true
+}

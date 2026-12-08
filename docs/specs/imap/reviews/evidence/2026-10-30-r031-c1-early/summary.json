@@ -1,0 +1,42 @@
+{
+  "status": "PASS_NATURAL_EARLY_PUBLISH_FULL_DEADLINE_STALE_MONITOR_STOP",
+  "at": "2026-10-30(Fri) 15:35:06 +0800",
+  "scope": "postdeploy readonly early observation only",
+  "early": {
+    "releaseId": "20261030-1510-ce52b4a9",
+    "scope": "critical-early",
+    "marketTradeDateLabel": "2026-10-30(Fri)",
+    "invocationId": "6ad5b3b617cb48e29b91a6e85f7c9c26",
+    "attemptId": "fa6e3a62-a8ce-40a1-84c9-dc149408225e",
+    "packet": {
+      "bytes": 89871,
+      "sha256": "1235caa5caa5ea84f396b62bb86f68c225cf4124ca3ee15a6d1e03396f257a22"
+    },
+    "scheduled": true,
+    "historicalReplay": false,
+    "nativePublicationAccepted": true
+  },
+  "statusBefore": "normal/OK",
+  "statusAfter": "stale/IMAP_DEADLINE_MISSED",
+  "full": {
+    "manual": "PENDING_NOT_RUN",
+    "newNaturalFull": "NOT_OBSERVED_IN_EARLY_TASK",
+    "carriedDataDateLabel": "2026-10-27(Tue)",
+    "pendingDeadlineLabel": "2026-10-28(Wed) 19:30:00 +0800",
+    "currentFreshnessAccepted": false,
+    "profileParserFullChecks": "NOT_APPLICABLE_NO_NEW_FULL"
+  },
+  "watchdog": {
+    "invocationId": "d30cced007334fbd949bf6149b10aab9",
+    "startedLabel": "2026-10-30(Fri) 15:35:00 +0800",
+    "finishedLabel": "2026-10-30(Fri) 15:35:01 +0800",
+    "result": "success",
+    "exitCode": 0,
+    "noBusy": true
+  },
+  "monitor": "STOP_P3_SENDER_DEPENDENCY_MISSING",
+  "telegramCalls": 0,
+  "accessClosed": true,
+  "environmentRefresh": "NOT_RUN_READONLY_NO_PERSISTENT_CHANGE",
+  "nextTask": "2026-10-30(Fri) 18:50 independent readonly natural full check"
+}

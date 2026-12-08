@@ -1,0 +1,60 @@
+{
+  "at": "2026-10-30(Fri) 00:36:38 +0800",
+  "properties": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestamp": "Thu 2026-10-29 16:35:00 UTC",
+    "ExecMainExitTimestamp": "Thu 2026-10-29 16:35:01 UTC",
+    "ExecMainStatus": "0",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "InvocationID": "319c63e80ad84eacaf39c8446be596e4"
+  },
+  "program": "/opt/jcv-imap/releases/7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+  "manifestSha256": "dd9852f1713cc4f44499971af98c3a7e0fd3b74e303829bb2c12cc083a033a78",
+  "timer": {
+    "rc": 0,
+    "stdout": "TimersCalendar={ OnCalendar=*-*-* *:05,35:00 Asia/Taipei ; next_elapse=Thu 2026-10-29 17:05:00 UTC }\nNextElapseUSecRealtime=Thu 2026-10-29 17:05:00 UTC\nActiveState=active\n",
+    "stderr": ""
+  },
+  "journal": [
+    {
+      "at": "2026-10-30(Fri) 00:35:00.494427 +0800",
+      "invocationId": null,
+      "message": "Starting JCV IMAP production watchdog..."
+    },
+    {
+      "at": "2026-10-30(Fri) 00:35:01.882018 +0800",
+      "invocationId": "319c63e80ad84eacaf39c8446be596e4",
+      "message": {
+        "schema": "imap.status/v1",
+        "activeReleaseId": "20261029-1510-0026ef6d",
+        "status": "stale",
+        "reasonCode": "IMAP_DEADLINE_MISSED",
+        "scope": "full",
+        "watchdogAt": "2026-10-29T16:35:01.851Z",
+        "lastAttemptAt": "2026-10-29T14:40:06.575Z",
+        "lastSuccessAt": "2026-10-29T07:10:22.050Z",
+        "notificationPending": true
+      }
+    },
+    {
+      "at": "2026-10-30(Fri) 00:35:01.995913 +0800",
+      "invocationId": null,
+      "message": "jcv-imap-watchdog.service: Deactivated successfully."
+    },
+    {
+      "at": "2026-10-30(Fri) 00:35:01.996560 +0800",
+      "invocationId": null,
+      "message": "Finished JCV IMAP production watchdog."
+    },
+    {
+      "at": "2026-10-30(Fri) 00:35:01.998769 +0800",
+      "invocationId": null,
+      "message": "jcv-imap-watchdog.service: Consumed 1.368s CPU time."
+    }
+  ],
+  "rawSourcePath": "/home/chenkuichen/.local/share/jcv-imap-r031-20261029/continue1/watchdog-after.json",
+  "rawSourceSha256": "7016b1775b5a77d199c18445b7e37ee32a7d8b42e8ee7d3f60e5b58420c91d54",
+  "scope": "native operational evidence only; prior market comparisons omitted"
+}

@@ -1,0 +1,12 @@
+✔ shared budget survives fresh clients, caches exact dataset/date hash, never persists credentials (158.478985ms)
+✔ raising the daily limit preserves same-day calls from the old 20 cap (26.323255ms)
+✔ hard 40 limit includes quota queries and HTTP failures across clients (746.402239ms)
+✔ fresh child process cannot bypass persisted daily quota (143.985063ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2046.023864

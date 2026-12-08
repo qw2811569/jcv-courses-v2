@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "imap.proposal/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "changes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.proposal/v1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "requiredRole": {
+      "type": "string"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "id",
+          "author",
+          "requiredRole",
+          "field",
+          "from",
+          "to",
+          "status"
+        ],
+        "properties": {
+          "schema": {
+            "const": "imap.proposal/v1"
+          },
+          "id": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "requiredRole": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "from": {},
+          "to": {},
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "adopted",
+              "revoked"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

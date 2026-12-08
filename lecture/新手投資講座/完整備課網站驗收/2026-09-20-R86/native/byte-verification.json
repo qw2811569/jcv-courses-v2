@@ -1,0 +1,19 @@
+{
+ "method": "在回讀全文定位來源前200/後200 bytes，各 assert 恰1次，扣除前後綴後逐 byte 比對",
+ "source_bytes": 2537301,
+ "source_sha256": "3ab192fe1af1a7381913f3a8fca30dedf211289aa79e99e0e3b08a3b4f07eb69",
+ "readback_bytes": 2537671,
+ "readback_sha256": "d76d4e146f751c6d411f5f10cd6a7228d9131b211891d2bec08087d387b095a6",
+ "marker_bytes": 200,
+ "marker_head_occurrences": 1,
+ "marker_tail_occurrences": 1,
+ "measured_prefix_bytes": 355,
+ "measured_suffix_bytes": 15,
+ "measured_suffix_content": "\n</body></html>",
+ "measured_prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+ "core_bytes": 2537301,
+ "core_sha256": "3ab192fe1af1a7381913f3a8fca30dedf211289aa79e99e0e3b08a3b4f07eb69",
+ "core_equals_source_bytewise": true,
+ "arithmetic_check": true,
+ "result": "PASS"
+}

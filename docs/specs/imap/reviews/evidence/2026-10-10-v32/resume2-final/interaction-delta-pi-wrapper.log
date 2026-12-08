@@ -1,0 +1,18 @@
+pi-task: imap-v32-interaction-pi run 20261010T202200Z-a8c8bf 開始（timeout 900s）
+  run 目錄：/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-interaction-pi/20261010T202200Z-a8c8bf
+pi-task: status=delivered（語意驗收：待整合者）
+  寫入 .tmp/imap-v32-review/interaction-delta/pi-report.md sha256=0e721d46173c1dcf9aeb93f06acce084dcb5371d7aa1a57d7a2298d8ff37b6f8
+  未寫 PI-BLOCKED.json
+  Pi 最後回報（已遮罩，截 1500 字）：
+已寫入 `.tmp/imap-v32-review/interaction-delta/pi-report.md`。
+
+結論：**STATIC PASS，僅限 fixture delta**；拒絕不穩定／zero-input 契約保留，不授整體 runtime PASS，舊失敗仍不採認。
+
+風險：12 次 trace 不保證所有排程情境；本輪未執行測試。
+
+建議主責至少兩輪執行：
+```sh
+node --test scripts/imap/e2e/interaction.test.mjs
+```
+再沿用既有命令重跑指定 535 回歸並保存新證據；原完整命令未提供。
+  receipt：/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-interaction-pi/20261010T202200Z-a8c8bf/receipt.json

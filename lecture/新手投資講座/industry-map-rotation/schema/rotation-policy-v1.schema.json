@@ -1,0 +1,1571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-policy/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "provenance",
+    "status",
+    "validFrom",
+    "validUntil",
+    "ownerRuling",
+    "approvedAt",
+    "poolRef",
+    "implementationRef",
+    "baselineRef",
+    "specAmendmentRef",
+    "parameters",
+    "authorizations",
+    "questions",
+    "timeZone"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.rotation-policy/v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "provenance": {
+      "enum": [
+        "TEST/SYNTHETIC",
+        "RESEARCH_CANDIDATE",
+        "PRODUCTION"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "approved"
+      ]
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date"
+    },
+    "validUntil": {
+      "type": "string",
+      "format": "date"
+    },
+    "ownerRuling": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "approvedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "poolRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "implementationRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "baselineRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "specAmendmentRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formula",
+        "windows",
+        "weights",
+        "momentumOffset",
+        "momentumMin",
+        "momentumMax",
+        "newWinner",
+        "winningSessions",
+        "minLeadPoints",
+        "decisionCadence",
+        "effectiveSession",
+        "cooldownSessions",
+        "maxDirectionsPerEffectiveDate",
+        "replacementMinScore",
+        "pinMaxSessions",
+        "missingDataStrategy",
+        "precision",
+        "activation",
+        "streak",
+        "shadow"
+      ],
+      "properties": {
+        "formula": {
+          "const": "weighted-clamped-own-market-excess-return/v1"
+        },
+        "windows": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "short",
+            "long"
+          ],
+          "properties": {
+            "short": {
+              "const": 20
+            },
+            "long": {
+              "const": 60
+            }
+          }
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "short",
+            "long"
+          ],
+          "properties": {
+            "short": {
+              "const": "0.4"
+            },
+            "long": {
+              "const": "0.6"
+            }
+          }
+        },
+        "momentumOffset": {
+          "const": "50"
+        },
+        "momentumMin": {
+          "const": "0"
+        },
+        "momentumMax": {
+          "const": "100"
+        },
+        "newWinner": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "financialFactorMin",
+            "requireComparable",
+            "upsidePctMin",
+            "requireFreshEpsWindow"
+          ],
+          "properties": {
+            "financialFactorMin": {
+              "const": "0.5"
+            },
+            "requireComparable": {
+              "const": true
+            },
+            "upsidePctMin": {
+              "const": "0"
+            },
+            "requireFreshEpsWindow": {
+              "const": true
+            }
+          }
+        },
+        "winningSessions": {
+          "const": 5
+        },
+        "minLeadPoints": {
+          "const": "8"
+        },
+        "decisionCadence": {
+          "const": "last-trading-session-of-week"
+        },
+        "effectiveSession": {
+          "const": "next-trading-session"
+        },
+        "cooldownSessions": {
+          "const": 20
+        },
+        "maxDirectionsPerEffectiveDate": {
+          "const": 2
+        },
+        "replacementMinScore": {
+          "const": "60"
+        },
+        "pinMaxSessions": {
+          "const": 20
+        },
+        "missingDataStrategy": {
+          "const": "isolate-stock-partial-directions"
+        },
+        "precision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "refs",
+            "inputSource",
+            "arithmetic",
+            "returnFormula",
+            "windowRule",
+            "clampBeforeWeighting",
+            "weightsExact",
+            "displayRounding",
+            "displayDigits",
+            "normalizeNegativeZero",
+            "binaryFloatAllowed",
+            "legacyReturnPurpose"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "research-recommended",
+                "resolved"
+              ]
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+              },
+              "minItems": 1
+            },
+            "inputSource": {
+              "const": "raw-endpoints"
+            },
+            "arithmetic": {
+              "const": "reduced-rational"
+            },
+            "returnFormula": {
+              "const": "100*(end/start-1)"
+            },
+            "windowRule": {
+              "const": "same-market-D-minus-w-to-D"
+            },
+            "clampBeforeWeighting": {
+              "const": true
+            },
+            "weightsExact": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "short",
+                "long"
+              ],
+              "properties": {
+                "short": {
+                  "const": "2/5"
+                },
+                "long": {
+                  "const": "3/5"
+                }
+              }
+            },
+            "displayRounding": {
+              "const": "decimal-half-up"
+            },
+            "displayDigits": {
+              "const": 2
+            },
+            "normalizeNegativeZero": {
+              "const": true
+            },
+            "binaryFloatAllowed": {
+              "const": false
+            },
+            "legacyReturnPurpose": {
+              "const": "compatibility-only"
+            }
+          }
+        },
+        "activation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decisionPhase",
+            "effectivePhase",
+            "firstCanonicalFullOnly",
+            "freezeChallengerAndRoute",
+            "freezeTwoSlotsAtDecision",
+            "revalidateAtEffectiveFull",
+            "cancelOnEffectiveDayFailure",
+            "rolloverAllowed",
+            "thirdRankReplacementAllowed",
+            "retryMode",
+            "timeZone",
+            "refs"
+          ],
+          "properties": {
+            "decisionPhase": {
+              "const": "last-weekly-trading-session-successful-full"
+            },
+            "effectivePhase": {
+              "const": "next-trading-session-successful-full-commit"
+            },
+            "firstCanonicalFullOnly": {
+              "const": true
+            },
+            "freezeChallengerAndRoute": {
+              "const": true
+            },
+            "freezeTwoSlotsAtDecision": {
+              "const": true
+            },
+            "revalidateAtEffectiveFull": {
+              "const": true
+            },
+            "cancelOnEffectiveDayFailure": {
+              "const": true
+            },
+            "rolloverAllowed": {
+              "const": false
+            },
+            "thirdRankReplacementAllowed": {
+              "const": false
+            },
+            "retryMode": {
+              "const": "same-day-same-commit-intent"
+            },
+            "timeZone": {
+              "const": "Asia/Taipei"
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "streak": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dailyInputInKey",
+            "normalResearchScope",
+            "replacementResearchScope",
+            "cooldownAccumulates",
+            "resetEvents",
+            "replacementIgnoresIncumbentAbsenceReason",
+            "pinAccumulates",
+            "effectiveHoldingDay",
+            "normalMargin",
+            "replacementMargin",
+            "replacementGap",
+            "order",
+            "refs"
+          ],
+          "properties": {
+            "dailyInputInKey": {
+              "const": false
+            },
+            "normalResearchScope": {
+              "const": "incumbent-challenger-and-required-peers"
+            },
+            "replacementResearchScope": {
+              "const": "challenger-and-required-peers"
+            },
+            "cooldownAccumulates": {
+              "const": true
+            },
+            "resetEvents": {
+              "const": [
+                "route",
+                "incumbent",
+                "challenger",
+                "policy",
+                "pool",
+                "required-research-version",
+                "global-full-gap",
+                "pin-enter",
+                "pin-release",
+                "pin-expiry"
+              ]
+            },
+            "replacementIgnoresIncumbentAbsenceReason": {
+              "const": true
+            },
+            "pinAccumulates": {
+              "const": false
+            },
+            "effectiveHoldingDay": {
+              "const": 0
+            },
+            "normalMargin": {
+              "const": "challenger-minus-incumbent"
+            },
+            "replacementMargin": {
+              "const": "challenger-minus-60"
+            },
+            "replacementGap": {
+              "type": "null"
+            },
+            "order": {
+              "const": [
+                "priority-asc",
+                "streak-desc",
+                "margin-desc",
+                "directionId-numeric-asc"
+              ]
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "shadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "recommendationRef",
+            "pilotDirectionIds",
+            "recommendedPilotCodes",
+            "candidateCount",
+            "warmupSessions",
+            "firstWindowClosePoints",
+            "plannedSessions",
+            "candidateDayDenominator",
+            "minQualifiedCandidateDays",
+            "minPerCandidateDays",
+            "directionDayDenominator",
+            "minActiveDirectionDays",
+            "maxConsecutivePending",
+            "maxTransitionsPerDay",
+            "maxTrialTransitions",
+            "maxTransitionsPerDirection",
+            "zeroTolerance",
+            "missingDaysReplaceable",
+            "warmupCountsAsStreak",
+            "sameInputRetryCountsOnce",
+            "pointInTimeRequired",
+            "isolatedRootRequired",
+            "noAutomaticActivation",
+            "manifestRef",
+            "plannedTradingDates",
+            "quotaRef",
+            "requestCap",
+            "costCap"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "research-recommended",
+                "resolved"
+              ]
+            },
+            "recommendationRef": {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            "pilotDirectionIds": {
+              "const": [
+                1,
+                3,
+                11
+              ]
+            },
+            "recommendedPilotCodes": {
+              "const": [
+                "3231",
+                "2382",
+                "3017",
+                "3324",
+                "3037",
+                "8046"
+              ]
+            },
+            "candidateCount": {
+              "const": 6
+            },
+            "warmupSessions": {
+              "const": 60
+            },
+            "firstWindowClosePoints": {
+              "const": 61
+            },
+            "plannedSessions": {
+              "const": 20
+            },
+            "candidateDayDenominator": {
+              "const": 120
+            },
+            "minQualifiedCandidateDays": {
+              "const": 114
+            },
+            "minPerCandidateDays": {
+              "const": 18
+            },
+            "directionDayDenominator": {
+              "const": 60
+            },
+            "minActiveDirectionDays": {
+              "const": 57
+            },
+            "maxConsecutivePending": {
+              "const": 1
+            },
+            "maxTransitionsPerDay": {
+              "const": 2
+            },
+            "maxTrialTransitions": {
+              "const": 3
+            },
+            "maxTransitionsPerDirection": {
+              "const": 1
+            },
+            "zeroTolerance": {
+              "const": [
+                "unapproved",
+                "expired",
+                "future",
+                "earlyEffective",
+                "orphan",
+                "duplicate"
+              ]
+            },
+            "missingDaysReplaceable": {
+              "const": false
+            },
+            "warmupCountsAsStreak": {
+              "const": false
+            },
+            "sameInputRetryCountsOnce": {
+              "const": true
+            },
+            "pointInTimeRequired": {
+              "const": true
+            },
+            "isolatedRootRequired": {
+              "const": true
+            },
+            "noAutomaticActivation": {
+              "const": true
+            },
+            "manifestRef": {
+              "anyOf": [
+                {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "plannedTradingDates": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/date"
+                  },
+                  "minItems": 20,
+                  "maxItems": 20,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "quotaRef": {
+              "anyOf": [
+                {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "requestCap": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "costCap": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "authorizations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "properties": {
+        "R1": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+        },
+        "R2": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+        },
+        "R3": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+        },
+        "R4": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+        },
+        "R5": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+        },
+        "R6": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+        },
+        "R7": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+        },
+        "R8": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+        },
+        "R9": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+        }
+      }
+    },
+    "questions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9",
+        "Q10",
+        "Q11"
+      ],
+      "properties": {
+        "Q1": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q2": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q3": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q4": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q5": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q6": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q7": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q8": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q9": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q10": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        },
+        "Q11": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/resolution"
+        }
+      }
+    },
+    "timeZone": {
+      "const": "Asia/Taipei"
+    }
+  },
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$"
+    },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)[^\\x00-\\x1f]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "refs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "research-recommended",
+            "resolved"
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "ref"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved"
+          ]
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "exactValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exact",
+        "display"
+      ],
+      "properties": {
+        "exact": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)/[1-9][0-9]*$"
+        },
+        "display": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        }
+      }
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "periodEnd",
+        "announcedAt",
+        "availableAt",
+        "validFrom",
+        "validUntil",
+        "publishedAt",
+        "firstObservedAt",
+        "fetchedAt",
+        "invalidatedAt"
+      ],
+      "properties": {
+        "periodEnd": {
+          "type": "string",
+          "format": "date"
+        },
+        "announcedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availableAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validFrom": {
+          "type": "string",
+          "format": "date"
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "date"
+        },
+        "publishedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstObservedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fetchedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "invalidatedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "ref"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "none",
+            "active",
+            "invalid"
+          ]
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo",
+        "commit",
+        "artifactRef",
+        "jsonPointer"
+      ],
+      "properties": {
+        "repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "artifactRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "jsonPointer": {
+          "type": "string",
+          "pattern": "^(?:/.*)?$"
+        }
+      }
+    },
+    "fieldEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fieldKey",
+        "jsonPointer",
+        "valueRef",
+        "rawRef",
+        "locator",
+        "dataPeriod",
+        "observedAt",
+        "publishedAt",
+        "firstObservedAt",
+        "fetchedAt",
+        "sourceAvailableAt",
+        "validFrom",
+        "validUntil",
+        "invalidatedAt",
+        "reviewRef",
+        "directionId",
+        "candidateCode"
+      ],
+      "properties": {
+        "fieldKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jsonPointer": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "valueRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "rawRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "locator": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/locator"
+        },
+        "dataPeriod": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publishedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/date"
+            },
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstObservedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fetchedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceAvailableAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validFrom": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validUntil": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/date"
+                },
+                {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "invalidatedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "directionId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "candidateCode": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/code"
+        }
+      }
+    },
+    "research": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "contractRef",
+        "missingFields",
+        "locator",
+        "factorsRef",
+        "valuationInputsRef",
+        "catalystRef",
+        "headlineTemplateRef",
+        "fieldEvidence",
+        "producedAt",
+        "reviewAvailableAt",
+        "availableAt",
+        "approvedAt",
+        "effectiveFrom",
+        "researchVersionSha",
+        "invalidatedAt",
+        "revalidationEvents"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "complete"
+          ]
+        },
+        "contractRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "missingFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/locator"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "factorsRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valuationInputsRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "catalystRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "headlineTemplateRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fieldEvidence": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/fieldEvidence"
+          },
+          "minItems": 0
+        },
+        "producedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewAvailableAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availableAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approvedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effectiveFrom": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "researchVersionSha": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "invalidatedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revalidationEvents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "peerDependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reason",
+        "contractRef",
+        "peers"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "none",
+            "complete"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contractRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "peers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "market",
+              "bvpsRef",
+              "sameWindowPriceRef",
+              "sourceRefs",
+              "validity"
+            ],
+            "properties": {
+              "code": {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/code"
+              },
+              "market": {
+                "enum": [
+                  "TWSE",
+                  "TPEx"
+                ]
+              },
+              "bvpsRef": {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+              },
+              "sameWindowPriceRef": {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+                },
+                "minItems": 1
+              },
+              "validity": {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/validity"
+              }
+            }
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "seed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "code",
+        "market",
+        "effectiveFrom",
+        "baselineRef",
+        "ownerRef"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved"
+          ]
+        },
+        "code": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/code"
+        },
+        "market": {
+          "enum": [
+            "TWSE",
+            "TPEx"
+          ]
+        },
+        "effectiveFrom": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baselineRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ownerRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "streakKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policySha",
+        "poolSha",
+        "directionId",
+        "incumbentCode",
+        "toCode",
+        "researchRefsSha",
+        "route"
+      ],
+      "properties": {
+        "policySha": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/sha"
+        },
+        "poolSha": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/sha"
+        },
+        "directionId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "incumbentCode": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/code"
+        },
+        "toCode": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/code"
+        },
+        "researchRefsSha": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/sha"
+        },
+        "route": {
+          "enum": [
+            "normal",
+            "replacement"
+          ]
+        }
+      }
+    },
+    "pendingDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "toCode",
+        "route",
+        "decisionDate",
+        "effectiveDate",
+        "frozenRank",
+        "decisionRef",
+        "researchRefs",
+        "reasonCodes",
+        "commitIntentRef",
+        "commitReceiptRef"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "effective",
+            "cancelled"
+          ]
+        },
+        "toCode": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/code"
+        },
+        "route": {
+          "enum": [
+            "normal",
+            "replacement"
+          ]
+        },
+        "decisionDate": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/date"
+        },
+        "effectiveDate": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/date"
+        },
+        "frozenRank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "decisionRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "researchRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+          },
+          "minItems": 1
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "commitIntentRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commitReceiptRef": {
+          "anyOf": [
+            {
+              "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "date",
+        "market",
+        "basis",
+        "rawRef"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "date": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/date"
+        },
+        "market": {
+          "enum": [
+            "TWSE",
+            "TPEx"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "provider-adjusted",
+            "official-total-return-index"
+          ]
+        },
+        "rawRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,989 @@
+{
+  "at": "2026-10-24(Sat) 10:31:26 +0800",
+  "pointers": {
+    "/opt/jcv-imap/current": "/opt/jcv-imap/releases/25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+    "/opt/jcv-imap/previous": null,
+    "/srv/jcv-imap/site/current": "releases/20261022-1510-9c72fb63",
+    "/srv/jcv-imap/site/previous": null
+  },
+  "files": {
+    "/opt/jcv-imap/approved-bundles.json": {
+      "sha256": "0ebd36ea99b68387db0d25b9a40b8cded94c979f49c6d77e080570a6ff1b373e",
+      "bytes": 817
+    },
+    "/opt/jcv-imap/active-judgment-id": {
+      "sha256": "b3eedd454845dc44193c2f3e595e43fe0d0771dc1306f964a2b2338ac8c610c0",
+      "bytes": 13
+    },
+    "/opt/jcv-imap/bin/boundary-probe.py": {
+      "sha256": "96b176bde0ce69eb7591794e5443ea424b385ae4f8d0e7cb99a8fed7ff028eb5",
+      "bytes": 804
+    },
+    "/opt/jcv-imap/bin/imap-deploy-gate": {
+      "sha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+      "bytes": 912
+    },
+    "/opt/jcv-imap/bin/run-production.sh": {
+      "sha256": "468947ede9902894537b2d50e0b78031f6f4cb97282ecf4cf6ae8a9d72def17f",
+      "bytes": 1097
+    },
+    "/opt/jcv-imap/bin/imap-reader-command": {
+      "sha256": "ebd4083dbc9cb186bbe3cfa16a27f12d46d7a1f70ef4460ba4340c4b00f97929",
+      "bytes": 116
+    },
+    "/opt/jcv-imap/bin/imap-admin": {
+      "sha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+      "bytes": 12676
+    },
+    "/opt/jcv-imap/bin/imap-reader-gate.py": {
+      "sha256": "4bbd543e5818944b65a75c49644ed4111ef821bb0a0438e5b6ba568db8b3edba",
+      "bytes": 3239
+    },
+    "/opt/jcv-imap/bin/site-permissions.py": {
+      "sha256": "ded76dd470e27cda6b95e703dace3625cfc76220a0ac536d94c262ffb4111957",
+      "bytes": 412
+    },
+    "/opt/jcv-imap/bin/production-maintenance.mjs": {
+      "sha256": "201e53f4978cbdd87645ebdb0ce5b5bfec08acf40609e422169f2b79c662e542",
+      "bytes": 940
+    },
+    "/etc/systemd/system/jcv-imap.service": {
+      "sha256": "39dcf1bf88e9dff0e4776967fe707859b9da1c0ca28356f0626de5c07fa0f19b",
+      "bytes": 578
+    },
+    "/etc/systemd/system/jcv-imap-watchdog.service": {
+      "sha256": "7eb92da7f196c4aa4194d3a6841e175f202437e772019ce70935b4b314aa8d10",
+      "bytes": 502
+    },
+    "/etc/systemd/system/jcv-imap.timer": {
+      "sha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+      "bytes": 544
+    },
+    "/etc/systemd/system/jcv-imap-watchdog.timer": {
+      "sha256": "5023393846abaa6cdd759b4bcbd8167ddbda706ab339cf4c8b44426596cdaf56",
+      "bytes": 201
+    },
+    "/etc/systemd/system/pm2-chenkuichen.service": {
+      "sha256": "0f295411044f70ab72fa98b3c7b7cd640591df4ef1e1d5151a320aa2d3e1d6c3",
+      "bytes": 756
+    },
+    "/etc/nginx/snippets/industry-map-location.conf": {
+      "sha256": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e",
+      "bytes": 2030
+    }
+  },
+  "manifestSha256": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+  "approved": {
+    "schema": "imap.approved-program/v1",
+    "bundleSha256": [
+      "59c1cc25d36aaaa87943e4eac892d916958c59c19d34369b2f0b20150920dedf",
+      "efe32531f98e5b1357e794932d748780e420fcdfb354844ce474fa9bc22ba996",
+      "c78bf19260b89f626003f050931b251854823b4756a4997de9f4596f166caee2",
+      "e43083cdcbad56532574431b00403639928b7e4b00954d10f3713dcb1046944a",
+      "771b2c47960f24f4656f22bea363fb8a5223b1dc61007313b986c0e4fe2f183f",
+      "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+      "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+      "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+      "25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be"
+    ],
+    "basis": "R009 original closure; R010 parameterized judgment selection with Claude runtime review"
+  },
+  "counter": {
+    "calls": 17,
+    "date": "2026-10-24",
+    "dateLabel": "2026-10-24(Sat)",
+    "limit": 40
+  },
+  "selector": "2026-10-09-c",
+  "stateLockNamesTypes": [
+    {
+      "name": "finmind-budget.flock",
+      "type": "file",
+      "inode": 5537
+    },
+    {
+      "name": "publish.flock",
+      "type": "file",
+      "inode": 52626
+    },
+    {
+      "name": "run.lock",
+      "type": "file",
+      "inode": 47637
+    }
+  ],
+  "service": {
+    "rc": 0,
+    "stdout": "TimeoutStartUSec=30min\nMainPID=0\nResult=exit-code\nActiveState=failed\nDropInPaths=/etc/systemd/system/jcv-imap.service.d/30-imap-r026-timeout.conf\n",
+    "stderr": ""
+  },
+  "timers": {
+    "rc": 0,
+    "stdout": "NextElapseUSecRealtime=Mon 2026-10-26 07:10:00 UTC\nActiveState=active\nUnitFileState=enabled\n\nNextElapseUSecRealtime=Sat 2026-10-24 02:35:00 UTC\nActiveState=active\nUnitFileState=enabled\n",
+    "stderr": ""
+  },
+  "p2": {
+    "rc": 0,
+    "stdout": "MainPID=683\nNRestarts=0\nActiveState=active\n",
+    "stderr": ""
+  },
+  "p2Health": {
+    "rc": 0,
+    "stdout": "200",
+    "stderr": ""
+  },
+  "readerNative": {
+    "release": {
+      "coverage": {
+        "directions": 20,
+        "notRepriced": [],
+        "repriced": 20
+      },
+      "earlyComparison": null,
+      "files": {
+        "assets/fonts/InterVariable.woff2": {
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        "assets/fonts/OFL.txt": {
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        },
+        "data/stocks.json": {
+          "bytes": 2810469,
+          "sha256": "a9931d8008835030094b378bfaf6fba761adf86b81f54baf72134cc1c7949c29"
+        },
+        "index.html": {
+          "bytes": 300071,
+          "sha256": "4fe318b584c8f8fe357f8338370268f04221aaf197c3b99ff0b994b525c26971"
+        },
+        "packet.json": {
+          "bytes": 89583,
+          "sha256": "7fbcde6592814b956b40aaa1ea31aa0a3c39a5cd9ca74ab1d9dde32819cc1dad"
+        }
+      },
+      "fullMarketTradeDate": "2026-10-15",
+      "judgment": {
+        "approvedAt": "2026-10-09",
+        "bundleId": "2026-10-09-c",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      },
+      "marketTradeDate": "2026-10-22",
+      "releaseId": "20261022-1510-9c72fb63",
+      "rubric": {
+        "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+        "version": "2026-10-09-negval"
+      },
+      "schema": "imap.public-release/v1",
+      "scope": "critical-early"
+    },
+    "status": {
+      "activeReleaseId": "20261022-1510-9c72fb63",
+      "consecutiveFailures": 12,
+      "earlyComparison": {
+        "closes": [
+          {
+            "code": "1303",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "314.5",
+            "full": "314.5",
+            "match": true
+          },
+          {
+            "code": "1519",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "649",
+            "full": "649",
+            "match": true
+          },
+          {
+            "code": "1560",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "903",
+            "full": "903",
+            "match": true
+          },
+          {
+            "code": "2327",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "573",
+            "full": "573",
+            "match": true
+          },
+          {
+            "code": "2330",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "2440",
+            "full": "2440",
+            "match": true
+          },
+          {
+            "code": "2344",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "155",
+            "full": "155",
+            "match": true
+          },
+          {
+            "code": "2345",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "1950",
+            "full": "1950",
+            "match": true
+          },
+          {
+            "code": "2404",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "1105",
+            "full": "1105",
+            "match": true
+          },
+          {
+            "code": "2882",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "113.5",
+            "full": "113.5",
+            "match": true
+          },
+          {
+            "code": "2883",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "38.4",
+            "full": "38.4",
+            "match": true
+          },
+          {
+            "code": "3017",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "3085",
+            "full": "3085",
+            "match": true
+          },
+          {
+            "code": "3029",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "119.5",
+            "full": "119.5",
+            "match": true
+          },
+          {
+            "code": "3037",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "1075",
+            "full": "1075",
+            "match": true
+          },
+          {
+            "code": "3231",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "176",
+            "full": "176",
+            "match": true
+          },
+          {
+            "code": "3491",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "1325",
+            "full": "1325",
+            "match": true
+          },
+          {
+            "code": "3661",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "3705",
+            "full": "3705",
+            "match": true
+          },
+          {
+            "code": "6213",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "799",
+            "full": "799",
+            "match": true
+          },
+          {
+            "code": "6442",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "1540",
+            "full": "1540",
+            "match": true
+          },
+          {
+            "code": "6446",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "1205",
+            "full": "1205",
+            "match": true
+          },
+          {
+            "code": "6781",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "926",
+            "full": "926",
+            "match": true
+          },
+          {
+            "code": "6782",
+            "dateLabel": "2026-10-15(Thu)",
+            "early": "251",
+            "full": "251",
+            "match": true
+          }
+        ],
+        "earlyReleaseId": "20261015-1510-28857cc2",
+        "fullReleaseId": "20261015-2240-c5b4ab6d",
+        "scores": [
+          {
+            "code": "3231",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 1,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 20,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 1,
+              "total": 54
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 20,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 1,
+              "total": 54
+            },
+            "match": true
+          },
+          {
+            "code": "2345",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 2,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 9,
+              "total": 32
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 9,
+              "total": 32
+            },
+            "match": true
+          },
+          {
+            "code": "3017",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 3,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 2,
+              "total": 52
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 2,
+              "total": 52
+            },
+            "match": true
+          },
+          {
+            "code": "2344",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 4,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 4,
+              "total": 41
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 4,
+              "total": 41
+            },
+            "match": true
+          },
+          {
+            "code": "6213",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 5,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": -8,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 5,
+              "total": 39
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": -8,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 5,
+              "total": 39
+            },
+            "match": true
+          },
+          {
+            "code": "6442",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 6,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 4,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 7,
+              "total": 34
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 4,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 7,
+              "total": 34
+            },
+            "match": true
+          },
+          {
+            "code": "3661",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 7,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 13,
+              "total": 20
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 13,
+              "total": 20
+            },
+            "match": true
+          },
+          {
+            "code": "6781",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 8,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 6,
+              "total": 36
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 6,
+              "total": 36
+            },
+            "match": true
+          },
+          {
+            "code": "1560",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 9,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": -20,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 10,
+              "total": 27
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": -20,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 10,
+              "total": 27
+            },
+            "match": true
+          },
+          {
+            "code": "2330",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 10,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 4,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 14,
+              "total": 14
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 4,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 14,
+              "total": 14
+            },
+            "match": true
+          },
+          {
+            "code": "3037",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 11,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -20,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 19,
+              "total": 7
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -20,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 19,
+              "total": 7
+            },
+            "match": true
+          },
+          {
+            "code": "1519",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 12,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -16,
+                "漲": 0,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 20,
+              "total": 2
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -16,
+                "漲": 0,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 20,
+              "total": 2
+            },
+            "match": true
+          },
+          {
+            "code": "2404",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 13,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 10
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 10
+            },
+            "match": true
+          },
+          {
+            "code": "2327",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 14,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -8,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 18,
+              "total": 9
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -8,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 18,
+              "total": 9
+            },
+            "match": true
+          },
+          {
+            "code": "6446",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 15,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 34
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 34
+            },
+            "match": true
+          },
+          {
+            "code": "2883",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 16,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "match": true
+          },
+          {
+            "code": "3029",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 17,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 10
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 10
+            },
+            "match": true
+          },
+          {
+            "code": "6782",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 18,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 10
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 10
+            },
+            "match": true
+          },
+          {
+            "code": "1303",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 19,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": -12,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 20
+              },
+              "rank": 3,
+              "total": 47
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": -12,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 20
+              },
+              "rank": 3,
+              "total": 47
+            },
+            "match": true
+          },
+          {
+            "code": "3491",
+            "dateLabel": "2026-10-15(Thu)",
+            "directionId": 20,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 0,
+                "轉": 10
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 0,
+                "轉": 10
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "match": true
+          }
+        ],
+        "state": "earlyConfirmed"
+      },
+      "earlyConfirmed": true,
+      "earlyMismatch": false,
+      "lastAttemptAt": "2026-10-24T02:30:54.313Z",
+      "lastFailure": {
+        "attemptedAt": "2026-10-24T02:30:54.313Z",
+        "reasonCode": "G-DATA-05"
+      },
+      "lastSuccessAt": "2026-10-22T07:10:25.087Z",
+      "nextExpectedAt": "2026-10-22T19:30:00+08:00",
+      "notificationPending": true,
+      "previousReleaseId": "20261020-1510-342031b8",
+      "reasonCode": "G-DATA-05",
+      "schema": "imap.status/v1",
+      "scope": "full",
+      "status": "stopped",
+      "waitingReason": null
+    },
+    "packet": {
+      "bytes": 89583,
+      "sha256": "7fbcde6592814b956b40aaa1ea31aa0a3c39a5cd9ca74ab1d9dde32819cc1dad"
+    }
+  },
+  "attemptLatest": {
+    "attemptId": "d3dbe5d5-a3f2-4914-be71-964c501e6ecf",
+    "cacheComplete": false,
+    "date": "2026-10-22",
+    "dateLabel": "2026-10-22(Thu)",
+    "endpoints": null,
+    "finmind": {
+      "actualCalls": 13,
+      "cacheHits": 4,
+      "quota": {
+        "checkedAt": "2026-10-24T02:30:39.095Z",
+        "limit": 6000,
+        "remaining": 5750,
+        "reserve": 100,
+        "used": 250
+      }
+    },
+    "finmindCalls": 13,
+    "historicalReplay": false,
+    "reasonCode": "G-DATA-05",
+    "runDate": "2026-10-24",
+    "runDateLabel": "2026-10-24(Sat)",
+    "scope": "full",
+    "status": "STOP"
+  },
+  "dropins": [
+    "/etc/systemd/system/jcv-imap.service.d/30-imap-r026-timeout.conf"
+  ]
+}

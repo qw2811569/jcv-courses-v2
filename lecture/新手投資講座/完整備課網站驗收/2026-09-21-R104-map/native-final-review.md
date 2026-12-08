@@ -1,0 +1,3 @@
+# Native最終覆核摘要
+
+/r104_observer_review讀Claude原文並核對最新磁碟：B1/B2/P3已修，approval hashes一致，完整builder以攔截輸出跑過，產物2,074,432 bytes／SHA eb2c7dbef199e1ddfdce5ca1df5a67e1ddb5a3b43d6668cf493f2c305ea5a1c9與本地byte-identical。四變區及R88 freeze符合。放行local build／isolated replay；live交root依replay證據裁決。

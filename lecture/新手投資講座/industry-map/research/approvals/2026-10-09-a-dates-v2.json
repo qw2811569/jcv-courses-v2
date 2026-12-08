@@ -1,0 +1,82 @@
+{
+  "schema": "imap.approval/v1",
+  "bundleSha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc",
+  "role": "codex-review",
+  "scope": [
+    "directions[code=3231].headlineTemplate",
+    "directions[code=3661].headlineTemplate",
+    "directions[code=2330].headlineTemplate",
+    "directions[code=2404].headlineTemplate",
+    "directions[code=2327].headlineTemplate",
+    "directions[code=3029].headlineTemplate",
+    "directions[code=1560].headlineTemplate",
+    "directions[code=3037].headlineTemplate",
+    "directions[code=1519].headlineTemplate",
+    "directions[code=6446].headlineTemplate",
+    "directions[code=6782].headlineTemplate",
+    "directions[code=3491].headlineTemplate"
+  ],
+  "proposalIds": [
+    "HEADLINE-3231",
+    "HEADLINE-3661",
+    "HEADLINE-2330",
+    "HEADLINE-2404",
+    "HEADLINE-2327",
+    "HEADLINE-3029",
+    "HEADLINE-1560",
+    "HEADLINE-3037",
+    "HEADLINE-1519",
+    "HEADLINE-6446",
+    "HEADLINE-6782",
+    "HEADLINE-3491"
+  ],
+  "status": "adopted",
+  "validFrom": "2026-10-08",
+  "validUntil": "2026-12-31",
+  "decidedAt": "2026-10-09",
+  "ownerRulings": [
+    {
+      "id": "IMAP-R006",
+      "scope": "four-special-valuations"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-p2-claude-review.md",
+      "sha256": "da352dd1d736a20f7232eea27d4846a009c694753059db320b4fb3bd2179ed31",
+      "role": "claude",
+      "scope": "mechanical-migration",
+      "baseBundleSha256": "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/reviews/2026-10-09-headlines-codex-review.md",
+      "sha256": "778da2092ee2fc79ef6503b17f72f7eb652d45866232f3c65cc655a2300823b8",
+      "role": "codex-review",
+      "scope": [
+        "directions[code=3231].headlineTemplate",
+        "directions[code=3661].headlineTemplate",
+        "directions[code=2330].headlineTemplate",
+        "directions[code=2404].headlineTemplate",
+        "directions[code=2327].headlineTemplate",
+        "directions[code=3029].headlineTemplate",
+        "directions[code=1560].headlineTemplate",
+        "directions[code=3037].headlineTemplate",
+        "directions[code=1519].headlineTemplate",
+        "directions[code=6446].headlineTemplate",
+        "directions[code=6782].headlineTemplate",
+        "directions[code=3491].headlineTemplate"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-headlines.json",
+      "sha256": "ffec54bee5e2d8e5f13d9ec649b5ccebd5bda4684d7b25a8af8c96beecdc8ed0"
+    }
+  ],
+  "rubricSha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5",
+  "supersedes": {
+    "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a.json",
+    "sha256": "3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae"
+  }
+}

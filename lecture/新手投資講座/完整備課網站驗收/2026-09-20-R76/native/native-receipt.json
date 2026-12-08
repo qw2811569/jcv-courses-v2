@@ -1,0 +1,144 @@
+{
+ "round": "R76",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "R76 凍結私人教材發布到既有同一個 Artifact。只涵蓋發布與原文回讀；VM 部署、主稿與 manifest 均未觸碰。",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 82",
+  "version_id": "1789856774-4d73",
+  "prev_version_label": "Version 81",
+  "prev_version_id": "1789852965-f043",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定",
+  "read_before_publish": true,
+  "read_before_publish_note": "發布前先以 code URL 無 path read，確認現行版本為 1789852965-f043（Version 81／R75 內容）",
+  "publish_call": "Artifact action=publish 帶 url（不帶 favicon/title），file_path 指向 native/frozen-source.html",
+  "version_id_provenance": "1789856774-4d73 取自帶 path 的回讀結果所回報的版本；我**沒有**用第二條獨立管道交叉驗證版本號"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R76/native/frozen-source.html",
+  "bytes": 3466669,
+  "sha256": "7159b6357afe8b64aed1176ad7d6be93237279d8d5d884523c5209657fa6bbe5",
+  "brief_declared": {
+   "bytes": 3466669,
+   "sha256": "7159b6357afe8b64aed1176ad7d6be93237279d8d5d884523c5209657fa6bbe5"
+  },
+  "matches_brief": true,
+  "freeze_json": "native/freeze.json（同一組 bytes/sha）",
+  "rebuild_policy": "**直接用凍結檔發布，未從主稿重新 build**。brief 明令不得使用重建後可能變動的來源。",
+  "unchanged_across_publish": "發布前後各重算一次，bytes 與 sha 相同",
+  "size_note": "R75 2,520,465 → R76 3,466,669 bytes（+37.5%），因七張新圖內嵌"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "read with path=index.html + out_dir（獨立本機檔，非無 path 的共用檔名）",
+   "executed": true,
+   "bytes": 3467039,
+   "sha256": "a2779579e1e38f4ee97645b3903f99128f41eaa9924dc611b69ac7b986b8441f",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "raw_full_copy": true,
+   "served_version": "1789856774-4d73",
+   "served_version_matches_published": true
+  }
+ ],
+ "byte_verification": {
+  "method": "**在回讀檔中搜尋凍結來源的完整 bytes 取得實際偏移，再由偏移反推 wrapper 長度。**未預設 355/15、未硬宣稱；355/15 是本次量測結果，不是假設。",
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "delta_bytes": 370,
+  "core_bytes": 3466669,
+  "core_sha256": "7159b6357afe8b64aed1176ad7d6be93237279d8d5d884523c5209657fa6bbe5",
+  "core_equals_source_bytewise": true,
+  "verdict": "PASS",
+  "second_independent_check": {
+   "tool": "verify-native.py（與 R72/R73/R74/R75 同一支）",
+   "verdict": "PASS",
+   "note": "該支用固定 355/15 偏移；與上面的量測法各自獨立得到同一結論"
+  },
+  "artifacts": [
+   "byte-verification.json"
+  ]
+ },
+ "embedded_image_audit": {
+  "note": "自線上回讀檔抽出 data:image、逐一 SHA-256，再比對本機資產全樹；非採信他人宣稱",
+  "embedded_count": 24,
+  "unique_count": 23,
+  "all_accounted_for": true,
+  "r76_industry_illustrations_embedded": [
+   "cooling-r76.jpg",
+   "human-ai-r76.jpg",
+   "materials-r76.jpg",
+   "memory-r76.jpg",
+   "network-r76.jpg",
+   "power-r76.jpg",
+   "server-r76.jpg"
+  ],
+  "r76_count": 7,
+  "stale_r74_r75_industry_images": [],
+  "matched_in_display_dir": 21,
+  "two_initially_unmatched": {
+   "why": "我第一次只比對 assets/industry-ink/display/，這兩張住在 assets/industry-ink/ 根目錄",
+   "resolved": [
+    {
+     "bytes": 70978,
+     "file": "assets/industry-ink/iphone-original-apple.jpg"
+    },
+    {
+     "bytes": 58458,
+     "file": "assets/industry-ink/iphone15.jpg"
+    }
+   ]
+  },
+  "format": "24 個內嵌全為 JPEG；<img> 標籤 24 個，唯一影像 23 個（一張重複使用）"
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "直接對 readback.html（＝線上那份）計算",
+  "r76_markers_present": {
+   "共同基板": 1,
+   "紅色箭頭是液體的流動方向": 1,
+   "機櫃旁邊、用一條電纜接過去": 1,
+   "這張圖只標三件事": 1,
+   "800G 交換器": 1
+  },
+  "obsolete_text_removed": {
+   "光交換器": 0,
+   "紅藍只是冷熱示意": 0,
+   "插在機櫃裡": 0,
+   "散熱、記憶體、CCL與交換器放回各自的位置": 0,
+   "單純掃條碼靠既有系統": 0
+  },
+  "image_internal_text_expected_zero": {
+   "形成線路": 0,
+   "人提出任務": 0,
+   "why": "這兩句是**圖檔內的文字**，不在 HTML 文字層，計數 0 是預期值不是缺陷"
+  }
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "我沒有在 viewer 開啟頁面、沒有點擊任何按鈕、沒有翻頁、沒有檢查投影模式或 details 展開，也沒有在任何行動裝置寬度下看過。",
+  "what_is_verified": "只驗到 Artifact 服務回讀的 bytes 與凍結來源逐 byte 相同，以及內嵌影像的 SHA 與本機資產相符。**bytes 相同不等於瀏覽器渲染正確。**"
+ },
+ "known_limits": [
+  "未用 viewer 目視開頁，互動與渲染一律標 UNVERIFIED（見 viewer_interaction）。",
+  "版本號取自帶 path 的回讀結果，未用第二條獨立管道交叉驗證。",
+  "本輪未 build、未從主稿重建來源；凍結檔由整合者產出，我只核對 bytes/sha 與 brief 宣稱相符後原樣上傳。",
+  "七張圖我在先前輪次逐張審過原圖並看過一張 1440×900 投影片截圖，但**沒有在本次發布的線上頁面上重新目視**。",
+  "研究側的財務缺陷處置不在本收據範圍；本收據不代表 R76 研究結論已定案。",
+  "VM 部署與其回讀不在本收據內。"
+ ],
+ "not_touched": [
+  "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+  "分享教材/source-manifest.json",
+  "docs/self-media/stock-reports/.../pipeline/（評分輸入與 rubric）"
+ ],
+ "verified_at": "2026-09-19T22:27:12.102923+00:00"
+}

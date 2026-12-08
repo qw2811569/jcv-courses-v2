@@ -1,0 +1,16 @@
+✔ 16:45 early / 19:30 full deadlines, mismatch, failures, summary off and holiday (1317.504154ms)
+✔ mock sent, duplicate, restart with pending outbox, failure/timeout/rate/disabled and recovery (1458.623348ms)
+✔ pinned bytes and status mismatch fail closed; real sender cannot be attached (405.087579ms)
+✔ a fresh process retries pending outbox with the original event ID (939.848977ms)
+✔ overnight deadline reset and one remaining failure do not announce recovery (510.223158ms)
+✔ failed early attempt with previous full still emits missing-early and consecutive-failures (560.219021ms)
+✔ published early/full remain available after a subsequent failed attempt (F4) (511.791262ms)
+✔ previous-day pending events expire without delivery and retain history (F5) (358.152918ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7597.420613

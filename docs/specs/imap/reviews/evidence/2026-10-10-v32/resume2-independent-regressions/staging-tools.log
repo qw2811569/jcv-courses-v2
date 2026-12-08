@@ -1,0 +1,18 @@
+test_exact_artifact_is_idempotent (__main__.ExistingFixtures.test_exact_artifact_is_idempotent) ... ok
+test_extra_file_directory_and_symlink_rejected (__main__.ExistingFixtures.test_extra_file_directory_and_symlink_rejected) ... ok
+test_manifest_metadata_change_rejected (__main__.ExistingFixtures.test_manifest_metadata_change_rejected) ... ok
+test_reduced_inventory_rejected (__main__.ExistingFixtures.test_reduced_inventory_rejected) ... ok
+test_apply_error_receipt_failure_always_reports_recovery_and_can_reenter (__main__.Tools.test_apply_error_receipt_failure_always_reports_recovery_and_can_reenter) ... ok
+test_nginx_test_and_reload_failure_restore_then_allow_retry (__main__.Tools.test_nginx_test_and_reload_failure_restore_then_allow_retry) ... ok
+test_prepared_receipt_after_process_interruption_can_restore (__main__.Tools.test_prepared_receipt_after_process_interruption_can_restore) ... ok
+test_restore_error_receipt_failure_preserves_both_faults_and_reenters (__main__.Tools.test_restore_error_receipt_failure_preserves_both_faults_and_reenters) ... ok
+test_restore_interrupted_midway_is_reentrant_from_mixed_known_states (__main__.Tools.test_restore_interrupted_midway_is_reentrant_from_mixed_known_states) ... ok
+test_same_tar_apply_rollback_reapply_keeps_two_receipts (__main__.Tools.test_same_tar_apply_rollback_reapply_keeps_two_receipts) ... ok
+test_second_server_or_anchor_rejected_before_any_file_changes (__main__.Tools.test_second_server_or_anchor_rejected_before_any_file_changes) ... ok
+test_target_write_failure_restores_and_prepared_receipt_can_reenter (__main__.Tools.test_target_write_failure_restores_and_prepared_receipt_can_reenter) ... ok
+test_third_party_drift_rejected_before_any_restore (__main__.Tools.test_third_party_drift_rejected_before_any_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.500s
+
+OK

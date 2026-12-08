@@ -1,0 +1,41 @@
+{
+  "status": "ACCEPT_STATIC_TEST_ISOLATION_ONLY",
+  "taskId": "imap-8908-review-r2-20261022",
+  "runId": "20261021T175425Z-41ab1f",
+  "timeoutSec": 3600,
+  "requested": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "thinking": "high",
+    "offline": true
+  },
+  "receiptSha256": "babbaa6a2e3b4edc7c518107eb9ab2f55969d753ae5f58ec29d1678b444c8915",
+  "reportSha256": "488fdb1dbc39ffb9169b325d7f0a68ba91744d17c617e07fb967604ca1784f18",
+  "readFiles": [
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3.test.mjs",
+      "sha256": "4a0d78be76c70d857dfa679c406bf4e86817bf7f00f133f2065f74f0de7aef72"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/verify-page-v3-preview.mjs",
+      "sha256": "207c3dd03ea0b279fc1a9df4abacb6c430ac3e281e78975984da7b799e0c72bd"
+    },
+    {
+      "path": ".github/workflows/imap-market-migration.yml",
+      "sha256": "a56b854d779e964c7da8e0f2d823836aac01d416db2106c4067c7ab20a49df6f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-22-8908-market-migration.md",
+      "sha256": "4ba371c3e789d366883013ae452f6cbb9c4c473bf872e7c6ee7ab90a5b1b5a3e"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-22-8908/pi-review-r1.md",
+      "sha256": "8138532f1431a1c8dda14c760924c37ef1f1dbac457adb110477eace4a64126d"
+    },
+    {
+      "path": ".tmp/imap-8908/page-v3-before.txt",
+      "sha256": "c59cab7ac5bcd2a1d64606b05b99461f6325081c622a7442716d7ec6a7d87976"
+    }
+  ],
+  "readHashesExactBeforeEvidenceAppend": true
+}

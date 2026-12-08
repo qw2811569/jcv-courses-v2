@@ -1,0 +1,336 @@
+{
+  "schema": "imap.fingerprint-review/v1",
+  "observedUTC": "2026-10-15(Thu) 11:38:05 UTC",
+  "scope": "DEVELOPMENT_ONLY",
+  "implementationCommit": "7f811fdaaef55dd5c61dc790d6a9175b2c5dcba5",
+  "verdict": "FIXES_TESTED_SMOKE_FAIL_DRIFT_UNRESOLVED",
+  "tests": {
+    "guards": {
+      "tests": 108,
+      "pass": 108
+    },
+    "npmTest": {
+      "tests": 64,
+      "pass": 64,
+      "frozenFiles": 105
+    },
+    "imap": {
+      "tests": 495,
+      "pass": 495
+    },
+    "invalidSelectionsRejected": 5,
+    "boundaryRestored": true
+  },
+  "reproduction": {
+    "summary": {
+      "cases": 9,
+      "matrixCases": 6,
+      "checks": 774,
+      "fail": 0
+    },
+    "wallSeconds": 413.53,
+    "driftReproduced": false,
+    "beforeTotal": "3ff5420d70b2a2b204a0fd3c7b1e9109f8d4199c9dd957872ab61920be714cf1",
+    "afterTotal": "3ff5420d70b2a2b204a0fd3c7b1e9109f8d4199c9dd957872ab61920be714cf1"
+  },
+  "smoke": {
+    "summary": {
+      "cases": 30,
+      "matrixCases": 27,
+      "checks": 3024,
+      "fail": 8
+    },
+    "wallSeconds": 1289.44,
+    "receiptElapsedSeconds": 1246,
+    "matrix": {
+      "mode": "LOCAL_FIXTURE",
+      "engines": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "widths": [
+        375,
+        1440
+      ],
+      "reducedMotionRows": [
+        390
+      ],
+      "viewportHeight": 900,
+      "mobileRule": "width<=414&&engine!==firefox:isMobile+hasTouch",
+      "fixtures": [
+        "full",
+        "early-snapshot",
+        "all-negative"
+      ],
+      "repeat": 1,
+      "maxHeight": 560,
+      "maxRatio": 1.25,
+      "clock": "2026-10-10T04:00:00.000Z",
+      "pageConcurrency": 1,
+      "credentialsConfigured": false
+    },
+    "startFingerprint": {
+      "browserInputs": "806fb94fe4d2c732c2ff83441886858f916708ae74645715ed71359464ebe445",
+      "eligibility": "57965c970ea5243c67f5b0e4b62207f94195e3af68e8ffb56731d6c299511a6b",
+      "total": "48684d60a3001cb42660cd03964b1e6d934ad751fcef634acfa8cfa108cac5c9"
+    },
+    "endFingerprint": {
+      "browserInputs": "806fb94fe4d2c732c2ff83441886858f916708ae74645715ed71359464ebe445",
+      "eligibility": "57965c970ea5243c67f5b0e4b62207f94195e3af68e8ffb56731d6c299511a6b",
+      "total": "48684d60a3001cb42660cd03964b1e6d934ad751fcef634acfa8cfa108cac5c9"
+    },
+    "fingerprintUnchanged": true,
+    "failures": [
+      {
+        "case": "all-negative-webkit-1440-normal",
+        "check": "parallel.group-selection",
+        "evidence": {
+          "error": "interaction failed or timed out"
+        },
+        "screenshot": "screenshots/all-negative-webkit-1440-normal.png"
+      },
+      {
+        "case": "early-snapshot-firefox-1440-normal",
+        "check": "B1.replay",
+        "evidence": {
+          "error": "TOOL_DEADLINE_EXCEEDED: replay observer cleanup"
+        },
+        "screenshot": "screenshots/early-snapshot-firefox-1440-normal-B1.png"
+      },
+      {
+        "case": "early-snapshot-firefox-1440-normal",
+        "check": "E1.replay",
+        "evidence": {
+          "error": "TOOL_DEADLINE_EXCEEDED: replay observer cleanup"
+        },
+        "screenshot": "screenshots/early-snapshot-firefox-1440-normal-E1.png"
+      },
+      {
+        "case": "early-snapshot-firefox-1440-normal",
+        "check": "G2.replay",
+        "evidence": {
+          "error": "TOOL_DEADLINE_EXCEEDED: replay observer cleanup"
+        },
+        "screenshot": "screenshots/early-snapshot-firefox-1440-normal-G2.png"
+      },
+      {
+        "case": "early-snapshot-webkit-375-normal",
+        "check": "D1.replay",
+        "evidence": {
+          "error": "TOOL_DEADLINE_EXCEEDED: replay observer cleanup"
+        },
+        "screenshot": "screenshots/early-snapshot-webkit-375-normal-D1.png"
+      },
+      {
+        "case": "early-snapshot-webkit-390-reduce",
+        "check": "query.more",
+        "evidence": {
+          "error": "centerClick hit-test (3031ms): TOOL_DEADLINE_EXCEEDED: centerClick"
+        },
+        "screenshot": "screenshots/early-snapshot-webkit-390-reduce.png"
+      },
+      {
+        "case": "full-chromium-375-normal",
+        "check": "F3.replay",
+        "evidence": {
+          "redrawn": true,
+          "before": 19,
+          "after": 19,
+          "animationRestart": false
+        },
+        "screenshot": "screenshots/full-chromium-375-normal-F3.png"
+      },
+      {
+        "case": "probes-webkit",
+        "check": "probes.completed",
+        "evidence": {
+          "error": "probe suite failed or timed out"
+        },
+        "screenshot": "screenshots/probes-webkit-probes.completed.png"
+      }
+    ],
+    "repeatability": "NOT_CHECKED"
+  },
+  "reuse": {
+    "evidence": "FULL_RUN_REQUIRED",
+    "executed": {
+      "kind": "SMOKE",
+      "receiptSha256": "3075ba1d8fa318ee111621197114d588aa3b27457d9510e994c5b4f6e2322959",
+      "resultsSha256": "bcb72ca587b2472ed50d844dcc6830efb5e3e30a9e7ea62a2c0519572d0d53ab",
+      "matrix": {
+        "engines": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "widths": [
+          375,
+          1440
+        ],
+        "reducedMotionRows": [
+          390
+        ],
+        "fixtures": [
+          "full",
+          "early-snapshot",
+          "all-negative"
+        ],
+        "repeat": 1
+      },
+      "matrixCases": 27,
+      "faultSuites": 3,
+      "checks": 3024,
+      "fail": 8
+    },
+    "reused": null
+  },
+  "artifacts": [
+    {
+      "path": ".tmp/fingerprint-review/guards-original.log",
+      "bytes": 8023,
+      "sha256": "eff26ff983883b63d82cbf214cd3c7b3de651924b7e5d88f35c3b2c5c6e80191"
+    },
+    {
+      "path": ".tmp/fingerprint-review/guards-regression-before.log",
+      "bytes": 18047,
+      "sha256": "3e850692ba87e0effcd9de02a280e90e073658f15501bd363543de378fd1090a"
+    },
+    {
+      "path": ".tmp/fingerprint-review/guards-final.log",
+      "bytes": 9259,
+      "sha256": "a50b012d9f283f6175bfce2ff10bb2c6650d3ae8b174d4695b72d5ff9f1db244"
+    },
+    {
+      "path": ".tmp/fingerprint-review/trace-mutation-red.log",
+      "bytes": 1112,
+      "sha256": "a2cf73d0586c0262f6e1b34966be00cdf65d712197a85ba31ff352c9cbc64263"
+    },
+    {
+      "path": ".tmp/fingerprint-review/trace-mutation-restored.log",
+      "bytes": 208,
+      "sha256": "18cdac0ea99305e9f0691a525ad1d077d91b3b91734db4aea8edee3195508d87"
+    },
+    {
+      "path": ".tmp/fingerprint-review/npm-test.log",
+      "bytes": 8256,
+      "sha256": "78ec5c9cb507ebd7366edda9f46d6523576277f605e48ba07bf5940f46774ab0"
+    },
+    {
+      "path": ".tmp/fingerprint-review/test-imap.log",
+      "bytes": 39546,
+      "sha256": "9b90ae07d5331ff1ded7cf43ea557aea2d97108fbd5b537c75ec8e07b098a88d"
+    },
+    {
+      "path": ".tmp/fingerprint-review/boundary-restoration.json",
+      "bytes": 880,
+      "sha256": "2a26d1b5aad3cad5f7a7494ad958e229b4f28dd7289390e3e07f3d5e37acb926"
+    },
+    {
+      "path": ".tmp/fingerprint-review/invalid-selection.json",
+      "bytes": 652,
+      "sha256": "9024fca8db9c73cde20ed5392eb969b51c26ba98f7ff81347b44758ca069a1f2"
+    },
+    {
+      "path": ".tmp/fingerprint-review/nice-evidence.json",
+      "bytes": 705,
+      "sha256": "b225a5a0edf38f05e5eac9fd5480679119c8edda959b578a4ac176cbd2fe92f4"
+    },
+    {
+      "path": ".tmp/fingerprint-review/before.json",
+      "bytes": 88226,
+      "sha256": "150fcd5b50249fdc3d74e63b1af52c08a5058e9e9da8a8576aea39cb1245d896"
+    },
+    {
+      "path": ".tmp/fingerprint-review/after.json",
+      "bytes": 88226,
+      "sha256": "150fcd5b50249fdc3d74e63b1af52c08a5058e9e9da8a8576aea39cb1245d896"
+    },
+    {
+      "path": ".tmp/fingerprint-review/repro-ready/receipt.json",
+      "bytes": 75029,
+      "sha256": "077bba136da35eb123ac2fa1c81b64f4703bfadc7d8107b7b0cca6bdf52ee00b"
+    },
+    {
+      "path": ".tmp/fingerprint-review/repro-ready/run-1/results.json",
+      "bytes": 287623,
+      "sha256": "1e1ad2752b86ef33300dc0b415bdbc09301b10828e57110922b19f11f326d37e"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke.log",
+      "bytes": 687587,
+      "sha256": "60682e9cfedcaf332def1b1619647666683147214a11f98089a3e659cab61cad"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/receipt.json",
+      "bytes": 1058810,
+      "sha256": "3075ba1d8fa318ee111621197114d588aa3b27457d9510e994c5b4f6e2322959"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/run-1/results.json",
+      "bytes": 1118385,
+      "sha256": "bcb72ca587b2472ed50d844dcc6830efb5e3e30a9e7ea62a2c0519572d0d53ab"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/fingerprint-start.json",
+      "bytes": 985027,
+      "sha256": "d70b2c305516ef53e05e4c971368b07232965844ddabe4dafbc7029fb4a651fc"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/fingerprint-end.json",
+      "bytes": 985027,
+      "sha256": "d70b2c305516ef53e05e4c971368b07232965844ddabe4dafbc7029fb4a651fc"
+    },
+    {
+      "path": ".tmp/fingerprint-review/reuse-refusal.json",
+      "bytes": 4591,
+      "sha256": "0d6c9f2a3648d7dcb32950c2c8bd7ffb60c17c68a156f1c6c073aa9702c9f380"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/run-1/screenshots/all-negative-webkit-1440-normal.png",
+      "bytes": 142117,
+      "sha256": "db0e3967035396bc20ff7317914810dceae5eb46397b985464a0f2c113a05bd8"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/run-1/screenshots/early-snapshot-firefox-1440-normal-B1.png",
+      "bytes": 70276,
+      "sha256": "04a1d497b955d06a88eccdb25946fcc6422db7e010a72490a4e848c06e0288dc"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/run-1/screenshots/early-snapshot-firefox-1440-normal-E1.png",
+      "bytes": 98739,
+      "sha256": "0951b05790b770fbef39df040d68541f61e1cc26c864851b00ff0ad9a01e5679"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/run-1/screenshots/early-snapshot-firefox-1440-normal-G2.png",
+      "bytes": 31000,
+      "sha256": "17cda780e3a3368a4f35dc4c8d42ba414f0c6c5f599c9aec5809826d24ffc278"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/run-1/screenshots/early-snapshot-webkit-375-normal-D1.png",
+      "bytes": 36389,
+      "sha256": "d9cbb4cd966f2ca107fd764982055c80aa3084aeefb4e71ba879ee4badb6280b"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/run-1/screenshots/early-snapshot-webkit-390-reduce.png",
+      "bytes": 104925,
+      "sha256": "b61a14a3a9e29420a5330590280b7f8055d3e1c08525d0dcf1dbc87144392ba8"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/run-1/screenshots/full-chromium-375-normal-F3.png",
+      "bytes": 53068,
+      "sha256": "7813c1d94e2ff58dccb7e7f9b560b0d72f483c3bab977cdb0f8e31b3754c88d5"
+    },
+    {
+      "path": ".tmp/fingerprint-review/smoke/run-1/screenshots/probes-webkit-probes.completed.png",
+      "bytes": 139700,
+      "sha256": "7e50ba110ee871420853080f2960df566c430b19f3a4c8dbc3797cdec724bff1"
+    }
+  ],
+  "archive": {
+    "path": "/home/chenkuichen/app/test/.tmp/fingerprint-review-20261015/2026-10-15T113841Z-native.tar.gz",
+    "bytes": 7159887,
+    "sha256": "22cfaaf2d37062bb30dba35a15ecbe942cb41878e090fdcc623bf4a66f2ca00d",
+    "readbackEntries": 90
+  }
+}

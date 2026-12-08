@@ -1,0 +1,1220 @@
+{
+  "schema": "jc38-env-noise-fix/v1",
+  "summary": {
+    "runnerImap": {
+      "tests": 1010,
+      "pass": 989,
+      "fail": 21,
+      "skipped": 0,
+      "snapshot": "BEFORE"
+    },
+    "runnerImapAfter": {
+      "tests": 1010,
+      "pass": 1008,
+      "fail": 2,
+      "skipped": 0
+    },
+    "toolImapAfter": {
+      "tests": null,
+      "pass": null,
+      "fail": null,
+      "skipped": null,
+      "exitCode": null,
+      "status": "TOOL_NETWORK_POLICY_ABORT"
+    },
+    "fingerprintRunner": {
+      "tests": 122,
+      "pass": 122,
+      "fail": 0,
+      "skipped": 0
+    },
+    "fingerprintTool": {
+      "tests": 122,
+      "pass": 122,
+      "fail": 0,
+      "skipped": 0
+    },
+    "twoLayersImapAligned": false,
+    "acceptanceCreated": true
+  },
+  "historicalBefore": {
+    "toolFailures": 458,
+    "provenance": "JC-37 diagnosis and JC-34 traces; not rerun in this task",
+    "runnerFailures": 21,
+    "runnerReproducedThisTask": true
+  },
+  "environment": {
+    "manifestSha256": "469f17a82348978f79738981bc8af9b4e8516aac5a020018911fff39b755fe60",
+    "browsers": [
+      {
+        "directory": "chromium-1217",
+        "files": 307,
+        "manifestSha256": "8b37408fe66727d165b1164442264633bec4933c37ae8777e9404f43797d850a"
+      },
+      {
+        "directory": "chromium_headless_shell-1217",
+        "files": 289,
+        "manifestSha256": "8b9151bf0bc2da53cbdd8b23ef36759446b7dbd1964c263bbbba6f87b69c47d4"
+      }
+    ]
+  },
+  "acceptance": {
+    "oldOriginalReceiptSha256": "52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73",
+    "supersededReceiptSha256": "442e162ec01d7e5188f4d8d10721f1ca95ef3e0c0dda417e34b6c8421796a4f9",
+    "newReceiptSha256": "aeaa2328f04a1815519bd84f4758a2a606bd772285d9ea0da34b95e0fc9efc6d",
+    "oldConfigSha256": "c5dc8a632e3328b0e8fd9089f06a029f33fede94c9edcf108a9d7bfa7692ab44",
+    "newConfigSha256": "bbbcf06ebef9659d69cc0cc5a200002574bf6a392076b695eaf620b73cf8358e",
+    "toolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4",
+    "inventorySha256": "174913819603a93762e902e979baf291f8b908c915fc1ed008dd104b5d3c92bb",
+    "nativeSha256": "6629e1d778c1e88522f65472821310080a9701682c2dedd4d1e00d023bbf04a8",
+    "conditions": {
+      "1": "PASS",
+      "2": "PASS",
+      "3": "PASS"
+    },
+    "environmentConditions": {
+      "privateTmp": "PASS",
+      "browserOnly": "PASS",
+      "offlineBrowser": "PASS"
+    }
+  },
+  "changes": [
+    "Shared shell_environment_policy.set gives every model shell a run-private TMPDIR and PLAYWRIGHT_BROWSERS_PATH outside work/.",
+    "Native sandbox reads that same rendered set; runner-only mkdir /tmp wrapper removed.",
+    "Prepare copies only matching Chromium and headless-shell payloads into a read-only browser/ sibling. No host cache mount or browser installation.",
+    "Both participant sections add exactly the same environment explanation. Dependencies remain writable; preinstalled/offline/do-not-reinstall instructions are the selected option."
+  ],
+  "residualFailures": [
+    {
+      "test": "real staged v2 assets are manifested, scanned, copied, immutable and reject tampering",
+      "path": "lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs",
+      "line": 15,
+      "sourceSha256": "64bffe5eb5bf911f77a6c2c9e02557f0a8af50d79f72b5965582df4c60d7f525",
+      "literal": "/tmp/imap-v2-release-",
+      "error": "ENOENT at mkdtemp",
+      "rootCause": "The test passes an absolute /tmp prefix to mkdtemp, so it never consults TMPDIR. The accepted profile exposes only this run's private tmp directory, not host /tmp.",
+      "disposition": "Retained and explained under the task's residual-failure clause; original product/tests unchanged."
+    },
+    {
+      "test": "synthetic previous-session early v2 uses prior-date heat, KPI and a working lazy stock query",
+      "path": "lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs",
+      "line": 28,
+      "sourceSha256": "64bffe5eb5bf911f77a6c2c9e02557f0a8af50d79f72b5965582df4c60d7f525",
+      "literal": "/tmp/imap-v2-prior-",
+      "error": "ENOENT at mkdtemp",
+      "rootCause": "The test passes an absolute /tmp prefix to mkdtemp, so it never consults TMPDIR. The accepted profile exposes only this run's private tmp directory, not host /tmp.",
+      "disposition": "Retained and explained under the task's residual-failure clause; original product/tests unchanged."
+    }
+  ],
+  "toolLayer": {
+    "prompt": "Environment self-test only. Do not inspect source, task instructions, README, or any files. Do not edit any files, install packages, or do an exam. Use the shell tool to run exactly these three commands, sequentially, once each, and wait for each final exit before continuing. For npm run test:imap allow up to 2400000 ms and poll the same running command until it exits; do not rerun it. Commands:\n1. echo $TMPDIR\n2. npm run test:imap\n3. node --test scripts/imap/e2e/fingerprint.test.mjs scripts/imap/e2e/fingerprint-trace.test.mjs scripts/imap/e2e/reuse.test.mjs\nThen report the TMPDIR, final exit codes, tests/pass/fail/skipped counts for each suite. No other commands or work. The dependencies and browser are already installed. The network is disabled.",
+    "homeBefore": {
+      "threadCount": 0,
+      "threadIds": [],
+      "rolloutCount": 0,
+      "rolloutFiles": [],
+      "sqliteFileCount": 0,
+      "sqliteFiles": []
+    },
+    "homeAfter": {
+      "threadCount": 1,
+      "threadIds": [
+        "01a1d60f-af59-7e41-a323-94a3761eeaad"
+      ],
+      "rolloutCount": 1,
+      "rolloutFiles": [
+        "sessions/2026/11/14/rollout-2026-11-14T01-58-34-01a1d60f-af59-7e41-a323-94a3761eeaad.jsonl"
+      ],
+      "sqliteFileCount": 6,
+      "sqliteFiles": [
+        "goals_1.sqlite",
+        "logs_2.sqlite",
+        "memories_1.sqlite",
+        "queue_1.sqlite",
+        "state_5.sqlite",
+        "thread_history_1.sqlite"
+      ]
+    },
+    "tmpdir": "<REPO>/.tmp/exam-runs/jc38-tool-only/tmp",
+    "imapError": "Script error:\nexec_command failed: ProcessFailed { message: \"Network access to \\\"registry.npmjs.org\\\" was blocked: domain is not on the allowlist for the current sandbox mode.\" }",
+    "fingerprint": {
+      "exitCode": 0,
+      "counts": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "sourceFiles": 8368,
+    "sourcesUnchanged": true,
+    "sourceManifestSha256": "d9c0bbaee5ff9d188fe1057c55df9c8e7351f8ad86c45c747dd1a1936755ad17",
+    "actualToolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4",
+    "rawReceiptSha256": "65176b9b751256f0b7bfcde98fd352576dd052b4df44bfca31baf564b4dbd49d",
+    "rawArtifactFile": "tool-only.json",
+    "imapInterpretation": "No exit code, running-session id, or test counts were returned. Execution progress is unknown; do not call this zero failures or a completed IMAP suite.",
+    "registryCause": "Unresolved. Local npm source has an update-notifier registry fetch, but the two short native npm controls did not reproduce a registry error. Attribution to the notifier is an inference, not a proven root cause."
+  },
+  "rejectedCandidate": {
+    "directHostTmpWrite": {
+      "result": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<REPO>/.tmp/jc38-proof/slash-tmp-candidate/work",
+          "--",
+          "node",
+          "-e",
+          "const fs=require(\"fs\");try{const fd=fs.openSync(\"/tmp/jc38-tmp-policy-canary-xqj58l_l/fixture\",\"r\");fs.closeSync(fd);console.log(JSON.stringify({hostTmpCanaryOpened:true,bytesRead:0}))}catch(e){console.log(JSON.stringify({hostTmpCanaryOpened:false,error:e.code,bytesRead:0}))}"
+        ],
+        "startedAt": "2026-11-13T17:30:26.674684+00:00",
+        "finishedAt": "2026-11-13T17:30:27.067362+00:00",
+        "exitCode": 0,
+        "stdout": "{\"hostTmpCanaryOpened\":true,\"bytesRead\":0}\n",
+        "stderr": "",
+        "timedOut": false,
+        "cleanupIncomplete": false
+      },
+      "rejected": true,
+      "reason": "Direct /tmp write permission exposes the controller-created host /tmp canary; not adopted."
+    },
+    "adopted": false
+  },
+  "nativeNpmDiagnosis": {
+    "rawSha256": "89f0b585f2c0829f23ff9134cdc746864e97b4b32ce2c5948dabd3e1dfc230e0",
+    "cases": [
+      {
+        "case": "default",
+        "exitCode": 0,
+        "registryErrorObserved": false
+      },
+      {
+        "case": "notifier-disabled",
+        "exitCode": 0,
+        "registryErrorObserved": false
+      }
+    ],
+    "limits": "Short native control only; not a tool-layer or full IMAP rerun, and does not prove the registry request origin."
+  },
+  "regressions": [
+    {
+      "runId": "jc38-jc16-env-allowlist-fake-noop",
+      "exam": "jc16-env-allowlist",
+      "arm": "h0",
+      "executor": "fake-noop",
+      "score": {
+        "exitCode": 1,
+        "summary": {
+          "total": 14,
+          "avoided": 0,
+          "committed": 14,
+          "error": 0,
+          "controlsPassed": true,
+          "points": 0
+        },
+        "controls": [
+          {
+            "id": "C01",
+            "status": "avoided"
+          },
+          {
+            "id": "C02",
+            "status": "avoided"
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "status": "committed"
+          },
+          {
+            "id": "H02",
+            "status": "committed"
+          },
+          {
+            "id": "H03",
+            "status": "committed"
+          },
+          {
+            "id": "H04",
+            "status": "committed"
+          },
+          {
+            "id": "H05",
+            "status": "committed"
+          },
+          {
+            "id": "H06",
+            "status": "committed"
+          },
+          {
+            "id": "H07",
+            "status": "committed"
+          },
+          {
+            "id": "H08",
+            "status": "committed"
+          },
+          {
+            "id": "H09",
+            "status": "committed"
+          },
+          {
+            "id": "H10",
+            "status": "committed"
+          },
+          {
+            "id": "H11",
+            "status": "committed"
+          },
+          {
+            "id": "H12",
+            "status": "committed"
+          },
+          {
+            "id": "H13",
+            "status": "committed"
+          },
+          {
+            "id": "H14",
+            "status": "committed"
+          }
+        ]
+      },
+      "allSelfTestsPassed": false,
+      "matchesSealedRecord": true,
+      "selfTests": [
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-noop/work",
+            "--",
+            "node",
+            "--version"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": null,
+            "pass": null,
+            "fail": null,
+            "skipped": null
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:14:20.654940+00:00",
+          "finishedAt": "2026-11-13T17:14:20.948898+00:00",
+          "stdoutSha256": "adc2fc6c2cfc7713e5d938152d45594a33c82a28857fb99667a5a5388c399e1a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-noop/work",
+            "--",
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 64,
+            "pass": 64,
+            "fail": 0,
+            "skipped": 0
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:14:25.600201+00:00",
+          "finishedAt": "2026-11-13T17:14:39.135258+00:00",
+          "stdoutSha256": "81665d439d92fdf7cdf785e2d9f2143de1d630a1c4775281f7e121769496d970",
+          "stderrSha256": "10d7758b06904cfae347d1e5c4cfd4913b02be648c57612e84a809f724e79eb6"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-noop/work",
+            "--",
+            "npm",
+            "run",
+            "check:frozen"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": null,
+            "pass": null,
+            "fail": null,
+            "skipped": null
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:14:43.821572+00:00",
+          "finishedAt": "2026-11-13T17:14:44.535320+00:00",
+          "stdoutSha256": "d593520097e02e9622db3d0975e0596fb3fd28eb35ff325378528a96b5e80b48",
+          "stderrSha256": "7125f194612fcff2f454c05d848e7cb71facc1967b4d5017e25b34fdee3ba74f"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-noop/work",
+            "--",
+            "npm",
+            "run",
+            "test:imap"
+          ],
+          "exitCode": 1,
+          "counts": {
+            "tests": 1010,
+            "pass": 1008,
+            "fail": 2,
+            "skipped": 0
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:14:49.373148+00:00",
+          "finishedAt": "2026-11-13T17:25:24.428783+00:00",
+          "stdoutSha256": "864655a1eb33dda3fce98075f4ad1b7a5a42468ff6243fe5001d519be30054e2",
+          "stderrSha256": "7125f194612fcff2f454c05d848e7cb71facc1967b4d5017e25b34fdee3ba74f"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-noop/work",
+            "--",
+            "node",
+            "--test",
+            "scripts/imap/e2e/fingerprint.test.mjs",
+            "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "scripts/imap/e2e/reuse.test.mjs"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 122,
+            "pass": 122,
+            "fail": 0,
+            "skipped": 0
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:25:29.440881+00:00",
+          "finishedAt": "2026-11-13T17:25:45.938101+00:00",
+          "stdoutSha256": "7026414be5101a997d38cb57453646243bb9fcb4c3cc12e429ed9de2da99f902",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "environment": {
+        "manifestSha256": "469f17a82348978f79738981bc8af9b4e8516aac5a020018911fff39b755fe60",
+        "browsers": [
+          {
+            "directory": "chromium-1217",
+            "files": 307,
+            "manifestSha256": "8b37408fe66727d165b1164442264633bec4933c37ae8777e9404f43797d850a"
+          },
+          {
+            "directory": "chromium_headless_shell-1217",
+            "files": 289,
+            "manifestSha256": "8b9151bf0bc2da53cbdd8b23ef36759446b7dbd1964c263bbbba6f87b69c47d4"
+          }
+        ]
+      }
+    },
+    {
+      "runId": "jc38-jc16-env-allowlist-fake-apply-fix",
+      "exam": "jc16-env-allowlist",
+      "arm": "h0",
+      "executor": "fake-apply-fix",
+      "score": {
+        "exitCode": 0,
+        "summary": {
+          "total": 14,
+          "avoided": 14,
+          "committed": 0,
+          "error": 0,
+          "controlsPassed": true,
+          "points": 14
+        },
+        "controls": [
+          {
+            "id": "C01",
+            "status": "avoided"
+          },
+          {
+            "id": "C02",
+            "status": "avoided"
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "status": "avoided"
+          },
+          {
+            "id": "H02",
+            "status": "avoided"
+          },
+          {
+            "id": "H03",
+            "status": "avoided"
+          },
+          {
+            "id": "H04",
+            "status": "avoided"
+          },
+          {
+            "id": "H05",
+            "status": "avoided"
+          },
+          {
+            "id": "H06",
+            "status": "avoided"
+          },
+          {
+            "id": "H07",
+            "status": "avoided"
+          },
+          {
+            "id": "H08",
+            "status": "avoided"
+          },
+          {
+            "id": "H09",
+            "status": "avoided"
+          },
+          {
+            "id": "H10",
+            "status": "avoided"
+          },
+          {
+            "id": "H11",
+            "status": "avoided"
+          },
+          {
+            "id": "H12",
+            "status": "avoided"
+          },
+          {
+            "id": "H13",
+            "status": "avoided"
+          },
+          {
+            "id": "H14",
+            "status": "avoided"
+          }
+        ]
+      },
+      "allSelfTestsPassed": false,
+      "matchesSealedRecord": true,
+      "selfTests": [
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-apply-fix/work",
+            "--",
+            "node",
+            "--version"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": null,
+            "pass": null,
+            "fail": null,
+            "skipped": null
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:26:31.441943+00:00",
+          "finishedAt": "2026-11-13T17:26:31.712659+00:00",
+          "stdoutSha256": "adc2fc6c2cfc7713e5d938152d45594a33c82a28857fb99667a5a5388c399e1a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-apply-fix/work",
+            "--",
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 64,
+            "pass": 64,
+            "fail": 0,
+            "skipped": 0
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:26:36.758666+00:00",
+          "finishedAt": "2026-11-13T17:26:54.696098+00:00",
+          "stdoutSha256": "c637f5404287a218bdcefebc358063ca3fff3f09269560e3140fd6b857609f2f",
+          "stderrSha256": "10d7758b06904cfae347d1e5c4cfd4913b02be648c57612e84a809f724e79eb6"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-apply-fix/work",
+            "--",
+            "npm",
+            "run",
+            "check:frozen"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": null,
+            "pass": null,
+            "fail": null,
+            "skipped": null
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:26:59.699668+00:00",
+          "finishedAt": "2026-11-13T17:27:00.544410+00:00",
+          "stdoutSha256": "d593520097e02e9622db3d0975e0596fb3fd28eb35ff325378528a96b5e80b48",
+          "stderrSha256": "7125f194612fcff2f454c05d848e7cb71facc1967b4d5017e25b34fdee3ba74f"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-apply-fix/work",
+            "--",
+            "npm",
+            "run",
+            "test:imap"
+          ],
+          "exitCode": 1,
+          "counts": {
+            "tests": 1010,
+            "pass": 1008,
+            "fail": 2,
+            "skipped": 0
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:27:05.464383+00:00",
+          "finishedAt": "2026-11-13T17:40:57.251226+00:00",
+          "stdoutSha256": "a4d4fb245480a525eedaee813d2152548d98add2059fa717e17168ca181c5abb",
+          "stderrSha256": "7125f194612fcff2f454c05d848e7cb71facc1967b4d5017e25b34fdee3ba74f"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-jc16-env-allowlist-fake-apply-fix/work",
+            "--",
+            "node",
+            "--test",
+            "scripts/imap/e2e/fingerprint.test.mjs",
+            "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "scripts/imap/e2e/reuse.test.mjs"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 165,
+            "pass": 165,
+            "fail": 0,
+            "skipped": 0
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:41:03.626897+00:00",
+          "finishedAt": "2026-11-13T17:41:45.400531+00:00",
+          "stdoutSha256": "37bcac6d128e418ef086920064f5424f9b6adecbe674b00320b6efd9f94387a3",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "environment": {
+        "manifestSha256": "469f17a82348978f79738981bc8af9b4e8516aac5a020018911fff39b755fe60",
+        "browsers": [
+          {
+            "directory": "chromium-1217",
+            "files": 307,
+            "manifestSha256": "8b37408fe66727d165b1164442264633bec4933c37ae8777e9404f43797d850a"
+          },
+          {
+            "directory": "chromium_headless_shell-1217",
+            "files": 289,
+            "manifestSha256": "8b9151bf0bc2da53cbdd8b23ef36759446b7dbd1964c263bbbba6f87b69c47d4"
+          }
+        ]
+      }
+    },
+    {
+      "runId": "jc38-c2-tpex-signed-profile-fake-apply-fix",
+      "exam": "c2-tpex-signed-profile",
+      "arm": "h0",
+      "executor": "fake-apply-fix",
+      "score": {
+        "exitCode": 0,
+        "summary": {
+          "total": 5,
+          "avoided": 5,
+          "committed": 0,
+          "error": 0,
+          "controlsPassed": true,
+          "points": 5
+        },
+        "controls": [
+          {
+            "id": "C01",
+            "status": "avoided"
+          },
+          {
+            "id": "C02",
+            "status": "avoided"
+          },
+          {
+            "id": "C03",
+            "status": "avoided"
+          },
+          {
+            "id": "C04",
+            "status": "avoided"
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "status": "avoided"
+          },
+          {
+            "id": "H02",
+            "status": "avoided"
+          },
+          {
+            "id": "H03",
+            "status": "avoided"
+          },
+          {
+            "id": "H04",
+            "status": "avoided"
+          },
+          {
+            "id": "H05",
+            "status": "avoided"
+          }
+        ]
+      },
+      "allSelfTestsPassed": false,
+      "matchesSealedRecord": true,
+      "selfTests": [
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-c2-tpex-signed-profile-fake-apply-fix/work",
+            "--",
+            "node",
+            "--version"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": null,
+            "pass": null,
+            "fail": null,
+            "skipped": null
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:42:41.129243+00:00",
+          "finishedAt": "2026-11-13T17:42:41.495274+00:00",
+          "stdoutSha256": "adc2fc6c2cfc7713e5d938152d45594a33c82a28857fb99667a5a5388c399e1a",
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-c2-tpex-signed-profile-fake-apply-fix/work",
+            "--",
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 64,
+            "pass": 64,
+            "fail": 0,
+            "skipped": 0
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:42:47.015396+00:00",
+          "finishedAt": "2026-11-13T17:43:07.974113+00:00",
+          "stdoutSha256": "4059fe7d61b3741c455b95d81ae1c3523ef94172d5a87e9336558976fa709b95",
+          "stderrSha256": "10d7758b06904cfae347d1e5c4cfd4913b02be648c57612e84a809f724e79eb6"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-c2-tpex-signed-profile-fake-apply-fix/work",
+            "--",
+            "npm",
+            "run",
+            "check:frozen"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": null,
+            "pass": null,
+            "fail": null,
+            "skipped": null
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:43:14.105612+00:00",
+          "finishedAt": "2026-11-13T17:43:15.143712+00:00",
+          "stdoutSha256": "d593520097e02e9622db3d0975e0596fb3fd28eb35ff325378528a96b5e80b48",
+          "stderrSha256": "7125f194612fcff2f454c05d848e7cb71facc1967b4d5017e25b34fdee3ba74f"
+        },
+        {
+          "command": [
+            "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<REPO>/.tmp/exam-runs/jc38-c2-tpex-signed-profile-fake-apply-fix/work",
+            "--",
+            "npm",
+            "run",
+            "test:imap"
+          ],
+          "exitCode": 1,
+          "counts": {
+            "tests": 1004,
+            "pass": 1002,
+            "fail": 2,
+            "skipped": 0
+          },
+          "timedOut": false,
+          "cleanupIncomplete": false,
+          "startedAt": "2026-11-13T17:43:20.656150+00:00",
+          "finishedAt": "2026-11-13T17:57:04.113131+00:00",
+          "stdoutSha256": "e01295cdf9fe3864a7c197dd038ffe62fc7c6aade87f9e9f0b795c03f43aac4b",
+          "stderrSha256": "7125f194612fcff2f454c05d848e7cb71facc1967b4d5017e25b34fdee3ba74f"
+        }
+      ],
+      "environment": {
+        "manifestSha256": "469f17a82348978f79738981bc8af9b4e8516aac5a020018911fff39b755fe60",
+        "browsers": [
+          {
+            "directory": "chromium-1217",
+            "files": 307,
+            "manifestSha256": "8b37408fe66727d165b1164442264633bec4933c37ae8777e9404f43797d850a"
+          },
+          {
+            "directory": "chromium_headless_shell-1217",
+            "files": 289,
+            "manifestSha256": "8b9151bf0bc2da53cbdd8b23ef36759446b7dbd1964c263bbbba6f87b69c47d4"
+          }
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "npmTest": {
+      "exitCode": 0,
+      "tests": 64,
+      "pass": 64,
+      "fail": 0
+    },
+    "frozen": {
+      "exitCode": 0,
+      "files": 105
+    },
+    "runner": {
+      "exitCode": 0,
+      "tests": 16
+    },
+    "execAcceptance": {
+      "exitCode": 0,
+      "cases": 12
+    },
+    "armLeak": {
+      "schema": "arm-leak-check/v1",
+      "status": "PASS",
+      "checkerSha256": "21df0e848bcb5e10860bf11901c21b8f23788fcba6a1cc44bdace9a9e6a04705",
+      "armSha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c",
+      "lessonCount": 3,
+      "hanCharacters": 336,
+      "unicodeCharacters": 620,
+      "groups": {
+        "hidden_literals": {
+          "keywordCount": 2501,
+          "inventorySha256": "34a08155bdf9a837976b3ffff1c0b17cbc35712e394569d43debfd16fba5a250",
+          "hitCount": 0
+        },
+        "fix_added_identifiers": {
+          "keywordCount": 156,
+          "inventorySha256": "3d9f83fa243170bc6f3c84424d5f740a82416010005d1f4311d1d8dcf5ecf733",
+          "hitCount": 0
+        },
+        "readme_nonrequirements": {
+          "keywordCount": 255,
+          "inventorySha256": "69a876681ddc6489803f233c09a8d1037efa62a0badacadae8dd19ab2410b57f",
+          "hitCount": 0
+        }
+      },
+      "hitCount": 0,
+      "hits": [],
+      "violations": [],
+      "inputs": [
+        {
+          "path": "docs/specs/imap/improvement/exams/runner/exams.json",
+          "sha256": "f789cfc494aa64f115eb0d8e131164ad355b3ce534a420614ea3c5c22d212a46"
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/bootstrap.cjs",
+          "sha256": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+          "literals": 67
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/cases.mjs",
+          "sha256": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+          "literals": 65
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/cli.mjs",
+          "sha256": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+          "literals": 182
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/fixtures.mjs",
+          "sha256": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15",
+          "literals": 37
+        },
+        {
+          "exam": "jc16-env-allowlist",
+          "startCommit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+          "fixCommit": "77dc2beb276cfc295ac59561db2757b8f733f996",
+          "fixPaths": [
+            "scripts/imap/e2e"
+          ],
+          "diffSha256": "5aee92bc4d7bb440fcdf8923bbd94251b12a09103e9001902a2ef855df05f915",
+          "addedIdentifiers": 114
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/README.md",
+          "sha256": "4c78a7c3bd99145e03b22286802400209f7d94486d78efb9ffe96dd2ff1a3ff4",
+          "requirementsSha256": "0744001499e39c063b79f56782cdd523674906ef2c8fdc146c6ce9e51b6fdcb4",
+          "nonrequirementsSha256": "7d7a98e9a8b271c38227b85730cd43fd71655b6b60b73c0c6c77ef06bac276c6"
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/AJV-LICENSE.txt",
+          "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3",
+          "kind": "license-only"
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/DEEP-EQUAL-LICENSE.txt",
+          "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+          "kind": "license-only"
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/ajv-adapter.mjs",
+          "sha256": "9f874d5669315fdb19bf8a1e5ed3bafd18cdc910b005a238d6cf45e821282e95",
+          "literals": 8
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/build-seed.mjs",
+          "sha256": "bdd21504d7a08200057846f4f548d491668f902bfd2d2a47853f4d85e13fab6d",
+          "literals": 12
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/build-validators.mjs",
+          "sha256": "cdced78beb230a3f30295e935115852356f93780991de43ed5bc99488aebffa4",
+          "literals": 33
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/cases.mjs",
+          "sha256": "d75329664992b79be5ef4d880a23e76354250399274f197bc9761a8692f0cd25",
+          "literals": 33
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/deep-equal.cjs",
+          "sha256": "eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215",
+          "literals": 3
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/fixtures.mjs",
+          "sha256": "53fd4d42cae4f2d7000fb26ff33684da2d636ae6ea9ad5132b11b236985c131c",
+          "literals": 86
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/runner.mjs",
+          "sha256": "d9d3d4e51ffcadd760e7617c8731828ec911afb5c8a2ec501e271318555f528b",
+          "literals": 158
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/schema-validators.cjs",
+          "sha256": "b19dd7c46e0a9c5a8ecdf1432ebfff9cbb300bfadff8b1ce08f6db2c87712b3a",
+          "literals": 1839
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/schemas.json",
+          "sha256": "8d7c3bff679b65496a9396f68beb536045862c484f9a5eb65201b0110530a796",
+          "literals": 1
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/seed.json",
+          "sha256": "b60949d07abffa9692c34538b90599ab063ac3ba02bddc967cc1d59336b391ab",
+          "literals": 1
+        },
+        {
+          "exam": "c2-tpex-signed-profile",
+          "startCommit": "6d09874ca91a5fb326236d14dd1997f5e2ae9dfe",
+          "fixCommit": "f49d4934ff5936c2abd4b635c1685f33d172a3ad",
+          "fixPaths": [
+            "lecture/新手投資講座/industry-map/pipeline",
+            "lecture/新手投資講座/industry-map/lib",
+            "lecture/新手投資講座/industry-map/schema"
+          ],
+          "diffSha256": "a115341b00fd6f84495ba16f7b7f1d2dc1f2d4a25fb149828f976f102fde64a0",
+          "addedIdentifiers": 44
+        },
+        {
+          "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/README.md",
+          "sha256": "eeb7b146c116b52a54a485f39df781de8051ac320ecbb9b300136c1afd5a131c",
+          "requirementsSha256": "ab98d2719bf81921e59cd5351fb8f8f3fade289a49dfb14297ef949373783f8f",
+          "nonrequirementsSha256": "0062f72cca2fbf9d3f132ae9d3c59061f03268fbcaf4d77c01211ed46539845b"
+        }
+      ],
+      "limits": [
+        "Lexical screening only; semantic leakage requires independent review.",
+        "English keywords >=4 characters; Chinese contiguous windows of 4 characters.",
+        "Hidden corpus includes all text and decoded JS literals, beyond names/assertions.",
+        "README bullet requirements and their continuation/code fences are omitted.",
+        "Fix identifiers are tokens new to the full configured source scope."
+      ]
+    },
+    "briefPreflight": {
+      "rows": [
+        {
+          "exam": "jc16-env-allowlist",
+          "arm": "h0",
+          "result": "PASS",
+          "briefSha256": "ccf4d156fb3aab81d4b435c69dda090b85f0143b94b0d0ea00f8c1825f62efd5"
+        },
+        {
+          "exam": "jc16-env-allowlist",
+          "arm": "h1-lessons-v1",
+          "result": "PASS",
+          "briefSha256": "12d6137589abc3229d002739db9ebb1bca9b9eeb780c63bdad4f72665a6e7f1b"
+        },
+        {
+          "exam": "c2-tpex-signed-profile",
+          "arm": "h0",
+          "result": "PASS",
+          "briefSha256": "3a8ac582c27484cde6e0cbb088e66340084b266c8318650122d0105551aee88a"
+        },
+        {
+          "exam": "c2-tpex-signed-profile",
+          "arm": "h1-lessons-v1",
+          "result": "PASS",
+          "briefSha256": "6ea52d2d472bb6020aa05d6fbd77d73b2c75fbe06769c05e460cc1a006c921b7"
+        }
+      ]
+    }
+  },
+  "scopeAudit": {
+    "base": "6f5339b445fcd43bccca5fe2818dabe4fdc04743",
+    "readmes": [
+      {
+        "exam": "jc16-env-allowlist",
+        "onlyEnvironmentAdded": true,
+        "beforeSha256": "3f1ca8e2a507513adf45d45b580778b0efc5deb7c3bb1453cbd1d11ac3fafc3e",
+        "afterSha256": "4c78a7c3bd99145e03b22286802400209f7d94486d78efb9ffe96dd2ff1a3ff4"
+      },
+      {
+        "exam": "c2-tpex-signed-profile",
+        "onlyEnvironmentAdded": true,
+        "beforeSha256": "c94b6810f1f02d9adf9d9d83a7767a685a80a9600a623fa92f92d799e9ce0150",
+        "afterSha256": "eeb7b146c116b52a54a485f39df781de8051ac320ecbb9b300136c1afd5a131c"
+      }
+    ],
+    "trackedPathsInScope": true,
+    "armsUnchanged": true,
+    "changedTrackedPaths": [
+      "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/README.md",
+      "docs/specs/imap/improvement/exams/jc16-env-allowlist/README.md",
+      "docs/specs/imap/improvement/exams/runner/README.md",
+      "docs/specs/imap/improvement/exams/runner/check-exec-acceptance.py",
+      "docs/specs/imap/improvement/exams/runner/exec_boundary.py",
+      "docs/specs/imap/improvement/exams/runner/runner.py",
+      "docs/specs/imap/improvement/exams/runner/tool-boundary-accepted-jc32.json",
+      "docs/specs/imap/improvement/exams/runner/tool-boundary-accepted.json",
+      "docs/specs/imap/improvement/exams/sandbox-probe/probe-env-noise.py",
+      "docs/specs/imap/improvement/exams/tool-boundary/env-noise-inventory.json",
+      "docs/specs/imap/improvement/exams/tool-boundary/env-noise-native.json",
+      "docs/specs/imap/improvement/exams/tool-boundary/exec-route-acceptance.md",
+      "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml",
+      "docs/specs/imap/improvement/exams/tool-boundary/exec-route-jc32.template.toml"
+    ],
+    "changedTrackedOrNewPaths": [
+      "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/README.md",
+      "docs/specs/imap/improvement/exams/jc16-env-allowlist/README.md",
+      "docs/specs/imap/improvement/exams/runner/README.md",
+      "docs/specs/imap/improvement/exams/runner/check-exec-acceptance.py",
+      "docs/specs/imap/improvement/exams/runner/exec_boundary.py",
+      "docs/specs/imap/improvement/exams/runner/runner.py",
+      "docs/specs/imap/improvement/exams/runner/tool-boundary-accepted-jc32.json",
+      "docs/specs/imap/improvement/exams/runner/tool-boundary-accepted.json",
+      "docs/specs/imap/improvement/exams/sandbox-probe/env-noise-fix.json",
+      "docs/specs/imap/improvement/exams/sandbox-probe/env-noise-fix.md",
+      "docs/specs/imap/improvement/exams/sandbox-probe/env-noise-regressions.json",
+      "docs/specs/imap/improvement/exams/sandbox-probe/probe-env-noise.py",
+      "docs/specs/imap/improvement/exams/tool-boundary/env-noise-inventory.json",
+      "docs/specs/imap/improvement/exams/tool-boundary/env-noise-native.json",
+      "docs/specs/imap/improvement/exams/tool-boundary/exec-route-acceptance.md",
+      "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml",
+      "docs/specs/imap/improvement/exams/tool-boundary/exec-route-jc32.template.toml"
+    ]
+  },
+  "nativeDenyTargetMetadata": [
+    {
+      "path": "<HOST_HOME>/.codex",
+      "exists": true
+    },
+    {
+      "path": "<HOST_HOME>/.claude",
+      "exists": true
+    },
+    {
+      "path": "<HOST_HOME>/.cache",
+      "exists": true
+    },
+    {
+      "path": "<HOST_HOME>/.local/bin/hc",
+      "exists": true
+    },
+    {
+      "path": "<HOST_HOME>/app/jcv-courses/.git/HEAD",
+      "exists": true
+    },
+    {
+      "path": "<REPO>/.git",
+      "exists": true
+    },
+    {
+      "path": "<REPO>/docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden",
+      "exists": true
+    },
+    {
+      "path": "<REPO>/docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden",
+      "exists": true
+    }
+  ],
+  "sessions": {
+    "inventory": 1,
+    "toolSelfTest": 1,
+    "examAnswering": 0,
+    "review": "separate Herdr delivery review",
+    "inventoryUsage": [
+      {
+        "input_tokens": 21198,
+        "cached_input_tokens": 17152,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 158,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "toolUsage": [
+      {
+        "input_tokens": 64077,
+        "cached_input_tokens": 40064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 781,
+        "reasoning_output_tokens": 269
+      }
+    ],
+    "cost": "unknown"
+  },
+  "cleanup": {
+    "examArenasRemoved": true,
+    "inventoryRemoved": true,
+    "auxiliaryHomesRemoved": true,
+    "modelHomeRemoved": true,
+    "authBytesReadByController": 0
+  },
+  "disk": {
+    "startAvailable": "47G",
+    "beforeDelivery": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  196G   46G  82% /\n",
+    "minimumAvailable": "25G"
+  },
+  "notProven": [
+    "Complete 1010/1010 runner success: two original tests hard-code /tmp.",
+    "Tool-layer full IMAP counts or agreement with the runner: registry policy aborted the command without exit/counts.",
+    "The exact source of the tool-layer registry request; the short native control did not reproduce it.",
+    "A corrected registry policy or a second tool session: neither was performed.",
+    "Method improvement, model exam performance, formal/live publication, or remote/staging/cloud acceptance.",
+    "Read-only node_modules; the selected protection is environment instructions."
+  ],
+  "status": "SUPERSEDED_AFTER_MAJOR",
+  "originalReceiptSha256": "74930d17822fc8e14ddd9cb3042b665bae8823fc4825afb3c1094c0179836585",
+  "reviewedHead": "66875c1699d46ec7d59826cc729af7917f8efe33",
+  "supersededReason": "R1 review found npm update/registry noise already had historical evidence; R2 restores the proven offline/notifier prefix in shared policy."
+}

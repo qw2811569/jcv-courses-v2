@@ -1,0 +1,158 @@
+{
+  "upstreamCommit": "eace082a317b696c5570c25826a53a7fa113e984",
+  "candidateCommit": "2a4030c",
+  "candidateProvenanceSha256": "4878aaa1dff31f6a5d23bb00a727db157816573b4acc032e67628d56560fc4e1",
+  "selected": [
+    {
+      "id": "B1",
+      "number": "F8",
+      "name": "Plumb Scatter",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "Price against satisfaction, twelve products",
+      "block": "C4 · plumb scatter",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "cb38f70ddce45af4078d445c30b60bca72d45dd3c490fbef61301959b3573370",
+      "scriptSha256": "ffa2dcb27e8e3651e13cfa69e73f3198352bc7fdb843707f724c1d9e3f7a7271",
+      "adaptations": [
+        "const P=[['Editor',72,86],['Boards',58,74],['Docs',44,79],['Chat',38,62],['Flows',66,58],\n         [",
+        "mapX=p=>X0+p/100*(X1-X0),mapY=v=>base-(v-20)*2.6",
+        "'CHEAP'",
+        "'PREMIUM'",
+        "fill:hero?INK:'#55554F'",
+        "`${name} — price ${px} · satisfaction ${sat}`",
+        "`${name} · ${sat}`",
+        "'HAPPIER ↑'",
+        "'EVERY DOT HANGS A PLUMB LINE · READ X AT THE FLOOR'",
+        "  const best=P.reduce"
+      ]
+    },
+    {
+      "id": "C1",
+      "number": "L2",
+      "name": "Dot Cascade",
+      "gallery": "lupi-gallery.html",
+      "cardTitle": "What breaks, stacked and ranked",
+      "block": "4 · dot cascade on dark",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "dd79e10d4053066e014ffe9447ce59a2638d56d940f945beb7bf774a27ac5666",
+      "scriptSha256": "9e5950827f744a7c14e4edbfb20b2f692adf221061c00172e5defe6b248f0fc7",
+      "adaptations": [
+        "const CAUSE=['DNS','CDN','QUOTA','DISK','CERT','CACHE','QUEUE','LOCK','OOM','NET','3P API','CONFIG',",
+        "const COUNT=[1,1,2,3,3,4,5,6,7,9,11,13,15,18,22,27];",
+        "34+i*22.2",
+        "x(15)",
+        "Math.ceil(COUNT[i]/2)",
+        "r:2.2",
+        "k*8.8",
+        "(n-1)*8.8",
+        "`${name} — ${COUNT[i]} incidents`"
+      ]
+    },
+    {
+      "id": "D1",
+      "number": "F9",
+      "name": "Rung Waterfall",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "From gross to net, step by step",
+      "block": "C5 · rung waterfall",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "e179bf02fe2ac3aae3102be629a4de479fbf4105fe502ded18dcae5f2d713038",
+      "scriptSha256": "21c0973e00b14cbb6c0d8f187621e3b115fc181e1b2e52664d394d1de4ac03f9",
+      "adaptations": [
+        "const D=[['GROSS',42,null],['REFUNDS',-6,null],['COGS',-11,null],['OPS',-8,null],['NET',17,'total']]",
+        "58+i*72",
+        "step=5.2",
+        "  let run=0;\n  const levels=[];\n  D.forEach(([name,v],i)=>{levels.push([name,v,run]);if(v!==17||name",
+        "isTotal=name==='GROSS'||name==='NET'",
+        "const lvl=isTotal?v:(neg?lo:hi);",
+        "`${name} — ${neg?'−':''}$${Math.abs(v)}k`",
+        "'SOLID RUNGS ADD · DASHED RUNGS TAKE AWAY · ONE RUNG = $1K'"
+      ]
+    },
+    {
+      "id": "E1",
+      "number": "L20",
+      "name": "Parallel Coordinates",
+      "gallery": "lupi-gallery.html",
+      "cardTitle": "Twelve products, four dimensions",
+      "block": "L20 · parallel coordinates",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "2a58472f70118061b2fe12030d02072f2c682a9b8e60d251169f0d5156b5643a",
+      "scriptSha256": "d2998c6fec6b8cdd8b9885bbdf7d62aeb1c03979020483c3e32de261dba499ac",
+      "adaptations": [
+        "const DIMS=[['PRICE $',8,30],['CSAT',6,9.6],['RETENTION %',55,95],['GROWTH %',-5,40]];",
+        "const P=[['Editor',12,9.1,91,22],['Boards',18,8.4,86,18],['Forms',9,8.8,78,31],\n  ['Docs',15,8.0,82,",
+        "AX=[64,156,248,340]",
+        "const score=p=>(p[2]-6)/3.6+(p[3]-55)/40+(p[4]+5)/45;",
+        "const ys=[mapY(0,p[1]),mapY(1,p[2]),mapY(2,p[3]),mapY(3,p[4])];",
+        "k<3",
+        "AX[3]+12",
+        "ys[3]+3",
+        "'font-size':9,'font-weight':800,fill:INK",
+        "`${p[0]} — $${p[1]} · CSAT ${p[2]} · ${p[3]}% retained · ${p[4]}% growth`",
+        "fill:isHero?INK:'#8F8E88',opacity:isHero?1:.7",
+        "'ONE HAIRLINE = ONE PRODUCT · INK = BEST ACROSS THE BOARD'"
+      ]
+    },
+    {
+      "id": "F3",
+      "number": "G10",
+      "name": "Diverging Bar",
+      "gallery": "glance-gallery.html",
+      "cardTitle": "Where we gained, where we bled",
+      "block": "mono-fancy2 · 2: diverging bar",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "a8e9ec07b01495e6224caa5af8f9ef863eed3e942ba5278d5b16bee989295a77",
+      "scriptSha256": "b595cdf54ed5bfeade4daae8fd949d7d3e0b33e86b90d0ca911fe27ff7fa1040",
+      "adaptations": [
+        "const D=[\n  ['Enterprise',86],['Team',54],['Pro',31],['Starter',12],\n  ['Legacy Basic',-18],['Trial ",
+        "+' accounts'",
+        "left:96,right:52",
+        "itemStyle:{color:v>0?INK:'#B0AFA9'",
+        "position:'outside'",
+        "eReveal('negbar'"
+      ]
+    },
+    {
+      "id": "G2",
+      "number": "F4",
+      "name": "Tick Donut",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "Where the traffic comes from",
+      "block": "B4 · tick donut",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "ce6227701e437c57dc85a53cabdf4aae362ef62e2aedcec80edd13c2f1a8e2ab",
+      "scriptSha256": "5baae7b8cc14ef691c9c305a6207bb48b1797fad74a078196bc20fb3f5204fba",
+      "adaptations": [
+        "const D=[['ORGANIC',37,INK],['PAID',28,'#55554F'],['REFERRAL',21,'#8F8E88'],['SOCIAL',14,'#B0AFA9']]",
+        "`${name} — ${v}% of traffic`",
+        "'TICKS · ONE = 1%'",
+        "'TWELVE O’CLOCK IS ZERO · DOT MARKS EVERY TENTH · READS CLOCKWISE'"
+      ]
+    }
+  ],
+  "A3": "existing charts.mjs thresholdLine narrow; unchanged",
+  "adaptations": [
+    "runtime DATA from validated packet and accepted market summary",
+    "B1 threshold references 50/10 and labels limited to seats/top five; domain expands with actual data",
+    "C1 horizontal staggered names, original stacked point cascade, negative valuation footnote",
+    "D1 dynamic cumulative steps and score labels; negative steps remain dashed",
+    "E1 six Chinese axes; negative valuation range; direction focus and picker",
+    "G2 counts (20 ticks) instead of percentages; zero-length segments skipped",
+    "F3 fixed 6.1.0 ECharts SSR retaining G10 option geometry; rounded SSR paths gain zero-origin CSS grow with source 900ms/80ms/easing; per-render class names normalized for deterministic bytes",
+    "per-card reveal/replay/error guard and reduced-motion"
+  ],
+  "colorSystem": "Porcelain inherited from approved candidates and v2",
+  "runtimeSources": {
+    "lecture/新手投資講座/industry-map/render/page-v3-charts.js": "006ae012849063cd0f356c6aa59326d366823765a555f8826481a3fde9cb2c4a",
+    "lecture/新手投資講座/industry-map/render/page-v3.css": "f411ca77ccbae2b01043c8ff7c8d9454501b3e76adc7c2f8ce154ebd7ee5c6f6",
+    "lecture/新手投資講座/industry-map/render/page-v3-chart-data.mjs": "c536aa5f457b985611953ed7e6e01de8499eb13ac51ec00a8572aa68c5fb12c2",
+    "lecture/新手投資講座/industry-map/render/page-v3.mjs": "ec2d9c9ba28b5151f1f72006bb819f15274b480b6b0f92bd8eb9cb5ab778b91f"
+  }
+}

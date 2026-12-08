@@ -1,0 +1,65 @@
+diff --git "a/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/data-tiers.test.mjs" "b/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/data-tiers.test.mjs"
+index 6cfe494..1e01649 100644
+--- "a/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/data-tiers.test.mjs"
++++ "b/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/data-tiers.test.mjs"
+@@ -57,7 +57,7 @@ test('complete CAS replay never contacts network or changes exhausted budget; mi
+   const body = JSON.stringify({ status: 200, data: [{ date: '2026-10-08', close: 100 }] });
+   await storeRaw(body, { root, url, fetchedAt: '2026-10-09T00:00:00Z' });
+   const b = await createBudgetFetch({ root, token: 'test-canary', fetchImpl: async () => { throw Error('network must not be called'); } });
+-  await writeFile(join(root, 'state/finmind-calls.json'), JSON.stringify({ date: '2026-10-09', calls: 20 }));
++  await writeFile(join(root, 'state/finmind-calls.json'), JSON.stringify({ date: '2026-10-09', calls: 40 }));
+   const counter = await readFile(join(root, 'state/finmind-calls.json'));
+   const replay = await prepareCacheReplay({ root, urls: [url] }); assert.equal(replay.complete, true);
+   assert.equal(await (await replay.fetch(url)).text(), body); assert.equal(replay.stats().actualCalls, 0);
+diff --git "a/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/finmind-budget.mjs" "b/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/finmind-budget.mjs"
+index 5ebba8e..1358b6d 100644
+--- "a/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/finmind-budget.mjs"
++++ "b/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/finmind-budget.mjs"
+@@ -8,7 +8,7 @@ import { storeRaw } from './raw-store.mjs';
+ import { withFileLock } from './run-lock.mjs';
+ 
+ export const USER_INFO_URL = 'https://api.web.finmindtrade.com/v2/user_info';
+-export const DAILY_LIMIT = 20;
++export const DAILY_LIMIT = 40;
+ export function taipeiDate(now = new Date()) {
+   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+ }
+diff --git "a/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/live.test.mjs" "b/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/live.test.mjs"
+index 1713016..fa99e84 100644
+--- "a/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/live.test.mjs"
++++ "b/lecture/\346\226\260\346\211\213\346\212\225\350\263\207\350\254\233\345\272\247/industry-map/pipeline/live.test.mjs"
+@@ -45,13 +45,22 @@ test('shared budget survives fresh clients, caches exact dataset/date hash, neve
+   const cache = (await readdir(join(root, 'state'))).find(n => n.startsWith('finmind-cache-')); const row = JSON.parse(await readFile(join(root, 'state', cache))); await writeFile(join(root, 'raw', row.sha256 + '.json.gz'), 'corruption');
+   await assert.rejects(b.fetch(endpoint(1)), /FINMIND_CACHE_INVALID/); assert.equal(wire, 3);
+ });
+-test('hard 20 limit includes quota queries and HTTP failures across clients', async t => {
++test('raising the daily limit preserves same-day calls from the old 20 cap', async t => {
++  const root = await temp(t); const now = () => new Date('2026-10-23T11:00:00+08:00'); let wires = 0;
++  await import('node:fs/promises').then(({ mkdir }) => mkdir(join(root, 'state'), { recursive: true }));
++  await writeFile(join(root, 'state/finmind-calls.json'), JSON.stringify({ date: '2026-10-23', dateLabel: '2026-10-23(Fri)', calls: 20, limit: 20 }));
++  const client = await createBudgetFetch({ token: CANARY, root, now, fetchImpl: async () => { wires++; return Response.json({ user_count: 0, api_request_limit: 6000 }); } });
++  await client.checkQuota();
++  assert.deepEqual(JSON.parse(await readFile(join(root, 'state/finmind-calls.json'))), { date: '2026-10-23', dateLabel: '2026-10-23(Fri)', calls: 21, limit: 40 });
++  assert.equal(wires, 1);
++});
++test('hard 40 limit includes quota queries and HTTP failures across clients', async t => {
+   const root = await temp(t); let wires = 0;
+   const fetchImpl = async url => { wires++; return url === USER_INFO_URL ? Response.json({ user_count: 0, api_request_limit: 6000 }) : Response.json({ status: 502 }, { status: 502 }); };
+   const a = await createBudgetFetch({ token: CANARY, root, fetchImpl }); await a.checkQuota();
+-  for (let i = 0; i < 19; i++) await assert.rejects(a.fetch(endpoint(i)), /FINMIND_HTTP_ERROR/);
++  for (let i = 0; i < 39; i++) await assert.rejects(a.fetch(endpoint(i)), /FINMIND_HTTP_ERROR/);
+   const b = await createBudgetFetch({ token: CANARY, root, fetchImpl }); await assert.rejects(b.checkQuota(), /FINMIND_DAILY_LIMIT/);
+-  assert.equal(wires, 20); assert.equal(JSON.parse(await readFile(join(root, 'state/finmind-calls.json'))).calls, 20);
++  assert.equal(wires, 40); assert.equal(JSON.parse(await readFile(join(root, 'state/finmind-calls.json'))).calls, 40);
+ });
+ for (const [name, data, reason] of [['low', { user_count: 5900, api_request_limit: 6000 }, 'FINMIND_QUOTA_LOW'], ['unknown', {}, 'FINMIND_QUOTA_UNKNOWN'], ['reflection', { token: CANARY }, 'SECRET_IN_RESPONSE']]) test('quota fails closed: ' + name, async t => {
+   const root = await temp(t); const b = await createBudgetFetch({ token: CANARY, root, fetchImpl: async () => Response.json(data) });
+@@ -104,7 +113,7 @@ test('approved calendar bounds first five trial sessions and holiday deadline',
+ });
+ test('fresh child process cannot bypass persisted daily quota', async t => {
+   const root = await temp(t); const client = await createBudgetFetch({ token: CANARY, root, fetchImpl: async () => Response.json({ user_count: 0, api_request_limit: 6000 }) }); await client.checkQuota();
+-  await writeFile(join(root, 'state/finmind-calls.json'), JSON.stringify({ date: JSON.parse(await readFile(join(root, 'state/finmind-calls.json'))).date, calls: 20 }));
++  await writeFile(join(root, 'state/finmind-calls.json'), JSON.stringify({ date: JSON.parse(await readFile(join(root, 'state/finmind-calls.json'))).date, calls: 40 }));
+   const { spawnSync } = await import('node:child_process');
+   const moduleUrl = new URL('./finmind-budget.mjs', import.meta.url).href;
+   const child = spawnSync(process.execPath, ['--input-type=module', '-e', `import { createBudgetFetch } from ${JSON.stringify(moduleUrl)}; const b=await createBudgetFetch({token:'fake-only',root:process.argv[1],fetchImpl:async()=>{throw new Error('WIRE_MUST_NOT_RUN')}});try{await b.checkQuota();process.exitCode=1}catch(e){console.log(e.code)}`, root], { encoding: 'utf8' });

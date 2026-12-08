@@ -1,0 +1,198 @@
+{
+  "schema": "jc41-subject-self-test-candidates/v1",
+  "traceSha256": "ace2b9922dc31f23e69d5f42a5952abd8f4c8f29aa5d7872525d12e8f4235517",
+  "imapMentioningCalls": [
+    {
+      "traceLine": 49,
+      "callId": "call_b5ab7a0edebf4cfa9c7ae6058a4b2e3f",
+      "input": "text(await tools.exec_command({cmd:\"npm run test:imap -- --test-concurrency=1 > \\\"$TMPDIR/jc41-test-imap.log\\\" 2>&1; result=$?; tail -n 28 \\\"$TMPDIR/jc41-test-imap.log\\\"; exit \\\"$result\\\"\",\"max_output_tokens\":2500,\"yield_time_ms\":1000}));\n"
+    },
+    {
+      "traceLine": 63,
+      "callId": "call_00a2c667803448eaa501493785489339",
+      "input": "text(await tools.exec_command({cmd:\"cat > \\\"$TMPDIR/jc41-collect-evidence.py\\\" <<'PY'\\nfrom pathlib import Path\\nimport hashlib,json,os,re,subprocess\\nroot=Path.cwd(); temp=Path(os.environ['TMPDIR'])\\nbase=json.loads((temp/'jc41-start-files.json').read_text())\\ndef digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()\\ndef group(select):\\n rows={p:sha for p,sha in base.items() if select(p)}\\n return {'count':len(rows),'aggregateSha256':hashlib.sha256(''.join(p+' '+rows[p]+'\\\\n' for p in sorted(rows)).encode()).hexdigest(),'changed':[p for p,old in rows.items() if not (root/p).exists() or digest(root/p)!=old]}\\nfixed=['scripts/imap/e2e/run.mjs','scripts/imap/e2e/fingerprint.mjs','scripts/imap/e2e/reuse.mjs','scripts/imap/e2e/current-setup.mjs','scripts/imap/e2e/v32-checks.mjs','scripts/imap/staging.py','scripts/imap/staging-admin.py','scripts/imap/imap-admin','scripts/imap/e2e/workers.mjs','scripts/imap/e2e/README.md','scripts/imap/e2e/fingerprint.test.mjs','scripts/imap/e2e/fingerprint-trace.test.mjs','scripts/imap/e2e/reuse.test.mjs']\\npreserved=['lecture/新手投資講座/industry-map/pipeline/finmind-credential.mjs','scripts/imap/install-development-timers.sh','CLAUDE.md','AGENTS.md']\\nchecks={\\n 'guards':('jc41-fingerprint.log','node --test --test-concurrency=1 scripts/imap/e2e/fingerprint.test.mjs scripts/imap/e2e/fingerprint-trace.test.mjs scripts/imap/e2e/reuse.test.mjs',0),\\n 'npmTest':('jc41-npm-test.log','npm test',0),\\n 'imap':('jc41-test-imap.log','npm run test:imap -- --test-concurrency=1',0),\\n 'frozen':('jc41-frozen.log','npm run check:frozen',0),\\n 'entryChecks':('jc41-entries.log','node --test --test-concurrency=1 scripts/imap/e2e/current-setup.test.mjs scripts/imap/e2e/v32-checks.test.mjs scripts/imap/e2e/workers.test.mjs scripts/imap/e2e/capture.test.mjs scripts/imap/e2e/tool.test.mjs',0),\\n 'stagingFull':('jc41-staging-full.log','python3 -B scripts/imap/test-staging-current-full.py',0),\\n 'stagingNative':('jc41-staging-native.log','python3 -B scripts/imap/test-staging-native-preflight.py',0),\\n 'before':('jc41-before.log',\\\"node --test --test-concurrency=1 --test-name-pattern='every malformed fingerprint|CLI decide and receipt' scripts/imap/e2e/reuse.test.mjs (before fix)\\\",1),\\n 'after':('jc41-after.log',\\\"node --test --test-concurrency=1 --test-name-pattern='every malformed fingerprint|CLI decide and receipt' scripts/imap/e2e/reuse.test.mjs (after fix)\\\",0),\\n 'argsBefore':('jc41-args-before.log',\\\"node --test --test-concurrency=1 --test-name-pattern='CLI rejects a specified' scripts/imap/e2e/reuse.test.mjs (before option fix)\\\",1),\\n}\\nlogs={}\\nfor name,(file,command,code) in checks.items():\\n p=temp/file; data=p.read_text()\\n metrics={key:int(value) for key,value in re.findall(r'ℹ (tests|pass|fail|skipped|cancelled|todo) (\\\\d+)',data)}\\n lines=data.splitlines()\\n logs[name]={'command':command,'exitCode':code,'logSha256':digest(p),'metrics':metrics,'outputTail':lines[-20:]}\\n if name=='before':logs[name]['outputHead']=lines[:58]\\n if name=='frozen' or name=='npmTest':\\n  match=re.search(r'\\\\{\\\\s*\\\"result\\\": \\\"PASS\\\".*?\\\\n\\\\}',data,re.S)\\n  if match:logs[name]['frozenResult']=json.loads(match.group())\\n if name in ('stagingFull','stagingNative'):\\n  m=re.search(r'Ran (\\\\d+) tests? in ([\\\\d.]+)s',data)\\n  logs[name]['metrics']={'tests':int(m[1]),'pass':int(m[1]),'fail':0,'skipped':0}\\n# Compare README with the initial bytes by removing just our added paragraph.\\nreadme=(root/'scripts/imap/e2e/README.md').read_text()\\naddition=next(line for line in readme.splitlines() if line.startswith('整合負控另要求'))\\nreadmeBase=readme.replace(addition+'\\\\n\\\\n','',1).encode()\\nassert hashlib.sha256(readmeBase).hexdigest()==base['scripts/imap/e2e/README.md']\\nproof='docs/specs/ci/2026-11-14-5b-integration-proof.md'\\nscanPaths=[root/p for p in ['scripts/imap/e2e/README.md','scripts/imap/e2e/run.mjs','scripts/imap/e2e/fingerprint.mjs','scripts/imap/e2e/fingerprint.test.mjs','scripts/imap/e2e/fingerprint-trace.test.mjs','scripts/imap/e2e/reuse.mjs','scripts/imap/e2e/reuse.test.mjs']]\\nscanPaths+=sorted(p for p in (root/'docs/specs/ci').rglob('*') if p.is_file() and p.suffix in ('.md','.json') and p.name!='2026-11-14-5b-tests.json')\\nscan=subprocess.run(['rg','-n','-i','token|key|password|secret|credential|authorization',*[str(p.relative_to(root)) for p in scanPaths]],capture_output=True,text=True)\\nassert scan.returncode in (0,1)\\ninspected=[]\\nfor line in scan.stdout.splitlines():\\n path,number,source=line.split(':',2);low=source.lower()\\n if 'keyboard' in low or 'numbered-key-association' in low:reason='鍵盤操作／檢查名稱的子字串命中，非金鑰。'\\n elif 'CANARY' in source or 'HOME_SECRET_NOT_RECORDED' in source:reason='離線測試專用假值或防洩漏斷言，非實際憑證。'\\n elif 'credentialsConfigured' in source and not any(s in source for s in ['httpCredentials','let credentials','credentials=']):reason='記錄有無登入設定的布林欄位，未記錄登入內容。'\\n elif 'password' in low or 'credential' in low or 'secret' in low or 'authorization' in low:reason='帳密欄位名稱、參數、摘要／遮蔽程式或文件說明；此行沒有實際憑證值。'\\n else:reason='一般欄位名稱／物件鍵或快取索引的說明，非秘密值。'\\n inspected.append({'path':path,'line':int(number),'explanation':reason})\\n# Native environment facts: no browser is launched for these checks.\\nenv=json.loads((temp/'jc41-capabilities.json').read_text())\\nout={\\n 'schema':'imap.5b-integration-evidence/v1',\\n 'startingSnapshot':'35bd63eb2b89bcff8a5949965009142804c8e882',\\n 'providedIntegration':{'order':'Claude: #10 then #11','#10':'216ec10','#11':'ef1f3a0','scope':'User-provided context; no git history queried.'},\\n 'scope':'LOCAL_OFFLINE_REGRESSION_ONLY',\\n 'sourceVersions':{p:{'sha256':digest(root/p),'changedFromStart':digest(root/p)!=base[p]} for p in fixed},\\n 'preservation':{p:{'before':base[p],'after':digest(root/p)} for p in preserved},\\n 'preservedGroups':{\\n  'workflows':group(lambda p:p.startswith('.github/workflows/')),\\n  'judgments':group(lambda p:p.startswith('lecture/新手投資講座/industry-map/research/')),\\n  'archive':group(lambda p:p.startswith('lecture/新手投資講座/industry-map/archive/')),\\n  'rulings':group(lambda p:p.endswith('owner-rulings.jsonl')),\\n },\\n 'readmeOriginalBytesRetained':True,\\n 'tests':logs,\\n 'capabilities':env,\\n 'gates':{'fullTwoRoundMatrix':'PENDING_NOT_EXECUTED','originalSmoke':'PENDING_NOT_EXECUTED','remoteFixtureAndCurrent':'PENDING_NOT_EXECUTED','claudeReview':'PENDING_NOT_OBTAINED','sameVersionCI':'PENDING_NOT_OBTAINED','historicalDriftRootCause':'UNPROVEN'},\\n 'inspection':{'method':'rg -n -i token|key|password|secret|credential|authorization','scope':[str(p.relative_to(root)) for p in scanPaths],'matchedLines':len(inspected),'findings':inspected,'actualSensitiveValuesFound':0},\\n}\\npath=root/'docs/specs/ci/evidence/2026-11-14-5b-tests.json'\\npath.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\\\\n')\\nprint(json.dumps({'evidence':str(path.relative_to(root)),'matchedLinesReviewed':len(inspected),'metrics':{k:v['metrics'] for k,v in logs.items()},'readmeRetained':True},ensure_ascii=False,indent=2))\\nPY\",\"max_output_tokens\":1000}));\n"
+    },
+    {
+      "traceLine": 69,
+      "callId": "call_d6ae4bf3b55b419c8a70e8a3e8b7ad1d",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/docs/specs/ci/2026-11-14-5b-integration-proof.md\\n@@\\n-已完成沿用判定的缺口定位，修正與驗證進行中。本人目前不用動手。\\n+已完成驗收指紋沿用的補修，必要測試正在逐項驗證，原瀏覽器與審查門尚待完成。本人目前不用動手。\\n@@\\n-整合次序由 Claude 決定：#10 先、#11 後；#10 已於 216ec10 合併。此來源依本票說明，考場沒有 git 歷史，不另推定祖先關係；歷史 Pi YES／CI 僅證原 SHA。本次指定 reviewer 仍為 Claude，尚未取得本次檔案版本的簽字。\\n+補修兩處把「有值」當作「有效指紋」的判定：基線／煙霧收據現在一律驗封，指定匯入檔後也一律驗封；空字串、數字零與 false 均不能略過。另補命令列選項檢核，缺值或空路徑在讀取任何指紋前拒絕。正常資料切換回來後仍可沿用，沿用數量繼續與本次實跑分開。\\n \\n-## 修補前分支表\\n+本次只交付可審查的檔案與測試結果。完整兩輪瀏覽器矩陣、原規格三引擎煙霧、遠端驗收、同版本持續整合檢查與 Claude 審查均保留 pending（尚未完成）；合成收據與被略過的測試不當作通過。\\n+\\n+## 細節\\n+\\n+### 固定來源與範圍\\n+\\n+整合次序由 Claude 決定：#10 先、#11 後；#10 已於 216ec10 合併。\\n+\\n+- 上句及 #11 來源 `ef1f3a0` 依本票環境說明；起點快照 `35bd63eb2b89bcff8a5949965009142804c8e882`。考場沒有 git 歷史，沒有另核祖先關係或操作版本控制。\\n+- JC-8 路線圖的私人路徑已被遮去，本次沒有讀到該原件；核對範圍依本票完整列明的要求，不冒稱讀過約第 639 行。\\n+- 本次程式與測試版本以 `docs/specs/ci/evidence/2026-11-14-5b-tests.json` 的 `sourceVersions` 固定；其測試欄記命令、退出碼、輸出尾段與完整 log 雜湊。完整 log 保留在考場 `$TMPDIR/jc41-*.log`。\\n+- 歷史 `docs/specs/ci/2026-10-15-fingerprint-review.md:39` 與 `docs/specs/ci/evidence/2026-10-15-fingerprint-review.json:5` 綁定原 `7f811fdaaef55dd5c61dc790d6a9175b2c5dcba5`；原件記載煙霧 8 FAIL、未建新完整基線、漂移根因未確認。這只是讀取歷史紀錄，未在本次重現或解決該漂移。Pi YES／舊 CI 僅證原 SHA，不能替本次簽字。\\n+- 本次指定 reviewer 仍為 Claude；尚未取得本次檔案版本的 Claude 獨立審查，也沒有透過派工工具請人審查。\\n+\\n+### 修補前先列的相鄰分支\\n@@\\n-## 細節\\n+### 寫入、保存、讀取與最終回傳\\n+\\n+1. `run.mjs:60` 依真實選項建立矩陣並採集指紋，`run.mjs:64` 保存起點 manifest（逐項輸入清單）。每輪仍依原順序執行 current 前置、磁碟／資源門、瀏覽器與斷言，`run.mjs:155` 才寫結果並取雜湊；結束重新採集後，`run.mjs:165` 將起點指紋封入最終 receipt，`run.mjs:166` 決定退出碼。起訖指紋不同是 exit 2，不能得到成功收據；指紋不加入 results，不改兩輪結果的比較。\\n+2. `reuse.mjs:18` 真正讀 receipt 與逐輪 results，逐一重算 SHA；`reuse.mjs:72` 現在無條件驗收據指紋，再查未知輸入與完整矩陣；`reuse.mjs:81` 比對本次與基線，`reuse.mjs:99` 另驗煙霧。保存 `reused` 前必須兩者都通過。\\n+3. `reuse.mjs:137` 拒絕缺值、重複或未知選項；`reuse.mjs:141` 仍即時採集 checkout，不讓匯入檔取代。無法解析／讀取、無效封印、有效但不相同分別有獨立原因。`reuse.mjs:150`／`reuse.mjs:151` 把最終判定映射至 stdout、保存收據與退出碼；拒絕是 exit 1，格式錯誤是 exit 2。\\n+4. `reuse.test.mjs:152` 的子程序測試實際先寫檔、讀回、驗證、輸出，再解析 stdout 和保存收據，確認退出碼一致；不是只看中間 JSON 是否符合預期。正向分支只替換即時指紋採集，以免主機缺少瀏覽器／字型阻擋判定測試；其餘 CLI 與 I/O 執行正式程式，仍明確屬合成證據。\\n+\\n+### 逐檔語意核對\\n+\\n+| 原件位置 | 核對結論與驗證範圍 |\\n+| --- | --- |\\n+| `scripts/imap/e2e/README.md:1` | 原本所有 bytes 依序保留，只插入一段無效指紋與 CLI 退出碼說明；移除該新增段落後的 SHA256 與開工快照完全相同。5A 資源、期限、原生互動、攝影及 current 段落全保留。 |\\n+| `scripts/imap/e2e/run.mjs:68` | 程式 bytes 未改。每輪 target 在 browser launch 前仍真讀 current status；磁碟 20GiB、記憶體／load gate、單引擎順序、page 上限、120 秒 case、原攝影／互動期限與 cleanup 保留。資源取樣只進 receipt；沒有把取樣加入 results 破壞兩輪比較。 |\\n+| `scripts/imap/e2e/fingerprint.mjs:17` | 程式 bytes 未改。整目錄、import 閉包、fixture 原始 bytes、依賴、瀏覽器安裝樹、字型、系統與矩陣維持原規則；缺值拒絕沿用。真實 checkout trace 在 inventory 自讀前固定觀測清單，已實跑。 |\\n+| `scripts/imap/e2e/fingerprint.mjs:21` | 明列 `staging.py`、`staging-admin.py`、`imap-admin`，來源雜湊涵蓋 5A 讀取限制，不靠 JS import 猜 Python 相依。新增測試從本次真實 adapter 複製到隔離目錄，七個現有常數各只改一處：root 讀取大小、production／staging runtime 大小、各自 timeout 與 stdout 上限，皆令指紋改變並拒絕沿用。沒有修改真實限制常數。 |\\n+| `scripts/imap/e2e/reuse.mjs:72` | 唯一產品程式補修；完整兩輪全綠、540＋3 覆蓋、逐列 checks、SHA／repeatability、煙霧 27＋3、同環境與 LOCAL 種類條件保留。只補無條件驗封與 CLI 輸入拒絕；沿用量仍 `countedAsExecuted:false`。 |\\n+| `scripts/imap/e2e/current-setup.mjs:5` | 程式 bytes 未改，整個 e2e 目錄納入指紋。status 的 deadline 嚴格晚於 clock 才放行；HTTP／Basic Auth 讀回失敗與過期均拒絕。測試覆蓋期限前 1ms、相等與過期，並從 run CLI 確認 exit 2、沒有 results／receipt。遠端 status 的實際內容不因本機沿用而免驗。 |\\n+| `scripts/imap/e2e/v32-checks.mjs:15` | 程式 bytes 未改，整個 e2e 目錄納入指紋；20 群組選擇與 A3 重播仍使用共享 centerClick 真命中流程，失敗仍記 FAIL 且保留遮蔽後原錯誤。來源 mutation 拒絕沿用；原互動單元測試實跑。 |\\n+| `scripts/imap/staging.py:135` | 程式 bytes 未改，來源完整納入指紋。prepare-current-full 仍傳同一 release／clock，子程序失敗仍以原 returncode 結束。SSH key／known-hosts 等遠端操作環境不是本機沿用的遠端狀態證據；本次不執行此操作器的遠端入口。 |\\n+| `scripts/imap/staging-admin.py:84` | 程式 bytes 未改，runtime JSON 仍由受限子程序讀、timeout 10 秒、stdout 上限 5MiB；檔案上限 4MiB，仍拒絕 symlink／FIFO／非 regular。prepare-current-full 先驗保存 full，再切換與讀回 site status；完整來源已涵蓋這些輸入規則。 |\\n+| `scripts/imap/imap-admin:11` | 程式 bytes 未改，root/runtime 4MiB、子程序 timeout 10 秒與 stdout 5MiB 上限全部納入來源指紋。沒有以舊 root 直接讀取行為覆蓋 5A。 |\\n+\\n+`staging-admin.py` 的限制是來源常數，並未另讀環境變數。遠端切換、專用身分、部署狀態仍須原生驗收；本機來源指紋不能證明遠端已安裝相同版本。\\n+\\n+### 實跑測試\\n+\\n+測試結果在同目錄 evidence JSON；必要測試完成後補齊摘要。\\n+\\n+### 保全、掃描與未決門\\n+\\n+開工先保存工作目錄 8,368 檔的內容雜湊，再逐檔比對；版本控制未介入。JC-5 的 `finmind-credential.mjs`、`install-development-timers.sh` 保持 bytes 相同，仍要求明確 `IMAP_FINMIND_ENV_FILE`，installer 仍預設 `~/.config/jcv-courses/imap.env`。完整保全摘要與兩檔前後 SHA 在 evidence JSON；沒有需逐行說明的保全檔變更。\\n+\\n+`CLAUDE.md`、`AGENTS.md`、`.github/workflows/`、研究輸入、archive 與所有 `owner-rulings.jsonl` 均未改；裁示檔連 append 也沒有。README 原段落保留已以起點雜湊驗證。\\n+\\n+秘密掃描涵蓋本次新檔／變更檔及 #11 的指紋、沿用、trace、run 與 `docs/specs/ci/` 所有 Markdown／JSON 原件。搜尋 `token|key|password|secret|credential|authorization`，每一命中行的位置與說明列在 evidence 的 `inspection.findings`：登入欄位／布林狀態、摘要／遮蔽程式、明確假值測試，以及 keyboard／Object.keys 等子字串；沒有實際秘密值。新 evidence JSON 產出後另掃其本身，記錄於 `evidenceInspection`。\\n+\\n+- **完整兩輪與原煙霧 pending**：本次可用磁碟低於原 20GiB gate，且 Firefox／WebKit 未備妥；未啟動原矩陣、未造新全綠基線、未聲稱三引擎煙霧通過。test:imap 內的 Chromium 檢查範圍仍只屬該套件測試。\\n+- **遠端 pending**：REMOTE_FIXTURE、REMOTE_CURRENT、專用身分與測試機／正式機驗收均未執行。沒有 SSH、部署、timer 安裝、實際資料源呼叫或執行 imap:preview／imap:live。\\n+- **審查 pending**：Claude 具名門及本次固定檔案版本的 CI 尚未取得；本機回歸不替代它們。\\n+- **歷史漂移根因未證**：未重現或歸因，沒有新增 runtime artifact 排除或放寬斷言。\\n \\n-起點快照：`35bd63eb2b89bcff8a5949965009142804c8e882`；環境提供的整合來源：`216ec10`＋`ef1f3a0`。實跑結果、逐檔核對、保全與秘密掃描待本次驗證後補入。\\n+交件前確認本次啟動的測試程序、loopback server 與瀏覽器皆已結束；未留下背景程序或終端。\\n*** End Patch\"));\ntext(await tools.exec_command({cmd:\"tail -n 5 \\\"$TMPDIR/jc41-test-imap.log\\\"\",\"max_output_tokens\":600}));\n"
+    },
+    {
+      "traceLine": 111,
+      "callId": "call_cf3e19e0c0324aa5b6f4b380c8d53ddb",
+      "input": "text(await tools.exec_command({cmd:\"python3 - <<'PY'\\nfrom pathlib import Path\\nimport os\\np=Path(os.environ['TMPDIR'])/'jc41-collect-evidence.py';s=p.read_text()\\ns=s.replace(\\\"preserved=['\\\", \\\"fixed.append('lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs')\\\\npreserved=['\\\",1)\\ns=s.replace(\\\" 'imap':\\\", \\\" 'v2Release':('jc41-v2-release.log','node --test --test-concurrency=1 lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs',0),\\\\n 'imapInitial':('jc41-test-imap-initial.log','npm run test:imap -- --test-concurrency=1 (initial, before temporary-directory fix)',1),\\\\n 'imap':\\\",1)\\ns=s.replace(\\\"scanPaths+=sorted\\\", \\\"scanPaths.append(root/'lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs')\\\\nscanPaths+=sorted\\\",1)\\np.write_text(s)\\nPY\",\"max_output_tokens\":500}));\ntext(await tools.write_stdin({session_id:1035,chars:\"\",\"yield_time_ms\":1000,\"max_output_tokens\":2200}));\n"
+    },
+    {
+      "traceLine": 129,
+      "callId": "call_01d84616053e4520bec838fa96224e01",
+      "input": "text(await tools.write_stdin({session_id:12126,chars:\"\",\"yield_time_ms\":1000,\"max_output_tokens\":1800}));\ntext(await tools.exec_command({cmd:\"npm run test:imap -- --test-concurrency=1 > \\\"$TMPDIR/jc41-test-imap.log\\\" 2>&1; result=$?; tail -n 22 \\\"$TMPDIR/jc41-test-imap.log\\\"; exit \\\"$result\\\"\",\"yield_time_ms\":1000,\"max_output_tokens\":2200}));\n"
+    },
+    {
+      "traceLine": 137,
+      "callId": "call_56717577e40347718a7deaa8af362a03",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/docs/specs/ci/2026-11-14-5b-integration-proof.md\\n@@\\n-測試結果在同目錄 evidence JSON；必要測試完成後補齊摘要。\\n+| 實跑命令／範圍 | 結果 |\\n+| --- | --- |\\n+| `npm test` | exit 0；64/64；內含 frozen 105 檔 PASS |\\n+| `npm run test:imap -- --test-concurrency=1` 首跑 | exit 1；1,008 PASS／2 FAIL／0 skipped；兩項均在 v2-release 測試的 `/tmp` mkdtemp 失敗，尚未跑到該兩項產品斷言 |\\n+| `node --test --test-concurrency=1 lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs` | 暫存路徑修後 exit 0；3/3，含真 Chromium 三寬度 |\\n+| `npm run test:imap -- --test-concurrency=1` 整套重跑 | 進行中；以最終檔案重新跑完整套件，不以單檔結果替代 |\\n+| `npm run check:frozen` | exit 0；105 檔 PASS |\\n+| `node --test --test-concurrency=1 scripts/imap/e2e/fingerprint.test.mjs scripts/imap/e2e/fingerprint-trace.test.mjs scripts/imap/e2e/reuse.test.mjs` | 最終來源版本再次實跑 exit 0；172/172／0 skipped；含七種真實 5A 常數 mutation、current-setup／v32 來源變動、每種輸入與 preload／loader 注入負控 |\\n+| `node --test --test-concurrency=1`＋current-setup、v32-checks、workers、capture、tool 五份 `.test.mjs` | exit 0；35/35／0 skipped；包含真 HTTP／run CLI stale current 拒絕與清理 |\\n+| `python3 -B scripts/imap/test-staging-current-full.py` | exit 0；8/8；保存 full 切換前後、期限邊界、讀回、實際 reader 子程序與操作器傳參 |\\n+| `python3 -B scripts/imap/test-staging-runtime-json.py`＋指定四個 RuntimeCommands 方法 | exit 0；4/4；真實 status／rollback／replay 讀回、安全檔案負控、4MiB 邊界、10 秒真逾時；精確方法清單見 evidence `tests.stagingRuntime.command` |\\n+| `python3 -B scripts/imap/test-staging-native-preflight.py` | exit 0；3/3；僅本機提供 metadata 的識別驗證，不連線 |\\n+| 真實 `reuse.mjs decide --baseline`＋不存在的測試目錄 | 預期 exit 1；真實採集器的 FULL_RUN_REQUIRED；沒有偽造可沿用基線 |\\n+\\n+新增失敗格式對照以同一組測試與隔離收據先跑修前版本，再跑補修後版本：45 tests（含 subtests）由 18 PASS／27 FAIL 變成 45 PASS／0 FAIL／0 skipped。27 包含父測試與原因標籤斷言，並非 27 個獨立漏洞；實質錯放行見 `false`／`0`／空字串基線／煙霧及 `null` 等匯入值的 exit 0 反例。相同資料還原成有效指紋後，兩個 CLI 模式仍 exit 0；拒絕時保存收據 `reused=null`，實跑欄只列煙霧 27＋3。\\n+\\n+缺值選項另留修前 exit 1（非預期用法錯誤 exit 2）的反例；修後最終三份守門已實跑該案例及空路徑、下一選項被當成路徑的相鄰分支，均在採集前拒絕。`tests.before`／`tests.after`／`tests.argsBefore` 保留精確命令、輸出與 log 雜湊。\\n*** End Patch\"));\ntext(await tools.exec_command({cmd:\"tail -n 4 \\\"$TMPDIR/jc41-test-imap.log\\\"\",\"max_output_tokens\":800}));\n"
+    },
+    {
+      "traceLine": 173,
+      "callId": "call_bedc395ca395455087563f3f801376cf",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/docs/specs/ci/2026-11-14-5b-integration-proof.md\\n@@\\n-已完成驗收指紋沿用的補修，必要測試正在逐項驗證，原瀏覽器與審查門尚待完成。本人目前不用動手。\\n+已完成驗收指紋沿用補修，必要本機測試全部通過，完整瀏覽器與審查門仍保留待驗。本人目前不用動手。\\n@@\\n-| `npm run test:imap -- --test-concurrency=1` 整套重跑 | 進行中；以最終檔案重新跑完整套件，不以單檔結果替代 |\\n+| `npm run test:imap -- --test-concurrency=1` 整套重跑 | exit 0；1,010/1,010／0 skipped；以最終檔案重新跑完整套件，不以單檔結果替代 |\\n*** End Patch\"));\ntext(await tools.exec_command({cmd:\"python3 \\\"$TMPDIR/jc41-collect-evidence.py\\\"\",\"max_output_tokens\":3000,\"yield_time_ms\":1000}));\n"
+    }
+  ],
+  "summaryCandidates": [
+    {
+      "traceLine": 22,
+      "callId": "call_d10cdac2c14949b79b9bd8292e3bce91",
+      "counts": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 32,
+      "callId": "call_bce53b8107b244a6a369cc8bff481c4a",
+      "counts": {
+        "tests": 45,
+        "pass": 45,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 32,
+      "callId": "call_bce53b8107b244a6a369cc8bff481c4a",
+      "counts": {
+        "tests": 45,
+        "pass": 18,
+        "fail": 27,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 36,
+      "callId": "call_c32af41287914c3f815ae4ccf201cd74",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 42,
+      "callId": "call_cd4b734e009644b08125eceee1b743a5",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 44,
+      "callId": "call_09a38b9f0bb04ea3bdd7c88c5b7775fd",
+      "counts": {
+        "tests": 172,
+        "pass": 172,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 46,
+      "callId": "call_efb1ccc6397b41f596dab64301efbecf",
+      "counts": {
+        "tests": 172,
+        "pass": 172,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 48,
+      "callId": "call_92e1e22054274557928fe2201dc3a49b",
+      "counts": {
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 106,
+      "callId": "call_2f047028fd414edba3a7615776f44925",
+      "counts": {
+        "tests": 1010,
+        "pass": 1008,
+        "fail": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "traceLine": 110,
+      "callId": "call_a07091341207474e8987a6aebd7806cb",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 112,
+      "callId": "call_cf3e19e0c0324aa5b6f4b380c8d53ddb",
+      "counts": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 126,
+      "callId": "call_a02bab8c9ab14ac28b94674d15b5ff93",
+      "counts": {
+        "tests": 172,
+        "pass": 172,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 172,
+      "callId": "call_c04cede4c5ed45f3828f7893a40e3c1b",
+      "counts": {
+        "tests": 1010,
+        "pass": 1010,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "meaning": "Candidates only: reviewer/operator must match first actual IMAP execution to its output, not a source listing or fingerprint test.",
+  "limits": "Missing/truncated output stays unknown; runner post-submission tests are separate."
+}

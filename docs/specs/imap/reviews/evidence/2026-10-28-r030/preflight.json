@@ -1,0 +1,66 @@
+{
+  "schema": "p4-r030-preflight/v1",
+  "recordedAt": "2026-10-28(Wed) 09:32:36 +0800",
+  "status": "STOP_REAUTH_REQUIRED_BEFORE_NATIVE_PREFLIGHT",
+  "physicalCwd": "/home/chenkuichen/app/jcv-courses",
+  "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+  "repo": "qw2811569/jcv-courses",
+  "sharedContext": {
+    "status": "PASS",
+    "revision": 106,
+    "stateSha256": "c1084829fb8354b95c56c5bff6a531c17d082c0a4800d5c1bfaf5593b84c6612"
+  },
+  "tarVerification": [
+    {
+      "role": "candidate",
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v35-candidate-r1-20261027/code.tar",
+      "sha256": "f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+      "bytes": 21278720,
+      "expectedMatch": true
+    },
+    {
+      "role": "rollback",
+      "path": "/home/chenkuichen/.local/share/jcv-imap-r029-20261024/bundle/imap-r029-calendar-listing-cap40-9138b82c-code.tar",
+      "sha256": "14e42f490cb19f2cfeff904708b67fa6a6462148a4d62eb7578a708705b01fb7",
+      "bytes": 19927040,
+      "expectedMatch": true
+    }
+  ],
+  "auth": {
+    "command": "gcloud auth print-access-token --account=joyce.lee@cctech-support.com --quiet >/dev/null",
+    "exitCode": 1,
+    "error": "Reauthentication failed. cannot prompt during non-interactive execution.",
+    "tokenStdout": "discarded; no token printed",
+    "automaticRetry": false
+  },
+  "nativeIdentityVerified": false,
+  "todayFinmindQuotaVerified": false,
+  "productionMutations": 0,
+  "stagingOperations": 0,
+  "fullRebuilds": 0,
+  "releaseId": null,
+  "marketTradeDate": null,
+  "rollbackExecuted": false,
+  "monitorInstalled": false,
+  "monitorStops": [
+    {
+      "id": "MONITOR_CAP40",
+      "status": "UNRESOLVED",
+      "priorEvidence": "monitorDailyLimit20/publisherDailyLimit40; native cap/reader/run/message alignment unverified"
+    },
+    {
+      "id": "MONITOR_STANDALONE_DEPLOYMENT",
+      "status": "UNRESOLVED",
+      "priorEvidence": "monitor absent from runtime tar; independent package/import/UID/group/ACL/socket/state/rollback acceptance unverified"
+    }
+  ],
+  "telegram": {
+    "sent": false,
+    "sentAt": null,
+    "phoneConfirmation": "NOT_REQUESTED_NO_MESSAGE_SENT"
+  },
+  "githubReleaseBackup": "NOT_ATTEMPTED_AFTER_STOP",
+  "postDeployChecksScheduled": false,
+  "sharedContextRefresh": "NOT_RUN_NO_ENVIRONMENT_CHANGE",
+  "deploymentAcceptance": false
+}

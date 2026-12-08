@@ -1,0 +1,310 @@
+{
+  "status": "PASS_PROVENANCE_POSTCHECK_WITH_DISCLOSED_HISTORICAL_LOSS",
+  "clockUTC": "2026-10-10(Sat) 19:41:54 UTC",
+  "historicalProgress": {
+    "path": "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/stage-resource-stopped/imap-v32-resume2-stage-progress.json",
+    "sha256": "fc9bc2ad61a209cd68351304096e2709c3c989d23da09d4ae630a1a027bcd95e",
+    "contextRows": [
+      {
+        "index": 0,
+        "name": "shared-context-check",
+        "exit": 0,
+        "seconds": 0.07,
+        "log": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-shared-context-check.log",
+        "logSha256": "31c2d70fc57bfa6889d0a4ba8cc70a046178f8808e07c7fbb70d374e5cc088f3",
+        "status": "MISSING_BYTES_SUPERSEDED_NOT_RESTORED",
+        "reason": "Same physical log path was overwritten by fresh revision 8 context check; archived bytes not found; old metadata remains, new check proves current state only"
+      },
+      {
+        "index": 1,
+        "name": "shared-context-check",
+        "exit": 0,
+        "seconds": 0.06,
+        "log": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-shared-context-check.log",
+        "logSha256": "31c2d70fc57bfa6889d0a4ba8cc70a046178f8808e07c7fbb70d374e5cc088f3",
+        "status": "MISSING_BYTES_SUPERSEDED_NOT_RESTORED",
+        "reason": "Same physical log path was overwritten by fresh revision 8 context check; archived bytes not found; old metadata remains, new check proves current state only"
+      }
+    ],
+    "excludedFailedRows": [
+      {
+        "index": 32,
+        "name": "fixtures-matrix",
+        "exit": 2,
+        "seconds": 2893.07,
+        "log": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-fixtures-matrix.log",
+        "logSha256": "7631ff233cfa402952cfb36bb2c5f390f7550ab18be1d78dc0bcaff6a8ae7bc0",
+        "accepted": false,
+        "preservedPath": "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/stage-resource-stopped/imap-v32-resume2-stage-fixtures-matrix.log",
+        "preservedSha256": "7631ff233cfa402952cfb36bb2c5f390f7550ab18be1d78dc0bcaff6a8ae7bc0",
+        "currentPathSha256": "12eef34e377ccc5194f47dbe24df36060d360852cba96993b31f2eee383a40dd"
+      }
+    ]
+  },
+  "helperSources": [
+    {
+      "path": ".tmp/imap-v32-review/resume2-staging-matrix-resume.py",
+      "sha256": "2255fac7cd645f62bca07f0d70445b9535b17090dd4aefb5e39ad918a872cdfd"
+    },
+    {
+      "path": ".tmp/imap-v32-review/resume3-staging-matrix-resume.py",
+      "sha256": "29d93eafe36f73b81cee301e58de69689ab850d45866d9c93513b00324eeddb0"
+    },
+    {
+      "path": ".tmp/imap-v32-review/resume4-staging-matrix-resume.py",
+      "sha256": "550da95addb9a0a19efa6838f3b0760d32f41624f7306e29ac013be07d7d66a7"
+    },
+    {
+      "path": ".tmp/imap-v32-review/resume5-staging-current-resume.py",
+      "sha256": "18e06cfa7b187f39e5592108cc986cb9cf93e60e6754a09e1df9d82343b6d321"
+    }
+  ],
+  "pinnedInputArtifacts": [
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-native-before.json",
+      "sha256": "5f90b2245c209ed5b164637ba31b233e2a117b1fc8360dcc253ea3198131f490",
+      "pinned": ".tmp/imap-v32-review/resume4-provenance-review/pinned/imap-v32-resume2-stage-native-before.json",
+      "pinnedSha256": "5f90b2245c209ed5b164637ba31b233e2a117b1fc8360dcc253ea3198131f490"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-native-resource-preflight.json",
+      "sha256": "271baf68a7c1f26df41e5f4f0a685ef0b1760b97de701c06842943901c8ef2bf",
+      "pinned": ".tmp/imap-v32-review/resume4-provenance-review/pinned/imap-v32-resume2-stage-native-resource-preflight.json",
+      "pinnedSha256": "271baf68a7c1f26df41e5f4f0a685ef0b1760b97de701c06842943901c8ef2bf"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-fixtures-http.json",
+      "sha256": "23479ef2ab61850155fecc128bdb210fd0c024047f6d25cc600d905b3ffc8500",
+      "pinned": ".tmp/imap-v32-review/resume4-provenance-review/pinned/imap-v32-resume2-stage-fixtures-http.json",
+      "pinnedSha256": "23479ef2ab61850155fecc128bdb210fd0c024047f6d25cc600d905b3ffc8500"
+    }
+  ],
+  "partialRestart": {
+    "receipt": "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/resume3-page-cap-restart/receipt.json",
+    "receiptSha256": "4294234e7e0d6342bb626309620ca29b4e8addd6f2b32f93bbcd62635bcccbe6",
+    "archive": "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/resume3-page-cap-restart/partial.tar.gz",
+    "archiveSha256": "69965246d6c79fc4edb840d406bf92e2eaef4b9195ff8c1920dede1c3afcb2af",
+    "filesReadBack": 72,
+    "accepted": false,
+    "missingUnacceptedResume3Outputs": [
+      ".tmp/imap-v32-resume2-stage-native-resource-preflight.json",
+      ".tmp/imap-v32-resume2-stage-fixtures-http.json"
+    ],
+    "reasonMissing": "These two resume3 JSON outputs were not in the partial archive and were later overwritten by resume4; not claimed preserved"
+  },
+  "matrixDirectoryPolicy": "Same fixed output names; old directories were archived/moved before this invocation. Helper does not enforce unique invocation paths. No old receipt existed at first complete HTTPS round; first full result hash independently checked by Claude.",
+  "futureHelperHardening": "Use invocation ID, exclusive-create logs/outputs, precheck directory absence, record output JSON SHA, parse exact context revision/hash and skip row identities. Not a shipping-source change in this task.",
+  "finalDriverLogSha256": "ed1d46c8f98f01237f3d627f6548f3c124bc1b62eb1733ebea7ef352db5ede21",
+  "finalArtifacts": [
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-final.json",
+      "sha256": "21c215d07c648fd5f05fffb7e26cee54cfa22aa0489f237ce25fcc7fb6a983d1"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-native-final.json",
+      "sha256": "e6eca420116bf86341363dde2d06f3b0ee76a82f100de9638af34b2303aadc7d"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-http-final.json",
+      "sha256": "ee901d0bd002e817e126d23ae5ba734ec96f7b0bded84b0a05045777aa15abf9"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-regressions.json",
+      "sha256": "7391b45e2ed29b4061e08bf47af12c44e33a4add2efc391092eff695048b5ba9"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume5-stage-progress.json",
+      "sha256": "8742bc6be634b28bef452212bbf7df7877c152d65b567e289aa7a3fbf5067fb3"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume5-stage-native-resource-preflight.json",
+      "sha256": "4bae2e0131f3d3f2fc535cd9141e5e8132a3ab967dde089246b80d1964c67632"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume5-stage-fixtures-http.json",
+      "sha256": "666e6a567085e24ccc79dfc3c18adef56748597ab69c6d91cd7798386ef6240e"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume6-native-final.json",
+      "sha256": "532884ccf517c48cc469c031444804bb320fa98efd6e44c227939e76b3befdfa"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-review/cache-delta/transaction-final.json",
+      "sha256": "4ec956c539078c46db9375e055623bb5fd35b7c38026ae55715e260c1d878888"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-review/cache-delta/failed-current.json",
+      "sha256": "e06993f889863efa6511b56c25d3065b7378571c58f70a0c9d379d92e2aac5ed"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-local-full/receipt.json",
+      "sha256": "ac7b5af849707a90ad75b1d49c89b6aabd485ecd41f435a36dc19a3bc57aeaac"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-staging-full/receipt.json",
+      "sha256": "45623e592d330caea85ea1dd9d74e1462220115968a5a4e2d496d64c248ec2c3"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-current-early/receipt.json",
+      "sha256": "3ed98453a91d2775b70da28282058211bb7ddbe1b524a05a68bcac8786b5e6af"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-current-full/receipt.json",
+      "sha256": "3233d945d5aeef481db7764f3a1125ad14e92f1a04a1402a2fe6bc387b727885"
+    }
+  ],
+  "runtimePostCheck": {
+    "status": "PASS",
+    "clockUTC": "2026-10-10(Sat) 20:26:05 UTC",
+    "historicalReplayFacts": [
+      {
+        "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-deploy-1.log",
+        "sha256": "1011c450dfa780599c830e5e153608b73b5d7e0706e928e3ce95f343c26e761b",
+        "result": {
+          "status": "LOCAL_PUBLISHED",
+          "releaseId": "20261009-1806-af0367a4",
+          "scope": "full",
+          "marketDateLabel": "2026-10-08(Thu)",
+          "simulationNow": "2026-10-09T10:06:00.000Z",
+          "isolatedEarly": null,
+          "finmindCalls": 0,
+          "cacheHits": 23,
+          "networkFallback": false
+        }
+      },
+      {
+        "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-deploy-final.log",
+        "sha256": "a1164da7acb8790d21f3461a6a295bf14367bc54b85367f05af076ff65109d2b",
+        "result": {
+          "status": "LOCAL_PUBLISHED",
+          "releaseId": "20261009-1808-68032391",
+          "scope": "full",
+          "marketDateLabel": "2026-10-08(Thu)",
+          "simulationNow": "2026-10-09T10:08:00.000Z",
+          "isolatedEarly": null,
+          "finmindCalls": 0,
+          "cacheHits": 23,
+          "networkFallback": false
+        }
+      },
+      {
+        "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-stage-replay-early.log",
+        "sha256": "cca6a6b013941cf6200e69fe21f5a3ea56eb580a8626137d7087318c2a3968ff",
+        "result": {
+          "status": "LOCAL_PUBLISHED",
+          "releaseId": "20261008-1520-123da95d",
+          "scope": "critical-early",
+          "marketDateLabel": "2026-10-08(Thu)",
+          "simulationNow": "2026-10-08T07:20:00.000Z",
+          "isolatedEarly": {
+            "root": "/var/lib/jcv-imap-staging/candidate-early/fee08f273dc6-macI0j",
+            "seedReleaseId": "20261008-1830-49fc3a4c"
+          },
+          "finmindCalls": 0,
+          "cacheHits": 5,
+          "networkFallback": false
+        }
+      }
+    ],
+    "timerBefore": {
+      "is-enabled": "disabled",
+      "is-active": "inactive"
+    },
+    "timerFinal": {
+      "is-enabled": "disabled",
+      "is-active": "inactive"
+    },
+    "p2Unchanged": true,
+    "oldEarlyUnchanged": true,
+    "freshContextRevision": 8,
+    "freshContextStateSha256": "a697fa6d7e7b12a0de4e3e762444dd2708fd6218509e91d5883629e26dffe1b0",
+    "freshContextLogSha256": "1562c8fa8e67083cc39f7c6542d4bb0b189207a930a06f16a1bac3954412c995",
+    "productionScope": "Actual scripts/imap/staging.py --native-preflight steps target pinned staging only; this check does not use hardcoded productionTouched as evidence; no production operation was issued.",
+    "currentCacheActualHTTP": "PASS_THREE_MANDATORY_PATHS",
+    "freshNativeAllStage5FieldsUnchangedExceptClockAndDf": true,
+    "siteCurrent": "releases/20261009-1808-68032391",
+    "nginxSnippetAfterSha256": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a"
+  },
+  "priorRegressionPin": {
+    "status": "PRIOR_RESULT_METADATA_PRESERVED_NEW_RUN_PENDING",
+    "receiptSha256": "f55b15f1678a73aedb41c4c3c719a1a0e997ad3b497a22f061ca90f4cfd1ffff",
+    "receipt": ".tmp/imap-v32-review/resume4-provenance-review/pinned/regressions-before-resume5.json",
+    "logs": [
+      {
+        "suite": "imap-charts-tools",
+        "expectedSha256": "4d16b6c31023f5319b9b9632bdfa2d005f0e38f722b3cea6ba421c6b36d0a0fc",
+        "currentSha256": "940c08329fea2edcf90232e6c8a35ba46db5b9479fc9f3939aec882d771963ed",
+        "originalBytesAvailableAtPin": false,
+        "reason": "same-name regression log opened by new regression invocation; old log not restored; old summary retained only"
+      },
+      {
+        "suite": "npm-test",
+        "expectedSha256": "8f6298657967b4db3fafaa6eaf9fcfd0bbbee8f98d68b59a6c4ffe6fc8505e11",
+        "currentSha256": "8f6298657967b4db3fafaa6eaf9fcfd0bbbee8f98d68b59a6c4ffe6fc8505e11",
+        "originalBytesAvailableAtPin": true,
+        "preserved": ".tmp/imap-v32-review/resume4-provenance-review/pinned/prior-regression-npm-test.log"
+      },
+      {
+        "suite": "deploy-scope",
+        "expectedSha256": "163c923567e8e722b029dd76b77ba231a080456574f0151f1de8d0a35640da13",
+        "currentSha256": "163c923567e8e722b029dd76b77ba231a080456574f0151f1de8d0a35640da13",
+        "originalBytesAvailableAtPin": true,
+        "preserved": ".tmp/imap-v32-review/resume4-provenance-review/pinned/prior-regression-deploy-scope.log"
+      },
+      {
+        "suite": "staging-tools",
+        "expectedSha256": "03794d9fead387e31f8a512fc25be90341bc68bf925dc425700edfb0a6077983",
+        "currentSha256": "03794d9fead387e31f8a512fc25be90341bc68bf925dc425700edfb0a6077983",
+        "originalBytesAvailableAtPin": true,
+        "preserved": ".tmp/imap-v32-review/resume4-provenance-review/pinned/prior-regression-staging-tools.log"
+      },
+      {
+        "suite": "native-identity",
+        "expectedSha256": "f29d282465e9d8652f24edd05ea3f9c9f92979b542217aa94cc6a5551c769dcb",
+        "currentSha256": "f29d282465e9d8652f24edd05ea3f9c9f92979b542217aa94cc6a5551c769dcb",
+        "originalBytesAvailableAtPin": true,
+        "preserved": ".tmp/imap-v32-review/resume4-provenance-review/pinned/prior-regression-native-identity.log"
+      }
+    ]
+  },
+  "priorRegressionRecovery": {
+    "expected": "4d16b6c31023f5319b9b9632bdfa2d005f0e38f722b3cea6ba421c6b36d0a0fc",
+    "found": [],
+    "searchedArchives": [
+      "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/first-full-attempt-stopped.tar.gz",
+      "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/prior-matrices-receipts.tar.gz",
+      "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/resume3-page-cap-restart/partial.tar.gz",
+      "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/retired-matrix-step2.tar.gz",
+      "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/stage-disk-stopped/closed-old-outputs.tar.gz",
+      "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/stage-disk-stopped/evidence.tar.gz",
+      "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/stage-early-stopped/tools-before/tools.tar",
+      "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/staging-resource-stopped.tar.gz"
+    ],
+    "status": "OLD_LOG_BYTES_NOT_FOUND_IN_BOUNDED_ARCHIVE_SEARCH_METADATA_ONLY"
+  },
+  "priorRegressionDisclosure": "N65 old imap-charts-tools log opened by current invocation before pinning; old bytes not found in eight bounded task archives. Old summary metadata and four other prior logs preserved; old result not adopted as final regression. New six-suite result requires current driver completion.",
+  "supersededResume4Driver": {
+    "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume4-stage-driver.log",
+    "sha256": "376242ae94f0ef21d02e02a88fafeaded104dcbf17a428796623a3c19b3b1f2b",
+    "exit": 1,
+    "reason": "N64 current cache header failure; fixtures full accepted, current early failed not accepted"
+  },
+  "regressionTerminal": {
+    "driver": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume6-final-driver.log",
+    "sha256": "ed1d46c8f98f01237f3d627f6548f3c124bc1b62eb1733ebea7ef352db5ede21",
+    "source": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-review/resume6-regression-terminal.py",
+    "sourceSha256": "daa4fa062d4f76e58693566d9bf5bb6c298f0c439d9e3b41a724796dfb9f6322",
+    "previousFailedDriver": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume5-stage-driver.log",
+    "previousFailedDriverSha256": "8d69ad2bc5cd10c37f87a0d7f377c1105c558e3cd169b9d9089456b25b4de575",
+    "failedRegressionPreservation": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-review/interaction-delta/failed-regression-preserved.json",
+    "failedRegressionPreservationSha256": "c1cacac7d669c8a517656aa95565c08511063bb8048712e0352b9d508c5668ce",
+    "note": "N66 test fixture only; no matrix consumer/source change. New six-suite PASS log SHA validated after full terminal completion."
+  },
+  "cacheCorrection": {
+    "transaction": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-review/cache-delta/transaction-final.json",
+    "sha256": "4ec956c539078c46db9375e055623bb5fd35b7c38026ae55715e260c1d878888",
+    "failedCurrent": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-review/cache-delta/failed-current.json",
+    "failedCurrentSha256": "e06993f889863efa6511b56c25d3065b7378571c58f70a0c9d379d92e2aac5ed",
+    "status": "STATIC_PASS_PLUS_TRUE_APPLY_ROLLBACK_REAPPLY_AND_FINAL_CURRENT_MATRICES"
+  }
+}

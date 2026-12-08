@@ -1,0 +1,30 @@
+{
+  "schema": "imap.capture-abort-diagnostic/v1",
+  "command": "node --loader ./.tmp/imap-v32-review/fault-capture-loader.mjs scripts/imap/e2e/run.mjs --fixtures full --browsers chromium --widths 320 --repeat 1 --out .tmp/imap-v32-probe-capture-fault",
+  "clock": "2026-10-09(Fri) 20:15:10 UTC",
+  "captureFault": "one-time probe capture after forced status assertion FAIL",
+  "expectedExit": 2,
+  "successfulReceiptExists": false,
+  "iterationResultsExists": false,
+  "result": "PASS",
+  "acceptedForFinalValidation": false,
+  "limitation": "Initial diagnostic did not record native child exit; source inventory was read after the trial, while scroll helper was being updated. Superseded by capture-abort-final.json.",
+  "postTrialSourceFiles": [
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sha256": "3a3ea235473a0973cc32e0cb7bb5fc3068a710727e7da4dbec722d1d1110ac1f"
+    },
+    {
+      "path": "scripts/imap/e2e/capture.mjs",
+      "sha256": "76637b7e4adf64e91922cc4cdd6a9a7d47001d1f5e5a3f87c0b427e4398b05a4"
+    },
+    {
+      "path": "scripts/imap/e2e/probes.mjs",
+      "sha256": "9765ca7c700dbdf3a144edb5ef938529100d4a030015d2378b2e525bb936241b"
+    },
+    {
+      "path": ".tmp/imap-v32-review/fault-capture-loader.mjs",
+      "sha256": "fa2f4bbf3b15b03dc37b362da4cdcb10384c12ae6f85c409608769b70336d253"
+    }
+  ]
+}

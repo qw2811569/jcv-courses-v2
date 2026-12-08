@@ -1,0 +1,78 @@
+{
+ "round": "R72",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "scope": "R72（33檔重估附錄）私人備課頁同步到既有 Artifact。只涵蓋 Artifact 的發布與回讀；VM 部署由 root 負責，不在本收據內。",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 78",
+  "version_id": "1789848334-1746",
+  "prev_version_label": "Version 77",
+  "prev_version_id": "1789846870-52eb",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定"
+ },
+ "source": {
+  "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 4062900,
+  "sha256": "ac34b79f6e643975a99a334175be10bdfe55ac0a4a5802444b73505ad211bf44",
+  "freeze_note": "本輪無 R72 freeze.json；sha 與 bytes 由我在發布前後各自重算，兩次相同，發布期間未改 source",
+  "content_change_this_round": "整合 reprice-comparison.mjs 產生的 33 檔 9/18 重估附錄"
+ },
+ "published_sources_this_round": [
+  "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html"
+ ],
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "read with path=index.html + out_dir（獨立本機檔，非無 path 的共用檔名）",
+   "executed": true,
+   "bytes": 4063270,
+   "sha256": "15f33727679f69365f14b0ed1c4c56186a8b57aa62d3618c5c135d939a6c0f64",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "served_version": "1789848334-1746",
+   "served_version_matches_published": true
+  }
+ ],
+ "byte_verification": {
+  "method": "raw[355:-15] 與 source 逐 byte 比對，非僅比長度或 sha 其一",
+  "wrapper_prefix_bytes": 355,
+  "wrapper_suffix_bytes": 15,
+  "delta_bytes": 370,
+  "delta_expected": 370,
+  "core_bytes": 4062900,
+  "core_sha256": "ac34b79f6e643975a99a334175be10bdfe55ac0a4a5802444b73505ad211bf44",
+  "core_equals_source": true,
+  "verdict": "PASS",
+  "tool": "verify-native.py（不符會印第一個 diff offset 與前後文）"
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "下列計數直接對 readback.html（＝線上那份）計算，非對本機 source",
+  "counts": {
+   "friday-reprice": 13,
+   "33家公司": 1,
+   "20檔有價格試算": 1,
+   "13檔尚缺可採用的模型價格": 1,
+   "1,975": 9,
+   "2026H2–2027H1": 38,
+   "1家達40%": 1,
+   "269.11": 8,
+   "186.50": 2,
+   "+44.29%": 3,
+   "505.00": 2,
+   "+36.47%": 3,
+   "聯茂這兩天為什麼跌": 1
+  },
+  "verified_against": "我獨立重算 r72-fixed-model-reprice-20260918.json 的 20 筆 upside（0 筆不符），並將 9/18 收盤逐檔追到官方原始檔 mi_20260918.json（內部 date=20260918）"
+ },
+ "known_limits": [
+  "只驗到 Artifact 服務回讀的 bytes 與 source 相同；**未用 viewer 開頁目視**，不宣稱瀏覽器渲染正確。",
+  "root 已回報自行在 1280/390 兩個寬度以瀏覽器驗過 33 列與收合區塊，該驗證不在本收據內、我未複驗。",
+  "本輪 source 由 root 建置，我未逐行讀改動，只驗 bytes 與內容抽點。",
+  "VM 部署與其回讀不在本收據內，由 root 負責。"
+ ],
+ "verified_at": "2026-09-19T20:05:54.408380+00:00"
+}

@@ -1,0 +1,65 @@
+{
+  "status": "delivered",
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-r2-pi-anchor-native-terminal/20261009T211012Z-fc7fb4/receipt.json",
+  "receiptSha256": "416dc0795c6660c1302697935a54648f8fdc067dc5e4864ccb3181b2ed3b18b4",
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "reads": [
+    {
+      "path": "scripts/imap/e2e/v32-checks.mjs",
+      "sourceSha256": "94a014cd635bb8cc0433b61dc9ba230364b49cfb2e0f9fae005f0a89b64a1b57"
+    },
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sourceSha256": "b8b35e4ae4c446ee0c90da77b80ac8f6c1558647a2a7b332776aa727a54c6c5f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-anchor.md",
+      "sourceSha256": "2c5d54d5a9d280e18f9cf905ca44172de4d14cba7621ab9b97f34350c5ee3f0c"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v31-fixlist-r1.md",
+      "sourceSha256": "53a09a2157aa96bff03391640c7673121450d7bc92e71ef99af4d6de8718bedc"
+    },
+    {
+      "path": "scripts/imap/staging.py",
+      "sourceSha256": "e9f1461e674e9ee3e8023c95819d043423cd07d699f7dbc2e50e342366b662d8"
+    },
+    {
+      "path": "scripts/imap/test-staging-native-preflight.py",
+      "sourceSha256": "75bdbda62b9bb337c136ab7c0bb7a2019aaac9bcde7b9467555a5937dbcb4abc"
+    },
+    {
+      "path": "scripts/imap/STAGING.md",
+      "sourceSha256": "71a4a26923c3343b0f40fc69acf2c111c788f57d967eeb0cde4ae7a2da2c495d"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/staging-native-route.json",
+      "sourceSha256": "c14e77229f36066ce3142a961bb3350fe5de7af7a4210c56a2d7e00df965fed1"
+    }
+  ],
+  "writes": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-anchor-native-terminal.md",
+      "required": true,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": "e579a625112287337a08c97663820dd28ca4ba544273bcb35eb49ffb83d6177f",
+      "bytes": 11201,
+      "writtenByTool": true,
+      "changed": true
+    },
+    {
+      "path": "PI-BLOCKED.json",
+      "required": false,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": null,
+      "bytes": 0,
+      "writtenByTool": false,
+      "changed": false
+    }
+  ],
+  "outputVerified": true
+}

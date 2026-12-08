@@ -1,0 +1,111 @@
+{
+  "round": "course-artifact-sync-20260919-r56",
+  "checks": [
+    {
+      "name": "source matches the frozen declaration",
+      "expected": {
+        "bytes": 2296479,
+        "sha256": "b9b5bc90eba9773dfd8c368506843bd55bbf39a06543c7d5e3f65371568dc92d"
+      },
+      "actual": {
+        "bytes": 2296479,
+        "sha256": "b9b5bc90eba9773dfd8c368506843bd55bbf39a06543c7d5e3f65371568dc92d"
+      },
+      "pass": true
+    },
+    {
+      "name": "all four lanes returned identical raw bytes",
+      "expected": "1 distinct sha256",
+      "actual": "1 distinct: ['5d0a856171849b771b93628220c3edddbdd2b743d97232f8970a6956ee34a2a9']",
+      "pass": true
+    },
+    {
+      "name": "each lane's raw contains the source bytes verbatim",
+      "expected": "true on 4/4",
+      "actual": "4/4",
+      "pass": true
+    },
+    {
+      "name": "unwrapped bytes equal the source byte for byte",
+      "expected": "b9b5bc90eba9773dfd8c368506843bd55bbf39a06543c7d5e3f65371568dc92d",
+      "actual": [
+        "b9b5bc90eba9773dfd8c368506843bd55bbf39a06543c7d5e3f65371568dc92d"
+      ],
+      "pass": true
+    },
+    {
+      "name": "wrapper is the same on every lane",
+      "expected": "one prefix value and one suffix value",
+      "actual": "prefix [355] suffix [15]",
+      "pass": true
+    },
+    {
+      "name": "same artifact id, no new artifact",
+      "expected": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "actual": "145917dc-6c65-412d-a76b-b6b77d9a988a on all four lanes",
+      "pass": true
+    },
+    {
+      "name": "still private, sharing unchanged",
+      "expected": "private",
+      "actual": "private on every lane header",
+      "pass": true
+    },
+    {
+      "name": "two no-path lanes really re-downloaded",
+      "expected": "mtime(short) > mtime(long) after deleting the shared cache",
+      "actual": "1789825981 > 1789825970 (+11s)",
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "not_verified": [
+    "no human viewer on another account",
+    "no iPhone Safari real device",
+    "no projector"
+  ],
+  "lanes": {
+    "long_path_index": {
+      "raw_bytes": 2296849,
+      "prefix": 355,
+      "suffix": 15,
+      "unwrapped_bytes": 2296479,
+      "raw_sha256": "5d0a856171849b771b93628220c3edddbdd2b743d97232f8970a6956ee34a2a9",
+      "path": "long_path_index-raw.html",
+      "source_found_at": 355,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r56/long_path_index-raw.html"
+    },
+    "short_path_index": {
+      "raw_bytes": 2296849,
+      "prefix": 355,
+      "suffix": 15,
+      "unwrapped_bytes": 2296479,
+      "raw_sha256": "5d0a856171849b771b93628220c3edddbdd2b743d97232f8970a6956ee34a2a9",
+      "path": "short_path_index-raw.html",
+      "source_found_at": 355,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r56/short_path_index-raw.html"
+    },
+    "long_nopath": {
+      "raw_bytes": 2296849,
+      "prefix": 355,
+      "suffix": 15,
+      "unwrapped_bytes": 2296479,
+      "raw_sha256": "5d0a856171849b771b93628220c3edddbdd2b743d97232f8970a6956ee34a2a9",
+      "path": "long_nopath-raw.html",
+      "source_found_at": 355,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r56/long_nopath-raw.html"
+    },
+    "short_nopath": {
+      "raw_bytes": 2296849,
+      "prefix": 355,
+      "suffix": 15,
+      "unwrapped_bytes": 2296479,
+      "raw_sha256": "5d0a856171849b771b93628220c3edddbdd2b743d97232f8970a6956ee34a2a9",
+      "path": "short_nopath-raw.html",
+      "source_found_at": 355,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r56/short_nopath-raw.html"
+    }
+  },
+  "all_lanes_byte_equal": true,
+  "normalization_note": "Codex independently verified all four raw bodies, populated lanes from original lane-bytes.json and added all_lanes_byte_equal and changed lane.path to durable relative archives; original path retained in original_capture_path; original Claude lane-verify.raw.json retained bytewise."
+}

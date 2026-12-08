@@ -1,0 +1,50 @@
+{
+  "status": "FAILED_NOT_ACCEPTED",
+  "finding": "N64 current entry/stocks missing Cache-Control",
+  "matrix": [
+    {
+      "iteration": 1,
+      "fingerprint": "977c330bf5f7350c59173c43c0c6181e4bdce76fb57e9f2712cc295bc96e3b90",
+      "cases": 30,
+      "matrixCases": 30,
+      "checks": 3078,
+      "fail": 60
+    },
+    {
+      "iteration": 2,
+      "fingerprint": "977c330bf5f7350c59173c43c0c6181e4bdce76fb57e9f2712cc295bc96e3b90",
+      "cases": 30,
+      "matrixCases": 30,
+      "checks": 3078,
+      "fail": 60
+    }
+  ],
+  "elapsedSeconds": 474,
+  "proofs": [
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume4-current-early-cache-failed/receipt.json",
+      "sha256": "d870c96f219aeff0f8838bd45a1651395f4be634b44d36479572f41b7efe28ed"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume4-current-early-cache-failed/run-1/results.json",
+      "sha256": "977c330bf5f7350c59173c43c0c6181e4bdce76fb57e9f2712cc295bc96e3b90"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume4-current-early-cache-failed/run-2/results.json",
+      "sha256": "977c330bf5f7350c59173c43c0c6181e4bdce76fb57e9f2712cc295bc96e3b90"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume4-stage-progress.json",
+      "sha256": "b09cbcd18122a4100481aca1df60db3efc7fbfbb91dbdb6c867daee9239d6a61"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume4-stage-driver.log",
+      "sha256": "376242ae94f0ef21d02e02a88fafeaded104dcbf17a428796623a3c19b3b1f2b"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume4-stage-current-early-matrix.log",
+      "sha256": "96ce878ead4a0a2b4927ecb9b645a64f4267b5bac0b825224051b09f058ed78d"
+    }
+  ],
+  "directoryMoved": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume4-current-early-cache-failed"
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "imap.p3b2-verification/v1",
+  "engineeringAdoption": "PENDING_CLAUDE_REVIEW",
+  "baseCommit": "cae2baeaf7768dbdcb092f30b6d235e91379a369",
+  "branch": "feat/imap-p3b2-live",
+  "physicalRoot": "/home/chenkuichen/app/jcv-courses.worktrees/imap-p3b2",
+  "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+  "sharedContextRevision": 2,
+  "T1": {
+    "approvalSha256": "23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0",
+    "bundleSha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7",
+    "effectiveDateGate": "PASS 2026-10-09(Fri)",
+    "requestedDateGate": "STOP G-ENG-02 2026-10-08(Thu)"
+  },
+  "T3": {
+    "latestRun": {
+      "date": "2026-10-08",
+      "dateLabel": "2026-10-08(Thu)",
+      "finmind": {
+        "actualCalls": 1,
+        "cacheHits": 0,
+        "quota": {
+          "checkedAt": "2026-10-08T18:52:42.341Z",
+          "limit": 6000,
+          "remaining": 5970,
+          "reserve": 100,
+          "used": 30
+        }
+      },
+      "reasonCode": "G-ENG-02",
+      "status": "STOP"
+    },
+    "totalActualCalls": 3,
+    "dataCalls": 0,
+    "primaryStatus": {
+      "activeReleaseId": null,
+      "consecutiveFailures": 3,
+      "lastAttemptAt": "2026-10-08T18:52:42.361Z",
+      "lastSuccessAt": null,
+      "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+      "notificationPending": true,
+      "previousReleaseId": null,
+      "reasonCode": "G-ENG-02",
+      "schema": "imap.status/v1",
+      "status": "stopped"
+    },
+    "live20DirectionsAvailable": false,
+    "historicalDifferenceAvailable": false
+  },
+  "T4": {
+    "liveCandidate": null,
+    "syntheticOnlyCandidate": "/home/chenkuichen/.local/share/jcv-imap/demos/synthetic-only/index.html",
+    "bytes": 19589,
+    "sha256": "8ca9ac5f0355624edea69b3da5821cfcfa77e18e276d9fcaa7c0140e188ef260",
+    "browserWidths": [
+      1280,
+      390,
+      375
+    ]
+  },
+  "T5": {
+    "primaryCurrent": null,
+    "rollbackDrill": {
+      "evidenceClass": "SYNTHETIC_LOCAL_ONLY",
+      "firstReleaseId": "20261012-0000-9b5a4b96",
+      "gates": [
+        "G-CAL-01",
+        "G-DATA-01",
+        "G-DATA-02",
+        "G-DATA-03",
+        "G-DATA-04",
+        "G-DATA-05",
+        "G-ENG-01",
+        "G-ENG-02",
+        "G-ENG-03",
+        "G-DET-01",
+        "G-REND-02",
+        "G-REND-03",
+        "G-REND-04",
+        "G-PROV-01",
+        "G-REND-01",
+        "G-PUB-01"
+      ],
+      "primaryCurrentNotTouched": true,
+      "rollback": {
+        "elapsedMs": 14,
+        "from": "20261013-0000-a890ceb8",
+        "releaseId": "20261012-0000-9b5a4b96",
+        "status": "LOCAL_ROLLED_BACK"
+      },
+      "schema": "imap.rollback-drill/v1",
+      "secondReleaseId": "20261013-0000-a890ceb8",
+      "underOneMinute": true
+    }
+  },
+  "T6": {
+    "linger": "yes",
+    "units": {
+      "jcv-imap.timer": {
+        "sha256": "cdf671397d13acf6e40c782b41f8cc35f9a81dbf40a03242d1a7e2ea91c706ef",
+        "readback": [
+          "NextElapseUSecRealtime=Fri 2026-10-09 18:30:00 CST",
+          "Result=success",
+          "ActiveState=active",
+          "UnitFileState=enabled"
+        ]
+      },
+      "jcv-imap.service": {
+        "sha256": "b347911a2d03600f418e3dd888de978f514f70c297d54e800ddc1ff7139d7dfe",
+        "readback": [
+          "Result=exit-code",
+          "ExecMainStatus=2",
+          "ActiveState=failed",
+          "UnitFileState=static"
+        ]
+      },
+      "jcv-imap-watchdog.timer": {
+        "sha256": "0e08e951397071be4e52d90f6d73e4b31965b82ac1952e122aed4efbdfb68340",
+        "readback": [
+          "NextElapseUSecRealtime=Fri 2026-10-09 03:00:00 CST",
+          "Result=success",
+          "ActiveState=active",
+          "UnitFileState=enabled"
+        ]
+      },
+      "jcv-imap-watchdog.service": {
+        "sha256": "2dc6ee624346eb9cc781317a21e66dcd152e4b60a693851602a623c1a644e45c",
+        "readback": [
+          "Result=success",
+          "ExecMainStatus=0",
+          "ActiveState=inactive",
+          "UnitFileState=static"
+        ]
+      }
+    },
+    "trialMarketDates": [
+      "2026-10-08(Thu)",
+      "2026-10-12(Mon)",
+      "2026-10-13(Tue)",
+      "2026-10-14(Wed)",
+      "2026-10-15(Thu)"
+    ],
+    "calendarRange": "2026-10-09..15 Asia/Taipei",
+    "p1ScheduleAlignment": "NOT_VERIFIED_O1_SCHEDULE_NOT_PROVIDED"
+  },
+  "regressions": {
+    "test:imap": "PASS 303/303",
+    "npm test": "PASS 64 tests plus frozen check",
+    "check:frozen": "PASS 105 files",
+    "verify:build": "PASS"
+  },
+  "codebaseGraph": "main-root index 2026-10-08; relied IMAP paths missing/not_tracked; direct source verification used",
+  "noPR": true,
+  "webhookPreflightCount": 0,
+  "regressionLogSha256": {
+    "test:imap": "87964db3d1a303319a6e7232098080530c1548ae9a3f88b92853ea5f46e2d532",
+    "npm test": "0f6e9ec67346469a1590f78c65ab83ac81bd52bf229af741f5ce2aba4f29edb1",
+    "check:frozen": "d593520097e02e9622db3d0975e0596fb3fd28eb35ff325378528a96b5e80b48",
+    "verify:build": "219bc7a4ce6b78bc43e8b5ec105ce92d7c17b139aeb63b6a23eb6b0d263ac2e2"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "verified_at": "2026-09-19(Sat)",
+  "comparison": "2007 initial iPhone → 2023 standard iPhone 15 → 2024 iPhone 16 Pro; historical configurations, not latest or controlled same-size comparison",
+  "devices": [
+    {
+      "model": "iPhone 1st Generation",
+      "year": 2007,
+      "ram_mb": 128,
+      "battery_mah": 1400,
+      "battery_voltage": 3.7,
+      "battery_wh_calculated": 5.18,
+      "source": "https://www.ifixit.com/Device/iPhone_1st_Generation"
+    },
+    {
+      "model": "iPhone 15 standard",
+      "year": 2023,
+      "ram_gb": 6,
+      "battery_mah": 3349,
+      "battery_wh": null,
+      "apple_intelligence_supported": false,
+      "source": "https://www.ifixit.com/Device/iPhone_15"
+    },
+    {
+      "model": "iPhone 16 Pro",
+      "year": 2024,
+      "ram_gb": 8,
+      "battery_mah": 3582,
+      "battery_wh": 13.942,
+      "apple_intelligence_supported": true,
+      "source": "https://www.ifixit.com/Device/iPhone_16_Pro"
+    }
+  ],
+  "ratios": {
+    "RAM_15_vs_original": 48,
+    "RAM_16Pro_vs_original": 64,
+    "RAM_16Pro_vs_15": 1.3333333333333333,
+    "RAM_unit_assumption": "1GB = 1024MB for these memory capacities",
+    "battery_mah_16Pro_vs_original": 2.5585714285714287,
+    "not_runtime_or_consumption_ratio": true
+  },
+  "evidence_limits": [
+    "容量不是頻寬；mAh不是耗電或續航。",
+    "RAM成長發生於Apple Intelligence推出以前，不能把全部長期成長歸因生成式AI。",
+    "iPhone15在ChatGPT推出之後；不能稱2023手機早於所有生成式AI。",
+    "兩代電路板傳輸沒有可比原始數字，不填倍數、不用USB或5G冒充內部頻寬。",
+    "不能由手機RAM推定HBM訂單；手機用LPDDR，資料中心另有HBM/DDR供需。",
+    "不因iPhone11未支援Apple Intelligence就聲稱所有App或雲端AI不能用。",
+    "iPhone11是2019款，截至2026約七年，不是六年。",
+    "iPhone16Pro與標準15尺寸/產品定位不同；僅呈現已知配置演進，不是控制變因效能實驗。"
+  ],
+  "bandwidth": {
+    "a18_17_percent_status": "Not present in standard iPhone16 newsroom text; Apple-origin partner First Look states 17% but is labelled Not for customer use; omit in single teaching slide",
+    "a18_pro_17_percent": {
+      "verified": true,
+      "source": "https://www.apple.com/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/",
+      "not_comparable_to_original": true,
+      "comparison": "A18 Pro versus previous generation A17 Pro; independent one-generation claim, not original iPhone or iPhone15 standard comparison"
+    }
+  },
+  "suggested_story": "在Apple Intelligence之前，手機的工作記憶體早就從128MB增加到6GB。拍照、影片和更多App已經推動升級。AI又多加一類工作，需要容量、搬資料速度、供電與散熱配合。",
+  "sources": {
+    "original": "https://www.ifixit.com/Device/iPhone_1st_Generation",
+    "iphone15": "https://www.ifixit.com/Device/iPhone_15",
+    "iphone16": "https://www.ifixit.com/Device/iPhone_16",
+    "ram_teardown": "https://www.ifixit.com/Guide/iPhone+16+Chip+ID/177222",
+    "ios26": "https://support.apple.com/en-ca/123705",
+    "ai_support": "https://support.apple.com/zh-tw/121115",
+    "apple16": "https://www.apple.com/newsroom/2024/09/apple-introduces-iphone-16-and-iphone-16-plus/",
+    "apple16pro": "https://www.apple.com/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/",
+    "iphone16pro": "https://www.ifixit.com/Device/iPhone_16_Pro"
+  }
+}

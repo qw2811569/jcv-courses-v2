@@ -1,0 +1,26 @@
+{
+  "id": "3948745368206475401",
+  "machineType": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/zones/asia-east1-b/machineTypes/e2-standard-4",
+  "name": "jcv-staging",
+  "networkInterfaces": [
+    {
+      "accessConfigs": [
+        {
+          "kind": "compute#accessConfig",
+          "name": "external-nat",
+          "natIP": "35.206.219.205",
+          "networkTier": "STANDARD",
+          "type": "ONE_TO_ONE_NAT"
+        }
+      ],
+      "fingerprint": "6H6bXBI739Y=",
+      "kind": "compute#networkInterface",
+      "name": "nic0",
+      "network": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/global/networks/jcv-staging-net",
+      "networkIP": "10.43.0.2",
+      "stackType": "IPV4_ONLY",
+      "subnetwork": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/regions/asia-east1/subnetworks/jcv-staging-subnet"
+    }
+  ],
+  "status": "RUNNING"
+}

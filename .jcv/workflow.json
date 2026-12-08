@@ -1,0 +1,38 @@
+{
+  "id": "P4",
+  "root": "/home/chenkuichen/app/jcv-courses",
+  "repository": "qw2811569/jcv-courses",
+  "checks": [
+    [
+      "npm",
+      "test"
+    ],
+    [
+      "python3",
+      "-B",
+      "scripts/ci/p4-wake.test.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "scripts/ci/p4-prepare.test.py"
+    ],
+    [
+      "bash",
+      "-n",
+      "scripts/ci/p4-install.sh"
+    ],
+    [
+      "bash",
+      "-n",
+      "scripts/ci/p4-register.sh"
+    ],
+    [
+      "bash",
+      "-n",
+      "scripts/ci/p4-network.sh"
+    ]
+  ],
+  "perRepoLimit": 1,
+  "agentAvailability": "/home/chenkuichen/.config/jcv-workflow/availability.json"
+}

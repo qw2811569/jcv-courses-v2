@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "test": "traversal",
+      "pass": true
+    },
+    {
+      "test": "absolute",
+      "pass": true
+    },
+    {
+      "test": "root-file",
+      "pass": true
+    },
+    {
+      "test": "code-in-judgment",
+      "pass": true
+    },
+    {
+      "test": "symlink",
+      "pass": true
+    },
+    {
+      "test": "bad-sha",
+      "pass": true
+    },
+    {
+      "test": "gzip",
+      "pass": true
+    },
+    {
+      "test": "review-code",
+      "pass": true
+    },
+    {
+      "test": "outside-review",
+      "pass": true
+    },
+    {
+      "test": "valid-review",
+      "pass": true
+    },
+    {
+      "test": "valid-data",
+      "pass": true
+    },
+    {
+      "test": "new-data-file-and-manifest",
+      "pass": true
+    },
+    {
+      "test": "candidate-bound-to-program-manifest",
+      "pass": true
+    },
+    {
+      "test": "unapproved-program-sha",
+      "pass": true
+    },
+    {
+      "test": "legacy-selector-new-id-denied",
+      "pass": true
+    },
+    {
+      "test": "extended-runtime-new-id-supported",
+      "pass": true
+    },
+    {
+      "test": "unmanifested-extra-file",
+      "pass": true
+    }
+  ]
+}
+{"status": "PASS", "forcedCommandRejected": 7}
+{"status": "PASS", "safeRootReads": ["regular", "symlink", "bounded", "directory", "fifo"]}
+{"status": "PASS", "programPointers": ["legacy-absolute", "canonical-relative", "reject-outside-or-nested"]}
+{"status": "PASS", "runtimeReads": ["regular", "symlink-denied", "fifo-denied", "directory-denied", "exact-limit-accepted", "oversize-denied"]}
+{"status": "PASS", "runtimeAdapterTimeout": "real child killed at ten seconds", "nativeUidIsolation": "pending: runuser substituted"}
+{"status": "PASS", "rebuildRuntimeBoundary": "runtime_json"}

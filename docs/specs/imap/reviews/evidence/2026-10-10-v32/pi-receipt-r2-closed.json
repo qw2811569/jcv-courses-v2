@@ -1,0 +1,58 @@
+{
+  "status": "delivered",
+  "sourceReceipt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-r2-pi-f04-f05/20261009T201108Z-64686b/receipt.json",
+  "sourceReceiptSha256": "a3b07832109b3e8cad5d0ceeeb6a0a80405fc14b246d7c739446b026aa2ec384",
+  "sourceFiles": [
+    {
+      "path": "scripts/imap/e2e/workers.mjs",
+      "sourceSha256": "2b47c2e524e680c943cd87a3e4e3479d8c8eb501de40d19dc8b2464a47d5e8d9"
+    },
+    {
+      "path": "scripts/imap/e2e/workers.test.mjs",
+      "sourceSha256": "c6e896d853649ccb0e47aee649d3723f2bcc3cce4c05ea5dec421f515b5b2d50"
+    },
+    {
+      "path": "scripts/imap/e2e/capture.mjs",
+      "sourceSha256": "be3028c79d2a5b0494d78c58a7909e5f1d1eba73ef40f760d1a3a366c3d9c3b6"
+    },
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sourceSha256": "308369532fd49db695a90c66504b352627c67cf09f0e63913e6cc1025d4853c5"
+    },
+    {
+      "path": "scripts/imap/e2e/checks.mjs",
+      "sourceSha256": "63e67c73e894e8346101d90f365890e2f911bad6bcb541c4450ef76c4c902357"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-pass.md",
+      "sourceSha256": "ab2e5535ffe4e8f8366cf93a9444a4ac40a80ba867a8c56ec8ea9eeaba1e05cd"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v31-fixlist-r1.md",
+      "sourceSha256": "53a09a2157aa96bff03391640c7673121450d7bc92e71ef99af4d6de8718bedc"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/capture-diagnostic.json",
+      "sourceSha256": "13f0d2cee3f25d4d23c4c27bd6c3614618e8a1a47f93c67de1c2195c4b7b4529"
+    },
+    {
+      "path": ".tmp/imap-v32-workers-tool-final.log",
+      "sourceSha256": "e5449721ae74dc0a418714c0321a78e5c34c676c2b3bba1674f2d9d8bbf09a16"
+    }
+  ],
+  "output": {
+    "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-closed.md",
+    "required": true,
+    "sourceSha256": null,
+    "declaredBaseSha256": null,
+    "outputSha256": "d132b4407fcb082682f1a8e55af1b629e4aaea922b2d6add1f78ffba15dcee64",
+    "bytes": 9550,
+    "writtenByTool": true,
+    "changed": true
+  },
+  "outputVerified": true,
+  "modelScope": "Pi uses openai-codex/gpt-6.1-sol; same model as Codex, not independent cross-model signature",
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ]
+}

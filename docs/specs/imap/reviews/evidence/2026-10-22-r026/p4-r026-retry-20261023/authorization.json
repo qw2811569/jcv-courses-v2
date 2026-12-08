@@ -1,0 +1,17 @@
+{
+  "task": "p4-r026-retry-20261023",
+  "mode": "AUTHORIZED_READ_ONLY_SCHEDULED_OBSERVATION",
+  "windowStartLabel": "2026-10-23(Fri) 20:15:00 +0800",
+  "maximumWindowMinutes": 40,
+  "previousCheck": "p4-r026-full-20261023",
+  "previousResult": "FULL_NOT_ACCEPTED_FINMIND_RESPONSE_INVALID_COUNTER40_VERIFIED",
+  "observedOriginalScheduleLabel": "2026-10-23(Fri) 20:00:00 +0800",
+  "precedence": "R026 continuation2 observation + R027 continuation4 cap40 supersedes historical exact9ddea217/daily20",
+  "noNewFull": true,
+  "rollbackOnlyIfProvenProgramOrMigrationDefect": true,
+  "r027RollbackTarget": "9ddea217; retain30min; remove only R027 approval addition",
+  "r026RollbackTarget": "b33 with original R026 drop-in/approval restoration and original locks/drain",
+  "noRollbackForQuotaDataOrNetworkOnly": true,
+  "noReauthentication": true,
+  "briefSha256": "cd879a8e24ff29621e360330a8a850a35bb7d068d09eec445e2ebf73021f82fd"
+}

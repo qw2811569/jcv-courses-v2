@@ -1,0 +1,115 @@
+{
+  "purpose": "report items 6/7/8 source-and-claim patch draft; canonical files are not modified",
+  "evidence_scope": "existing frozen repository evidence only; no new market research",
+  "canonical_compatible_note": "claim and source can replace the same fields in factor-status-data.json. source_labels is the proposed reader-facing mapping for a renderer that must show issuer and claim scope instead of generic 原文1 labels.",
+  "fixes": [
+    {
+      "direction_id": "5",
+      "direction": "CCL",
+      "factor": "漲",
+      "status": "事件／產品已確認",
+      "claim": "聯茂8月公司申報稱營收受惠於漲價效應與AI相關需求成長；已確認的是公司層級漲價效應，品項、同品調價幅度及能否蓋過投入成本仍待拆。",
+      "source": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-sources/frozen-stock-row.json",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.md",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/price-note-leads.json"
+      ],
+      "source_labels": [
+        {
+          "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-sources/frozen-stock-row.json",
+          "label": "聯茂8月公司申報原句",
+          "issuer": "聯茂（TWSE月營收申報封存列）",
+          "claim_scope": "只支持公司申報的『漲價效應＋AI需求成長』，不支持特定低階品項或調價幅度",
+          "reader_href": "#map-pcb-ccl"
+        },
+        {
+          "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.md",
+          "label": "聯茂漲價與成本邊界",
+          "issuer": "課後研究摘要（引用公司申報）",
+          "claim_scope": "支持漲價已發生及仍須拆成本轉嫁",
+          "reader_href": "#map-pcb-ccl"
+        },
+        {
+          "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/price-note-leads.json",
+          "label": "全市場月營收文字線索收據",
+          "issuer": "TWSE月營收申報衍生資料",
+          "claim_scope": "保留聯茂申報原句與人工判讀；不是品項價格原件",
+          "reader_href": "#map-pcb-ccl"
+        }
+      ]
+    },
+    {
+      "direction_id": "6",
+      "direction": "光通訊／矽光子",
+      "factor": "缺",
+      "status": "反作用",
+      "claim": "光聖公司受訪表示年底訂單大致在手，但實際可出貨量仍受光纖原料分配制約；這是投入端限制，會卡交貨，不能算成光聖的缺貨利多。",
+      "source": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.md",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-evidence.json",
+        "https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001"
+      ],
+      "source_labels": [
+        {
+          "source": "https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001",
+          "label": "光聖：光纖原料限制出貨",
+          "issuer": "光聖公司說法的時報媒體紀錄",
+          "claim_scope": "支持年底訂單大致在手、可出貨量受光纖原料分配制約；不是訂單合約原件"
+        },
+        {
+          "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.md",
+          "label": "光聖共同窗口研究摘要",
+          "issuer": "課後研究摘要",
+          "claim_scope": "記錄採訪的證據層級與投入端缺料的負向機制",
+          "reader_href": "#map-optical"
+        }
+      ]
+    },
+    {
+      "direction_id": "8",
+      "direction": "BBU備援電源",
+      "factor": "轉",
+      "status": "公司展望或外部轉述",
+      "claim": "順達官方簡報只確認H2整體營收預期較H1雙位數成長、Non-IT全年占比可能超過50%；Q4新增一家CSP與8kW／12kW機種來自工商時報採訪轉述。AES已有BBU需求與出貨，但新增客戶主要窗口在2027，不能當成2026Q4新客戶已落袋。",
+      "source": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-source-receipts.json",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-research.md",
+        "https://mopsov.twse.com.tw/nas/STR/321120260729M001.pdf",
+        "https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=494bc9f8dae84a5eae8c70ccfcc8b572",
+        "https://gfe-desktop.cnyes.com/news/id/6597559"
+      ],
+      "source_labels": [
+        {
+          "source": "https://mopsov.twse.com.tw/nas/STR/321120260729M001.pdf",
+          "label": "順達官方Q2法說",
+          "issuer": "順達 3211",
+          "evidence_tier": "公司原件",
+          "claim_scope": "只支持H2營收雙位數成長展望與Non-IT全年占比可能超過50%；不支持Q4新增CSP或8kW／12kW細節"
+        },
+        {
+          "source": "https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=494bc9f8dae84a5eae8c70ccfcc8b572",
+          "label": "順達Q4新CSP與高功率機種",
+          "issuer": "工商時報採訪，IEK收錄",
+          "evidence_tier": "媒體轉述公司說法",
+          "claim_scope": "支持順達Q4新增一家CSP、H2出貨8kW／12kW機種；不能移作AES新客戶證據"
+        },
+        {
+          "source": "https://gfe-desktop.cnyes.com/news/id/6597559",
+          "label": "AES BBU需求與8月營收",
+          "issuer": "AES-KY 6781（鉅亨報導）",
+          "evidence_tier": "外部報導／法人轉述",
+          "claim_scope": "只支持AES的BBU需求與營運線索；不支持順達Q4新增CSP"
+        }
+      ],
+      "known_frozen_source_correction": {
+        "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+        "problem": "該封存檔把AES的news/id/6597559標成順達Q4新增CSP來源；不可沿用此對應。順達Q4細節的現有封存來源是工商／IEK URL，順達官方PDF只支持H2與Non-IT展望。"
+      }
+    }
+  ],
+  "report_item_9_review": {
+    "conclusion": "withdrawn",
+    "reason": "all-sector-decisions在canonical逐格狀態表後仍包含五維研究支持度矩陣，每維0至2分及部分總分；導航與podcast的『20方向評分』可合法指向整個extension。它不是宣稱canonical status本身有分數。final-factor-crosscheck.md已刪除原第9項。"
+  }
+}

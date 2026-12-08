@@ -1,0 +1,165 @@
+{
+  "schema": "imap.o1-v31-production/v1",
+  "result": "PASS_NEW_VERSION_RETAINED_ONLINE",
+  "dateLabel": "2026-10-10(Sat)",
+  "authorization": "本人看過 v3.1 預覽後「ok 部署」；本次 [部署][O1][P4] 工單",
+  "candidateCommit": "2a9c0c8297b1bf55c3016a442db64918d0e31718",
+  "bundleSha256": "771b2c47960f24f4656f22bea363fb8a5223b1dc61007313b986c0e4fe2f183f",
+  "manifestSha256": "fe8a2684448f190e291e4e2e11acbd6397b5ef835842e99f864bd4b313d30be5",
+  "claudeReviewSha256": "ca1f769344780d17d0ffcf16d2208012aa8e5c9cc9e6460eab0cd8fe981dafc5",
+  "windowBeforeReleaseId": "20261009-2240-c3ff3c51",
+  "deployedReleaseId": "20261010-0121-eb03ff8f",
+  "finalReleaseId": "20261010-0123-d9c3a520",
+  "packetSha256": "07498e50eedddebf31af1a8b553e461ec5892c913d2afb75e4c9d22903069463",
+  "marketTradeDateLabel": "2026-10-08(Thu)",
+  "packetComparison": {
+    "pass": true,
+    "allowedChangedPaths": [
+      "releaseId",
+      "baselineRef.releaseId"
+    ],
+    "actualChangedPaths": [
+      "baselineRef.releaseId",
+      "releaseId"
+    ]
+  },
+  "nginx": {
+    "sha256": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e",
+    "unchanged": true,
+    "authenticatedHttpBrowser": "NOT_RUN_OWNER_NATIVE_ACCEPTANCE"
+  },
+  "timer": {
+    "sha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+    "unchanged": true,
+    "calendarCount": 8,
+    "enabled": true,
+    "active": true,
+    "temporarilyStopped": false,
+    "nextTrigger": "2026-10-10(Sat) 10:00 Asia/Taipei",
+    "nextEarly": "2026-10-12(Mon) 15:10 Asia/Taipei",
+    "trialEnd": "2026-10-15(Thu)"
+  },
+  "finmind": {
+    "successfulRuns": [
+      {
+        "releaseId": "20261010-0121-eb03ff8f",
+        "actualCalls": 0,
+        "cacheHits": 23,
+        "quota": null
+      },
+      {
+        "releaseId": "20261010-0123-d9c3a520",
+        "actualCalls": 0,
+        "cacheHits": 23,
+        "quota": null
+      }
+    ],
+    "totalActualCalls": 0
+  },
+  "nativeAcceptance": "PASS",
+  "nativeLoopbackBrowser": {
+    "status": "PASS",
+    "releaseId": "20261010-0123-d9c3a520",
+    "externalRequests": 0,
+    "pageErrors": [],
+    "viewports": [
+      {
+        "width": 1280,
+        "overflow": false,
+        "fontLoaded": true,
+        "chartIds": true
+      },
+      {
+        "width": 390,
+        "overflow": false,
+        "fontLoaded": true,
+        "chartIds": true
+      },
+      {
+        "width": 375,
+        "overflow": false,
+        "fontLoaded": true,
+        "chartIds": true
+      }
+    ],
+    "evidenceScope": "native current bytes served on production loopback; not authenticated nginx browser"
+  },
+  "rootOwnedAdaptersServiceWatchdogHashesUnchanged": true,
+  "adjacentServices": {
+    "imap": 401,
+    "imapCurrent": 401,
+    "font": 401,
+    "fontLicense": 401,
+    "course": 200,
+    "bridge": 200,
+    "p1": 200,
+    "podcast": 401
+  },
+  "backupRoot": "/opt/jcv-imap/backups/v31-window-20261010T011959",
+  "dfRoot": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root        49G   32G   17G  66% /",
+  "scopeVerification": {
+    "candidateEntriesChecked": 25,
+    "byteIdenticalEntries": 24,
+    "onlyMetadataAppend": "owner-rulings.jsonl appends IMAP-R013; original R001-R012 bytes preserved; judgment/rubric/engine/schema unchanged",
+    "nativeCounterNote": "allowlist-added.json researchSchemaEngineEntriesEqual names checked entries; 24 byte-identical plus one verified metadata append"
+  },
+  "sharedContext": {
+    "revision": 5,
+    "check": "PASS",
+    "stateSha256": "f8f49f4d509d433f1be0aa1f091326a135e75c576deff9324b0154fe6972df39",
+    "environmentFactsChanged": false,
+    "refresh": "not applicable: no common VM/project/account/repo/acceptance facts changed"
+  },
+  "privilegedAccess": {
+    "singleRootSshWindowClosed": true,
+    "bootstrapRevoked": true,
+    "localGeneratedKeysDeleted": true,
+    "dedicatedDeployReaderKeysPreserved": true,
+    "noTemporaryBasicAuthCreated": true,
+    "noEnvironmentSecretFilesRead": true
+  },
+  "webhooksBeforePush": 0,
+  "prCreated": false,
+  "memoryUsed": false,
+  "unfinished": [
+    "2026-10-12(Mon) 首次真早版與同日 full earlyConfirmed/earlyMismatch",
+    "官方首次上架時間量測與外部通知送達"
+  ],
+  "rollbackDrill": [
+    {
+      "action": "rollback-to-previous",
+      "target": "20261009-2240-c3ff3c51",
+      "elapsedSeconds": 2.145
+    },
+    {
+      "action": "rollback-back-to-v31",
+      "target": "20261010-0121-eb03ff8f",
+      "elapsedSeconds": 2.0
+    }
+  ],
+  "evidenceFiles": {
+    "allowlist-added.json": "025e3a42e3f468e7b91915a5cf05ff2508db82394730c2d9c887d0f7946959c0",
+    "before-packet.json": "898f71cca7ea790dfba944c1860fc4513330075003de41719479f8c3dff84894",
+    "before-remote-status.json": "54a146b291005560648c5d53df06dff9ccb7cc7c5ea307d2de622698b935a42f",
+    "before.json": "65ddc11ad6ee81544a8e9be0e527cacdbc87a4fa800a9fc9ce2ff8d0ad353ec4",
+    "bootstrap-login-denial.json": "8c545636e65690e72ead08e92027b0e31121617993e70ed30fd3596331b1c4e0",
+    "bootstrap-native-revocation.json": "b55b90930db9f268e48469171facec7e8a9eca09158a878e47d74a3493917877",
+    "bootstrap-project-revocation.json": "f38f10073f7b91aa5babe1499ab6249066741b0a93bc07e6f4d14fdfdbf09ed2",
+    "browser-native-loopback.json": "c8bf08cee46c7e1fbde9eeecbf1c3255854ef93b1c41dedbdaee1f92a2643919",
+    "claude-review-effective.md": "ca1f769344780d17d0ffcf16d2208012aa8e5c9cc9e6460eab0cd8fe981dafc5",
+    "deploy.json": "b2d17f8a94231caea9159add7489ebf5747da15dcd5c9cda2163bf4dc053664e",
+    "final-remote-status.json": "9119758b11568a365a477838b2319c7c9dd668c911f47058872ae8e70b75dd58",
+    "native-deployed.json": "a202ea6f5384b8cd065059f238dda87766c4597ced32a6ddaf0e839afbe2a983",
+    "native-final.json": "5e3d2e2af63974e7583332da81e21b5fcaf2e3fbb414ec008243d69804262647",
+    "push-preflight.json": "fc0f7f70b815edf379072f7df26fa5f4a882b293b6fca7f6fefc26b3f6c56f5e",
+    "reader-latest.json": "60648d551a2a762e7f70a98197277ba1631e5ea27bd49ca49e3c739fcb0e5f86",
+    "reader-packet.json": "07498e50eedddebf31af1a8b553e461ec5892c913d2afb75e4c9d22903069463",
+    "reader-release.json": "3326ffc6f48ed9769564d9c51a7a1d1a236f93823457f73059ce3dfb03fe2724",
+    "reader-status.json": "3fb909e61b0490c1e69b4647434dfbf5b943e52f027e53cc92fd9b7d8cd9b50a",
+    "report.md": "bf02c2b282eed16000a79fe4a66e00d7f3e30c35d4f5e66a2c296a5fd587f4a4",
+    "rollback-back-to-v31.json": "32e72fada545c2eb7ad9c6b3a4d048233b7aa04cb36529c3fff58ae4d1e2ada8",
+    "rollback-timing.json": "0151b666d5cdebf138571dce4c0866ed582c188ced8e945078844434a8558f93",
+    "rollback-to-previous.json": "393930d41ddd3bb2a58fa8f8fc11342e0670c8bc275994291f844e60cdb35d12",
+    "vm-metadata.json": "daa31398ddd3072f95d296fd81b6efab732869002d6e1670dd4435f249f2abe5"
+  }
+}

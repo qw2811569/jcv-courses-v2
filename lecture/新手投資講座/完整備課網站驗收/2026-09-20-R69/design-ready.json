@@ -1,0 +1,117 @@
+{
+ "round": "R69",
+ "at": "2026-09-19T18:53:38.095168+00:00",
+ "model": "claude-opus-5",
+ "ownership": {
+  "master_released": true,
+  "statement": "我已停止寫入 課堂主稿.json。master 所有權交回 root，不需要等我。此後我只做 review，不再編輯主稿。",
+  "files_i_wrote": [
+   "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+   "docs/self-media/lecture/新手投資講座/deck-editorial-r69.mjs"
+  ],
+  "files_i_did_not_touch": [
+   "freeze 相關檔",
+   "pipeline/ 任何檔",
+   "分享教材/ 產物",
+   "手機照片與 assets/"
+  ],
+  "no_commit": true,
+  "no_push": true
+ },
+ "master": {
+  "path": "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+  "sha256": "d11fb28e97cc445c88780a3ed0e7efcafa8960a7825cb6de3e78da94854a259e",
+  "total_slides": 51,
+  "slides_added": 0,
+  "note": "只改 sections[].slide 的 html，頁數不變，其他 field 未動"
+ },
+ "css_module": {
+  "path": "docs/self-media/lecture/新手投資講座/deck-editorial-r69.mjs",
+  "sha256": "a222384e21b421a1dce0a522b725c87c660133d678bb7643e4bd79cb7c725078",
+  "export": "EDITORIAL_R69_CSS",
+  "also_exports": "R69_CLASSES（類名清單，供 gate 使用）",
+  "wiring_todo": "由 root 在 build-course-materials.mjs import 並接到 CSS 串接處，與 DECK_CSS / SELECTION_CSS 同層",
+  "scoping": "93 個選擇器全部前綴 body.deck 或 body:not(.deck) .reading-diagram；已驗未 scope 數 = 0"
+ },
+ "slides_converted": {
+  "count": 30,
+  "pages": [
+   "ai[0]",
+   "ai[1]",
+   "ai[3]",
+   "sectors[0]",
+   "sectors[1]",
+   "sectors[4]",
+   "sectors[5]",
+   "sectors[6]",
+   "sectors[7]",
+   "sectors[8]",
+   "sectors[9]",
+   "sectors[10]",
+   "sectors[11]",
+   "sectors[12]",
+   "sectors[13]",
+   "chips[0]",
+   "chips[1]",
+   "chips[2]",
+   "chips[3]",
+   "chips[4]",
+   "val-start[0]",
+   "val-start[1]",
+   "val-pe[0]",
+   "val-pe[7]",
+   "val-pb[0]",
+   "val-pb[1]",
+   "val-ps[0]",
+   "val-ps[1]",
+   "val-practice[0]",
+   "val-practice[1]"
+  ]
+ },
+ "excluded_by_owner_instruction": {
+  "pages": [
+   "ai[0]",
+   "val-pb[0]"
+  ],
+  "status": "⚠ 我在收到指示之前已經改過這兩頁。原生 agent 的版本 apply 上去會覆蓋我的，這是預期行為。我從現在起不再碰它們。",
+  "action_for_root": "以原生 agent 的版本為準，直接覆蓋"
+ },
+ "design_contract": {
+  "principle": "關鍵字長在節點上：每列左 sc-key＝這一步是什麼，右 sc-val＝憑什麼。數字不得離開它的節點。",
+  "brick_budget": "每頁磚紅最多 1–2 個節點（.out 結論／.watch 反作用），其餘墨色描邊",
+  "funnel_widths": "--w 是資料，由主稿寫；CSS 只把它畫成列底比例尺，不得自訂寬度"
+ },
+ "verification": {
+  "method": "Playwright 1280x720 逐頁實際渲染並截圖用眼睛看，非僅斷言",
+  "harness": ".tmp/course-r69-design-preview.mjs",
+  "pages_measured": 29,
+  "overflowY_nonzero": 0,
+  "min_font_px": 15.36,
+  "two_column_pages_asserted_side_by_side": 13,
+  "caveat": "harness 以 SVG 佔位圖代替真插畫；實際插畫為 1100x733，root 接線後請再看一次有插圖的 13 頁"
+ },
+ "defects_found_only_by_looking": [
+  "scope() 只把前綴加到逗號清單第一個選擇器，第二個裸選擇器特異性輸給 lay-note，漏斗頁只用一半寬",
+  "漏斗用列寬編碼數量但 min-width 把三列撐成同寬，收斂是假的；改成列滿版＋列底比例尺",
+  ".slide-body:has(.story-chain){display:flex} 蓋掉 lay-spec 雙欄 grid，圖被擠到文字下面",
+  "有插圖 6 頁溢出 13–133px；壓字級是錯的方向，正解是圖已講掉一步所以鏈要更短",
+  "第一版預覽用單欄渲染有插圖的頁，等於驗一個不存在的版式；harness 又少了 base 的 .slide-body{display:grid}"
+ ],
+ "open_items_for_root": [
+  "投影頁『這一段的資料來源』移除是你在 builder 做的；我的 slide html 沒有自帶來源區塊，但每頁保留一行 .note 或 sc-foot 的口徑說明，那不是來源清單，請確認要不要一併處理",
+  "val-pe[1..6] 仍含 story-keys，但那六頁本來就有 quarter-sum／profit-walk／price-ruler 真圖表，我刻意沒動"
+ ],
+ "research_agents": {
+  "count": 2,
+  "model": "claude-sonnet (sonnet)",
+  "lane": "native Agent tool, background",
+  "outputs": [
+   ".tmp/course-r69-research/q4-named-events.md",
+   ".tmp/course-r69-research/thin-directions.md"
+  ],
+  "status": {
+   "q4-named-events": "delivered",
+   "thin-directions": "running"
+  }
+ }
+}

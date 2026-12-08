@@ -1,0 +1,160 @@
+{
+ "round": "R78",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "R78 凍結私人教材發布到既有同一個 Artifact。只涵蓋發布與原文回讀；未改 source、未重建、未改 master。",
+ "pre_publish_gate": {
+  "requirement": "brief 要求『先看 brief 的實際課堂截圖，無 blocker 才發』",
+  "screenshots_viewed": [
+   "docs/self-media/lecture/新手投資講座/.tmp/course-image-review/classroom-human-1280.png（第 5／55 頁）",
+   "docs/self-media/lecture/新手投資講座/.tmp/course-image-review/classroom-memory-1280.png（第 7／55 頁）",
+   "docs/self-media/lecture/新手投資講座/.tmp/course-image-review/classroom-cooling-1280.png（第 16／55 頁）"
+  ],
+  "path_note": "brief 寫的相對路徑指到 repo 根的 .tmp/，實際在 docs/self-media/lecture/新手投資講座/.tmp/ 底下；已找到並實看。",
+  "verdict": "NO BLOCKER",
+  "what_i_checked": [
+   "三張圖都正確渲染、無裁切、無缺圖",
+   "memory 頁可見『共同中介層』標籤 → 確認 build 用的是 r78 不是 r76",
+   "cooling 頁紅色流向箭頭可見，且與 caption『圖上紅色箭頭是液體的流動方向』相符",
+   "human 頁螢幕紅框可見、輸送帶產品乾淨（我跨三輪要求的分離已生效）",
+   "左欄『智邦 800G 交換器』用語正確"
+  ],
+  "non_blocking_observations": [
+   "三頁的圖都放在右欄約 455×250 px（1280×720 版面），圖內副標籤約 6px 高，投影遠距可能吃力；但 caption 已用可讀字級複述內容，教學資訊沒有遺失。此為 deck 既有版面特性，非 R78 引入。",
+   "三頁下方約三分之二為留白，圖其實還有放大空間。同上，屬版面既有特性。",
+   "human 頁 caption 寫『紅圈是教學標記』，而 r78 螢幕上實際是紅色**矩形框**；用詞不精確但不造成誤解，且新版把標註移到螢幕後，這句反而比 r76 時更貼近畫面。建議下輪順手改成『螢幕上的紅框』。"
+  ]
+ },
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 84",
+  "version_id": "1789859992-d947",
+  "prev_version_label": "Version 83",
+  "prev_version_id": "1789858011-c9b8",
+  "prev_matches_brief": "brief 宣稱『目前 Version83』；發布前回讀確認現行為 1789858011-c9b8，且 sha b66f… 之前的值 0aeb8ae3… 與 R77 收據記錄的回讀值相同 → 期間未被他處覆蓋",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定",
+  "publish_call": "Artifact action=publish 帶 url（不帶 favicon/title），file_path 指向 R78/native/frozen-source.html",
+  "version_id_provenance": "1789859992-d947 取自帶 path 的回讀結果所回報的版本；未用第二條獨立管道交叉驗證"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R78/native/frozen-source.html",
+  "bytes": 2495637,
+  "sha256": "2e05f76477f709a2579bd2440f21726628e9dfced4ecf8133de2c9f44213bcb4",
+  "brief_declared": {
+   "bytes": 2495637,
+   "sha256": "2e05f76477f709a2579bd2440f21726628e9dfced4ecf8133de2c9f44213bcb4"
+  },
+  "matches_brief": true,
+  "freeze_json": "native/freeze.json（同一組 bytes/sha）",
+  "rebuild_policy": "**直接用凍結檔發布，未從主稿重建、未改內容**（brief 明令）",
+  "unchanged_across_publish": "發布前後各重算一次，bytes 與 sha 相同",
+  "size_note": "R77 3,472,271 → R78 2,495,637 bytes（−976,634，−28.1%）；六張新圖的檔案較小"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "read with path=index.html + out_dir（獨立本機檔）",
+   "executed": true,
+   "bytes": 2496007,
+   "sha256": "b66f30804635ddd125d1faf2b84884af2e9ee39760f9a57af10baa28c6528cc9",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "raw_full_copy": true,
+   "served_version": "1789859992-d947",
+   "served_version_matches_published": true
+  }
+ ],
+ "pre_publish_readback": [
+  {
+   "lane": "pre-publish",
+   "mode": "發布前回讀，存於 native/pre-publish/index.html",
+   "bytes": 3472641,
+   "sha256": "0aeb8ae3cdfaf1bdb271e1cc4c0e915859ddf147204dc042c30fe63cf7fa8c77",
+   "version": "1789858011-c9b8",
+   "purpose": "確認覆蓋的是預期的 R77 版本（Version 83）"
+  }
+ ],
+ "byte_verification": {
+  "method": "**在回讀檔中搜尋凍結來源的完整 bytes 取得實際偏移，再由偏移反推 wrapper 長度。**未預設 355/15。",
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "delta_bytes": 370,
+  "core_bytes": 2495637,
+  "core_sha256": "2e05f76477f709a2579bd2440f21726628e9dfced4ecf8133de2c9f44213bcb4",
+  "core_equals_source_bytewise": true,
+  "verdict": "PASS",
+  "second_independent_check": {
+   "tool": "verify-native.py（R72–R77 同一支，用固定偏移）",
+   "verdict": "PASS"
+  },
+  "artifacts": [
+   "byte-verification.json"
+  ]
+ },
+ "embedded_image_audit": {
+  "note": "自線上回讀檔抽出 data:image、逐一 SHA-256 比對本機 display 資產",
+  "embedded_count": 24,
+  "unique_count": 23,
+  "r78_industry_images": [
+   "cooling-r78.jpg",
+   "human-ai-r78.jpg",
+   "materials-r78.jpg",
+   "memory-r78.jpg",
+   "power-r78.jpg",
+   "server-r78.jpg"
+  ],
+  "r78_count": 6,
+  "r76_retained": [
+   "network-r76.jpg"
+  ],
+  "stale_older_industry_images": [],
+  "unmatched_in_display_dir": 2,
+  "unmatched_resolved": "R76 已查明為 assets/industry-ink/ 根目錄的 iphone-original-apple.jpg 與 iphone15.jpg"
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "直接對 readback.html（＝線上那份）計算",
+  "html_text_layer": {
+   "共同中介層": 1,
+   "BBU 電池模組": 1,
+   "紅色箭頭是液體的流動方向": 1,
+   "結構示意": 3,
+   "800G 交換器": 1,
+   "光交換器": 0,
+   "紅圈是教學標記": 1
+  },
+  "image_internal_text_expected_zero": {
+   "AI 影像辨識": 0,
+   "覆銅板 CCL": 0,
+   "玻纖織布結構": 0,
+   "泵浦｜推動液流": 0,
+   "伺服器｜執行運算": 0,
+   "why": "這些是**圖檔內的文字**，不在 HTML 文字層，計數 0 是預期值不是缺陷（與 R76『形成線路』同理）"
+  }
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "未在 viewer 開啟頁面、未點擊、未翻頁、未在行動寬度檢視。",
+  "what_is_verified": "回讀 bytes 與凍結來源逐 byte 相同；內嵌影像 SHA 與本機資產相符；**另有三張 1280×720 課堂截圖實看**（見 pre_publish_gate），但那是 build 產物不是 viewer。"
+ },
+ "known_limits": [
+  "未用 viewer 目視開頁，互動與渲染標 UNVERIFIED。",
+  "課堂截圖只看了 3 頁（5／7／16），**其餘 52 頁未看**；surface-audit 指出 server 被重用 4 處、memory 3 處，同一張圖在不同版式下不會自動相同。",
+  "版本號取自帶 path 的回讀結果，未用第二條獨立管道交叉驗證。",
+  "未 build、未重建；凍結檔由整合者產出，我只核對 bytes/sha 與 brief 宣稱相符後原樣上傳。",
+  "VM 部署與其回讀不在本收據內。"
+ ],
+ "not_touched": [
+  "native/frozen-source.html（未改）",
+  "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+  "docs/self-media/stock-reports/.../pipeline/（評分輸入與 rubric）",
+  "assets/industry-ink/*（任何圖檔）"
+ ],
+ "verified_at": "2026-09-19T23:20:34.126043+00:00"
+}

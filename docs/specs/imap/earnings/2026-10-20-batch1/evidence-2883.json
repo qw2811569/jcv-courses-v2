@@ -1,0 +1,138 @@
+{
+  "privacy": "private，禁止公開；本索引與原件須供Claude逐欄閱讀並在審查檔綁hash",
+  "quarter": "2026Q3",
+  "method": "manual",
+  "author": "codex",
+  "requiredRole": "claude",
+  "sourceCutoff": "2026-10-19(Mon) 本批各URL實際capture時刻；非全天收盤後或23:59完整掃描",
+  "adoptedAt": null,
+  "reviewStatus": "待核閱",
+  "serviceAdopted": false,
+  "baseBundleSha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+  "rubricSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+  "candidateSha256": "d29e7b3b7e9560506518d0878b37a4c63e8a2537c8842d6be7795f7b200930a2",
+  "financialFactor": "整個財因子object不變；仍為2026Q1→Q2；R020候選工程不在本批啟用",
+  "validity": "所有validUntil逐值不變；不縮短、不展延，不以取得新檔全面續期",
+  "formalQ3ReviewedFilingDate": "未知；不能以公司自結／法說／財報摘要發布等同完整核閱季報申報",
+  "companyCode": "2883",
+  "companyName": "凱基金",
+  "directionId": 16,
+  "direction": "金融",
+  "firstOfficialAnnouncement": "2026-10-14(Wed)18:10:39 +0800（可驗本件公告；更早官方發布時刻未知）",
+  "originalScope": "9月單月及1至9月累計合併自結損益；總損益／歸母／非控制權益分開，非完整Q3核閱報告",
+  "sources": [
+    {
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=181039&SPOKE_DATE=20261014&COMPANY_ID=2883",
+      "capturedAt": "2026-10-19(Mon) 09:04:53 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=181039&SPOKE_DATE=20261014&COMPANY_ID=2883",
+      "contentType": "text/html; charset=UTF-8",
+      "file": "raw/2883-mops.html",
+      "bytes": 6003,
+      "sha256": "c8860380934c93c494c8c439dbcfb085a65edc2ac97964b3bf82a71975f5a651",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/2883-mops.html",
+      "role": "official-original",
+      "scope": "月度自結合併盈餘含前9月累計"
+    },
+    {
+      "url": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=2883",
+      "capturedAt": "2026-10-19(Mon) 09:03:46 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=2883",
+      "contentType": "application/json;charset=UTF-8",
+      "file": "raw/2883-events.json",
+      "bytes": 9188,
+      "sha256": "df30c5670844e583eafeab4b1904a0e99e173acd9c615800307471163f5141de",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/2883-events.json",
+      "role": "official-discovery",
+      "scope": "最新事件及財務文件上架"
+    },
+    {
+      "url": "https://tw.stock.yahoo.com/news/%E5%89%B5%E6%96%B0%E9%AB%98-%E5%87%B1%E5%9F%BA%E9%87%91%E5%89%8D9%E6%9C%88%E8%B3%BA389%E5%84%84-eps-2-26%E5%85%83-110935116.html",
+      "capturedAt": "2026-10-19(Mon) 09:05:39 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://tw.stock.yahoo.com/news/%E5%89%B5%E6%96%B0%E9%AB%98-%E5%87%B1%E5%9F%BA%E9%87%91%E5%89%8D9%E6%9C%88%E8%B3%BA389%E5%84%84-eps-2-26%E5%85%83-110935116.html",
+      "contentType": "text/html; charset=utf-8",
+      "file": "raw/2883-news.html",
+      "bytes": 470479,
+      "sha256": "2ce7b132ca883f4afae13c81b96209f0bb74bcfbb433ac335fab9d204e0997d1",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/2883-news.html",
+      "role": "same-day-news",
+      "scope": "2026-10-14(Wed)NOWNEWS記者顏真真，19:09台灣時間；Yahoo時區顯示不當首次公告時間"
+    }
+  ],
+  "checkedFacts": [
+    {
+      "metric": "累計歸母自結淨利／EPS",
+      "value": [
+        "389.31",
+        "2.26"
+      ],
+      "unit": [
+        "新台幣億元",
+        "NTD/share"
+      ],
+      "period": "2026Q1–Q3",
+      "crosscheck": [
+        "2883-mops.html",
+        "2883-news.html"
+      ],
+      "scope": "不混389.40億元總損益，也不把FVOCI處分合計當EPS分子"
+    }
+  ],
+  "modelBranch": "PB peer-same-day；本公司及2882國泰金BVPS仍同為2026-06-30(Tue)",
+  "missing": [
+    "本公司Q3 BVPS",
+    "2882國泰金同口徑同季BVPS",
+    "兩者股數與其他綜合損益的淨值橋接",
+    "完整Q3核閱報告；基金募資與新增管理費證據"
+  ],
+  "expectedEvents": [
+    "兩家公司Q3淨值報告",
+    "Q4兩基金募資實績"
+  ],
+  "overturnConditions": [
+    "任一本公司／peer BVPS換季須同季核對，不能只更新一邊",
+    "取得基金新增管理費及獲利證據才審profitLink"
+  ],
+  "proposedDecision": "本件只有月度與累計獲利，不能推出新BVPS；維持c全部欄位，零changes，交Claude審維持理由",
+  "originalValuation": {
+    "method": "pb",
+    "comparable": true,
+    "quality": "research",
+    "sources": [
+      {
+        "label": "twse-financial-holding-balance.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-financial-holding-balance.json"
+      },
+      {
+        "label": "twse-20260918-live.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/twse-20260918-live.json"
+      },
+      {
+        "label": "comparison.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/comparison.json"
+      }
+    ],
+    "validUntil": "2026-11-14",
+    "legacyBasis": "同日PB條件比較：凱基金Q2參考淨值25.28 × 國泰金股價110.50 ÷ 國泰金Q2參考淨值69.37 ≈ 40.27元，對2026-09-18(Fri)凱基收盤39.30為+2.46%。",
+    "bvps": {
+      "value": "25.28",
+      "periodEnd": "2026-06-30"
+    },
+    "pb": {
+      "mode": "peer-same-day",
+      "peer": {
+        "code": "2882",
+        "name": "國泰金"
+      },
+      "peerBvps": {
+        "value": "69.37",
+        "periodEnd": "2026-06-30"
+      }
+    }
+  },
+  "proposalIds": [],
+  "noChange": true,
+  "modelBridge": "docs/specs/imap/earnings/2026-10-20-batch1/model-window-status.json"
+}

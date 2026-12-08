@@ -1,0 +1,45 @@
+{
+  "status": "PASS_NATURAL_FULL_READONLY_8908_DATA_GAP_MONITOR_STOP",
+  "at": "2026-10-30(Fri) 18:57:13 +0800",
+  "naturalFull": {
+    "releaseId": "20261030-1830-4c948b8d",
+    "attemptId": "d2f1e3fc-154a-4ee4-814b-b7c24d9db4f5",
+    "invocationId": "e37fcb237a91458f9ed65ef18f8afd1d",
+    "scope": "full",
+    "dateLabel": "2026-10-30(Fri)",
+    "scheduled": true,
+    "historicalReplay": false,
+    "gates": 17,
+    "packetBytes": 89630,
+    "packetSha256": "410df09d1fdba4e1239346fe256fc81f48e4dc2a952928056bfa88ff1f0d355c",
+    "readerStatus": "normal/OK",
+    "deadlineLabel": "2026-11-02(Mon) 19:30:00 +0800",
+    "todayEarlyFullReconciled": true
+  },
+  "dataLimitations": [
+    "8908 TWSE; current provider price and adj rows absent, saved close/windows null with reasons; no data filled",
+    "2249 TPEx; official listing date 2026-10-22(Thu), first-day exception not applicable on 2026-10-30(Fri)",
+    "3491 actual TPEx parser and anchor match; current raw has no comma, no new comma-path live claim",
+    "7710/6938 applicable profile reconciliations, baseline and CAS closure exact"
+  ],
+  "manualFull": "PENDING_NOT_RUN",
+  "monitor": "STOP_P3_SENDER_DEPENDENCY_MISSING",
+  "telegramCalls": 0,
+  "operatorFinmindApiCalls": 0,
+  "operatorUserInfoCalls": 0,
+  "naturalFinmindDataCalls": 15,
+  "watchdog": {
+    "invocationId": "bef83b15fa9648318521fd1c3ac010e9",
+    "result": "success",
+    "exitCode": 0,
+    "noBusy": true
+  },
+  "accessClosed": true,
+  "refresh": "NOT_RUN_NO_PERSISTENT_CHANGE",
+  "notAccepted": [
+    "manual full",
+    "monitor/P3 sender",
+    "Telegram/phone receipt",
+    "10-trade-day or <=1h notification SLA"
+  ]
+}

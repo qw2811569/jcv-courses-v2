@@ -1,0 +1,63 @@
+{
+  "M0_green_baseline": {
+    "check-content-seams.mjs": {
+      "exit": 0,
+      "verdict": "PASS",
+      "evidence": "PASS"
+    },
+    "check-research-support-claims.mjs": {
+      "exit": 0,
+      "verdict": "PASS",
+      "evidence": "PASS"
+    }
+  },
+  "M1_tsmc_16.73_to_27.74": {
+    "anchors_replaced": {
+      "課堂主稿.json": 4,
+      "奎叔完整備課-2026-09-15.html": 4,
+      "分享教材/after-class.html": 4
+    },
+    "check-content-seams.mjs": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "evidence": "AssertionError [ERR_ASSERTION]: master: stale TSMC unnormalized valuation"
+    },
+    "check-research-support-claims.mjs": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "evidence": "FAIL | R6-bridge: 「先進封裝」條件橋必須對上代表公司、來源狀態、倍數及可重算空間"
+    }
+  },
+  "M2a_printed_multiple_25_to_30": {
+    "anchors_replaced": {
+      "課堂主稿.json": 1,
+      "奎叔完整備課-2026-09-15.html": 1,
+      "分享教材/after-class.html": 1
+    },
+    "check-content-seams.mjs": {
+      "exit": 0,
+      "verdict": "PASS",
+      "evidence": "PASS"
+    },
+    "check-research-support-claims.mjs": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "evidence": "FAIL | R6-bridge: 「先進封裝」條件橋必須對上代表公司、來源狀態、倍數及可重算空間"
+    }
+  },
+  "M2b_source_multiple_25_to_30": {
+    "anchors_replaced": {
+      "r18.2330.multiple": 1
+    },
+    "check-content-seams.mjs": {
+      "exit": 0,
+      "verdict": "PASS",
+      "evidence": "PASS"
+    },
+    "check-research-support-claims.mjs": {
+      "exit": 1,
+      "verdict": "FAIL",
+      "evidence": "FAIL | R6-bridge: 「先進封裝」條件橋必須對上代表公司、來源狀態、倍數及可重算空間"
+    }
+  }
+}

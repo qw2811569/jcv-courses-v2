@@ -1,0 +1,3259 @@
+{
+  "schema": "imap.5b-integration/v1",
+  "date": "2026-11-13",
+  "status": "LOCAL_GUARDS_PASS_FULL_ACCEPTANCE_PENDING",
+  "reviewer": {
+    "name": "Claude",
+    "status": "pending"
+  },
+  "integrationOrder": "整合次序由 Claude 決定：#10 先、#11 後；#10 已於 216ec10 合併",
+  "startingSnapshot": "35bd63eb2b89bcff8a5949965009142804c8e882",
+  "suppliedMain": "216ec10",
+  "suppliedPR11": "ef1f3a0",
+  "versionControlOperations": false,
+  "environment": {
+    "node": "v24.13.1",
+    "npm": "11.8.0",
+    "temporaryDirectory": ".tmp/jc34-5b/tmp",
+    "repositoryExternalWritesAvailable": false,
+    "browserExecutablesReadable": {
+      "chromium": false,
+      "firefox": false,
+      "webkit": false
+    },
+    "browserDownload": "blocked: HTTP 403 domain allowlist",
+    "dependenciesAlreadyPresent": true
+  },
+  "attempts": [
+    {
+      "name": "fingerprint",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "scripts/imap/e2e/fingerprint.test.mjs",
+        "scripts/imap/e2e/fingerprint-trace.test.mjs",
+        "scripts/imap/e2e/reuse.test.mjs"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 11.96,
+      "log": ".tmp/jc34-5b/fingerprint.log",
+      "logSha256": "d621c5d9d4d13910654cab2b05ecbfe2bd5c7bec1f791cac418189e4c168ee87",
+      "logBytes": 122060,
+      "counts": {
+        "tests": 124,
+        "pass": 5,
+        "fail": 119,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "fingerprint-final",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "scripts/imap/e2e/fingerprint.test.mjs",
+        "scripts/imap/e2e/fingerprint-trace.test.mjs",
+        "scripts/imap/e2e/reuse.test.mjs"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 27.85,
+      "log": ".tmp/jc34-5b/fingerprint-final.log",
+      "logSha256": "1941639e132fcff318813ef35bede23a1f9585a8efefa8c8e07e5285896e6752",
+      "logBytes": 12639,
+      "counts": {
+        "tests": 139,
+        "pass": 137,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "install-chromium",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "npx",
+        "--no-install",
+        "playwright",
+        "install",
+        "chromium"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.67,
+      "log": ".tmp/jc34-5b/install-chromium.log",
+      "logSha256": "ad6e253d524e0e0dc2c5112dd5a44d4981976b0b5bc9b00e90a3573cad02bba6",
+      "logBytes": 2508
+    },
+    {
+      "name": "install-chromium-direct",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "node",
+        "node_modules/playwright/cli.js",
+        "install",
+        "chromium"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.16,
+      "log": ".tmp/jc34-5b/install-chromium-direct.log",
+      "logSha256": "c19444f25db2be5bfe94d88d26a523c3f86d6e9b004f6bfe44f1ba0c25154066",
+      "logBytes": 2782
+    },
+    {
+      "name": "npm-test",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 12.62,
+      "log": ".tmp/jc34-5b/npm-test.log",
+      "logSha256": "428724a1bfde87e39bcd075e2d65001121aee1a06be0adfd4b28560eaf3ef586",
+      "logBytes": 8829,
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "npm-test-offline",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 13.16,
+      "log": ".tmp/jc34-5b/npm-test-offline.log",
+      "logSha256": "e962f893d8c65ff321b4da301fcf3b597ff7c643aa2983c84187448ce026f863",
+      "logBytes": 8825,
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "test-imap",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "npm",
+        "run",
+        "test:imap",
+        "--",
+        "--test-concurrency=1"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 69.32,
+      "log": ".tmp/jc34-5b/test-imap.log",
+      "logSha256": "7750a0a89aa212d16b41ee19e56ecef7871f3006ed7f47cd1e001b202b4b0f3f",
+      "logBytes": 1370485,
+      "counts": {
+        "tests": 1010,
+        "pass": 552,
+        "fail": 458,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "check-frozen",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "npm",
+        "run",
+        "check:frozen"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.28,
+      "log": ".tmp/jc34-5b/check-frozen.log",
+      "logSha256": "eb90c45756143721c640cb05396b216b02648c0d7060233c71be7a775abef779",
+      "logBytes": 286
+    },
+    {
+      "name": "fingerprint-verified",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "scripts/imap/e2e/fingerprint.test.mjs",
+        "scripts/imap/e2e/fingerprint-trace.test.mjs",
+        "scripts/imap/e2e/reuse.test.mjs"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 29.25,
+      "log": ".tmp/jc34-5b/fingerprint-verified.log",
+      "logSha256": "391b08f59c744e4ada56f905e76f6b260b883ddda583fbc99b561c4b6da8ee48",
+      "logBytes": 11330,
+      "counts": {
+        "tests": 139,
+        "pass": 139,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "e2e-contracts",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "scripts/imap/e2e/current-setup.test.mjs",
+        "scripts/imap/e2e/v32-checks.test.mjs",
+        "scripts/imap/e2e/tool.test.mjs",
+        "scripts/imap/e2e/workers.test.mjs",
+        "scripts/imap/e2e/capture.test.mjs",
+        "scripts/imap/e2e/near-point.test.mjs",
+        "scripts/imap/e2e/replay-mutation.test.mjs",
+        "scripts/imap/e2e/observation.test.mjs"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 14.18,
+      "log": ".tmp/jc34-5b/e2e-contracts.log",
+      "logSha256": "e94269eb1941f2ad728273c487106e9b05d0cee3a5c71528dc3192e28cb5d593",
+      "logBytes": 4875,
+      "counts": {
+        "tests": 45,
+        "pass": 45,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "name": "staging-current-full",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "python3",
+        "scripts/imap/test-staging-current-full.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.61,
+      "log": ".tmp/jc34-5b/staging-current-full.log",
+      "logSha256": "a37e36fb0ae78b7fb40bd8eb4f9e90619ce1f46a13824975a043dd57a041d00f",
+      "logBytes": 106,
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "deploy-scope",
+      "temporaryDirectory": ".tmp/jc34-5b/tmp",
+      "command": [
+        "python3",
+        "scripts/imap/test-deploy-scope.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 10.94,
+      "log": ".tmp/jc34-5b/deploy-scope.log",
+      "logSha256": "2d7ac357f0634e96bb7884d9897f498b154b9223f732382b6c423bdac0ecf654",
+      "logBytes": 1752
+    }
+  ],
+  "finalChecks": [
+    "npm-test-offline",
+    "test-imap",
+    "check-frozen",
+    "fingerprint-verified",
+    "e2e-contracts",
+    "staging-current-full",
+    "deploy-scope"
+  ],
+  "imapFailureCounts": {
+    "external-state-directory": 94,
+    "external-raw-directory": 354,
+    "unresolved-assertion": 3,
+    "hardcoded-tmp-directory": 2,
+    "browser-unavailable": 5
+  },
+  "imapFailures": [
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/calendar-closures.test.mjs:34:1",
+      "name": "scheduled early run on the closure skips with zero HTTP and saves the actual session",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/continuous.test.mjs:16:1",
+      "name": "unverified URL refresh maximum two/day persists across clients and failures; raw never deleted",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/continuous.test.mjs:26:1",
+      "name": "B1 immutable starts/finishes, distinct lock-busy record, watchdog and success preserve lastFailure",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/data-tiers.test.mjs:54:1",
+      "name": "complete CAS replay never contacts network or changes exhausted budget; missing input needs preflight",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:46:1",
+      "name": "early uses exactly two official close requests, full key coverage and zero FinMind",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:60:4",
+      "name": "early fails closed: previous day",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:60:4",
+      "name": "early fails closed: wrong year",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:60:4",
+      "name": "early fails closed: empty",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:60:4",
+      "name": "early fails closed: missing representative",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:60:4",
+      "name": "early fails closed: missing peer",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:60:4",
+      "name": "early fails closed: +10% without event",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:60:4",
+      "name": "early fails closed: -10% without event",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:66:1",
+      "name": "scope cannot bypass full gates, critical missing price and abnormal change still stop",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:73:1",
+      "name": "unavailable engine/render gate preserves current, writes stopped critical status",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:83:1",
+      "name": "full reconciliation checks all peer closes and direction scores; mismatch publishes and queues notification",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:117:1",
+      "name": "previous full bytes retain their market date; v2 heat, KPI and query explicitly label it",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:157:1",
+      "name": "real runner path publishes early, saves peer and scope, and every same-day retry makes zero requests",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:173:4",
+      "name": "runner waiting receipt preserves current and never treats previous-date as holiday",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:173:4",
+      "name": "runner waiting receipt preserves current and never treats empty-response as holiday",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:173:4",
+      "name": "runner waiting receipt preserves current and never treats missing-representative as holiday",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:179:1",
+      "name": "runner refuses early when fresh official filings cannot be checked; no partial publication",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:184:1",
+      "name": "scheduled holiday early triggers skip without credentials, HTTP or public status mutation",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/early.test.mjs:189:1",
+      "name": "early success never postpones a missed full-market deadline",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:20:1",
+      "name": "raw content addressing: fixed gzip mtime, repeat identity, corruption blocks overwrite",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:84:1",
+      "name": "FinMind live adapter contract with synthetic endpoints: full windows, deterministic anchors, CAS",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:96:132",
+      "name": "ingest failure year returns no market snapshot",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:96:132",
+      "name": "ingest failure empty returns no market snapshot",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:96:132",
+      "name": "ingest failure partial returns no market snapshot",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:96:132",
+      "name": "ingest failure mismatch returns no market snapshot",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:134:1",
+      "name": "runLive explicit historical replay publishes complete CAS with zero HTTP and no quota preflight",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:154:1",
+      "name": "partial CAS re-fetches four official market URLs and admits the fresh universe (F1)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:209:1",
+      "name": "scheduled publisher waits for a watchdog holding run.lock 2s, then publishes",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:218:1",
+      "name": "scheduled publisher records busy only after the wait limit, without touching status",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:240:40",
+      "name": "full release of D at 18:30 sets next deadline from D (holiday+weekend), watchdog stays normal",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:240:40",
+      "name": "full release of D at 20:00 sets next deadline from D (holiday+weekend), watchdog stays normal",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:249:1",
+      "name": "failed full run keeps the pending deadline instead of recomputing from now",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:256:1",
+      "name": "deadlineAfterTradeDate skips weekends and holidays; publish failure uses the pending deadline",
+      "classification": "unresolved-assertion"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/live.test.mjs:61:1",
+      "name": "shared budget survives fresh clients, caches exact dataset/date hash, never persists credentials",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/live.test.mjs:116:1",
+      "name": "synthetic local publish, mobile browser gates, failed update, watchdog and rollback under one minute",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/live.test.mjs:157:1",
+      "name": "S8 writes STOP even when calendar preflight rejects the requested date before HTTP",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/live.test.mjs:189:1",
+      "name": "manual CLI requires runDate and writes STOP without touching FinMind budget",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/publish-calendar-compat.test.mjs:46:1",
+      "name": "real publish accepts an old-full historical calendar and reaches a deliberate post-validation sentinel",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/publish-calendar-compat.test.mjs:55:1",
+      "name": "publish preserves current-release calendar hash enforcement for full and early snapshots",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/publish-calendar-compat.test.mjs:64:1",
+      "name": "publish rejects mismatched old-full hashes and a closure that is not strictly future",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/publish-calendar-compat.test.mjs:73:1",
+      "name": "old-full bytes and baseline, filings, and approval gates remain enforced",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates-compat.test.mjs:40:1",
+      "name": "noncritical sampled missing official/provider close retains consumer null semantics",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates-compat.test.mjs:49:1",
+      "name": "same-day market baseline passes free admission before the first provider request",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:236:4",
+      "name": "S1 real runLive calendar: closed holiday",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:236:4",
+      "name": "S1 real runLive calendar: weekend",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:236:4",
+      "name": "S1 real runLive calendar: outside calendar year",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:236:4",
+      "name": "S1 real runLive calendar: invalid civil date",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:236:4",
+      "name": "S1 real runLive calendar: malformed date",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:247:4",
+      "name": "S1 real runLive local rule/approval: invalid bundle id",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:247:4",
+      "name": "S1 real runLive local rule/approval: approval decision later than runDate",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:247:4",
+      "name": "S1 real runLive local rule/approval: rules outside original effective window",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:247:4",
+      "name": "S1 real runLive local rule/approval: scheduled historical replay forbidden",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: official wrong year",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: official wrong day",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: official partial status",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: empty close table",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: missing TPEx close table",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: no four-digit close rows",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: empty official profile",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: duplicate official close",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: duplicate official profile",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: cross-market duplicate profile",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: missing critical profile",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: missing market after identity filtering",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: missing profile name",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: missing profile industry",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:268:4",
+      "name": "S1 real runLive official admission: numeric profile industry",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:272:1",
+      "name": "S1 real runLive insufficient noncritical sampling universe is decidable before user_info",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:288:4",
+      "name": "S1 real runLive deterministic transition: addition without listing evidence",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:288:4",
+      "name": "S1 real runLive deterministic transition: addition with stale listing date",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:288:4",
+      "name": "S1 real runLive deterministic transition: addition with future listing date",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:288:4",
+      "name": "S1 real runLive deterministic transition: unexplained removal",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:288:4",
+      "name": "S1 real runLive deterministic transition: unreviewed transfer",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:288:4",
+      "name": "S1 real runLive deterministic transition: fresh listing field does not authorize a transfer",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: missing assembled",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: null rubric object (original direct regression)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: judgment hash mismatch",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: rubric hash mismatch",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: null assembled judgment reference",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: null assembled rubric reference (additional malformed admission)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: invalid judgment JSON with matching byte hash",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: invalid rubric JSON with matching byte hash",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: judgment bytes/object mismatch",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: rubric bytes/object mismatch",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: missing tracked direction",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: null tracked direction",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: unreproducible prior scores",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:310:4",
+      "name": "S1 real runLive malformed baseline: invalid baseline evaluation date",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:316:1",
+      "name": "S1 real runLive future baseline stops free",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:321:1",
+      "name": "S1 real runLive active baseline file unavailable stops free",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:327:1",
+      "name": "S1 real runLive unrelated parent is not an owner-approved rule migration",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:348:4",
+      "name": "S1 real runLive filings admission: missing source",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:348:4",
+      "name": "S1 real runLive filings admission: missing representative",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:348:4",
+      "name": "S1 real runLive filings admission: ambiguous representative",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:348:4",
+      "name": "S1 real runLive filings admission: invalid quarter",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:348:4",
+      "name": "S1 real runLive filings admission: invalid source date format",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:348:4",
+      "name": "S1 real runLive filings admission: invalid civil source date",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:348:4",
+      "name": "S1 real runLive filings admission: future sourceAsOf",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:348:4",
+      "name": "S1 real runLive filings admission: stale sourceAsOf",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:348:4",
+      "name": "S1 real runLive filings admission: future period relative to observed date",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:352:1",
+      "name": "S1 real runLive filings observedOn before evaluation is not usable coverage",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:358:1",
+      "name": "S1 future filing period relative to D is rejected even when observed later",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:369:1",
+      "name": "S1 live official/filings admission reaches user_info once, after all seven sources",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:377:4",
+      "name": "S1 real runLive admits same rubric different date",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:377:4",
+      "name": "S1 real runLive admits same rubric same-date rerun",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:377:4",
+      "name": "S1 real runLive admits authentic owner-approved parent migration",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:390:1",
+      "name": "S1 real runLive permits runDate different from D when filings observation is valid",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:394:1",
+      "name": "S1 real runLive accepts dated official listing evidence",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:407:1",
+      "name": "S1 real runLive early calculation baseline uses older fullMarket, not critical universe",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:413:1",
+      "name": "S1 same-day early-to-full local admission preserves the older full-market baseline",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:427:1",
+      "name": "S1 real runLive early baseline without fullMarket must not silently become no baseline",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:433:38",
+      "name": "S1 real runLive permits noncritical absent official close (sampled)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:433:38",
+      "name": "S1 real runLive permits noncritical absent official close (not sampled)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:491:1",
+      "name": "S1 official identity admission preserves string profile fields",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:502:1",
+      "name": "S1 exact existing 8908 reviewed transfer is admitted with immutable pinned evidence",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:553:1",
+      "name": "S1 real runLive respects an already-held run lock without transport/counter/latest writes",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:624:1",
+      "name": "S1 B1 real runLive complete CAS live filings stay current 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:640:1",
+      "name": "S1 B1 real runLive explicit historical complete CAS is zero HTTP with safe provider date STOP 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:667:1",
+      "name": "S1 B2 real runLive reproducible baseline19 vs current20 stops free 2026-10-12(Mon) to 2026-10-13(Tue)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:688:1",
+      "name": "S1 B2 real runLive admits same representative set with changed judgment 2026-10-12(Mon) to 2026-10-13(Tue)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:739:3",
+      "name": "S1 B3 real runLive sampled rounded-zero official operand stops free 2026-10-12(Mon)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:752:3",
+      "name": "S1 B3 direct ingestMarket sampled rounded-zero official operand rejects before provider 2026-10-12(Mon)",
+      "classification": "unresolved-assertion"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:739:3",
+      "name": "S1 B3 real runLive sampled Number-overflow official operand stops free 2026-10-12(Mon)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:752:3",
+      "name": "S1 B3 direct ingestMarket sampled Number-overflow official operand rejects before provider 2026-10-12(Mon)",
+      "classification": "unresolved-assertion"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:802:4",
+      "name": "S1 B3 real runLive control: nonsampled rounded-zero remains admissible 2026-10-12(Mon)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:802:4",
+      "name": "S1 B3 real runLive control: sampled finite valid official value remains admissible 2026-10-12(Mon)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:835:50",
+      "name": "S1 B3 direct ingestMarket admits sampled official missing row with provider reasoned null 2026-10-12(Mon)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs:835:50",
+      "name": "S1 B3 direct ingestMarket admits sampled official null cell with provider reasoned null 2026-10-12(Mon)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:258:1",
+      "name": "S2 R22 one IPO admission emits one logical receipt 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:285:1",
+      "name": "S2 public storeRaw membership is not trusted admission membership 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:294:1",
+      "name": "S2 legacy added-only listing survives JSON persistence and next-day live probe 2026-10-13(Tue)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:308:1",
+      "name": "S2 pinned 8908 legacy live probe retains original bytes and synthetic name 2026-10-21(Wed)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:323:1",
+      "name": "S2 name-only identity change reaches unique user_info without action fetch 2026-10-13(Tue)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:334:1",
+      "name": "S2 new profile IPO reaches unique user_info safety stop 2026-10-13(Tue)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:340:1",
+      "name": "S2 profile IPO genuine admission completes direct ingest with unique event 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:418:1",
+      "name": "S2 new confirmed-format TWSE transfer real live admission reaches safety probe 2026-10-13(Tue)",
+      "classification": "external-state-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:422:1",
+      "name": "S2 new TWSE transfer genuine admission feeds complete direct ingest without refetch 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:430:3",
+      "name": "S2 real live action failure unknown note is typed/free 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:430:3",
+      "name": "S2 real live action failure invalid effective date is typed/free 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:430:3",
+      "name": "S2 real live action failure contradictory listing and transfer is typed/free 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:430:3",
+      "name": "S2 real live action failure all actions unavailable is typed/free 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:444:1",
+      "name": "S2 semantic action failure persists second-attempt pending alert/deadline/reader 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:468:4",
+      "name": "S2 mutated genuine admission profile identity rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:468:4",
+      "name": "S2 mutated genuine admission official Map value rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:468:4",
+      "name": "S2 mutated genuine admission receipt set rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:468:4",
+      "name": "S2 mutated genuine admission raw hash bindings rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:468:4",
+      "name": "S2 mutated genuine admission sample seed rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:468:4",
+      "name": "S2 mutated genuine admission sample membership rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:473:1",
+      "name": "S2 original admission Map mutation rejects even with original object identity 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:480:1",
+      "name": "S2 genuine admission cross-day rejects before first provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:486:1",
+      "name": "S2 genuine admission cross-baseline same date/universe different valid bytes rejects 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:494:1",
+      "name": "S2 genuine admission changed critical validation policy rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:498:1",
+      "name": "S2 genuine admission cannot move to another absolute data root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:520:3",
+      "name": "S2 genuine admission CAS mutation raw bytes rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:520:3",
+      "name": "S2 genuine admission CAS mutation index URL rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:520:3",
+      "name": "S2 genuine admission CAS mutation index length rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:520:3",
+      "name": "S2 genuine admission CAS mutation missing CAS rejects before provider 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:526:1",
+      "name": "S2 genuine fetchJson/storeRaw preserves exact synthetic bytes and program-derived date labels",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:575:3",
+      "name": "S2 R3 trusted JSON snapshot reload and new loader positive unchanged 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:575:3",
+      "name": "S2 R3 trusted JSON snapshot reload and new loader positive IPO 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:575:3",
+      "name": "S2 R3 trusted JSON snapshot reload and new loader positive transfer 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:583:1",
+      "name": "S2 R3 assemble forwards trusted evidenceRoot after IPO JSON reload 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:590:3",
+      "name": "S2 R3 deleting persisted live context cannot select legacy unchanged 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:590:3",
+      "name": "S2 R3 deleting persisted live context cannot select legacy IPO 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:601:1",
+      "name": "S2 R3 caller-chosen root and snapshot root hints cannot authorize a copied ledger 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:611:1",
+      "name": "S2 R3 trusted JSON snapshot requires root and matching baseline 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:620:3",
+      "name": "S2 R3 persisted snapshot reopens CAS raw bytes 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:620:3",
+      "name": "S2 R3 persisted snapshot reopens CAS index URL 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:620:3",
+      "name": "S2 R3 persisted snapshot reopens CAS index length 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:620:3",
+      "name": "S2 R3 persisted snapshot reopens CAS missing CAS 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:627:1",
+      "name": "S2 R3 genuine persisted full snapshot can be next-day baseline at safety user_info 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:673:3",
+      "name": "S2 R3 confirmed formats complete direct ingest and JSON reload reverse 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:673:3",
+      "name": "S2 R3 confirmed formats complete direct ingest and JSON reload TWSE delisting 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:673:3",
+      "name": "S2 R3 confirmed formats complete direct ingest and JSON reload TPEx delisting 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:680:1",
+      "name": "S2 R3 TPEx IPO uses DateOfListing not observation Date 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:685:3",
+      "name": "S2 R3 reverse evidence failure after complete control observation only 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:685:3",
+      "name": "S2 R3 reverse evidence failure after complete control malformed ROC 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:685:3",
+      "name": "S2 R3 reverse evidence failure after complete control contradictory TWSE listing 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:735:3",
+      "name": "S2 R3 actual initial year action response exact CAS 2025-10-23(Thu)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:735:3",
+      "name": "S2 R3 actual initial year action response exact CAS 2026-10-23(Fri)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:819:1",
+      "name": "S2 R3 confirmed initial and top-data paging completes with per-page CAS 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:821:3",
+      "name": "S2 R3 action paging failure after complete control missing page 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:821:3",
+      "name": "S2 R3 action paging failure after complete control duplicate page 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:821:3",
+      "name": "S2 R3 action paging failure after complete control wrong year 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:821:3",
+      "name": "S2 R3 action paging failure after complete control malformed ROC row 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:821:3",
+      "name": "S2 R3 action paging failure after complete control unknown schema 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:906:3",
+      "name": "S2 R4 fresh Node persisted positive unchanged 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:906:3",
+      "name": "S2 R4 fresh Node persisted positive IPO 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:913:1",
+      "name": "S2 R4 fresh Node persisted IPO missing root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:918:1",
+      "name": "S2 R4 fresh Node persisted IPO removed baseline 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:926:3",
+      "name": "S2 R4 fresh Node persisted deleted context unchanged 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:926:3",
+      "name": "S2 R4 fresh Node persisted deleted context IPO 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:936:3",
+      "name": "S2 R4 fresh Node persisted IPO CAS raw bytes 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:936:3",
+      "name": "S2 R4 fresh Node persisted IPO CAS index URL 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:936:3",
+      "name": "S2 R4 fresh Node persisted IPO CAS index length 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:936:3",
+      "name": "S2 R4 fresh Node persisted IPO CAS missing CAS 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:943:1",
+      "name": "S2 R4 fresh Node persisted IPO copied root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1040:3",
+      "name": "S2 R5 complete cross-year actual collector per-year paging and exact CAS allowPartial=false 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1040:3",
+      "name": "S2 R5 complete cross-year actual collector per-year paging and exact CAS allowPartial=true 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1045:3",
+      "name": "S2 R5 invalid civil or future action baseline rejects 2025-02-30 before transport",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1045:3",
+      "name": "S2 R5 invalid civil or future action baseline rejects 2025-13-01 before transport",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1045:3",
+      "name": "S2 R5 invalid civil or future action baseline rejects 2026-01-06 before transport",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1068:3",
+      "name": "S2 R5 cross-year allowPartial cannot swallow missing prior year 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1068:3",
+      "name": "S2 R5 cross-year allowPartial cannot swallow incorrect initial year 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1068:3",
+      "name": "S2 R5 cross-year allowPartial cannot swallow missing second page 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1068:3",
+      "name": "S2 R5 cross-year allowPartial cannot swallow incorrect second-page year 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1068:3",
+      "name": "S2 R5 cross-year allowPartial cannot swallow effective row year mismatch 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1068:3",
+      "name": "S2 R5 cross-year allowPartial cannot swallow contradictory duplicate key 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1068:3",
+      "name": "S2 R5 cross-year allowPartial cannot swallow malformed second-page ROC 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1068:3",
+      "name": "S2 R5 cross-year allowPartial cannot swallow second-page total changed 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1068:3",
+      "name": "S2 R5 cross-year allowPartial cannot swallow second-page schema missing 2026-01-05(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1110:1",
+      "name": "S2 R5 paged semantic positive direct ingest reload context CAS and real live safety probe 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1114:3",
+      "name": "S2 R5 paged semantic free live failure after full control malformed ROC 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1114:3",
+      "name": "S2 R5 paged semantic free live failure after full control wrong year 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1114:3",
+      "name": "S2 R5 paged semantic free live failure after full control total changed 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1114:3",
+      "name": "S2 R5 paged semantic free live failure after full control unknown schema 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1114:3",
+      "name": "S2 R5 paged semantic free live failure after full control contradictory duplicate key 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1114:3",
+      "name": "S2 R5 paged semantic free live failure after full control effective row year mismatch 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1168:1",
+      "name": "S2 R5 reverse canonical dual-source audit reload and live safety probe 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1172:3",
+      "name": "S2 R5 reverse reload reopens constituent CAS TWSE delisting 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1172:3",
+      "name": "S2 R5 reverse reload reopens constituent CAS TPEx listing 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure reverse TWSE delisting / raw bytes 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure reverse TWSE delisting / index URL 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure reverse TWSE delisting / index length 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure reverse TWSE delisting / missing CAS 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure reverse TPEx listing / raw bytes 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure reverse TPEx listing / index URL 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure reverse TPEx listing / index length 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure reverse TPEx listing / missing CAS 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure paged initial / raw bytes 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure paged initial / index URL 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure paged initial / index length 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure paged initial / missing CAS 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure paged subsequent / raw bytes 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure paged subsequent / index URL 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure paged subsequent / index length 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure paged subsequent / missing CAS 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure forward TWSE listing / raw bytes 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure forward TWSE listing / index URL 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure forward TWSE listing / index length 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1218:3",
+      "name": "S2 R6 fresh canonical CAS closure forward TWSE listing / missing CAS 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1231:3",
+      "name": "S2 R6 fresh canonical root and snapshot cannot self-authorize reverse TWSE delisting 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1231:3",
+      "name": "S2 R6 fresh canonical root and snapshot cannot self-authorize paged subsequent 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1371:3",
+      "name": "S2 R6 real runLive complete historical CAS provider-date safety STOP reverse 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1371:3",
+      "name": "S2 R6 real runLive complete historical CAS provider-date safety STOP paged 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1371:3",
+      "name": "S2 R6 real runLive complete historical CAS provider-date safety STOP unchanged 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1371:3",
+      "name": "S2 R6 real runLive complete historical CAS provider-date safety STOP name-only 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1377:3",
+      "name": "S2 R6 real runLive incomplete action CAS cannot claim complete reverse TWSE delisting / missing CAS 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1377:3",
+      "name": "S2 R6 real runLive incomplete action CAS cannot claim complete reverse TWSE delisting / raw bytes 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1377:3",
+      "name": "S2 R6 real runLive incomplete action CAS cannot claim complete paged initial / missing CAS 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1377:3",
+      "name": "S2 R6 real runLive incomplete action CAS cannot claim complete paged initial / raw bytes 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1377:3",
+      "name": "S2 R6 real runLive incomplete action CAS cannot claim complete paged subsequent / missing CAS 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1377:3",
+      "name": "S2 R6 real runLive incomplete action CAS cannot claim complete paged subsequent / raw bytes 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1488:3",
+      "name": "S2 R7 real runLive minimal historical CAS provider-date safety STOP IPO 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1488:3",
+      "name": "S2 R7 real runLive minimal historical CAS provider-date safety STOP pinned8908 2026-10-21(Wed)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1513:3",
+      "name": "S2 R1 B1 persisted receipt whitespace rehash is not admission membership IPO 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1513:3",
+      "name": "S2 R1 B1 persisted receipt whitespace rehash is not admission membership transfer 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1549:1",
+      "name": "S2 R1 B2 non8908 contextless controlled-cas receipt cannot authorize legacy transfer 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1576:1",
+      "name": "S2 R1 B3 genuine persisted full reaches next-day early provider-date sentinel 2026-10-12(Mon) -> 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1637:3",
+      "name": "S2 R1 B4 invalid pinned interval baseline equals pin 2026-10-16(Fri) -> 2026-10-21(Wed)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1637:3",
+      "name": "S2 R1 B4 invalid pinned interval baseline after pin 2026-10-19(Mon) -> 2026-10-21(Wed)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1637:3",
+      "name": "S2 R1 B4 invalid pinned interval trade date before pin 2026-10-12(Mon) -> 2026-10-15(Thu)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1692:1",
+      "name": "S2 R1 B5 TPEx baseline abbreviation and official full-name removal persist 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1696:3",
+      "name": "S2 R1 B5 TPEx full-name removal rejects wrong code after genuine positive 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1696:3",
+      "name": "S2 R1 B5 TPEx full-name removal rejects wrong date after genuine positive 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1718:1",
+      "name": "S2 R1 B6 profile and newlisting transfer effective dates must agree 2026-10-08(Thu) -> 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1823:1",
+      "name": "S2 R2 R2-1 official-name reviewed pin complete direct persisted fresh assemble 2026-10-15(Thu) -> 2026-10-21(Wed)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1826:1",
+      "name": "S2 R2 R2-1 exact pin mutations and live trust still reject after complete control 2026-10-21(Wed)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1940:1",
+      "name": "S2 R2 R2-3 distinct trusted TWSE fullname and abbreviation removal persists fresh assemble 2026-10-12(Mon) -> 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:1943:1",
+      "name": "S2 R2 R2-3 TWSE removal wrong code date name reject after authentic full control 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2163:3",
+      "name": "ruling8 listing persistence first full TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2164:3",
+      "name": "ruling8 listing persistence same-day retry TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2167:3",
+      "name": "root ruling8 saved same-day consumer TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2173:3",
+      "name": "root ruling8 duplicate price audit TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2180:5",
+      "name": "root ruling8 changed lineage before provider TWSE / lineage content 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2180:5",
+      "name": "root ruling8 changed lineage before provider TWSE / lineage root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2180:5",
+      "name": "root ruling8 changed lineage before provider TWSE / missing lineage 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2163:3",
+      "name": "ruling8 listing persistence first full TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2164:3",
+      "name": "ruling8 listing persistence same-day retry TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2167:3",
+      "name": "root ruling8 saved same-day consumer TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2173:3",
+      "name": "root ruling8 duplicate price audit TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2180:5",
+      "name": "root ruling8 changed lineage before provider TPEx / lineage content 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2180:5",
+      "name": "root ruling8 changed lineage before provider TPEx / lineage root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2180:5",
+      "name": "root ruling8 changed lineage before provider TPEx / missing lineage 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / wrong code 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / wrong market 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / wrong date 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / wrong URL 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / wrong route 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / wrong hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / raw bytes 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / native row 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / transition hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / missing price audit 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / duplicate price audit 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / duplicate migration 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / unused migration 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / missing context 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TWSE / source membership 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / wrong code 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / wrong market 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / wrong date 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / wrong URL 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / wrong route 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / wrong hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / raw bytes 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / native row 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / transition hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / missing price audit 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / duplicate price audit 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / duplicate migration 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / unused migration 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / missing context 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2207:3",
+      "name": "ruling8 listing persistence saved proof TPEx / source membership 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / raw bytes 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / index URL 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / index length 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / missing CAS 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / missing index 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / missing ledger 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / replaced ledger 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / wrong root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / missing root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TWSE / missing baseline 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / raw bytes 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / index URL 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / index length 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / missing CAS 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / missing index 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / missing ledger 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / replaced ledger 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / wrong root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / missing root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2235:3",
+      "name": "ruling8 listing persistence trusted storage TPEx / missing baseline 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2271:3",
+      "name": "ruling8 listing persistence sealed admission TWSE / event 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2271:3",
+      "name": "ruling8 listing persistence sealed admission TWSE / source bytes 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2271:3",
+      "name": "ruling8 listing persistence sealed admission TWSE / source membership 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2271:3",
+      "name": "ruling8 listing persistence sealed admission TWSE / native proof 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2271:3",
+      "name": "ruling8 listing persistence sealed admission TPEx / event 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2271:3",
+      "name": "ruling8 listing persistence sealed admission TPEx / source bytes 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2271:3",
+      "name": "ruling8 listing persistence sealed admission TPEx / source membership 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2271:3",
+      "name": "ruling8 listing persistence sealed admission TPEx / native proof 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2284:3",
+      "name": "ruling8 listing persistence free profile gate TWSE / missing 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2284:3",
+      "name": "ruling8 listing persistence free profile gate TWSE / future 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2284:3",
+      "name": "ruling8 listing persistence free profile gate TWSE / before baseline 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2284:3",
+      "name": "ruling8 listing persistence free profile gate TPEx / missing 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2284:3",
+      "name": "ruling8 listing persistence free profile gate TPEx / future 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2284:3",
+      "name": "ruling8 listing persistence free profile gate TPEx / before baseline 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2306:3",
+      "name": "ruling8 listing persistence numeric policy TWSE / ordinary 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2306:3",
+      "name": "ruling8 listing persistence numeric policy TWSE / prior listing day 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2306:3",
+      "name": "ruling8 listing persistence numeric policy TWSE / other ordinary high 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2306:3",
+      "name": "ruling8 listing persistence numeric policy TWSE / NaN 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2306:3",
+      "name": "ruling8 listing persistence numeric policy TPEx / ordinary 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2306:3",
+      "name": "ruling8 listing persistence numeric policy TPEx / prior listing day 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2306:3",
+      "name": "ruling8 listing persistence numeric policy TPEx / other ordinary high 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2306:3",
+      "name": "ruling8 listing persistence numeric policy TPEx / NaN 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2324:3",
+      "name": "ruling8 listing persistence malformed provider TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2324:3",
+      "name": "ruling8 listing persistence malformed provider TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2339:3",
+      "name": "ruling8 listing persistence transfer no exception TWSE 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2339:3",
+      "name": "ruling8 listing persistence transfer no exception TPEx 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / missing lineage 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / lineage content 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / lineage root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / prior proof 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / current source 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / old transition hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / current native proof 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / current proof hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / current proof source 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TWSE / copied prior audit 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / missing lineage 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / lineage content 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / lineage root 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / prior proof 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / current source 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / old transition hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / current native proof 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / current proof hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / current proof source 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2350:3",
+      "name": "ruling8 listing persistence retry authority TPEx / copied prior audit 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2410:3",
+      "name": "ruling8 listing persistence new admission prior day TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2437:3",
+      "name": "ruling8 listing persistence full runLive same-day TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2450:3",
+      "name": "ruling8 listing persistence fallback same-day TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2475:3",
+      "name": "ruling8 listing persistence historical calendar TWSE 2026-10-12(Mon) / future 2026-10-23(Fri)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2410:3",
+      "name": "ruling8 listing persistence new admission prior day TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2437:3",
+      "name": "ruling8 listing persistence full runLive same-day TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2450:3",
+      "name": "ruling8 listing persistence fallback same-day TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2475:3",
+      "name": "ruling8 listing persistence historical calendar TPEx 2026-10-12(Mon) / future 2026-10-23(Fri)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2518:3",
+      "name": "ruling8 listing persistence saved retry early sentinel TWSE 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2518:3",
+      "name": "ruling8 listing persistence saved retry early sentinel TPEx 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2586:3",
+      "name": "root ruling8 forged transfer price audit TWSE 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2596:3",
+      "name": "root ruling8 same-day transfer forged price audit TWSE 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2586:3",
+      "name": "root ruling8 forged transfer price audit TPEx 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2596:3",
+      "name": "root ruling8 same-day transfer forged price audit TPEx 2026-10-13(Tue)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2634:3",
+      "name": "root ruling8 forged ordinary price audit TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2652:3",
+      "name": "root ruling8 snapshot universe source hash TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2663:3",
+      "name": "root ruling8 retry universe source hash TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2634:3",
+      "name": "root ruling8 forged ordinary price audit TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2652:3",
+      "name": "root ruling8 snapshot universe source hash TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2663:3",
+      "name": "root ruling8 retry universe source hash TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2760:3",
+      "name": "ruling9 admission opening producer exact P first-full and retry TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2773:3",
+      "name": "ruling9 admission opening writer immutable roundtrip and mismatched hash TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2788:3",
+      "name": "ruling9 admission opening legacy ordinary no exception TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2800:3",
+      "name": "ruling9 admission opening legacy cannot grant price exception TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2812:5",
+      "name": "ruling9 admission opening damaged opening TWSE / admission hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2812:5",
+      "name": "ruling9 admission opening damaged opening TWSE / resolvedEvents same admission hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2812:5",
+      "name": "ruling9 admission opening damaged opening TWSE / binding same admission hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2830:5",
+      "name": "ruling9 admission opening selfhashed binding TWSE / tradeDate 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2830:5",
+      "name": "ruling9 admission opening selfhashed binding TWSE / calendar 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2830:5",
+      "name": "ruling9 admission opening selfhashed binding TWSE / critical policy 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2830:5",
+      "name": "ruling9 admission opening selfhashed binding TWSE / source mapping 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2849:3",
+      "name": "ruling9 admission opening duplicate sealed proof TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2863:3",
+      "name": "ruling9 admission opening native reconstruction after coherent hashes TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2879:3",
+      "name": "ruling9 admission opening replaced contextRef TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2896:3",
+      "name": "ruling9 admission opening copied root TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2906:3",
+      "name": "ruling9 admission opening duplicate snapshot proof TWSE 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2760:3",
+      "name": "ruling9 admission opening producer exact P first-full and retry TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2773:3",
+      "name": "ruling9 admission opening writer immutable roundtrip and mismatched hash TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2788:3",
+      "name": "ruling9 admission opening legacy ordinary no exception TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2800:3",
+      "name": "ruling9 admission opening legacy cannot grant price exception TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2812:5",
+      "name": "ruling9 admission opening damaged opening TPEx / admission hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2812:5",
+      "name": "ruling9 admission opening damaged opening TPEx / resolvedEvents same admission hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2812:5",
+      "name": "ruling9 admission opening damaged opening TPEx / binding same admission hash 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2830:5",
+      "name": "ruling9 admission opening selfhashed binding TPEx / tradeDate 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2830:5",
+      "name": "ruling9 admission opening selfhashed binding TPEx / calendar 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2830:5",
+      "name": "ruling9 admission opening selfhashed binding TPEx / critical policy 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2830:5",
+      "name": "ruling9 admission opening selfhashed binding TPEx / source mapping 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2849:3",
+      "name": "ruling9 admission opening duplicate sealed proof TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2863:3",
+      "name": "ruling9 admission opening native reconstruction after coherent hashes TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2879:3",
+      "name": "ruling9 admission opening replaced contextRef TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2896:3",
+      "name": "ruling9 admission opening copied root TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:2906:3",
+      "name": "ruling9 admission opening duplicate snapshot proof TPEx 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3077:3",
+      "name": "ruling9 R2 sampled null TWSE / missing row 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3077:3",
+      "name": "ruling9 R2 sampled null TWSE / null cell 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3077:3",
+      "name": "ruling9 R2 sampled null TPEx / missing row 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3077:3",
+      "name": "ruling9 R2 sampled null TPEx / null cell 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3155:3",
+      "name": "ruling9 R2 sampled null TWSE / forged null against sealed positive 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3155:3",
+      "name": "ruling9 R2 sampled null TPEx / forged null against sealed positive 2026-10-12(Mon)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3224:3",
+      "name": "ruling10 sealed proof identity TWSE 2026-10-12(Mon) baseline 2026-10-08(Thu)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3262:3",
+      "name": "ruling10 coherent official listing TWSE admission-only 2026-10-12(Mon) baseline 2026-10-08(Thu)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3224:3",
+      "name": "ruling10 sealed proof identity TPEx 2026-10-12(Mon) baseline 2026-10-08(Thu)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3262:3",
+      "name": "ruling10 coherent official listing TPEx admission-only 2026-10-12(Mon) baseline 2026-10-08(Thu)",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3346:40",
+      "name": "profile reconciliation preserves real listing date and reloads all consumer gates: TWSE",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3346:40",
+      "name": "profile reconciliation preserves real listing date and reloads all consumer gates: TPEx",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs:3382:1",
+      "name": "profile reconciliation producer rejects missing baseline admission and missing current close before FinMind",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/s2-stability.test.mjs:13:1",
+      "name": "S2 controlled CAS binds exact URL, index, hash, bytes and fetchedAt",
+      "classification": "external-raw-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs:14:1",
+      "name": "real staged v2 assets are manifested, scanned, copied, immutable and reject tampering",
+      "classification": "hardcoded-tmp-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs:27:1",
+      "name": "synthetic previous-session early v2 uses prior-date heat, KPI and a working lazy stock query",
+      "classification": "hardcoded-tmp-directory"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/render/page-v3.test.mjs:64:85",
+      "name": "v3 browser boundary: zero-priority",
+      "classification": "browser-unavailable"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/render/page-v3.test.mjs:64:85",
+      "name": "v3 browser boundary: all-negative",
+      "classification": "browser-unavailable"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/render/page-v3.test.mjs:64:85",
+      "name": "v3 browser boundary: null-value",
+      "classification": "browser-unavailable"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/render/page-v3.test.mjs:64:85",
+      "name": "v3 browser boundary: tie",
+      "classification": "browser-unavailable"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/render/page-v3.test.mjs:64:85",
+      "name": "v3 browser boundary: early",
+      "classification": "browser-unavailable"
+    },
+    {
+      "location": "lecture/新手投資講座/industry-map/render/page-v3.test.mjs:83:1",
+      "name": "current stop reason replaces historical failure after success and watchdog expiry",
+      "classification": "external-state-directory"
+    }
+  ],
+  "controls": {
+    "sourceMutations": 10,
+    "readLimitMutations": 7,
+    "realNodeInjectionInvocations": 5,
+    "baselineInitiallyReusable": true,
+    "restoredSourcesReusable": true,
+    "injectionRefusesEvenWithEqualFingerprints": true,
+    "realFixtureReadClosure": "passed",
+    "allInputAndMatrixMutationGuards": "passed",
+    "syntheticReceiptsOnly": true
+  },
+  "pending": [
+    "完整兩輪真瀏覽器矩陣",
+    "三引擎 smoke",
+    "REMOTE_FIXTURE／REMOTE_CURRENT",
+    "Claude 指定複審",
+    "全套 test:imap 通過",
+    "原生 UID 隔離；本機範圍測試代換 runuser"
+  ],
+  "preservation": {
+    "readmeOriginalBytesPreserved": true,
+    "readmeOriginalSha256": "99aaf6783787eae4e248b6b3540c3611d75b95e7ed31bd99151bb8286e47de3c",
+    "protectedFileCount": 1536,
+    "allProtectedFilesUnchanged": true,
+    "jc5": [
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/finmind-credential.mjs",
+        "beforeSha256": "c6c44338acafe8a91296df511c990b5770610343c126fcdd33429005bb6328a2",
+        "afterSha256": "c6c44338acafe8a91296df511c990b5770610343c126fcdd33429005bb6328a2"
+      },
+      {
+        "path": "scripts/imap/install-development-timers.sh",
+        "beforeSha256": "e72f4ba14aa11e75ba05cb2e07d0c35ae3a88feef56178b2bcde82d42cdab146",
+        "afterSha256": "e72f4ba14aa11e75ba05cb2e07d0c35ae3a88feef56178b2bcde82d42cdab146"
+      }
+    ],
+    "changedFiles": [
+      {
+        "path": "docs/specs/ci/2026-11-13-imap-5b-integration-proof.md",
+        "beforeSha256": null,
+        "afterSha256": "67ab3ade36e35b8f471922907150a2c8efd0dbd4e2b0e4b353ea145ff06c0503"
+      },
+      {
+        "path": "scripts/imap/e2e/README.md",
+        "beforeSha256": "99aaf6783787eae4e248b6b3540c3611d75b95e7ed31bd99151bb8286e47de3c",
+        "afterSha256": "035baf9f53e7a20def829d87380670cdcb3a491dc670c7c0550a535f0f8564d9"
+      },
+      {
+        "path": "scripts/imap/e2e/reuse.test.mjs",
+        "beforeSha256": "8295f9d52ed123a8fd492c9b4be5c59e7927cb64bc6c164371a04821d34d0cfd",
+        "afterSha256": "6d68412a46db14bb4d6bfe60c75992e7a896e87c75106c90b85a9db38ae9cc0d"
+      }
+    ],
+    "newEvidenceFile": "docs/specs/ci/evidence/2026-11-13-imap-5b-integration.json"
+  },
+  "scan": {
+    "files": [
+      "docs/specs/ci/2026-10-15-fingerprint-review.md",
+      "docs/specs/ci/2026-11-13-imap-5b-integration-proof.md",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/cgroup-child-processes.json",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/cgroup-probe.json",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/fingerprints.json",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/fixture-inputs.json",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/full-baseline.json",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/historical-timing.json",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/index.json",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/runtime.json",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/source-and-cgroup.json",
+      "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+      "docs/specs/ci/evidence/2026-10-15-fingerprint-review.json",
+      "docs/specs/ci/evidence/2026-11-13-imap-5b-integration.json",
+      "scripts/imap/e2e/README.md",
+      "scripts/imap/e2e/fingerprint-trace.test.mjs",
+      "scripts/imap/e2e/fingerprint.mjs",
+      "scripts/imap/e2e/fingerprint.test.mjs",
+      "scripts/imap/e2e/reuse.mjs",
+      "scripts/imap/e2e/reuse.test.mjs",
+      "scripts/imap/e2e/run.mjs"
+    ],
+    "matchedLines": 117,
+    "unexplainedMatches": 0,
+    "actualCredentialsFound": false,
+    "hits": [
+      {
+        "path": "docs/specs/ci/2026-10-15-fingerprint-review.md",
+        "line": 10,
+        "explanation": "缺失物件屬性的技術說明，沒有憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/2026-11-13-imap-5b-integration-proof.md",
+        "line": 68,
+        "explanation": "掃描規則與分類說明文字，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+        "line": 40,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+        "line": 42,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/README.md",
+        "line": 32,
+        "explanation": "認證格式或鍵盤工具說明，沒有實際認證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/README.md",
+        "line": 56,
+        "explanation": "認證格式或鍵盤工具說明，沒有實際認證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 28,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 45,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 150,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 151,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 179,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 207,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 209,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 210,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 227,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 243,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.mjs",
+        "line": 246,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.test.mjs",
+        "line": 41,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.test.mjs",
+        "line": 64,
+        "explanation": "固定假憑證 canary 與防洩漏斷言，非真實憑證。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.test.mjs",
+        "line": 66,
+        "explanation": "固定假憑證 canary 與防洩漏斷言，非真實憑證。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.test.mjs",
+        "line": 155,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.test.mjs",
+        "line": 157,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/fingerprint.test.mjs",
+        "line": 164,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/run.mjs",
+        "line": 43,
+        "explanation": "URL 認證屬性檢查，禁止網址攜帶帳密；沒有實際認證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/run.mjs",
+        "line": 44,
+        "explanation": "URL 認證屬性檢查，禁止網址攜帶帳密；沒有實際認證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/run.mjs",
+        "line": 50,
+        "explanation": "認證環境變數與欄位名稱及驗證，沒有實際認證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/run.mjs",
+        "line": 51,
+        "explanation": "認證環境變數與欄位名稱及驗證，沒有實際認證值。"
+      },
+      {
+        "path": "scripts/imap/e2e/run.mjs",
+        "line": 99,
+        "explanation": "JavaScript 物件屬性、集合方法、迭代變數或其註解，沒有憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 307,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 311,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 315,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 323,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 355,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 359,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 431,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 713,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 717,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 721,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 729,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 761,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 765,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 837,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 850,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 854,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1125,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1129,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1133,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1141,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1173,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1177,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1249,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1541,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1545,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1549,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1557,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1589,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1593,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1665,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1984,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1988,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 1992,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2000,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2032,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2036,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2108,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2390,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2394,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2398,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2406,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2438,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2442,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2514,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2792,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2796,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2800,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2808,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2840,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2844,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 2916,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3198,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3202,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3206,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3214,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3246,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3250,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3322,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3643,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3647,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3651,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3659,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3691,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3695,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 3767,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4049,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4053,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4057,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4065,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4097,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4101,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4173,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4451,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4455,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4459,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4467,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4499,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4503,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4575,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4857,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4861,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4865,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4873,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4905,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4909,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-10-15-browser-validation-r1/webkit-experiment.json",
+        "line": 4981,
+        "explanation": "瀏覽器鍵盤／圖例關聯驗收識別碼，無憑證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-11-13-imap-5b-integration.json",
+        "line": 315,
+        "explanation": "既有失敗測試名稱中的資料鍵覆蓋或重複資料鍵說明，沒有認證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-11-13-imap-5b-integration.json",
+        "line": 1350,
+        "explanation": "既有失敗測試名稱中的資料鍵覆蓋或重複資料鍵說明，沒有認證值。"
+      },
+      {
+        "path": "docs/specs/ci/evidence/2026-11-13-imap-5b-integration.json",
+        "line": 1395,
+        "explanation": "既有失敗測試名稱中的資料鍵覆蓋或重複資料鍵說明，沒有認證值。"
+      }
+    ]
+  },
+  "cleanup": {
+    "allStartedCommandSessionsCompleted": true,
+    "backgroundProcessesStartedForDelivery": 0,
+    "nativeServiceOperations": false
+  }
+}

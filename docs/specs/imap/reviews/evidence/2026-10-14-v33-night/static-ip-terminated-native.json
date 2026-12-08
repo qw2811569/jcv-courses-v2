@@ -1,0 +1,31 @@
+{
+  "args": [
+    "gcloud",
+    "compute",
+    "addresses",
+    "describe",
+    "jcv-staging-static-ip",
+    "--region=asia-east1",
+    "--account=joyce.lee@cctech-support.com",
+    "--project=jcv-code-dev-20261005",
+    "--format=json"
+  ],
+  "metadata": {
+    "address": "35.206.209.228",
+    "addressType": "EXTERNAL",
+    "creationTimestamp": "2026-10-12T14:23:35.713-07:00",
+    "description": "Static address retained for on-demand staging tests",
+    "id": "5619292014884483386",
+    "kind": "compute#address",
+    "labelFingerprint": "42WmSpB8rSM=",
+    "name": "jcv-staging-static-ip",
+    "networkTier": "STANDARD",
+    "region": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/regions/asia-east1",
+    "selfLink": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/regions/asia-east1/addresses/jcv-staging-static-ip",
+    "status": "IN_USE",
+    "users": [
+      "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/zones/asia-east1-b/instances/jcv-staging"
+    ]
+  },
+  "checkedAt": "2026-10-13(Tue) 17:33:36 UTC"
+}

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "imap.expired-evidence-disposition/v1",
+  "title": "IMAP 過期證據處置表",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "dataClass", "populationSha256", "rows"],
+  "properties": {
+    "schema": { "const": "imap.expired-evidence-disposition/v1" },
+    "dataClass": { "enum": ["RS_REVIEW", "TEST/SYNTHETIC"] },
+    "populationSha256": { "$ref": "#/$defs/sha256" },
+    "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "date": { "type": "string", "format": "date" },
+    "text": { "type": "string", "pattern": "\\S" },
+    "decimal": { "type": "string", "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$" },
+    "positiveDecimal": { "type": "string", "pattern": "^(?:0\\.[0-9]*[1-9][0-9]*|[1-9][0-9]*(?:\\.[0-9]+)?)$" },
+    "code": { "type": "string", "pattern": "^[0-9A-Z]{4,6}$" },
+    "field": { "enum": ["factors.轉", "factors.缺", "factors.漲", "factors.財", "valuation", "valuation.eps"] },
+    "key": {
+      "type": "object",
+      "required": ["directionId", "code", "field"],
+      "properties": {
+        "directionId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "code": { "$ref": "#/$defs/code" },
+        "field": { "$ref": "#/$defs/field" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "retrievedAt", "location"],
+      "anyOf": [{ "required": ["url"] }, { "required": ["internalRef"] }],
+      "properties": {
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "internalRef": { "$ref": "#/$defs/text" },
+        "location": { "$ref": "#/$defs/text" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "observedAt": { "$ref": "#/$defs/date" },
+        "validUntil": { "$ref": "#/$defs/date" }
+      }
+    },
+    "factor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "reason", "observedAt"],
+      "properties": {
+        "level": { "enum": [0, 0.5, 1] },
+        "gapStatus": { "enum": ["pending", "outlook", "opposing", "not_applicable"] },
+        "reason": { "$ref": "#/$defs/text" },
+        "observedAt": { "$ref": "#/$defs/date" }
+      },
+      "if": { "properties": { "level": { "const": 1 } } },
+      "then": { "not": { "required": ["gapStatus"] } },
+      "else": { "required": ["gapStatus"] }
+    },
+    "eps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "window", "periodEnd"],
+      "properties": {
+        "value": { "$ref": "#/$defs/decimal" },
+        "window": { "$ref": "#/$defs/text" },
+        "periodEnd": { "$ref": "#/$defs/date" },
+        "dilution": { "enum": ["basic", "fully-diluted"] },
+        "note": { "$ref": "#/$defs/text" }
+      }
+    },
+    "bvps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "periodEnd"],
+      "properties": {
+        "value": { "$ref": "#/$defs/positiveDecimal" },
+        "periodEnd": { "$ref": "#/$defs/date" }
+      }
+    },
+    "multiple": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "sourceTier"],
+      "properties": {
+        "value": { "$ref": "#/$defs/positiveDecimal" },
+        "sourceTier": { "$ref": "#/$defs/text" }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "assumptions"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "assumptions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+      }
+    },
+    "pb": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "value"],
+          "properties": { "mode": { "const": "fixed" }, "value": { "$ref": "#/$defs/positiveDecimal" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "peer", "peerBvps"],
+          "properties": {
+            "mode": { "const": "peer-same-day" },
+            "peer": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "name"],
+              "properties": { "code": { "$ref": "#/$defs/code" }, "name": { "$ref": "#/$defs/text" } }
+            },
+            "peerBvps": { "$ref": "#/$defs/bvps" }
+          }
+        }
+      ]
+    },
+    "valuation": {
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": ["method", "comparable", "quality"],
+      "properties": {
+        "comparable": { "type": "boolean" },
+        "quality": { "enum": ["anchored", "research", null] }
+      },
+      "if": { "properties": { "comparable": { "const": true } } },
+      "then": { "properties": { "quality": { "enum": ["anchored", "research"] } } },
+      "oneOf": [
+        {
+          "required": ["multiple"],
+          "properties": { "method": { "const": "pe" }, "multiple": { "$ref": "#/$defs/multiple" } }
+        },
+        {
+          "required": ["multiple", "scenario"],
+          "properties": {
+            "method": { "const": "conditional" },
+            "multiple": { "$ref": "#/$defs/multiple" },
+            "scenario": { "$ref": "#/$defs/scenario" }
+          }
+        },
+        {
+          "required": ["bvps", "pb"],
+          "properties": {
+            "method": { "const": "pb" },
+            "bvps": { "$ref": "#/$defs/bvps" },
+            "pb": { "$ref": "#/$defs/pb" }
+          }
+        },
+        {
+          "required": ["reason"],
+          "properties": {
+            "method": { "const": "none" },
+            "comparable": { "const": false },
+            "quality": { "const": null },
+            "reason": { "$ref": "#/$defs/text" }
+          }
+        }
+      ]
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/key" },
+        {
+          "if": { "properties": { "disposition": { "const": "update" } } },
+          "then": {
+            "required": ["newValue", "validUntil"],
+            "properties": {
+              "sources": { "minItems": 1, "items": { "required": ["validUntil"] } }
+            }
+          },
+          "else": { "not": { "anyOf": [{ "required": ["newValue"] }, { "required": ["validUntil"] }] } }
+        },
+        {
+          "if": { "properties": { "field": { "const": "valuation" } } },
+          "then": { "properties": { "newValue": { "$ref": "#/$defs/valuation" } } }
+        },
+        {
+          "if": { "properties": { "field": { "const": "valuation.eps" } } },
+          "then": { "properties": { "newValue": { "$ref": "#/$defs/eps" } } }
+        },
+        {
+          "if": { "properties": { "field": { "pattern": "^factors\\." } } },
+          "then": { "properties": { "newValue": { "$ref": "#/$defs/factor" } } }
+        }
+      ],
+      "required": ["disposition", "sources", "notes"],
+      "properties": {
+        "directionId": true,
+        "code": true,
+        "field": true,
+        "disposition": { "enum": ["update", "withdraw", "await_source"] },
+        "newValue": true,
+        "validUntil": { "$ref": "#/$defs/date" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "notes": { "$ref": "#/$defs/text" }
+      }
+    }
+  }
+}

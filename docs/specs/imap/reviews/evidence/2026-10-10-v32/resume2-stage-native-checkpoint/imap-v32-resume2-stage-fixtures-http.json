@@ -1,0 +1,1857 @@
+{
+  "status": "PASS",
+  "execution": "AUTHENTICATED_STAGING_HTTP_BYTES",
+  "clock": "2026-10-10(Sat) 14:27:41 UTC",
+  "candidateBundleSha256": "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+  "manifestSha256": "4a404db5f04a39a7c3db007995a6ec38802a5a05679c41f09d3e1bfc471a79ba",
+  "sourceCommit": "2f8c99b99b83bdada5ed6eaf25c5346e766aeb3d",
+  "fixtures": 18,
+  "certificate": "STAGING_SELF_SIGNED_TRUSTED_BY_PINNED_LOCAL_CERT",
+  "checks": [
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 210081
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 88891
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 210081
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 88891
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 1081
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 443
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-snapshot/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 166185
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 47093
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/zero-priority/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 210664
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 87132
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/multiple-priority/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 208915
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 86074
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/tie/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 201515
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 70323
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/signed-top/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 201515
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 70122
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-negative/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 199980
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 69662
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/cross-zero/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 198762
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 70060
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/all-zero/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 207992
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 85035
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/null-value/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 222971
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 88738
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/long-name/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 198383
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 87146
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-0/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 200609
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 87146
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-1/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 203880
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 87146
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-5/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 206163
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 87146
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-8/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 209137
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 87146
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8773
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/heat-11/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 210122
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 87146
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8783
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8134
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 1838785
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-previous-day/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/current/",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/status.json",
+      "httpStatus": 401,
+      "authenticated": false,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/",
+      "httpStatus": 302,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/current/",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 210081
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/current/packet.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 87146
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/current/release.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 8783
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/status.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 453
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/current/data/stocks.json",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/current/assets/fonts/InterVariable.woff2",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/early-mismatch/current/assets/fonts/OFL.txt",
+      "httpStatus": 200,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/",
+      "httpStatus": 401,
+      "authenticated": true,
+      "wrongCredentials": true,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/.env",
+      "httpStatus": 403,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/research/",
+      "httpStatus": 403,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/assets/fonts/",
+      "httpStatus": 403,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/statusXjson",
+      "httpStatus": 403,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/data/stocksXjson",
+      "httpStatus": 403,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map-fixtures/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965/full/current/%2e%2e/raw/",
+      "httpStatus": 404,
+      "authenticated": true,
+      "wrongCredentials": false,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "bytes": 162
+    }
+  ]
+}

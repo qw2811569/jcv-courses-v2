@@ -1,0 +1,19 @@
+{
+  "classification": "FINMIND_RESPONSE_INVALID; underlying response/data cause not determined; no proven program or migration defect",
+  "sourcePath": "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs",
+  "sourceSites": [
+    {
+      "line": 44,
+      "condition": "JSON.parse failure"
+    },
+    {
+      "line": 91,
+      "condition": "status != 200, missing/nonarray/empty dataset except allowed datasets"
+    }
+  ],
+  "sourceBoundary": "Exact PR13 source gate read; its DAILY_LIMIT20 is historical. Current budget hash is verified against installed cap40 manifest and R027 accepted source; source gate sites are unchanged by cap40.",
+  "rawPersistenceBoundary": "storeRaw at line92 follows successful wire and response gate. These existing receipts do not contain failed response body or stack. No new fetch, endpoint retry or empty query.",
+  "existingSourceReceipts": "source-receipts.json",
+  "rollbackPerformed": false,
+  "rollbackBasis": "No R027 cap40 defect or R026 migration/program defect proved. Keep current program and payload."
+}

@@ -1,0 +1,52 @@
+{
+  "scope": "all 3^12 gesture combinations; equal enumeration weights are not probabilities of human choices",
+  "results": [
+    {
+      "cash": 600,
+      "total": 531441,
+      "deniedPaths": 0,
+      "minCash": 120,
+      "maxCards": 12
+    },
+    {
+      "cash": 240,
+      "total": 531441,
+      "deniedPaths": 66177,
+      "minCash": 0,
+      "maxCards": 9,
+      "example": {
+        "moves": [
+          [
+            "B",
+            "B",
+            "B",
+            "B"
+          ],
+          [
+            "S",
+            "S",
+            "S",
+            "S"
+          ],
+          [
+            "B",
+            "B",
+            "B",
+            "B"
+          ]
+        ],
+        "denied": [
+          0,
+          1,
+          0
+        ],
+        "maker": [
+          4,
+          4,
+          7,
+          3
+        ]
+      }
+    }
+  ]
+}

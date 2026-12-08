@@ -1,0 +1,71 @@
+{
+  "schema": "p4-exec-binding-checks/v1",
+  "modelSessionsStarted": 0,
+  "receiptUnchanged": true,
+  "acceptanceSha256": "52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73",
+  "cases": [
+    {
+      "case": "unaltered bindings",
+      "result": "PASS"
+    },
+    {
+      "case": "codexVersion changed in temporary copy",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: codexVersion"
+    },
+    {
+      "case": "configSha256 changed in temporary copy",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: configSha256"
+    },
+    {
+      "case": "route changed in temporary copy",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: route/scope/conditions"
+    },
+    {
+      "case": "binarySha256 changed in temporary copy",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: binarySha256"
+    },
+    {
+      "case": "actual catalog hash mismatch",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: actual toolNamesSha256"
+    },
+    {
+      "case": "reused home with sqlite",
+      "result": "REFUSED",
+      "error": "HOME_NOT_EMPTY: thread/rollout/sqlite must all be zero"
+    },
+    {
+      "case": "candidate project .codex",
+      "result": "REFUSED",
+      "error": "PREFLIGHT_REJECTED_PROJECT_CONFIG: .codex"
+    },
+    {
+      "case": "ancestor project .codex",
+      "result": "REFUSED",
+      "error": "PROJECT_CONFIG_REJECTED: <TEMP>/ancestor/.codex"
+    },
+    {
+      "case": "child stdin explicitly closed",
+      "result": "PASS",
+      "command": {
+        "command": [
+          "/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin/node",
+          "-e",
+          "process.stdin.resume();let s=\"\";process.stdin.on(\"data\",d=>s+=d);process.stdin.on(\"end\",()=>console.log(s.length));"
+        ],
+        "startedAt": "2026-11-13T06:30:51.367106+00:00",
+        "finishedAt": "2026-11-13T06:30:51.460735+00:00",
+        "exitCode": 0,
+        "stdout": "0\n",
+        "stderr": "",
+        "timedOut": false,
+        "cleanupIncomplete": false
+      }
+    }
+  ],
+  "timeoutSeconds": 2400
+}

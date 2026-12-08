@@ -1,0 +1,184 @@
+{
+ "model_version": "R76c",
+ "stock": "6446 藥華藥",
+ "price_basis": {
+  "scoring": "2026-09-16 收盤 1,205 元（rubric valuation.basis 與 direction-score-inputs.price_date 皆為 2026-09-16）",
+  "comparison_only": "2026-09-18 收盤 1,180 元",
+  "file": "raw/twse-stockday-6446-202609.json",
+  "rule": "計分一律用 9/16。9/18 只作為換一天買價的對照，**不得塞進 9/16 的統一排名**。"
+ },
+ "scoring_rule": "因子與催化依 rubric；估值採 **base 情境 × 原始 40 倍**，倍數品質歸 research 依 rubric 扣 4 分。不得以 bull 或市場共識代替，不自創折現率。",
+ "factor_score": {
+  "value": 30,
+  "detail": "轉=1（20分：FDA 8/28、日本 8/24 ET 藥證已核准並啟動銷售）；財=1（10分：Q1→Q2 營益率 40.752%→46.028%、營益 +51.19%，本輪稽核改判）；缺=0；漲=0"
+ },
+ "catalyst_score": {
+  "value": 14,
+  "event": true,
+  "dated": true,
+  "profitLink": false,
+  "evidence": "公司法說會簡報 644620260825M001.pdf 第16頁「預計取證時間（申請日期）… 中國 – 2026.11 / 韓國 – 2026.12」；8/12 玉山場 644620260812M001.pdf 第17頁同文交叉；已 render 為 raw/catalyst-deck-p16.png 目視核對",
+  "dated_caveat": "2026.11 是公司自述「預計取證時間」，月份級；同頁美國欄寫「2026.08.30 PDUFA date」才是主管機關硬日期",
+  "profitLink_false_reason": "中國取證後尚需醫保談判與醫院准入，公司未給 Q4 營收金額或認列時點；韓國 12 月對 Q4 近乎零貢獻",
+  "canonical_note": "canonical 目前 6446 的 catalyst 三格皆 False。本欄是研究提案，未寫入 canonical。"
+ },
+ "share_count": {
+  "h1_basic_weighted_avg": {
+   "shares": "412448000",
+   "use": "只用來重現已公布的 2026H1 EPS 11.35，**不得用於前推**",
+   "source": "pec-6446-2026Q2-official.pdf p40「基本每股盈餘之普通股加權平均股數(千股)」115.1.1~115.6.30 欄；視覺核對圖 pec-6446-p40-eps-note.png"
+  },
+  "latest_issued": {
+   "shares": "422434636",
+   "use": "**本模型前推 EPS 的分母（base 與 bull 共用）**",
+   "source": "TWSE OpenAPI t187ap03_L（twse-company-basics-listed.json，出表日期 1150919）：實收資本額 4,224,346,360 元 ÷ 每股面額 10 元 = 422,434,636 股；私募股數 0、特別股 0"
+  },
+  "fully_diluted": {
+   "shares": "423110636",
+   "use": "潛在稀釋情境專用，**不併入 base**",
+   "source": "最新已發行股數 + 官方 PDF p40 的 2026H1 稀釋項（員工認股權 387 + 員工酬勞 252 + 限制員工權利新股 37 = 676 仟股）。此為以 H1 稀釋規模平移到最新股數的試算，非官方前推值"
+  }
+ },
+ "share_count_correction": {
+  "eps": "11.0777",
+  "delta_vs_official_pct": "-2.36",
+  "why_it_matters": "同一筆 H1 獲利，分母由 412,448 仟股換成 422,434,636 股，EPS 低 2.36%。前一版模型用了前者做前推，等於把已發生期間的加權平均當成未來的股數，**系統性高估前推 EPS 約 2.4%**。本版改正。"
+ },
+ "multiple": {
+  "multiple": "40",
+  "anchor_earnings_period": "**2027 會計年度（全年）**，不是本模型的 2026H2–2027H1",
+  "source": "中信投顧，2026-08-14",
+  "url": "https://newtalk.tw/news/view/2026-08-14/1053395",
+  "file": "raw/multiple-newtalk-ctbc-2026-08-14.html",
+  "verbatim": "給予本益比40倍，以2027年預估EPS計算，目標價調升至1775元，維持「買進」評等。",
+  "implied_2027fy_eps": "44.38（＝1775÷40。**我的算術，不是該機構原文陳述**）",
+  "quality_classification": {
+   "assigned": "research",
+   "rubric_definitions": {
+    "anchored": "具名同窗口外部定價倍數",
+    "research": "研究定價或自行選用同業倍數"
+   },
+   "why_not_anchored": "它是具名的，但**不是同窗口**——它綁的是 2027 會計年度全年，本模型的窗口是 2026H2–2027H1。rubric 的 anchored 要「具名**同窗口**」，兩個條件要同時成立。所以本案屬於「自行選用」，歸 research。",
+   "penalty_mechanism": "rubric 的 valuation.researchDeduction = 4 分。**跨窗的扣分就走這一條**，不另外自創折現率。前一版我用「年化 8%、折半年 → 38.46 倍」當 base，那是我發明的第二道罰則，既無原件支持、也與 rubric 已有的機制重複。**已移除。**"
+  },
+  "usage_rule": "本模型一律用原始 40 倍計算目標價；扣分發生在估值計分那一步（research −4），不動倍數本身。",
+  "not_a_same_window_official_forecast": "中信投顧沒有對 2026H2–2027H1 這個窗口做過預測。本模型只借用它的倍數，獲利基礎是我自己算的。不得表述為「券商預估本窗口 EPS」。"
+ },
+ "valuation": {
+  "bear": {
+   "eps_full_precision": "25.07612860463186930253976973",
+   "eps_display": "25.08",
+   "multiple": "40",
+   "target_full_precision": "1003.045144185274772101590789",
+   "target_display": "1003.05",
+   "vs_0916_close_1205": {
+    "upside_pct": "-16.76",
+    "valuation_score_research": 0,
+    "is_rubric_basis": true
+   },
+   "vs_0918_close_1180": {
+    "upside_pct": "-15.00",
+    "valuation_score_research": 0,
+    "is_rubric_basis": false,
+    "note": "對照用。rubric 的 valuation.basis 與 direction-score-inputs.json 的 price_date 都是 2026-09-16，9/18 不得塞進統一排名。"
+   }
+  },
+  "base": {
+   "eps_full_precision": "28.59592811379899003261008065",
+   "eps_display": "28.60",
+   "multiple": "40",
+   "target_full_precision": "1143.837124551959601304403226",
+   "target_display": "1143.84",
+   "vs_0916_close_1205": {
+    "upside_pct": "-5.08",
+    "valuation_score_research": 0,
+    "is_rubric_basis": true
+   },
+   "vs_0918_close_1180": {
+    "upside_pct": "-3.06",
+    "valuation_score_research": 0,
+    "is_rubric_basis": false,
+    "note": "對照用。rubric 的 valuation.basis 與 direction-score-inputs.json 的 price_date 都是 2026-09-16，9/18 不得塞進統一排名。"
+   }
+  },
+  "bull": {
+   "eps_full_precision": "31.81699262008660242558259988",
+   "eps_display": "31.82",
+   "multiple": "40",
+   "target_full_precision": "1272.679704803464097023303995",
+   "target_display": "1272.68",
+   "vs_0916_close_1205": {
+    "upside_pct": "5.62",
+    "valuation_score_research": 0,
+    "is_rubric_basis": true
+   },
+   "vs_0918_close_1180": {
+    "upside_pct": "7.85",
+    "valuation_score_research": 0,
+    "is_rubric_basis": false,
+    "note": "對照用。rubric 的 valuation.basis 與 direction-score-inputs.json 的 price_date 都是 2026-09-16，9/18 不得塞進統一排名。"
+   }
+  }
+ },
+ "scoring_input": {
+  "rule": "評分採 base 情境、原始 40 倍、**rubric 基準日 2026-09-16 收盤 1,205 元**；倍數品質歸 research，依 rubric 扣 4 分。不得以 bull 或市場共識代替。",
+  "base_eps_full_precision": "28.59592811379899003261008065",
+  "base_eps_display": "28.60",
+  "multiple": "40（research 品質）",
+  "target": "1143.84",
+  "price_basis_0916": "1205",
+  "upside_pct": "-5.08",
+  "factor_score": 30,
+  "factor_detail": "轉=1(20)＋財=1(10)；缺=0、漲=0",
+  "catalyst_score": 14,
+  "catalyst_detail": "event 8 ＋ dated 6；profitLink 不給",
+  "valuation_score": 0,
+  "total": 44,
+  "robustness": "換成 9/18 收盤 1,180 元，upside 仍為負，估值同樣 0 分，總分不變。結論不依賴選哪一天的買價。"
+ },
+ "break_even": {
+  "price_for_40pct_upside_vs_0916": "1687.0",
+  "multiple_needed_on_base_eps": "59.0",
+  "broker_stated_historical_range": "27–45 倍（法人原文，FTNN／Yahoo 2026-05-17：「40倍本益比（歷史區間27至45倍）」）",
+  "comparison": "所需倍數高於該法人自述區間的上緣 45 倍。此處只與**那一份原文所述的區間**相比，不宣稱這是該股歷史上的絕對最高值。"
+ },
+ "consensus_reference": {
+  "status": "**外部參考，不是本模型的情境，不得用來替代 base 計分**",
+  "source": "FactSet 調查，鉅亨網 2026-09-11（n=10 位分析師）",
+  "url": "https://news.cnyes.com/news/id/6604899",
+  "file": "raw/multiple-cnyes-factset-2026-09-11.html",
+  "2026E_eps_median": "25.68",
+  "2027E_eps_median": "40.45",
+  "implied_window_eps": "34.56",
+  "formula": "(2026E EPS − 2026H1 實際 11.35) + 2027E EPS ÷ 2",
+  "target_at_40x": "1382.20",
+  "upside_vs_0916": "14.71",
+  "upside_vs_0918": "17.14",
+  "caveat": "共識的每股數字用的是各家自己的股數假設，與本模型的 422,434,636 股不必然相同；只能當量級對照，不能逐元相比。"
+ },
+ "removed_in_this_revision": {
+  "what": "前一版把「年化 8%、折半年 → 38.46 倍」當成 base 的倍數。",
+  "why_removed": "那是我自創的第二道罰則：既無任何原件支持 8% 這個數字，又與 rubric 已有的機制重複——跨窗的扣分本來就該走 multipleQuality=research 的 researchDeduction 4 分。**已移除，base 回到原始 40 倍。**",
+  "effect_on_conclusion": "無。base 在 9/16 是 −5.08%、9/18 是 −3.06%，兩天都落在最低級距之下，估值皆 0 分，總分皆 44。"
+ },
+ "anchors_rejected": [
+  {
+   "what": "FTNN 2026-08-26 目標價 1900／「2026 年 EPS 42.27」",
+   "why": "同期共識 2026E 僅 25.68，隱含淨利率約 58%，年度標籤幾乎確定標錯"
+  },
+  {
+   "what": "鉅亨 2026-05-16「中位數 899、最高 874」",
+   "why": "中位數大於最高值，數學上不可能"
+  },
+  {
+   "what": "CMoney readmo 衍生頁（永豐金 874）",
+   "why": "整頁無發布日期"
+  },
+  {
+   "what": "外資目標價",
+   "why": "查無可引用原件，不以「應該有」填補"
+  }
+ ],
+ "final": "base 情境 EPS 28.60（全精度 28.595928113…）× 40 倍 = 1143.84 元。對 rubric 基準日 9/16 收盤 1,205 元為 **-5.08%**；對 9/18 收盤 1,180 元為 -3.06%。兩天皆為負，估值 0 分，總分 **44**。未達 eligible 門檻（估值需 >0）。**補完研究缺口後的答案是：不進優先名單。**",
+ "note": "本檔不改 canonical、不動排名。"
+}

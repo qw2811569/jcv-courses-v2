@@ -1,0 +1,201 @@
+{
+  "status": "PASS_TRUE_STAGING_CACHE_APPLY_ROLLBACK_REAPPLY",
+  "sources": [
+    {
+      "path": "scripts/imap/staging-current-cache.py",
+      "sha256": "557316aba7b11c5746252734c9d9330791aa968c1c3929a5bfe0a7733e5f0b0f"
+    },
+    {
+      "path": "scripts/imap/staging-nginx-location.conf",
+      "sha256": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a"
+    },
+    {
+      "path": "scripts/imap/verify-staging.py",
+      "sha256": "ffb272c0a3a9f54c89f04e0cb42d9663f1d6b3e0ebdd17c44f6ec5db8b924607"
+    },
+    {
+      "path": "scripts/imap/test-staging-current-cache.py",
+      "sha256": "eec037f2c18c398345afe19083f09df54c44ecb47550536378096dcdaa05d3c7"
+    }
+  ],
+  "transactions": [
+    {
+      "name": "apply-1",
+      "backup": "/opt/jcv-imap-staging/backups/current-cache-15ed062c32d446d0b9a622dfb3547706",
+      "receipt": {
+        "status": "INSTALLED_CURRENT_CACHE",
+        "backup": "/opt/jcv-imap-staging/backups/current-cache-15ed062c32d446d0b9a622dfb3547706",
+        "target": "/etc/nginx/snippets/industry-map-staging-location.conf",
+        "beforeSha256": "cab285ab5aa1b38db2d5fc729c3f52154c8fbcd87c9634704cbe3ddc1e7f2f85",
+        "afterSha256": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a",
+        "before": {
+          "p2": {
+            "MainPID": "9354",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+          },
+          "health": 200,
+          "timer": {
+            "is-enabled": "disabled",
+            "is-active": "inactive"
+          },
+          "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+          "statusSha256": "6762a9da74a2e1fd21e67fac51c50cb3f868811be7028d42479bd18da78cd33a"
+        },
+        "after": {
+          "p2": {
+            "MainPID": "9354",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+          },
+          "health": 200,
+          "timer": {
+            "is-enabled": "disabled",
+            "is-active": "inactive"
+          },
+          "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+          "statusSha256": "6762a9da74a2e1fd21e67fac51c50cb3f868811be7028d42479bd18da78cd33a"
+        }
+      },
+      "logSha256": "ecd8bfcd6a7c6995d88a5d25ee4c44a81acb13df800a10220af42b125718e057",
+      "nativeSha256": "80495682c770b9ee8bf648e82b3b270b2bb95ac0b5cbc2a1e0a2f51eedce9489",
+      "httpSha256": "202bc44d502fa0ae8b71d8057658dafe4a09492d6f4096b4a5049a65dc937598"
+    },
+    {
+      "name": "rollback",
+      "backup": "/opt/jcv-imap-staging/backups/current-cache-15ed062c32d446d0b9a622dfb3547706",
+      "receipt": {
+        "status": "ROLLED_BACK_CURRENT_CACHE",
+        "backup": "/opt/jcv-imap-staging/backups/current-cache-15ed062c32d446d0b9a622dfb3547706",
+        "target": "/etc/nginx/snippets/industry-map-staging-location.conf",
+        "beforeSha256": "cab285ab5aa1b38db2d5fc729c3f52154c8fbcd87c9634704cbe3ddc1e7f2f85",
+        "afterSha256": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a",
+        "before": {
+          "p2": {
+            "MainPID": "9354",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+          },
+          "health": 200,
+          "timer": {
+            "is-enabled": "disabled",
+            "is-active": "inactive"
+          },
+          "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+          "statusSha256": "6762a9da74a2e1fd21e67fac51c50cb3f868811be7028d42479bd18da78cd33a"
+        },
+        "after": {
+          "p2": {
+            "MainPID": "9354",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+          },
+          "health": 200,
+          "timer": {
+            "is-enabled": "disabled",
+            "is-active": "inactive"
+          },
+          "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+          "statusSha256": "6762a9da74a2e1fd21e67fac51c50cb3f868811be7028d42479bd18da78cd33a"
+        },
+        "rollbackBefore": {
+          "p2": {
+            "MainPID": "9354",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+          },
+          "health": 200,
+          "timer": {
+            "is-enabled": "disabled",
+            "is-active": "inactive"
+          },
+          "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+          "statusSha256": "6762a9da74a2e1fd21e67fac51c50cb3f868811be7028d42479bd18da78cd33a"
+        },
+        "rollbackEntrySha256": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a",
+        "rollbackAfter": {
+          "p2": {
+            "MainPID": "9354",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+          },
+          "health": 200,
+          "timer": {
+            "is-enabled": "disabled",
+            "is-active": "inactive"
+          },
+          "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+          "statusSha256": "6762a9da74a2e1fd21e67fac51c50cb3f868811be7028d42479bd18da78cd33a"
+        }
+      },
+      "logSha256": "1d8606fb436b2768eccf6f00fc5956c56d55613295ea1a21c497d11ce0a020f2",
+      "nativeSha256": "89dcbe6fad51d7c477078f9a1a5ab5ded3b92ec02cc874452d36ef1a4c442a44",
+      "httpSha256": "8119f56fd30362ea209549587216215c2cd24d55c7b14a369e2f37d41c71ce3f"
+    },
+    {
+      "name": "apply-2",
+      "backup": "/opt/jcv-imap-staging/backups/current-cache-3604ce0011f2447296eb0326717a4fad",
+      "receipt": {
+        "status": "INSTALLED_CURRENT_CACHE",
+        "backup": "/opt/jcv-imap-staging/backups/current-cache-3604ce0011f2447296eb0326717a4fad",
+        "target": "/etc/nginx/snippets/industry-map-staging-location.conf",
+        "beforeSha256": "cab285ab5aa1b38db2d5fc729c3f52154c8fbcd87c9634704cbe3ddc1e7f2f85",
+        "afterSha256": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a",
+        "before": {
+          "p2": {
+            "MainPID": "9354",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+          },
+          "health": 200,
+          "timer": {
+            "is-enabled": "disabled",
+            "is-active": "inactive"
+          },
+          "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+          "statusSha256": "6762a9da74a2e1fd21e67fac51c50cb3f868811be7028d42479bd18da78cd33a"
+        },
+        "after": {
+          "p2": {
+            "MainPID": "9354",
+            "NRestarts": "0",
+            "ActiveState": "active",
+            "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+          },
+          "health": 200,
+          "timer": {
+            "is-enabled": "disabled",
+            "is-active": "inactive"
+          },
+          "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+          "statusSha256": "6762a9da74a2e1fd21e67fac51c50cb3f868811be7028d42479bd18da78cd33a"
+        }
+      },
+      "logSha256": "53370394e6f9ad54629c815139ef2a84b95f24b740d3989297dfd115059f9760",
+      "nativeSha256": "9613d1a0bf905edebf57fc32c5e97e9048aac569aae00aa79b31ee30e50d34a5",
+      "httpSha256": "367674fdae62d8dd742436753df3c31160324a552ae186e0a7bb779ceb503d46"
+    }
+  ],
+  "scope": "Pinned staging-only root-owned SHA verified updater; P2/timer/site+program/status/helper/oldEarly and unrelated server/fixture snippet hashes unchanged; HTTP positive/negative/positive probes; no production command",
+  "reviews": [
+    {
+      "path": ".tmp/imap-v32-review/cache-delta/claude-report.md",
+      "sha256": "ba7191a770c4e1d737bae440a6aef46a8a49268a0a832a426176371ec428df36"
+    },
+    {
+      "path": ".tmp/imap-v32-review/cache-delta/pi-report.md",
+      "sha256": "c6d715ee05702d7e4fd94e9aea68810bb06598482981128a78e895836498ea39"
+    },
+    {
+      "path": ".tmp/imap-v32-review/cache-delta/pi-followup.md",
+      "sha256": "97973833d29bec7521f64825ef2c92965e58db5a8667d7b73929d21540666cde"
+    }
+  ]
+}

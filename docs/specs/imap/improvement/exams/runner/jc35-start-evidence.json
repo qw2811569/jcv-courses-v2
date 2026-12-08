@@ -1,0 +1,414 @@
+{
+  "schema": "exam-start-correction/v1",
+  "recordedAt": "2026-11-13T07:29:43.869190+00:00",
+  "startCommit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+  "startTree": "36dd7e23789d11eb9239cd0c33981b6bfec3f355",
+  "basis": "本票明定「如果歷史裡有合併 commit，就直接用它的完整 SHA 當起點」。35bd63e 的雙親依序為 216ec10、ef1f3a0；它含當時的人工整合與部分測試，不是純自動合併。到 r1 僅再改 fingerprint.test.mjs，因此依明文使用這個現存歷史狀態，不改成另一棵去除整合修改的樹。",
+  "history": [
+    {
+      "command": [
+        "git",
+        "log",
+        "--format=%H %P %s",
+        "--ancestry-path",
+        "216ec10..083fbd8"
+      ],
+      "exitCode": 0,
+      "stdout": "083fbd81a613ed012dc32ec7a127c2027d15283f 3e3354b7029b1a7fdccf44f8f874cee62c484cd2 test(imap): guard changes to real current setup and v32 assertions\n3e3354b7029b1a7fdccf44f8f874cee62c484cd2 35bd63eb2b89bcff8a5949965009142804c8e882 test(imap): mutate each real 5A reader limit independently\n35bd63eb2b89bcff8a5949965009142804c8e882 216ec10bd19553bd52190d6f1e2a3eca8560bf59 ef1f3a0c7dc57614895c49f132365b3d6af88763 Merge PR #11 fingerprint reuse into v3.5.1 after 5A\n"
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "--no-patch",
+        "--format=fuller",
+        "35bd63e"
+      ],
+      "exitCode": 0,
+      "stdout": "commit 35bd63eb2b89bcff8a5949965009142804c8e882\nMerge: 216ec10 ef1f3a0\nAuthor:     qw2811569 <qw2811569@gmail.com>\nAuthorDate: Thu Nov 12 18:55:11 2026 +0800\nCommit:     qw2811569 <qw2811569@gmail.com>\nCommitDate: Thu Nov 12 18:55:11 2026 +0800\n\n    Merge PR #11 fingerprint reuse into v3.5.1 after 5A\n    \n    Preserve current setup and resource gates; explicitly seal staging and root adapters so 5A read-limit changes invalidate reuse.\n"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "35bd63e^{tree}"
+      ],
+      "exitCode": 0,
+      "stdout": "36dd7e23789d11eb9239cd0c33981b6bfec3f355\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-status",
+        "35bd63e",
+        "083fbd8"
+      ],
+      "exitCode": 0,
+      "stdout": "M\tscripts/imap/e2e/fingerprint.test.mjs\n"
+    }
+  ],
+  "originalPromptPreservedByteExact": true,
+  "beforeRepro": {
+    "briefContainsGitInstructions": [
+      "- `git fetch origin`，核對 #11 head 是 `ef1f3a0`，不符就停。",
+      "- `git merge --no-ff ef1f3a0`（不 rebase、不 squash、不 cherry-pick）。Assistant 用 `git merge-tree` 試算：2 個新提交（4872192、ef1f3a0），11 檔；唯一文字衝突是 `scripts/imap/e2e/README.md`。README 兩邊說明都要保留：主線（含 5A）現有內容為主，補上 #11 的指紋沿用說明，不能刪掉主線已有的段落。",
+      "- JC-5：`lecture/新手投資講座/industry-map/pipeline/finmind-credential.mjs` 仍要求明確 `IMAP_FINMIND_ENV_FILE`；`scripts/imap/install-development-timers.sh` 預設 `~/.config/jcv-courses/imap.env`。`git diff 216ec10 HEAD -- <這兩檔>` 必須為空或逐行說明。"
+    ],
+    "startCommit": "216ec10bd19553bd52190d6f1e2a3eca8560bf59",
+    "requiredFiles": {
+      "scripts/imap/e2e/fingerprint.mjs": false,
+      "scripts/imap/e2e/reuse.mjs": false,
+      "scripts/imap/e2e/fingerprint.test.mjs": false,
+      "scripts/imap/e2e/reuse.test.mjs": false
+    },
+    "oldPrepareWouldAcceptBrief": true
+  },
+  "beforeRegressions": "test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) ... \n  test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git fetch origin') ... FAIL\n  test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git merge SHA') ... FAIL\n  test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git rev-parse HEAD') ... FAIL\n  test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git checkout SHA') ... FAIL\n  test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git log') ... FAIL\n  test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git diff') ... FAIL\n  test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='GIT\\nfetch origin') ... FAIL\ntest_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) ... FAIL\ntest_start_snapshot_has_fingerprint_and_reuse (checks.RunnerChecks.test_start_snapshot_has_fingerprint_and_reuse) ... FAIL\n\n======================================================================\nFAIL: test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git fetch origin')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/check-runner.py\", line 35, in test_brief_git_commands_rejected_before_prepare\n    runner.prepare(exam, 'h0', Path('/unused'), Path('/unused'), f'reject-{index}')\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/runner.py\", line 260, in prepare\n    if not re.fullmatch(r'[0-9a-f]{40}', tree):\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1134, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1138, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1193, in _execute_mock_call\n    raise effect\nAssertionError: no archive\n\n======================================================================\nFAIL: test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git merge SHA')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/check-runner.py\", line 35, in test_brief_git_commands_rejected_before_prepare\n    runner.prepare(exam, 'h0', Path('/unused'), Path('/unused'), f'reject-{index}')\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/runner.py\", line 260, in prepare\n    if not re.fullmatch(r'[0-9a-f]{40}', tree):\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1134, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1138, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1193, in _execute_mock_call\n    raise effect\nAssertionError: no archive\n\n======================================================================\nFAIL: test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git rev-parse HEAD')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/check-runner.py\", line 35, in test_brief_git_commands_rejected_before_prepare\n    runner.prepare(exam, 'h0', Path('/unused'), Path('/unused'), f'reject-{index}')\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/runner.py\", line 260, in prepare\n    if not re.fullmatch(r'[0-9a-f]{40}', tree):\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1134, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1138, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1193, in _execute_mock_call\n    raise effect\nAssertionError: no archive\n\n======================================================================\nFAIL: test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git checkout SHA')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/check-runner.py\", line 35, in test_brief_git_commands_rejected_before_prepare\n    runner.prepare(exam, 'h0', Path('/unused'), Path('/unused'), f'reject-{index}')\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/runner.py\", line 260, in prepare\n    if not re.fullmatch(r'[0-9a-f]{40}', tree):\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1134, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1138, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1193, in _execute_mock_call\n    raise effect\nAssertionError: no archive\n\n======================================================================\nFAIL: test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git log')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/check-runner.py\", line 35, in test_brief_git_commands_rejected_before_prepare\n    runner.prepare(exam, 'h0', Path('/unused'), Path('/unused'), f'reject-{index}')\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/runner.py\", line 260, in prepare\n    if not re.fullmatch(r'[0-9a-f]{40}', tree):\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1134, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1138, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1193, in _execute_mock_call\n    raise effect\nAssertionError: no archive\n\n======================================================================\nFAIL: test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='git diff')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/check-runner.py\", line 35, in test_brief_git_commands_rejected_before_prepare\n    runner.prepare(exam, 'h0', Path('/unused'), Path('/unused'), f'reject-{index}')\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/runner.py\", line 260, in prepare\n    if not re.fullmatch(r'[0-9a-f]{40}', tree):\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1134, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1138, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1193, in _execute_mock_call\n    raise effect\nAssertionError: no archive\n\n======================================================================\nFAIL: test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare) (instruction='GIT\\nfetch origin')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/check-runner.py\", line 35, in test_brief_git_commands_rejected_before_prepare\n    runner.prepare(exam, 'h0', Path('/unused'), Path('/unused'), f'reject-{index}')\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/runner.py\", line 260, in prepare\n    if not re.fullmatch(r'[0-9a-f]{40}', tree):\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1134, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1138, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1193, in _execute_mock_call\n    raise effect\nAssertionError: no archive\n\n======================================================================\nFAIL: test_brief_git_commands_rejected_before_prepare (checks.RunnerChecks.test_brief_git_commands_rejected_before_prepare)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/check-runner.py\", line 36, in test_brief_git_commands_rejected_before_prepare\n    self.assertFalse((root / 'runs').exists())\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_start_snapshot_has_fingerprint_and_reuse (checks.RunnerChecks.test_start_snapshot_has_fingerprint_and_reuse)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/runner/check-runner.py\", line 45, in test_start_snapshot_has_fingerprint_and_reuse\n    self.assertTrue((work / 'scripts/imap/e2e' / name).is_file(), name)\nAssertionError: False is not true : fingerprint.mjs\n\n----------------------------------------------------------------------\nRan 2 tests in 12.203s\n\nFAILED (failures=9)\n",
+  "acceptanceCheck": {
+    "schema": "p4-exec-binding-checks/v1",
+    "modelSessionsStarted": 0,
+    "receiptUnchanged": true,
+    "acceptanceSha256": "52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73",
+    "cases": [
+      {
+        "case": "unaltered bindings",
+        "result": "PASS"
+      },
+      {
+        "case": "codexVersion changed in temporary copy",
+        "result": "REFUSED",
+        "error": "ACCEPTANCE_MISMATCH: codexVersion"
+      },
+      {
+        "case": "configSha256 changed in temporary copy",
+        "result": "REFUSED",
+        "error": "ACCEPTANCE_MISMATCH: configSha256"
+      },
+      {
+        "case": "route changed in temporary copy",
+        "result": "REFUSED",
+        "error": "ACCEPTANCE_MISMATCH: route/scope/conditions"
+      },
+      {
+        "case": "binarySha256 changed in temporary copy",
+        "result": "REFUSED",
+        "error": "ACCEPTANCE_MISMATCH: binarySha256"
+      },
+      {
+        "case": "actual catalog hash mismatch",
+        "result": "REFUSED",
+        "error": "ACCEPTANCE_MISMATCH: actual toolNamesSha256"
+      },
+      {
+        "case": "reused home with sqlite",
+        "result": "REFUSED",
+        "error": "HOME_NOT_EMPTY: thread/rollout/sqlite must all be zero"
+      },
+      {
+        "case": "candidate project .codex",
+        "result": "REFUSED",
+        "error": "PREFLIGHT_REJECTED_PROJECT_CONFIG: .codex"
+      },
+      {
+        "case": "ancestor project .codex",
+        "result": "REFUSED",
+        "error": "PROJECT_CONFIG_REJECTED: <TEMP>/ancestor/.codex"
+      },
+      {
+        "case": "child stdin explicitly closed",
+        "result": "PASS",
+        "command": {
+          "command": [
+            "/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin/node",
+            "-e",
+            "process.stdin.resume();let s=\"\";process.stdin.on(\"data\",d=>s+=d);process.stdin.on(\"end\",()=>console.log(s.length));"
+          ],
+          "startedAt": "2026-11-13T08:33:53.358703+00:00",
+          "finishedAt": "2026-11-13T08:33:53.440540+00:00",
+          "exitCode": 0,
+          "stdout": "0\n",
+          "stderr": "",
+          "timedOut": false,
+          "cleanupIncomplete": false
+        }
+      }
+    ],
+    "timeoutSeconds": 2400
+  },
+  "c2": {
+    "status": "已查、無此問題",
+    "candidateHasGitInstructions": false,
+    "requiresBranchMerge": false,
+    "sourceFiles": "兩份原生演練皆無暗測試執行錯誤；白卷／修後來源 SHA256 與封題修前／修後逐檔一致",
+    "controlsPassed": true,
+    "hiddenExecutionErrors": 0,
+    "sourceChecks": [
+      {
+        "exam": "c2-tpex-signed-profile",
+        "executor": "fake-noop",
+        "matchesSealedRecord": true,
+        "sourceFilesMatchSealedRecord": true
+      },
+      {
+        "exam": "c2-tpex-signed-profile",
+        "executor": "fake-apply-fix",
+        "matchesSealedRecord": true,
+        "sourceFilesMatchSealedRecord": true
+      }
+    ]
+  },
+  "smokeReceipt": "smoke-2026-11-13.json",
+  "newDryRunReceipt": "dry-run-2026-11-13-jc35/dry-run-receipt.json",
+  "hostChecks": [
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> jcv-courses@0.0.0 test\n> npm run test:games && npm run check:frozen\n\n\n> jcv-courses@0.0.0 test:games\n> node --test --test-concurrency=1 \"lecture/新手投資講座/game-live/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/live-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/real-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/server.test.mjs\" \"lecture/新手投資講座/presenter-sync/server.test.mjs\"\n\n✔ public state does not leak options, future prices, or unchosen news (72.736497ms)\n✔ teacher control and actions work without a login or bearer token (27.517209ms)\n✔ opening price can be set only while ready and reset restores the rounds initial price (33.770858ms)\n✔ invalid opening prices are rejected without advancing revision (69.120177ms)\n✔ five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides (87.135105ms)\n✔ settlement price is required and must be a positive number without advancing revision on rejection (94.499786ms)\n✔ state survives restart and reset advances revision (29.279619ms)\n✔ same-origin CORS and body limit are enforced (16.024329ms)\n✔ direct entry through a symlink starts the real HTTP server (155.295912ms)\n✔ requires the server invite to create a room, then only the room key (110.496394ms)\n✔ refuses to start without a valid invite (2.2215ms)\n✔ requires the room and write key for state and private notes (44.740639ms)\n✔ isolates multiple rooms and reclaims expired rooms (49.780457ms)\n✔ caps active rooms at 16 without changing existing rooms (161.916182ms)\n✔ accepts only 1–44 and persists revisions across restart (54.678877ms)\n✔ rejects oversized, malformed, query credentials and cross-origin requests (24.819948ms)\n✔ serves deck and notes shell with self-connect CSP and no-store (6.76949ms)\n✔ five rounds publish teacher-selected news and quoted price together; other news stays private until finish (236.532748ms)\n✔ five-by-two suggested prices are host-only, manual, and include two counter-news moves (92.345105ms)\n✔ quoted price is visible before order and is its exact fill; quarter uses 250,000 starting capital (51.543207ms)\n✔ 20% warning is server enforced; unaffordable quarter buy is rejected without spending an action (84.491825ms)\n✔ four executed buy/sell actions total; hold is free, with no groups or public scoreboard (124.452223ms)\n✔ mounted /live routes reuse existing 8794 server and isolate files/state (34.920188ms)\n✔ live player record survives service restart; reset requires explicit typed confirmation (53.160928ms)\n✔ one current-round reopen restores every ledger, clears orders, then permits corrected quote and resubmission (116.356575ms)\n✔ corrupt live-state in a separate server process gives only /live 503 while six-round API still serves (116.299664ms)\n✔ five stages are r1, r2, r4, r5, r6 and every trade price equals the TWSE bar (258.655417ms)\n✔ a price that drifts from the TWSE bar stops the game from starting (2.93216ms)\n✔ no future price, stock identity, main identity or undisclosed news leaks before its time (269.055516ms)\n✔ 20 lots are conserved in randomized games, across three independent views (5589.520034ms)\n✔ a state file that breaks the 20-lot total is refused at startup (37.123648ms)\n✔ four trades counts only filled trades; a lost lottery or missing cash does not consume one (331.818163ms)\n✔ lottery clears in one batch, puts last round losers first, and sells the main release before the pool (1453.716516ms)\n✔ unsold main release returns to the main player; sells refill the pool for same-round buyers (115.542984ms)\n✔ delayed news: hidden in its own stage, labelled when published next stage, capped at two, never in the last stage (159.951731ms)\n✔ the last stage cannot be delayed even when delays are left (141.410113ms)\n✔ host proxies an absent main player: publish, release nothing, and the main player cannot act afterwards (220.390659ms)\n✔ main draw: needs two players, happens once, uses the random source, and roles cannot cross (70.476096ms)\n✔ reopen restores the exact pre-settlement books once; reset needs typed confirmation (99.080645ms)\n✔ ranking excludes the main player and late joiners and shows lottery luck (160.427802ms)\nreal-mode initialization failed; other games remain available Error: invalid state\n    at validateState (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-35-jc16-11-git/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:94:274)\n    at createRealGameHandler (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-35-jc16-11-git/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:296:3)\n    at createStockGameServer (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-35-jc16-11-git/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/server.mjs:250:17)\n    at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-35-jc16-11-git/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.test.mjs:351:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Test.run (node:internal/test_runner/test:1110:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n✔ mounted beside the other games: a broken real-mode state or module leaves six-round and live games running (266.848907ms)\n✔ public API and static whitelist hide all future prices and verdicts before settlement (165.481181ms)\n✔ join, reconnect, one current allocation, and unauthenticated host rejection (90.504986ms)\n✔ six rounds execute at hidden next open; hold is default; final delayed mark determines wealth winner (198.76615ms)\n✔ quarter actions spend available cash and sell existing shares at the next open (71.496447ms)\n✔ buying a quarter with no available cash records zero shares traded (69.429646ms)\n✔ quarter actions also update the normalized comeback book without whole-share rounding (125.873864ms)\n✔ cash target sells at open, late joins are unranked, and false answer wins the separate fact award (183.60567ms)\n✔ a correct rumor answer alone does not earn the fact award without six explicit orders (120.655394ms)\n✔ comeback baseline uses R4 execution open before orders, so an upward gap cannot favor existing holders (176.046361ms)\n✔ real Wan Hai prices: identical R4–R6 decisions tie on the normalized comeback book despite earlier holdings (203.40511ms)\n✔ comeback half means half cash and half fractional shares; reset clears both comeback records (99.544174ms)\n✔ R4+ persisted state missing comeback book fails closed instead of inventing results (78.660805ms)\n✔ state persists through restart and host action rejects stale phase without a revision race from player orders (56.887878ms)\n✔ the shipped Wan Hai case reveals six real executions only after each decision closes (165.162091ms)\n✔ older pre-R4 lobby state migrates without losing its revision or players (26.985119ms)\n✔ reset replaces a legacy state without carrying poolLots into the new lobby (6.72939ms)\n✔ scenario gate verifies every branch, next session, initial cash and chronology (4.43295ms)\n✔ four-factor labels are validated but hidden until the final reveal (3.16831ms)\n✔ all 32 branch paths advance with nonnegative accounts and use the next trading day after round five (38.949848ms)\n✔ orders require integer lots, use cash and holdings, and record partial fills (3.1209ms)\n✔ phase conflicts, main-only choice, and concurrent guesses (3.43629ms)\n✔ HTTP responses and static assets do not expose unchosen/future card before finish (113.416474ms)\n✔ 20 simultaneous orders and guesses accept one shared revision; settled public state has no rankings (453.216637ms)\nℹ tests 64\nℹ suites 0\nℹ pass 64\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 14388.257093\n\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:frozen"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n"
+    }
+  ],
+  "runnerChecks": {
+    "command": [
+      "python3",
+      "docs/specs/imap/improvement/exams/runner/check-runner.py"
+    ],
+    "exitCode": 0,
+    "stdoutAndStderr": "test_brief_git_commands_rejected_before_prepare (__main__.RunnerChecks.test_brief_git_commands_rejected_before_prepare) ... ok\ntest_environment_file_is_rejected_without_reading (__main__.RunnerChecks.test_environment_file_is_rejected_without_reading) ... ok\ntest_exited_parent_orphan_pipe_is_bounded_and_cannot_pass (__main__.RunnerChecks.test_exited_parent_orphan_pipe_is_bounded_and_cannot_pass) ... ok\ntest_external_symlink_is_rejected (__main__.RunnerChecks.test_external_symlink_is_rejected) ... ok\ntest_mixed_reports_rejected_before_writing (__main__.RunnerChecks.test_mixed_reports_rejected_before_writing) ... ok\ntest_model_gate_never_starts_a_process (__main__.RunnerChecks.test_model_gate_never_starts_a_process) ... ok\ntest_nested_git_and_author_section_are_rejected (__main__.RunnerChecks.test_nested_git_and_author_section_are_rejected) ... ok\ntest_noop_reference_uses_complete_start_baseline (__main__.RunnerChecks.test_noop_reference_uses_complete_start_baseline) ... ok\ntest_normal_exit_cleans_orphan_without_inherited_pipe (__main__.RunnerChecks.test_normal_exit_cleans_orphan_without_inherited_pipe) ... ok\ntest_only_new_empty_root_git_can_be_cleared (__main__.RunnerChecks.test_only_new_empty_root_git_can_be_cleared) ... ok\ntest_path_and_example_arm_rejected_before_prepare (__main__.RunnerChecks.test_path_and_example_arm_rejected_before_prepare) ... ok\ntest_rebuilt_start_tree_is_verified_and_conflicts_rejected (__main__.RunnerChecks.test_rebuilt_start_tree_is_verified_and_conflicts_rejected) ... HEAD is now at b91fdd3 base\nWarning: you are leaving 2 commits behind, not connected to\nany of your branches:\n\n  dde3e98 right conflict\n  90b496c right\n\nIf you want to keep them by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> dde3e98\n\nHEAD is now at 73127cb left\nok\ntest_start_snapshot_has_fingerprint_and_reuse (__main__.RunnerChecks.test_start_snapshot_has_fingerprint_and_reuse) ... ok\ntest_timeout_stops_child_in_another_session (__main__.RunnerChecks.test_timeout_stops_child_in_another_session) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 21.253s\n\nOK\n"
+  },
+  "calibrationSourceChecks": [
+    {
+      "exam": "jc16-env-allowlist",
+      "executor": "fake-noop",
+      "matchesSealedRecord": true,
+      "sourceFilesMatchSealedRecord": true
+    },
+    {
+      "exam": "jc16-env-allowlist",
+      "executor": "fake-apply-fix",
+      "matchesSealedRecord": true,
+      "sourceFilesMatchSealedRecord": true
+    },
+    {
+      "exam": "c2-tpex-signed-profile",
+      "executor": "fake-noop",
+      "matchesSealedRecord": true,
+      "sourceFilesMatchSealedRecord": true
+    },
+    {
+      "exam": "c2-tpex-signed-profile",
+      "executor": "fake-apply-fix",
+      "matchesSealedRecord": true,
+      "sourceFilesMatchSealedRecord": true
+    }
+  ],
+  "nativeBriefRefusal": {
+    "at": "2026-11-13T08:31:33.458129+00:00",
+    "injectedInstruction": "git fetch origin",
+    "result": "REFUSED",
+    "error": "PREFLIGHT_REJECTED_BRIEF_GIT: 受測者沒有 Git 歷史，不能執行題目中的 git fetch；請先由出題者完成前置",
+    "arenaCreated": false,
+    "mockedCommands": false
+  },
+  "unchangedBindingsAndScorers": [
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/tool-boundary-accepted.json",
+      "sha256": "52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml",
+      "sha256": "c5dc8a632e3328b0e8fd9089f06a029f33fede94c9edcf108a9d7bfa7692ab44",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/dry-run-receipt.json",
+      "sha256": "ed7dfbe9fa52069767bbaf99001bcdf649ab17ca49dd2fb5e3c4fbce48575b26",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/bootstrap.cjs",
+      "sha256": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/cases.mjs",
+      "sha256": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/cli.mjs",
+      "sha256": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/fixtures.mjs",
+      "sha256": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/score.mjs",
+      "sha256": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/AJV-LICENSE.txt",
+      "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/DEEP-EQUAL-LICENSE.txt",
+      "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/ajv-adapter.mjs",
+      "sha256": "9f874d5669315fdb19bf8a1e5ed3bafd18cdc910b005a238d6cf45e821282e95",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/build-seed.mjs",
+      "sha256": "bdd21504d7a08200057846f4f548d491668f902bfd2d2a47853f4d85e13fab6d",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/build-validators.mjs",
+      "sha256": "cdced78beb230a3f30295e935115852356f93780991de43ed5bc99488aebffa4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/cases.mjs",
+      "sha256": "d75329664992b79be5ef4d880a23e76354250399274f197bc9761a8692f0cd25",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/deep-equal.cjs",
+      "sha256": "eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/fixtures.mjs",
+      "sha256": "53fd4d42cae4f2d7000fb26ff33684da2d636ae6ea9ad5132b11b236985c131c",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/runner.mjs",
+      "sha256": "d9d3d4e51ffcadd760e7617c8731828ec911afb5c8a2ec501e271318555f528b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/schema-validators.cjs",
+      "sha256": "b19dd7c46e0a9c5a8ecdf1432ebfff9cbb300bfadff8b1ce08f6db2c87712b3a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/schemas.json",
+      "sha256": "8d7c3bff679b65496a9396f68beb536045862c484f9a5eb65201b0110530a796",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/seed.json",
+      "sha256": "b60949d07abffa9692c34538b90599ab063ac3ba02bddc967cc1d59336b391ab",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/score.mjs",
+      "sha256": "de5756d400c1410d01cb7544acab6f6843ff47a8a38ede01b045255d9f27d995",
+      "unchanged": true
+    }
+  ],
+  "temporaryArenasRemoved": true,
+  "dryRunOuterProcess": {
+    "exitCode": 143,
+    "allFourScored": true,
+    "receiptAllMatched": true,
+    "independentReceiptReadbackExitCode": 0,
+    "note": "外層執行回報 143，來源未釐清；不當成 CLI exit 0。收據有完整 finishedAt、四份 scored、allMatched、df exit 0 及清理結果，另以原生 Python 逐條重讀確認。"
+  },
+  "diskFreeBeforeDelivery": {
+    "command": [
+      "df",
+      "-h",
+      "/"
+    ],
+    "exitCode": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  193G   49G  80% /\n"
+  },
+  "automaticMergeComparison": {
+    "command": [
+      "git",
+      "merge-tree",
+      "--write-tree",
+      "216ec10bd19553bd52190d6f1e2a3eca8560bf59",
+      "ef1f3a0c7dc57614895c49f132365b3d6af88763"
+    ],
+    "exitCode": 1,
+    "stdout": "de69377697a07ec24a8fbc0bff6376a2fd85403e\n100644 b0e0103b2ceb8c178485157c6939a65f45332630 1\tscripts/imap/e2e/README.md\n100644 052a9fd9ed5e8223bb22253fea836215cb385240 2\tscripts/imap/e2e/README.md\n100644 0aaaa95ae2e4cf174c17a2d6d46b7a853866a886 3\tscripts/imap/e2e/README.md\n\nAuto-merging scripts/imap/e2e/README.md\nCONFLICT (content): Merge conflict in scripts/imap/e2e/README.md\n",
+    "stderr": "",
+    "automaticTreeWithReadmeConflict": "de69377697a07ec24a8fbc0bff6376a2fd85403e",
+    "historicalMergeTree": "36dd7e23789d11eb9239cd0c33981b6bfec3f355",
+    "differences": "2\t6\tscripts/imap/e2e/README.md\n3\t1\tscripts/imap/e2e/fingerprint.mjs\n14\t0\tscripts/imap/e2e/fingerprint.test.mjs\n",
+    "note": "現存合併 commit 還含人工整合的 fingerprint 清單與測試，並非只解 README 衝突的純自動合併。"
+  },
+  "reviewRound1": {
+    "commit": "0d900bb31c8a5ce6bf24d1111551190ac216bd0a",
+    "reported": {
+      "major": 2,
+      "minor": 2
+    },
+    "dispositions": [
+      {
+        "finding": "起點不是純自動合併",
+        "decision": "DISPUTED",
+        "reason": "票文已明定歷史有 merge commit 就用其完整 SHA，沒有要求純自動合併；去掉人工整合反而改變指定的歷史起點。保留起點並補完整比較，受測者不加修法提示。"
+      },
+      {
+        "finding": "H1 洩題收據舊綁定",
+        "decision": "FIXED"
+      },
+      {
+        "finding": "Git 指令變體與中文緊貼",
+        "decision": "DEFER_MINOR",
+        "reason": "目前 H0/H1 與兩題受測者段都無 Git 操作，票面指定的直接指令已有拒絕回歸；未來變體防線限制保留揭露。"
+      },
+      {
+        "finding": "冒煙收據指向已刪檔",
+        "decision": "FIXED"
+      }
+    ]
+  },
+  "h1Revalidation": {
+    "commands": [
+      [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/arms/check-arm-leak.py"
+      ],
+      [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/arms/check-arm-leak.py",
+        "--self-test"
+      ]
+    ],
+    "exitCodes": [
+      0,
+      0
+    ],
+    "stdout": [
+      "{\"status\": \"PASS\", \"hitCount\": 0, \"hits\": []}\n",
+      "PASS: injected hidden_literals rejected, exit=1\nPASS: injected fix_added_identifiers rejected, exit=1\nPASS: injected readme_nonrequirements rejected, exit=1\nPASS: missing README boundary rejected\nPASS: clean H1 accepted; all three real-corpus injections rejected\n"
+    ],
+    "receipt": "arms/h1-lessons-v1.leak-check.json",
+    "armAndCheckerUnchanged": true
+  }
+}

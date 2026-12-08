@@ -1,0 +1,14 @@
+{
+  "rawRun": {
+    "total": 49,
+    "pass": 29,
+    "fail": 20
+  },
+  "documentedPreexistingFailures": 18,
+  "buildSideEffect": "run-all rewrote source-manifest.json, causing tracked-assets and wiring-mutation to fail",
+  "originalManifestRestored": true,
+  "restoredSha256": "400635a55eb017b7e2dac0be19855dc0e526aa7d351997ec6ef0137ae2048d17",
+  "rerunTrackedAssets": "PASS",
+  "rerunWiringMutation": "PASS",
+  "entireCheckAllNotRerun": true
+}

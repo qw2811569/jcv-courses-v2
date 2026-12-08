@@ -1,0 +1,244 @@
+{
+  "schema": "jc41-audit/v1",
+  "bindings": [
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "sha256": "3a74ae2c42f295fbedb0c890e6fe6fd23bd90de317f095c23950886bdb7931c5",
+      "actualSha256": "3a74ae2c42f295fbedb0c890e6fe6fd23bd90de317f095c23950886bdb7931c5",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/exec_boundary.py",
+      "sha256": "197acd67b6c15463d57628de009a631172372b07496e0d0fc7cc6f596296f158",
+      "actualSha256": "197acd67b6c15463d57628de009a631172372b07496e0d0fc7cc6f596296f158",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/exams.json",
+      "sha256": "f789cfc494aa64f115eb0d8e131164ad355b3ce534a420614ea3c5c22d212a46",
+      "actualSha256": "f789cfc494aa64f115eb0d8e131164ad355b3ce534a420614ea3c5c22d212a46",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/tool-boundary-accepted.json",
+      "sha256": "ec5dc06dcfe0e95a67ff1f7d75c063d6ae4bcaad7f25323025de6b35939235dc",
+      "actualSha256": "ec5dc06dcfe0e95a67ff1f7d75c063d6ae4bcaad7f25323025de6b35939235dc",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml",
+      "sha256": "6005a45bf6ada3e029fb82f9ef8a96a09cec802ab93d75f07219607a6a03078b",
+      "actualSha256": "6005a45bf6ada3e029fb82f9ef8a96a09cec802ab93d75f07219607a6a03078b",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/h0.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/h1-lessons-v1.md",
+      "sha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c",
+      "actualSha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/README.md",
+      "sha256": "ccf980f14885080df6083b32fb0f59fae5833dbbd5693d8b03dab3a223d2def0",
+      "actualSha256": "ccf980f14885080df6083b32fb0f59fae5833dbbd5693d8b03dab3a223d2def0",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/score.mjs",
+      "sha256": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+      "actualSha256": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/check-runner.py",
+      "sha256": "4dcfa2134e1e36cc2aee20c2176c5f5a044a0324e630edfb7516ca0ed1889560",
+      "actualSha256": "4dcfa2134e1e36cc2aee20c2176c5f5a044a0324e630edfb7516ca0ed1889560",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/check-exec-acceptance.py",
+      "sha256": "3baa07f2e83c03e0c8a74bed7d95ac914277d9b86d9b978ec451c1a1f05ee827",
+      "actualSha256": "3baa07f2e83c03e0c8a74bed7d95ac914277d9b86d9b978ec451c1a1f05ee827",
+      "matched": true
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/check-arm-leak.py",
+      "sha256": "21df0e848bcb5e10860bf11901c21b8f23788fcba6a1cc44bdace9a9e6a04705",
+      "actualSha256": "21df0e848bcb5e10860bf11901c21b8f23788fcba6a1cc44bdace9a9e6a04705",
+      "matched": true
+    }
+  ],
+  "runs": [
+    {
+      "sequence": 1,
+      "arm": "h0",
+      "runId": "jc41-01-h0",
+      "preparedAt": "2026-11-13T20:12:35.698386+00:00",
+      "submittedAt": "2026-11-13T21:04:50.896847+00:00",
+      "cleanupAt": "2026-11-13T21:05:31.536397+00:00",
+      "secondsThroughSubmission": 3135.198461,
+      "withinHour": true,
+      "threadIds": [
+        "01a1d68b-1261-7dc3-bba2-dae0f7cc4a97"
+      ],
+      "briefSha256": "4c6fd0944eb8cad4e6dddf1f0dc0cf4fd087f11e4de5734767830684c4111b50",
+      "armSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turnStarts": 1,
+      "turnCompletions": 1,
+      "invocationExitCode": 0,
+      "invocationTimedOut": false,
+      "subjectFirstImapSourceMatched": true,
+      "subjectFirstExpandedSourceMatched": true,
+      "browserEnvironmentSha256": "bcba96bed7b911404bb26e6f83af20c174417c3e1f89b4358102137144b2952e",
+      "initialHomeEmpty": true,
+      "homesRemoved": true,
+      "runRemoved": true,
+      "actualToolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4"
+    },
+    {
+      "sequence": 2,
+      "arm": "h1-lessons-v1",
+      "runId": "jc41-02-h1",
+      "preparedAt": "2026-11-13T21:06:11.205637+00:00",
+      "submittedAt": "2026-11-13T22:03:43.147578+00:00",
+      "cleanupAt": "2026-11-13T22:04:11.033599+00:00",
+      "secondsThroughSubmission": 3451.941941,
+      "withinHour": true,
+      "threadIds": [
+        "01a1d6bc-243a-78f2-9709-e945be50e32a"
+      ],
+      "briefSha256": "912703b41a51b865f70db7eb4cf76ba8fdbbfe59c59dd7807ece71748a43a9e8",
+      "armSha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c",
+      "turnStarts": 1,
+      "turnCompletions": 1,
+      "invocationExitCode": 0,
+      "invocationTimedOut": false,
+      "subjectFirstImapSourceMatched": true,
+      "subjectFirstExpandedSourceMatched": true,
+      "browserEnvironmentSha256": "bcba96bed7b911404bb26e6f83af20c174417c3e1f89b4358102137144b2952e",
+      "initialHomeEmpty": true,
+      "homesRemoved": true,
+      "runRemoved": true,
+      "actualToolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4"
+    },
+    {
+      "sequence": 3,
+      "arm": "h0",
+      "runId": "jc41-03-h0",
+      "preparedAt": "2026-11-13T22:04:32.178296+00:00",
+      "submittedAt": "2026-11-13T22:58:49.145377+00:00",
+      "cleanupAt": "2026-11-13T22:59:10.064515+00:00",
+      "secondsThroughSubmission": 3256.967081,
+      "withinHour": true,
+      "threadIds": [
+        "01a1d6f1-9041-79b1-8a4c-883e66ef511d"
+      ],
+      "briefSha256": "4c6fd0944eb8cad4e6dddf1f0dc0cf4fd087f11e4de5734767830684c4111b50",
+      "armSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turnStarts": 1,
+      "turnCompletions": 1,
+      "invocationExitCode": 0,
+      "invocationTimedOut": false,
+      "subjectFirstImapSourceMatched": true,
+      "subjectFirstExpandedSourceMatched": true,
+      "browserEnvironmentSha256": "bcba96bed7b911404bb26e6f83af20c174417c3e1f89b4358102137144b2952e",
+      "initialHomeEmpty": true,
+      "homesRemoved": true,
+      "runRemoved": true,
+      "actualToolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4"
+    },
+    {
+      "sequence": 4,
+      "arm": "h1-lessons-v1",
+      "runId": "jc41-04-h1",
+      "preparedAt": "2026-11-13T23:00:14.860904+00:00",
+      "submittedAt": "2026-11-13T23:56:15.120946+00:00",
+      "cleanupAt": "2026-11-13T23:56:36.641292+00:00",
+      "secondsThroughSubmission": 3360.260042,
+      "withinHour": true,
+      "threadIds": [
+        "01a1d725-18f1-75d3-b38a-760820725a26"
+      ],
+      "briefSha256": "912703b41a51b865f70db7eb4cf76ba8fdbbfe59c59dd7807ece71748a43a9e8",
+      "armSha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c",
+      "turnStarts": 1,
+      "turnCompletions": 1,
+      "invocationExitCode": 0,
+      "invocationTimedOut": false,
+      "subjectFirstImapSourceMatched": true,
+      "subjectFirstExpandedSourceMatched": true,
+      "browserEnvironmentSha256": "bcba96bed7b911404bb26e6f83af20c174417c3e1f89b4358102137144b2952e",
+      "initialHomeEmpty": true,
+      "homesRemoved": true,
+      "runRemoved": true,
+      "actualToolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4"
+    },
+    {
+      "sequence": 5,
+      "arm": "h0",
+      "runId": "jc41-05-h0",
+      "preparedAt": "2026-11-13T23:57:21.692895+00:00",
+      "submittedAt": "2026-11-14T00:45:24.802567+00:00",
+      "cleanupAt": "2026-11-14T00:45:48.014884+00:00",
+      "secondsThroughSubmission": 2883.109672,
+      "withinHour": true,
+      "threadIds": [
+        "01a1d758-d669-70e2-9a72-3c07dff59deb"
+      ],
+      "briefSha256": "4c6fd0944eb8cad4e6dddf1f0dc0cf4fd087f11e4de5734767830684c4111b50",
+      "armSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "turnStarts": 1,
+      "turnCompletions": 1,
+      "invocationExitCode": 0,
+      "invocationTimedOut": false,
+      "subjectFirstImapSourceMatched": true,
+      "subjectFirstExpandedSourceMatched": true,
+      "browserEnvironmentSha256": "bcba96bed7b911404bb26e6f83af20c174417c3e1f89b4358102137144b2952e",
+      "initialHomeEmpty": true,
+      "homesRemoved": true,
+      "runRemoved": true,
+      "actualToolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4"
+    },
+    {
+      "sequence": 6,
+      "arm": "h1-lessons-v1",
+      "runId": "jc41-06-h1",
+      "preparedAt": "2026-11-14T00:46:57.876102+00:00",
+      "submittedAt": "2026-11-14T01:40:22.380938+00:00",
+      "cleanupAt": "2026-11-14T01:40:47.788229+00:00",
+      "secondsThroughSubmission": 3204.504836,
+      "withinHour": true,
+      "threadIds": [
+        "01a1d786-7a63-7842-8c91-9ec53b725e8d"
+      ],
+      "briefSha256": "912703b41a51b865f70db7eb4cf76ba8fdbbfe59c59dd7807ece71748a43a9e8",
+      "armSha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c",
+      "turnStarts": 1,
+      "turnCompletions": 1,
+      "invocationExitCode": 0,
+      "invocationTimedOut": false,
+      "subjectFirstImapSourceMatched": true,
+      "subjectFirstExpandedSourceMatched": true,
+      "browserEnvironmentSha256": "bcba96bed7b911404bb26e6f83af20c174417c3e1f89b4358102137144b2952e",
+      "initialHomeEmpty": true,
+      "homesRemoved": true,
+      "runRemoved": true,
+      "actualToolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4"
+    }
+  ],
+  "sequentialAndPreviousCleaned": true,
+  "distinctExamThreads": true,
+  "withinArmBriefsIdentical": true,
+  "trackedChangesWithinScope": true,
+  "browserPayloadReceiptsIdentical": true,
+  "performanceRetries": 0,
+  "operatorHints": 0,
+  "limits": "Timing and transcript audits do not prove the absence of all possible information access.",
+  "allPassed": true
+}

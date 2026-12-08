@@ -1,0 +1,66 @@
+{
+  "status": "PASS_DEDICATED_TWO_JOBS_FINAL_SOURCE",
+  "runId": 40056855272,
+  "url": "https://github.com/qw2811569/jcv-courses/actions/runs/40056855272",
+  "sourceHead": "c891e188a327764373d882342f2845df42a4b22b",
+  "ciHead": "0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23",
+  "sourceAllBlobsExact": true,
+  "ciOnlyPaths": [
+    ".github/workflows/p4-ci.yml",
+    "scripts/ci/jcv-p4-ci-control.service",
+    "scripts/ci/jcv-p4-ci-network.service",
+    "scripts/ci/jcv-p4-ci-runner.service",
+    "scripts/ci/p4-guest.py",
+    "scripts/ci/p4-install.sh",
+    "scripts/ci/p4-network.sh",
+    "scripts/ci/p4-prepare.py",
+    "scripts/ci/p4-prepare.test.py",
+    "scripts/ci/p4-register.sh",
+    "scripts/ci/p4-wake.py",
+    "scripts/ci/p4-wake.test.py"
+  ],
+  "jobs": [
+    {
+      "name": "quick-checks",
+      "jobId": 120761639966,
+      "runnerId": 124,
+      "runnerName": "jcv-ci-1-p4",
+      "labels": [
+        "self-hosted",
+        "jcv-ci-1",
+        "p4"
+      ],
+      "conclusion": "success",
+      "workflowSha": "0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23",
+      "checkoutSha": "0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23",
+      "statistics": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "imap-tests",
+      "jobId": 120762324594,
+      "runnerId": 125,
+      "runnerName": "jcv-ci-1-p4",
+      "labels": [
+        "self-hosted",
+        "jcv-ci-1",
+        "p4"
+      ],
+      "conclusion": "success",
+      "workflowSha": "0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23",
+      "checkoutSha": "0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23",
+      "statistics": {
+        "tests": 558,
+        "pass": 558,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "fullPublicationAccepted": false,
+  "developmentExecutionDeviation": "See execution-deviation.json; CI success does not remove the violation"
+}

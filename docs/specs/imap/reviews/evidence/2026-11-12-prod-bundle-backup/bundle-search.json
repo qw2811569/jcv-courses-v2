@@ -1,0 +1,51 @@
+{
+  "sizeFilterBytes": 21288960,
+  "inventoryCount": 821,
+  "sameSizeCandidates": [
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v351-20261029/pipeline-code-r2.tar",
+      "bytes": 21288960,
+      "sha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291"
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v351-20261029/pipeline-code.tar",
+      "bytes": 21288960,
+      "sha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291"
+    }
+  ],
+  "errors": [
+    {
+      "path": "/home/chenkuichen/app/test/.tmp/visual-gate-20261023/webkit-apply2/r3-candidate/hook-root/var/cache/apt/archives/partial",
+      "error": "[Errno 13] Permission denied: '/home/chenkuichen/app/test/.tmp/visual-gate-20261023/webkit-apply2/r3-candidate/hook-root/var/cache/apt/archives/partial'"
+    },
+    {
+      "path": "/home/chenkuichen/app/test/.tmp/visual-gate-20261023/webkit-apply2/r3-candidate/hook-root-first-success/var/cache/apt/archives/partial",
+      "error": "[Errno 13] Permission denied: '/home/chenkuichen/app/test/.tmp/visual-gate-20261023/webkit-apply2/r3-candidate/hook-root-first-success/var/cache/apt/archives/partial'"
+    },
+    {
+      "path": "/home/chenkuichen/app/test/.tmp/visual-gate-20261023/webkit-apply2/post-review-replay/hook-root/var/cache/apt/archives/partial",
+      "error": "[Errno 13] Permission denied: '/home/chenkuichen/app/test/.tmp/visual-gate-20261023/webkit-apply2/post-review-replay/hook-root/var/cache/apt/archives/partial'"
+    },
+    {
+      "path": "/home/chenkuichen/app/test/.tmp/ci-recover-20261025/continue6-replay-tool/s-10eb4ba9fb1b-r3/runs/2637213e",
+      "error": "[Errno 13] Permission denied: '/home/chenkuichen/app/test/.tmp/ci-recover-20261025/continue6-replay-tool/s-10eb4ba9fb1b-r3/runs/2637213e'"
+    },
+    {
+      "path": "/home/chenkuichen/app/持倉看板/.tmp/visual-gate-20261023/webkit-apply2/r3-candidate/hook-root/var/cache/apt/archives/partial",
+      "error": "[Errno 13] Permission denied: '/home/chenkuichen/app/持倉看板/.tmp/visual-gate-20261023/webkit-apply2/r3-candidate/hook-root/var/cache/apt/archives/partial'"
+    },
+    {
+      "path": "/home/chenkuichen/app/持倉看板/.tmp/visual-gate-20261023/webkit-apply2/r3-candidate/hook-root-first-success/var/cache/apt/archives/partial",
+      "error": "[Errno 13] Permission denied: '/home/chenkuichen/app/持倉看板/.tmp/visual-gate-20261023/webkit-apply2/r3-candidate/hook-root-first-success/var/cache/apt/archives/partial'"
+    },
+    {
+      "path": "/home/chenkuichen/app/持倉看板/.tmp/visual-gate-20261023/webkit-apply2/post-review-replay/hook-root/var/cache/apt/archives/partial",
+      "error": "[Errno 13] Permission denied: '/home/chenkuichen/app/持倉看板/.tmp/visual-gate-20261023/webkit-apply2/post-review-replay/hook-root/var/cache/apt/archives/partial'"
+    },
+    {
+      "path": "/home/chenkuichen/app/持倉看板/.tmp/ci-recover-20261025/continue6-replay-tool/s-10eb4ba9fb1b-r3/runs/2637213e",
+      "error": "[Errno 13] Permission denied: '/home/chenkuichen/app/持倉看板/.tmp/ci-recover-20261025/continue6-replay-tool/s-10eb4ba9fb1b-r3/runs/2637213e'"
+    }
+  ],
+  "limits": "Inventory skipped .git and node_modules, did not traverse symlinks; 4 distinct inaccessible subdirectories under P1 temporary fixtures were recorded (8 path aliases). Exact original bundle was found in the readable jcv-imap-v351 source folder."
+}

@@ -1,0 +1,17 @@
+{
+ "round": "R79b",
+ "source_sha256": "110905c7a491dd6802be596b166bce1f3458666b753f1d8ff50a97aa237b8007",
+ "source_bytes": 2496053,
+ "readback_sha256": "941ea88ff2f53415983c93c26727b16a518355a7bb94e07d219bf37efd70400e",
+ "readback_bytes": 2496423,
+ "measured_prefix_bytes": 355,
+ "measured_suffix_bytes": 15,
+ "marker_head_occurrences": 1,
+ "marker_tail_occurrences": 1,
+ "core_bytes": 2496053,
+ "core_sha256": "110905c7a491dd6802be596b166bce1f3458666b753f1d8ff50a97aa237b8007",
+ "core_equals_source_bytewise": true,
+ "diff_vs_r79_run_count": 12,
+ "verdict": "PASS",
+ "method": "搜尋 source 前後各 64 bytes 在 readback 中的偏移，assert 各出現恰 1 次，再反推 wrapper；未預設 355/15"
+}

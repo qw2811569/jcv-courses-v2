@@ -1,0 +1,13 @@
+{
+  "realNow": "2026-10-22T03:03:48Z",
+  "realDateLabel": "2026-10-22(Thu)",
+  "expectedTradeDateLabel": "2026-10-21(Wed)",
+  "scope": "full",
+  "forcedCurrentDateProbe": {
+    "reasonCode": "IMAP_EARLY_BEFORE_WINDOW",
+    "message": "IMAP_EARLY_BEFORE_WINDOW: early window has not started"
+  },
+  "networkCalls": 0,
+  "pipelineRun": false,
+  "priorProbe": "An initial local probe passed fractional-seconds ISO to expectedTradeDate; it returned unknown and weekdayLabel rejected. Corrected serialization to the documented seconds-only contract. No pipeline or data fetch occurred."
+}

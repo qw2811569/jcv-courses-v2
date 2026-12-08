@@ -1,0 +1,37 @@
+{
+  "latest": {
+    "releaseId": "20261030-1510-ce52b4a9",
+    "packetSha256": "1235caa5caa5ea84f396b62bb86f68c225cf4124ca3ee15a6d1e03396f257a22",
+    "marketTradeDate": "2026-10-30",
+    "status": "stale",
+    "statusReleaseId": "20261030-1510-ce52b4a9"
+  },
+  "status": {
+    "activeReleaseId": "20261030-1510-ce52b4a9",
+    "consecutiveFailures": 0,
+    "earlyConfirmed": true,
+    "earlyMismatch": false,
+    "lastAttemptAt": "2026-10-30T07:10:21.117Z",
+    "lastFailure": {
+      "attemptedAt": "2026-10-29T14:40:06.575Z",
+      "reasonCode": "G-DATA-03"
+    },
+    "lastSuccessAt": "2026-10-30T07:10:21.117Z",
+    "nextExpectedAt": "2026-10-28T19:30:00+08:00",
+    "notificationPending": true,
+    "previousReleaseId": "20261029-1510-0026ef6d",
+    "reasonCode": "IMAP_DEADLINE_MISSED",
+    "schema": "imap.status/v1",
+    "scope": "critical-early",
+    "status": "stale",
+    "waitingReason": null,
+    "watchdogAt": "2026-10-30T07:35:01.470Z",
+    "historicalEarlyComparison": {
+      "state": "earlyConfirmed",
+      "earlyReleaseId": "20261027-1510-6ca1bf81",
+      "fullReleaseId": "20261028-1237-a7d126c3"
+    }
+  },
+  "forcedReaderStatusExactNative": true,
+  "packetUnchangedSinceBefore": true
+}

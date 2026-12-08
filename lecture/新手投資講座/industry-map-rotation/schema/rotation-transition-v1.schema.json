@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-transition/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "provenance",
+    "eventType",
+    "action",
+    "directionId",
+    "fromCode",
+    "toCode",
+    "decidedOn",
+    "effectiveOn",
+    "reasonCodes",
+    "streak",
+    "leadPoints",
+    "policyRef",
+    "poolRef",
+    "selectionRef",
+    "priorStateRef",
+    "nextStateRef",
+    "inputRefs",
+    "runMode",
+    "decisionStatus",
+    "pendingDecisionRef",
+    "commitIntentRef",
+    "commitReceiptRef",
+    "commitId",
+    "decidedAt",
+    "effectiveAt",
+    "cancelledOn",
+    "cancelledAt",
+    "fullStatus"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.rotation-transition/v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "provenance": {
+      "enum": [
+        "TEST/SYNTHETIC",
+        "RESEARCH_CANDIDATE",
+        "PRODUCTION"
+      ]
+    },
+    "eventType": {
+      "enum": [
+        "decision",
+        "handover",
+        "cancellation"
+      ]
+    },
+    "action": {
+      "enum": [
+        "hold",
+        "defer",
+        "reject",
+        "cancel",
+        "rotate"
+      ]
+    },
+    "directionId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "fromCode": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$"
+    },
+    "toCode": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$"
+    },
+    "decidedOn": {
+      "type": "string",
+      "format": "date"
+    },
+    "effectiveOn": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reasonCodes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "streak": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "leadPoints": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/exactValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policyRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "poolRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "selectionRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "priorStateRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "nextStateRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "inputRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+      },
+      "minItems": 1
+    },
+    "runMode": {
+      "const": "full"
+    },
+    "decisionStatus": {
+      "enum": [
+        "decided",
+        "pending",
+        "effective",
+        "cancelled"
+      ]
+    },
+    "pendingDecisionRef": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commitIntentRef": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commitReceiptRef": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commitId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decidedAt": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+    },
+    "effectiveAt": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cancelledOn": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cancelledAt": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fullStatus": {
+      "enum": [
+        "succeeded",
+        "unavailable"
+      ]
+    }
+  }
+}

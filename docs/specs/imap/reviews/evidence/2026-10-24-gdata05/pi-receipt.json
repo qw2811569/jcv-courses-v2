@@ -1,0 +1,195 @@
+{
+  "schema": "pi-task-receipt/v1",
+  "taskId": "imap-gdata05-listing-day",
+  "runId": "20261024T025237Z-2846df",
+  "status": "delivered",
+  "semanticAcceptance": "pending-integrator",
+  "reasons": [],
+  "startedAt": "2026-10-24T02:52:37.838Z",
+  "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+  "workspace": {
+    "path": "/mnt/data/worktrees/jcv-courses-gdata05",
+    "gitHead": "b959a6bbe36af0a243872ba9dcccf8858bab94bb",
+    "expectedGitHead": "b959a6bbe36af0a243872ba9dcccf8858bab94bb"
+  },
+  "isolation": "任務檔案包＋工具層精確白名單；不是 OS 沙箱、不是憑證隔離。Pi 程序與擴充是同一 UID，讀得到 HOME（含 ~/.pi/agent/auth.json）。",
+  "paths": {
+    "runDir": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df",
+    "filesRoot": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/files",
+    "manifest": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/manifest.json",
+    "brief": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/brief.md",
+    "systemPrompt": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/system-prompt.md",
+    "packet": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/packet.json",
+    "toolLog": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/tool-log.jsonl",
+    "events": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/events.jsonl",
+    "stderr": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/stderr.log",
+    "receipt": "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/receipt.json",
+    "lockPath": "/home/chenkuichen/app/test/.tmp/pi-tasks/locks/imap-gdata05-listing-day.lock"
+  },
+  "manifestSha256": "344b9d5ca3453240d5cd0dcd6f6d53ccb969c73e508c062e644c077344d43f5a",
+  "briefSha256": "f095107a314ee162969917c0517ef530b193d7c96de1453b1e4a756949c40e9b",
+  "preambleInjected": true,
+  "limits": {
+    "maxFileBytes": 1048576,
+    "timeoutSec": 3600,
+    "killGraceMs": 10000
+  },
+  "requested": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "thinking": "high",
+    "offline": true
+  },
+  "process": {
+    "piBin": "/home/chenkuichen/.local/bin/pi",
+    "piVersion": "1.1.0",
+    "node": "v24.13.1",
+    "codeSha256": {
+      "launcher": "6938bfb126fb154884c3653f46622370841ee9f2e95113eae610e525491328c3",
+      "runner": "3af4705787e0cf95f601f26733feb5b983188122ac7edb0647b4b1be9edcaa60",
+      "tools": "2525a771ff2e93cf0ce0a8b7aaf33353ba77d0ceab563a650e50ce746933e016"
+    },
+    "argv": [
+      "--print",
+      "--mode",
+      "json",
+      "--no-session",
+      "--model",
+      "openai-codex/gpt-6.1-sol",
+      "--thinking",
+      "high",
+      "--no-builtin-tools",
+      "--tools",
+      "task_read,task_write",
+      "--no-extensions",
+      "-e",
+      "/home/chenkuichen/app/test/scripts/lib/pi-task-tools.mjs",
+      "--no-skills",
+      "--no-prompt-templates",
+      "--no-themes",
+      "--no-context-files",
+      "--no-approve",
+      "--offline",
+      "--append-system-prompt",
+      "/home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/system-prompt.md",
+      "--",
+      "依照上方任務說明執行。只能用 task_read／task_write；完成後依系統指示回報。"
+    ],
+    "envKeys": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "NO_COLOR",
+      "PATH",
+      "PI_SKIP_VERSION_CHECK",
+      "PI_TASK_PACKET",
+      "PI_TELEMETRY",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "pgid": 3636173,
+    "exitCode": 0,
+    "signal": null,
+    "spawnError": null,
+    "timedOut": false,
+    "interrupted": null,
+    "durationMs": 108086,
+    "groupGone": true,
+    "lockReleased": true
+  },
+  "observed": {
+    "eventLines": 2256,
+    "unparsedLines": 0,
+    "sessionHeader": true,
+    "assistantMessages": 9,
+    "models": [
+      "openai-codex/gpt-6.1-sol"
+    ],
+    "stopReasons": [
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "stop"
+    ],
+    "finalStopReason": "stop",
+    "finalErrorMessage": null,
+    "finalText": "已新增 `.tmp/gdata05-pi-review.md`，完整記錄靜態審查。\n\n- **結論：ACCEPT**，未發現本次首日例外的阻擋缺陷。\n- 限制：原件真實性仍依賴可信 CAS；未驗證實際重播、CI 或外部雙證。非首日事件維持原閘門。\n- 建議主責執行 `node --test 'lecture/新手投資講座/industry-map/pipeline/'*.test.mjs`、專用 CI 及既有 CAS 離線重播。\n\n未執行測試、網路或部署，未修改程式。",
+    "toolStarts": {
+      "task_read": 7,
+      "task_write": 1
+    },
+    "toolErrors": {}
+  },
+  "tools": {
+    "enabled": [
+      "task_read",
+      "task_write"
+    ],
+    "activeToolsObserved": [
+      "task_read,task_write"
+    ],
+    "activeToolsRecords": 2,
+    "blockedCalls": [],
+    "calls": {
+      "task_read": {
+        "ok": 7,
+        "rejected": 0
+      },
+      "task_write": {
+        "ok": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "files": {
+    "read": [
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+        "sourceSha256": "a6cb848bac54fcf47ece5d7a580882133514adbf0138a2ddf7461769d2965911"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs",
+        "sourceSha256": "ade3a16c92fc97e325169a6c3dd6042b270522c6184f6b85d48c09242a4aaacd"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/early-market.mjs",
+        "sourceSha256": "23a9362da57421526d705537309acf3a705027ee30de83725e4365bd51e37775"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.mjs",
+        "sourceSha256": "5e6efa1396559c4032e02694234f481b4307824b7b17883fdfc4245214910044"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/test/core-fixtures.mjs",
+        "sourceSha256": "68d5a3ce3adb6ae18caa5195a961a408acbb33530183d2f059effc32f851a644"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+        "sourceSha256": "14b6d36494868c72bc8ef438cc8111c697f65dea1d9341b9ec2b1a98998761c1"
+      }
+    ],
+    "write": [
+      {
+        "path": ".tmp/gdata05-pi-review.md",
+        "required": true,
+        "sourceSha256": null,
+        "declaredBaseSha256": null,
+        "outputSha256": "7644df9e74dfa05c0c98606f4903cc2ff99049384df5b334f7c952f524fc4136",
+        "bytes": 5846,
+        "writtenByTool": true,
+        "changed": true
+      }
+    ]
+  },
+  "unexpectedPacketFiles": [],
+  "endedAt": "2026-10-24T02:54:25.959Z",
+  "nextStep": "整合者讀 /home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/files 裡的產物、跑驗收；通過後 node scripts/lib/pi-task-runner.mjs apply /home/chenkuichen/app/test/.tmp/pi-tasks/imap-gdata05-listing-day/20261024T025237Z-2846df/receipt.json"
+}

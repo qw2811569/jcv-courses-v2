@@ -1,0 +1,885 @@
+imap-tests	Set up job	﻿2026-10-24T03:09:46.6774428Z Current runner version: '2.338.0'
+imap-tests	Set up job	2026-10-24T03:09:46.6782123Z Runner name: 'jcv-ci-1-p4'
+imap-tests	Set up job	2026-10-24T03:09:46.6783077Z Runner group name: 'Default'
+imap-tests	Set up job	2026-10-24T03:09:46.6784095Z Machine name: 'jcv-ci-1'
+imap-tests	Set up job	2026-10-24T03:09:46.6786956Z ##[group]GITHUB_TOKEN Permissions
+imap-tests	Set up job	2026-10-24T03:09:46.6789329Z Contents: read
+imap-tests	Set up job	2026-10-24T03:09:46.6790123Z Metadata: read
+imap-tests	Set up job	2026-10-24T03:09:46.6790702Z ##[endgroup]
+imap-tests	Set up job	2026-10-24T03:09:46.6793069Z Secret source: Actions
+imap-tests	Set up job	2026-10-24T03:09:46.6794086Z Cache mode: write
+imap-tests	Set up job	2026-10-24T03:09:46.6794896Z Prepare workflow directory
+imap-tests	Set up job	2026-10-24T03:09:46.7257349Z Prepare all required actions
+imap-tests	Set up job	2026-10-24T03:09:46.7304875Z Getting action download info
+imap-tests	Set up job	2026-10-24T03:09:47.4021710Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+imap-tests	Set up job	2026-10-24T03:09:47.9661128Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+imap-tests	Set up job	2026-10-24T03:09:48.7369699Z Complete job name: imap-tests
+imap-tests	Record workflow and runner provenance	﻿2026-10-24T03:09:48.8040465Z ##[group]Run printf 'runner=%s user=%s\nworkflow_ref=%s\nworkflow_sha=%s\ncheckout_sha=%s\n' "$RUNNER_NAME" "$(id -un)" "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" "$GITHUB_SHA"
+imap-tests	Record workflow and runner provenance	2026-10-24T03:09:48.8042868Z ^[[36;1mprintf 'runner=%s user=%s\nworkflow_ref=%s\nworkflow_sha=%s\ncheckout_sha=%s\n' "$RUNNER_NAME" "$(id -un)" "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" "$GITHUB_SHA"^[[0m
+imap-tests	Record workflow and runner provenance	2026-10-24T03:09:48.8060149Z shell: /usr/bin/bash -e {0}
+imap-tests	Record workflow and runner provenance	2026-10-24T03:09:48.8061040Z env:
+imap-tests	Record workflow and runner provenance	2026-10-24T03:09:48.8061565Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+imap-tests	Record workflow and runner provenance	2026-10-24T03:09:48.8062263Z ##[endgroup]
+imap-tests	Record workflow and runner provenance	2026-10-24T03:09:48.8199818Z runner=jcv-ci-1-p4 user=jcvp4ci
+imap-tests	Record workflow and runner provenance	2026-10-24T03:09:48.8201792Z workflow_ref=qw2811569/jcv-courses/.github/workflows/p4-ci.yml@refs/heads/ci/imap-gdata05-listing-day
+imap-tests	Record workflow and runner provenance	2026-10-24T03:09:48.8203309Z workflow_sha=0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23
+imap-tests	Record workflow and runner provenance	2026-10-24T03:09:48.8204253Z checkout_sha=0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-10-24T03:09:48.8462552Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8463453Z with:
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8463942Z   persist-credentials: false
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8464528Z   repository: qw2811569/jcv-courses
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8468588Z   token: ***
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8469224Z   ssh-strict: true
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8469715Z   ssh-user: git
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8470185Z   clean: true
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8470680Z   sparse-checkout-cone-mode: true
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8471277Z   fetch-depth: 1
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8471755Z   fetch-tags: false
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8472252Z   show-progress: true
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8472801Z   lfs: false
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8473254Z   submodules: false
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8473751Z   set-safe-directory: true
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8474307Z   allow-unsafe-pr-checkout: false
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8474881Z env:
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8475348Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.8475958Z ##[endgroup]
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9504728Z Syncing repository: qw2811569/jcv-courses
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9507469Z ##[group]Getting Git version info
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9509212Z Working directory is '/srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses'
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9511322Z [command]/usr/bin/git version
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9513474Z git version 2.43.0
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9542272Z ##[endgroup]
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9553960Z Temporarily overriding HOME='/srv/jcv-p4-ci/job/work/_temp/78e8d64a-e554-4b47-bb28-1e8eee121df3' before making global git config changes
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9557598Z Adding repository directory to the temporary git global config as a safe directory
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9560040Z [command]/usr/bin/git config --global --add safe.directory /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9599893Z Deleting the contents of '/srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses'
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9622312Z ##[group]Initializing the repository
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9623821Z [command]/usr/bin/git init /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9650203Z hint: Using 'master' as the name for the initial branch. This default branch name
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9653821Z hint: is subject to change. To configure the initial branch name to use in all
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9655572Z hint: of your new repositories, which will suppress this warning, call:
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9656639Z hint: 
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9657470Z hint: 	git config --global init.defaultBranch <name>
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9658410Z hint: 
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9659536Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9660905Z hint: 'development'. The just-created branch can be renamed via this command:
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9661999Z hint: 
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9662775Z hint: 	git branch -m <name>
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9663945Z Initialized empty Git repository in /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses/.git/
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9668867Z [command]/usr/bin/git remote add origin https://github.com/qw2811569/jcv-courses
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9709812Z ##[endgroup]
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9711385Z ##[group]Disabling automatic garbage collection
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9712572Z [command]/usr/bin/git config --local gc.auto 0
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9749954Z ##[endgroup]
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9751168Z ##[group]Setting up auth
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9754152Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:48.9791521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:49.0052764Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:49.0088808Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:49.0354962Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:49.0391887Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:49.0650841Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:49.0695493Z ##[endgroup]
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:49.0705442Z ##[group]Fetching the repository
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:09:49.0707719Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23:refs/remotes/origin/ci/imap-gdata05-listing-day
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:10.0982129Z From https://github.com/qw2811569/jcv-courses
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:10.0984775Z  * [new ref]         0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23 -> origin/ci/imap-gdata05-listing-day
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:10.1024923Z ##[endgroup]
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:10.1025881Z ##[group]Determining the checkout info
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:10.1059926Z ##[endgroup]
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:10.1071092Z [command]/usr/bin/git sparse-checkout disable
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:10.1130391Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:10.1180136Z ##[group]Checking out the ref
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:10.1181134Z [command]/usr/bin/git checkout --progress --force -B ci/imap-gdata05-listing-day refs/remotes/origin/ci/imap-gdata05-listing-day
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.1880137Z Updating files:  27% (1984/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.2070951Z Updating files:  28% (2028/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.2385242Z Updating files:  29% (2100/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.2624019Z Updating files:  30% (2172/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.2961746Z Updating files:  31% (2245/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.3684880Z Updating files:  32% (2317/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.5000669Z Updating files:  33% (2390/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.5143552Z Updating files:  34% (2462/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.7049895Z Updating files:  35% (2534/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:11.8584933Z Updating files:  36% (2607/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.0586017Z Updating files:  37% (2679/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.1352580Z Updating files:  38% (2752/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.2501855Z Updating files:  38% (2776/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.2689471Z Updating files:  39% (2824/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.2923814Z Updating files:  40% (2896/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.3449688Z Updating files:  41% (2969/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.3612535Z Updating files:  42% (3041/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.3886197Z Updating files:  43% (3114/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.5324455Z Updating files:  44% (3186/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.5512257Z Updating files:  45% (3258/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.6323397Z Updating files:  46% (3331/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.6758049Z Updating files:  47% (3403/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.7230019Z Updating files:  48% (3476/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.7293621Z Updating files:  49% (3548/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.8285198Z Updating files:  50% (3620/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:12.9231172Z Updating files:  51% (3693/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:13.1475980Z Updating files:  52% (3765/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:13.1776024Z Updating files:  52% (3836/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:13.3943388Z Updating files:  53% (3838/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:13.5935347Z Updating files:  54% (3910/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:13.7787978Z Updating files:  55% (3982/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:13.8927074Z Updating files:  56% (4055/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:14.1184797Z Updating files:  57% (4127/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:14.1285954Z Updating files:  58% (4200/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:14.5806384Z Updating files:  58% (4206/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:14.7084851Z Updating files:  59% (4272/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:14.7842743Z Updating files:  60% (4344/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:14.8652041Z Updating files:  61% (4417/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:14.9035316Z Updating files:  62% (4489/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:14.9828280Z Updating files:  63% (4562/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:15.1231967Z Updating files:  64% (4634/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:15.1300402Z Updating files:  65% (4706/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:15.2845832Z Updating files:  65% (4707/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:15.3704253Z Updating files:  66% (4779/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:15.4755273Z Updating files:  67% (4851/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:15.5413139Z Updating files:  68% (4924/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:15.7304086Z Updating files:  69% (4996/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:15.9501359Z Updating files:  70% (5068/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:16.1364135Z Updating files:  71% (5141/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:16.1377186Z Updating files:  71% (5189/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:16.2729874Z Updating files:  72% (5213/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:16.3772588Z Updating files:  73% (5286/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:16.4926186Z Updating files:  74% (5358/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:16.6118340Z Updating files:  75% (5430/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:16.7149617Z Updating files:  76% (5503/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:16.8828442Z Updating files:  77% (5575/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.0124800Z Updating files:  78% (5648/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.0718329Z Updating files:  79% (5720/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.0832309Z Updating files:  80% (5792/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.1210136Z Updating files:  81% (5865/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.1236610Z Updating files:  82% (5937/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.1451105Z Updating files:  82% (5964/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.3124802Z Updating files:  83% (6010/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.4690057Z Updating files:  84% (6082/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.5762874Z Updating files:  85% (6154/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.6121666Z Updating files:  86% (6227/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.6418654Z Updating files:  87% (6299/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.7813669Z Updating files:  88% (6372/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.8699126Z Updating files:  89% (6444/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.9332586Z Updating files:  90% (6516/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:17.9679888Z Updating files:  91% (6589/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.0274390Z Updating files:  92% (6661/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.0537482Z Updating files:  93% (6734/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.1207978Z Updating files:  94% (6806/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.1236755Z Updating files:  95% (6878/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.1903496Z Updating files:  95% (6895/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.1952162Z Updating files:  96% (6951/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.2419507Z Updating files:  97% (7023/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.2524124Z Updating files:  98% (7096/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.2574014Z Updating files:  99% (7168/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.2574563Z Updating files: 100% (7240/7240)
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.2575156Z Updating files: 100% (7240/7240), done.
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3172594Z Switched to a new branch 'ci/imap-gdata05-listing-day'
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3173745Z branch 'ci/imap-gdata05-listing-day' set up to track 'origin/ci/imap-gdata05-listing-day'.
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3395465Z ##[endgroup]
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3477906Z [command]/usr/bin/git log -1 --format=%H
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3482075Z 0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3506042Z ##[group]Removing auth
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3507367Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3561806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3803340Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3829776Z http.https://github.com/.extraheader
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.3851440Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.4402001Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.4671158Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.4719838Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+imap-tests	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:10:18.4969654Z ##[endgroup]
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-10-24T03:10:18.6291426Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.6291849Z with:
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.6292048Z   node-version: 24
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.6292251Z   cache: npm
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.6292513Z   always-auth: false
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.6292742Z   check-latest: false
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.6295421Z   token: ***
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.6295626Z env:
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.6295832Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.6296098Z ##[endgroup]
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.7844093Z Attempting to download 24...
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.7948608Z (node:90441) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:18.7949900Z (Use `node --trace-deprecation ...` to show where the warning was created)
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:19.8804024Z Acquiring 24.22.1 - x64 from https://github.com/actions/node-versions/releases/download/24.22.1-39619001896/node-24.22.1-linux-x64.tar.gz
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:20.8924055Z Extracting ...
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:20.9052117Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /srv/jcv-p4-ci/job/work/_temp/5b863dc2-1801-4241-8424-f9933ed0f84e -f /srv/jcv-p4-ci/job/work/_temp/78c979bc-b608-4d37-b466-489b1750e2bf
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:22.1590060Z Adding to the cache ...
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:25.8070703Z ##[group]Environment details
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:25.9281322Z node: v24.22.1
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:25.9281922Z npm: 11.19.1
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:25.9282443Z yarn: 
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:25.9283207Z ##[endgroup]
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:25.9295552Z [command]/srv/jcv-p4-ci/job/toolcache/node/24.22.1/x64/bin/npm config get cache
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:26.0421319Z /srv/jcv-p4-ci/job/home/.npm
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:26.6458769Z Cache hit for: node-cache-Linux-x64-npm-4df21d1ac8f5f8cb85eb85cfae0c1e5d3c73f4c757d7f3375d73e244fe27b2ef
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:26.6572197Z (node:90441) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:28.4147607Z Received 0 of 7654418 (0.0%), 0.0 MBs/sec
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:29.4151594Z Received 0 of 7654418 (0.0%), 0.0 MBs/sec
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:30.4154805Z Received 4194304 of 7654418 (54.8%), 1.3 MBs/sec
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:30.7512512Z Received 7654418 of 7654418 (100.0%), 2.2 MBs/sec
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:30.7513488Z Cache Size: ~7 MB (7654418 B)
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:30.7528852Z [command]/usr/bin/tar -xf /srv/jcv-p4-ci/job/work/_temp/89f1544c-115a-490e-81b6-fc6892b857cf/cache.tzst -P -C /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses --use-compress-program unzstd
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:30.7850167Z Cache restored successfully
+imap-tests	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:10:30.7868149Z Cache restored from key: node-cache-Linux-x64-npm-4df21d1ac8f5f8cb85eb85cfae0c1e5d3c73f4c757d7f3375d73e244fe27b2ef
+imap-tests	Install locked dependencies without lifecycle scripts	﻿2026-10-24T03:10:30.8116324Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+imap-tests	Install locked dependencies without lifecycle scripts	2026-10-24T03:10:30.8116813Z ^[[36;1mnpm ci --ignore-scripts --no-audit --no-fund^[[0m
+imap-tests	Install locked dependencies without lifecycle scripts	2026-10-24T03:10:30.8133379Z shell: /usr/bin/bash -e {0}
+imap-tests	Install locked dependencies without lifecycle scripts	2026-10-24T03:10:30.8133668Z env:
+imap-tests	Install locked dependencies without lifecycle scripts	2026-10-24T03:10:30.8133902Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+imap-tests	Install locked dependencies without lifecycle scripts	2026-10-24T03:10:30.8134186Z ##[endgroup]
+imap-tests	Install locked dependencies without lifecycle scripts	2026-10-24T03:10:32.1077673Z 
+imap-tests	Install locked dependencies without lifecycle scripts	2026-10-24T03:10:32.1085196Z added 45 packages in 1s
+imap-tests	Install Chromium only	﻿2026-10-24T03:10:32.1609313Z ##[group]Run npx --no-install playwright install chromium
+imap-tests	Install Chromium only	2026-10-24T03:10:32.1609799Z ^[[36;1mnpx --no-install playwright install chromium^[[0m
+imap-tests	Install Chromium only	2026-10-24T03:10:32.1625711Z shell: /usr/bin/bash -e {0}
+imap-tests	Install Chromium only	2026-10-24T03:10:32.1625963Z env:
+imap-tests	Install Chromium only	2026-10-24T03:10:32.1626181Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+imap-tests	Install Chromium only	2026-10-24T03:10:32.1626451Z ##[endgroup]
+imap-tests	Install Chromium only	2026-10-24T03:10:32.7280942Z Downloading Chrome for Testing 147.0.7727.15 (playwright chromium v1217) from https://cdn.playwright.dev/builds/cft/147.0.7727.15/linux64/chrome-linux64.zip
+imap-tests	Install Chromium only	2026-10-24T03:10:33.8004086Z |                                                                                |   0% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:35.7773026Z |■■■■■■■■                                                                        |  10% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:36.5610082Z |■■■■■■■■■■■■■■■■                                                                |  20% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:37.3300022Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:38.1251605Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:38.9472714Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:39.7386563Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:40.5589790Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:41.3227605Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:42.1167777Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:43.0244727Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 170.4 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:46.7830039Z Chrome for Testing 147.0.7727.15 (playwright chromium v1217) downloaded to /srv/jcv-p4-ci/job/browsers/chromium-1217
+imap-tests	Install Chromium only	2026-10-24T03:10:46.7849504Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+imap-tests	Install Chromium only	2026-10-24T03:10:47.6973387Z |                                                                                |   0% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7323925Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7441776Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7491143Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7573213Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7605448Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7623531Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7640502Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7697704Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7731163Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.7759493Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:47.8321628Z FFmpeg (playwright ffmpeg v1011) downloaded to /srv/jcv-p4-ci/job/browsers/ffmpeg-1011
+imap-tests	Install Chromium only	2026-10-24T03:10:47.8324765Z Downloading Chrome Headless Shell 147.0.7727.15 (playwright chromium-headless-shell v1217) from https://cdn.playwright.dev/builds/cft/147.0.7727.15/linux64/chrome-headless-shell-linux64.zip
+imap-tests	Install Chromium only	2026-10-24T03:10:48.8752863Z |                                                                                |   0% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:50.5503232Z |■■■■■■■■                                                                        |  10% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:51.0733893Z |■■■■■■■■■■■■■■■■                                                                |  20% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:51.5810455Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:52.1049968Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:52.6292964Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:53.1356168Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:53.6559544Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:54.1631199Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:54.7174089Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:55.2863628Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 112 MiB
+imap-tests	Install Chromium only	2026-10-24T03:10:57.5003684Z Chrome Headless Shell 147.0.7727.15 (playwright chromium-headless-shell v1217) downloaded to /srv/jcv-p4-ci/job/browsers/chromium_headless_shell-1217
+imap-tests	Check historical boundary receipts before tests	﻿2026-10-24T03:10:57.5574033Z ##[group]Run git diff --exit-code HEAD -- 'migration/industry-map/page-v3-preview/boundary-*-receipt.json'
+imap-tests	Check historical boundary receipts before tests	2026-10-24T03:10:57.5575166Z ^[[36;1mgit diff --exit-code HEAD -- 'migration/industry-map/page-v3-preview/boundary-*-receipt.json'^[[0m
+imap-tests	Check historical boundary receipts before tests	2026-10-24T03:10:57.5588843Z shell: /usr/bin/bash -e {0}
+imap-tests	Check historical boundary receipts before tests	2026-10-24T03:10:57.5589262Z env:
+imap-tests	Check historical boundary receipts before tests	2026-10-24T03:10:57.5589511Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+imap-tests	Check historical boundary receipts before tests	2026-10-24T03:10:57.5589817Z ##[endgroup]
+imap-tests	Run offline IMAP fixtures and Chromium checks	﻿2026-10-24T03:10:57.8317629Z ##[group]Run npm run test:imap
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:57.8318071Z ^[[36;1mnpm run test:imap^[[0m
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:57.8330940Z shell: /usr/bin/bash -e {0}
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:57.8331217Z env:
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:57.8331451Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:57.8331759Z ##[endgroup]
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.0366050Z 
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.0366857Z > jcv-courses@0.0.0 test:imap
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.0368063Z > node --test "lecture/新手投資講座/industry-map/**/*.test.mjs"
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.0368627Z 
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.1699696Z ✔ 100 分封頂，支援 array 與 {directions} (3.527589ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.1722300Z ✔ unknown level 拒絕，level 0 只產生一筆 deduction (0.6207ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.1743466Z ✔ 因子缺口依明確狀態標示，不改分數或重大估值門檻 (0.387091ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.1744503Z ✔ 估值採基準 upside，未比較或負值不採樂觀條件 (0.46244ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.1745089Z ✔ 同分以 id 排序且可重現 (0.45558ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.1745567Z ✔ level>0 或 true 缺 source 必拒絕 (0.44117ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.1746194Z ✔ 缺Q4事件與缺同窗估值各自標 major gap，且不重複扣分 (0.27651ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.1746721Z ✔ 各組合總分與扣分合計固定為100 (0.29771ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.1747478Z ✔ priority display retains all companies tied at the third seat (0.43716ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.2507979Z ✔ resolves real model inputs and Q4 output with external approval (4.07301ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.2534673Z ✔ self-declared approval and wrong external row hash are rejected (0.681699ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.2535712Z ✔ approval hash covers nested input, source quote, and earnings pointer changes (0.47434ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.2536635Z ✔ event quote must be present in the pinned source bytes (0.57616ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.2537817Z ✔ external model policy rejects a company/model mismatch (0.3925ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.2538655Z ✔ true model quarter is checked from sibling data, not row label (1.06614ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.2539599Z ✔ input and earnings roles must match external policy (1.56833ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.2540327Z ✔ company quantified requires a source quote containing literal quantity (1.89722ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.2568410Z ✔ unadopted counterfactual and duplicate inputs are rejected (1.36484ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6692761Z ✔ accepts exact bytes without consulting source provenance (5.08897ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6695082Z ✔ rejects one changed byte at unchanged size (36.450347ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6695883Z ✔ rejects an extra file (1.22084ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6708437Z ✔ rejects a missing file (1.13302ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6739221Z ✔ rejects a symlinked inventory file (1.17572ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6745212Z ✔ rejects unsafe path ../outside (66.601565ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6746120Z ✔ rejects unsafe path /outside (223.416483ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6746752Z ✔ rejects unsafe path nested/../data.bin (1.34162ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6747411Z ✔ rejects unsafe path nested\data.bin (1.11588ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6748433Z ✔ rejects duplicate manifest entry (1.06621ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6749174Z ✔ rejects empty manifest and incorrect totals (1.413999ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6749892Z ✔ archive accepts both external files and pinned triage (2.994551ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6750505Z ✔ archive rejects byte (1.66073ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6751007Z ✔ archive rejects extra (1.80705ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6756819Z ✔ archive rejects missing (1.83079ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6757600Z ✔ archive rejects changed triage even when manifest hash is updated (1.9785ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:10:58.6758331Z ✔ archive rejects duplicate external mapping (1.82932ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:03.7365122Z ✔ P4-only legacy build preserves archive and reproduces shipped bytes twice (5000.050176ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:03.7437409Z ℹ run 1: build 0.475s, total 3.182s; run 2: build 0.413s, total 1.319s
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.1467010Z ✔ 2026-10-08(Thu) cached 20-direction totals and seats equal independent brief expectations (23.430208ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.1532662Z ✔ exact negative boundary survives binary64 rounding: anchored (4.28639ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.1534221Z ✔ exact negative boundary survives binary64 rounding: research (3.50966ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.1535540Z ✔ total can reach -20; factor/catalyst scores and deduction sum remain valid (4.479869ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.1540527Z ✔ approved rule-only migration preserves direction content and attributes score/rank/seat changes to rule (603.941365ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.1541993Z ✔ rule adoption rejects owner role mismatch, stale review bytes and decision before authorization (466.701425ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2610012Z ✔ oracle packet, bytes, and SHA256: three-directions (5.38443ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2645382Z ✔ deterministic across repeated calls, key order, and direction order: three-directions (7.238779ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2646722Z ✔ does not mutate or retain mutable aliases into input: three-directions (2.19264ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2647676Z ✔ rejects invalid oracle input: wrong-schema (0.52633ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2650179Z ✔ rejects invalid oracle input: bad-release-id (0.34802ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2651016Z ✔ rejects invalid oracle input: impossible-date (0.30003ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2651924Z ✔ rejects invalid oracle input: duplicate-direction-id (0.32099ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2654419Z ✔ rejects invalid oracle input: unknown-seat (0.75955ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2655202Z ✔ rejects invalid oracle input: none-with-upside (0.29891ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2656098Z ✔ rejects invalid oracle input: unfilled-headline-slot (0.39314ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2656828Z ✔ rejects invalid oracle input: coverage-mismatch (0.26176ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2657524Z ✔ oracle weekday: 2026-09-18 (0.12743ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2658065Z ✔ oracle weekday: 2026-10-08 (0.06343ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2658586Z ✔ oracle weekday: 2026-10-14 (0.05403ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2659240Z ✔ oracle weekday: 2024-02-29 (0.04934ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2670185Z ✔ oracle weekday: 2000-01-01 (0.07549ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2671069Z ✔ oracle weekday: 1999-12-31 (0.05025ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2700164Z ✔ oracle weekday: 2026-12-31 (0.04958ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2713196Z ✔ oracle weekday: 2100-03-01 (0.04776ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2714018Z ✔ implementation contains no built-in Date usage (0.23099ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2714969Z ✔ canonical JSON sorts every object key lexicographically, including integer-looking keys (0.23198ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2716027Z ✔ canonical JSON uses JS default UTF-16 sorting and safely retains special property names (0.12809ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2716954Z ✔ canonical JSON preserves arrays and standard primitive escaping (0.18194ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2717981Z ✔ canonical JSON rejects non-JSON values, nonfinite numbers, sparse arrays, and cycles (0.32977ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2719109Z ✔ privacy canaries are absent and each private/unsafe entry is counted exactly once (1.78466ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2720197Z ✔ URL filtering checks HTTPS, credentials, decoded secret names, boundaries, and stable deduplication (1.468519ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2721592Z ✔ top-level and direction projections do not spread unknown private fields (1.48931ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2722588Z ✔ baseline reference and incomplete repricing coverage remain visible and deeply copied (0.92439ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2723479Z ✔ rejects additional invalid input: empty directions (0.25342ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2724225Z ✔ rejects additional invalid input: non-array directions (0.18429ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2725026Z ✔ rejects additional invalid input: duplicate representative code (0.33847ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2731608Z ✔ rejects additional invalid input: missing exact upside (0.39289ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2734108Z ✔ rejects additional invalid input: missing display upside (0.36284ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2768142Z ✔ rejects additional invalid input: null priced upside (0.31939ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2769921Z ✔ rejects additional invalid input: array priced upside (0.61095ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2770775Z ✔ rejects additional invalid input: closing headline slot (0.37081ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2771557Z ✔ rejects additional invalid input: missing headline (0.34411ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2772335Z ✔ rejects additional invalid input: invalid evaluation leap day (0.32738ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2819718Z ✔ rejects additional invalid input: malformed evaluation date (0.28497ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2824697Z ✔ rejects additional invalid input: market date trailing newline (0.27301ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2825592Z ✔ rejects additional invalid input: missing coverage (0.31748ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2826468Z ✔ rejects additional invalid input: missing public direction field (0.33331ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2827465Z ✔ releaseId requires a string, lowercase hex, and an exact full match (0.31695ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.2828402Z ✔ weekday validation rejects malformed dates and Gregorian century exceptions (0.26708ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.9571810Z ✔ packet Schema accepts independent Python oracle (5.33199ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.9578390Z ✔ assembler calls adopted packet projector and validates deterministic output (441.819377ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:05.9579893Z ✔ packet Schema fails closed on malformed exact, leaked extra field, invalid seat, missing threshold (1.61648ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2720318Z ✔ public exports and immutable rubric match the contract (3.275969ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2750686Z ✔ fixture exact result: wistron-w04-15x (1.1921ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2751691Z ✔ fixture engine compatibility and nearestness: wistron-w04-15x (1.41321ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2752454Z ✔ fixture exact result: wistron-192.22 (0.38623ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2753199Z ✔ fixture engine compatibility and nearestness: wistron-192.22 (0.39975ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2753896Z ✔ fixture exact result: wistron-192.23 (0.41522ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2754617Z ✔ fixture engine compatibility and nearestness: wistron-192.23 (0.31158ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2755319Z ✔ fixture exact result: wistron-stress-12x (0.25493ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2760759Z ✔ fixture engine compatibility and nearestness: wistron-stress-12x (1.12208ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2761589Z ✔ fixture exact result: iteq-w04 (0.30343ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2762288Z ✔ fixture engine compatibility and nearestness: iteq-w04 (0.30929ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2763049Z ✔ fixture exact result: winbond-undiluted (0.23473ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2763820Z ✔ fixture engine compatibility and nearestness: winbond-undiluted (0.25925ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2764522Z ✔ fixture exact result: winbond-diluted (0.15086ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2765252Z ✔ fixture engine compatibility and nearestness: winbond-diluted (0.24053ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2765916Z ✔ fixture exact result: kgi-pb (0.2246ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2766566Z ✔ fixture engine compatibility and nearestness: kgi-pb (0.247031ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2767236Z ✔ fixture exact result: kgi-pb-peer-0918 (0.206249ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2770058Z ✔ fixture engine compatibility and nearestness: kgi-pb-peer-0918 (0.30758ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2770813Z ✔ fixture exact result: visco-none (0.12218ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2797019Z ✔ fixture engine compatibility and nearestness: visco-none (0.11948ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2798322Z ✔ fixture exact result: pe-not-comparable (0.129531ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2799315Z ✔ fixture engine compatibility and nearestness: pe-not-comparable (0.204439ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2800122Z ✔ fixture exact result: boundary-10-anchored (0.20124ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2800895Z ✔ fixture engine compatibility and nearestness: boundary-10-anchored (0.18048ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2801703Z ✔ fixture exact result: boundary-10-research (0.18065ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2802472Z ✔ fixture engine compatibility and nearestness: boundary-10-research (0.1293ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2803212Z ✔ fixture exact result: boundary-20-anchored (0.16679ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2803969Z ✔ fixture engine compatibility and nearestness: boundary-20-anchored (0.13524ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2804696Z ✔ fixture exact result: boundary-20-research (0.72972ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2805437Z ✔ fixture engine compatibility and nearestness: boundary-20-research (0.11856ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2806972Z ✔ fixture exact result: boundary-30-anchored (0.15107ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2808007Z ✔ fixture engine compatibility and nearestness: boundary-30-anchored (0.1053ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2808749Z ✔ fixture exact result: boundary-30-research (0.15432ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2810005Z ✔ fixture engine compatibility and nearestness: boundary-30-research (0.10157ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2810740Z ✔ fixture exact result: boundary-40-anchored (0.14225ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2811480Z ✔ fixture engine compatibility and nearestness: boundary-40-anchored (0.95121ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2812218Z ✔ fixture exact result: boundary-40-research (0.14404ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2812967Z ✔ fixture engine compatibility and nearestness: boundary-40-research (0.11727ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2813641Z ✔ fixture exact result: below-10 (0.13295ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2814309Z ✔ fixture engine compatibility and nearestness: below-10 (0.14268ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2814968Z ✔ fixture exact result: negative-upside (0.18228ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2815704Z ✔ fixture engine compatibility and nearestness: negative-upside (0.20222ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2816391Z ✔ fixture exact result: negative-eps (0.10218ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2817079Z ✔ fixture engine compatibility and nearestness: negative-eps (0.15142ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2817839Z ✔ fixture exact result: display-half-up (0.12177ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2818598Z ✔ fixture engine compatibility and nearestness: display-half-up (0.15779ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2819463Z ✔ fixture exact result: display-half-up-negative (0.12395ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2820541Z ✔ fixture engine compatibility and nearestness: display-half-up-negative (0.18234ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2821299Z ✔ fixture exact result: near-40-below (0.21152ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2822055Z ✔ fixture engine compatibility and nearestness: near-40-below (0.14103ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2823413Z ✔ fixture invalid input throws: close-zero (0.23869ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2827499Z ✔ fixture invalid input throws: close-number-type (0.06632ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2831637Z ✔ fixture invalid input throws: eps-exponent (0.06774ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2841212Z ✔ fixture invalid input throws: multiple-zero (0.0778ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2842202Z ✔ fixture invalid input throws: quality-missing-when-comparable (0.10165ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2846346Z ✔ fixture invalid input throws: none-but-comparable (0.08645ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2847333Z ✔ fixture invalid input throws: pb-both-pb-and-peer (0.07371ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2849655Z ✔ fixture invalid input throws: pb-neither-pb-nor-peer (0.06632ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2850715Z ✔ fixture invalid input throws: pb-peer-close-zero (0.07236ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2851454Z ✔ fixture invalid input throws: unknown-method (0.06359ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2854463Z ✔ PB peer mode uses the exact ratio, not a decimal PB approximation (0.30618ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2858134Z ✔ rounding the peer PB first must not change an exact scoring boundary (0.51457ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2862111Z ✔ PB requires exactly one mode key, including explicitly null or undefined keys (0.50557ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2866074Z ✔ PB peer validation rejects invalid objects, decimals, and nonpositive values (1.04081ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2870244Z ✔ PB peer close drives fair value without mutation or bypassing comparability (0.23806ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2881102Z ✔ display-first threshold path must differ from the exact path (0.17609ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2887102Z ✔ Wistron valuation score never increases from 150.00 to 300.00 in 0.01 steps (202.065265ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2888257Z ✔ parseDecimal creates canonical exact fractions without precision loss (0.25608ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2889323Z ✔ parseDecimal rejects non-strings with TypeError (0.276969ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2890189Z ✔ parseDecimal rejects malformed strings and all surrounding whitespace (0.33198ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2891031Z ✔ formatRational reduces fractions and canonicalizes zero (0.105769ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2891870Z ✔ displayFixed is half-away-from-zero and never prints negative zero (0.33057ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2892779Z ✔ rational APIs reject non-BigInt components and nonpositive denominators (0.48341ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2893586Z ✔ additional input validation and zero EPS behavior (0.48755ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2897625Z ✔ custom scores and deductions still use exact integer arithmetic and clamp at zero (0.51114ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2898706Z ✔ each threshold is inclusive, and exact prices on either side earn the adjacent score (1.9571ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2899951Z ✔ every engine boundary maps exactly, just below cannot round up, just above may round down (2.05801ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2900933Z ✔ near-40-below really returns the immediate predecessor of 40 (0.44706ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2902861Z ✔ ordinary rational conversions choose known nearest binary64 encodings (0.55994ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2903926Z ✔ binary64 midpoint ties choose even significands without double rounding (0.61198ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2907055Z ✔ subnormal rounding preserves the sign comparison at zero (1.01ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2909253Z ✔ huge exact rationals choose the nearest finite endpoint, not Infinity or NaN (2.29734ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2910787Z ✔ deterministic exact-distance property sweep across boundaries and interiors (7.554479ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2930710Z ✔ RUBRIC_V2 matches the oracle rubric and is deeply immutable (0.28134ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2931509Z ✔ v2 fixture exact result: wistron-w04-15x (0.39305ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2932173Z ✔ v2 fixture exact result: wistron-192.22 (0.22001ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2932801Z ✔ v2 fixture exact result: wistron-192.23 (0.18195ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2933429Z ✔ v2 fixture exact result: wistron-stress-12x (0.2279ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2935001Z ✔ v2 fixture exact result: iteq-w04 (0.20085ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2935818Z ✔ v2 fixture exact result: winbond-undiluted (0.18361ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2936471Z ✔ v2 fixture exact result: winbond-diluted (0.16533ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2937058Z ✔ v2 fixture exact result: kgi-pb (0.1864ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2940791Z ✔ v2 fixture exact result: kgi-pb-peer-0918 (0.17937ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2943528Z ✔ v2 fixture exact result: visco-none (0.11231ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2951304Z ✔ v2 fixture exact result: pe-not-comparable (0.09755ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2952283Z ✔ v2 fixture exact result: boundary-10-anchored (0.16114ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2956460Z ✔ v2 fixture exact result: boundary-10-research (0.15902ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2960124Z ✔ v2 fixture exact result: boundary-20-anchored (0.15173ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2963592Z ✔ v2 fixture exact result: boundary-20-research (0.14826ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2967928Z ✔ v2 fixture exact result: boundary-30-anchored (0.17462ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.2976055Z ✔ v2 fixture exact result: boundary-30-research (0.17514ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3000481Z ✔ v2 fixture exact result: boundary-40-anchored (0.18755ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3023875Z ✔ v2 fixture exact result: boundary-40-research (0.15516ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3024619Z ✔ v2 fixture exact result: below-10 (0.16102ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3025927Z ✔ v2 fixture exact result: negative-upside (0.21042ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3026571Z ✔ v2 fixture exact result: negative-eps (0.10549ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3027196Z ✔ v2 fixture exact result: display-half-up (0.15393ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3027980Z ✔ v2 fixture exact result: display-half-up-negative (0.15071ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3028655Z ✔ v2 fixture exact result: near-40-below (0.159109ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3029416Z ✔ v2 fixture exact result: neg-boundary-10 (0.17102ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3030034Z ✔ v2 fixture exact result: neg-boundary-20 (0.175651ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3030704Z ✔ v2 fixture exact result: neg-boundary-30 (0.147851ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3031313Z ✔ v2 fixture exact result: neg-boundary-40 (0.155089ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3031932Z ✔ v2 fixture exact result: neg-just-below-10 (0.172969ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3032564Z ✔ v2 fixture exact result: neg-just-below-40 (0.147329ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3033177Z ✔ v2 fixture exact result: neg-60-research (0.187949ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3033774Z ✔ v2 fixture exact result: iteq-1008 (0.21204ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3034359Z ✔ v2 fixture exact result: nanya-1008 (0.194209ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3034975Z ✔ v2 fixture invalid input throws: close-zero (0.117829ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3035907Z ✔ v2 fixture invalid input throws: close-number-type (0.060169ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3036614Z ✔ v2 fixture invalid input throws: eps-exponent (0.07352ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3037294Z ✔ v2 fixture invalid input throws: multiple-zero (0.062609ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3038170Z ✔ v2 fixture invalid input throws: quality-missing-when-comparable (0.046891ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3039109Z ✔ v2 fixture invalid input throws: none-but-comparable (0.063589ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3039862Z ✔ v2 fixture invalid input throws: pb-both-pb-and-peer (0.06242ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3073641Z ✔ v2 fixture invalid input throws: pb-neither-pb-nor-peer (0.0611ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3078358Z ✔ v2 fixture invalid input throws: pb-peer-close-zero (0.06568ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3079315Z ✔ v2 fixture invalid input throws: unknown-method (0.074249ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3080214Z ✔ explicit RUBRIC_V1 and absent or empty negativeBands preserve every v1 output byte (2.938599ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3081151Z ✔ v2 monotonic score from +60% to -60% in 0.01 price steps: anchored (477.175965ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3081992Z ✔ v2 monotonic score from +60% to -60% in 0.01 price steps: research (466.969174ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3083013Z ✔ v2 all exact fixture thresholds agree with actual scores: wistron-w04-15x (0.6936ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3083894Z ✔ v2 all exact fixture thresholds agree with actual scores: wistron-192.22 (0.446169ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3084772Z ✔ v2 all exact fixture thresholds agree with actual scores: wistron-192.23 (0.394829ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3085672Z ✔ v2 all exact fixture thresholds agree with actual scores: wistron-stress-12x (0.358831ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3086535Z ✔ v2 all exact fixture thresholds agree with actual scores: iteq-w04 (0.379769ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3087781Z ✔ v2 all exact fixture thresholds agree with actual scores: winbond-undiluted (0.36136ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3092704Z ✔ v2 all exact fixture thresholds agree with actual scores: winbond-diluted (0.33364ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3093664Z ✔ v2 all exact fixture thresholds agree with actual scores: kgi-pb (0.39955ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3094567Z ✔ v2 all exact fixture thresholds agree with actual scores: kgi-pb-peer-0918 (0.37881ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3095493Z ✔ v2 all exact fixture thresholds agree with actual scores: boundary-10-anchored (0.33833ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3096428Z ✔ v2 all exact fixture thresholds agree with actual scores: boundary-10-research (0.3408ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3097351Z ✔ v2 all exact fixture thresholds agree with actual scores: boundary-20-anchored (0.31914ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3098358Z ✔ v2 all exact fixture thresholds agree with actual scores: boundary-20-research (0.33391ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3099403Z ✔ v2 all exact fixture thresholds agree with actual scores: boundary-30-anchored (0.5739ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3111813Z ✔ v2 all exact fixture thresholds agree with actual scores: boundary-30-research (0.32044ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3112842Z ✔ v2 all exact fixture thresholds agree with actual scores: boundary-40-anchored (0.33521ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3113811Z ✔ v2 all exact fixture thresholds agree with actual scores: boundary-40-research (0.31604ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3114687Z ✔ v2 all exact fixture thresholds agree with actual scores: below-10 (0.35262ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3115554Z ✔ v2 all exact fixture thresholds agree with actual scores: negative-upside (0.33553ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3116432Z ✔ v2 all exact fixture thresholds agree with actual scores: display-half-up (0.33709ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3117356Z ✔ v2 all exact fixture thresholds agree with actual scores: display-half-up-negative (0.35591ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3118361Z ✔ v2 all exact fixture thresholds agree with actual scores: near-40-below (0.61133ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3119369Z ✔ v2 all exact fixture thresholds agree with actual scores: neg-boundary-10 (0.43925ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3120535Z ✔ v2 all exact fixture thresholds agree with actual scores: neg-boundary-20 (0.46577ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3121650Z ✔ v2 all exact fixture thresholds agree with actual scores: neg-boundary-30 (0.42792ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3122499Z ✔ v2 all exact fixture thresholds agree with actual scores: neg-boundary-40 (0.44264ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3123373Z ✔ v2 all exact fixture thresholds agree with actual scores: neg-just-below-10 (0.41698ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3124247Z ✔ v2 all exact fixture thresholds agree with actual scores: neg-just-below-40 (0.39294ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3125104Z ✔ v2 all exact fixture thresholds agree with actual scores: neg-60-research (0.69555ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3125952Z ✔ v2 all exact fixture thresholds agree with actual scores: iteq-1008 (0.47242ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3126786Z ✔ v2 all exact fixture thresholds agree with actual scores: nanya-1008 (0.476479ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3127774Z ✔ v2 direct threshold prices and price + 0.01 earn the declared adjacent scores (1.694629ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3128732Z ✔ v2 negative boundaries use exact strict comparisons, not display or binary64 (3.191ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3129818Z ✔ v2 custom negative scores are not deducted, and gaps depend on upside, not zero score (0.39521ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3130893Z ✔ v2 zero or negative fair values have negative scores but no thresholds; comparability still gates scoring (0.33436ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:07.3132109Z ✔ negativeBands validation requires four exact ordered edges and negative safe integer scores (1.68727ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:08.0967533Z ✔ 2026-10-23(Fri) reviewed typhoon closure changes the session and deadline (78.322974ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:08.2381944Z ✔ scheduled early run on the closure skips with zero HTTP and saves the actual session (41.047637ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:08.2387226Z ✔ closure is exact reviewed evidence, never inferred from an empty endpoint (3.06861ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:08.2388895Z ✔ future closure does not invalidate the immutable prior full market inherited by early (98.976073ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:08.9448290Z ✔ unverified URL refresh maximum two/day persists across clients and failures; raw never deleted (149.335929ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:09.0032620Z ✔ B1 immutable starts/finishes, distinct lock-busy record, watchdog and success preserve lastFailure (58.461025ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0063478Z ✔ same approved synthetic input computes deterministic bytes and R119 seats (460.762366ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0070634Z ✔ calendar: national holiday (8.33947ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0072143Z ✔ calendar: before close (0.85157ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0079382Z ✔ calendar: after close (0.81741ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0091083Z ✔ calendar: weekend (1.29453ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0130521Z ✔ calendar: lunar new year (2.1937ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0218804Z ✔ calendar: UTC converted to Taipei (0.7541ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0219761Z ✔ calendar: uncovered year (0.83815ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0220460Z ✔ G-CAL-01 rejects official status timeout (0.5848ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0221117Z ✔ G-CAL-01 rejects official status error (0.57453ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0221759Z ✔ G-CAL-01 rejects official status empty (1.21248ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0222408Z ✔ G-CAL-01 rejects official status partial (0.461689ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0223134Z ✔ G-CAL-01 rejects official status unknown (0.4165ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0223917Z ✔ G-CAL-01 rejects source hash drift and invented holiday (18.945709ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0224688Z ✔ G-CAL-01 missing market data never becomes a holiday (18.486279ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0225340Z ✔ G-DATA-01 wrong returned year (18.577128ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0225894Z ✔ G-DATA-01 wrong weekday (17.975619ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0226410Z ✔ G-DATA-02 zero close (18.388849ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0226930Z ✔ G-DATA-02 infinite close (18.265038ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0227465Z ✔ G-DATA-02 rounds to zero (17.973689ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0227992Z ✔ G-DATA-02 missing window (19.147588ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0228555Z ✔ G-DATA-02 nonfinite benchmark (62.264226ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0229215Z ✔ G-DATA-02 wrong basis (18.385998ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0229753Z ✔ G-DATA-02 holiday window (19.064189ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0230629Z ✔ G-DATA-03 duplicate code (17.923089ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0231208Z ✔ G-DATA-03 missing representative (17.892218ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0231763Z ✔ G-DATA-03 invalid market (17.800589ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0232283Z ✔ G-DATA-03 missing filings (126.76778ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0232884Z ✔ G-DATA-04 empty anchors (103.688223ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0233469Z ✔ G-DATA-04 rounded match is insufficient (106.201592ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0234076Z ✔ G-DATA-04 wrong deterministic seed (104.164412ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0234713Z ✔ G-DATA-05 exceptional return missing event (17.982309ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0235310Z ✔ G-DATA-05 label without record (18.812958ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0235970Z ✔ G-ENG-02 invalid factor edit blocked before engine (110.268112ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0236630Z ✔ G-ENG-02 edited unapproved bundle (110.313562ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0237179Z ✔ G-ENG-03 expired rubric (16.885539ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0237799Z ✔ G-ENG-03 historical date conflict stays blocked (17.473539ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0238624Z ✔ G-ENG-01 rejects corrupted score sum/range and frozen-engine rule mismatch (19.560989ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0239696Z ✔ expiry inclusive endpoint and source paths; score preserved, priority removed (22.395838ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0240564Z ✔ new announced quarter preserves score but excludes priority (148.266259ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0241505Z ✔ anchored price threshold and hypothetical quality change are distinct tie sensitivities (41.787397ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0242375Z ✔ G-DET-01 intentionally nondeterministic builder blocked (0.21024ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0243322Z ✔ G-DIFF-01 baseline and three-way price attribution; tampered prior scores blocked (494.171753ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0244160Z ✔ G-DIFF-01 no evidence for changed tracked field blocks (23.099518ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0245218Z ✔ three-way expiry attribution changes seats without changing scores (380.936662ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0246116Z ✔ three-way new-filing attribution excludes priority while total unchanged (378.999821ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0247034Z ✔ G-ENG-02 changed rubric bytes cannot silently inherit judgment approval (108.559442ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0247929Z ✔ G-DATA-03 each unexplained universe addition blocks even below 2 percent (109.793392ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0248894Z ✔ G-DATA-03 addition accepts a byte-bound native TWSE listing record; altered bytes block (196.651815ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0249893Z ✔ official parsers reject old year and empty partial market (0.51023ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0250783Z ✔ archive adapter 2026-09-16(Wed) identifies missing data; no pass fabrication (352.277004ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0251708Z ✔ archive adapter 2026-09-18(Fri) identifies missing data; no pass fabrication (219.768483ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0252779Z ✔ historical 2026-09-18(Fri): 20 totals, six factors, ranks, majorGaps match golden; titles new (245.879952ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0253584Z ✔ G-ENG-02 missing adopted record (30.569658ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0254151Z ✔ G-ENG-02 missing ruling id (26.991778ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0254721Z ✔ G-ENG-02 review hash mismatch (29.013277ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0255299Z ✔ G-ENG-02 wrong required role/scope (34.905488ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0255864Z ✔ G-ENG-02 missing validUntil (28.758748ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0256402Z ✔ G-ENG-02 missing decidedAt (26.824198ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0257027Z ✔ G-ENG-02 decision after runDate (28.260338ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0257653Z ✔ G-ENG-02 evaluation before validFrom (28.196589ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0258260Z ✔ G-ENG-02 approval validity expired (26.733667ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0258854Z ✔ G-ENG-02 unbound base migration (29.791187ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0259548Z ✔ G-ENG-02 rejects superseded-ruling (29.212198ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0260377Z ✔ G-ENG-02 rejects partially-superseded-unknown-scope (26.798438ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0261137Z ✔ G-ENG-02 rejects missing-review (28.719908ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0261810Z ✔ G-ENG-02 rejects review-FAIL (28.399648ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.0262665Z ✔ G-ENG-02 requires explicit runDate; assembler does not infer it from market date (108.595772ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.6852209Z ✔ critical representative or valuation peer missing close stops (132.46895ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.6855273Z ✔ noncritical no-trade stock passes with null endpoint reasons, including sampled stock (159.605408ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.6866672Z ✔ 94% coverage stops; 95% boundary passes (186.692506ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.6875327Z ✔ null without reason and invalid benchmark still stop (60.552826ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.6876525Z ✔ invalid raw start cannot become adjusted return; adjusted-only gaps carry exact reason (0.480889ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:14.7212411Z ✔ complete CAS replay never contacts network or changes exhausted budget; missing input needs preflight (38.974078ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.3740992Z ✔ critical set follows adopted representative and peer, without a fixed peer code (75.413045ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.5610537Z ✔ early uses exactly two official close requests, full key coverage and zero FinMind (193.681916ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.5840493Z ✔ early fails closed: previous day (23.262668ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.6105998Z ✔ early fails closed: wrong year (26.548658ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.6334454Z ✔ early fails closed: empty (22.669268ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.6880151Z ✔ early fails closed: missing representative (54.407116ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.7121828Z ✔ early fails closed: missing peer (23.656168ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.7426600Z ✔ early fails closed: +10% without event (30.867768ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.7679877Z ✔ early fails closed: -10% without event (25.024898ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.8124215Z ✔ a FinMind call is blocked before transport; HTTP empty and network failure wait (44.271677ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:15.8448636Z ✔ scope cannot bypass full gates, critical missing price and abnormal change still stop (32.337658ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:18.9704659Z ✔ unavailable engine/render gate preserves current, writes stopped critical status (3125.304486ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:24.5929988Z ✔ full reconciliation checks all peer closes and direction scores; mismatch publishes and queues notification (5611.19389ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:24.5939400Z ✔ Taipei auto mode, early retries, actual HHMM and next-day full ordering obey isNewer contract (11.474019ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:24.7712949Z ✔ previous full bytes retain their market date; v2 heat, KPI and query explicitly label it (177.775527ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:31.4266863Z ✔ real runner path publishes early, saves peer and scope, and every same-day retry makes zero requests (6655.289512ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:34.5479509Z ✔ runner waiting receipt preserves current and never treats previous-date as holiday (3121.686027ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:37.6915918Z ✔ runner waiting receipt preserves current and never treats empty-response as holiday (3143.355305ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:40.8704237Z ✔ runner waiting receipt preserves current and never treats missing-representative as holiday (3178.547123ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:44.0357883Z ✔ runner refuses early when fresh official filings cannot be checked; no partial publication (3165.164143ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:44.0499756Z ✔ scheduled holiday early triggers skip without credentials, HTTP or public status mutation (14.682969ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.3765895Z ✔ early success never postpones a missed full-market deadline (6326.505637ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.5250877Z ✔ raw content addressing: fixed gzip mtime, repeat identity, corruption blocks overwrite (15.912968ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.5279918Z ✔ raw cannot be stored inside the worktree (0.43512ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.5469336Z ✔ SECRET_IN_RESPONSE blocks reflected credential before raw/index write, even HTTP error (22.940998ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.5479475Z ✔ SECRET_IN_RESPONSE also checks decoded JSON strings (1.31971ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.5490597Z ✔ G-CAL-01 network timeout stays unknown (1.03973ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.5499564Z ✔ G-CAL-01 network http-error stays unknown (0.914189ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.5514645Z ✔ G-CAL-01 network empty stays unknown (1.407651ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.5530476Z ✔ G-CAL-01 network html stays unknown (1.430789ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.8632032Z ✔ FinMind live adapter contract with synthetic endpoints: full windows, deterministic anchors, CAS (309.685797ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.9455865Z ✔ ingest failure year returns no market snapshot (82.381994ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:50.9970651Z ✔ ingest failure empty returns no market snapshot (51.559836ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:51.0581934Z ✔ ingest failure partial returns no market snapshot (61.053955ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:51.3383961Z ✔ ingest failure mismatch returns no market snapshot (163.678198ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:51.3389475Z ✔ official filings adapter supports ROC year, English TPEx keys and newer quarter (25.032158ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:51.3391004Z ✔ filings unknown empty market blocks whole snapshot (18.271549ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:51.3392262Z ✔ filings unknown missing representative blocks whole snapshot (18.102269ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:51.3393416Z ✔ filings unknown invalid quarter blocks whole snapshot (17.866168ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:51.3394422Z ✔ filings unknown future year blocks whole snapshot (17.772059ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:51.3395619Z ✔ missing canonical EPS periodEnd fails rather than defaulting to no new filing (18.248789ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:51.3579654Z ✔ filings endpoint failure rejects; it does not produce unchanged-quarter fallback (20.313858ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:55.3534827Z ✔ runLive explicit historical replay publishes complete CAS with zero HTTP and no quota preflight (3995.319571ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:11:58.7805258Z ✔ partial CAS re-fetches four official market URLs and admits the fresh universe (F1) (3427.055494ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:04.0915103Z ✔ scheduled publisher waits for a watchdog holding run.lock 2s, then publishes (5310.863263ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:08.2137560Z ✔ scheduled publisher records busy only after the wait limit, without touching status (4121.326961ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:08.2295478Z ✔ lock wait: scheduled defaults to 300s, env override, manual/preview/watchdog stay nonblock (16.137339ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:11.5072152Z ✔ full release of D at 18:30 sets next deadline from D (holiday+weekend), watchdog stays normal (3277.985065ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:14.7263933Z ✔ full release of D at 20:00 sets next deadline from D (holiday+weekend), watchdog stays normal (3218.471829ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:15.0305579Z ✔ failed full run keeps the pending deadline instead of recomputing from now (304.654667ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:15.0862373Z ✔ deadlineAfterTradeDate skips weekends and holidays; publish failure uses the pending deadline (55.491446ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:16.4074027Z ✔ G-DATA-05 ingests byte-bound IPO-day exception for TWSE (1321.356742ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:17.7035073Z ✔ G-DATA-05 ingests byte-bound IPO-day exception for TPEx (1295.761643ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:18.3366204Z ✔ credential selects only exact token key; missing file and errors never disclose secrets (38.260467ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:18.4168218Z ✔ shared budget survives fresh clients, caches exact dataset/date hash, never persists credentials (79.722914ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:18.4300894Z ✔ raising the daily limit preserves same-day calls from the old 20 cap (13.738789ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:18.7838016Z ✔ hard 40 limit includes quota queries and HTTP failures across clients (353.502164ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:18.7947283Z ✔ quota fails closed: low (10.9494ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:18.8048518Z ✔ quota fails closed: unknown (10.165189ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:18.8160042Z ✔ quota fails closed: reflection (10.618539ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:18.8305640Z ✔ concurrent client is rejected without extra wire call or counter mutation (14.706969ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:19.6610867Z ✔ adopted b replacement allows prior market day only after decision date (76.829814ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:19.6613843Z ✔ actual served bytes reject private filenames, encoded paths, canaries, unsafe URLs and oversize (752.639224ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:28.2192977Z ✔ synthetic local publish, mobile browser gates, failed update, watchdog and rollback under one minute (8555.85456ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:28.2201283Z ✔ approved calendar bounds first five trial sessions and holiday deadline (3.00045ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:28.3100996Z ✔ fresh child process cannot bypass persisted daily quota (89.791933ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:28.3112703Z ✔ transport adapter preserves budget stop codes and hides arbitrary thrown secrets (1.83692ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:28.3345495Z ✔ kernel S0 flock blocks overlapping runners and releases after failure (23.086598ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:28.3534852Z ✔ S8 writes STOP even when calendar preflight rejects the requested date before HTTP (18.567799ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:28.3539867Z ✔ safe error projection keeps fixed quota reason codes with underscores (0.37556ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:28.7914560Z ✔ replacement records preserve originals and reject duplicate, altered or missing decisions (437.991547ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:29.4170534Z ✔ manual CLI requires runDate and writes STOP without touching FinMind budget (622.896793ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:30.6403955Z ✔ siteLock held by a process killed with SIGTERM is reacquirable (618.209454ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:31.2304487Z ✔ siteLock held by a process killed with SIGKILL is reacquirable (589.315766ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:31.3384425Z ✔ budget lock held by a SIGTERMed process is reacquirable; counter stays consistent (108.400712ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:31.3566531Z ✔ publish: v3.4 release then v3.3 rollback can acquire (18.308369ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:31.3986645Z ✔ publish: v3.3 holder blocks v3.4; release permits retry (41.714907ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:31.4106299Z ✔ publish: v3.4 holder blocks both versions (11.741379ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:32.0304076Z ✔ publish: SIGKILL of entire v3.4 process group recovers with receipt; v3.3 can acquire (619.479324ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:32.1018625Z ✔ publish: unmarked directories stay busy and unchanged, even when empty (71.548874ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:32.1129615Z ✔ publish: callback failure removes marker and directory before v3.3 retry (11.106739ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:32.1487195Z ✔ publish: unexpected legacy regular file is busy and preserved (35.612957ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:32.8493228Z ✔ publish: crash of v3.4 owner permits v3.3 rollback (700.475138ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:32.9350711Z ✔ publish: v3.3 crash leaves a busy orphan until drained recovery (85.927583ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:32.9543737Z ✔ budget: v3.4 release then v3.3 rollback can acquire (19.308959ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.0010650Z ✔ budget: v3.3 holder blocks v3.4; release permits retry (46.067137ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.0152674Z ✔ budget: v3.4 holder blocks both versions (14.654999ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.1313283Z ✔ budget: SIGKILL of entire v3.4 process group recovers with receipt; v3.3 can acquire (115.856641ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.2052560Z ✔ budget: unmarked directories stay busy and unchanged, even when empty (73.719115ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.2171543Z ✔ budget: callback failure removes marker and directory before v3.3 retry (11.976329ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.2545884Z ✔ budget: unexpected legacy regular file is busy and preserved (37.364457ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.4282411Z ✔ budget: crash of v3.4 owner permits v3.3 rollback (173.578067ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.5160584Z ✔ budget: v3.3 crash leaves a busy orphan until drained recovery (87.189794ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.5305116Z ✔ run: v3.4 release then v3.3 rollback can acquire (15.024288ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.5433862Z ✔ run: v3.3 holder blocks v3.4; release permits retry (12.78582ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:33.5588679Z ✔ run: v3.4 holder blocks both versions (15.356099ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1918156Z ✔ G-DATA-03 explicit 8908 TPEx to TWSE migration passes and preserves baseline (238.672122ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1919845Z ✔ G-DATA-03 transfer rejects missing event (133.382199ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1920830Z ✔ G-DATA-03 transfer rejects source bytes changed (113.265431ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1921705Z ✔ G-DATA-03 transfer rejects rehashed forged source (113.196212ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1923882Z ✔ G-DATA-03 transfer rejects wrong effective date (112.759652ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1929707Z ✔ G-DATA-03 transfer rejects wrong prior market (110.884842ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1934766Z ✔ G-DATA-03 transfer rejects wrong destination (109.094402ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1939462Z ✔ G-DATA-03 transfer rejects wrong URL (107.856323ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1944279Z ✔ G-DATA-03 transfer rejects wrong official row (108.239841ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1948824Z ✔ G-DATA-03 transfer rejects duplicate receipt (107.047692ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1954260Z ✔ G-DATA-03 transfer rejects baseline already past migration (107.804322ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1958044Z ✔ G-DATA-03 transfer rejects another transfer remains blocked (108.768612ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1963511Z ✔ migration cannot apply early, in reverse, to a different code, or a repeated transition (1.30398ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1967611Z ✔ 2026-10-22(Thu) schedule chooses critical early and three full slots (28.505918ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:35.1974608Z ✔ pinned official source bytes have no local normalization (19.648268ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:38.9304976Z ✔ real staged v2 assets are manifested, scanned, copied, immutable and reject tampering (3152.608473ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:44.7904154Z ✔ synthetic previous-session early v2 uses prior-date heat, KPI and a working lazy stock query (5639.900389ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:44.7908685Z ✔ publication file producer rejects missing factors and unexplained seats while accepting complete notes (217.575894ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0485676Z ✔ 契約匯出五個函式及五個非空 Legend；不把圖例放入 SVG (3.199879ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0524433Z ✔ 外框估計 helper 解析 <g> 字級及文字錨點繼承，CJK／ASCII 混合字寬 (1.216551ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0542178Z ✔ thresholdLine／緯創：契約 1、3、7–11，XML、安全、配色、字級、外框、標題 (5.28508ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0565136Z ✔ thresholdLine／緯創：契約 2，bytes 決定性、鍵順序無關、不改凍結輸入 (2.86861ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0612177Z ✔ thresholdLine／緯創：v2 根元素／輔助標題 bytes 快照 (0.61699ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0613284Z ✔ thresholdLine／narrow：契約 1、3、7–11，XML、安全、配色、字級、外框、標題 (2.28125ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0614309Z ✔ thresholdLine／narrow：契約 2，bytes 決定性、鍵順序無關、不改凍結輸入 (2.05748ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0615036Z ✔ thresholdLine／narrow：v2 根元素／輔助標題 bytes 快照 (0.35616ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0616277Z ✔ scoreValueScatter／fixture：契約 1、3、7–11，XML、安全、配色、字級、外框、標題 (3.81235ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0617071Z ✔ scoreValueScatter／fixture：契約 2，bytes 決定性、鍵順序無關、不改凍結輸入 (2.14423ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0617846Z ✔ scoreValueScatter／fixture：v2 根元素／輔助標題 bytes 快照 (0.89119ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0618577Z ✔ topTickRows／fixture：契約 1、3、7–11，XML、安全、配色、字級、外框、標題 (6.407029ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0619465Z ✔ topTickRows／fixture：契約 2，bytes 決定性、鍵順序無關、不改凍結輸入 (2.94155ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0620253Z ✔ topTickRows／fixture：v2 根元素／輔助標題 bytes 快照 (1.35973ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0621012Z ✔ scoreWaterfall／緯創：契約 1、3、7–11，XML、安全、配色、字級、外框、標題 (4.01999ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0621800Z ✔ scoreWaterfall／緯創：契約 2，bytes 決定性、鍵順序無關、不改凍結輸入 (1.849209ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0622546Z ✔ scoreWaterfall／緯創：v2 根元素／輔助標題 bytes 快照 (0.528589ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0623247Z ✔ scoreWaterfall／南亞：契約 1、3、7–11，XML、安全、配色、字級、外框、標題 (2.73349ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0623935Z ✔ scoreWaterfall／南亞：契約 2，bytes 決定性、鍵順序無關、不改凍結輸入 (1.76412ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0624613Z ✔ scoreWaterfall／南亞：v2 根元素／輔助標題 bytes 快照 (0.59422ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0625322Z ✔ industryDotHeat／fixture：契約 1、3、7–11，XML、安全、配色、字級、外框、標題 (4.76683ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0626120Z ✔ industryDotHeat／fixture：契約 2，bytes 決定性、鍵順序無關、不改凍結輸入 (2.04308ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0627167Z ✔ industryDotHeat／fixture：v2 根元素／輔助標題 bytes 快照 (0.49399ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0627954Z ✔ v2 固定 fixture 關鍵圖元 bytes 快照（取代 D1 三圖 bytes 不变回歸） (3.03469ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0629184Z ✔ thresholdLine wide：八門檻、exact 幾何、兩端 8%、合理價虛線、收盤實心、分數空心 (2.17782ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0629956Z ✔ thresholdLine narrow：價格由高至低、固定列距、插入合理價／收盤、負分空心 (1.32131ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0630720Z ✔ D2 保留：threshold display 原字串不改 exact；收盤／合理價越界重新涵蓋 (3.44256ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0631416Z ✔ D2 保留／v2 加強：相等價、極密門檻仍兩列，不縮字，避碰後僅分數，兩版無碰撞 (7.954919ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0632064Z ✔ scatter：缺估值不畫、席位點大小、負值虛線、完整 display／title、參考線 (2.64944ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0632778Z ✔ scatter v2 固定名稱快照：優先／追蹤＋總分前五，其餘完整 title 但不標字 (1.34016ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0633486Z ✔ D2 選名語意更新：未排序仍選前五；低分 priority／watch 不被排名排除；同分用原索引 (3.8873ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0634136Z ✔ scatter 擁擠／邊界／極長名稱：無重疊不壓字，放不下省略但保留全部點 title (33.815477ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0634825Z ✔ D2 保留：scatter 超出 ±60 夾邊並加小箭頭；邊界仍在 viewBox；display 不改 (2.17036ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0635483Z ✔ scatter 未標名稱／display 仍完整 XML escape (1.60342ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0636192Z ✔ topTickRows：前 limit 筆、固定名稱欄、動態格寬、部分格、負估值接空心格、總分最右 (3.18649ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0636872Z ✔ D2 保留：格分／limit 由輸入決定，負總分不畫正分格；長名縮略但 title 完整 (0.7456ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0637491Z ✔ D2 保留：waterfall／緯創 六級順序、累計、橫檔、負級往下、總分 (1.75386ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0638093Z ✔ D2 保留：waterfall／南亞 六級順序、累計、橫檔、負級往下、總分 (2.044359ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0638685Z ✔ D2 保留：waterfall 可表示負總分與全零，不硬寫正值地板 (1.25593ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0639419Z ✔ D2 保留：熱度列欄順序、三欄等寬、sqrt 面積正規化、負值空心、缺值淡格 (3.75594ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0640017Z ✔ 熱度名稱欄隨最長名稱變動；零值半徑為零、全缺值仍 —，不杜撰 0% (0.98417ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0640590Z ✔ 契約 4：負值使用空心或虛線，不依赖顏色 (5.968989ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0641195Z ✔ 契約 6／D2 保留：五種 XML 字元在 text／title 正確跳脫；圖內不補可見標題 (10.02258ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0642068Z ✔ D2 保留：空集合／全缺估值不畫原點，無非有限值；v2 H 依內容改變且上限內 (10.987729ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.0642781Z ✔ D2 保留：不合法資料 fail closed；v2 過量列／無法容納文字拒絕而非出界 (1.72759ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.9115086Z ✔ native packet binds all rows and supports deterministic chart injection (24.749258ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.9122807Z ✔ one/zero/multiple priority use market trade date and unspaced stock names (53.437856ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.9123834Z ✔ private source canary is excluded and public text is escaped (15.980429ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.9124906Z ✔ served bytes reject private canaries, unsafe sources/assets and oversize payloads (318.334796ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.9127702Z ✔ heat separates exchanges and checks benchmark dates instead of merging sector codes (2.26881ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:45.9128906Z ✔ official industry names stay market-specific and unknown codes have a visible fallback (0.46198ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:46.3562191Z ✔ 驗收1：六類互斥、加總＝實際因子格數；未知 status 顯示資料缺件並另列 (26.872348ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:46.3581172Z ✔ 驗收2：pending 0／0.5、outlook、opposing、not_applicable、完整、部分 (12.708929ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:46.3582175Z ✔ 驗收3：reason 空字串、缺值、HTML 特殊字元、長文字只轉義不改寫 (10.900139ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:46.3582911Z ✔ 驗收4：卡點雙向——每個顯示卡點都有記錄或條件，每個 seatExclusions 都可見 (61.578786ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:46.3583668Z ✔ 驗收5：總分／空間邊界、負值、null、未估、不可比；優先席不顯示第 3 區但保留因子說明 (9.259769ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:46.3584379Z ✔ 驗收6：PE 前瞻、PE 非標準、PB、未估各一例；缺資料只寫待補，估值分不被隱藏或改值 (16.393409ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:46.3584988Z ✔ 驗收7：靜態模板不得出現「潛力」「勝率」或證據可信度百分比 (7.964499ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:46.3585567Z ✔ 驗收8：packet bytes、分數、席位不變，只改頁面 HTML (23.430408ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:47.2856138Z ✔ v3 keeps all data/details, selected template mapping and deterministic SSR after intervening renders (371.541043ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:47.2867125Z ✔ data-dependent conclusions fall back at real condition boundaries (20.724399ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:47.2868534Z ✔ SSR preserves 12 signed bars, rounded paths and source animation timing without runtime engine loading (14.593559ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:12:58.3566667Z ✔ v3 browser boundary: zero-priority (11073.281719ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:08.8630533Z ✔ v3 browser boundary: all-negative (10505.210119ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:19.8843962Z ✔ v3 browser boundary: null-value (11024.3145ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:30.9093560Z ✔ v3 browser boundary: tie (11023.07822ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.0570115Z ✔ v3 browser boundary: early (11086.794846ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.0574527Z ✔ v3.2 safe script serialization and verified date; Chinese copy and collapsed technical notes (26.180848ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.0575809Z ✔ v3.2 A3 renderer failure is isolated and keeps its text alternative (16.006679ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.0576843Z ✔ v3.2 finalized public copy, single footer source and old legend retirement (20.507969ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.1643306Z ✔ assembled input and scored oracle are canonical JSON; frozen engine recomputes every field (9.778429ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.1682600Z ✔ reproduction B: all 20 ranks, directions, representatives, totals and six components equal appendix A (0.90713ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.1683630Z ✔ R119 seats equal the 9/29 page: priority 6213/3231, watch 1303/1560/3017 (0.22734ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.4031855Z 2026-09-18(Fri) maximum absolute upside difference (percentage points): 0.016643550624131365
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5413737Z ✔ P2 bundle and R76 + 9/27 rubric pass their JSON schemas (10.819539ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5417739Z ✔ 2026-09-18(Fri) 6213: every score, rank and gap equals frozen 9/29 oracle (6.014459ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5419233Z ✔ 2026-09-18(Fri) 1303: every score, rank and gap equals frozen 9/29 oracle (3.45253ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5421420Z ✔ 2026-09-18(Fri) 3231: every score, rank and gap equals frozen 9/29 oracle (2.698879ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5426118Z ✔ 2026-09-18(Fri) 1560: every score, rank and gap equals frozen 9/29 oracle (2.87487ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5432345Z ✔ 2026-09-18(Fri) 3017: every score, rank and gap equals frozen 9/29 oracle (2.52842ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5437230Z ✔ 2026-09-18(Fri) 2344: every score, rank and gap equals frozen 9/29 oracle (2.73145ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5443286Z ✔ 2026-09-18(Fri) 6442: every score, rank and gap equals frozen 9/29 oracle (3.15687ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5448231Z ✔ 2026-09-18(Fri) 6446: every score, rank and gap equals frozen 9/29 oracle (2.54133ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5452515Z ✔ 2026-09-18(Fri) 2345: every score, rank and gap equals frozen 9/29 oracle (2.445289ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5457993Z ✔ 2026-09-18(Fri) 6781: every score, rank and gap equals frozen 9/29 oracle (2.57885ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5461767Z ✔ 2026-09-18(Fri) 3037: every score, rank and gap equals frozen 9/29 oracle (2.09897ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5463637Z ✔ 2026-09-18(Fri) 2883: every score, rank and gap equals frozen 9/29 oracle (2.30625ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5468612Z ✔ 2026-09-18(Fri) 3491: every score, rank and gap equals frozen 9/29 oracle (2.09599ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5473984Z ✔ 2026-09-18(Fri) 3661: every score, rank and gap equals frozen 9/29 oracle (2.00098ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5478085Z ✔ 2026-09-18(Fri) 1519: every score, rank and gap equals frozen 9/29 oracle (2.285929ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5481408Z ✔ 2026-09-18(Fri) 2327: every score, rank and gap equals frozen 9/29 oracle (1.98681ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5486202Z ✔ 2026-09-18(Fri) 2330: every score, rank and gap equals frozen 9/29 oracle (2.2937ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5492067Z ✔ 2026-09-18(Fri) 2404: every score, rank and gap equals frozen 9/29 oracle (1.92061ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5497849Z ✔ 2026-09-18(Fri) 3029: every score, rank and gap equals frozen 9/29 oracle (1.87774ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5502016Z ✔ 2026-09-18(Fri) 6782: every score, rank and gap equals frozen 9/29 oracle (2.17269ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5505176Z ✔ R119 seats match exactly; price recomputation stays in every legacy band (2.700839ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5506368Z ✔ PB is recalculated from peer snapshot; none remains incomparable; adapter does not mutate inputs (9.74941ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5509414Z ✔ schema and adapter fail closed on missing components, empty evidence, invalid dates and prices (20.841718ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5518237Z ✔ conversion preserves boundary comparisons without rounding display values (1.38159ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5528049Z ✔ offline mechanical migration regenerates byte-identical artifacts (97.985953ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.5545546Z ✔ every migrated numeric component reads back from its pinned source JSON path (7.688069ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.8839498Z ✔ P3b1 candidate and open Codex proposals pass schemas and bind exact base bytes (29.488978ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.8851488Z ✔ P3b1 changes exactly the proposed periodEnd fields; existing PB and none are preserved (2.68002ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.8904875Z ✔ P3b1 period, numeric model and upstream links read back from pinned original sources (13.403289ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.8909769Z ✔ 2026-09-18(Fri) P3b1 reproduces every legacy score, rank, gap and valuation band (13.747919ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.8910954Z ✔ P3b1 candidate without an adopted approval fails the adoption gate (7.905739ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.8911946Z ✔ P3b1 offline mechanical extraction regenerates byte-identical artifacts (71.735135ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.9613258Z ✔ reproduction A: frozen input + code-merged turn/price overlays equal every appendix D cell (8.704309ms)
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.9683072Z ℹ tests 558
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.9689801Z ℹ suites 0
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.9690409Z ℹ pass 558
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.9690863Z ℹ fail 0
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.9691247Z ℹ cancelled 0
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.9691647Z ℹ skipped 0
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.9692024Z ℹ todo 0
+imap-tests	Run offline IMAP fixtures and Chromium checks	2026-10-24T03:13:42.9692581Z ℹ duration_ms 164895.327974
+imap-tests	Check historical boundary receipts after tests	﻿2026-10-24T03:13:42.9873218Z ##[group]Run git diff --exit-code HEAD -- 'migration/industry-map/page-v3-preview/boundary-*-receipt.json'
+imap-tests	Check historical boundary receipts after tests	2026-10-24T03:13:42.9874047Z ^[[36;1mgit diff --exit-code HEAD -- 'migration/industry-map/page-v3-preview/boundary-*-receipt.json'^[[0m
+imap-tests	Check historical boundary receipts after tests	2026-10-24T03:13:42.9886466Z shell: /usr/bin/bash -e {0}
+imap-tests	Check historical boundary receipts after tests	2026-10-24T03:13:42.9886724Z env:
+imap-tests	Check historical boundary receipts after tests	2026-10-24T03:13:42.9886950Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+imap-tests	Check historical boundary receipts after tests	2026-10-24T03:13:42.9887229Z ##[endgroup]
+imap-tests	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-10-24T03:13:43.0079366Z Post job cleanup.
+imap-tests	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:13:43.1635321Z (node:114744) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+imap-tests	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:13:43.1636838Z (Use `node --trace-deprecation ...` to show where the warning was created)
+imap-tests	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:13:43.1641094Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-4df21d1ac8f5f8cb85eb85cfae0c1e5d3c73f4c757d7f3375d73e244fe27b2ef, not saving cache.
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-10-24T03:13:43.1808790Z Post job cleanup.
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.2880554Z [command]/usr/bin/git version
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.2942332Z git version 2.43.0
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.2968756Z Temporarily overriding HOME='/srv/jcv-p4-ci/job/work/_temp/92cd733b-4196-4557-a445-7916752b5e4b' before making global git config changes
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.2970064Z Adding repository directory to the temporary git global config as a safe directory
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.3002923Z [command]/usr/bin/git config --global --add safe.directory /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.3047241Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.3092126Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.3388214Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.3429752Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.3706774Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+imap-tests	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:13:43.3743717Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+imap-tests	Complete job	﻿2026-10-24T03:13:43.4159665Z Cleaning up orphan processes
+imap-tests	Complete job	2026-10-24T03:13:43.4268885Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

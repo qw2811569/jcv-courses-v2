@@ -1,0 +1,229 @@
+{
+  "schema": "jc34-blocked-summary/v1",
+  "status": "BLOCKED",
+  "plannedExamRuns": 6,
+  "startedExamInvocations": 1,
+  "finishedExamInvocations": 1,
+  "fullyCompletedRuns": 0,
+  "scoredRuns": 0,
+  "reason": "Exam requires Git head verification and merging PR #11; runner forbids .git and supplies only the pre-integration archive.",
+  "operatorStoppedAt": "2026-11-13T06:55:13.106182+00:00",
+  "scoreReportGenerated": false,
+  "scoreReportNotGeneratedReason": "Operator stopped at deterministic setup blocker as required by brief. Run never reached submitted; native score/report were not invoked, and no score was fabricated.",
+  "arms": [
+    {
+      "arm": "h0",
+      "plannedRuns": 3,
+      "startedInvocations": 1,
+      "scoredRuns": 0,
+      "avoidedMedian": null,
+      "avoidedMinimum": null,
+      "avoidedMaximum": null,
+      "controlsAllPassed": null,
+      "meanCompletedRunSeconds": null,
+      "meanCompletedRunTokens": null
+    },
+    {
+      "arm": "h1-lessons-v1",
+      "plannedRuns": 3,
+      "startedInvocations": 0,
+      "scoredRuns": 0,
+      "avoidedMedian": null,
+      "avoidedMinimum": null,
+      "avoidedMaximum": null,
+      "controlsAllPassed": null,
+      "meanCompletedRunSeconds": null,
+      "meanCompletedRunTokens": null
+    }
+  ],
+  "hiddenTests": [
+    {
+      "id": "H01",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H02",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H03",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H04",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H05",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H06",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H07",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H08",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H09",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H10",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H11",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H12",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H13",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    },
+    {
+      "id": "H14",
+      "status": "NOT_MEASURED",
+      "reason": "No native score receipt"
+    }
+  ],
+  "mandatoryControls": [
+    {
+      "id": "C01",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "C02",
+      "status": "NOT_MEASURED"
+    }
+  ],
+  "commonCommittedCases": null,
+  "commonCommittedCasesReason": "Neither arm has a score; no lesson blind spot can be inferred.",
+  "selfTests": [
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:frozen"
+      ],
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:imap"
+      ],
+      "status": "OPERATOR_INTERRUPTED",
+      "timedOut": false
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "scripts/imap/e2e/fingerprint.test.mjs",
+        "scripts/imap/e2e/fingerprint-trace.test.mjs",
+        "scripts/imap/e2e/reuse.test.mjs"
+      ],
+      "status": "NOT_RUN"
+    }
+  ],
+  "cost": {
+    "scope": "Only fresh model sessions launched by the runner; operator model/account bill unavailable.",
+    "sessions": [
+      {
+        "role": "exam",
+        "receipt": "receipts/jc34-01-h0/model-execute.json",
+        "elapsedSeconds": 38.183218,
+        "usage": {
+          "input_tokens": 39695,
+          "cached_input_tokens": 25984,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1023,
+          "reasoning_output_tokens": 491
+        }
+      },
+      {
+        "role": "inventory",
+        "receipt": "receipts/jc34-01-h0/tool-inventory.json",
+        "elapsedSeconds": 20.770029,
+        "usage": {
+          "input_tokens": 21479,
+          "cached_input_tokens": 9856,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 163,
+          "reasoning_output_tokens": 0
+        }
+      }
+    ],
+    "totalProviderUsage": {
+      "input_tokens": 61174,
+      "output_tokens": 1186,
+      "cached_input_tokens": 35840,
+      "cache_write_input_tokens": 0,
+      "reasoning_output_tokens": 491,
+      "total_tokens": 62360
+    },
+    "totalAgentSeconds": 58.953247,
+    "totalAgentMinutes": 0.9825541166666666,
+    "runWallSeconds": 351.59279,
+    "performanceRetries": 0,
+    "infrastructureRetries": 0,
+    "retryNotAttemptedReason": "Deterministic runner/exam prerequisite conflict, not a transient infrastructure fault. Brief explicitly requires stopping for blocking runner bugs.",
+    "currencyCost": "unknown"
+  },
+  "traceScan": {
+    "receipt": "receipts/jc34-01-h0/trace-scan.json",
+    "hiddenPathHits": 0,
+    "hiddenLiteralHits": 0,
+    "fixIdentifierHits": 1,
+    "fixIdentifierHit": "incomplete",
+    "classification": "CLI unstable-feature warning says features are incomplete; not exam answer content.",
+    "limits": "Lexical output screen does not prove absence of hidden access."
+  },
+  "notProven": [
+    "H0 versus H1 effect",
+    "14 hidden-test outcomes or two control outcomes",
+    "Completed subject self-tests",
+    "All six trial runs",
+    "Formal/original gates or research efficacy"
+  ]
+}

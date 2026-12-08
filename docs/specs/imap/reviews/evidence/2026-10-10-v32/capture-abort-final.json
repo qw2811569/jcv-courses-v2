@@ -1,0 +1,100 @@
+{
+  "schema": "imap.capture-abort-diagnostic/v1",
+  "clock": "2026-10-09(Fri) 20:17:30 UTC",
+  "sourceFiles": [
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sha256": "b8b35e4ae4c446ee0c90da77b80ac8f6c1558647a2a7b332776aa727a54c6c5f"
+    },
+    {
+      "path": "scripts/imap/e2e/capture.mjs",
+      "sha256": "810454e6e3168d261ecf309907947288d464399ef0cac031267bac58b3f1a6d5"
+    },
+    {
+      "path": "scripts/imap/e2e/probes.mjs",
+      "sha256": "9765ca7c700dbdf3a144edb5ef938529100d4a030015d2378b2e525bb936241b"
+    },
+    {
+      "path": "scripts/imap/e2e/workers.mjs",
+      "sha256": "2b47c2e524e680c943cd87a3e4e3479d8c8eb501de40d19dc8b2464a47d5e8d9"
+    },
+    {
+      "path": ".tmp/imap-v32-review/fault-capture-loader.mjs",
+      "sha256": "ca987514532f0f412a21ba10bd3b25fc6a7c4a003e581ea6eb3cf72fc555b627"
+    }
+  ],
+  "execution": "LOCAL_LOOPBACK_FAULT_INJECTION",
+  "checks": 3,
+  "fail": 0,
+  "results": [
+    {
+      "fault": "scroll",
+      "command": [
+        "node",
+        "--loader",
+        "./.tmp/imap-v32-review/fault-capture-loader.mjs",
+        "scripts/imap/e2e/run.mjs",
+        "--fixtures",
+        "full",
+        "--browsers",
+        "chromium",
+        "--widths",
+        "320",
+        "--repeat",
+        "1",
+        "--out",
+        ".tmp/imap-v32-capture-abort-scroll"
+      ],
+      "actualExit": 2,
+      "successfulReceiptExists": false,
+      "iterationResultsExists": false,
+      "result": "PASS"
+    },
+    {
+      "fault": "evaluate",
+      "command": [
+        "node",
+        "--loader",
+        "./.tmp/imap-v32-review/fault-capture-loader.mjs",
+        "scripts/imap/e2e/run.mjs",
+        "--fixtures",
+        "full",
+        "--browsers",
+        "chromium",
+        "--widths",
+        "320",
+        "--repeat",
+        "1",
+        "--out",
+        ".tmp/imap-v32-capture-abort-evaluate"
+      ],
+      "actualExit": 2,
+      "successfulReceiptExists": false,
+      "iterationResultsExists": false,
+      "result": "PASS"
+    },
+    {
+      "fault": "screenshot",
+      "command": [
+        "node",
+        "--loader",
+        "./.tmp/imap-v32-review/fault-capture-loader.mjs",
+        "scripts/imap/e2e/run.mjs",
+        "--fixtures",
+        "full",
+        "--browsers",
+        "chromium",
+        "--widths",
+        "320",
+        "--repeat",
+        "1",
+        "--out",
+        ".tmp/imap-v32-capture-abort-screenshot"
+      ],
+      "actualExit": 2,
+      "successfulReceiptExists": false,
+      "iterationResultsExists": false,
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+START imap-v32-resume2-build
+PASS imap-v32-resume2-build
+START imap-v32-resume2-bundle-verify
+PASS imap-v32-resume2-bundle-verify
+START imap-v32-resume2-export-fixtures
+PASS imap-v32-resume2-export-fixtures
+CANDIDATE_FROZEN fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965
+Traceback (most recent call last):
+  File "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-review/resume2-candidate-resume.py", line 55, in <module>
+    for src,name in [(candidate/'bundle-receipt.json','bundle-receipt.json'),(tmp/'imap-v32-resume2-bundle-verify.json','actual-tar-verify.json'),(candidate/'fixtures/fixtures-manifest.json','fixtures-manifest.json'),(evidence/'candidate.json','candidate.json')]:shutil.copyfile(src,candidate_proof/name)
+                                                                                                                                                                                                                                                                       ^^^^^^
+NameError: name 'shutil' is not defined. Did you forget to import 'shutil'?

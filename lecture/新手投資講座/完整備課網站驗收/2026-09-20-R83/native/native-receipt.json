@@ -1,0 +1,204 @@
+{
+ "round": "R83",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "R83 視覺改版（內容仍為 R81）發布到既有同一個 Artifact。涵蓋七張來源圖終審、9 張投影截圖與 8 張頁面圖截圖複核、發布與原文回讀；未改 source、未重建、未改主稿／HTML／資產／權限／VM。",
+ "pre_publish_gate": {
+  "requirement": "brief：終審七張 final 來源圖與 consumer 截圖；若仍有實質錯誤先回報不發布。",
+  "screenshot_integrity": {
+   "slide_vs_classroom_slide": "screenshots/slide-N.png 與 classroom-slide-N.png 九組 SHA-256 全部相同，是同一批檔的兩個名字；brief 的 slide-* 命名直接對應",
+   "capture_receipt": "viewport 1280x720；每頁 scrollWidth == width（1185 對 1185.28），無橫向溢出被截掉"
+  },
+  "open_items_from_previous_round": [
+   {
+    "id": "VIS-1",
+    "was": "投影尺寸下標籤可讀性未知（前輪只有來源圖，無截圖）",
+    "now": "deck slide-7 實測：主標 18px、副標 13px（截圖 1186px 寬；換算 1280 視窗為 19.4px／14.0px）。私人頁 panel 760px 下逐張目視可讀。",
+    "verdict": "PASS",
+    "method": "對截圖指定區域做深色列投影量字高＋原尺寸目視"
+   },
+   {
+    "id": "VIS-2",
+    "was": "同一張圖重用於多頁時圖文是否對得上未驗",
+    "now": "memory-r83 三處全部成立；server-r83 四處中三處成立、一處不成立（見 finding F1）",
+    "verdict": "PARTIAL"
+   },
+   {
+    "id": "VIS-3",
+    "was": "新版面是否把某張圖壓扁或切邊未驗",
+    "now": "私人頁七張畫布實際渲染 760x428（cooling／memory 為 760x429），對原圖 1672x941 的比例偏差 ≤0.30%，屬四捨五入；CSS 為 width:100%;height:auto 與 deck 的 object-fit:contain，結構上不產生形變或裁切",
+    "verdict": "PASS",
+    "self_correction": "初次量測用截圖整張長寬比（例：private-materials 910x465＝1.957）而誤判為壓扁 10%；該高度含 figcaption，各圖說明行數不同才造成每張偏差不同。改量畫布本身後偏差收斂到 ≤0.30%。"
+   }
+  ],
+  "findings": [
+   {
+    "id": "F1",
+    "severity": "substantive",
+    "blocking_this_publish": false,
+    "where": "分享教材/classroom.html 第 39 頁「先釘住期間，再談價格」；來源 課堂主稿.json /sections/5/slide/0/figure",
+    "what": "該頁講『獲利 × 倍數 = 合理價格』，卻掛 server-r83 水冷機櫃圖，且圖說是第 14 頁（緯創）那段一字不改的複製「系統廠賣的是『整櫃裝好、測過、能開機』…」",
+    "evidence": "grep -o '系統廠賣的是' | wc -l → classroom.html 2、私人備課頁 1、after-class.html 1；私人頁『先釘住期間』段落視窗內 data-figure-asset 為空",
+    "why_not_blocking": "本次發布的是私人備課頁；該缺陷只存在於 classroom.html，不在發布的 bytes 內。且內容層凍結於 R81，本輪明令不改圖與版面。",
+    "status": "CLOSED",
+    "fix": "移除 /sections/5/slide/0/figure，並把該頁換成緯創模型三卡算式（17.94 元 未來四季預估EPS × 15 倍 本益比假設 ≈ 269 元 這組假設的合理價格）；未補裝飾圖，新 markup/CSS 只落在 classroom.html",
+    "fix_verified_independently": [
+     "slide-39-final.png 目視：三卡算式、標籤標明為預估與假設、未印 +47.05%",
+     "17.94 出處：主稿「2026上半年EPS 7.78元是已經發生…17.94元是2026下半年到2027上半年的研究假設」，故「未來四季預估EPS」標籤正確",
+     "15倍出處：主稿「15倍不是我自己編的：九月十日科技新報轉述美銀」",
+     "269：17.94×15=269.10，主稿別處 269.11（未捨入EPS），頁面用 ≈ 兩者皆可涵蓋",
+     "valuation-intro-equation 計數 classroom 3 / private 0 / after-class 0；figure 計數三份皆 24（修前 classroom 25）"
+    ],
+    "impact_on_published_bytes": "無：私人頁仍為 f2160b3d1a29…，與 Version 89 逐 byte 相同"
+   },
+   {
+    "id": "OBS-1",
+    "severity": "observation",
+    "blocking_this_publish": false,
+    "what": "標籤『換熱器｜把熱交給外部散熱端』同時出現在 server-r83（畫成素面方箱）與 cooling-r83（畫成鰭片塊）——同名兩種畫法",
+    "assessment": "兩頁語境不同，不算畫錯；未來若再修圖可統一，使第 16 頁能接上第 14 頁看過的畫面"
+   }
+  ],
+  "passes": [
+   "power-r83：主圖 4 顆電池與右下局部 4 顆一致（前輪『4 對 3』已修）",
+   "network-r83：圖說主動寫明『實機通常裝在機櫃最上層；圖上為了看清楚接線，把它畫在兩個機櫃中間』，示意與實機的差異已誠實標示",
+   "server-r83：『換熱器｜把熱交給外部散熱端』已補上，引線為磚紅，與其餘六張同族",
+   "cooling-r83：紅箭頭為流向資訊且圖說點名，紅色在此承載意義而非裝飾",
+   "materials／human-ai／memory：標籤與圖說一致，無技術硬錯",
+   "after-class-memory.png 與 private-memory.png 內容相同，課後包無另一套裁切"
+  ],
+  "verdict": "NO BLOCKER（F1 同輪 CLOSED：缺陷換成正確內容並複驗；不在已發布的 bytes 內）"
+ },
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 89",
+  "version_id": "1789871469-64f3",
+  "prev_version_label": "Version 88",
+  "prev_version_id": "1789867519-1515",
+  "brief_expected_version": "Version 89",
+  "matches_expected": true,
+  "prev_matches_brief": "發布前先以 action=read 讀回，回報版本 1789867519-1515＝R81 收據所記的 V88，期間未被他處覆蓋",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定",
+  "publish_call": "Artifact action=publish 帶 url（不帶 icon/title/description），file_path 指向 R83/native/frozen-source.html",
+  "version_id_provenance": "1789871469-64f3 取自發布後的回讀結果所回報的版本；未用第二條獨立管道交叉驗證"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R83/native/frozen-source.html",
+  "saved_as": "native/frozen-source.html",
+  "bytes": 2540895,
+  "sha256": "f2160b3d1a29b4b0495bcf5f4828fed47979d01b0423f895853a7eb3f3797916",
+  "freeze_json_declared": {
+   "source_bytes": 2540895,
+   "source_sha256": "f2160b3d1a29b4b0495bcf5f4828fed47979d01b0423f895853a7eb3f3797916",
+   "content_release": "R81",
+   "visual_revision": "R83"
+  },
+  "matches_freeze_json": true,
+  "equals_live_private_html": "與 奎叔完整備課-2026-09-15.html 逐 byte 相同（同為 f2160b3d…、2,540,895 bytes）",
+  "rebuild_policy": "直接用凍結檔發布，未從主稿重建、未改內容（brief: Do not edit HTML or source）",
+  "unchanged_across_publish": "發布前後各重算一次，bytes 與 sha 相同",
+  "size_note": "R81 2,490,761 → R83 2,540,895 bytes（+50,134），來自七張 r83 影像替換 r78/r76"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "Artifact action=read（整頁原文）",
+   "executed": true,
+   "bytes": 2541265,
+   "sha256": "2e24b1b3d45e2b06021cd2ec2da869f4be0d9ace72395c79efbdc6235690bfda",
+   "saved_as": "native/readback.html",
+   "file_kept": true,
+   "raw_full_copy": true,
+   "served_version": "1789871469-64f3",
+   "served_version_matches_published": true
+  }
+ ],
+ "pre_publish_readback": [
+  {
+   "lane": "pre-publish",
+   "mode": "發布前 action=read 一次",
+   "version": "1789867519-1515",
+   "purpose": "確認被覆蓋的是預期的 R81 版本（Version 88）"
+  }
+ ],
+ "byte_verification": {
+  "method": "在回讀檔中搜尋凍結來源的前 200 與後 200 bytes 取得實際偏移，再由偏移反推 wrapper 長度。未預設 355/15。兩個錨點在回讀中各出現恰 1 次（assert，非目視）。",
+  "marker_bytes": 200,
+  "marker_head_occurrences": 1,
+  "marker_tail_occurrences": 1,
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "delta_bytes": 370,
+  "arithmetic_check": "prefix 355 + core 2,540,895 + suffix 15 == readback 2,541,265",
+  "core_bytes": 2540895,
+  "core_sha256": "f2160b3d1a29b4b0495bcf5f4828fed47979d01b0423f895853a7eb3f3797916",
+  "core_equals_source_bytewise": true,
+  "core_sha_equals_freeze_json": true,
+  "full_source_bytes_compared": true,
+  "verdict": "PASS"
+ },
+ "embedded_image_audit": {
+  "note": "自線上回讀檔抽出 data:image，逐一 SHA-256 比對本機 assets/",
+  "embedded_count": 24,
+  "unique_count": 23,
+  "unmatched_in_assets": 0,
+  "industry_images_published": [
+   "assets/industry-ink/display/cooling-r83.jpg",
+   "assets/industry-ink/display/human-ai-r83.jpg",
+   "assets/industry-ink/display/materials-r83.jpg",
+   "assets/industry-ink/display/memory-r83.jpg",
+   "assets/industry-ink/display/network-r83.jpg",
+   "assets/industry-ink/display/power-r83.jpg",
+   "assets/industry-ink/display/server-r83.jpg"
+  ],
+  "legacy_r78_r76_present": [],
+  "note_format": "線上嵌入的是 assets/industry-ink/display/*-r83.jpg（由 PNG 來源轉出的顯示版）；我審的 consumer 截圖即渲染自這些 jpg，所以可讀性結論落在實際出貨的那一份上",
+  "server_r83_embedded_twice": "server-r83.jpg x2，與私人頁引用兩處相符"
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "未在 viewer 開啟頁面、未點擊、未翻頁、未在行動寬度檢視。",
+  "what_is_verified": "回讀 bytes 與凍結來源逐 byte 相同；內嵌影像 23/23 SHA 相符、0 未比對到、r78/r76 殘留 0；9 張投影截圖與 8 張頁面圖截圖逐張實看；七張來源 PNG 前輪已終審。"
+ },
+ "known_limits": [
+  "未用 viewer 目視開頁，互動與渲染標 UNVERIFIED。",
+  "未做真實投影機實測與現場距離可讀性測試；可讀性結論是 1280 視窗下的字高量測加目視。",
+  "其餘 46 頁投影本輪未看（只看 brief 指定的 9 頁）。",
+  "F1 未修（不在發布物內、且內容層凍結），本收據不宣稱 classroom.html 無圖文不符。",
+  "內容層仍是 R81；R80 內容審查中 U24/U25、U61 的 OPEN 結論未因本輪改變。",
+  "版本號取自回讀結果所報，未用第二條獨立管道交叉驗證。",
+  "VM 部署與其回讀不在本收據內（brief: No VM mutations）。"
+ ],
+ "not_touched": [
+  "native/frozen-source.html（未改）",
+  "native/freeze.json",
+  "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+  "分享教材/*.html 與 奎叔完整備課-2026-09-15.html",
+  "assets/industry-ink/*",
+  "screenshots/*",
+  "R78／R79／R79b／R80／R81 產物",
+  "Artifact 權限設定",
+  "VM"
+ ],
+ "verified_at": "2026-09-20T02:32:03.312491+00:00",
+ "status": {
+  "state": "PUBLISHED_AND_CURRENT",
+  "published": "Version 89 / 1789871469-64f3",
+  "f1_resolution": "CLOSED — 見 slide-39-final.png 與 .tmp/course-visual-refresh/claude-review.md 補記七",
+  "private_bytes_after_fix": "f2160b3d1a29b4b0495bcf5f4828fed47979d01b0423f895853a7eb3f3797916（與已發布的 V89 逐 byte 相同）",
+  "republish_needed": false,
+  "republish_performed": false,
+  "downstream_owned_by_root": [
+   "classroom 截圖重拍",
+   "VM replay 與修補",
+   "manifest canonical_sha256.classroom 與 VM 路由雜湊"
+  ]
+ }
+}

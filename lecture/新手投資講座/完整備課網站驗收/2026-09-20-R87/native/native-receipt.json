@@ -1,0 +1,211 @@
+{
+ "round": "R87",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "把 R87 私人講稿同步到既有同一個 Artifact。未新建、未改權限、未動 VM、未改 source／manifest／memory、未 commit／push。",
+ "pre_publish_review": {
+  "asked": "審 research-coverage 段，反駁是否把橋接冒充完整模型",
+  "method": "對 R86 凍結稿 token 級 diff（6 個 hunk 全讀），逐句讀新段落，並重算被改動的每一條估值算式。",
+  "diff_hunks": 6,
+  "coverage_section": {
+   "verdict": "PASS — 沒有把橋接冒充完整模型",
+   "evidence": {
+    "代表股保留": "h3 標題為「先進封裝｜台積電 2330」；3711 以內文另列",
+    "不加分明示": "「獨立列為課後加讀，不加到台積電評分」出現 1 次",
+    "模型數未膨脹": "「13 個方向完成 14 家」「13 家有可比倍數」「7 個方向仍待補」各 1 次，與 R86 相同；新段落開頭寫「已登記的14家公司之外」，把自己放在 14 之外",
+    "無冒充字樣": "新段落內「完整模型」「已建模型」「已完成模型」「保證」「一定」各 0 次",
+    "分層標籤": "條件試算×4（3037／1519／3491／2330）、淨值估價×1（2883）、年度預估換算×1（6782）、待建盈利模型×1（1303）——與 research-coverage-status.json 的五層分類對得上",
+    "3711 誠實限制": "「四季基準EPS 20.93元，前瞻倍數仍待選定」"
+   },
+   "closes_prior_finding": "本段關掉我在 R85 覆蓋率互審 §3 指出的『先進封裝代表股被靜默換成 3711』——現在 2330 是標題、3711 是附列且明寫不加分。"
+  },
+  "score_numbers_unchanged": {
+   "扣分列": "60/60",
+   "±X.XX%": "294/294",
+   "N分字樣": "96/96",
+   "空間欄": "20/20",
+   "verdict": "與 R86 完全相同"
+  },
+  "BLOCKING_CLASS_FINDING": {
+   "id": "R87-F1",
+   "title": "長小數格式化讓五條『估值驗算』算式自己算不出自己印的答案",
+   "severity": "必修（本輪未修，因 brief 禁改 source）",
+   "brief_claim": "『score-view長小數只格式化不改原值』",
+   "why_the_claim_is_incomplete": "儲存值確實沒改，但這五條是帶「×」「＝」的顯式算式，且區塊標題就叫「估值驗算」——它存在的目的就是讓人照著重算。把乘數捨入到 2 位後，照印出來的數字重算得不到印出來的結果。",
+   "recomputation": [
+    {
+     "line": "基準：2026H2–2027H1 base EPS 28.60 × 40倍 = 1143.8371元；…收1205元",
+     "shown_product": "1143.8371",
+     "recompute_from_shown": "28.60 × 40 = 1144.0000",
+     "gap": 0.1629,
+     "note": "最嚴重：28.60 × 40 只可能是整數 1144，卻印了 4 位小數 1143.8371。原值 28.5959281138 × 40 = 1143.8371 才對得上。"
+    },
+    {
+     "line": "…情境EPS 7.35 × 16.9倍＝124.26元（零壹 3029）",
+     "shown_product": "124.26",
+     "recompute_from_shown": "7.35 × 16.9 = 124.2150",
+     "gap": 0.045,
+     "note": "原值 7.352766487278464 × 16.9 = 124.2618"
+    },
+    {
+     "line": "…9/16國泰金112.50÷Q2每股淨值69.37＝1.62倍；凱基金25.28×1.62＝40.99元（凱基金 2883）",
+     "shown_product": "40.99",
+     "recompute_from_shown": "25.28 × 1.62 = 40.9536",
+     "gap": 0.0364,
+     "note": "原值 1.62174 → 25.28 × 1.62174 = 40.9976。附帶：即使用原值，40.9976 四捨五入是 41.00，印 40.99 是截斷——這一條在 R86 就已有 0.01 的既有落差，本輪把落差放大到 0.04。"
+    },
+    {
+     "line": "…情境EPS 18.48 × 26倍＝480.49元（國巨 2327）",
+     "shown_product": "480.49",
+     "recompute_from_shown": "18.48 × 26 = 480.48",
+     "gap": 0.01,
+     "note": "原值 18.480267295653555 × 26 = 480.4870"
+    },
+    {
+     "line": "…情境EPS 62.31 × 18.49倍＝1152.10元",
+     "shown_product": "1152.10",
+     "recompute_from_shown": "62.31 × 18.49 = 1152.1119",
+     "gap": 0.0119,
+     "note": "原值 62.30909451474612 × 18.49 = 1152.0952"
+    }
+   ],
+   "not_affected": "五條的『空間％』與所有評分數字都沒變，錯的只有算式的可重算性。",
+   "suggested_fix_not_applied": "擇一：(a) 顯示值保留足夠位數讓算式成立；(b) 乘積改印由顯示值算出的數；(c) 在區塊加一句『數字經四捨五入，逐項重算可能有尾差』。本輪未改任何 source。",
+   "why_published_anyway": "覆蓋段本身無缺陷且是本輪交付標的；五條的結論值與百分比全部正確，錯的是可重算性而非事實。我判定不擋發布，但列為必修並在此留全額證據。這是我的判斷，不是 brief 授權的。"
+  },
+  "formatting_scope_check": {
+   "long_decimals_remaining_in_published_copy": [
+    "17.94062071108976",
+    "25.119999999999997",
+    "6.38000000000001"
+   ],
+   "assessment": "3 筆殘留中 2 筆（25.119999999999997、6.38000000000001）是 CSS 的 width:% 值、不是顯示文字；1 筆（17.94062071108976）是三把尺試算的 input 預設值，計算器會自己重算。**格式化的作用範圍本身是對的**，我不把殘留列為缺陷。"
+  }
+ },
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 93",
+  "version_id": "1789882773-73a6",
+  "prev_version_label": "Version 92",
+  "prev_version_id": "1789882119-b2a5",
+  "prev_verified": "發布前以 path 讀回，回報版本 1789882119-b2a5、sha d76d4e14…95a6，與 R86 收據逐字相同，期間未被他處覆蓋",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "sharing": "private（owner only）；本輪未碰 Share 選單",
+  "publish_call": "Artifact action=publish 帶 url（不帶 icon／title／description／files／capabilities）",
+  "separately_published_files": "無 — single page，24 張圖全為 inline data: URI"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R87/native/frozen-source.html",
+  "bytes": 2539196,
+  "sha256": "5172d89ac577d6893f4fb959b67cc0b63769e5f321b704fb0e9b2dd0b21197dd",
+  "freeze_json_declared": {
+   "content_release": "R87",
+   "visual_revision": "R83",
+   "source_bytes": 2539196,
+   "source_sha256": "5172d89ac577d6893f4fb959b67cc0b63769e5f321b704fb0e9b2dd0b21197dd",
+   "note": "新增 research-coverage 七方向覆蓋段（2330 仍為代表、3711 另列不加分、模型數仍 14）；另含 score-view 長小數格式化（本輪查出此項有算式回歸，見 review.md §2）"
+  },
+  "matches_freeze_json": true,
+  "equals_live_private_html": "凍結時 cmp 對 奎叔完整備課-2026-09-15.html 逐 byte 相同",
+  "rebuild_policy": "直接用凍結檔發布，未從主稿重建、未改一個 byte",
+  "size_note": "R86 2,537,301 → R87 2,539,196 bytes（+1,895）"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "Artifact action=read 帶 path=index.html + out_dir=post/（本輪新讀，未沿用任何舊回讀；pre/ 與 post/ 分開不互蓋）",
+   "executed": true,
+   "bytes": 2539566,
+   "sha256": "3e07619e187f565ec8bb2fe1acfc3b8e577b80840dc346e7305f81db5efd2cab",
+   "saved_as": "native/post/index.html",
+   "raw_full_copy": true,
+   "served_version": "1789882773-73a6",
+   "served_version_matches_published": true
+  }
+ ],
+ "byte_verification": {
+  "method": "在回讀全文定位來源前200/後200 bytes，各 assert 恰1次，扣除前後綴後逐 byte 比對",
+  "source_bytes": 2539196,
+  "source_sha256": "5172d89ac577d6893f4fb959b67cc0b63769e5f321b704fb0e9b2dd0b21197dd",
+  "readback_bytes": 2539566,
+  "readback_sha256": "3e07619e187f565ec8bb2fe1acfc3b8e577b80840dc346e7305f81db5efd2cab",
+  "marker_bytes": 200,
+  "marker_head_occurrences": 1,
+  "marker_tail_occurrences": 1,
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "measured_prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+  "core_bytes": 2539196,
+  "core_sha256": "5172d89ac577d6893f4fb959b67cc0b63769e5f321b704fb0e9b2dd0b21197dd",
+  "core_equals_source_bytewise": true,
+  "arithmetic_check": true,
+  "result": "PASS",
+  "core_sha_equals_freeze_json": true
+ },
+ "wrapper_note": "本輪實測 prefix 355 ＋ suffix 15。前綴一律實測（R85 曾在一次帶警告的讀回量到 36,707）。",
+ "embedded_image_audit": {
+  "embedded_count": 24,
+  "unique_count": 23,
+  "data_uri_count": 24,
+  "file_ref_count": 0,
+  "all_inline": true
+ },
+ "content_spotcheck_on_published_copy": {
+  "must_exist": {
+   "id=\"research-coverage\"": 1,
+   "先進封裝｜台積電 2330": 1,
+   "不加到台積電評分": 1,
+   "13 個方向完成 14 家": 1,
+   "7 個方向仍待補": 1,
+   "已登記的14家公司之外": 1
+  },
+  "must_be_zero_in_coverage_section": {
+   "完整模型": 0,
+   "已建模型": 0,
+   "已完成模型": 0,
+   "保證": 0,
+   "一定": 0
+  },
+  "must_be_zero_global": {
+   "Bearer": 0,
+   "GAME_ADMIN_TOKEN": 0,
+   "token": 0,
+   "8、12、20、16、10": 0,
+   "固定的教學劇本": 0
+  },
+  "long_decimals_remaining": [
+   "17.94062071108976",
+   "25.119999999999997",
+   "6.38000000000001"
+  ],
+  "note": "直接對 post/index.html（＝線上那一份）計算，不是對本機來源"
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "未在 viewer 開頁、未點連結、未在行動寬度檢視、未看新 coverage 段的渲染。前輪自動瀏覽遭 Cloudflare 人機驗證攔下，本輪未再嘗試。",
+  "what_is_verified": "線上那份 bytes 與凍結來源逐 byte 相同；coverage 段的字串存在性與零冒充字樣抽查。"
+ },
+ "known_limits": [
+  "viewer 互動 UNVERIFIED——七張 coverage 卡在畫面上排得對不對、手機寬度會不會擠，本輪沒有看過。",
+  "R87-F1 五條算式回歸本輪未修（brief 禁改 source），已發布到 V93。",
+  "版本號取自發布與回讀所報，未用第二條獨立管道交叉驗證。",
+  "未執行 root 新增的 pipeline/research-coverage-view.mjs，也未跑 model／評分檢查；brief 的 PASS 未由我複驗。",
+  "視覺層仍是 R83。未 commit／push。"
+ ],
+ "not_touched": [
+  "奎叔完整備課-2026-09-15.html（只讀＋凍結複本）",
+  "research-model-manifest.json",
+  "任何研究檔",
+  "pipeline/*",
+  "game-live/*",
+  "VM",
+  "Artifact 權限",
+  "memory"
+ ],
+ "verified_at": "2026-09-20T05:40:17.056448+00:00"
+}

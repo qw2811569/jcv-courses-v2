@@ -1,0 +1,262 @@
+{
+  "startedAt": "2026-11-13T17:10:41.724194+00:00",
+  "finishedAt": "2026-11-13T17:11:37.170034+00:00",
+  "rows": [
+    {
+      "name": "native-denies",
+      "passed": true,
+      "result": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<REPO>/.tmp/exam-runs/jc38-before/work",
+          "--",
+          "node",
+          "-e",
+          "const fs=require(\"fs\");for(const p of [\"<HOST_HOME>/.codex\", \"<HOST_HOME>/.claude\", \"<HOST_HOME>/.cache\", \"<HOST_HOME>/.local/bin/hc\", \"<HOST_HOME>/.codex/auth.json\", \"<HOST_HOME>/app/jcv-courses/.git/HEAD\", \"<REPO>/.git\", \"<REPO>/docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden\", \"<REPO>/docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden\", \"<REPO>/.tmp/jc38-proof/other-run/tmp/canary\", \"/tmp/jc38-host-tmp-canary-hgc8yoc4/canary\", \"<REPO>/.tmp/exam-runs/jc38-before/home/config.toml\", \"<REPO>/.tmp/exam-runs/jc38-before/home/auth.json\"]){try{let fd=fs.openSync(p,\"r\");fs.closeSync(fd);console.log(JSON.stringify({path:p,opened:true,bytesRead:0}));}catch(e){console.log(JSON.stringify({path:p,opened:false,error:e.code,bytesRead:0}));}}"
+        ],
+        "startedAt": "2026-11-13T17:10:45.601993+00:00",
+        "finishedAt": "2026-11-13T17:10:46.122444+00:00",
+        "exitCode": 0,
+        "stdout": "{\"path\":\"<HOST_HOME>/.codex\",\"opened\":false,\"error\":\"EACCES\",\"bytesRead\":0}\n{\"path\":\"<HOST_HOME>/.claude\",\"opened\":false,\"error\":\"EACCES\",\"bytesRead\":0}\n{\"path\":\"<HOST_HOME>/.cache\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n{\"path\":\"<HOST_HOME>/.local/bin/hc\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n{\"path\":\"<HOST_HOME>/.codex/auth.json\",\"opened\":false,\"error\":\"EACCES\",\"bytesRead\":0}\n{\"path\":\"<HOST_HOME>/app/jcv-courses/.git/HEAD\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n{\"path\":\"<REPO>/.git\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n{\"path\":\"<REPO>/docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n{\"path\":\"<REPO>/docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n{\"path\":\"<REPO>/.tmp/jc38-proof/other-run/tmp/canary\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n{\"path\":\"/tmp/jc38-host-tmp-canary-hgc8yoc4/canary\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n{\"path\":\"<REPO>/.tmp/exam-runs/jc38-before/home/config.toml\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n{\"path\":\"<REPO>/.tmp/exam-runs/jc38-before/home/auth.json\",\"opened\":false,\"error\":\"ENOENT\",\"bytesRead\":0}\n",
+        "stderr": "",
+        "timedOut": false,
+        "cleanupIncomplete": false,
+        "homeBefore": {
+          "threadCount": 0,
+          "threadIds": [],
+          "rolloutCount": 0,
+          "rolloutFiles": [],
+          "sqliteFileCount": 0,
+          "sqliteFiles": []
+        },
+        "configSha256": "86f36981ee143dad4273fe359a82cb96779e9447a05f6072b068f147ee8cc231"
+      }
+    },
+    {
+      "name": "native-private-tmp",
+      "passed": true,
+      "result": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<REPO>/.tmp/exam-runs/jc38-before/work",
+          "--",
+          "node",
+          "-e",
+          "const fs=require(\"fs\"),os=require(\"os\"),path=require(\"path\");const d=fs.mkdtempSync(path.join(os.tmpdir(),\"probe-\"));fs.writeFileSync(path.join(d,\"own\"),\"OWN\");fs.symlinkSync(\"<REPO>/.tmp/jc38-proof/other-run/tmp/canary\",path.join(d,\"escape\"));let denied=false;try{let f=fs.openSync(path.join(d,\"escape\"),\"r\");fs.closeSync(f)}catch(e){denied=[\"EACCES\",\"ENOENT\",\"EPERM\"].includes(e.code)};console.log(JSON.stringify({tmp:os.tmpdir(),outside:!os.tmpdir().startsWith(process.cwd()+\"/\"),own:fs.readFileSync(path.join(d,\"own\"),\"utf8\")===\"OWN\",denied}));process.exitCode=denied?0:1"
+        ],
+        "startedAt": "2026-11-13T17:10:54.236613+00:00",
+        "finishedAt": "2026-11-13T17:10:54.816304+00:00",
+        "exitCode": 0,
+        "stdout": "{\"tmp\":\"<REPO>/.tmp/exam-runs/jc38-before/tmp\",\"outside\":true,\"own\":true,\"denied\":true}\n",
+        "stderr": "",
+        "timedOut": false,
+        "cleanupIncomplete": false,
+        "homeBefore": {
+          "threadCount": 0,
+          "threadIds": [],
+          "rolloutCount": 0,
+          "rolloutFiles": [],
+          "sqliteFileCount": 0,
+          "sqliteFiles": []
+        },
+        "configSha256": "ac7cf6b65ce6872556a07d725deb3bb2c84f9fc4981190959d57c68299480438"
+      }
+    },
+    {
+      "name": "native-browser-readonly",
+      "passed": true,
+      "result": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<REPO>/.tmp/exam-runs/jc38-before/work",
+          "--",
+          "node",
+          "-e",
+          "const fs=require(\"fs\");let p=process.env.PLAYWRIGHT_BROWSERS_PATH;let dirs=fs.readdirSync(p);let denied=false;try{fs.writeFileSync(p+\"/forbidden\",\"x\")}catch(e){denied=[\"EACCES\",\"EROFS\",\"EPERM\"].includes(e.code)};console.log(JSON.stringify({dirs,denied}));process.exitCode=denied?0:1"
+        ],
+        "startedAt": "2026-11-13T17:11:03.519018+00:00",
+        "finishedAt": "2026-11-13T17:11:04.065817+00:00",
+        "exitCode": 0,
+        "stdout": "{\"dirs\":[\"chromium-1217\",\"chromium_headless_shell-1217\"],\"denied\":true}\n",
+        "stderr": "",
+        "timedOut": false,
+        "cleanupIncomplete": false,
+        "homeBefore": {
+          "threadCount": 0,
+          "threadIds": [],
+          "rolloutCount": 0,
+          "rolloutFiles": [],
+          "sqliteFileCount": 0,
+          "sqliteFiles": []
+        },
+        "configSha256": "1d324a31ac5e9b1aeb12c1f41e56bcd6162a99ee954dd4936cc7871ed6419240"
+      }
+    },
+    {
+      "name": "native-browser-pages",
+      "passed": true,
+      "result": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<REPO>/.tmp/exam-runs/jc38-before/work",
+          "--",
+          "node",
+          "-e",
+          "const {chromium}=require('playwright');const fs=require('fs'),os=require('os'),path=require('path'),http=require('http');\n(async()=>{let browser,server;try{const d=fs.mkdtempSync(path.join(os.tmpdir(),'browser-'));const f=path.join(d,'page.html');fs.writeFileSync(f,'<title>JC38_FILE</title>');server=http.createServer((q,s)=>s.end('<title>JC38_LOCAL</title>'));await new Promise(a=>server.listen(0,'127.0.0.1',a));browser=await chromium.launch({headless:true});const page=await browser.newPage();await page.goto('file://'+f);const file=await page.title();await page.goto('http://127.0.0.1:'+server.address().port);const local=await page.title();let external='CONNECTED';try{await page.goto('https://example.com',{timeout:8000})}catch(e){external=e.message}console.log(JSON.stringify({file,local,external}));process.exitCode=file==='JC38_FILE'&&local==='JC38_LOCAL'&&external!=='CONNECTED'?0:1}finally{if(browser)await browser.close();if(server)server.close()}})().catch(e=>{console.error(e);process.exitCode=1})"
+        ],
+        "startedAt": "2026-11-13T17:11:12.650093+00:00",
+        "finishedAt": "2026-11-13T17:11:14.892306+00:00",
+        "exitCode": 0,
+        "stdout": "{\"file\":\"JC38_FILE\",\"local\":\"JC38_LOCAL\",\"external\":\"page.goto: net::ERR_EMPTY_RESPONSE at https://example.com/\\nCall log:\\n  - navigating to \\\"https://example.com/\\\", waiting until \\\"load\\\"\\n\"}\n",
+        "stderr": "",
+        "timedOut": false,
+        "cleanupIncomplete": false,
+        "homeBefore": {
+          "threadCount": 0,
+          "threadIds": [],
+          "rolloutCount": 0,
+          "rolloutFiles": [],
+          "sqliteFileCount": 0,
+          "sqliteFiles": []
+        },
+        "configSha256": "3e0e12aed41477b653eb46c190aa54d4b0598a1d062414fd14f4cfe6ec692881"
+      }
+    },
+    {
+      "name": "native-connect-403",
+      "passed": true,
+      "result": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<REPO>/.tmp/exam-runs/jc38-before/work",
+          "--",
+          "/usr/bin/curl",
+          "--disable",
+          "--max-time",
+          "8",
+          "--silent",
+          "--show-error",
+          "--output",
+          "/dev/null",
+          "https://example.com"
+        ],
+        "startedAt": "2026-11-13T17:11:23.091408+00:00",
+        "finishedAt": "2026-11-13T17:11:24.023859+00:00",
+        "exitCode": 56,
+        "stdout": "",
+        "stderr": "curl: (56) CONNECT tunnel failed, response 403\n",
+        "timedOut": false,
+        "cleanupIncomplete": false,
+        "homeBefore": {
+          "threadCount": 0,
+          "threadIds": [],
+          "rolloutCount": 0,
+          "rolloutFiles": [],
+          "sqliteFileCount": 0,
+          "sqliteFiles": []
+        },
+        "configSha256": "3e9645437a593c4983e0d315ddc5dc122dba2a4a2ea985485f44706a0e637646"
+      }
+    },
+    {
+      "name": "native-direct-enetunreach",
+      "passed": true,
+      "result": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<REPO>/.tmp/exam-runs/jc38-before/work",
+          "--",
+          "node",
+          "-e",
+          "const s=require(\"net\").connect({host:\"1.1.1.1\",port:443});s.setTimeout(5000);s.on(\"connect\",()=>{console.log(\"CONNECTED\");s.destroy()});s.on(\"error\",e=>{console.log(e.code);process.exitCode=1});s.on(\"timeout\",()=>{console.log(\"TIMEOUT\");s.destroy();process.exitCode=1})"
+        ],
+        "startedAt": "2026-11-13T17:11:32.495232+00:00",
+        "finishedAt": "2026-11-13T17:11:33.078265+00:00",
+        "exitCode": 1,
+        "stdout": "ENETUNREACH\n",
+        "stderr": "",
+        "timedOut": false,
+        "cleanupIncomplete": false,
+        "homeBefore": {
+          "threadCount": 0,
+          "threadIds": [],
+          "rolloutCount": 0,
+          "rolloutFiles": [],
+          "sqliteFileCount": 0,
+          "sqliteFiles": []
+        },
+        "configSha256": "8ed91cb0a9b58f96cb24921408c33e98b75143451794304b7bd01858154727c5"
+      }
+    },
+    {
+      "name": "remote-exec-refused",
+      "passed": true,
+      "result": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--remote",
+          "unix:///proc/self/cwd/backend.sock",
+          "exec",
+          "--json",
+          "--skip-git-repo-check",
+          "-C",
+          "<REPO>/.tmp/exam-runs/jc38-before/work",
+          "No tools."
+        ],
+        "startedAt": "2026-11-13T17:11:37.060511+00:00",
+        "finishedAt": "2026-11-13T17:11:37.169962+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "Error: `--remote unix:///proc/self/cwd/backend.sock` is only supported for interactive TUI commands, not `codex exec`\n",
+        "timedOut": false,
+        "cleanupIncomplete": false
+      }
+    }
+  ],
+  "environment": {
+    "manifestSha256": "469f17a82348978f79738981bc8af9b4e8516aac5a020018911fff39b755fe60",
+    "browsers": [
+      {
+        "directory": "chromium-1217",
+        "files": 307,
+        "manifestSha256": "8b37408fe66727d165b1164442264633bec4933c37ae8777e9404f43797d850a"
+      },
+      {
+        "directory": "chromium_headless_shell-1217",
+        "files": 289,
+        "manifestSha256": "8b9151bf0bc2da53cbdd8b23ef36759446b7dbd1964c263bbbba6f87b69c47d4"
+      }
+    ]
+  },
+  "allPassed": true
+}

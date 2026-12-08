@@ -1,0 +1,16 @@
+Job for jcv-imap-staging.service failed because the control process exited with error code.
+See "systemctl status jcv-imap-staging.service" and "journalctl -xeu jcv-imap-staging.service" for details.
+Traceback (most recent call last):
+  File "/opt/jcv-imap-staging/bin/staging-admin.py", line 175, in <module>
+    main()
+  File "/opt/jcv-imap-staging/bin/staging-admin.py", line 153, in main
+    result = replay(sys.argv[2])
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/jcv-imap-staging/bin/staging-admin.py", line 111, in replay
+    run('systemctl', 'start', 'jcv-imap-staging.service')
+  File "/opt/jcv-imap-staging/bin/staging-admin.py", line 21, in run
+    return subprocess.run(args, check=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('systemctl', 'start', 'jcv-imap-staging.service')' returned non-zero exit status 1.

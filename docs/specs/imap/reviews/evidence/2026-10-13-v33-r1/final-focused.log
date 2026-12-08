@@ -1,0 +1,34 @@
+✔ unverified URL refresh maximum two/day persists across clients and failures; raw never deleted (149.526678ms)
+✔ B1 immutable starts/finishes, distinct lock-busy record, watchdog and success preserve lastFailure (130.889409ms)
+✔ raw content addressing: fixed gzip mtime, repeat identity, corruption blocks overwrite (42.755535ms)
+✔ raw cannot be stored inside the worktree (1.76499ms)
+✔ SECRET_IN_RESPONSE blocks reflected credential before raw/index write, even HTTP error (59.895207ms)
+✔ SECRET_IN_RESPONSE also checks decoded JSON strings (4.086662ms)
+✔ G-CAL-01 network timeout stays unknown (6.580138ms)
+✔ G-CAL-01 network http-error stays unknown (3.130283ms)
+✔ G-CAL-01 network empty stays unknown (2.809214ms)
+✔ G-CAL-01 network html stays unknown (4.602566ms)
+✔ FinMind live adapter contract with synthetic endpoints: full windows, deterministic anchors, CAS (714.311016ms)
+✔ ingest failure year returns no market snapshot (79.639142ms)
+✔ ingest failure empty returns no market snapshot (53.394524ms)
+✔ ingest failure partial returns no market snapshot (74.029879ms)
+✔ ingest failure mismatch returns no market snapshot (167.981731ms)
+✔ official filings adapter supports ROC year, English TPEx keys and newer quarter (36.63704ms)
+✔ filings unknown empty market blocks whole snapshot (20.156107ms)
+✔ filings unknown missing representative blocks whole snapshot (23.954915ms)
+✔ filings unknown invalid quarter blocks whole snapshot (29.365672ms)
+✔ filings unknown future year blocks whole snapshot (20.022762ms)
+✔ missing canonical EPS periodEnd fails rather than defaulting to no new filing (27.324455ms)
+✔ filings endpoint failure rejects; it does not produce unchanged-quarter fallback (34.441438ms)
+✔ runLive explicit historical replay publishes complete CAS with zero HTTP and no quota preflight (5914.703472ms)
+✔ 16:45 early / 19:30 full deadlines, mismatch, failures, summary off and holiday (1490.629023ms)
+✔ mock sent, duplicate, restart with pending outbox, failure/timeout/rate/disabled and recovery (2018.64635ms)
+✔ pinned bytes and status mismatch fail closed; real sender cannot be attached (705.790086ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14964.940751

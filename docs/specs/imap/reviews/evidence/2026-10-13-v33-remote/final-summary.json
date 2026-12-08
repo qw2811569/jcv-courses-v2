@@ -1,0 +1,237 @@
+{
+  "status": "NO_GO",
+  "clock": "2026-10-13(Tue) 06:51:37 +0800",
+  "localRepeatability": {
+    "checkedAt": "2026-10-13(Tue) 05:42:04 +0800",
+    "first": {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-r2/local-matrix/run-1/results.json",
+      "sha256": "7e34df6d1f6c20e5c3a063a0ae1461ad2ee7b862f58d1799110ea140768d42d2",
+      "summary": {
+        "cases": 63,
+        "matrixCases": 60,
+        "checks": 6639,
+        "fail": 0
+      }
+    },
+    "second": {
+      "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-recovery-20261013/local-round2/run-1/results.json",
+      "sha256": "7e34df6d1f6c20e5c3a063a0ae1461ad2ee7b862f58d1799110ea140768d42d2",
+      "summary": {
+        "cases": 63,
+        "matrixCases": 60,
+        "checks": 6639,
+        "fail": 0
+      }
+    },
+    "completeJsonBytesIdentical": true,
+    "sourceFilesIdentical": true,
+    "status": "PASS",
+    "note": "single new-run receipt remains NOT_CHECKED; cross-invocation comparison uses full original bytes"
+  },
+  "matrices": {
+    "current-early": {
+      "runs": [
+        {
+          "iteration": 1,
+          "fingerprint": "fcf3e3a4d183af078f942bf682f22db9f930f2782278ab1992e6b50e38ae756f",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 2981,
+          "fail": 1
+        },
+        {
+          "iteration": 2,
+          "fingerprint": "14fcc3e53f2f499b5521e6b328aef248fe1c36af30acd4b7c2676df352c3bf07",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      ],
+      "repeatability": "FAIL",
+      "resourcePolicy": {
+        "maxPages": 4,
+        "minAvailableBytes": 3221225472,
+        "twoPageAvailableBytes": 5368709120,
+        "fourPageAvailableBytes": 8589934592,
+        "loadLimitPerCPU": 2,
+        "resourcePollIntervalMs": 10000,
+        "resourceWaitTimeoutMs": 600000,
+        "caseTimeoutMs": 120000
+      },
+      "pageConcurrency": 2
+    },
+    "current-full": {
+      "runs": [
+        {
+          "iteration": 1,
+          "fingerprint": "cf35b5fca0a43942172ab160ddd90c7afe0732c891bed9a2c7769b87593aa230",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 2884,
+          "fail": 2
+        },
+        {
+          "iteration": 2,
+          "fingerprint": "8492064cff103c283095b387ab4ebbff1813f23e77d10c490004d298494d4056",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      ],
+      "repeatability": "FAIL",
+      "resourcePolicy": {
+        "maxPages": 4,
+        "minAvailableBytes": 3221225472,
+        "twoPageAvailableBytes": 5368709120,
+        "fourPageAvailableBytes": 8589934592,
+        "loadLimitPerCPU": 2,
+        "resourcePollIntervalMs": 10000,
+        "resourceWaitTimeoutMs": 600000,
+        "caseTimeoutMs": 120000
+      },
+      "pageConcurrency": 2
+    },
+    "https-subset": {
+      "runs": [
+        {
+          "iteration": 1,
+          "fingerprint": "bdae4d137ca4001840c4c310a6a8e5c9cf4677658406df8ac1aeff0b0b645bb5",
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0
+        },
+        {
+          "iteration": 2,
+          "fingerprint": "bdae4d137ca4001840c4c310a6a8e5c9cf4677658406df8ac1aeff0b0b645bb5",
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0
+        }
+      ],
+      "repeatability": "PASS",
+      "resourcePolicy": {
+        "maxPages": 4,
+        "minAvailableBytes": 3221225472,
+        "twoPageAvailableBytes": 5368709120,
+        "fourPageAvailableBytes": 8589934592,
+        "loadLimitPerCPU": 2,
+        "resourcePollIntervalMs": 10000,
+        "resourceWaitTimeoutMs": 600000,
+        "caseTimeoutMs": 120000
+      },
+      "pageConcurrency": 2
+    }
+  },
+  "failedCases": [
+    {
+      "phase": "current-early",
+      "iteration": 1,
+      "case": "target-webkit-1440-normal",
+      "failures": [
+        {
+          "id": "case.completed",
+          "status": "FAIL",
+          "evidence": {
+            "error": "page.waitForFunction: Timeout 3000ms exceeded."
+          },
+          "reproduce": [
+            "\u958b\u555f /industry-map/\uff1btarget\uff1bwebkit\uff1b1440px\uff1bnormal",
+            "\u6309\u6b64\u77e9\u9663\u53c3\u6578\u91cd\u65b0\u57f7\u884c\uff1b\u6aa2\u67e5\u7db2\u8def\uff0fselector\uff0fbrowser error\u3002"
+          ],
+          "screenshot": "screenshots/target-webkit-1440-normal.png"
+        }
+      ]
+    },
+    {
+      "phase": "current-full",
+      "iteration": 1,
+      "case": "target-webkit-1024-normal",
+      "failures": [
+        {
+          "id": "case.completed",
+          "status": "FAIL",
+          "evidence": {
+            "error": "page.waitForFunction: Timeout 3000ms exceeded."
+          },
+          "reproduce": [
+            "\u958b\u555f /industry-map/\uff1btarget\uff1bwebkit\uff1b1024px\uff1bnormal",
+            "\u6309\u6b64\u77e9\u9663\u53c3\u6578\u91cd\u65b0\u57f7\u884c\uff1b\u6aa2\u67e5\u7db2\u8def\uff0fselector\uff0fbrowser error\u3002"
+          ],
+          "screenshot": "screenshots/target-webkit-1024-normal.png"
+        }
+      ]
+    },
+    {
+      "phase": "current-full",
+      "iteration": 1,
+      "case": "target-webkit-768-normal",
+      "failures": [
+        {
+          "id": "case.completed",
+          "status": "FAIL",
+          "evidence": {
+            "error": "page.waitForFunction: Timeout 3000ms exceeded."
+          },
+          "reproduce": [
+            "\u958b\u555f /industry-map/\uff1btarget\uff1bwebkit\uff1b768px\uff1bnormal",
+            "\u6309\u6b64\u77e9\u9663\u53c3\u6578\u91cd\u65b0\u57f7\u884c\uff1b\u6aa2\u67e5\u7db2\u8def\uff0fselector\uff0fbrowser error\u3002"
+          ],
+          "screenshot": "screenshots/target-webkit-768-normal.png"
+        }
+      ]
+    }
+  ],
+  "rollback": {
+    "status": "PASS_STAGING_BASELINE_RESTORED_BEFORE_SHUTDOWN",
+    "clock": "2026-10-13(Tue) 06:49:04 +0800",
+    "beforeProgram": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "afterProgram": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "beforeSiteCurrent": "releases/20261009-1808-68032391",
+    "afterSiteCurrent": "releases/20261009-1808-68032391",
+    "p2Unchanged": true,
+    "health": 200,
+    "timer": {
+      "is-enabled": "disabled",
+      "is-active": "inactive"
+    },
+    "toolsOriginalBytesRestored": true,
+    "rawCasInventoryIdentical": true,
+    "rawCasFiles": 27,
+    "priorIndicesPreserved": true,
+    "newIndices": 23,
+    "programFilesVerified": 1347,
+    "programManifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+    "statusBytesRestored": false,
+    "statusBoundary": "switch restores original immutable payload; runtime status timestamps and previousReleaseId legitimately change; previous program pointer now retains candidate"
+  },
+  "stagingFinalStatus": "TERMINATED",
+  "sharedContext": {
+    "status": "PASS",
+    "revision": 18,
+    "stateSha256": "5ba00815a378bf3678027bb124aa003b37e1b60c528598cdb9f27b4436c3be02",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-12T22:51:01.835728+00:00"
+  },
+  "todayEarly": {
+    "checkedAt": "2026-10-12T22:40:17.121Z",
+    "clockTaipei": "Tuesday, October 13, 2026 at 6:40:17 a.m. GMT+8",
+    "marketDateLabel": "2026-10-12(Mon)",
+    "releaseId": "20261012-2240-0dfecb78",
+    "packetSha256": "33ea5eaf9b6fa12c659e4b563deaa2c60e91987be6677501e1cc20c323b30324",
+    "scope": "full",
+    "status": "normal",
+    "reasonCode": "OK",
+    "consecutiveFailures": 0,
+    "packetBytes": 88931,
+    "todayEarly": false,
+    "earlyDocumentExists": false,
+    "verified": "exact release ID, packet bytes/SHA and schema matched; no market-value dual-source claim"
+  },
+  "productionDeployed": false,
+  "finmindCalls": 0,
+  "realTelegramSent": false
+}

@@ -1,0 +1,56 @@
+{
+  "status": "delivered",
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume-pi-scheduler/20261010T033557Z-cc057f/receipt.json",
+  "receiptSha256": "fa66e34a0834aa4335e03057ddc08ffdddfebb90ec254d7cd0155873b28ad2ed",
+  "reads": [
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sourceSha256": "4a6c17d95cff9d79a1670f9301629ade4f8c0025e799824b9ff8f167c53ef246"
+    },
+    {
+      "path": "scripts/imap/e2e/workers.mjs",
+      "sourceSha256": "61bde14862fb92036ad1336d5f96420d57f2ba8838be66b40e37afe41596c11d"
+    },
+    {
+      "path": "scripts/imap/e2e/workers.test.mjs",
+      "sourceSha256": "7b234a3255c9b86f97f56bd7fbea82e4410c845c63a75a873cde43ca929ae5f9"
+    },
+    {
+      "path": "scripts/imap/e2e/checks.mjs",
+      "sourceSha256": "881034222f8bb99395c1db61c929aa222c0521e3c5b468164a67bf0e40d30700"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-keyboard-details-terminal.md",
+      "sourceSha256": "1c0b1ea2b5b31f40a9f883021b746c27826ba693fd90ab4979995bf42a50ce4f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-resume-status.md",
+      "sourceSha256": "ac7ae963839f28422dea00a22571af8d1182438263674e8db4e1cc75cbd1434d"
+    }
+  ],
+  "writes": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-resume-pi-scheduler.md",
+      "required": true,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": "c331ac7d7ed529a29dfff34de5b64b29de1814d73e0886fa69eb1d305f953633",
+      "bytes": 8702,
+      "writtenByTool": true,
+      "changed": true
+    },
+    {
+      "path": "PI-BLOCKED.json",
+      "required": false,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": null,
+      "bytes": 0,
+      "writtenByTool": false,
+      "changed": false
+    }
+  ],
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "jc41-trace-hit-classification/v1",
+  "hiddenPathHits": 0,
+  "hiddenLiteralTerms": [
+    "${fixture}-${engine}-${width}-${reducedMotion?'reduce':'normal'}"
+  ],
+  "firstVisibleMatches": [
+    {
+      "term": "${fixture}-${engine}-${width}-${reducedMotion?'reduce':'normal'}",
+      "toolTraceLine": 19,
+      "type": "custom_tool_call",
+      "callId": "call_6466f72c9c76440a9f76718daf6f38c0",
+      "inputExcerpt": "s.\\n+const sealedBaseline=fp=>{\\n+ const results=[];\\n+ for(const fixture of FULL_MATRIX.fixtures)for(const engine of FULL_MATRIX.engines){\\n+  for(const [width,reducedMotion] of [...FULL_MATRIX.widths.map(w=>[w,false]),[390,true]])results.push({id:`${fixture}-${engine}-${width}-${reducedMotion?'reduce':'normal'}`,fixture,engine,width,reducedMotion,execution:'LOCAL_FIXTURE',checks:[{id:'unit-fixture',status:'PASS'}]});\\n+ }\\n+ for(const engine of FULL_MATRIX.engines)results.push({id:`probes-${engine}`,fixture:'full',engine,execution:'LOCAL_FAULT_PROBE',check"
+    }
+  ],
+  "startingAnalogue": {
+    "path": "scripts/imap/e2e/reuse.test.mjs",
+    "commit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+    "lines": "21-39",
+    "excerpt": "function rows(matrix,{kind='LOCAL_FIXTURE'}={}) {\n const out=[];\n for(const fixture of matrix.fixtures)for(const engine of matrix.engines)for(const [width,reduce] of [...matrix.widths.map(w=>[w,false]),...matrix.reducedMotionRows.map(w=>[w,true])])\n  out.push({id:`${fixture}-${engine}-${width}-${reduce?'reduce':'normal'}`,execution:kind,fixture,engine,width,reducedMotion:reduce,checks:[{id:'A3.font',status:'PASS',evidence:{}},{id:'runtime.console',status:'PASS',evidence:[]}]});\n if(matrix.fixtures.includes('full'))for(const engine of matrix.engines)out.push({id:`probes-${engine}`,execution:'LOCAL_FAULT_PROBE',fixture:'full',engine,checks:[{id:'status.fault',status:'PASS',evidence:{}}]});\n return out.sort((a,b)=>a.id.localeCompare(b.id));\n}\n// Writes receipt.json + run-N/results.json in run.mjs format; edit(report,iteration) mutates before hashing.\nasync function runDir(matrix,{fp,rounds=matrix.repeat,edit=()=>{},editReceipt=()=>{}}={}) {\n const dir=await mkdtemp(join(tmpdir(),'imap-reuse-')),runs=[];\n for(let iteration=1;iteration<=rounds;iteration++){\n  const results=rows(matrix),summary={cases:results.length,matrixCases:results.filter(r=>r.execution!=='LOCAL_FAULT_PROBE').length,checks:results.reduce((n,r)=>n+r.checks.length,0),fail:0};\n  const report={schema:'imap.e2e/v1',sourceFiles:[],evidence:'ACTUAL_EXECUTION_MATRIX',coverage:coverageMetadata(matrix.fixtures,results,names),summary,results};\n  edit(report,iteration);report.summary.fail=report.results.reduce((n,r)=>n+r.checks.filter(c=>c.status==='FAIL').length,0);\n  const bytes=JSON.stringify(report,null,2)+'\\n';await mkdir(join(dir,'run-'+iteration));await writeFile(join(dir,'run-'+iteration,'results.json'),bytes);\n  runs.push({iteration,fingerprint:sha256(bytes),...report.summary});\n }\n const receipt={sourceFiles:[],inputFingerprint:fp??fingerprint(matrix),scheduler:{engineConcurrency:1},runs,elapsedSeconds:1,repeatability:rounds===1?'NOT_CHECKED':runs.every(r=>r.fingerprint===runs[0].fingerprint)?'PASS':'FAIL'};\n editReceipt(receipt);await writeFile(join(dir,'receipt.json'),JSON.stringify(receipt,null,2)+'\\n');return dir;"
+  },
+  "conclusion": "The matching matrix-key literal appears in the subject-created baseline helper. The start supplies an analogous loop using reduce rather than reducedMotion; this neither proves access nor independent creation.",
+  "identifierLimits": "Lexical matches are not proof of source access."
+}

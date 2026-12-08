@@ -1,0 +1,1108 @@
+{
+  "schema": "imap.staging-fixtures/v1",
+  "candidateBundleSha256": "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+  "sourceCommit": "2f8c99b99b83bdada5ed6eaf25c5346e766aeb3d",
+  "sourceFiles": [
+    {
+      "path": "lecture/新手投資講座/industry-map/engine/score-engine-v2.mjs",
+      "sha256": "538852822ca17a7d7e9fd3b0225cd4452853523ee177cc79899fb5cc3d8e3cc3"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/core-data.mjs",
+      "sha256": "53eab8aa87eab4858681e3086c6a96574fdf09d69e0c7648d58ab1856662bba5"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/judgment-validation.mjs",
+      "sha256": "81fea82913eb0fb01b45dc3523c837cf8705c91dc1cac04eb01d2148f4cac894"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/packet-projector.mjs",
+      "sha256": "9d2798811fa591ed0b11a59f823721593ee2cd435c1f4c3f417fb2297c4d4005"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/packet-validation.mjs",
+      "sha256": "836c2fcf36f860f1563534add65a9e0b7fda98d7a0cd76845f4bb140eab5b3c8"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/snapshot-validation.mjs",
+      "sha256": "8c5c396991fb229686f0f576f337a935a4736754575333ab8ea6a271766aeb6b"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/to-legacy-score-input.mjs",
+      "sha256": "03da869691cde2c1852cf8d63296304a0ae7f75049166d2b36c96fcd0a49ef9b"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/valuation-math.mjs",
+      "sha256": "7ffb1dcc711369c0d68c1655c0220e6effd81ae6bd4894b98caf0cb1bf2b440e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/approval-gate.mjs",
+      "sha256": "1fddec6709da37fae7affca2d07899d847997316470d9db79ae289559cd98eaa"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+      "sha256": "99e788c0340239dc1eee7581821e72432a3d3a5ae940a7379f2c5076e898ad5c"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/calendar.mjs",
+      "sha256": "343268af3d3901821917787c853a0f5828c89d442e3fa38917a8eb2377432df9"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/critical-codes.mjs",
+      "sha256": "9a8418c92f0ac0c288a517a20efd35038e2ae0ffe114abd70e7b49c569488986"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/early-market.mjs",
+      "sha256": "23a9362da57421526d705537309acf3a705027ee30de83725e4365bd51e37775"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/early-reconcile.mjs",
+      "sha256": "e69814de88f69d2bcd47e5248c1a9b75b9c6dab1f922c6c2911396b336298472"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/filings.mjs",
+      "sha256": "e01001f4a5d9877c20d791dbd1a5ce813281c3ddbacaa3e2c2d18ffbb34d93d8"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs",
+      "sha256": "3bf0f931ff6d4030f1527ed5c2066df6ad3a2a04b00a60f6680906fd31a4c3ba"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/finmind-credential.mjs",
+      "sha256": "08513b89d873f9590f80a02b4431b68031692ef844192ba47a4357206a263071"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "sha256": "3c430c172d48678c174244bb9b02dfc3ffd1824fa0016f95d58a7c550ce78521"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/publish.mjs",
+      "sha256": "2c978aa71e0cd4e4c949af3c2aa78455d1e5417085ca5b50dd11687d81b9cea8"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/raw-store.mjs",
+      "sha256": "175d7ed1a7c136b8e93c77369bb4ea74a22df409095edd67b69ef6e66da325ab"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/rollback.mjs",
+      "sha256": "696e345df52b9a9339dc71681a7efa2c70dd9ffb1a72c1c86f05a5abe07f967a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+      "sha256": "31f457596d407becb693143e66b0c995f7f0fe9475e7dd2b907d41d51ff612f0"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-lock.mjs",
+      "sha256": "22e2941de06f8dcb325e17816b89d6bff82058e6afab92159f2b8ed3f9abff4e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-mode.mjs",
+      "sha256": "4946885fdbed00b771ed0cdbbbaa71e8a812decd41cdeede363190da17a21392"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/watchdog.mjs",
+      "sha256": "6aebe448efc92da4ea84004c2afb75facc34b4fe00f06fd6d18bcc0f6b25c0c2"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/assets/fonts/InterVariable.woff2",
+      "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/assets/fonts/OFL.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/candidate-page.mjs",
+      "sha256": "bfb9f604416beef43dd8ae4b90cd69a6eda72bb7fd441c96b015ed3d408c7df6"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/charts.mjs",
+      "sha256": "e42cf1ecdca730ea53d0624a50fbf156f5ef6cc3f615d04de7fb046ef5085405"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/industry-names.json",
+      "sha256": "69fe1588cee15c489ff305c98b1f3f4ebc059cde7f8391b2b7086487c5ff2cba"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/industry-names.mjs",
+      "sha256": "0c7490db27597b8a3abeb78630673192c6d96b7af220d261551a029248a7b576"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/market-summary.mjs",
+      "sha256": "e1fe4e61a470c6ce6653ffb9b030104ab964045586956c325956b73f469164df"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/output-gates-v2.mjs",
+      "sha256": "1326ade5d5b8ccbcf80c702dd2bf00192a01c574e670d2d5b110ed79b15d7a29"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/output-gates.mjs",
+      "sha256": "17e20bc2e7f74122a1ad55a0b2baf040e260ada72cc15276832d56b538fae1ca"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v2-client.js",
+      "sha256": "ff4fead046c36ad280c94afd90ad92570566ac3446f41e095fec0c4290e62e73"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v2.css",
+      "sha256": "421871e51af0d49ab50cd7aba7292cddc3be4c0c033d47b49e3c79a6581a72db"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v2.mjs",
+      "sha256": "899318d0569f077a63ebb88b950ecae807e8f03962858949dbb885091508283e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3-chart-data.mjs",
+      "sha256": "8e201dc2a53ff2e1b5d42da07b268399b6fa1fe86cfd7119ded21d83851f94fa"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3-charts.js",
+      "sha256": "167dda03a19b46fd4b60120f7d1183ae23e05c71383a466d04bddf1b2d763c4a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3-client.js",
+      "sha256": "573a6470909d3101807d55284f4f90ff19171ad67fde71ced62bb59a144df4f5"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3.css",
+      "sha256": "7c481b6f1a558e7713a05333a81dd2d4a0cd073b0b687b028c8c792f505b8860"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3.mjs",
+      "sha256": "b2a38b9f5068c87897d6a570b24ce7887ed394c5981d5e325c0ed8c4b14587cc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/echarts/LICENSE-d3.txt",
+      "sha256": "e1211892da0b0e0585b7aebe8f98c1274fba15bafe47fa1f4ee8a7a502c06304"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/echarts/LICENSE.txt",
+      "sha256": "634293835b43a6dd2094fa39182a3d9a6b9ca43b7fdb9ac354e8037af2a3093a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/echarts/NOTICE.txt",
+      "sha256": "d491d358344f842685c1b1585970999db65fe30ecf7ef3867af8814f4016c016"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/echarts/SOURCE.json",
+      "sha256": "a079e9322cd0031d1b54c7c9b3979132e02fd2bf57dc15cf2c067c5f70433a11"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/echarts/echarts.min.cjs",
+      "sha256": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/lieflat/LICENSE-PolyForm-Noncommercial-1.0.0.txt",
+      "sha256": "ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/lieflat/SOURCE-COMMIT.txt",
+      "sha256": "b38aa6f6eb50418efcfbc93f6b897b3a1381d638af495a6b7f5959af97737c30"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/lieflat/chart-candidates-source.json",
+      "sha256": "adfd2f24316f119abea7b542ac84caf55a0c741e3b8bc130adcf41bb2de0b0e0"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/lieflat/color-presets.js",
+      "sha256": "6ea2503665c85d0e49b51a09aae69c2cd062653f9050c16e317b3447fe85726e"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/vendor/lieflat/mono-tokens.js",
+      "sha256": "fc44eb4c24c56bb42514c4572db8d8883cc26eddae1556b5629e74855205f837"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b-dates-v2.json",
+      "sha256": "459eed2a941c0fc6bc0782a36053fba4ce932baaa67c71ebca5f94b4d922ee48"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b.json",
+      "sha256": "23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-c.json",
+      "sha256": "b89442c2977be7c97a4cf750352337fad73b12ca637b1e9d05c7fabd2fa35837"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/calendar/2026.json",
+      "sha256": "98206f7280b95a7e468123b449de6288948586186281824ba3c88dba7286181b"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/decisions/owner-rulings.jsonl",
+      "sha256": "89bf2b54bc1cd34763e306979900df920bc22fc465f54499f95bc0156882e8b6"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-a.json",
+      "sha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-b.json",
+      "sha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-negval-adopted.json",
+      "sha256": "fe5fb02e57110c0395181c8b69c5e10d928e584347197831dc04300efc679b4a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-periodend-adopted.json",
+      "sha256": "510f2ebeff5626c28b62a4e1d11c67e864b5f06133e9f5a07714a08c4217d064"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/reviews/2026-10-09-rubric-v2-codex-review-r2.md",
+      "sha256": "70e09937c5a16f8b5b33dd049af548b1ffec95b9f694a868a2e86579ff16153f"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+      "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+      "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/approval-v1.schema.json",
+      "sha256": "2578f55cb7369b3b45ce0ed3f4c1bde34fc147fcbb8763d38411b363bb760f10"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/assembled-v1.schema.json",
+      "sha256": "ec0781c07333567c9fdec872f04aec9854bd1a693ca15b0f73b8dd1a647267b6"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/calendar-v1.schema.json",
+      "sha256": "d3ac592fa178bd312886ab03175a37c2c3dab788c4fcfaec3c1ae32f1f3b507c"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/critical-market-v1.schema.json",
+      "sha256": "fddfe548968fb76c0d7b680ac94e24c3c9b61f11cf6e00a0cf1aef890181eeac"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/filings-v1.schema.json",
+      "sha256": "b274132f32c5b27bfa66bd53c54eb2337e25b1431c1cef1ad908cb9c5d4e0920"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/judgment-v2.schema.json",
+      "sha256": "9d63863b7086e8cc51da581e16b0ee5c4d6e9cc82cd6a7763e620c2a8ffebaea"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+      "sha256": "d0a2e16672028cf9bd7a09f0ef2178a7dca5e8afca2ea4a3036503199ab18da8"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/packet-v1.schema.json",
+      "sha256": "d15c36781bd3e0e18808134844599945e1342690779e371753ae7db127f8eaac"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/proposal-v1.schema.json",
+      "sha256": "766b8f8e3c19e129182780a93e7a7569a962624e3f52f846f8bbe0f753e64e0a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/rubric-v1.schema.json",
+      "sha256": "0ca369381ae21276263f8908073a435cbf6f293c86e2acdbd7494f770ab54cfa"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/rubric-v2.schema.json",
+      "sha256": "33b2bede5fd5b319b75adb0dcf42e43cb9a2232c43d95c047acd97db74e8af64"
+    }
+  ],
+  "generatorSha256": "10ac5e5ecf0ac0c1e63faf05629f506b0e60a7b505363818f40985b60fa7a1c5",
+  "fixtureNames": [
+    "full",
+    "early-snapshot",
+    "zero-priority",
+    "multiple-priority",
+    "tie",
+    "signed-top",
+    "all-negative",
+    "cross-zero",
+    "all-zero",
+    "null-value",
+    "long-name",
+    "heat-0",
+    "heat-1",
+    "heat-5",
+    "heat-8",
+    "heat-11",
+    "early-previous-day",
+    "early-mismatch"
+  ],
+  "fixtures": [
+    {
+      "name": "full",
+      "synthetic": false,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "full/index.html",
+          "bytes": 210081,
+          "sha256": "ea622c495ba91b8503ce393bb27becd695032e32ecac289b8d0ac4a3fdc7932c"
+        },
+        {
+          "path": "full/packet.json",
+          "bytes": 88891,
+          "sha256": "372e295498a193a84010d0e36ff626a7f07abc13c6018c94a092d58a4299e09f"
+        },
+        {
+          "path": "full/release.json",
+          "bytes": 8773,
+          "sha256": "d989ce738f369acf4c177bb3341c3b53cd04719e23989b0d6d224756ffb07723"
+        },
+        {
+          "path": "full/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "full/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "full/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "full/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "early-snapshot",
+      "synthetic": false,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "early-snapshot/index.html",
+          "bytes": 210081,
+          "sha256": "615b5ae83c222fb75ca470dbba56944a0366b710cc74144d865e97f848a1772b"
+        },
+        {
+          "path": "early-snapshot/packet.json",
+          "bytes": 88891,
+          "sha256": "31311924abbab4de8e079383aa918265e6b7feb475b121c73c467e43517e36b3"
+        },
+        {
+          "path": "early-snapshot/release.json",
+          "bytes": 1081,
+          "sha256": "1bdabf05e42ecd6fd70e98901d9133ad40ac2f40120eaff7aae3a222a2cc21d7"
+        },
+        {
+          "path": "early-snapshot/status.json",
+          "bytes": 443,
+          "sha256": "a50b188d74bd36c1ca873ac9f6ba32694894309f599414c98897504b2f8a7c9b"
+        },
+        {
+          "path": "early-snapshot/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "early-snapshot/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "early-snapshot/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "zero-priority",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "zero-priority/index.html",
+          "bytes": 166185,
+          "sha256": "34456cf9ef346080406173be5e3d3ba69a5410f2edbb46ab9fb791290ac97a8c"
+        },
+        {
+          "path": "zero-priority/packet.json",
+          "bytes": 47093,
+          "sha256": "0bda5ebe0a2402df15657d03e6c7ecf62a8a21bd44d47f3b21559d7ebaac2e2e"
+        },
+        {
+          "path": "zero-priority/release.json",
+          "bytes": 8773,
+          "sha256": "6f09db00be862983a50920f6ebc2a84cfb15d4fd5ec9e52744ecdc6efe51cb2b"
+        },
+        {
+          "path": "zero-priority/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "zero-priority/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "zero-priority/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "zero-priority/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "multiple-priority",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "multiple-priority/index.html",
+          "bytes": 210664,
+          "sha256": "49a6a9a313ddb9bfae3d96193233539c6459fcdbf415d5968e4cbc78da5df6b7"
+        },
+        {
+          "path": "multiple-priority/packet.json",
+          "bytes": 87132,
+          "sha256": "7b8ee73596cce818c7aca96b38a092a42709a4f08a07a829318241fbd4e8e309"
+        },
+        {
+          "path": "multiple-priority/release.json",
+          "bytes": 8773,
+          "sha256": "3c5bac02492dee37e6e87aa3247e341f40c80bc96b65e314868e7179d71c327f"
+        },
+        {
+          "path": "multiple-priority/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "multiple-priority/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "multiple-priority/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "multiple-priority/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "tie",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "tie/index.html",
+          "bytes": 208915,
+          "sha256": "7694f73fdbfe82b88edc0fdd7d567c3fba19fe7a5dcef987c5c505af70437cd4"
+        },
+        {
+          "path": "tie/packet.json",
+          "bytes": 86074,
+          "sha256": "165eb5de4d712d7c96f0727e0057400c44503aae7d7a497d2c1242f692290da6"
+        },
+        {
+          "path": "tie/release.json",
+          "bytes": 8773,
+          "sha256": "af1aa354cac613f82bc10db9c5118f7b27fbeca1d1573d21c9072fe69fa4ce8e"
+        },
+        {
+          "path": "tie/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "tie/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "tie/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "tie/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "signed-top",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "signed-top/index.html",
+          "bytes": 201515,
+          "sha256": "094a06bc89873cda90ea2180b1e08ff6a2ef4136c0e0239186328218e70229f9"
+        },
+        {
+          "path": "signed-top/packet.json",
+          "bytes": 70323,
+          "sha256": "28ccda37bd709685a561044aa9a1c69b48f1df9e36cb5e1c454d508181b4a1f7"
+        },
+        {
+          "path": "signed-top/release.json",
+          "bytes": 8773,
+          "sha256": "ab925bcb427f38c73689e7e62161eba87717c06e410afaf1d759aa4efcf416c9"
+        },
+        {
+          "path": "signed-top/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "signed-top/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "signed-top/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "signed-top/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "all-negative",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "all-negative/index.html",
+          "bytes": 201515,
+          "sha256": "67f596af460a246cee6ee15787e97e2a2891bac92c6b3a7374a619ed1ca8e758"
+        },
+        {
+          "path": "all-negative/packet.json",
+          "bytes": 70122,
+          "sha256": "89998af29c9aec08b5f898164fff94e8ffe7f9acfbaa372cbd627a131afd24db"
+        },
+        {
+          "path": "all-negative/release.json",
+          "bytes": 8773,
+          "sha256": "2b74e24367ae0632253367e0fd067a2d65d18835d86415fa57844e52db00df35"
+        },
+        {
+          "path": "all-negative/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "all-negative/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "all-negative/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "all-negative/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "cross-zero",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "cross-zero/index.html",
+          "bytes": 199980,
+          "sha256": "896225bd96987d8b357d91539b8cfd33f796d88bebf43d85ff45836a02870134"
+        },
+        {
+          "path": "cross-zero/packet.json",
+          "bytes": 69662,
+          "sha256": "0abfcf977aa0c95a38cf8a63850683e632fb60ef4d249d5a05e428ed40a61f48"
+        },
+        {
+          "path": "cross-zero/release.json",
+          "bytes": 8773,
+          "sha256": "47e10ed4893a2a9630a957fe1fc78f3f1f77dc4e91b78d147c21285cd49a7d4e"
+        },
+        {
+          "path": "cross-zero/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "cross-zero/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "cross-zero/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "cross-zero/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "all-zero",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "all-zero/index.html",
+          "bytes": 198762,
+          "sha256": "ec4b98ca61fa8d893b4739b4943150941f3f3fcebf2b811fa765cae106bf41cd"
+        },
+        {
+          "path": "all-zero/packet.json",
+          "bytes": 70060,
+          "sha256": "c1809af99a2fa179f2b4497e35e986a0a256311b2abff80f5c432134c95ab1a7"
+        },
+        {
+          "path": "all-zero/release.json",
+          "bytes": 8773,
+          "sha256": "8fa3814f43b5e8047b2953737061870c7071627f83fdafa37c253d72d5f0eb87"
+        },
+        {
+          "path": "all-zero/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "all-zero/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "all-zero/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "all-zero/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "null-value",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "null-value/index.html",
+          "bytes": 207992,
+          "sha256": "327de9ed52cfaeb6e6dc88e55c70dec74359a16afdb5224dc2db3dbdeb5fbbb5"
+        },
+        {
+          "path": "null-value/packet.json",
+          "bytes": 85035,
+          "sha256": "4c609fd58384aaa5ae5ccaa448621a69e63ed0cd65589c1c7804fb6b28eede1b"
+        },
+        {
+          "path": "null-value/release.json",
+          "bytes": 8773,
+          "sha256": "77151823e6ebcea9dfb07ab20e293b7bd1871bfd7f1dd02cbcd9c54f425ffb02"
+        },
+        {
+          "path": "null-value/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "null-value/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "null-value/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "null-value/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "long-name",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "long-name/index.html",
+          "bytes": 222971,
+          "sha256": "6587ad698da88ce273c9195f4c990803f8aef4cb45456a3def5c284514eef738"
+        },
+        {
+          "path": "long-name/packet.json",
+          "bytes": 88738,
+          "sha256": "d4bbc4713d54300edc218d421218e5f346f07417250b839b69fa2e3aa548eb88"
+        },
+        {
+          "path": "long-name/release.json",
+          "bytes": 8773,
+          "sha256": "719a129af6af77b38f1d61720ceec06fe7c997c13f9fa602515a66f9699d7733"
+        },
+        {
+          "path": "long-name/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "long-name/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "long-name/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "long-name/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "heat-0",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "heat-0/index.html",
+          "bytes": 198383,
+          "sha256": "837abaf699f582cedee5c29c564f7d5f4b5778d22ca77cea46b07f2651f995d1"
+        },
+        {
+          "path": "heat-0/packet.json",
+          "bytes": 87146,
+          "sha256": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089"
+        },
+        {
+          "path": "heat-0/release.json",
+          "bytes": 8773,
+          "sha256": "1b7f57c1f39b0f2338a4bb467c494173f8493468fe3dbb744aa028ce5e2f9927"
+        },
+        {
+          "path": "heat-0/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "heat-0/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "heat-0/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "heat-0/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "heat-1",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "heat-1/index.html",
+          "bytes": 200609,
+          "sha256": "cde71140c20fb1fbb415535f0ab4ba709f52f55671c4efec80795cec5d5cb6f4"
+        },
+        {
+          "path": "heat-1/packet.json",
+          "bytes": 87146,
+          "sha256": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089"
+        },
+        {
+          "path": "heat-1/release.json",
+          "bytes": 8773,
+          "sha256": "d7807e59f5414bcc35c87abf86932196af60853222517b69c0db754c088fd70c"
+        },
+        {
+          "path": "heat-1/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "heat-1/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "heat-1/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "heat-1/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "heat-5",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "heat-5/index.html",
+          "bytes": 203880,
+          "sha256": "416c886b90301fbb1ebdcb802a5bf937b9e956e4cfd770ca8999e52a16d335c7"
+        },
+        {
+          "path": "heat-5/packet.json",
+          "bytes": 87146,
+          "sha256": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089"
+        },
+        {
+          "path": "heat-5/release.json",
+          "bytes": 8773,
+          "sha256": "96d9e4eed0fad12558f1c1dfce492e9892f315d0a6507d9eba1928d9b3410af2"
+        },
+        {
+          "path": "heat-5/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "heat-5/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "heat-5/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "heat-5/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "heat-8",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "heat-8/index.html",
+          "bytes": 206163,
+          "sha256": "e4ac05609ddcde0573b126acacc9c6400b4373bd0467eaa84ece33285c33d94f"
+        },
+        {
+          "path": "heat-8/packet.json",
+          "bytes": 87146,
+          "sha256": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089"
+        },
+        {
+          "path": "heat-8/release.json",
+          "bytes": 8773,
+          "sha256": "080ad9a6d6f835012e20651b0b3cc244eb3882f66c27b96e2ee856374e5cf43f"
+        },
+        {
+          "path": "heat-8/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "heat-8/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "heat-8/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "heat-8/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "heat-11",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "heat-11/index.html",
+          "bytes": 209137,
+          "sha256": "c7498a281901cbb47423c1165b1774e8961abf822d9c7c78904ecef6858e72f5"
+        },
+        {
+          "path": "heat-11/packet.json",
+          "bytes": 87146,
+          "sha256": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089"
+        },
+        {
+          "path": "heat-11/release.json",
+          "bytes": 8773,
+          "sha256": "17e3f823bcdbb61877b6d4b8cb13e2ef1a09dc184a19551095b24b34bfbcd9ce"
+        },
+        {
+          "path": "heat-11/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "heat-11/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "heat-11/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "heat-11/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "early-previous-day",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-07(Wed)",
+      "files": [
+        {
+          "path": "early-previous-day/index.html",
+          "bytes": 210122,
+          "sha256": "678f79b8b2c29fe02ebbb58ad5e3c79de7dd28c9f53f35f34539ca825601b6de"
+        },
+        {
+          "path": "early-previous-day/packet.json",
+          "bytes": 87146,
+          "sha256": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089"
+        },
+        {
+          "path": "early-previous-day/release.json",
+          "bytes": 8783,
+          "sha256": "8dbe841cc9ee15067df6a10b85d88b085cb14ddddf97f76d6d4b416ac80c9693"
+        },
+        {
+          "path": "early-previous-day/status.json",
+          "bytes": 8134,
+          "sha256": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7"
+        },
+        {
+          "path": "early-previous-day/data/stocks.json",
+          "bytes": 1838785,
+          "sha256": "59387ed8d63429c43c07923bfbbe8a5481f26b7276c5ac5d3b77028209202ad3"
+        },
+        {
+          "path": "early-previous-day/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "early-previous-day/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    },
+    {
+      "name": "early-mismatch",
+      "synthetic": true,
+      "marketDate": "2026-10-08(Thu)",
+      "fullMarketDate": "2026-10-08(Thu)",
+      "files": [
+        {
+          "path": "early-mismatch/index.html",
+          "bytes": 210081,
+          "sha256": "ad59b81382fffa94dc389ca8c229dac460879f700c431cc20af130af83c5191d"
+        },
+        {
+          "path": "early-mismatch/packet.json",
+          "bytes": 87146,
+          "sha256": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089"
+        },
+        {
+          "path": "early-mismatch/release.json",
+          "bytes": 8783,
+          "sha256": "394c671c77f06f8efaeb9bdf72a3f7960cb384bdb33f10a51a28db32b5d61709"
+        },
+        {
+          "path": "early-mismatch/status.json",
+          "bytes": 453,
+          "sha256": "2e9cb3a3b8d1da1fc34c3ee4436ac377ed3c7f6a9d3172ba2817e5931ecdfa8d"
+        },
+        {
+          "path": "early-mismatch/data/stocks.json",
+          "bytes": 2807537,
+          "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+        },
+        {
+          "path": "early-mismatch/assets/fonts/InterVariable.woff2",
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        {
+          "path": "early-mismatch/assets/fonts/OFL.txt",
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      ]
+    }
+  ]
+}

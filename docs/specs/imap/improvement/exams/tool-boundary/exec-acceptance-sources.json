@@ -1,0 +1,41 @@
+{
+  "retrievedAt": "2026-11-13T06:04:02.163395+00:00",
+  "method": "moli fetch --dump markdown --wait-until done",
+  "binaryMatchesSourcePin": "NOT_PROVEN",
+  "sources": [
+    {
+      "url": "https://developers.openai.com/codex/config-schema.json",
+      "retrievedMarkdownSha256": "c440fc0366ceeba4e832af0f74657146fe248eec7c7611a15aaecbf01faecc7a",
+      "bytes": 268822,
+      "excerpts": [
+        {
+          "line": 1069,
+          "text": "            \"goals\": {\n              \"type\": \"boolean\"\n            },"
+        },
+        {
+          "line": 1126,
+          "text": "            \"image_generation\": {\n              \"type\": \"boolean\"\n            },"
+        },
+        {
+          "line": 8790,
+          "text": "    \"project_root_markers\": {\n      \"default\": null,\n      \"description\": \"Markers used to detect the project root when searching parent directories for `.codex` folders. Defaults to [\\\".git\\\"] when unset.\",\n      \"items\": {\n        \"type\": \"string\"\n      },\n      \"type\": \"array\"\n    },\n    \"projects\": {\n      \"additionalProperties\": {\n        \"$ref\": \"#/definitions/ProjectConfig\"\n      },"
+        }
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/codex/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/cli/src/main.rs",
+      "retrievedMarkdownSha256": "d671d32957ecb1e0445c49fdaf140ba79e47355a50971707335d7a335c09330f",
+      "bytes": 184952,
+      "excerpts": [
+        {
+          "line": 1193,
+          "text": "        Some(Subcommand::Exec(mut exec_cli)) => {\n            reject_remote_mode_for_subcommand(\n                root_remote.as_deref(),\n                root_remote_auth_token_env.as_deref(),\n                \"exec\",\n            )?;\n            exec_cli\n                .shared\n                .inherit_exec_root_options(&interactive.shared);\n            exec_cli.strict_config |= root_strict_config;\n            prepend_config_flags(\n                &mut exec_cli.config_overrides,\n                root_config_overrides.clone(),"
+        },
+        {
+          "line": 2321,
+          "text": "fn reject_remote_mode_for_subcommand(\n    remote: Option<&str>,\n    remote_auth_token_env: Option<&str>,\n    subcommand: &str,\n) -> anyhow::Result<()> {\n    if let Some(remote) = remote {\n        anyhow::bail!(\n            \"`--remote {remote}` is only supported for interactive TUI commands, not `codex {subcommand}`\"\n        );\n    }\n    if remote_auth_token_env.is_some() {\n        anyhow::bail!(\n            \"`--remote-auth-token-env` is only supported for interactive TUI commands, not `codex {subcommand}`\""
+        }
+      ]
+    }
+  ]
+}

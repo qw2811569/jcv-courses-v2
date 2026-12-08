@@ -1,0 +1,149 @@
+{
+  "round": "course-artifact-sync-20260919-r54",
+  "checks": [
+    {
+      "name": "source matches the NEW frozen brief",
+      "expected": {
+        "bytes": 2260140,
+        "sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b"
+      },
+      "actual": {
+        "bytes": 2260140,
+        "sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b"
+      },
+      "pass": true
+    },
+    {
+      "name": "published body is the NEW source, not the superseded one",
+      "expected": "unwrapped sha == 5d1fe754…b791c5b",
+      "actual": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+      "pass": true
+    },
+    {
+      "name": "same artifact id, no new artifact",
+      "expected": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "actual": "145917dc-6c65-412d-a76b-b6b77d9a988a on all four lanes",
+      "pass": true
+    },
+    {
+      "name": "same version id on all four lanes",
+      "expected": "one version id",
+      "actual": "1789820736-6983 ×4",
+      "pass": true
+    },
+    {
+      "name": "still private",
+      "expected": "private",
+      "actual": "private (pre-publish V60 read and post-publish lanes both report private)",
+      "pass": true
+    },
+    {
+      "name": "all four raw bodies byte-identical",
+      "expected": "one sha",
+      "actual": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+      "pass": true
+    },
+    {
+      "name": "every lane de-wraps byte-exactly to source",
+      "expected": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+      "actual": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+      "pass": true
+    },
+    {
+      "name": "source occurs exactly once per lane",
+      "expected": 1,
+      "actual": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "wrapper is only 355 prefix + 15 suffix",
+      "expected": 370,
+      "actual": 370,
+      "pass": true
+    },
+    {
+      "name": "no-path cache reuse ruled out by delete + recreate",
+      "expected": "mtime strictly increases across the deletion",
+      "actual": {
+        "before": 1789820750,
+        "after": 1789820763,
+        "delta_s": 13
+      },
+      "pass": true
+    },
+    {
+      "name": "published body carries zero dead-claim needles",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "baseline": "the same 9 needles hit 11 times in the pre-publish live body (V60)"
+    },
+    {
+      "name": "live page improved, not just the local tree",
+      "expected": "V60 had dead claims, V61 has none",
+      "actual": {
+        "v60_hits": 11,
+        "v61_hits": 0
+      },
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "lanes": {
+    "long_path_index": {
+      "raw_bytes": 2260510,
+      "raw_sha256": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+      "source_occurrences": 1,
+      "prefix_bytes": 355,
+      "suffix_bytes": 15,
+      "unwrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+      "unwrapped_equals_source": true,
+      "path": "long_path_index-raw.html",
+      "source_found_at": 355,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r54/long_path_index-raw.html"
+    },
+    "short_path_index": {
+      "raw_bytes": 2260510,
+      "raw_sha256": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+      "source_occurrences": 1,
+      "prefix_bytes": 355,
+      "suffix_bytes": 15,
+      "unwrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+      "unwrapped_equals_source": true,
+      "path": "short_path_index-raw.html",
+      "source_found_at": 355,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r54/short_path_index-raw.html"
+    },
+    "long_nopath": {
+      "raw_bytes": 2260510,
+      "raw_sha256": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+      "source_occurrences": 1,
+      "prefix_bytes": 355,
+      "suffix_bytes": 15,
+      "unwrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+      "unwrapped_equals_source": true,
+      "path": "long_nopath-raw.html",
+      "source_found_at": 355,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r54/long_nopath-raw.html"
+    },
+    "short_nopath": {
+      "raw_bytes": 2260510,
+      "raw_sha256": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+      "source_occurrences": 1,
+      "prefix_bytes": 355,
+      "suffix_bytes": 15,
+      "unwrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+      "unwrapped_equals_source": true,
+      "path": "short_nopath-raw.html",
+      "source_found_at": 355,
+      "original_capture_path": "/Users/chenkuichen/app/test/.tmp/course-artifact-sync-20260919-r54/short_nopath-raw.html"
+    }
+  },
+  "all_lanes_byte_equal": true,
+  "normalization_note": "Codex independently verified all four raw bodies, populated lanes from original lane-bytes.json and added all_lanes_byte_equal and changed lane.path to durable relative archives; original path retained in original_capture_path; original Claude lane-verify.raw.json retained bytewise."
+}

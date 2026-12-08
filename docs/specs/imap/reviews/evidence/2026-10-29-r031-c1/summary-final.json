@@ -1,0 +1,300 @@
+{
+  "authorization": "IMAP-R031-C1",
+  "at": "2026-10-30(Fri) 00:19:23 +0800",
+  "status": "PASS_STATIC_PIPELINE_NATIVE_FULL_PENDING_MONITOR_STOP",
+  "pipeline": {
+    "nativeAccepted": true,
+    "tarSha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+    "manifestSha256": "dd9852f1713cc4f44499971af98c3a7e0fd3b74e303829bb2c12cc083a033a78",
+    "sourceCommit": "7322426749e678205681b244a00ddad599c0d286",
+    "manifestEntries": 1366,
+    "relativeLiteralMjsImports": 146,
+    "installedAt": "2026-10-30(Fri) 00:16:37 +0800",
+    "finishedAt": "2026-10-30(Fri) 00:16:51 +0800",
+    "commit": {
+      "schema": "imap.r031-c1.commit/v1",
+      "authorization": "IMAP-R031-C1",
+      "status": "STATIC_PROGRAM_INSTALLED_FULL_PENDING",
+      "receiptSha256": "125528945116b1783987a056d06ceb27b180fee394b86aa05c3787c9a4d8bc0a",
+      "tarSha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+      "manifestSha256": "dd9852f1713cc4f44499971af98c3a7e0fd3b74e303829bb2c12cc083a033a78",
+      "checkedAt": "2026-10-30(Fri) 00:16:51 +0800"
+    },
+    "backupRoot": "/opt/jcv-imap/backups/r031-c1-v351-1e251fa6f768436f9bf3af3d8f1cd0e9",
+    "nativeIndependentVerify": {
+      "status": "PASS_STATIC_NATIVE_READBACK_FULL_PENDING",
+      "at": "2026-10-30(Fri) 00:17:25 +0800",
+      "programSha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+      "manifestSha256": "dd9852f1713cc4f44499971af98c3a7e0fd3b74e303829bb2c12cc083a033a78",
+      "sourceCommit": "7322426749e678205681b244a00ddad599c0d286",
+      "manifestEntries": 1366,
+      "relativeLiteralMjsImports": 146,
+      "allInvariantsExact": true,
+      "fullCalls": 0,
+      "apiCalls": 0,
+      "telegramCalls": 0,
+      "counter": {
+        "calls": 11,
+        "date": "2026-10-27",
+        "dateLabel": "2026-10-27(Tue)",
+        "limit": 40
+      },
+      "siteCurrent": {
+        "dev": 2049,
+        "ino": 66333,
+        "target": "releases/20261029-1510-0026ef6d"
+      },
+      "publicPayloadFilesystemBytesVerified": true
+    },
+    "policyBudgetLimit": 40,
+    "timeout": "30min",
+    "programRollbackPerformed": false
+  },
+  "full": {
+    "status": "PENDING_STALE_ACCOUNT_QUOTA_NO_FRESH_FULL_ESTIMATE",
+    "attempts": 0,
+    "apiCalls": 0,
+    "counterPreserved": {
+      "calls": 11,
+      "date": "2026-10-27",
+      "dateLabel": "2026-10-27(Tue)",
+      "limit": 40
+    },
+    "dateBoundary": "2026-10-30(Fri) natural early/full budget untouched"
+  },
+  "reader": {
+    "at": "2026-10-30(Fri) 00:17:30 +0800",
+    "releaseId": "20261029-1510-0026ef6d",
+    "scope": "critical-early",
+    "marketTradeDateLabel": "2026-10-29(Thu)",
+    "fullMarketTradeDateLabel": "2026-10-27(Tue)",
+    "packetSha256": "068f10648b43df137024ea041abb421e244d18ca9580429b2df2c17434850c61",
+    "packetBytes": 90249,
+    "matchesNative": true,
+    "readerStatus": "stale",
+    "readerReason": "IMAP_DEADLINE_MISSED",
+    "newFullRelease": false,
+    "existingForcedReaderEntry": true,
+    "priorPublicReleasePreserved": true
+  },
+  "monitor": {
+    "status": "STOP_P3_SENDER_DEPENDENCY_MISSING",
+    "PACKAGE_INSTALLED": false,
+    "NATIVE_PERMISSION_POSITIVE_NEGATIVE_PASS": "NOT_RUN",
+    "TEST_TRANSPORT_ACCEPTED": "NOT_SENT",
+    "OWNER_RECEIVED_WITHIN_1H": "NOT_APPLICABLE_NO_SEND",
+    "timer": "NOT_INSTALLED",
+    "telegramSendCalls": 0
+  },
+  "operator": {
+    "revision": "R4",
+    "review": "YES",
+    "inputCount": 30,
+    "tests": 50,
+    "sha256": "7a084ca239ce7e5747e5a11e2c43d4b0bf2889efd43dee6e06235b6e5a4839c9",
+    "priorNegativeReviews": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "crossModelSignature": false
+  },
+  "ci": {
+    "run": 40745137598,
+    "job": 123016790927,
+    "runner": "jcv-ci-1-p4",
+    "conclusion": "success",
+    "freshGithubReadback": "github-ci-readback.json"
+  },
+  "preservation": {
+    "originalPublicRelease": true,
+    "protectedBytesMetadataAcl": true,
+    "counterStateRawAttempts": true,
+    "persistentFlockInodes": true,
+    "P2": "health200/PID683/NRestarts0",
+    "P3": "unit bytes/properties unchanged",
+    "stagingTouched": false,
+    "developmentBrowser": false,
+    "merged": false,
+    "wholeProducerTreeExactAcrossNaturalWatchdog": false,
+    "naturalPendingTimestampDelta": {
+      "status": "NATURAL_WATCHDOG_PENDING_TIMESTAMP_DELTA_VERIFIED",
+      "before": {
+        "attemptedAt": "2026-10-29T16:05:01.397Z",
+        "reasonCode": "IMAP_DEADLINE_MISSED"
+      },
+      "after": {
+        "attemptedAt": "2026-10-29T16:35:01.851Z",
+        "reasonCode": "IMAP_DEADLINE_MISSED"
+      },
+      "beforeSha256": "fc6f46f38c28222f13efd050392921426c83f6780ba8f75b351298c727ef99dd",
+      "afterSha256": "b9a544e9cdea96396e5d3bc6c6810239ea7c079f5faaefbd4f12061cd2f8615a",
+      "onlyChangedProducerPath": "notifications/pending.json",
+      "metadataUnchanged": true,
+      "noSendProof": "sender absent / monitor not installed; this is producer pending flag only",
+      "watchdogSourceSha256": "6aebe448efc92da4ea84004c2afb75facc34b4fe00f06fd6d18bcc0f6b25c0c2",
+      "originalAllDataTreeExactAssertion": "NOT_TRUE_ACROSS_NATURAL_WATCHDOG; original negative preserved"
+    },
+    "initialGlobalComparisonNegativePreserved": {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-r031-20261029/continue1/final-native-readback-first-negative.stderr",
+      "sha256": "b559451c1ab3eb74c20b8bd5fb43774f0b3c32afb123d221e4387a7c2706779b"
+    }
+  },
+  "pendingClosure": [],
+  "closedAt": "2026-10-30(Fri) 00:45:56 +0800",
+  "watchdog": {
+    "result": "success",
+    "exitCode": 0,
+    "noBusy": true,
+    "invocationId": "319c63e80ad84eacaf39c8446be596e4",
+    "journal": [
+      {
+        "at": "2026-10-30(Fri) 00:35:00.494427 +0800",
+        "invocationId": null,
+        "message": "Starting JCV IMAP production watchdog..."
+      },
+      {
+        "at": "2026-10-30(Fri) 00:35:01.882018 +0800",
+        "invocationId": "319c63e80ad84eacaf39c8446be596e4",
+        "message": {
+          "schema": "imap.status/v1",
+          "activeReleaseId": "20261029-1510-0026ef6d",
+          "status": "stale",
+          "reasonCode": "IMAP_DEADLINE_MISSED",
+          "scope": "full",
+          "watchdogAt": "2026-10-29T16:35:01.851Z",
+          "lastAttemptAt": "2026-10-29T14:40:06.575Z",
+          "lastSuccessAt": "2026-10-29T07:10:22.050Z",
+          "notificationPending": true
+        }
+      },
+      {
+        "at": "2026-10-30(Fri) 00:35:01.995913 +0800",
+        "invocationId": null,
+        "message": "jcv-imap-watchdog.service: Deactivated successfully."
+      },
+      {
+        "at": "2026-10-30(Fri) 00:35:01.996560 +0800",
+        "invocationId": null,
+        "message": "Finished JCV IMAP production watchdog."
+      },
+      {
+        "at": "2026-10-30(Fri) 00:35:01.998769 +0800",
+        "invocationId": null,
+        "message": "jcv-imap-watchdog.service: Consumed 1.368s CPU time."
+      }
+    ]
+  },
+  "finalNative": {
+    "status": "PASS_FINAL_PROGRAM_PRESERVATION_WITH_VERIFIED_NATURAL_WATCHDOG_DELTA",
+    "at": "2026-10-30(Fri) 00:43:14 +0800",
+    "programSha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+    "manifestEntries": 1366,
+    "manifestSha256": "dd9852f1713cc4f44499971af98c3a7e0fd3b74e303829bb2c12cc083a033a78",
+    "commitBinding": true,
+    "producerDataTreeExactAcrossWatchdog": false,
+    "otherProducerDataTreeExact": true,
+    "verifiedNaturalPendingTimestampDelta": {
+      "attemptedAt": "2026-10-29T16:35:01.851Z",
+      "reasonCode": "IMAP_DEADLINE_MISSED"
+    },
+    "timerConfigurationExactNaturalNextElapseAdvanced": true,
+    "publishedPayloadExactExceptNaturalStatus": true,
+    "protectedMetadataAclUnitsTimersP2P3Exact": true,
+    "counter": {
+      "calls": 11,
+      "date": "2026-10-27",
+      "dateLabel": "2026-10-27(Tue)",
+      "limit": 40
+    },
+    "lockIdentities": {
+      "/opt/jcv-imap/.deployment.lock": {
+        "dev": 2049,
+        "ino": 48553
+      },
+      "/var/lib/jcv-imap/state/run.lock": {
+        "dev": 2049,
+        "ino": 47637
+      },
+      "/var/lib/jcv-imap/state/publish.flock": {
+        "dev": 2049,
+        "ino": 52626
+      },
+      "/var/lib/jcv-imap/state/finmind-budget.flock": {
+        "dev": 2049,
+        "ino": 5537
+      }
+    },
+    "siteCurrent": {
+      "dev": 2049,
+      "ino": 66333,
+      "target": "releases/20261029-1510-0026ef6d"
+    },
+    "readerStatus": "stale",
+    "readerReason": "IMAP_DEADLINE_MISSED",
+    "watchdogAt": "2026-10-29T16:35:01.851Z",
+    "fullCallsThisWindow": 0,
+    "finmindCallsThisWindow": 0,
+    "telegramCallsThisWindow": 0
+  },
+  "accessClosed": {
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "metadataOriginalExactRestored": true,
+    "newSshRejected": true,
+    "localKeyPairDeleted": true,
+    "at": "2026-10-30(Fri) 00:43:23 +0800",
+    "allWindowShortLivedEntriesClosed": true,
+    "originalMetadataBeforeFirstEntryEqualsAfterLast": true,
+    "receipts": {
+      "/home/chenkuichen/.local/share/jcv-imap-r031-20261029/continue1/access-closed.json": "d5c7587ea613840c2188e7342f06cb9d2bcba726fc2791f6133a61d8a7002d12",
+      "/home/chenkuichen/.local/share/jcv-imap-r031-20261029/continue1/finalread1/access-closed.json": "a8f9c8dcb4d14fec160b612b2f065ae20079d500aa2b6aaa35b1616267a805ac"
+    }
+  },
+  "scheduledChecks": {
+    "at": "2026-10-30(Fri) 00:19:50 +0800",
+    "checks": [
+      {
+        "phase": "early",
+        "scheduledAt": "2026-10-30(Fri) 15:25:00 +0800",
+        "unit": "imap-r031-c1-early-20261030.timer",
+        "readback": "Unit=imap-r031-c1-early-20261030.service\nNextElapseUSecRealtime=Fri 2026-10-30 15:25:00 CST\nId=imap-r031-c1-early-20261030.timer\nActiveState=active\n",
+        "briefSha256": "78f09cbf9265794b5f065fdeeeccbeab0abcafd3bad5de83bc888d795da997a6",
+        "scope": "readonly; no full/rebuild/rollback/Telegram or staging"
+      },
+      {
+        "phase": "full",
+        "scheduledAt": "2026-10-30(Fri) 18:50:00 +0800",
+        "unit": "imap-r031-c1-full-20261030.timer",
+        "readback": "Unit=imap-r031-c1-full-20261030.service\nNextElapseUSecRealtime=Fri 2026-10-30 18:50:00 CST\nId=imap-r031-c1-full-20261030.timer\nActiveState=active\n",
+        "briefSha256": "85e06df8b2f115985b50190576afa95a2dc0e5b9d3f191009da20442eaf764e9",
+        "scope": "readonly; no full/rebuild/rollback/Telegram or staging"
+      }
+    ],
+    "authorizedBy": "IMAP-R031-C1",
+    "pipelineStaticAcceptedBeforeScheduling": true
+  },
+  "sharedContext": {
+    "localCheck": {
+      "status": "PASS",
+      "revision": 113,
+      "stateSha256": "280583282fa6f395eae5c0ff6b66124c62959987d1696a6271d9d51e1bbf921d",
+      "root": "/home/chenkuichen/.config/jcv-development",
+      "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+    },
+    "formalCliCheck": {
+      "status": "PASS",
+      "revision": 113,
+      "stateSha256": "280583282fa6f395eae5c0ff6b66124c62959987d1696a6271d9d51e1bbf921d",
+      "root": "/home/chenkuichen/.config/jcv-development",
+      "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+    },
+    "autosyncStatus": "PASS",
+    "identity": {
+      "name": "jcv-dev",
+      "project": "jcv-dev-joyce-20260605",
+      "instanceId": "6713727124463636319"
+    }
+  },
+  "deliveryScope": "Native window closed; PR8 report and worktree cleanup tracked in separate delivery receipts"
+}

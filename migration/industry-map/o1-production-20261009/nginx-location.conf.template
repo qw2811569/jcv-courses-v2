@@ -1,0 +1,33 @@
+# Replace both placeholders ONLY from the live /podcast-cron/ auth configuration.
+# Include within its existing TLS server; do not change any existing locations.
+# Check original URI before nginx normalization sends traversal to another route.
+if ($request_uri ~* "^/industry-map/.*(\.\.|%2e|%2f|%5c)") { return 404; }
+location ^~ /industry-map/ {
+    auth_basic "__EXISTING_PRIVATE_REALM__";
+    auth_basic_user_file __EXISTING_HTPASSWD_PATH__;
+    autoindex off;
+    location = /industry-map/ {
+        # try_files executes after auth. Redirect preserves the renderer's
+        # approved relative status URL without changing any published bytes.
+        root /srv/jcv-imap/site;
+        try_files /__imap_entry_must_not_exist__ =404;
+        error_page 404 =302 /industry-map/current/;
+    }
+    location = /industry-map/status.json {
+        alias /srv/jcv-imap/site/status.json;
+        add_header Cache-Control "no-store" always;
+    }
+    location = /industry-map/current/ {
+        alias /srv/jcv-imap/site/current/index.html;
+    }
+    location ~ ^/industry-map/current/(index\.html|data/stocks\.json|packet\.json|release\.json)$ {
+        alias /srv/jcv-imap/site/current/$1;
+    }
+    location ~ ^/industry-map/releases/([0-9]{8}-[0-9]{4}-[a-f0-9]{8})/$ {
+        alias /srv/jcv-imap/site/releases/$1/index.html;
+    }
+    location ~ ^/industry-map/releases/([0-9]{8}-[0-9]{4}-[a-f0-9]{8})/(index\.html|data/stocks\.json|packet\.json|release\.json)$ {
+        alias /srv/jcv-imap/site/releases/$1/$2;
+    }
+    location ~ ^/industry-map/ { deny all; }
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS_CROSSCHECK",
+  "files": [
+    {
+      "path": "lecture/新手投資講座/industry-map/render/charts.mjs",
+      "piOriginalSha256": "1e6b2f54c9df8e9bccf6fff5a027aac6248916acd7855dccef6be33dc4504571",
+      "adoptedSha256": "e42cf1ecdca730ea53d0624a50fbf156f5ef6cc3f615d04de7fb046ef5085405"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/charts.test.mjs",
+      "piOriginalSha256": "e0d30865dd99e950a4b0e1f7bdf210e487738c07d1176713d395c02940c330da",
+      "adoptedSha256": "ddfcebef1ea3a6d0c2c9d390b4721380cdec90cbfebe0598a4430b8856e0a2d5"
+    }
+  ],
+  "items": [
+    {
+      "item": 1,
+      "result": "PASS",
+      "finding": "測試只在價格完全相同時要求退回只顯示分數；相異價格由橫軸範圍展開，原完整標籤合法。"
+    },
+    {
+      "item": 2,
+      "result": "PASS",
+      "finding": "threshold/scatter/ticks/heat 圖例改為讀者語言；ticks 的 {pointsPerTick} 佔位字與兩條測試同步修正；頁面實際代換為 2。"
+    },
+    {
+      "item": 3,
+      "result": "PASS",
+      "finding": "topTickRows 負估值標籤在本列 y+19，x=min(348,空心格末端)，text-anchor=end；next row 相隔38，標籤字級13，仍屬本列。"
+    }
+  ],
+  "additionalChanges": false,
+  "diff": "d3-integration-crosscheck.diff",
+  "chartsModifiedByThisTask": false
+}

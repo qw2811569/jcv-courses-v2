@@ -1,0 +1,3 @@
+# R96 single-map release approval
+
+Only materials/market-observer.html may change. Claude final-review.md approves the valuation disposition; root independently reproduced all 12 sensitivity cases and all20 scores/ranks. Desktop1280/mobile390 browser checks passed and mobile screenshot inspected. Frozen R88 teaching hashes checked unchanged. VM isolated nginx replay passed: identical HTTP body, missing path404, corrupted copy rejected, current symlink unchanged. Publish only the manifest pinned in replay-approved-manifest.sha256; abort on any baseline/hash/boundary mismatch. No production nginx restart or game-state mutation. Live 12-route readback remains required after publish.

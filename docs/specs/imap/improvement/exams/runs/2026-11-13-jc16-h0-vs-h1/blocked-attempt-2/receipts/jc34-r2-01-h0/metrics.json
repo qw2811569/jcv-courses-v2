@@ -1,0 +1,29 @@
+{
+  "schema": "jc34-failed-run-metrics/v1",
+  "runId": "jc34-r2-01-h0",
+  "arm": "h0",
+  "status": "execute-failed",
+  "examAgentSeconds": 890.207946,
+  "inventoryAgentSeconds": 9.912678,
+  "examUsage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 4788352,
+    "input_tokens": 4915713,
+    "output_tokens": 31833,
+    "reasoning_output_tokens": 14194,
+    "total_tokens": 4947546
+  },
+  "inventoryUsage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 17280,
+    "input_tokens": 21581,
+    "output_tokens": 161,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 21742
+  },
+  "elapsedSeconds": 945.986055,
+  "scored": false,
+  "operatorSelfTestsRun": false,
+  "subjectSelfTestEvidence": "subject-checks.jsonl and subject-logs; subject-authored proof is not operator acceptance",
+  "usageSource": "supplier turn.completed.usage"
+}

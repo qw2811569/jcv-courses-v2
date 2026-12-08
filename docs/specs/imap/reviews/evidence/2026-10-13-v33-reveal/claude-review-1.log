@@ -1,0 +1,58 @@
+## 結論：FAIL
+
+`run.mjs` 的接線本身沒問題（PASS）：gate 沒改、results JSON 的決定性保留、FAIL 沒被濾掉。FAIL 的原因在診斷工具：它還不能拿來「定因」，有 5 個 blocker。
+
+**先說兩件狀態**
+- 審查對象是 `5fac535`。我審查期間，HEAD 已經被推到 `954ed42`、`821a397`，這兩個 commit 我沒有完整審。
+- `954ed42` 把 stress 改成 **28** 個 worker，和 brief 寫的「固定 20」不同。它也在 `run.mjs` 加了 `--low-load-seconds`，這是一道新的 admission gate（准入門檻）：預設關閉，但遠端驗收如果打開它，就等於改了 gate，要另外審。
+
+## 通過的部分
+- **錯誤沒被吞掉**：`observeReveal` 把原本那個 error 物件原封不動丟回去，測試也驗了是同一個物件。
+- **steal 公式正確**：分母是 user 到 steal 共 8 欄，steal 取第 8 欄；guest 已經算在 user 裡，所以排除是對的。
+- **決定性保留**：telemetry 另外寫進 `observations.jsonl`，不進 `results.json` 的指紋。`results.json` 只多了 `sourceFiles` 裡的 `observation.mjs`。
+- **門檻都沒動**：3 秒、120 秒 case、600 秒 admission 與資源門檻在 `5fac535` 都沒改，`workers.mjs` 也沒被這個 commit 碰到。
+
+## Blockers
+
+**B1｜觀測只包住 revealChart，前面的階段是盲區**（`reveal-diagnostic.mjs:45-46`、`run.mjs:82`）
+goto、等 status 讀回、第一次 settle 都沒有標階段。正在跑的 stress（其他 agent 跑的，用的是 HEAD 版本）裡，`stress-3-early-snapshot-webkit-1440-normal` 回報 `page.waitForFunction: Timeout 3000ms exceeded`。但它的 `reveals:[]` 是空的，`frameClock` 也不存在，代表它卡在**等 status 讀回**那一步，不是圖表 reveal。錯誤字串和遠端的 reveal 逾時一模一樣，很容易被誤算成「重現了 reveal 逾時」。
+- 修法：observer 加 case 層級的階段（goto/status/settle/reveal:ID/capture）；receipt 依階段分類 FAIL，全部保留、不過濾。
+
+**B2｜CPU 訊號解析度不夠，無法判斷 3 秒內發生什麼**（`observation.mjs:5-12`）
+- load1，也就是 1 分鐘平滑過的平均負載，kernel 約每 5 秒才更新一次。我實測每 100ms 讀一次、讀 11 秒，數字只變了 3 次（402ms、5322ms、10334ms）。所以 100ms 取樣的 load1 對 3 秒的窗口沒有歸因能力。
+- `cpuTicks` 只存 total 和 steal，idle、iowait 沒存，事後算不回 CPU 使用率。
+- Δtotal=0 時 steal 會回報 `0`，這是造出來的 0，應該回 `null`。我實測連續兩次讀 `/proc/stat`，200 次裡有 188 次 Δ=0。event loop 在 stress 下卡住、樣本擠在一起時就會出現假 0。
+- 修法：同一個 `/proc/stat` 檔裡就有 `procs_running`（當下可執行的程序數），本機也有 `/proc/pressure/cpu`（PSI，CPU 壓力的累計等待時間）。這兩個都能做 100ms 差分，額外成本幾乎是零；也把各欄 tick 的差值全部存下來。
+
+**B3｜receipt 沒有綁到實際測的 runtime**（`reveal-diagnostic.mjs:18`）
+`loadFixture` 載入時會即時呼叫 `renderPageV3`，但 receipt 的 `sourceFiles` 只 hash 了 6 個 harness 檔：renderer、client、css、engine 都沒 hash，fixture hashes、git HEAD、WebKit 版本也沒記。實際情況是：low 那一輪用的是 `5fac535` 版的 diagnostic（sha `494f6bef…`，我核對過），stress 用的是後來的版本。兩輪無法從 receipt 證明測的是同一份程式。
+- 修法：直接沿用 `run.mjs:49` 的 `sourcePaths` 清單，再加上 `fixture.hashes`、`browser.version()`、HEAD。
+
+**B4｜子程序清理只做到 SIGTERM/SIGINT**（`reveal-diagnostic.mjs:26-27,33,58`）
+- node 如果被 SIGKILL、OOM 殺掉，或 spawn 觸發沒人接的 `'error'` 事件而崩潰，`while True` 迴圈會變成孤兒程序，一直佔滿共用開發機的 CPU。原因是 worker 從不檢查父程序還在不在。
+- receipt 裡的 `cleanup:'all child exits awaited'` 是寫死的字串，不是實際的證據。`stopPressure` 也沒有逾時後改用 SIGKILL 的備案。
+- 修法：worker 定期檢查 `os.getppid()`，或用 prctl `PR_SET_PDEATHSIG`（父程序死時 kernel 自動殺子程序），或外面包一層 `timeout`；receipt 記錄每個 pid 的 exitCode/signal；掛上 `'error'` listener。
+
+**B5｜壓力設計還不足以判因**
+- 在 `5fac535`：20 個 worker 在第一個 case 之前就常駐，admission 一直看到偏高的 load。2×12=24 的門檻把可測範圍壓在 24 以下，但遠端觀測到的是 27～32；環境負載再高一點，就會等滿 600 秒後中止。`954ed42` 改成 case 內才啟動 pressure，方向對，但數量違反 brief 的「固定 20」，要先更新 brief 或改回 20，再重審。
+- low 和 stress 分兩次、在不同時間、用不同版本的程式跑，背景負載和版本兩個變因混在一起。建議同一次執行裡交錯排 low/stress，例如 ABAB。
+- 統計力不夠：每組 20 次、0 次失敗，只能說失敗率上限大約 15%（rule of three：3/20）。原本的失敗頻率比這還低，所以 low 全過也排除不了「低負載下也會失敗」。
+- 本地 server 沒有 TLS、Basic Auth 與網路延遲，也固定 page-concurrency 1。本機 round2 用的是 `--page-concurrency 2`；遠端那一輪用多少我沒核對到，要確認。
+
+## 非 blocker 建議
+- `observations.jsonl` 用 appendFile，重用同一個 `--out` 會混進上一輪的舊資料，而且資料列沒有 run id。建議開工時清空，或每列帶 nonce。
+- 取樣只要失敗一次，後面的取樣就全部停止。之後 `stop()` 會在寫檔前丟錯，結果是：
+  - 在 `run.mjs`，整個矩陣會以 exit 2 中止；
+  - 在 diagnostic（`:50-51`），那個 case 的列（可能是 FAIL）不會進 `cases.json`。
+
+  建議把取樣錯誤記在資料裡，並把 `cases.push` 移到 `stop` 之前。
+- case 撞到 120 秒 deadline 時，卡住中的那張圖不保證會被寫進觀測檔。建議 `stop()` 把還沒結束的 reveal 記成 `IN_FLIGHT`。
+- `observeReveal` 在 throw 的值是 falsy 時會記成 PASS，改用 boolean 旗標。
+- page-concurrency 大於 1 時，大筆資料（一個 120 秒的 case 約 240KB）同時 append 有交錯的風險，建議寫入排隊。
+- 測試只有一個情境。程序清理、取樣失敗、in-flight、重複 append 都沒有測試。
+
+## 我實際做了什麼
+- 執行了 `node --test --test-concurrency=1 scripts/imap/e2e/*.test.mjs`：**45 pass / 0 fail**。當時工作樹已經含 `954ed42` 的測試，所以不完全等於 `5fac535`。brief 說的「15 項」我對不上是哪 15 個。
+- 這輪測試會啟動 WebKit，時間大約在 low 結束、stress 開始之間；不排除和 low 的尾段重疊（low 觀測到的 max load1 是 7.09，仍低於 8）。
+- low 60/60 PASS，以及 stress 進行中的部分輸出，都是**其他 agent 跑的**。我只讀了輸出來檢查觀測檔能不能定位，**沒有自己跑** diagnostic 或 `run.mjs`。
+- repo 沒有改動。

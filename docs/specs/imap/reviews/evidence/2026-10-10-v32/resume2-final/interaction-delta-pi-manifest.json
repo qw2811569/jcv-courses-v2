@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "taskId": "imap-v32-interaction-pi",
+  "workspace": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3",
+  "readFiles": [
+    {
+      "path": "scripts/imap/e2e/interaction.test.mjs",
+      "sha256": "00e76dc52eb1993a56c85d06bc156ddeb6694b50aa039a5e4c515e8fc471d07d"
+    },
+    {
+      "path": "scripts/imap/e2e/checks.mjs",
+      "sha256": "a26c3cb7be6e944463e58ff527e5fbbea9896511c4a477a1fa583c406cf06bb1"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/interaction.test.mjs",
+      "sha256": "c658118071e52a37023b2664d536d732a79d9159a3bb109aaaa8b0ec00bd71ce"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/native-raf-trace.json",
+      "sha256": "b24b45b3087647caad3f33d0a96b89135953d08fed0bd4220d18cdc9343207fc"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/native-task-trace.json",
+      "sha256": "a1ac72f4b79ad8e71d8fc4ed752d8873a07af52a463fcf0f8f084136ac272c5c"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/trace.mjs",
+      "sha256": "8551273b05356bc71daa1b6998b5cff399ede46fd21068020ccb2b2f15b7e341"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/task-trace.mjs",
+      "sha256": "a9523ae7e01fd25e9390b9afb25302986b11a1234781263e8a4f3a8860da482b"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/failed-regression-preserved.json",
+      "sha256": "c1cacac7d669c8a517656aa95565c08511063bb8048712e0352b9d508c5668ce"
+    }
+  ],
+  "writeFiles": [
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/pi-report.md",
+      "baseSha256": null
+    }
+  ],
+  "deliverables": [
+    ".tmp/imap-v32-review/interaction-delta/pi-report.md"
+  ],
+  "timeoutSec": 900,
+  "maxFileBytes": 1048576
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PASS_NATIVE_NGINX_USER_NOT_AUTHENTICATED_HTTP",
+  "at": "2026-10-09(Fri) 11:58:56+0800",
+  "dateLabelPresent": true,
+  "releaseId": "20261008-0000-9b6a055c",
+  "files": [
+    {
+      "name": "index.html",
+      "readableBy": "www-data",
+      "bytes": 19545,
+      "sha256": "b32fc5a2b18557d2218d868f9cc6de38011bf157ab50b2cc550bd66ba13d44cd",
+      "manifestMatches": true
+    },
+    {
+      "name": "data/stocks.json",
+      "readableBy": "www-data",
+      "bytes": 2807537,
+      "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+      "manifestMatches": true
+    },
+    {
+      "name": "packet.json",
+      "readableBy": "www-data",
+      "bytes": 68203,
+      "sha256": "c5ecd8c443c50d8be008a3e4582f5c95eabd034f33bd2bbe85363497ad748fdd",
+      "manifestMatches": true
+    }
+  ],
+  "siteStatus": {
+    "activeReleaseId": "20261008-0000-9b6a055c",
+    "consecutiveFailures": 0,
+    "lastAttemptAt": "2026-10-09T03:50:23.266Z",
+    "lastSuccessAt": "2026-10-09T03:50:23.266Z",
+    "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+    "notificationPending": false,
+    "previousReleaseId": "20261008-0000-3192bb1b",
+    "reasonCode": "OK",
+    "schema": "imap.status/v1",
+    "status": "normal"
+  }
+}

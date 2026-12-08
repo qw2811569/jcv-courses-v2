@@ -1,0 +1,87 @@
+{
+  "at": "2026-10-30(Fri) 18:55:54 +0800",
+  "latest": {
+    "releaseId": "20261030-1830-4c948b8d",
+    "packetSha256": "410df09d1fdba4e1239346fe256fc81f48e4dc2a952928056bfa88ff1f0d355c",
+    "marketTradeDate": "2026-10-30",
+    "status": "normal",
+    "statusReleaseId": "20261030-1830-4c948b8d"
+  },
+  "release": {
+    "schema": "imap.public-release/v1",
+    "releaseId": "20261030-1830-4c948b8d",
+    "scope": "full",
+    "marketTradeDate": "2026-10-30",
+    "fullMarketTradeDate": "2026-10-30",
+    "coverage": {
+      "directions": 20,
+      "notRepriced": [],
+      "repriced": 20
+    },
+    "files": {
+      "assets/fonts/InterVariable.woff2": {
+        "bytes": 352240,
+        "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+      },
+      "assets/fonts/OFL.txt": {
+        "bytes": 4380,
+        "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+      },
+      "data/stocks.json": {
+        "bytes": 2821344,
+        "sha256": "782eefdec276f4e5661230868047a51c9374537e4e32b02298c6c7e7521261a4"
+      },
+      "index.html": {
+        "bytes": 297222,
+        "sha256": "a2b8dd10d12f9bcfa4b8cc3915a33495c80c6baf15e7915a59ac040e584ed654"
+      },
+      "packet.json": {
+        "bytes": 89630,
+        "sha256": "410df09d1fdba4e1239346fe256fc81f48e4dc2a952928056bfa88ff1f0d355c"
+      }
+    }
+  },
+  "marketDateLabel": "2026-10-30(Fri)",
+  "fullMarketDateLabel": "2026-10-30(Fri)",
+  "packet": {
+    "sha256": "410df09d1fdba4e1239346fe256fc81f48e4dc2a952928056bfa88ff1f0d355c",
+    "bytes": 89630
+  },
+  "forcedReaderPacketReleaseStatusExactNative": true,
+  "allPayloadFilesExact": true,
+  "status": {
+    "schema": "imap.status/v1",
+    "scope": "full",
+    "status": "normal",
+    "reasonCode": "OK",
+    "activeReleaseId": "20261030-1830-4c948b8d",
+    "previousReleaseId": "20261030-1510-ce52b4a9",
+    "lastAttemptAt": "2026-10-30T10:31:51.287Z",
+    "lastSuccessAt": "2026-10-30T10:31:51.287Z",
+    "nextExpectedAt": "2026-11-02T19:30:00+08:00",
+    "consecutiveFailures": 0,
+    "notificationPending": false,
+    "earlyConfirmed": true,
+    "earlyMismatch": false,
+    "lastFailure": {
+      "attemptedAt": "2026-10-29T14:40:06.575Z",
+      "reasonCode": "G-DATA-03"
+    },
+    "lastAttemptAtLabel": "2026-10-30(Fri) 18:31:51.287000 +0800",
+    "lastSuccessAtLabel": "2026-10-30(Fri) 18:31:51.287000 +0800",
+    "nextExpectedAtLabel": "2026-11-02(Mon) 19:30:00.000000 +0800",
+    "earlyComparison": {
+      "state": "earlyConfirmed",
+      "earlyReleaseId": "20261030-1510-ce52b4a9",
+      "fullReleaseId": "20261030-1830-4c948b8d"
+    }
+  },
+  "earlyComparison": {
+    "state": "earlyConfirmed",
+    "earlyReleaseId": "20261030-1510-ce52b4a9",
+    "fullReleaseId": "20261030-1830-4c948b8d",
+    "closesChecked": 21,
+    "scoresChecked": 20,
+    "allMatch": true
+  }
+}

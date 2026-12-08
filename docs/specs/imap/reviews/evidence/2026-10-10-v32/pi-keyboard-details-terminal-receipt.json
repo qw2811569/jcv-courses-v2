@@ -1,0 +1,67 @@
+{
+  "status": "delivered",
+  "requested": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "thinking": "high",
+    "offline": true
+  },
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-r2-pi-keyboard-details-terminal/20261009T220446Z-37476d/receipt.json",
+  "receiptSha256": "7e05700073196d0bbd4e6ac6e4d6655b52921c5804ec0962acdc4986cb6293dd",
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "reads": [
+    {
+      "path": "scripts/imap/e2e/checks.mjs",
+      "sourceSha256": "8b15ab84b481c8f41771cd35dbfdb95dafbecb32e69488992c16ef0c13db024f"
+    },
+    {
+      "path": "scripts/imap/e2e/v32-checks.mjs",
+      "sourceSha256": "9965a89e759563686f97ac7417ca119fad2140dfb85b518823bbd7bf36739e87"
+    },
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sourceSha256": "b8b35e4ae4c446ee0c90da77b80ac8f6c1558647a2a7b332776aa727a54c6c5f"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3.mjs",
+      "sourceSha256": "b2a38b9f5068c87897d6a570b24ce7887ed394c5981d5e325c0ed8c4b14587cc"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-keyboard-details.md",
+      "sourceSha256": "fed8ca752152203408c5ae1d93da758dd6dd23ee035cc6636878bb2fdaec0349"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/keyboard-native-end-diagnostic.json",
+      "sourceSha256": "64d3452a4864e19d58ef996023c9faccb4e3a8f5bda7338279e7839508c197d3"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v31-fixlist-r1.md",
+      "sourceSha256": "53a09a2157aa96bff03391640c7673121450d7bc92e71ef99af4d6de8718bedc"
+    }
+  ],
+  "writes": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-keyboard-details-terminal.md",
+      "required": true,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": "1c0b1ea2b5b31f40a9f883021b746c27826ba693fd90ab4979995bf42a50ce4f",
+      "bytes": 10841,
+      "writtenByTool": true,
+      "changed": true
+    },
+    {
+      "path": "PI-BLOCKED.json",
+      "required": false,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": null,
+      "bytes": 0,
+      "writtenByTool": false,
+      "changed": false
+    }
+  ],
+  "outputVerified": true
+}

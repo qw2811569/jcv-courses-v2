@@ -1,0 +1,28 @@
+{
+  "id": "6713727124463636319",
+  "name": "jcv-dev",
+  "status": "RUNNING",
+  "zone": "https://www.googleapis.com/compute/v1/projects/jcv-dev-joyce-20260605/zones/asia-east1-b",
+  "machineType": "https://www.googleapis.com/compute/v1/projects/jcv-dev-joyce-20260605/zones/asia-east1-b/machineTypes/e2-custom-8-16384",
+  "networkInterfaces": [
+    {
+      "accessConfigs": [
+        {
+          "kind": "compute#accessConfig",
+          "name": "external-nat",
+          "natIP": "34.80.207.76",
+          "networkTier": "PREMIUM",
+          "type": "ONE_TO_ONE_NAT"
+        }
+      ],
+      "fingerprint": "6CoCPbllnIM=",
+      "kind": "compute#networkInterface",
+      "name": "nic0",
+      "network": "https://www.googleapis.com/compute/v1/projects/jcv-dev-joyce-20260605/global/networks/default",
+      "networkIP": "10.140.0.2",
+      "stackType": "IPV4_ONLY",
+      "subnetwork": "https://www.googleapis.com/compute/v1/projects/jcv-dev-joyce-20260605/regions/asia-east1/subnetworks/default"
+    }
+  ],
+  "lastStartTimestamp": "2026-10-11T22:17:18.131-07:00"
+}

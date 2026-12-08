@@ -1,0 +1,9 @@
+{
+  "status": "DEVIATION_RECORDED",
+  "constraint": "Do not run browsers on development VM",
+  "action": "Early whole-file ingestion/core/migration test run indirectly launched Chromium through synthetic publication cases",
+  "evidence": "development-suite-deviation.tap",
+  "evidenceSha256": "18ff5116c7d26eb70fdf91a5b0a6fabef69ae0ebf2f73b265828a44fc5bf0aa0",
+  "finalSourceAcceptance": false,
+  "remediation": "No further development browser runs; final full suite on dedicated CI; preserve deviation and notify user"
+}

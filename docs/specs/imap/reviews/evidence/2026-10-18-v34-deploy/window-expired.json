@@ -1,0 +1,36 @@
+{
+  "status": "HOLD_UNDEPLOYED_WINDOW_EXPIRED",
+  "at": "2026-10-18(Sun) 19:47:12 +0800",
+  "physicalCwd": "/mnt/data/worktrees/jcv-courses-v34",
+  "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+  "authorization": "IMAP-R025 continuation 2",
+  "windowEnd": "2026-10-18(Sun) 18:00:00 +0800",
+  "sharedContextCheck": {
+    "status": "PASS",
+    "revision": 79,
+    "stateSha256": "0dc3c1ea6c7e17230470d381def6d7c5dee04bdab932d3557e1853eca35a2c6d",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+  },
+  "artifacts": {
+    "candidate": {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v34-candidate-r6-20261017/code.tar",
+      "sha256": "0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+      "matchesBrief": true
+    },
+    "rollback": {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v33-candidate-r2-20261013/code.tar",
+      "sha256": "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+      "matchesBrief": true
+    }
+  },
+  "productionAccessedThisContinuation": false,
+  "productionMutatedThisContinuation": false,
+  "liveProgramAndTimeoutReverified": false,
+  "finmindCallsThisContinuation": 0,
+  "mondayDeploymentTimerListed": false,
+  "monday1525CheckScheduled": false,
+  "monday1525CheckPendingReason": "Only schedule after successful deployment; deployment not performed",
+  "reauthAttempted": false,
+  "pending": "New owner-approved deployment window; Sunday skip acceptance already authorized"
+}

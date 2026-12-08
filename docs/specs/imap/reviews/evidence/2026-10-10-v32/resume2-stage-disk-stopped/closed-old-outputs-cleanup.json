@@ -1,0 +1,33 @@
+{
+  "status": "ONLY_CLOSED_TASK_OUTPUTS_ARCHIVED_READBACK_THEN_REMOVED",
+  "clockUTC": "2026-10-10(Sat) 15:40:36 UTC",
+  "archive": "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/stage-disk-stopped/closed-old-outputs.tar.gz",
+  "archiveSha256": "1c3ee2d28032a24db4f26a48bdb8bc8f2e91c89a4dcc031ea4dea2507784b42f",
+  "archiveBytes": 19070500,
+  "removed": [
+    "imap-v32-accepted-template",
+    "imap-v32-resume2-anchor-smoke",
+    "imap-v32-resume2-layout-reveal-repro",
+    "imap-v32-resume2-terminal-smoke",
+    "imap-v32-resume2-anchor-terminal-smoke",
+    "imap-v32-offline-release",
+    "imap-v32-offline-release2"
+  ],
+  "preservedFiles": 1520,
+  "preservedFileBytes": 39965618,
+  "tmpDu": "443M\t/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp",
+  "rootFreeGiB": 20.147,
+  "scope": "Final local evidence and continuation helpers retained; only these seven closed imap-v32 task outputs removed; no other owners outputs",
+  "minimalReceiptsRetained": [
+    {
+      "path": "imap-v32-resume2-anchor-terminal-smoke/receipt.json",
+      "sha256": "3c6c4814e247dcba4dd031ef119349fb33f38b99416aec4c428c1f0d9bb506f7",
+      "reason": "Minimal receipt retained for final report compiler; full output archive/readback already preserved"
+    },
+    {
+      "path": "imap-v32-resume2-terminal-smoke/receipt.json",
+      "sha256": "c8e629fb310da1b9414abebaedad284769f8283cce0f82d5d667b7c39606e1c5",
+      "reason": "Minimal receipt retained for final report compiler; full output archive/readback already preserved"
+    }
+  ]
+}

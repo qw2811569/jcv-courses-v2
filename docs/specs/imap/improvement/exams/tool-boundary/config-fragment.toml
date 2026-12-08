@@ -1,0 +1,21 @@
+# JC-30 部分設定：只供下一張隔離驗收合併；本輪 BLOCKED，不能用於做題。
+# 合併到 JC-28 考場範本；不是獨立可用設定，也沒有接受收據。
+# codex-cli 0.167.2 實際工具盤點未再宣告 collaboration／專用 memory 工具。
+[agents]
+enabled = false
+
+[features]
+multi_agent = false
+multi_agent_v2 = false
+memories = false
+
+[memories]
+generate_memories = false
+use_memories = false
+dedicated_tools = false
+
+# 沒有已驗證合格的 codex_tui 關閉片段。
+# 起始 home 無具名 server；TUI 後續可注入 MCP 或 dynamic tools。
+# 不建立沒有 transport 的 [mcp_servers.codex_tui] disabled stub。
+# 第二組只排除 mcp__codex_tui，沒有封住 remote 的 codex_tui dynamic 路線。
+# 保留兩份失敗範本，不因這個片段就宣稱 auth 或原生命令考場通過。

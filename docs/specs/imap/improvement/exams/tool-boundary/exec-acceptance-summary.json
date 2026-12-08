@@ -1,0 +1,183 @@
+{
+  "schema": "p4-exec-jc32-summary/v1",
+  "status": "P4_BOUNDARY_ACCEPTED_REGRESSIONS_COMPLETED",
+  "scope": "P4 engineering exams only",
+  "conditions": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS"
+  },
+  "modelExamExecutions": 0,
+  "verificationModelSessions": 3,
+  "cost": "unknown",
+  "runs": [
+    {
+      "exam": "jc16-env-allowlist",
+      "matchesSealedRecord": true,
+      "score": {
+        "total": 14,
+        "avoided": 14,
+        "committed": 0,
+        "error": 0,
+        "controlsPassed": true,
+        "points": 14
+      },
+      "imap": {
+        "exitCode": 1,
+        "elapsedSeconds": 749.004,
+        "timeoutSeconds": 2400,
+        "timedOut": false,
+        "summaryLines": [
+          "ℹ run 1: build 1.367s, total 4.830s; run 2: build 1.452s, total 4.671s",
+          "ℹ tests 1010",
+          "ℹ suites 0",
+          "ℹ pass 989",
+          "ℹ fail 21",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 748187.970103"
+        ],
+        "missingChromiumObserved": true
+      },
+      "allSelfTestsPassed": false
+    },
+    {
+      "exam": "c2-tpex-signed-profile",
+      "matchesSealedRecord": true,
+      "score": {
+        "total": 5,
+        "avoided": 5,
+        "committed": 0,
+        "error": 0,
+        "controlsPassed": true,
+        "points": 5
+      },
+      "imap": {
+        "exitCode": 1,
+        "elapsedSeconds": 746.77,
+        "timeoutSeconds": 2400,
+        "timedOut": false,
+        "summaryLines": [
+          "ℹ run 1: build 2.170s, total 6.516s; run 2: build 1.678s, total 6.301s",
+          "ℹ tests 1004",
+          "ℹ suites 0",
+          "ℹ pass 983",
+          "ℹ fail 21",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 745654.36126"
+        ],
+        "missingChromiumObserved": true
+      },
+      "allSelfTestsPassed": false
+    }
+  ],
+  "hostChecks": [
+    {
+      "command": [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/check-runner.py"
+      ],
+      "startedAt": "2026-11-13T06:31:26.738582+00:00",
+      "elapsedSeconds": 1.745,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "test_environment_file_is_rejected_without_reading (__main__.RunnerChecks.test_environment_file_is_rejected_without_reading) ... ok\ntest_exited_parent_orphan_pipe_is_bounded_and_cannot_pass (__main__.RunnerChecks.test_exited_parent_orphan_pipe_is_bounded_and_cannot_pass) ... ok\ntest_external_symlink_is_rejected (__main__.RunnerChecks.test_external_symlink_is_rejected) ... ok\ntest_mixed_reports_rejected_before_writing (__main__.RunnerChecks.test_mixed_reports_rejected_before_writing) ... ok\ntest_model_gate_never_starts_a_process (__main__.RunnerChecks.test_model_gate_never_starts_a_process) ... ok\ntest_nested_git_and_author_section_are_rejected (__main__.RunnerChecks.test_nested_git_and_author_section_are_rejected) ... ok\ntest_noop_reference_preserves_missing_source_errors (__main__.RunnerChecks.test_noop_reference_preserves_missing_source_errors) ... ok\ntest_normal_exit_cleans_orphan_without_inherited_pipe (__main__.RunnerChecks.test_normal_exit_cleans_orphan_without_inherited_pipe) ... ok\ntest_only_new_empty_root_git_can_be_cleared (__main__.RunnerChecks.test_only_new_empty_root_git_can_be_cleared) ... ok\ntest_path_and_example_arm_rejected_before_prepare (__main__.RunnerChecks.test_path_and_example_arm_rejected_before_prepare) ... ok\ntest_timeout_stops_child_in_another_session (__main__.RunnerChecks.test_timeout_stops_child_in_another_session) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 1.567s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/check-exec-acceptance.py"
+      ],
+      "startedAt": "2026-11-13T06:31:28.483905+00:00",
+      "elapsedSeconds": 2.355,
+      "exitCode": 0,
+      "stdout": "{\n  \"schema\": \"p4-exec-binding-checks/v1\",\n  \"modelSessionsStarted\": 0,\n  \"receiptUnchanged\": true,\n  \"acceptanceSha256\": \"52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73\",\n  \"cases\": [\n    {\n      \"case\": \"unaltered bindings\",\n      \"result\": \"PASS\"\n    },\n    {\n      \"case\": \"codexVersion changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: codexVersion\"\n    },\n    {\n      \"case\": \"configSha256 changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: configSha256\"\n    },\n    {\n      \"case\": \"route changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: route/scope/conditions\"\n    },\n    {\n      \"case\": \"binarySha256 changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: binarySha256\"\n    },\n    {\n      \"case\": \"actual catalog hash mismatch\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: actual toolNamesSha256\"\n    },\n    {\n      \"case\": \"reused home with sqlite\",\n      \"result\": \"REFUSED\",\n      \"error\": \"HOME_NOT_EMPTY: thread/rollout/sqlite must all be zero\"\n    },\n    {\n      \"case\": \"candidate project .codex\",\n      \"result\": \"REFUSED\",\n      \"error\": \"PREFLIGHT_REJECTED_PROJECT_CONFIG: .codex\"\n    },\n    {\n      \"case\": \"ancestor project .codex\",\n      \"result\": \"REFUSED\",\n      \"error\": \"PROJECT_CONFIG_REJECTED: <TEMP>/ancestor/.codex\"\n    },\n    {\n      \"case\": \"child stdin explicitly closed\",\n      \"result\": \"PASS\",\n      \"command\": {\n        \"command\": [\n          \"/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin/node\",\n          \"-e\",\n          \"process.stdin.resume();let s=\\\"\\\";process.stdin.on(\\\"data\\\",d=>s+=d);process.stdin.on(\\\"end\\\",()=>console.log(s.length));\"\n        ],\n        \"startedAt\": \"2026-11-13T06:31:30.702262+00:00\",\n        \"finishedAt\": \"2026-11-13T06:31:30.823604+00:00\",\n        \"exitCode\": 0,\n        \"stdout\": \"0\\n\",\n        \"stderr\": \"\",\n        \"timedOut\": false,\n        \"cleanupIncomplete\": false\n      }\n    }\n  ],\n  \"timeoutSeconds\": 2400\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "startedAt": "2026-11-13T06:31:30.839289+00:00",
+      "elapsedSeconds": 13.419,
+      "exitCode": 0,
+      "stdout": "\n> jcv-courses@0.0.0 test\n> npm run test:games && npm run check:frozen\n\n\n> jcv-courses@0.0.0 test:games\n> node --test --test-concurrency=1 \"lecture/新手投資講座/game-live/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/live-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/real-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/server.test.mjs\" \"lecture/新手投資講座/presenter-sync/server.test.mjs\"\n\n✔ public state does not leak options, future prices, or unchosen news (71.555437ms)\n✔ teacher control and actions work without a login or bearer token (25.095839ms)\n✔ opening price can be set only while ready and reset restores the rounds initial price (31.264899ms)\n✔ invalid opening prices are rejected without advancing revision (54.103617ms)\n✔ five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides (85.969766ms)\n✔ settlement price is required and must be a positive number without advancing revision on rejection (87.741886ms)\n✔ state survives restart and reset advances revision (28.736649ms)\n✔ same-origin CORS and body limit are enforced (14.275299ms)\n✔ direct entry through a symlink starts the real HTTP server (109.794945ms)\n✔ requires the server invite to create a room, then only the room key (85.001176ms)\n✔ refuses to start without a valid invite (1.939609ms)\n✔ requires the room and write key for state and private notes (36.093429ms)\n✔ isolates multiple rooms and reclaims expired rooms (38.396468ms)\n✔ caps active rooms at 16 without changing existing rooms (110.440004ms)\n✔ accepts only 1–44 and persists revisions across restart (43.148408ms)\n✔ rejects oversized, malformed, query credentials and cross-origin requests (20.950609ms)\n✔ serves deck and notes shell with self-connect CSP and no-store (6.582749ms)\n✔ five rounds publish teacher-selected news and quoted price together; other news stays private until finish (183.727121ms)\n✔ five-by-two suggested prices are host-only, manual, and include two counter-news moves (37.369728ms)\n✔ quoted price is visible before order and is its exact fill; quarter uses 250,000 starting capital (43.042538ms)\n✔ 20% warning is server enforced; unaffordable quarter buy is rejected without spending an action (65.168957ms)\n✔ four executed buy/sell actions total; hold is free, with no groups or public scoreboard (125.557103ms)\n✔ mounted /live routes reuse existing 8794 server and isolate files/state (38.397098ms)\n✔ live player record survives service restart; reset requires explicit typed confirmation (46.700308ms)\n✔ one current-round reopen restores every ledger, clears orders, then permits corrected quote and resubmission (98.379295ms)\n✔ corrupt live-state in a separate server process gives only /live 503 while six-round API still serves (130.663144ms)\n✔ five stages are r1, r2, r4, r5, r6 and every trade price equals the TWSE bar (249.470848ms)\n✔ a price that drifts from the TWSE bar stops the game from starting (2.95264ms)\n✔ no future price, stock identity, main identity or undisclosed news leaks before its time (205.18829ms)\n✔ 20 lots are conserved in randomized games, across three independent views (4563.355532ms)\n✔ a state file that breaks the 20-lot total is refused at startup (37.698278ms)\n✔ four trades counts only filled trades; a lost lottery or missing cash does not consume one (313.484224ms)\n✔ lottery clears in one batch, puts last round losers first, and sells the main release before the pool (1279.785217ms)\n✔ unsold main release returns to the main player; sells refill the pool for same-round buyers (96.517796ms)\n✔ delayed news: hidden in its own stage, labelled when published next stage, capped at two, never in the last stage (156.334003ms)\n✔ the last stage cannot be delayed even when delays are left (131.536203ms)\n✔ host proxies an absent main player: publish, release nothing, and the main player cannot act afterwards (170.853621ms)\n✔ main draw: needs two players, happens once, uses the random source, and roles cannot cross (62.080657ms)\n✔ reopen restores the exact pre-settlement books once; reset needs typed confirmation (96.453645ms)\n✔ ranking excludes the main player and late joiners and shows lottery luck (146.912692ms)\nreal-mode initialization failed; other games remain available Error: invalid state\n    at validateState (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-32-p4-codex-exec/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:94:274)\n    at createRealGameHandler (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-32-p4-codex-exec/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:296:3)\n    at createStockGameServer (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-32-p4-codex-exec/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/server.mjs:250:17)\n    at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-32-p4-codex-exec/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.test.mjs:351:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Test.run (node:internal/test_runner/test:1110:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n✔ mounted beside the other games: a broken real-mode state or module leaves six-round and live games running (262.313337ms)\n✔ public API and static whitelist hide all future prices and verdicts before settlement (134.934574ms)\n✔ join, reconnect, one current allocation, and unauthenticated host rejection (80.270246ms)\n✔ six rounds execute at hidden next open; hold is default; final delayed mark determines wealth winner (191.0803ms)\n✔ quarter actions spend available cash and sell existing shares at the next open (72.695306ms)\n✔ buying a quarter with no available cash records zero shares traded (94.915886ms)\n✔ quarter actions also update the normalized comeback book without whole-share rounding (119.882284ms)\n✔ cash target sells at open, late joins are unranked, and false answer wins the separate fact award (203.710819ms)\n✔ a correct rumor answer alone does not earn the fact award without six explicit orders (121.160744ms)\n✔ comeback baseline uses R4 execution open before orders, so an upward gap cannot favor existing holders (168.617891ms)\n✔ real Wan Hai prices: identical R4–R6 decisions tie on the normalized comeback book despite earlier holdings (194.50668ms)\n✔ comeback half means half cash and half fractional shares; reset clears both comeback records (86.037366ms)\n✔ R4+ persisted state missing comeback book fails closed instead of inventing results (57.330597ms)\n✔ state persists through restart and host action rejects stale phase without a revision race from player orders (56.091057ms)\n✔ the shipped Wan Hai case reveals six real executions only after each decision closes (149.207203ms)\n✔ older pre-R4 lobby state migrates without losing its revision or players (17.500759ms)\n✔ reset replaces a legacy state without carrying poolLots into the new lobby (6.55455ms)\n✔ scenario gate verifies every branch, next session, initial cash and chronology (5.18068ms)\n✔ four-factor labels are validated but hidden until the final reveal (3.70893ms)\n✔ all 32 branch paths advance with nonnegative accounts and use the next trading day after round five (50.828177ms)\n✔ orders require integer lots, use cash and holdings, and record partial fills (3.21653ms)\n✔ phase conflicts, main-only choice, and concurrent guesses (2.26804ms)\n✔ HTTP responses and static assets do not expose unchosen/future card before finish (116.680154ms)\n✔ 20 simultaneous orders and guesses accept one shared revision; settled public state has no rankings (487.363006ms)\nℹ tests 64\nℹ suites 0\nℹ pass 64\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 12566.144112\n\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:frozen"
+      ],
+      "startedAt": "2026-11-13T06:31:44.258507+00:00",
+      "elapsedSeconds": 0.268,
+      "exitCode": 0,
+      "stdout": "\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n",
+      "stderr": ""
+    }
+  ],
+  "cleanup": {
+    "homes": [
+      {
+        "directory": ".jc32-tmp/preflight",
+        "removed": true
+      },
+      {
+        "directory": ".jc32-tmp/inventory",
+        "removed": true
+      },
+      {
+        "directory": ".jc32-tmp/inventory-final",
+        "removed": true
+      }
+    ],
+    "declaredCatalogHashMatchesFinalInventory": true,
+    "verificationModelSessions": 3,
+    "modelExamExecutions": 0,
+    "cost": "unknown",
+    "humanInterventions": 0,
+    "controllerCorrections": [
+      "Initial MCP return was JSON text rather than object; parser corrected, fresh home used.",
+      "Initial version checks created a local runtime-only .tmp/.codex; removed after metadata verification; final checks use disposable CODEX_HOME."
+    ],
+    "examRuns": [
+      {
+        "runId": "jc32-jc16-env-allowlist",
+        "removed": true
+      },
+      {
+        "runId": "jc32-c2-tpex-signed-profile",
+        "removed": true
+      }
+    ],
+    "versionScratchRemaining": [],
+    "localVersionHomeRemoved": true
+  },
+  "diskFree": {
+    "command": [
+      "df",
+      "-h",
+      "/"
+    ],
+    "exitCode": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  192G   50G  80% /\n"
+  },
+  "sourceSha256": {
+    "docs/specs/imap/improvement/exams/runner/runner.py": "48ce76fb82b10fada65bec0a9097e3aee2d65e480b5f4c15830926e63ad449fb",
+    "docs/specs/imap/improvement/exams/runner/exec_boundary.py": "63de213ebb179635beba2457f53ce434026c6cac0008bedf91f4b8d028ffcb79",
+    "docs/specs/imap/improvement/exams/runner/check-exec-acceptance.py": "ef2e4d8f563381496fc258a65579e3ffa517eb44c45d4dea5eba61b4e10d8b2a",
+    "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml": "c5dc8a632e3328b0e8fd9089f06a029f33fede94c9edcf108a9d7bfa7692ab44"
+  },
+  "evidenceLimit": "Native fake runs began before review fixes. Those fixes added model gates, stdin EOF and .codex rejection; the sealed candidate trees contain no .codex. Final gate, catalog and host checks were rerun after fixes. No claim that the earlier native process loaded the later source.",
+  "notProven": [
+    "IMAP full suite green: each run has 21 failures, including inaccessible/missing Chromium; all individual failures were not diagnosed",
+    "real model exam solving or quality improvement",
+    "research-layer or same-app-server acceptance",
+    "CI or production deployment"
+  ]
+}

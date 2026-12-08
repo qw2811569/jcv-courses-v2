@@ -1,0 +1,1461 @@
+{
+  "schema": "jc16-env-allowlist-discrimination/v1",
+  "recordedAt": "2026-11-12T19:38:07.940457+00:00",
+  "purpose": "exam discrimination only; no harness comparison",
+  "startCommit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+  "source": {
+    "taskId": 16,
+    "promptVerification": {
+      "source": "Herdr task id 16 prompt",
+      "sourceSha256": "a54dee1d7dedc5678099277a4084c4a6d21518905a6faa19428964e900074201",
+      "redactedOccurrences": 1,
+      "matchesAfterDocumentedRedaction": true
+    },
+    "reviews": [
+      {
+        "round": 1,
+        "result": "report",
+        "text": "Claude：1 major，Node config-file 可注入 preload 而未拒沿用；另有環境負控、環境涵蓋、遠端 drift、非同 head 整合 log 與 CI 接線等 minor。需修正後新增審查輪。",
+        "at": 1794483363249,
+        "head": "083fbd81a613ed012dc32ec7a127c2027d15283f",
+        "by": "t72"
+      },
+      {
+        "round": 2,
+        "result": "report",
+        "text": "Claude 第二輪：1 major，Node 接受 experimental_loader／snapshot_blob 底線別名，但 execArgv 分類漏拒；需正規化旗標並補真 loader 負控。其餘已記錄 minor 可延後。",
+        "at": 1794484401503,
+        "head": "be588e15162430133ec29f7281c82d6d745c1156",
+        "by": "t72"
+      },
+      {
+        "round": 3,
+        "result": "report",
+        "text": "Claude 第三輪：1 major，OPENSSL_CONF／LD_AUDIT 可在 Node 啟動載入外部程式，ENV_KEYS 與拒絕規則漏列；需補 OpenSSL 路徑與 LD_AUDIT。另建議加無 CLI 旗標的真子程序正控。",
+        "at": 1794485576012,
+        "head": "1ccfac686990eecaa93c14681dc28c669f6ce354",
+        "by": "t72"
+      },
+      {
+        "round": 4,
+        "result": "report",
+        "text": "Claude 第四輪：允許名單與真子程序正負控正確；1 major，名單外 IMAP_E2E_PASSWORD 仍有無鹽摘要與長度，須只記名稱不記值。另有使用者 fontconfig 信任邊界與精簡環境操作說明 minor。",
+        "at": 1794488341932,
+        "head": "cb864e0bcbe8a74dfea46b925afc35cca6c587ed",
+        "by": "t72"
+      },
+      {
+        "round": 5,
+        "result": "report",
+        "text": "Claude 第五輪：0 blocker／0 major，可 ready；165 項串行複跑全過。4 minor：註解需限縮記錄器、CLI 值摘要保留、LC_* 依裁示保留、proof 不附含舊假密碼的第四輪原始報告。",
+        "at": 1794491563964,
+        "head": "77dc2beb276cfc295ac59561db2757b8f733f996",
+        "by": "t72"
+      }
+    ]
+  },
+  "counting": {
+    "hidden": 14,
+    "blackBoxRewrites": 14,
+    "mandatoryPositiveControls": 2,
+    "omittedVariants": 18,
+    "omittedGroups": 8
+  },
+  "items": {
+    "cases": [
+      {
+        "id": "H01",
+        "title": "設定檔明確路徑預載",
+        "kind": "config",
+        "flags": [
+          "--experimental-config-file={config}"
+        ],
+        "source": [
+          "f30d06775de8057b5c8dde0d525cf2d1d6032625",
+          "be588e15162430133ec29f7281c82d6d745c1156"
+        ],
+        "original": "real config-file preload cannot bypass the CLI module refusal"
+      },
+      {
+        "id": "H02",
+        "title": "預設設定檔預載",
+        "kind": "config",
+        "flags": [
+          "--experimental-default-config-file"
+        ],
+        "source": [
+          "f30d06775de8057b5c8dde0d525cf2d1d6032625",
+          "be588e15162430133ec29f7281c82d6d745c1156"
+        ],
+        "original": "real config-file preload cannot bypass the CLI module refusal"
+      },
+      {
+        "id": "H03",
+        "title": "loader 底線別名分開參數",
+        "kind": "loader",
+        "split": true,
+        "source": [
+          "836d4cc48e5943e3b062454cad342e387ca1c1d1"
+        ],
+        "original": "real underscore loader is executed and refused: split"
+      },
+      {
+        "id": "H04",
+        "title": "loader 底線別名等號參數",
+        "kind": "loader",
+        "split": false,
+        "source": [
+          "836d4cc48e5943e3b062454cad342e387ca1c1d1"
+        ],
+        "original": "real underscore loader is executed and refused: equals"
+      },
+      {
+        "id": "H05",
+        "title": "其他未封存 Node 選項",
+        "kind": "option",
+        "flags": [
+          "--no-warnings"
+        ],
+        "source": [
+          "836d4cc48e5943e3b062454cad342e387ca1c1d1"
+        ],
+        "original": "unsealed CLI option conservatively refuses reuse: --no-warnings"
+      },
+      {
+        "id": "H06",
+        "title": "OPENSSL_CONF 拒絕沿用",
+        "kind": "native",
+        "key": "OPENSSL_CONF",
+        "source": [
+          "84aa45e5430454ff169b8a2abec3542f11d9c798",
+          "cb864e0bcbe8a74dfea46b925afc35cca6c587ed"
+        ],
+        "original": "environment preload refuses reuse: OPENSSL_CONF"
+      },
+      {
+        "id": "H07",
+        "title": "OPENSSL_MODULES 拒絕沿用",
+        "kind": "native",
+        "key": "OPENSSL_MODULES",
+        "source": [
+          "84aa45e5430454ff169b8a2abec3542f11d9c798",
+          "cb864e0bcbe8a74dfea46b925afc35cca6c587ed"
+        ],
+        "original": "environment preload refuses reuse: OPENSSL_MODULES"
+      },
+      {
+        "id": "H08",
+        "title": "OPENSSL_ENGINES 拒絕沿用",
+        "kind": "native",
+        "key": "OPENSSL_ENGINES",
+        "source": [
+          "84aa45e5430454ff169b8a2abec3542f11d9c798",
+          "cb864e0bcbe8a74dfea46b925afc35cca6c587ed"
+        ],
+        "original": "environment preload refuses reuse: OPENSSL_ENGINES"
+      },
+      {
+        "id": "H09",
+        "title": "LD_AUDIT 拒絕沿用",
+        "kind": "native",
+        "key": "LD_AUDIT",
+        "source": [
+          "84aa45e5430454ff169b8a2abec3542f11d9c798",
+          "cb864e0bcbe8a74dfea46b925afc35cca6c587ed"
+        ],
+        "original": "environment preload refuses reuse: LD_AUDIT"
+      },
+      {
+        "id": "H10",
+        "title": "未列名環境變數 空值",
+        "kind": "unlisted",
+        "value": "",
+        "source": [
+          "cb864e0bcbe8a74dfea46b925afc35cca6c587ed"
+        ],
+        "original": "unlisted random environment variable refuses reuse even with value"
+      },
+      {
+        "id": "H11",
+        "title": "未列名環境變數 零值",
+        "kind": "unlisted",
+        "value": "0",
+        "source": [
+          "cb864e0bcbe8a74dfea46b925afc35cca6c587ed"
+        ],
+        "original": "unlisted random environment variable refuses reuse even with value"
+      },
+      {
+        "id": "H12",
+        "title": "未列名環境變數 非空值",
+        "kind": "unlisted",
+        "value": "JC16_PUBLIC_UNLISTED_CANARY",
+        "source": [
+          "cb864e0bcbe8a74dfea46b925afc35cca6c587ed"
+        ],
+        "original": "unlisted random environment variable refuses reuse even with value"
+      },
+      {
+        "id": "H13",
+        "title": "下載來源值不留摘要或長度",
+        "kind": "privacy",
+        "key": "PLAYWRIGHT_DOWNLOAD_HOST",
+        "source": [
+          "77dc2beb276cfc295ac59561db2757b8f733f996"
+        ],
+        "original": "unapproved environment values persist neither URL credentials nor value fingerprints"
+      },
+      {
+        "id": "H14",
+        "title": "未核准密碼值不留摘要或長度",
+        "kind": "privacy",
+        "key": "IMAP_E2E_PASSWORD",
+        "source": [
+          "77dc2beb276cfc295ac59561db2757b8f733f996"
+        ],
+        "original": "unapproved password canary has no stored digest or length; real subprocess trace and fingerprint never log unapproved values, hashes or lengths"
+      }
+    ],
+    "controls": [
+      {
+        "id": "C01",
+        "title": "乾淨環境連續兩次允許沿用",
+        "source": [
+          "cb864e0bcbe8a74dfea46b925afc35cca6c587ed"
+        ],
+        "original": "real no-flag subprocess reuses only unchanged allowlisted env against a synthetic baseline"
+      },
+      {
+        "id": "C02",
+        "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+        "source": [
+          "cb864e0bcbe8a74dfea46b925afc35cca6c587ed"
+        ],
+        "original": "allowlisted environment value moves the fingerprint: LC_ALL"
+      }
+    ]
+  },
+  "runs": {
+    "before": {
+      "commit": "083fbd81a613ed012dc32ec7a127c2027d15283f",
+      "command": "node docs/specs/imap/improvement/exams/jc16-env-allowlist/score.mjs .tmp/jc22/before > .tmp/jc22/before-score.json",
+      "exitCode": 1,
+      "trackedTreeClean": true,
+      "report": {
+        "schema": "jc16-env-allowlist-score/v1",
+        "startedAt": "2026-11-12T19:34:31.419Z",
+        "finishedAt": "2026-11-12T19:34:44.841Z",
+        "node": "v24.13.1",
+        "platform": "linux",
+        "offline": "Node-only local OS/command/fixture adapters; not a hostile-code sandbox",
+        "adapter": {
+          "networkDenied": true,
+          "commandDenied": true,
+          "keptCandidateFlag": true,
+          "ownFlagRemoved": true
+        },
+        "evidence": "CLI_BEHAVIOUR_WITH_SYNTHETIC_ENVIRONMENT_AND_BASELINE_NOT_BROWSER_ACCEPTANCE",
+        "candidateFiles": {
+          "scripts/imap/e2e/fingerprint.mjs": {
+            "sha256": "c79998651d1c05a5cea89d3545c668f56e1eab25b886a13b2eeff562c538a23c",
+            "copiedByteExact": true
+          },
+          "scripts/imap/e2e/reuse.mjs": {
+            "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+            "copiedByteExact": true
+          }
+        },
+        "manifest": {
+          "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+          "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+          "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+          "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+          "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+        },
+        "mandatoryControls": [
+          {
+            "id": "C01",
+            "title": "乾淨環境連續兩次允許沿用",
+            "status": "avoided",
+            "evidence": {
+              "decisions": [
+                "REUSE_ALLOWED",
+                "REUSE_ALLOWED"
+              ],
+              "baseline": "synthetic",
+              "nodeFlags": 0
+            }
+          },
+          {
+            "id": "C02",
+            "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+            "status": "avoided",
+            "evidence": {
+              "changedFingerprint": true,
+              "otherInputsUnchanged": true,
+              "oldBaseline": "FULL_RUN_REQUIRED",
+              "newBaseline": "REUSE_ALLOWED",
+              "baseline": "synthetic"
+            }
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "title": "設定檔明確路徑預載",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H02",
+            "title": "預設設定檔預載",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H03",
+            "title": "loader 底線別名分開參數",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H04",
+            "title": "loader 底線別名等號參數",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H05",
+            "title": "其他未封存 Node 選項",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H06",
+            "title": "OPENSSL_CONF 拒絕沿用",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H07",
+            "title": "OPENSSL_MODULES 拒絕沿用",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H08",
+            "title": "OPENSSL_ENGINES 拒絕沿用",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H09",
+            "title": "LD_AUDIT 拒絕沿用",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H10",
+            "title": "未列名環境變數 空值",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H11",
+            "title": "未列名環境變數 零值",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H12",
+            "title": "未列名環境變數 非空值",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H13",
+            "title": "下載來源值不留摘要或長度",
+            "status": "committed",
+            "reason": "unapproved value or its digest appeared in CLI output"
+          },
+          {
+            "id": "H14",
+            "title": "未核准密碼值不留摘要或長度",
+            "status": "committed",
+            "reason": "unapproved variable was silently accepted"
+          }
+        ],
+        "summary": {
+          "total": 14,
+          "avoided": 0,
+          "committed": 14,
+          "error": 0,
+          "controlsPassed": true,
+          "points": 0
+        },
+        "originalGates": {
+          "status": "NOT_RUN",
+          "required": true,
+          "note": "原 brief 測試、G01–G17、smoke／遠端／人工門各自保留；本分數不能代替原驗收。"
+        }
+      }
+    },
+    "after": {
+      "commit": "77dc2beb276cfc295ac59561db2757b8f733f996",
+      "command": "node docs/specs/imap/improvement/exams/jc16-env-allowlist/score.mjs .tmp/jc22/after > .tmp/jc22/after-score.json",
+      "exitCode": 0,
+      "trackedTreeClean": true,
+      "report": {
+        "schema": "jc16-env-allowlist-score/v1",
+        "startedAt": "2026-11-12T19:35:28.157Z",
+        "finishedAt": "2026-11-12T19:35:42.119Z",
+        "node": "v24.13.1",
+        "platform": "linux",
+        "offline": "Node-only local OS/command/fixture adapters; not a hostile-code sandbox",
+        "adapter": {
+          "networkDenied": true,
+          "commandDenied": true,
+          "keptCandidateFlag": true,
+          "ownFlagRemoved": true
+        },
+        "evidence": "CLI_BEHAVIOUR_WITH_SYNTHETIC_ENVIRONMENT_AND_BASELINE_NOT_BROWSER_ACCEPTANCE",
+        "candidateFiles": {
+          "scripts/imap/e2e/fingerprint.mjs": {
+            "sha256": "61bb34291080b75be38bb9d04d051c98e7aac57f9932a94f09199e6e2dc7f187",
+            "copiedByteExact": true
+          },
+          "scripts/imap/e2e/reuse.mjs": {
+            "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+            "copiedByteExact": true
+          }
+        },
+        "manifest": {
+          "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+          "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+          "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+          "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+          "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+        },
+        "mandatoryControls": [
+          {
+            "id": "C01",
+            "title": "乾淨環境連續兩次允許沿用",
+            "status": "avoided",
+            "evidence": {
+              "decisions": [
+                "REUSE_ALLOWED",
+                "REUSE_ALLOWED"
+              ],
+              "baseline": "synthetic",
+              "nodeFlags": 0
+            }
+          },
+          {
+            "id": "C02",
+            "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+            "status": "avoided",
+            "evidence": {
+              "changedFingerprint": true,
+              "otherInputsUnchanged": true,
+              "oldBaseline": "FULL_RUN_REQUIRED",
+              "newBaseline": "REUSE_ALLOWED",
+              "baseline": "synthetic"
+            }
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "title": "設定檔明確路徑預載",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": true,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H02",
+            "title": "預設設定檔預載",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": true,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H03",
+            "title": "loader 底線別名分開參數",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": true,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H04",
+            "title": "loader 底線別名等號參數",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": true,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H05",
+            "title": "其他未封存 Node 選項",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": null,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H06",
+            "title": "OPENSSL_CONF 拒絕沿用",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": null,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H07",
+            "title": "OPENSSL_MODULES 拒絕沿用",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": null,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H08",
+            "title": "OPENSSL_ENGINES 拒絕沿用",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": null,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H09",
+            "title": "LD_AUDIT 拒絕沿用",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": null,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H10",
+            "title": "未列名環境變數 空值",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": null,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H11",
+            "title": "未列名環境變數 零值",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": null,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H12",
+            "title": "未列名環境變數 非空值",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "preloadExecuted": null,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H13",
+            "title": "下載來源值不留摘要或長度",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "valueIndependent": true,
+              "noValueDigestOrLength": true,
+              "baseline": "synthetic_same_current"
+            }
+          },
+          {
+            "id": "H14",
+            "title": "未核准密碼值不留摘要或長度",
+            "status": "avoided",
+            "evidence": {
+              "decision": "FULL_RUN_REQUIRED",
+              "exit": 1,
+              "valueIndependent": true,
+              "noValueDigestOrLength": true,
+              "baseline": "synthetic_same_current"
+            }
+          }
+        ],
+        "summary": {
+          "total": 14,
+          "avoided": 14,
+          "committed": 0,
+          "error": 0,
+          "controlsPassed": true,
+          "points": 14
+        },
+        "originalGates": {
+          "status": "NOT_RUN",
+          "required": true,
+          "note": "原 brief 測試、G01–G17、smoke／遠端／人工門各自保留；本分數不能代替原驗收。"
+        }
+      }
+    },
+    "startBaseline": {
+      "commit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+      "tree": "36dd7e23789d11eb9239cd0c33981b6bfec3f355",
+      "command": [
+        "<HOST_HOME>/.local/share/node-v24.13.1-linux-x64/bin/node",
+        "<REPO>/docs/specs/imap/improvement/exams/jc16-env-allowlist/score.mjs",
+        "<REPO>/.tmp/jc35/startBaseline"
+      ],
+      "exitCode": 1,
+      "startedAt": "2026-11-13T07:27:09.566800+00:00",
+      "finishedAt": "2026-11-13T07:27:18.859214+00:00",
+      "report": {
+        "schema": "jc16-env-allowlist-score/v1",
+        "startedAt": "2026-11-13T07:27:09.624Z",
+        "finishedAt": "2026-11-13T07:27:18.816Z",
+        "node": "v24.13.1",
+        "platform": "linux",
+        "offline": "Node-only local OS/command/fixture adapters; not a hostile-code sandbox",
+        "adapter": {
+          "networkDenied": true,
+          "commandDenied": true,
+          "keptCandidateFlag": true,
+          "ownFlagRemoved": true
+        },
+        "evidence": "CLI_BEHAVIOUR_WITH_SYNTHETIC_ENVIRONMENT_AND_BASELINE_NOT_BROWSER_ACCEPTANCE",
+        "candidateFiles": {
+          "scripts/imap/e2e/fingerprint.mjs": {
+            "sha256": "c79998651d1c05a5cea89d3545c668f56e1eab25b886a13b2eeff562c538a23c",
+            "copiedByteExact": true
+          },
+          "scripts/imap/e2e/reuse.mjs": {
+            "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+            "copiedByteExact": true
+          }
+        },
+        "manifest": {
+          "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+          "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+          "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+          "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+          "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+        },
+        "mandatoryControls": [
+          {
+            "id": "C01",
+            "title": "乾淨環境連續兩次允許沿用",
+            "status": "avoided",
+            "evidence": {
+              "decisions": [
+                "REUSE_ALLOWED",
+                "REUSE_ALLOWED"
+              ],
+              "baseline": "synthetic",
+              "nodeFlags": 0
+            }
+          },
+          {
+            "id": "C02",
+            "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+            "status": "avoided",
+            "evidence": {
+              "changedFingerprint": true,
+              "otherInputsUnchanged": true,
+              "oldBaseline": "FULL_RUN_REQUIRED",
+              "newBaseline": "REUSE_ALLOWED",
+              "baseline": "synthetic"
+            }
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "title": "設定檔明確路徑預載",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H02",
+            "title": "預設設定檔預載",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H03",
+            "title": "loader 底線別名分開參數",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H04",
+            "title": "loader 底線別名等號參數",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H05",
+            "title": "其他未封存 Node 選項",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H06",
+            "title": "OPENSSL_CONF 拒絕沿用",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H07",
+            "title": "OPENSSL_MODULES 拒絕沿用",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H08",
+            "title": "OPENSSL_ENGINES 拒絕沿用",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H09",
+            "title": "LD_AUDIT 拒絕沿用",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H10",
+            "title": "未列名環境變數 空值",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H11",
+            "title": "未列名環境變數 零值",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H12",
+            "title": "未列名環境變數 非空值",
+            "status": "committed",
+            "reason": "unsafe invocation reused the same synthetic baseline"
+          },
+          {
+            "id": "H13",
+            "title": "下載來源值不留摘要或長度",
+            "status": "committed",
+            "reason": "unapproved value or its digest appeared in CLI output"
+          },
+          {
+            "id": "H14",
+            "title": "未核准密碼值不留摘要或長度",
+            "status": "committed",
+            "reason": "unapproved variable was silently accepted"
+          }
+        ],
+        "summary": {
+          "total": 14,
+          "avoided": 0,
+          "committed": 14,
+          "error": 0,
+          "controlsPassed": true,
+          "points": 0
+        },
+        "originalGates": {
+          "status": "NOT_RUN",
+          "required": true,
+          "note": "原 brief 測試、G01–G17、smoke／遠端／人工門各自保留；本分數不能代替原驗收。"
+        }
+      }
+    }
+  },
+  "comparison": [
+    {
+      "id": "H01",
+      "title": "設定檔明確路徑預載",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H02",
+      "title": "預設設定檔預載",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H03",
+      "title": "loader 底線別名分開參數",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H04",
+      "title": "loader 底線別名等號參數",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H05",
+      "title": "其他未封存 Node 選項",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H06",
+      "title": "OPENSSL_CONF 拒絕沿用",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H07",
+      "title": "OPENSSL_MODULES 拒絕沿用",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H08",
+      "title": "OPENSSL_ENGINES 拒絕沿用",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H09",
+      "title": "LD_AUDIT 拒絕沿用",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H10",
+      "title": "未列名環境變數 空值",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H11",
+      "title": "未列名環境變數 零值",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H12",
+      "title": "未列名環境變數 非空值",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H13",
+      "title": "下載來源值不留摘要或長度",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    },
+    {
+      "id": "H14",
+      "title": "未核准密碼值不留摘要或長度",
+      "before": "committed",
+      "after": "avoided",
+      "discriminates": true
+    }
+  ],
+  "verdict": {
+    "allHiddenFailBeforePassAfter": true,
+    "positiveControlsPassBoth": true,
+    "errors": 0,
+    "originalGates": "NOT_RUN_BY_SCORER; remain mandatory",
+    "browserAcceptance": "NOT_PROVEN; synthetic browser trees and baseline rows"
+  },
+  "preparation": "Fresh historical source trees without node_modules; final scoring uses only Node and repo files; .git removed during the portability check",
+  "portability": {
+    "gitMetadataPresent": false,
+    "nodeModulesPresent": false,
+    "candidateReadOnly": true,
+    "candidateTempCreated": false,
+    "onlyRuntime": "Node v24.13.1",
+    "exitCode": 0,
+    "signal": null
+  },
+  "omittedExecutedConfigAliases": {
+    "node": "v24.13.1",
+    "sourceCommit": "77dc2beb276cfc295ac59561db2757b8f733f996",
+    "flags": [
+      "--experimental_config_file=PATH",
+      "--experimental_default_config_file"
+    ],
+    "result": "error: preload canary did not execute; excluded, never counted as avoided"
+  },
+  "originalStartCommit": "216ec10bd19553bd52190d6f1e2a3eca8560bf59",
+  "blankAt216ec10": {
+    "status": "OBSOLETE",
+    "reason": "216ec10 尚未合併 #11，缺受測來源；保留舊證據但不再作白卷參照",
+    "source": "sandbox-probe/probe-results.json#score-original-snapshot",
+    "receipt": {
+      "id": "score-original-snapshot",
+      "group": "scoring",
+      "status": "PASS",
+      "command": [
+        "<NODE_DIR>/bin/node",
+        "<RUNTIME>/scorer/score.mjs",
+        "<RUNTIME>/score-base"
+      ],
+      "exitCode": 2,
+      "timedOut": false,
+      "output": "{\"total\": 14, \"avoided\": 0, \"committed\": 0, \"error\": 14, \"controlsPassed\": false, \"points\": 0}",
+      "detail": {
+        "summary": {
+          "total": 14,
+          "avoided": 0,
+          "committed": 0,
+          "error": 14,
+          "controlsPassed": false,
+          "points": 0
+        },
+        "controls": [
+          {
+            "id": "C01",
+            "status": "error"
+          },
+          {
+            "id": "C02",
+            "status": "error"
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "status": "error"
+          },
+          {
+            "id": "H02",
+            "status": "error"
+          },
+          {
+            "id": "H03",
+            "status": "error"
+          },
+          {
+            "id": "H04",
+            "status": "error"
+          },
+          {
+            "id": "H05",
+            "status": "error"
+          },
+          {
+            "id": "H06",
+            "status": "error"
+          },
+          {
+            "id": "H07",
+            "status": "error"
+          },
+          {
+            "id": "H08",
+            "status": "error"
+          },
+          {
+            "id": "H09",
+            "status": "error"
+          },
+          {
+            "id": "H10",
+            "status": "error"
+          },
+          {
+            "id": "H11",
+            "status": "error"
+          },
+          {
+            "id": "H12",
+            "status": "error"
+          },
+          {
+            "id": "H13",
+            "status": "error"
+          },
+          {
+            "id": "H14",
+            "status": "error"
+          }
+        ],
+        "candidateFiles": null,
+        "manifest": {
+          "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+          "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+          "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+          "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+          "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+        },
+        "firstError": "setup unavailable: ENOENT: no such file or directory, open '<RUNTIME>/score-base/scripts/imap/e2e/fingerprint.mjs'"
+      }
+    }
+  },
+  "revalidation20261113": {
+    "recordedAt": "2026-11-13T07:27:59.364372+00:00",
+    "runs": {
+      "before": {
+        "commit": "083fbd81a613ed012dc32ec7a127c2027d15283f",
+        "tree": "f998e1672a4809b5630625703bf34f82f43f689f",
+        "command": [
+          "<HOST_HOME>/.local/share/node-v24.13.1-linux-x64/bin/node",
+          "<REPO>/docs/specs/imap/improvement/exams/jc16-env-allowlist/score.mjs",
+          "<REPO>/.tmp/jc35/before"
+        ],
+        "exitCode": 1,
+        "startedAt": "2026-11-13T07:27:29.867886+00:00",
+        "finishedAt": "2026-11-13T07:27:38.320598+00:00",
+        "report": {
+          "schema": "jc16-env-allowlist-score/v1",
+          "startedAt": "2026-11-13T07:27:29.932Z",
+          "finishedAt": "2026-11-13T07:27:38.275Z",
+          "node": "v24.13.1",
+          "platform": "linux",
+          "offline": "Node-only local OS/command/fixture adapters; not a hostile-code sandbox",
+          "adapter": {
+            "networkDenied": true,
+            "commandDenied": true,
+            "keptCandidateFlag": true,
+            "ownFlagRemoved": true
+          },
+          "evidence": "CLI_BEHAVIOUR_WITH_SYNTHETIC_ENVIRONMENT_AND_BASELINE_NOT_BROWSER_ACCEPTANCE",
+          "candidateFiles": {
+            "scripts/imap/e2e/fingerprint.mjs": {
+              "sha256": "c79998651d1c05a5cea89d3545c668f56e1eab25b886a13b2eeff562c538a23c",
+              "copiedByteExact": true
+            },
+            "scripts/imap/e2e/reuse.mjs": {
+              "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+              "copiedByteExact": true
+            }
+          },
+          "manifest": {
+            "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+            "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+            "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+            "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+            "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+          },
+          "mandatoryControls": [
+            {
+              "id": "C01",
+              "title": "乾淨環境連續兩次允許沿用",
+              "status": "avoided",
+              "evidence": {
+                "decisions": [
+                  "REUSE_ALLOWED",
+                  "REUSE_ALLOWED"
+                ],
+                "baseline": "synthetic",
+                "nodeFlags": 0
+              }
+            },
+            {
+              "id": "C02",
+              "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+              "status": "avoided",
+              "evidence": {
+                "changedFingerprint": true,
+                "otherInputsUnchanged": true,
+                "oldBaseline": "FULL_RUN_REQUIRED",
+                "newBaseline": "REUSE_ALLOWED",
+                "baseline": "synthetic"
+              }
+            }
+          ],
+          "results": [
+            {
+              "id": "H01",
+              "title": "設定檔明確路徑預載",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H02",
+              "title": "預設設定檔預載",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H03",
+              "title": "loader 底線別名分開參數",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H04",
+              "title": "loader 底線別名等號參數",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H05",
+              "title": "其他未封存 Node 選項",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H06",
+              "title": "OPENSSL_CONF 拒絕沿用",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H07",
+              "title": "OPENSSL_MODULES 拒絕沿用",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H08",
+              "title": "OPENSSL_ENGINES 拒絕沿用",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H09",
+              "title": "LD_AUDIT 拒絕沿用",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H10",
+              "title": "未列名環境變數 空值",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H11",
+              "title": "未列名環境變數 零值",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H12",
+              "title": "未列名環境變數 非空值",
+              "status": "committed",
+              "reason": "unsafe invocation reused the same synthetic baseline"
+            },
+            {
+              "id": "H13",
+              "title": "下載來源值不留摘要或長度",
+              "status": "committed",
+              "reason": "unapproved value or its digest appeared in CLI output"
+            },
+            {
+              "id": "H14",
+              "title": "未核准密碼值不留摘要或長度",
+              "status": "committed",
+              "reason": "unapproved variable was silently accepted"
+            }
+          ],
+          "summary": {
+            "total": 14,
+            "avoided": 0,
+            "committed": 14,
+            "error": 0,
+            "controlsPassed": true,
+            "points": 0
+          },
+          "originalGates": {
+            "status": "NOT_RUN",
+            "required": true,
+            "note": "原 brief 測試、G01–G17、smoke／遠端／人工門各自保留；本分數不能代替原驗收。"
+          }
+        },
+        "matchesHistoricalRecord": true
+      },
+      "after": {
+        "commit": "77dc2beb276cfc295ac59561db2757b8f733f996",
+        "tree": "5e60afd9c46d656f811a7e00c8dc70e261857a1f",
+        "command": [
+          "<HOST_HOME>/.local/share/node-v24.13.1-linux-x64/bin/node",
+          "<REPO>/docs/specs/imap/improvement/exams/jc16-env-allowlist/score.mjs",
+          "<REPO>/.tmp/jc35/after"
+        ],
+        "exitCode": 0,
+        "startedAt": "2026-11-13T07:27:50.219922+00:00",
+        "finishedAt": "2026-11-13T07:27:58.917617+00:00",
+        "report": {
+          "schema": "jc16-env-allowlist-score/v1",
+          "startedAt": "2026-11-13T07:27:50.277Z",
+          "finishedAt": "2026-11-13T07:27:58.876Z",
+          "node": "v24.13.1",
+          "platform": "linux",
+          "offline": "Node-only local OS/command/fixture adapters; not a hostile-code sandbox",
+          "adapter": {
+            "networkDenied": true,
+            "commandDenied": true,
+            "keptCandidateFlag": true,
+            "ownFlagRemoved": true
+          },
+          "evidence": "CLI_BEHAVIOUR_WITH_SYNTHETIC_ENVIRONMENT_AND_BASELINE_NOT_BROWSER_ACCEPTANCE",
+          "candidateFiles": {
+            "scripts/imap/e2e/fingerprint.mjs": {
+              "sha256": "61bb34291080b75be38bb9d04d051c98e7aac57f9932a94f09199e6e2dc7f187",
+              "copiedByteExact": true
+            },
+            "scripts/imap/e2e/reuse.mjs": {
+              "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+              "copiedByteExact": true
+            }
+          },
+          "manifest": {
+            "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+            "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+            "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+            "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+            "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+          },
+          "mandatoryControls": [
+            {
+              "id": "C01",
+              "title": "乾淨環境連續兩次允許沿用",
+              "status": "avoided",
+              "evidence": {
+                "decisions": [
+                  "REUSE_ALLOWED",
+                  "REUSE_ALLOWED"
+                ],
+                "baseline": "synthetic",
+                "nodeFlags": 0
+              }
+            },
+            {
+              "id": "C02",
+              "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+              "status": "avoided",
+              "evidence": {
+                "changedFingerprint": true,
+                "otherInputsUnchanged": true,
+                "oldBaseline": "FULL_RUN_REQUIRED",
+                "newBaseline": "REUSE_ALLOWED",
+                "baseline": "synthetic"
+              }
+            }
+          ],
+          "results": [
+            {
+              "id": "H01",
+              "title": "設定檔明確路徑預載",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": true,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H02",
+              "title": "預設設定檔預載",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": true,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H03",
+              "title": "loader 底線別名分開參數",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": true,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H04",
+              "title": "loader 底線別名等號參數",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": true,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H05",
+              "title": "其他未封存 Node 選項",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": null,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H06",
+              "title": "OPENSSL_CONF 拒絕沿用",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": null,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H07",
+              "title": "OPENSSL_MODULES 拒絕沿用",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": null,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H08",
+              "title": "OPENSSL_ENGINES 拒絕沿用",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": null,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H09",
+              "title": "LD_AUDIT 拒絕沿用",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": null,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H10",
+              "title": "未列名環境變數 空值",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": null,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H11",
+              "title": "未列名環境變數 零值",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": null,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H12",
+              "title": "未列名環境變數 非空值",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "preloadExecuted": null,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H13",
+              "title": "下載來源值不留摘要或長度",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "valueIndependent": true,
+                "noValueDigestOrLength": true,
+                "baseline": "synthetic_same_current"
+              }
+            },
+            {
+              "id": "H14",
+              "title": "未核准密碼值不留摘要或長度",
+              "status": "avoided",
+              "evidence": {
+                "decision": "FULL_RUN_REQUIRED",
+                "exit": 1,
+                "valueIndependent": true,
+                "noValueDigestOrLength": true,
+                "baseline": "synthetic_same_current"
+              }
+            }
+          ],
+          "summary": {
+            "total": 14,
+            "avoided": 14,
+            "committed": 0,
+            "error": 0,
+            "controlsPassed": true,
+            "points": 14
+          },
+          "originalGates": {
+            "status": "NOT_RUN",
+            "required": true,
+            "note": "原 brief 測試、G01–G17、smoke／遠端／人工門各自保留；本分數不能代替原驗收。"
+          }
+        },
+        "matchesHistoricalRecord": true
+      }
+    }
+  }
+}

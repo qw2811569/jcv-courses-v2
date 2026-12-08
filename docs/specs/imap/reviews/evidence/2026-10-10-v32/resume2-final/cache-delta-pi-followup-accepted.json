@@ -1,0 +1,34 @@
+{
+  "status": "STATIC_PASS_ACCEPTED_REQUIRED_RUNTIME_CLOSURE_COMPLETE",
+  "receipt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/receipt.json",
+  "receiptSha256": "3e1fd8839fa35cda833e0839b885b43fe7b08887c51ba2d4a55585002bd450f0",
+  "model": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "filesRead": [
+    {
+      "path": "scripts/imap/staging-current-cache.py",
+      "sourceSha256": "557316aba7b11c5746252734c9d9330791aa968c1c3929a5bfe0a7733e5f0b0f"
+    },
+    {
+      "path": "scripts/imap/staging-nginx-location.conf",
+      "sourceSha256": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a"
+    },
+    {
+      "path": "scripts/imap/verify-staging.py",
+      "sourceSha256": "ffb272c0a3a9f54c89f04e0cb42d9663f1d6b3e0ebdd17c44f6ec5db8b924607"
+    },
+    {
+      "path": "scripts/imap/test-staging-current-cache.py",
+      "sourceSha256": "eec037f2c18c398345afe19083f09df54c44ecb47550536378096dcdaa05d3c7"
+    },
+    {
+      "path": ".tmp/imap-v32-review/resume4-staging-matrix-resume.py",
+      "sourceSha256": "550da95addb9a0a19efa6838f3b0760d32f41624f7306e29ac013be07d7d66a7"
+    }
+  ],
+  "reportSha256": "97973833d29bec7521f64825ef2c92965e58db5a8667d7b73929d21540666cde",
+  "scope": "F1 rollback recovery static closed; ten tests and true apply/rollback/reapply passed; final current matrices and regressions pending. Same model as Codex.",
+  "regressionsSha256": "7391b45e2ed29b4061e08bf47af12c44e33a4add2efc391092eff695048b5ba9",
+  "runtimeScope": "Matrix/source/raw bytes/native/HTTP/6 regression suites verified by Codex integrator; Pi same model as Codex, not independent runtime or cross-model signature."
+}

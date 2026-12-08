@@ -1,0 +1,251 @@
+{
+  "status": "PUSHED_REMOTE_SHA_MATCHED",
+  "at": "2026-10-09T11:54:24.324705+00:00",
+  "dateLabel": "2026-10-09(Fri)",
+  "branch": "feat/imap-page-v2",
+  "implementationCommit": "d8ac0b1151a8f25d28acd744db3a95e50c1298fe",
+  "remoteWitnessCommit": "d8ac0b1151a8f25d28acd744db3a95e50c1298fe",
+  "repositoryPrivate": true,
+  "webhookCount": 0,
+  "prCreated": false,
+  "productionDeployed": false,
+  "sharedContextRevision": 5,
+  "testResults": {
+    "charts": 45,
+    "imap": 458,
+    "npmGames": 64,
+    "frozenFiles": 105
+  },
+  "browser": {
+    "status": "PASS_LOCAL_BROWSER",
+    "gates": [
+      "G-REND-01",
+      "G-REND-02",
+      "G-REND-03",
+      "G-REND-04",
+      "G-PROV-01"
+    ],
+    "externalRequests": [],
+    "jsErrors": [],
+    "canaryFilesBlocked": 7,
+    "sizes": [
+      {
+        "width": 1280,
+        "height": 6364,
+        "minimumRenderedFontPx": 10.44964378238342,
+        "headlineLines": 1
+      },
+      {
+        "width": 390,
+        "height": 13452,
+        "minimumRenderedFontPx": 10.57181140988372,
+        "headlineLines": 1
+      },
+      {
+        "width": 375,
+        "height": 13453,
+        "minimumRenderedFontPx": 10.113376524390244,
+        "headlineLines": 1
+      }
+    ]
+  },
+  "importedFiles": [
+    {
+      "path": "lecture/新手投資講座/industry-map/render/charts.mjs",
+      "sha256": "e42cf1ecdca730ea53d0624a50fbf156f5ef6cc3f615d04de7fb046ef5085405",
+      "bytes": 29191,
+      "byteIdentical": true
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/charts.test.mjs",
+      "sha256": "ddfcebef1ea3a6d0c2c9d390b4721380cdec90cbfebe0598a4430b8856e0a2d5",
+      "bytes": 41975,
+      "byteIdentical": true
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/charts.contract.md",
+      "sha256": "311ecaee14da76cf6c3e7b0065185a29de12b32e51ac21f509922094c5252a7a",
+      "bytes": 7668,
+      "byteIdentical": true
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-page-v2-r2-claude-review.md",
+      "sha256": "507ba45b27eec75fa5b0067f48f8a84bda8c48826c0e255f948fc6405f6ffabe",
+      "bytes": 2192,
+      "byteIdentical": true
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-pi-d3-claude-review.md",
+      "sha256": "09b9821bab0cb0fe0770a3c3b8345fc50734644c1b5d0842bf1e24e75d8c6137",
+      "bytes": 2428,
+      "byteIdentical": true
+    }
+  ],
+  "files": {
+    "assets/fonts/InterVariable.woff2": {
+      "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+      "bytes": 352240
+    },
+    "assets/fonts/OFL.txt": {
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "bytes": 4380
+    },
+    "browser-receipt.json": {
+      "sha256": "5c2297ba6bc60a36b451dfd1cabdbc6e6647d9dde8bde441d3cead1ee1956e16",
+      "bytes": 5483
+    },
+    "browser-verification.log": {
+      "sha256": "5c2297ba6bc60a36b451dfd1cabdbc6e6647d9dde8bde441d3cead1ee1956e16",
+      "bytes": 5483
+    },
+    "chart-1-full.png": {
+      "sha256": "c3ed19d99863f70043c2d59c1139ebd4fb001bb199e65b1350fd43115934cb20",
+      "bytes": 16813
+    },
+    "chart-2-full.png": {
+      "sha256": "ccf6aec7791202e08afc87d14ce9210d79a5fa9b67eb4c8a42527a28de1a328f",
+      "bytes": 18664
+    },
+    "chart-3-full.png": {
+      "sha256": "4dff34343fd4f11a2a92d626f86179dea4e8415531bc0f711d265d92d31425c5",
+      "bytes": 16564
+    },
+    "chart-4-full.png": {
+      "sha256": "cd582235f6d05bad2b6afa9506a9bf29c187a067f5b180b472a4abc8696cbe54",
+      "bytes": 11524
+    },
+    "chart-5-full.png": {
+      "sha256": "e72b20c69f3a415378015ccb78161a0a5662bdb6e18ecbd5e723511d829b5238",
+      "bytes": 30482
+    },
+    "chart-threshold-narrow.png": {
+      "sha256": "38163121c20f96430d0515d0dff6eee3d903b1d63038ef48f4b5c4be803b65c0",
+      "bytes": 19328
+    },
+    "d3-integration-crosscheck.diff": {
+      "sha256": "90f932d8d6bebda4bf4040f8e57e0824a780a657c8d5ed703dd1822e0a953346",
+      "bytes": 3038
+    },
+    "d3-integration-crosscheck.json": {
+      "sha256": "6bedc65b9a4f9d55ce71a55530d6e11274779f5122704596d65a1c967f081243",
+      "bytes": 1363
+    },
+    "data/stocks.json": {
+      "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+      "bytes": 2807537
+    },
+    "disk-after.txt": {
+      "sha256": "c802c8b4ead0c133463f8046320c962bcfe37fd5db09652bb2db0a4624052f20",
+      "bytes": 89
+    },
+    "git-delivery-round2.json": {
+      "sha256": "c8a2edc17af28293a0cdc6d187f13017da87f3a5105d1516b0b6367402cb6395",
+      "bytes": 4683
+    },
+    "git-delivery.json": {
+      "sha256": "55473023e8dddccb8bdfdf4fbcad3ab22558e1755ae442b1ef07ee1212aae87f",
+      "bytes": 3425
+    },
+    "hero-1280.png": {
+      "sha256": "b3533a68f65794a80c712c87b4e29be735cf0748bc1ed22b338e0aedad6a6625",
+      "bytes": 158053
+    },
+    "hero-375.png": {
+      "sha256": "fc4c715c78344e23f51df2ec27e154b07e363294d7f7f34d3e5f5be4fc07ed1d",
+      "bytes": 87343
+    },
+    "hero-390.png": {
+      "sha256": "3853b8001c2b02d18df4d1649eec835fae6d421e9ad9c5b90e00159067fda257",
+      "bytes": 92811
+    },
+    "import-receipt.json": {
+      "sha256": "7c07aa156c42d3d05d1b7e6caa7aa9d8ecb7a50f3836a91396cc180711700739",
+      "bytes": 2861
+    },
+    "import-round2-receipt.json": {
+      "sha256": "ea3f1a12cee096ae469ceb52abaf0dca4aa953e535b990cea75a7be9e3fae9c3",
+      "bytes": 1115
+    },
+    "import-round3-receipt.json": {
+      "sha256": "933734ca7337657ebbb005d4c9e37f64b9f1abb7170b075a27d2bbad21217056",
+      "bytes": 1343
+    },
+    "index.html": {
+      "sha256": "dc291b63360541b565278ef71a4c660557a34e1bad7af3e789fb2d72c7a4ba81",
+      "bytes": 225740
+    },
+    "industry-name-receipt.json": {
+      "sha256": "79d2c4531c7bcdaf769c825079f2e634acaeedd65664cc9e5bd7a674a2fed79d",
+      "bytes": 3106
+    },
+    "input-receipt.json": {
+      "sha256": "ec290d5bbd4864de8b65ff5522f0fc181c24e545fb34441d42788a9da76c11b1",
+      "bytes": 4043
+    },
+    "mobile-card-375.png": {
+      "sha256": "3b358e850ba4f8f76f40a0f0ebc6aeb3b96e4ab027a3efbe23bf77008dea325a",
+      "bytes": 19857
+    },
+    "mobile-card-390.png": {
+      "sha256": "5ed6e3fe1c5494b790cf7e5b79193280a0527373cbba26863b746c680883da2a",
+      "bytes": 19967
+    },
+    "mobile-card-expanded-375.png": {
+      "sha256": "39f6e9ea6e6b2fa1805b00fc83c46bf19fa89567ae5fa68b78bdd28db7da659b",
+      "bytes": 103755
+    },
+    "mobile-card-expanded-390.png": {
+      "sha256": "d827830b5e14c0708ebd075309cfea30f250c5831e2af0d551acc29f0ee404b4",
+      "bytes": 104572
+    },
+    "npm-test.log": {
+      "sha256": "a4e9025af338f2e0e0abc7b9998edcee15aba1df1aa0063b025f52f0f79efbbc",
+      "bytes": 8320
+    },
+    "packet.json": {
+      "sha256": "6be166798e40a95300cb2120da29e4d7ce2c932f5988349fb78e2e0b0a4db2bb",
+      "bytes": 89420
+    },
+    "preview-1280.png": {
+      "sha256": "5bb484569a0900cbcf3f9a90a0e467f784f3f5532f952a11e7bbc20657a8336a",
+      "bytes": 1161607
+    },
+    "preview-375.png": {
+      "sha256": "d5d1fa37d490c1679aae1cb78c23bd85670113982caf2d1d1640eb0db042937b",
+      "bytes": 1114768
+    },
+    "preview-390.png": {
+      "sha256": "44ab41da4b121f5672a7217c0512d598387db5c5e072dd43372231abc3f48971",
+      "bytes": 1130888
+    },
+    "release.json": {
+      "sha256": "564ca8386ccc55696a05e98a949f747dcae8acb55367ccee48c80923527b224c",
+      "bytes": 1355
+    },
+    "report.md": {
+      "sha256": "0b74036a62edbcac2cc6d18a45f69e24f24d4875d05211098581db795bc9029f",
+      "bytes": 5894
+    },
+    "status.json": {
+      "sha256": "f32860d6425c79fd35b7390d610cccfc171279217dad7b7b06e52bc20bd68f92",
+      "bytes": 376
+    },
+    "test-charts.log": {
+      "sha256": "484b7325f15f08b8223d4ade3de9584aae5099ed835968d9f90d74717ce99507",
+      "bytes": 4878
+    },
+    "test-imap.log": {
+      "sha256": "ca4c31110d826d22c2f200c1ff100324d25dec38ee41429e29b626aface5f219",
+      "bytes": 35855
+    },
+    "webhook-count.txt": {
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    }
+  },
+  "acceptanceScope": "local preview and pushed branch; Claude third-round design review pending",
+  "finalDiskReadback": {
+    "at": "2026-10-09T11:55:13.634115+00:00",
+    "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  212G   30G  88% /\n"
+  }
+}

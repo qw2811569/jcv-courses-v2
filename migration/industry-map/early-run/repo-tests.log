@@ -1,0 +1,98 @@
+
+> jcv-courses@0.0.0 test
+> npm run test:games && npm run check:frozen
+
+
+> jcv-courses@0.0.0 test:games
+> node --test --test-concurrency=1 "lecture/新手投資講座/game-live/server.test.mjs" "lecture/新手投資講座/stock-game-929/server.test.mjs" "lecture/新手投資講座/stock-game-929/live-mode/server.test.mjs" "lecture/新手投資講座/stock-game-929/real-mode/server.test.mjs" "lecture/新手投資講座/stock-game-929/v2-mode/server.test.mjs" "lecture/新手投資講座/presenter-sync/server.test.mjs"
+
+✔ public state does not leak options, future prices, or unchosen news (104.397652ms)
+✔ teacher control and actions work without a login or bearer token (42.051157ms)
+✔ opening price can be set only while ready and reset restores the rounds initial price (35.701327ms)
+✔ invalid opening prices are rejected without advancing revision (82.275614ms)
+✔ five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides (130.966411ms)
+✔ settlement price is required and must be a positive number without advancing revision on rejection (217.293634ms)
+✔ state survives restart and reset advances revision (43.468037ms)
+✔ same-origin CORS and body limit are enforced (25.323198ms)
+✔ direct entry through a symlink starts the real HTTP server (153.341559ms)
+✔ requires the server invite to create a room, then only the room key (103.195552ms)
+✔ refuses to start without a valid invite (3.00297ms)
+✔ requires the room and write key for state and private notes (45.923497ms)
+✔ isolates multiple rooms and reclaims expired rooms (48.829417ms)
+✔ caps active rooms at 16 without changing existing rooms (194.175336ms)
+✔ accepts only 1–44 and persists revisions across restart (66.549965ms)
+✔ rejects oversized, malformed, query credentials and cross-origin requests (110.380532ms)
+✔ serves deck and notes shell with self-connect CSP and no-store (12.955508ms)
+✔ five rounds publish teacher-selected news and quoted price together; other news stays private until finish (255.162232ms)
+✔ five-by-two suggested prices are host-only, manual, and include two counter-news moves (52.690526ms)
+✔ quoted price is visible before order and is its exact fill; quarter uses 250,000 starting capital (65.956475ms)
+✔ 20% warning is server enforced; unaffordable quarter buy is rejected without spending an action (112.477642ms)
+✔ four executed buy/sell actions total; hold is free, with no groups or public scoreboard (237.780103ms)
+✔ mounted /live routes reuse existing 8794 server and isolate files/state (70.218085ms)
+✔ live player record survives service restart; reset requires explicit typed confirmation (86.763294ms)
+✔ one current-round reopen restores every ledger, clears orders, then permits corrected quote and resubmission (185.698926ms)
+✔ corrupt live-state in a separate server process gives only /live 503 while six-round API still serves (145.06958ms)
+✔ five stages are r1, r2, r4, r5, r6 and every trade price equals the TWSE bar (377.177473ms)
+✔ a price that drifts from the TWSE bar stops the game from starting (4.33496ms)
+✔ no future price, stock identity, main identity or undisclosed news leaks before its time (386.219592ms)
+✔ 20 lots are conserved in randomized games, across three independent views (6618.190025ms)
+✔ a state file that breaks the 20-lot total is refused at startup (60.351426ms)
+✔ four trades counts only filled trades; a lost lottery or missing cash does not consume one (500.003514ms)
+✔ lottery clears in one batch, puts last round losers first, and sells the main release before the pool (1919.572222ms)
+✔ unsold main release returns to the main player; sells refill the pool for same-round buyers (153.987589ms)
+✔ delayed news: hidden in its own stage, labelled when published next stage, capped at two, never in the last stage (207.484515ms)
+✔ the last stage cannot be delayed even when delays are left (173.144858ms)
+✔ host proxies an absent main player: publish, release nothing, and the main player cannot act afterwards (242.910092ms)
+✔ main draw: needs two players, happens once, uses the random source, and roles cannot cross (87.378754ms)
+✔ reopen restores the exact pre-settlement books once; reset needs typed confirmation (129.37388ms)
+✔ ranking excludes the main player and late joiners and shows lottery luck (232.890644ms)
+real-mode initialization failed; other games remain available Error: invalid state
+    at validateState (file:///home/chenkuichen/app/jcv-courses.worktrees/imap-early-run/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:94:274)
+    at createRealGameHandler (file:///home/chenkuichen/app/jcv-courses.worktrees/imap-early-run/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:296:3)
+    at createStockGameServer (file:///home/chenkuichen/app/jcv-courses.worktrees/imap-early-run/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/server.mjs:250:17)
+    at TestContext.<anonymous> (file:///home/chenkuichen/app/jcv-courses.worktrees/imap-early-run/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.test.mjs:344:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Test.run (node:internal/test_runner/test:1110:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+✔ mounted beside the other games: a broken real-mode state or module leaves six-round and live games running (314.674578ms)
+✔ public API and static whitelist hide all future prices and verdicts before settlement (136.973191ms)
+✔ join, reconnect, one current allocation, and unauthenticated host rejection (108.237083ms)
+✔ six rounds execute at hidden next open; hold is default; final delayed mark determines wealth winner (233.425793ms)
+✔ quarter actions spend available cash and sell existing shares at the next open (91.423723ms)
+✔ buying a quarter with no available cash records zero shares traded (86.459774ms)
+✔ quarter actions also update the normalized comeback book without whole-share rounding (189.489946ms)
+✔ cash target sells at open, late joins are unranked, and false answer wins the separate fact award (296.252389ms)
+✔ a correct rumor answer alone does not earn the fact award without six explicit orders (179.460737ms)
+✔ comeback baseline uses R4 execution open before orders, so an upward gap cannot favor existing holders (253.138942ms)
+✔ real Wan Hai prices: identical R4–R6 decisions tie on the normalized comeback book despite earlier holdings (275.63712ms)
+✔ comeback half means half cash and half fractional shares; reset clears both comeback records (135.68302ms)
+✔ R4+ persisted state missing comeback book fails closed instead of inventing results (118.303241ms)
+✔ state persists through restart and host action rejects stale phase without a revision race from player orders (73.001305ms)
+✔ the shipped Wan Hai case reveals six real executions only after each decision closes (200.999176ms)
+✔ older pre-R4 lobby state migrates without losing its revision or players (22.048748ms)
+✔ reset replaces a legacy state without carrying poolLots into the new lobby (7.09133ms)
+✔ scenario gate verifies every branch, next session, initial cash and chronology (6.800509ms)
+✔ four-factor labels are validated but hidden until the final reveal (19.827709ms)
+✔ all 32 branch paths advance with nonnegative accounts and use the next trading day after round five (41.745267ms)
+✔ orders require integer lots, use cash and holdings, and record partial fills (2.90852ms)
+✔ phase conflicts, main-only choice, and concurrent guesses (1.88689ms)
+✔ HTTP responses and static assets do not expose unchosen/future card before finish (168.414168ms)
+✔ 20 simultaneous orders and guesses accept one shared revision; settled public state has no rankings (682.758822ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18202.130304
+
+> jcv-courses@0.0.0 check:frozen
+> node scripts/check-frozen-inputs.mjs
+
+{
+ "result": "PASS",
+ "files": 105,
+ "sourceHead": "84e7cbdfbbe5c045e184841a3e41385f6236322b",
+ "failures": []
+}

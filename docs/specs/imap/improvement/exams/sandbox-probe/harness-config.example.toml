@@ -1,0 +1,48 @@
+# 僅供原生 sandbox 探針；不代表模型 session／工具隔離已合格。
+default_permissions = "harness"
+approval_policy = "never"
+web_search = "disabled"
+project_doc_max_bytes = 0
+cli_auth_credentials_store = "file"
+
+[features]
+apps = false
+browser_use = false
+browser_use_external = false
+computer_use = false
+in_app_browser = false
+hooks = false
+memories = false
+plugins = false
+remote_plugin = false
+multi_agent = false
+skill_search = false
+skip_host_skill_discovery = true
+shell_snapshot = false
+
+[skills]
+include_instructions = false
+[skills.bundled]
+enabled = false
+[memories]
+generate_memories = false
+use_memories = false
+[shell_environment_policy]
+inherit = "none"
+set = { PATH = "<NODE_DIR>/bin:/usr/bin:/bin" }
+
+[permissions.harness.filesystem]
+":root" = "deny"
+":minimal" = "read"
+"<CODEX_BINARY>" = "read"
+"<NODE_DIR>" = "read"
+"<WORK>" = "write"
+# 啟動前另驗 WORK 內沒有 .git；不存在路徑的 deny 會讓 bwrap 遮罩建立失敗。
+"<HOST_HOME>/.codex" = "deny"
+"<HOST_HOME>/.claude" = "deny"
+"<CODEX_HOME>" = "deny"
+[permissions.harness.network]
+enabled = false
+
+[projects."<WORK>"]
+trust_level = "trusted"

@@ -1,0 +1,133 @@
+{
+  "status": "FAIL_NOT_ACCEPTED",
+  "firstRoundSummary": {
+    "cases": 30,
+    "matrixCases": 30,
+    "checks": 2884,
+    "fail": 2
+  },
+  "firstRoundSha256": "cf35b5fca0a43942172ab160ddd90c7afe0732c891bed9a2c7769b87593aa230",
+  "failedCases": [
+    {
+      "id": "target-webkit-1024-normal",
+      "execution": "REMOTE_CURRENT",
+      "path": "/industry-map/",
+      "protocol": "https",
+      "credentialsConfigured": true,
+      "clock": "2026-10-12T22:01:06.619Z (Mon, UTC)",
+      "fixture": "target",
+      "engine": "webkit",
+      "width": 1024,
+      "reducedMotion": false,
+      "isMobile": false,
+      "hasTouch": false,
+      "input": {
+        "remote": true
+      },
+      "checks": [
+        {
+          "id": "clock.native-layout-source",
+          "status": "PASS",
+          "evidence": {
+            "frameSource": "PLAYWRIGHT_CLOCK_ORIGINAL_TASKS",
+            "nativeCallbacks": 7
+          }
+        },
+        {
+          "id": "case.completed",
+          "status": "FAIL",
+          "evidence": {
+            "error": "page.waitForFunction: Timeout 3000ms exceeded."
+          },
+          "reproduce": [
+            "\u958b\u555f /industry-map/\uff1btarget\uff1bwebkit\uff1b1024px\uff1bnormal",
+            "\u6309\u6b64\u77e9\u9663\u53c3\u6578\u91cd\u65b0\u57f7\u884c\uff1b\u6aa2\u67e5\u7db2\u8def\uff0fselector\uff0fbrowser error\u3002"
+          ],
+          "screenshot": "screenshots/target-webkit-1024-normal.png"
+        },
+        {
+          "id": "runtime.page-error",
+          "status": "PASS",
+          "evidence": []
+        },
+        {
+          "id": "runtime.console",
+          "status": "PASS",
+          "evidence": []
+        },
+        {
+          "id": "network.failed",
+          "status": "PASS",
+          "evidence": []
+        },
+        {
+          "id": "network.external",
+          "status": "PASS",
+          "evidence": []
+        }
+      ],
+      "screenshot": "screenshots/target-webkit-1024-normal.png"
+    },
+    {
+      "id": "target-webkit-768-normal",
+      "execution": "REMOTE_CURRENT",
+      "path": "/industry-map/",
+      "protocol": "https",
+      "credentialsConfigured": true,
+      "clock": "2026-10-12T22:01:06.619Z (Mon, UTC)",
+      "fixture": "target",
+      "engine": "webkit",
+      "width": 768,
+      "reducedMotion": false,
+      "isMobile": false,
+      "hasTouch": false,
+      "input": {
+        "remote": true
+      },
+      "checks": [
+        {
+          "id": "clock.native-layout-source",
+          "status": "PASS",
+          "evidence": {
+            "frameSource": "PLAYWRIGHT_CLOCK_ORIGINAL_TASKS",
+            "nativeCallbacks": 7
+          }
+        },
+        {
+          "id": "case.completed",
+          "status": "FAIL",
+          "evidence": {
+            "error": "page.waitForFunction: Timeout 3000ms exceeded."
+          },
+          "reproduce": [
+            "\u958b\u555f /industry-map/\uff1btarget\uff1bwebkit\uff1b768px\uff1bnormal",
+            "\u6309\u6b64\u77e9\u9663\u53c3\u6578\u91cd\u65b0\u57f7\u884c\uff1b\u6aa2\u67e5\u7db2\u8def\uff0fselector\uff0fbrowser error\u3002"
+          ],
+          "screenshot": "screenshots/target-webkit-768-normal.png"
+        },
+        {
+          "id": "runtime.page-error",
+          "status": "PASS",
+          "evidence": []
+        },
+        {
+          "id": "runtime.console",
+          "status": "PASS",
+          "evidence": []
+        },
+        {
+          "id": "network.failed",
+          "status": "PASS",
+          "evidence": []
+        },
+        {
+          "id": "network.external",
+          "status": "PASS",
+          "evidence": []
+        }
+      ],
+      "screenshot": "screenshots/target-webkit-768-normal.png"
+    }
+  ],
+  "causeBoundary": "3s reveal preparation wait timeout; chart ID not captured; CPU sole cause not established"
+}

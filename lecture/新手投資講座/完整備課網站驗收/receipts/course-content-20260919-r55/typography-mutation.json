@@ -1,0 +1,24 @@
+{
+  "scope": "Codex-owned gate sensitivity; not independent cross-model approval",
+  "rows": [
+    {
+      "name": "tiny-badge",
+      "status": 1,
+      "detected_by": "typography assertion",
+      "error": "AssertionError [ERR_ASSERTION]: typography 1920 page 11\n+ actual - expected\n\n+ [\n+   'badge below 16px'\n+ ]\n- []\n\n    at assertTypography (/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs:16:9)\n    at async /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs:35:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n"
+    },
+    {
+      "name": "lost-timeline-value",
+      "status": 1,
+      "detected_by": "typography assertion",
+      "error": "AssertionError [ERR_ASSERTION]: typography 1920 page 8\n+ actual - expected\n\n+ [\n+   'timeline value lost inherited size'\n+ ]\n- []\n\n    at assertTypography (/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs:16:9)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:472:9)\n    at async /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs:35:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n"
+    },
+    {
+      "name": "oversized-role",
+      "status": 1,
+      "detected_by": "typography assertion",
+      "error": "AssertionError [ERR_ASSERTION]: typography 1920 page 3\n+ actual - expected\n\n+ [\n+   'role label larger than heading',\n+   'role label larger than heading'\n+ ]\n- []\n\n    at assertTypography (/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs:16:9)\n    at async /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/verify-pen-market-projection.cjs:35:5 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n"
+    }
+  ],
+  "source_restored": true
+}

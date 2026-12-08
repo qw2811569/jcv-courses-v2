@@ -1,0 +1,62 @@
+{
+  "status": "PASS_ADMISSION_GATES_FOR_FAILED_CASES",
+  "failedCases": [
+    {
+      "phase": "current-early",
+      "case": "target-webkit-1440-normal",
+      "admissionClockTaipei": "2026-10-13(Tue) 05:50:00 +0800",
+      "admission": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "webkit",
+        "fixture": "target",
+        "offset": 6,
+        "admittedTasks": 2,
+        "capacity": 2,
+        "availableBytes": 13050437632,
+        "load": 23.88,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-12T21:50:00.251Z(Mon)"
+      },
+      "boundary": "batch accepted below the gate; no continuous in-case resource trace; does not establish CPU as sole cause"
+    },
+    {
+      "phase": "current-full",
+      "case": "target-webkit-1024-normal",
+      "admissionClockTaipei": "2026-10-13(Tue) 06:11:34 +0800",
+      "admission": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "webkit",
+        "fixture": "target",
+        "offset": 4,
+        "admittedTasks": 2,
+        "capacity": 2,
+        "availableBytes": 19695964160,
+        "load": 23.06,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-12T22:11:34.242Z(Mon)"
+      },
+      "boundary": "batch accepted below the gate; no continuous in-case resource trace; does not establish CPU as sole cause"
+    },
+    {
+      "phase": "current-full",
+      "case": "target-webkit-768-normal",
+      "admissionClockTaipei": "2026-10-13(Tue) 06:11:34 +0800",
+      "admission": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "webkit",
+        "fixture": "target",
+        "offset": 4,
+        "admittedTasks": 2,
+        "capacity": 2,
+        "availableBytes": 19695964160,
+        "load": 23.06,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-12T22:11:34.242Z(Mon)"
+      },
+      "boundary": "batch accepted below the gate; no continuous in-case resource trace; does not establish CPU as sole cause"
+    }
+  ]
+}

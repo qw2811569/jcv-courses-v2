@@ -1,0 +1,165 @@
+{
+ "result": "PASS",
+ "checks": 39,
+ "cases": [
+  {
+   "name": "推導：figures 畫廊與 extensions 都算進去，私公依 audience 分開",
+   "pass": true
+  },
+  {
+   "name": "推導：手機合照三張實際 payload 與遊戲 reviewSlide 規則",
+   "pass": true
+  },
+  {
+   "name": "格式：PNG 用 IEND、JPEG 用 FFD9、WebP 用 RIFF 長度欄，各驗各的",
+   "pass": true
+  },
+  {
+   "name": "tier：display → web → original，宣告了但不在磁碟就要退回下一層",
+   "pass": true
+  },
+  {
+   "name": "基準線：三頁都對得上",
+   "pass": true
+  },
+  {
+   "name": "錯圖：兩張互換位置",
+   "pass": true
+  },
+  {
+   "name": "截斷：PNG 被砍掉 IEND",
+   "pass": true
+  },
+  {
+   "name": "截斷：頁面裡的 JPEG 少了 FFD9（磁碟仍完好）",
+   "pass": true
+  },
+  {
+   "name": "刪圖：頁面少一張",
+   "pass": true
+  },
+  {
+   "name": "額外圖：頁面多一張",
+   "pass": true
+  },
+  {
+   "name": "重複：第二張被換成第一張的 bytes",
+   "pass": true
+  },
+  {
+   "name": "佔位圖：figure-pending 出貨",
+   "pass": true
+  },
+  {
+   "name": "宣告的 MIME 與實際位元組不符",
+   "pass": true
+  },
+  {
+   "name": "空 base64：形狀合法但不是影像",
+   "pass": true
+  },
+  {
+   "name": "沒有出處：asset 不在任何 manifest 裡",
+   "pass": true
+  },
+  {
+   "name": "磁碟與 manifest 不符：原圖被換過",
+   "pass": true
+  },
+  {
+   "name": "display 產出物被換過（source_sha256 仍相符也不放行）",
+   "pass": true
+  },
+  {
+   "name": "主稿新增 figure 但頁面沒跟著重建",
+   "pass": true
+  },
+  {
+   "name": "事件圖 manifest 沒有再生證據（byte_reproducible 不是 true）",
+   "pass": true
+  },
+  {
+   "name": "事件圖 manifest 宣稱再生但其實只抄了當下的 PNG（false）",
+   "pass": true
+  },
+  {
+   "name": "繪圖程式改過但圖沒重畫",
+   "pass": true
+  },
+  {
+   "name": "研究資料改過但圖沒重畫",
+   "pass": true
+  },
+  {
+   "name": "事件圖被換掉：磁碟與 event-chart-manifest 不符",
+   "pass": true
+  },
+  {
+   "name": "事件圖完全沒有被 manifest 收錄",
+   "pass": true
+  },
+  {
+   "name": "整份 event-chart-manifest 不存在（回到 R65 之前的狀態）",
+   "pass": true
+  },
+  {
+   "name": "磁碟上的 renderer 不見了（loader 回 null）",
+   "pass": true
+  },
+  {
+   "name": "磁碟上的資料檔不見了（loader 回 null）",
+   "pass": true
+  },
+  {
+   "name": "manifest 裡的 renderer.sha256 被拿掉",
+   "pass": true
+  },
+  {
+   "name": "manifest 裡的 data 整個被拿掉",
+   "pass": true
+  },
+  {
+   "name": "manifest 的 renderer sha 不是 64 hex（寫成 TBD）",
+   "pass": true
+  },
+  {
+   "name": "manifest 的 files 是空陣列",
+   "pass": true
+  },
+  {
+   "name": "files 裡的 sha256 不是 64 hex",
+   "pass": true
+  },
+  {
+   "name": "事件圖：manifest 過期時索引必須整個清空，不能部分放行",
+   "pass": true
+  },
+  {
+   "name": "手機合照：換掉一張輸入照片但沒重做合成圖",
+   "pass": true
+  },
+  {
+   "name": "手機合照：輸入照片不見了",
+   "pass": true
+  },
+  {
+   "name": "手機合照：合成程式改過",
+   "pass": true
+  },
+  {
+   "name": "手機合照：來源授權清單改過",
+   "pass": true
+  },
+  {
+   "name": "手機合照：沒有再生證據時空索引",
+   "pass": true
+  },
+  {
+   "name": "反向校準：改由 display-manifest.source_sha256 提供權威時要放行",
+   "pass": true
+  }
+ ],
+ "fixtures": "in-memory only; no production figure, manifest or built page is read or written by this file",
+ "covers": "主稿推導（含 figures 畫廊與 audience 分流）、tier 擇一、PNG/JPEG/WebP 各自的格式完整性、位元組權威（display / image / chart manifest）、順序、張數、重複、佔位、宣告 MIME",
+ "does_not_cover": "影像是否真的能在瀏覽器解碼、渲染出來的尺寸與盒高——那一半在 check-figures-render.mjs，需要真圖與真 Chrome"
+}

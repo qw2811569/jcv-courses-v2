@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>真實股價五輪｜講者平板</title><link rel="stylesheet" href="game.css"><script src="game.js" defer></script></head>
+<body data-view="host"><main>
+  <header><p class="eyebrow">講者平板 · 私人連結</p><h1>抽主力、開局、結算</h1><p>價格全部來自史料，這裡沒有輸入價格的地方。主力逾時或斷線時，用「代理主力」照原時序公布、放出 0 張。</p></header>
+  <p id="connection" class="status" role="status">連線中…</p>
+  <section class="panel"><div class="topline"><strong id="stage-label"></strong><strong id="phase-label"></strong></div><p class="price-label" id="price-label"></p><p class="price"><span id="price">—</span> 元</p><p id="change" class="change"></p>
+    <p>散戶 <b id="player-count">0</b> 人；主力：<b id="host-main-name">尚未抽出</b></p><p id="host-ledger" class="hint"></p><p id="host-orders" class="hint"></p></section>
+  <section class="panel"><h2>下一步</h2><p id="host-next-hint" class="hint"></p>
+    <div class="buttons">
+      <button id="draw" class="full" hidden>抽出主力（至少兩人加入）</button>
+      <button id="start" class="full" hidden>開始第 1 階段</button>
+      <button id="proxy" class="full quiet" hidden>主力沒回應：代理（公布、放出 0 張）</button>
+      <button id="settle" class="full" hidden>鎖單並結算本輪</button>
+      <button id="next" class="full" hidden>進入下一階段</button>
+      <button id="finish" class="full" hidden>揭曉真實股票與結果</button>
+      <button id="reopen" class="full quiet" hidden>結算太快？撤回本輪（每輪一次）</button>
+    </div>
+    <div id="host-private" hidden><h3>主力這一輪看到的消息（投影還看不到）</h3><div id="host-private-news"></div></div>
+  </section>
+  <section class="panel"><h2>公開畫面上的消息</h2><div id="news"></div><p id="supply" class="prompt"></p><div id="result"></div></section>
+  <section class="panel"><h2>走過的階段</h2><ol id="history" class="history"></ol></section>
+  <section id="reveal" class="panel" hidden>
+    <h2 id="reveal-title">揭曉</h2><p class="truth" id="reveal-truth"></p>
+    <h3>五則消息的真實日期</h3><div class="table-wrap"><table><thead><tr><th>階段</th><th>消息時間</th><th>原始標題</th><th>下一交易日開盤／收盤</th></tr></thead><tbody id="reveal-stages"></tbody></table></div>
+    <h3>主力做了什麼</h3><p id="reveal-main"></p><ul id="reveal-delayed"></ul>
+    <h3>抽籤紀錄</h3><ul id="reveal-lotteries"></ul>
+    <h3>散戶結果（名次含抽籤運氣）</h3><div class="table-wrap"><table><thead><tr><th>名次</th><th>暱稱</th><th>總資產</th><th>報酬</th><th>持股</th><th>抽籤 中／未中</th></tr></thead><tbody id="reveal-board"></tbody></table></div>
+    <h3 id="chart-title">真實日 K</h3><div id="price-chart" class="chart"></div><div id="chart-events" class="chart-events"></div><p id="chart-caption" class="hint"></p>
+  </section>
+  <section class="panel"><h2>現場備援</h2><p>投影頁：<a href="projection.html" target="_blank" rel="noopener">另開投影</a>。關閉分頁後，請用原私人連結重開本頁。</p><button id="reset" class="quiet">重新開局（清除本場全部資料）</button></section>
+</main></body></html>

@@ -1,0 +1,43 @@
+{
+  "versions": {
+    "v33": {
+      "scripts/imap/e2e/run.mjs": "606464ee481c67baa3a4cc42ff840368e793b2d2627bfcf8b63457c6dcc94120",
+      "scripts/imap/e2e/checks.mjs": "e02015389590057d4cdb1f6921c2a4c2cdda270a0671667db9ab13374fa1a9d8",
+      "scripts/imap/e2e/workers.mjs": "9ee693fcf600e9828383f69c0a81cde2c67aa7550ccad3138745f336f86cc00b",
+      "scripts/imap/e2e/fixtures.mjs": "10ac5e5ecf0ac0c1e63faf05629f506b0e60a7b505363818f40985b60fa7a1c5",
+      "scripts/imap/e2e/capture.mjs": "a91cab76230e81c03f42d9a6a91020f7f01ae4967feac0c20feef658f372de63",
+      "scripts/imap/e2e/observation.mjs": "0b2ed9852b7f0c382c1e814157c1208451db3ca7617e29edd9b088cb7e745000",
+      "package-lock.json": "f19d0701d1a09ddd46813aa7d106999e8377759c98a52eb32dd7fdf020142af1"
+    },
+    "v34": {
+      "scripts/imap/e2e/run.mjs": "606464ee481c67baa3a4cc42ff840368e793b2d2627bfcf8b63457c6dcc94120",
+      "scripts/imap/e2e/checks.mjs": "e02015389590057d4cdb1f6921c2a4c2cdda270a0671667db9ab13374fa1a9d8",
+      "scripts/imap/e2e/workers.mjs": "9ee693fcf600e9828383f69c0a81cde2c67aa7550ccad3138745f336f86cc00b",
+      "scripts/imap/e2e/fixtures.mjs": "10ac5e5ecf0ac0c1e63faf05629f506b0e60a7b505363818f40985b60fa7a1c5",
+      "scripts/imap/e2e/capture.mjs": "a91cab76230e81c03f42d9a6a91020f7f01ae4967feac0c20feef658f372de63",
+      "scripts/imap/e2e/observation.mjs": "0b2ed9852b7f0c382c1e814157c1208451db3ca7617e29edd9b088cb7e745000",
+      "package-lock.json": "f19d0701d1a09ddd46813aa7d106999e8377759c98a52eb32dd7fdf020142af1"
+    }
+  },
+  "cgroup": {
+    "/proc/self/cgroup": "0::/user.slice/user-1001.slice/session-66.scope",
+    "/sys/fs/cgroup/cgroup.controllers": "cpuset cpu io memory hugetlb pids rdma misc dmem",
+    "/sys/fs/cgroup/user.slice/user-1001.slice/cgroup.subtree_control": "cpu memory pids",
+    "/sys/fs/cgroup/user.slice/user-1001.slice/user@1001.service/cgroup.controllers": "cpu memory pids",
+    "/sys/fs/cgroup/user.slice/user-1001.slice/user@1001.service/cgroup.subtree_control": "cpu memory pids"
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ]
+}

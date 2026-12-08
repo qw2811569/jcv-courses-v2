@@ -1,0 +1,122 @@
+
+> portfolio-dashboard@1.0.0 theme:check
+> node scripts/sync-theme-from-canonical.mjs --check
+
+theme artifacts are in sync
+
+> portfolio-dashboard@1.0.0 check:locale
+> node scripts/check-user-facing-locale.mjs
+
+user-facing locale lint passed (0 finding(s), 0 known baseline)
+
+> portfolio-dashboard@1.0.0 check:tscheck-new
+> node scripts/check-new-file-has-tscheck.mjs
+
+[check-new-file-has-tscheck] OK · 0 new file(s) all have @ts-check
+→ lint-staged could not find any staged files.
+
+> portfolio-dashboard@1.0.0 theme:check
+> node scripts/sync-theme-from-canonical.mjs --check
+
+theme artifacts are in sync
+
+> portfolio-dashboard@1.0.0 check:facade-alias
+> node scripts/check-facade-alias.mjs --staged
+
+[check-facade-alias] OK: no matching source changes to inspect.
+[research/industry-map-p0 f5dc6ae0] research: freeze industry-map legacy 929 judgment inputs [skip ci]
+ Date: Thu Oct 8 16:14:47 2026 +0800
+ 94 files changed, 141294 insertions(+)
+ create mode 100644 docs/research/industry-map/README.md
+ create mode 100644 docs/research/industry-map/legacy-929/.gitattributes
+ create mode 100644 docs/research/industry-map/legacy-929/MANIFEST.json
+ create mode 100644 docs/research/industry-map/legacy-929/pipeline/direction-score-inputs.json
+ create mode 100644 docs/research/industry-map/legacy-929/pipeline/factor-status-data.json
+ create mode 100644 docs/research/industry-map/legacy-929/pipeline/price-factor-overlay-20260929.json
+ create mode 100644 docs/research/industry-map/legacy-929/pipeline/score-rubric.json
+ create mode 100644 docs/research/industry-map/legacy-929/pipeline/turn-factor-overlay-20260927.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/cooling-common-window.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/iteq-common-window.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/optical-common-window.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/challengers-assumptions.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/challengers-models.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/conditional-candidate-basket-20260918.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r101-coverage-refresh/approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r101-coverage-refresh/claude-review.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r101-coverage-refresh/copy.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r101-coverage-refresh/root-review.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r102-3491-acquisition/acquisition-facts.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r103-financial-pb/comparison.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r103-financial-pb/observer-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r105-nanya-forward-window/external-earnings.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r105-nanya-forward-window/observer-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r107-umt-target-comparison/comparison.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r107-umt-target-comparison/observer-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r108-ase-price-sensitivity/comparison.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r108-ase-price-sensitivity/observer-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/method-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/proposal.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/root-method-decision.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r115-visco-policy-audit/claude-review.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r115-visco-policy-audit/seasonality-sensitivity.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r115-visco-policy-audit/verified-inputs.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r116-low-orbit-policy/disclosure.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r116-low-orbit-policy/observer-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r118-candidate-basket/basket.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r118-candidate-basket/observer-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r73-visco-bridge.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r84-visco/comparison.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r89-nanya/factor-evidence-review.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r89-nanya/research.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r90-abf/research.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r90-observer/adoption.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r90-observer/observer-score-inputs.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r90-observer/source-adoption-review.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r90-q4-audit/group-a/research.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r90-q4-audit/group-b/research.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r90-q4-audit/group-c/research.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r91-q4-audit/coverage-refresh-evidence.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r91-q4-audit/evidence-policy.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r91-q4-audit/evidence-rows-draft.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r92-nanya-forward/STATUS.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r92-nanya-forward/coverage-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r92-nanya-forward/coverage-copy.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r92-nanya-forward/scenario-results.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r92-nanya-forward/scenario-review-round2.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r92-nanya-forward/valuation-reference/claude-review-correction.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r92-nanya-forward/valuation-reference/comparison.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r93-external-target-refresh/3491-context-supplement.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r93-external-target-refresh/comparison.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r93-external-target-refresh/coverage-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r93-external-target-refresh/coverage-copy-review.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r93-external-target-refresh/coverage-root-response.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/3491/inputs.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/inputs.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/coverage-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/map-review.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/root-response.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/verification.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r95-primary-outlook/3491-profit-bridge.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r95-primary-outlook/3491-profit-sensitivity.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r96-valuation-adoption/3491-change-ledger.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r96-valuation-adoption/adoption.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r96-valuation-adoption/conditional-crosscheck.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r96-valuation-adoption/fairness-audit.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r96-valuation-adoption/final-review.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r96-valuation-adoption/proposal.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r96-valuation-adoption/review.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r96-valuation-adoption/root-response.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/README.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/coverage-approval.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/final-signoff.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/model.json
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/research.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/root-review.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/story.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/tables.md
+ create mode 100644 docs/research/industry-map/legacy-929/q4-selection-20260917/proof-extension/research-coverage-status.json
+ create mode 100644 docs/research/industry-map/legacy-929/theme-cases.json

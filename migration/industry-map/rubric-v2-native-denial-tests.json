@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "command": "bash",
+      "exitCode": 126,
+      "result": {
+        "status": "DENIED",
+        "reasonCode": "IMAP_COMMAND_INVALID"
+      }
+    },
+    {
+      "command": "status;bash",
+      "exitCode": 126,
+      "result": {
+        "status": "DENIED",
+        "reasonCode": "IMAP_COMMAND_INVALID"
+      }
+    },
+    {
+      "command": "rebuild",
+      "exitCode": 126,
+      "result": {
+        "status": "DENIED",
+        "reasonCode": "IMAP_COMMAND_INVALID"
+      }
+    },
+    {
+      "test": "code-in-judgment",
+      "exitCode": 126,
+      "result": {
+        "status": "DENIED",
+        "reasonCode": "IMAP_DEPLOY_VALIDATION_FAILED"
+      }
+    }
+  ],
+  "publishedStateUnchanged": true
+}

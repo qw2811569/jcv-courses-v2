@@ -1,0 +1,7 @@
+[Unit]
+Description=Run P4 earnings batch 1 prep on 2026-10-19 09:00
+[Timer]
+OnCalendar=2026-10-19 09:00:00 Asia/Taipei
+Persistent=true
+[Install]
+WantedBy=timers.target

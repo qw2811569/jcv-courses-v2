@@ -1,0 +1,79 @@
+{
+  "round": "course-artifact-sync-20260919-r57",
+  "checks": [
+    {
+      "name": "source matches the frozen declaration",
+      "expected": {
+        "bytes": 2302192,
+        "sha256": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d"
+      },
+      "actual": {
+        "bytes": 2302192,
+        "sha256": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d"
+      },
+      "pass": true
+    },
+    {
+      "name": "all four lanes returned identical raw bytes",
+      "expected": "1 distinct sha256",
+      "actual": "1 distinct",
+      "pass": true
+    },
+    {
+      "name": "each lane's raw contains the source bytes verbatim exactly once",
+      "expected": "1 occurrence on 4/4",
+      "actual": {
+        "long_path_index": 1,
+        "short_path_index": 1,
+        "long_nopath": 1,
+        "short_nopath": 1
+      },
+      "pass": true
+    },
+    {
+      "name": "unwrapped bytes equal the source byte for byte",
+      "expected": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d",
+      "actual": [
+        "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d"
+      ],
+      "pass": true
+    },
+    {
+      "name": "wrapper is the same on every lane",
+      "expected": "one prefix and one suffix value",
+      "actual": "prefix [355] suffix [15]",
+      "pass": true
+    },
+    {
+      "name": "same artifact id, no new artifact",
+      "expected": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "actual": "identical on all four lanes",
+      "pass": true
+    },
+    {
+      "name": "still private, sharing unchanged",
+      "expected": "private",
+      "actual": "private on every lane header",
+      "pass": true
+    },
+    {
+      "name": "two no-path lanes really re-downloaded",
+      "expected": "mtime(short) > mtime(long) after deleting the shared cache",
+      "actual": "1789827384 > 1789827372 (+12s)",
+      "pass": true
+    },
+    {
+      "name": "previous version was still V63 immediately before publishing",
+      "expected": "1789825947-096d",
+      "actual": "1789825947-096d",
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "not_verified": [
+    "no cross-account viewer",
+    "no iPhone Safari real device",
+    "no projector",
+    "no HTTP layer this round"
+  ]
+}

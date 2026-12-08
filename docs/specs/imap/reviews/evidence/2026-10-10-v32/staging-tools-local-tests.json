@@ -1,0 +1,27 @@
+{
+  "schema": "imap.staging-tools-local-test/v1",
+  "command": "python3 scripts/imap/test-staging-v32-tools.py -v",
+  "clock": "2026-10-09(Fri) 20:30:53 UTC",
+  "execution": "LOCAL_TEMPORARY_FILES_NO_VM_NO_NETWORK",
+  "tests": 11,
+  "fail": 0,
+  "sourceFiles": [
+    {
+      "path": "scripts/imap/staging-v32-tools.py",
+      "sha256": "347bd956674f01b18fd71cd000504e6595af5fd0ea0d36f069a7cf62fe0c0a7a"
+    },
+    {
+      "path": "scripts/imap/staging-fixture-admin.py",
+      "sha256": "811c459f2362f8a157f1a1577b353cad7c39d8560e283daf6aafc5a1a829ce93"
+    },
+    {
+      "path": "scripts/imap/test-staging-v32-tools.py",
+      "sha256": "91bba9dbccbeec5d2d2d5743d3547d49663b3dc0b4a9afa8ebf2d355415a2ab9"
+    },
+    {
+      "path": "scripts/imap/STAGING.md",
+      "sha256": "c2a99ad664cd28e1c1305afc22bef97df908a8294e2eb91a6bd70d778ab8e7c7"
+    }
+  ],
+  "logSha256": "0181328090b699bce234bac5bbbf927b7b5c4835f0d12c8ac4f1a845173c2064"
+}

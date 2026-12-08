@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-30(Fri) 00:19:50 +0800",
+  "checks": [
+    {
+      "phase": "early",
+      "scheduledAt": "2026-10-30(Fri) 15:25:00 +0800",
+      "unit": "imap-r031-c1-early-20261030.timer",
+      "readback": "Unit=imap-r031-c1-early-20261030.service\nNextElapseUSecRealtime=Fri 2026-10-30 15:25:00 CST\nId=imap-r031-c1-early-20261030.timer\nActiveState=active\n",
+      "briefSha256": "78f09cbf9265794b5f065fdeeeccbeab0abcafd3bad5de83bc888d795da997a6",
+      "scope": "readonly; no full/rebuild/rollback/Telegram or staging"
+    },
+    {
+      "phase": "full",
+      "scheduledAt": "2026-10-30(Fri) 18:50:00 +0800",
+      "unit": "imap-r031-c1-full-20261030.timer",
+      "readback": "Unit=imap-r031-c1-full-20261030.service\nNextElapseUSecRealtime=Fri 2026-10-30 18:50:00 CST\nId=imap-r031-c1-full-20261030.timer\nActiveState=active\n",
+      "briefSha256": "85e06df8b2f115985b50190576afa95a2dc0e5b9d3f191009da20442eaf764e9",
+      "scope": "readonly; no full/rebuild/rollback/Telegram or staging"
+    }
+  ],
+  "authorizedBy": "IMAP-R031-C1",
+  "pipelineStaticAcceptedBeforeScheduling": true
+}

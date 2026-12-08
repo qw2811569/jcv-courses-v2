@@ -1,0 +1,75 @@
+{
+  "task": "R74 image lane B",
+  "mode": "built-in image_gen",
+  "reference_images": [
+    "assets/industry-ink/network.png",
+    "assets/industry-ink/server.png",
+    "assets/industry-ink/human-ai.png"
+  ],
+  "items": [
+    {
+      "asset": "network-r74.png",
+      "label": "network",
+      "source_prompt": "minimal fine steel-pen network infographic; switch, optical module, fiber with Traditional Chinese labels and uses; pale beige; sparse linework; no dense engraving/gradient/3D",
+      "label_review": "PASS：交換器／連接多台伺服器、光模組／電訊號轉光、光纖／傳資料均可讀；紅色箭頭分別指向交換器、光模組端口與光纖。",
+      "path": "docs/self-media/lecture/新手投資講座/assets/industry-ink/network-r74.png",
+      "sha256": "44a8ada439fc17a08e87314e8ebdca2a8c0bce4f5f453010fc3ded3f34610fda"
+    },
+    {
+      "asset": "server-r74.png",
+      "label": "server",
+      "source_prompt": "minimal fine steel-pen server rack infographic; compute tray, power, cooling with Traditional Chinese labels; full rack; pale beige; sparse linework; no worker/dense engraving/gradient/3D",
+      "label_review": "PASS：運算托盤、電源、冷卻均可讀；三條紅線落在抽出托盤、電源模組與風扇，整機清楚。",
+      "path": "docs/self-media/lecture/新手投資講座/assets/industry-ink/server-r74.png",
+      "sha256": "dd6fc8b62065036bff382973a95315e5514a999a296a644484daafa37459f6c9"
+    },
+    {
+      "asset": "human-ai-r74.png",
+      "label": "human-ai",
+      "source_prompt": "minimal fine steel-pen left-to-right story: translate/organize documents, AI computing room, warehouse recognition; Traditional Chinese labels; real arrows, no floating cloud; pale beige; sparse linework; no dense engraving/gradient/3D",
+      "label_review": "PASS：翻譯／整理文件→AI運算機房→倉儲辨識三段可讀，箭頭連接實際場景，未出現浮空神奇雲。",
+      "path": "docs/self-media/lecture/新手投資講座/assets/industry-ink/human-ai-r74.png",
+      "sha256": "0f2839f110a2574058ae4f5d19badcbe369b8e908cc837f79b4a177aa01e3695"
+    },
+    {
+      "asset": "human-ai-r74-v2.png",
+      "label": "human-ai-v2",
+      "source_prompt": "sparse fine steel-pen diagram with two independent applications connected bidirectionally to a central small AI cabinet; left translation/document organization, right warehouse recognition; no sequential flow, anime, dense server room, thick arrows or cloud",
+      "label_review": "PASS：中央最多三抽屜小型機櫃；左側翻譯／整理文件、右側倉儲辨識為兩個獨立應用；兩側均以細磚紅雙向虛線連中央，無單一路徑誤讀；人物為簡單側面輪廓，無動漫眼睛、書架或機房背景。",
+      "path": "docs/self-media/lecture/新手投資講座/assets/industry-ink/human-ai-r74-v2.png",
+      "sha256": "f8e20ae0024127c7187f70695436d5ecd785fbf098d4e5321d25f174ad70989d"
+    },
+    {
+      "asset": "network-r74-v2.png",
+      "label": "network-v2",
+      "source_prompt": "sparse 800G optical switch with rectangular OSFP optical module cages, two simple three-drawer cabinets, black fibers visibly plugged into front optical ports; labels 交換器：連接伺服器／光模組：電訊號轉光／光纖：傳資料; no RJ45/copper ports/dense holes",
+      "label_review": "PASS：交換器為 800G 光交換器與矩形光模組籠，無 RJ45；黑色光纖確實接前端光口；三個紅色圓點引線與名稱用途可讀。",
+      "path": "docs/self-media/lecture/新手投資講座/assets/industry-ink/network-r74-v2.png",
+      "sha256": "071179a81f2c54b5c3c81f1cb0edb8223c9386f146d6f57722ecaed6d2729d46"
+    },
+    {
+      "asset": "server-r74-v2.png",
+      "label": "server-v2",
+      "source_prompt": "sparse server diagram with three plain compute drawers, separate power box, paired liquid-cooling pipes and radiator; labels 伺服器：執行運算／電源：供應電力／冷卻：帶走熱; no dense holes/dot matrices/fans/gradients",
+      "label_review": "PASS：三層運算抽屜、獨立電源盒與成對液冷管路清楚；三個標籤均含名稱與用途，無密孔、點陣或風扇雕刻。",
+      "path": "docs/self-media/lecture/新手投資講座/assets/industry-ink/server-r74-v2.png",
+      "sha256": "aba2d311d432d3421d0ac888b40e5009371ceca152e4cfaf730b88f83950cb61"
+    },
+    {
+      "asset": "network-r74-v3.png",
+      "label": "network-v3",
+      "source_prompt": "edit network-r74-v2: replace tall cabinets with open rack frames while preserving optical switch, labels and fiber routing",
+      "label_review": "PASS：左右改為細立柱開放式機架、橫向扁平設備與少量接口燈；中央 800G 光交換器、標籤、紅線與黑色光纖保留。",
+      "path": "docs/self-media/lecture/新手投資講座/assets/industry-ink/network-r74-v3.png",
+      "sha256": "0dc556e771d7112cfa063a67341a0f0095ace655e0a0e15c45b24e1c730c9ae2"
+    },
+    {
+      "asset": "human-ai-r74-v3.png",
+      "label": "human-ai-v3",
+      "source_prompt": "edit human-ai-r74-v2: replace central document-cabinet shape with a compact open rack while preserving two independent applications, labels and bidirectional dashed connectors",
+      "label_review": "PASS：中央改為開放式少量設備機架；左右兩個獨立應用、標籤與雙向虛線保留，沒有直立文件櫃把手或密集孔洞。",
+      "path": "docs/self-media/lecture/新手投資講座/assets/industry-ink/human-ai-r74-v3.png",
+      "sha256": "cd3e6f70ada04cb891dbbdcc2e5f39f82f9611ca0588df090f87f9bbd738b163"
+    }
+  ]
+}

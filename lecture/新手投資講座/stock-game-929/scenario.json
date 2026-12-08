@@ -1,0 +1,150 @@
+{
+  "schema": "stock-game-scenario/1",
+  "id": "wanhai-2615-2020-2021",
+  "ticker": "2615",
+  "name": "萬海",
+  "currency": "TWD",
+  "timezone": "Asia/Taipei",
+  "startingCash": 1000000,
+  "pricePolicy": "每輪消息日收盤後決策；下一個交易日以證交所開盤價成交，該日收盤價標記持倉。價格為未調整歷史價，所有交易日早於 2021-09-07 除權息日。",
+  "rounds": [
+    {
+      "id": "r1",
+      "information": {
+        "publishedAt": "2020-09-25T09:00:59+08:00",
+        "playHeadline": "新航線開跑，艙位需求升溫",
+        "playBody": "一家原本以區域航線為主的航商，開始經營遠洋新航線。需求與運價都在升溫；新服務能否帶來獲利，還要看後續財報。",
+        "headline": "萬海重返美西線，需求與運價都在升溫",
+        "body": "萬海今年 6、7 月恢復投入美西航線；上半年北美線約占營收 5.2%。這是一項新航線服務，但此時尚無法從財報證明新航線帶來多少獲利。",
+        "sourceUrl": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e6321771-30fa-4904-a3f7-5cc36a84d23b",
+        "sourceType": "當時第一手採訪",
+        "factors": ["轉", "漲"],
+        "verification": "新航線已開，獲利仍待財報驗證。"
+      },
+      "knownReference": { "date": "2020-09-25", "close": 20.45 },
+      "execution": { "date": "2020-09-28", "open": 20.6 },
+      "mark": { "date": "2020-09-28", "close": 21.65 },
+      "reveal": {
+        "playText": "新航線已開，但獲利尚未單列；這裡的「轉」仍待驗。",
+        "text": "新航線開始承接需求，但 2020 年 9 月仍無航線別獲利可核。此輪的轉只算待驗。",
+        "sourceUrl": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e6321771-30fa-4904-a3f7-5cc36a84d23b"
+      }
+    },
+    {
+      "id": "r2",
+      "information": {
+        "publishedAt": "2020-12-29T17:55:00+08:00",
+        "playHeadline": "運能吃緊，運價走高",
+        "playBody": "貨運需求強，業界仍缺人、缺船、缺櫃；運價指數續升，但航運股當天也大幅震盪。",
+        "headline": "缺船、缺櫃，運價再創高；航運股也爆出大量",
+        "body": "貨運需求旺，缺人、缺船、缺櫃仍未解決；當週上海出口集裝箱運價指數上升。但萬海當天盤中劇烈震盪，成交量放大。",
+        "sourceUrl": "https://www.cna.com.tw/news/afe/202012290291.aspx",
+        "sourceType": "當時市場採訪與上海航交所報價轉述",
+        "factors": ["缺", "漲"],
+        "verification": "這是產業層證據，不能把全數運價漲幅視為萬海單位售價漲幅。"
+      },
+      "knownReference": { "date": "2020-12-29", "close": 49.35 },
+      "execution": { "date": "2020-12-30", "open": 50.4 },
+      "mark": { "date": "2020-12-30", "close": 50.1 },
+      "reveal": {
+        "playText": "缺船缺櫃與運價走高有當時證據；股價仍可能先反映好消息。",
+        "text": "供給緊與運價漲有當時證據；市場也可能先把好消息反映在股價。",
+        "sourceUrl": "https://www.cna.com.tw/news/afe/202012290291.aspx"
+      }
+    },
+    {
+      "id": "r3",
+      "information": {
+        "publishedAt": "2021-01-25T14:50:37+08:00",
+        "playHeadline": "航商公告造櫃，購船合約也浮上檯面",
+        "playBody": "公司公告購買新貨櫃，並為子公司的購船合約提供保證。新設備需要交付時間，不能立刻變成可用運能。",
+        "headline": "萬海公告造櫃，子公司也簽下購船合約",
+        "body": "萬海當日公告購買 5 萬 TEU 新貨櫃；另公告為子公司購船合約提供保證。新設備仍需交付，買下不等於明天就增加運能。",
+        "sourceUrl": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=%7Ba777205a-bdd0-4456-a97b-5c41276109fe%7D",
+        "sourceType": "當日公開資訊觀測站重大訊息轉載；17:03 為購船保證公告時間",
+        "factors": ["缺"],
+        "verification": "同日兩份重訊可核對；12 艘規模於隔日報導確認，1/27 簽約不是首次公告。"
+      },
+      "knownReference": { "date": "2021-01-25", "close": 45.65 },
+      "execution": { "date": "2021-01-26", "open": 46.0 },
+      "mark": { "date": "2021-01-26", "close": 45.6 },
+      "reveal": {
+        "playText": "買船造櫃是應對短缺；交付與獲利都需要時間。",
+        "text": "1/25 已公告造櫃與購船合約；1/26 晨報確認為 12 艘新船。1/27 正式簽約是後續進度，不是消息首曝。交付時間與獲利時間要分開看。",
+        "sourceUrl": "https://ec.ltn.com.tw/article/paper/1428038"
+      }
+    },
+    {
+      "id": "r4",
+      "information": {
+        "publishedAt": "2021-03-22T18:56:00+08:00",
+        "playHeadline": "全年獲利創上市以來新高",
+        "playBody": "公司公布全年與第四季財報，受運價走高帶動，獲利創高；新航線也在增加班次，但財報未分列它的貢獻。",
+        "headline": "萬海公布 2020 年財報：全年 EPS 5.10 元",
+        "body": "萬海 2020 年歸屬母公司淨利約 113.17 億元，第四季 EPS 約 3.50 元；公司也已擴增美國線航班。財報證明獲利，但並未拆出新航線單獨貢獻。",
+        "sourceUrl": "https://www.cna.com.tw/news/afe/202103220261.aspx",
+        "sourceType": "當日董事會財報及航線第一手報導",
+        "factors": ["財", "轉"],
+        "verification": "財報顯示整體獲利，未分列新航線獲利。"
+      },
+      "knownReference": { "date": "2021-03-22", "close": 54.5 },
+      "execution": { "date": "2021-03-23", "open": 54.9 },
+      "mark": { "date": "2021-03-23", "close": 51.7 },
+      "reveal": {
+        "playText": "整體獲利已進財報；新航線的單獨貢獻仍未拆出。",
+        "text": "財報很強，下一交易日收盤仍低於開盤。消息品質與單日股價方向是兩件事。",
+        "sourceUrl": "https://www.cna.com.tw/news/afe/202103220261.aspx"
+      }
+    },
+    {
+      "id": "r5",
+      "information": {
+        "publishedAt": "2021-05-11T19:32:00+08:00",
+        "playHeadline": "最新季報續強，擴船計畫加碼",
+        "playBody": "單季每股盈餘已高於前一年全年，公司同時規劃購船造櫃。財報好是已知事實，交易價格仍需評估。",
+        "headline": "萬海第一季 EPS 6.62 元，單季超過去年全年",
+        "body": "萬海公布 2021 年第一季稅後淨利約 146.92 億元、EPS 6.62 元，同時公告購船造櫃計畫。市場已經走了一大段，仍要衡量買價。",
+        "sourceUrl": "https://www.cna.com.tw/news/afe/202105110333.aspx",
+        "sourceType": "當日公司公告第一手報導",
+        "factors": ["財", "缺"],
+        "verification": "EPS 為公司整體數字；擴產是計畫，不是當季新增產能。"
+      },
+      "knownReference": { "date": "2021-05-11", "close": 98.7 },
+      "execution": { "date": "2021-05-12", "open": 93.8 },
+      "mark": { "date": "2021-05-12", "close": 88.9 },
+      "reveal": {
+        "playText": "財報是真的，但下一交易日股價仍跌；不能只怪財報。",
+        "text": "真財報公布後，下一交易日萬海從開盤 93.80 元跌至收盤 88.90 元；大盤當日亦大跌，不能把跌幅歸因於財報。",
+        "sourceUrl": "https://www.cna.com.tw/news/afe/202105110333.aspx"
+      }
+    },
+    {
+      "id": "r6",
+      "information": {
+        "publishedAt": "2021-07-20T10:51:00+08:00",
+        "playHeadline": "市場傳出政策限價",
+        "playBody": "一則待查訊息稱『行政命令已為海運基本運價訂上限』；公司同日說仍缺船缺櫃，新遠洋航線營收也在成長。你會採信嗎？",
+        "headline": "傳聞：美國行政命令已設定海運基本運價上限？",
+        "body": "市場流傳歐美要打壓海運運價。課堂把這個說法改寫成『美國行政命令已設定基本運價上限』，請判斷這句話是否有官方原文支持。萬海同日說明缺船缺櫃，美洲線已占上半年營收近四成。",
+        "sourceUrl": "https://ec.ltn.com.tw/article/breakingnews/3609284",
+        "sourceType": "當時市場傳聞與股東會第一手採訪；問句為明示的教學改寫",
+        "factors": ["轉", "缺"],
+        "verification": "美洲線營收占比近四成；公司稱新航線對獲利有正面結果。傳聞題是教學改寫，需查官方原文。"
+      },
+      "knownReference": { "date": "2021-07-20", "close": 260.5 },
+      "execution": { "date": "2021-07-21", "open": 270.5 },
+      "mark": { "date": "2021-07-21", "close": 238.5 },
+      "reveal": {
+        "playText": "答案：假。行政命令要求查不合理費用與反競爭行為，沒有替海運基本運價設上限。",
+        "text": "答案：假。美國行政命令要求檢視不合理的滯期費、延滯費及反競爭行為，沒有設定海運基本運價上限。這句話是根據當時市場傳言改寫的課堂題目，不是當年新聞原句。政策監管本身是真事，也不能把當日股價變動歸因於這則傳聞。",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2021-07-14/pdf/FR-2021-07-14.pdf",
+        "rumorVerdict": "fake"
+      }
+    }
+  ],
+  "finalMark": {
+    "date": "2021-07-30",
+    "close": 223.5,
+    "sourceUrl": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20210701&stockNo=2615"
+  }
+}

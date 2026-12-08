@@ -1,0 +1,182 @@
+{
+  "schema": "imap.v34-r025-production-safe-point/v1",
+  "status": "HOLD_UNDEPLOYED_DATA_GATE_PROGRAM_AUTO_RESTORED",
+  "at": "2026-10-22(Thu) 01:30:09 +0800",
+  "scope": "R025 continuation4 authorized full rebuild; no product edits",
+  "candidateSha256": "0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+  "candidateManifestSha256": "70536ed9e04d4747b80e8dbd8f4a60be13970924766f53d6d40eeae58ad6cec6",
+  "backupRoot": "/opt/jcv-imap/backups/v34-r025-20261022T012424",
+  "deployWindow": {
+    "startedAt": "2026-10-22T01:25:06.575298+08:00",
+    "startedAtLabel": "2026-10-22(Thu) 01:25:06 +0800",
+    "candidateSha256": "0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+    "blackoutCheck": "PASS",
+    "finishedAt": "2026-10-22T01:25:29.657186+08:00",
+    "finishedAtLabel": "2026-10-22(Thu) 01:25:29 +0800",
+    "exitCode": 126
+  },
+  "deployResponse": {
+    "status": "DENIED",
+    "reasonCode": "IMAP_DEPLOY_VALIDATION_FAILED"
+  },
+  "attemptId": "d34f8712-5a91-428c-bc1a-0f2421cb77a4",
+  "attempts": {
+    "start": {
+      "document": {
+        "attemptId": "d34f8712-5a91-428c-bc1a-0f2421cb77a4",
+        "evaluationDate": null,
+        "historicalReplay": false,
+        "runDate": "2026-10-22",
+        "scheduled": true,
+        "schema": "imap.attempt/v1",
+        "startedAt": "2026-10-21T17:25:09.766Z",
+        "state": "started"
+      },
+      "sha256": "7c29de0180627ad3a34b40c85024d8e827f73c8e454b93fe9ed05c067538b667",
+      "mtime": "2026-10-22(Thu) 01:25:09 +0800"
+    },
+    "finish": {
+      "document": {
+        "attemptId": "d34f8712-5a91-428c-bc1a-0f2421cb77a4",
+        "finishedAt": "2026-10-21T17:25:29.497Z",
+        "report": {
+          "attemptId": "d34f8712-5a91-428c-bc1a-0f2421cb77a4",
+          "cacheComplete": false,
+          "date": "2026-10-21",
+          "dateLabel": "2026-10-21(Wed)",
+          "endpoints": null,
+          "finmind": {
+            "actualCalls": 17,
+            "cacheHits": 0,
+            "quota": {
+              "checkedAt": "2026-10-21T17:25:09.786Z",
+              "limit": 6000,
+              "remaining": 5895,
+              "reserve": 100,
+              "used": 105
+            }
+          },
+          "finmindCalls": 17,
+          "historicalReplay": false,
+          "reasonCode": "G-DATA-03",
+          "runDate": "2026-10-22",
+          "runDateLabel": "2026-10-22(Thu)",
+          "scope": "full",
+          "status": "STOP"
+        },
+        "schema": "imap.attempt/v1",
+        "startedAt": "2026-10-21T17:25:09.766Z",
+        "state": "finished"
+      },
+      "sha256": "950ab4d0456ea02b5bdd0319035008d11b807ccd59be53593783c7a10966beab",
+      "mtime": "2026-10-22(Thu) 01:25:29 +0800"
+    }
+  },
+  "failure": {
+    "reasonCode": "G-DATA-03",
+    "offlineMessage": "G-DATA-03: market transfer requires explicit migration",
+    "marketTransferCodes": [
+      "8908"
+    ],
+    "ingestSourceIdenticalToV33": true,
+    "newFinmindCalls": 17,
+    "budgetCounter": {
+      "calls": 17,
+      "date": "2026-10-22",
+      "dateLabel": "2026-10-22(Thu)",
+      "limit": 20
+    },
+    "accountPreflightCalls": 1,
+    "manualDataEndpointCalls": 0,
+    "diagnosisNetworkCalls": 0
+  },
+  "safePointChecks": {
+    "programB33": true,
+    "programManifestExact": true,
+    "candidateManifestExact": true,
+    "sitePreserved": true,
+    "payloadBytesExact": true,
+    "approvedOriginalBytes": true,
+    "dropinRestored": true,
+    "effective20min": true,
+    "selectorPreserved": true,
+    "protectedExact": true,
+    "routes": true,
+    "unauthBytes": true,
+    "p2Health": true,
+    "p2Unit": true,
+    "p2Listener": true,
+    "timersActiveEnabled": true,
+    "flocksPreserved": true,
+    "noLegacyLock": true
+  },
+  "readerAndAttemptChecks": {
+    "readerRelease": true,
+    "readerLatestRelease": true,
+    "readerPacketBytes": true,
+    "readerPacketSHA": true,
+    "readerScope": true,
+    "attemptWindow": true,
+    "attemptFinishMatchesLatest": true
+  },
+  "finalProgramSha256": "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+  "effectiveTimeout": "20min (30min verified during attempt, then restored)",
+  "release": {
+    "releaseId": "20261020-1510-342031b8",
+    "scope": "critical-early",
+    "marketTradeDate": "2026-10-20(Tue)",
+    "fullMarketTradeDate": "2026-10-15(Thu)",
+    "packetBytes": 90565,
+    "packetSha256": "66fb08cb3e8933c14a0bad1e4389fa91f51e9fd4a0a4e9e7b48cbc0118f72f27"
+  },
+  "locks": [
+    {
+      "name": "finmind-budget.flock",
+      "type": "file"
+    },
+    {
+      "name": "publish.flock",
+      "type": "file"
+    },
+    {
+      "name": "run.lock",
+      "type": "file"
+    }
+  ],
+  "stateStatus": {
+    "status": "stopped",
+    "reasonCode": "G-DATA-03",
+    "consecutiveFailures": 11,
+    "nextExpectedAt": "2026-10-22T19:30:00+08:00"
+  },
+  "statusBefore": {
+    "status": "stopped",
+    "reasonCode": "FINMIND_DAILY_LIMIT",
+    "consecutiveFailures": 10,
+    "nextExpectedAt": "2026-10-22T19:30:00+08:00"
+  },
+  "firstrunCheck": "NOT_SCHEDULED_DEPLOYMENT_SUCCESS_PRECONDITION_NOT_MET",
+  "releaseBackup": "https://github.com/qw2811569/jcv-courses/releases/tag/imap-artifacts-20261018",
+  "releaseBackupBoundary": "existing upload/download SHA proof retained; not reuploaded",
+  "watchdog": {
+    "result": "success",
+    "start": "2026-10-22(Thu) 01:35:00 +0800",
+    "finish": "2026-10-22(Thu) 01:35:01 +0800",
+    "exitCode": 0,
+    "invocationId": "5f99a04da86d48b49c9af8b6bbbc7054",
+    "naturalTimer": true,
+    "noBusy": true,
+    "program": "b33 after failed v34 restoration"
+  },
+  "telegramCalls": 0,
+  "productionCodeEdited": false,
+  "accessClosed": {
+    "at": "2026-10-22(Thu) 01:35:42 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "newSshRejected": true,
+    "probeExit": 255,
+    "dedicatedDeployReaderKeysPreserved": true,
+    "localBootstrapFilesDeleted": true
+  }
+}

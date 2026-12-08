@@ -1,0 +1,12 @@
+{
+  "source": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-o1-production/before.json",
+  "sourceSha256": "932420014fabc016ba094eadba67a41eb4c0d0d5bda183e45dc9e784525b5bb6",
+  "sourceScope": "Existing O1 readback, not current-turn production SSH",
+  "unitExtract": "# /etc/systemd/system/jcv-imap.service\n[Unit]\nDescription=JCV IMAP production publisher\nConditionHost=jcv-dev*\nAfter=network-online.target\nWants=network-online.target\n[Service]\nType=oneshot\nUser=jcv-imap\nGroup=jcv-imap\nWorkingDirectory=/opt/jcv-imap/current\nEnvironment=PATH=/opt/jcv-imap/runtime/bin:/usr/bin:/bin\nExecStart=/bin/bash /opt/jcv-imap/bin/run-production.sh live\nTimeoutStartSec=20min\nUMask=0027\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nReadWritePaths=/var/lib/jcv-imap /srv/jcv-imap/site\nRestrictSUIDSGID=true\nIPAddressDeny=169.254.169.254\nInaccessiblePaths=/etc/nginx\n\n",
+  "observedTimeoutStartSec": "20min",
+  "defaultLockWaitSeconds": 300,
+  "executionBudgetSeconds": 1200,
+  "minimumTimeoutSeconds": 1500,
+  "recommendedTimeoutSeconds": 1800,
+  "productionChanged": false
+}

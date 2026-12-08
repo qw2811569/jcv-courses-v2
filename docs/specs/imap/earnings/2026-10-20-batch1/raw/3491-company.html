@@ -1,0 +1,1010 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Universal Microwave Technology, Inc. 昇達科技股份有限公司</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0 user-scalable=no">
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta name="keywords" content=""><meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.umt-tw.com/"/>
+<meta property="og:title" content="昇達科技"/>
+<meta name="description" content="昇達科技成立於1999年，創辦人為總經理吳東義博士，在微波相關產業已有25年以上的經歷，主要產品為高頻微波通訊元件，市場應用可概略分為網路基礎建設的點對點系統、行動通訊基地台、寬頻無線傳輸以及衛星通訊等，是台灣唯一微波高頻元件設計製造公司，更是全球微波高頻元件之領導企業。"/>
+<meta property="og:description" content="昇達科技成立於1999年，創辦人為總經理吳東義博士，在微波相關產業已有25年以上的經歷，主要產品為高頻微波通訊元件，市場應用可概略分為網路基礎建設的點對點系統、行動通訊基地台、寬頻無線傳輸以及衛星通訊等，是台灣唯一微波高頻元件設計製造公司，更是全球微波高頻元件之領導企業。"/>
+<meta name="robots" content="all" />
+<link href="css/reset.css" rel="stylesheet" type="text/css"/>
+<link href="css/style.css?=2080" rel="stylesheet" type="text/css"/>
+<link href="css/rwd.css" rel="stylesheet" type="text/css"/>
+<link href="css/font.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="css/owl.carousel.min.css">
+<link rel="stylesheet" href="css/owl.theme.default.min.css">
+<link rel="stylesheet" href="css/animation.css">
+<!--[if IE 7]><link rel="stylesheet" href="css/fontello-ie7.css"><![endif]-->
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="js/jquery-1.9.1.min.js"><\/script>')</script>
+<script src="js/owl.carousel.js"></script>
+<script src="js/accordion.js"></script>
+<script src="js/jquery.easing.1.3.js"></script>
+<script src="js/owl.linked.js"></script>
+<script src="js/main.js"></script>
+<script>  
+  $(function(){
+  $('#pdi_img').owlCarousel({
+	  items:1,
+	  nav:false,
+	  autoplay:true,
+	  loop:true,
+	  margin:0,
+	  autoplayTimeout:5000,
+	  smartSpeed:1000, 
+	  autoplayHoverPause:true,
+  })
+  $('.control').find('li').each(function(i){
+	  $(this).hover(function(){
+		  $(this).addClass('point').siblings().removeClass('point');
+		  $('#pdi_img').trigger("to.owl.carousel",i);
+	  })
+  })
+  $('#pdi_img').on('changed.owl.carousel', function(event) {
+	  var currentItem = event.page.index;
+	  $('.control li').eq(currentItem).addClass('point').siblings().removeClass('point');			
+  })
+    $('.control li').eq(0).addClass('point');
+})
+
+$(window).load(function(){	
+	var $ad_p = $('.ad_t').height()
+	    $ad_img = $('.ad_all').find('img').height()
+		$ad_link = $('.control').height()
+		$adall = $ad_img - $ad_p - $ad_link
+		$adallmin = $ad_img - $ad_p
+		
+		$v_pro = $('.pro_show').height()
+		$v_pronav = $('.pro_show .owl-prev').height()
+		$v_dots = $('.pro_show .owl-controls').outerHeight()
+		$v_allp = $v_pro - $v_pronav - $v_dots -55 		
+		
+		if($(window).width()<700){
+			
+			$('.ad_t').css({'top':$adallmin*0.5})
+			
+		}else if ($(window).width()>700){
+			
+			$('.ad_t').css({'top':$adall*0.5})
+						
+		}
+
+	$('.pro_show .owl-prev').css({'top':$v_allp*0.5})
+	$('.pro_show .owl-next').css({'top':$v_allp*0.5})
+	
+	
+	})
+	
+	
+	
+$(function(){
+if($('.pro_img>a').length>1){
+$('.pro_img').owlCarousel({
+items:4,
+ responsive:{
+        0:{
+            items:2
+        },
+        600:{
+            items:2
+        },
+        1000:{
+            items:4
+        }
+      },
+nav: true,
+navText:false,
+dots:true,
+loop:true,
+margin:0,
+autoplay:3000,
+smartSpeed:1000,
+autoplayHoverPause:true
+
+})
+}
+
+})
+
+</script>
+</head> 
+<!--[if lt IE 9]>
+<script>
+    alert("建議使用IE10以上版本，強烈建議使用google瀏覽器");
+</script>
+<![endif]-->
+<style type="text/css">
+.owl-item { -webkit-backface-visibility: hidden; -webkit-transform: translateZ(0) scale(1.0, 1.0); }
+.ad_img .owl-controls{ display:none;}
+.owl-item.active .ad_t{padding-top:0; opacity:1; }
+.owl-theme .owl-controls{ margin-top:55px;}
+.owl-theme .owl-dots .owl-dot span{ width:8px; height:8px; background:#BBBBBB; margin:-17px 7px;  }
+.owl-theme .owl-dots .owl-dot.active span, .owl-theme .owl-dots .owl-dot:hover span{ width:15px; height:15px; background:none; border:#BBBBBB solid 1px; margin:5px 7px; }
+.pro_show .owl-prev{ position:absolute; left:-84px;  }
+.pro_show .owl-next{ position:absolute; right:-84px; }
+.pro_show .owl-dots{ margin-bottom:50px;}
+.pro_show .owl-theme .owl-controls .owl-nav [class*=owl-].owl-prev{ background:none;  background:url(img/left.png) no-repeat; width:42px; height:82px;}
+.pro_show .owl-theme .owl-controls .owl-nav [class*=owl-].owl-next{ background:none;  background:url(img/right.png) no-repeat; width:42px; height:82px;}
+@media screen and (max-width: 467px) {
+.pro_show .owl-theme .owl-controls .owl-nav [class*=owl-].owl-prev,.pro_show .owl-theme .owl-controls .owl-nav [class*=owl-].owl-next{ background: none; width: 0; height: 0; overflow:hidden; }
+.owl-theme .owl-controls{ margin-top: 20px; }
+}
+</style>
+<body>
+<style type="text/css">
+    @import url(//fonts.googleapis.com/earlyaccess/notosanstc.css);
+    .black_font {
+        font-weight: normal;
+        font-family: 'Noto Sans TC', Microsoft JhengHei;
+    }
+    
+    .black_font2 {
+        font-weight: bolder;
+        font-family: 'Noto Sans TC', Microsoft JhengHei;
+    }
+
+</style>
+<header>
+     <div class="mini_bar clearfix">
+         <ul class="icon_ul clearfix">
+                <li><a href="https://www.umt-tw.com/tw">中文</a></li>
+                <li><a href="javascript:void(0)">│</a></li>
+                <li><a href="https://www.umt-tw.com/">English</a></li>
+                <!-- <li class="fb"><a href="https://www.facebook.com/%E6%98%87%E9%81%94%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-268691060312347/" target="_blank">f</a></li> -->
+            </ul>
+    </div>
+    <!-- mini_bar -->
+    <div class="mini_menubox">
+        <a href="" class="close_mini_menu">
+            <img src="img/del.png" alt="關閉選單">
+        </a>
+        <!--close_mini_menu-->
+        <div class="clearfix"></div>
+
+        <ul class="mini_menu_2">
+            <li class="clearfix"><a href="index.php">Home</a></li>
+
+
+             <li class="clearfix">
+                <a href="about.php">About UMT
+           <i class="icon-next"></i>
+           </a>
+                <ul>
+                    <li>
+    <a href="about.php?i=1">Company Profile</a>
+</li>
+<li>
+    <a href="about.php?i=2">Milestone</a>
+</li>
+<li><a href="contact.php">Contact Us</a></li>
+                </ul>
+            </li>
+
+
+
+            <li class="clearfix">
+                <a href="#">Design and Manufacturing
+           <i class="icon-next"></i>
+           </a>
+                <ul>
+                    <li>
+	<a href="development.php?i=2">
+		Research and Development	</a>
+</li>
+<li>
+	<a href="development.php?i=3">
+		Production Expertise	</a>
+</li>
+<li>
+	<a href="development.php?i=4">
+		Machinery Capability	</a>
+</li>
+<li>
+	<a href="development.php?i=5">
+		Quality Assurance	</a>
+</li>
+                </ul>
+            </li>
+
+
+            <li class="clearfix">
+                <a href="products_list.php">Products</a>
+            </li>
+
+            <li class="clearfix">
+                <a href="stakeholder.php">Stakeholder Engagement</a>
+            </li>
+
+            <li class="clearfix">
+                <a href="news.php">Press Center
+                    <i class="icon-next"></i>
+                </a>
+                <ul>
+                    <li class="active">
+	<a href="news.php?t=1">
+		Group Operations	</a>
+</li>
+<li class="active">
+	<a href="news.php?t=2">
+		Activities	</a>
+</li>
+<!--<li><a href="photo.php">活動相簿</a></li>-->
+                </ul>
+            </li>
+
+
+ 
+           
+
+           <!--  <li class="clearfix"><a href="contact.php">Contact</a></li>
+             <li class="clearfix"><a href="#" class="search_mini_bt">Search</a></li> -->
+            <!-- <li class="clearfix"> <a href="https://www.facebook.com/%E6%98%87%E9%81%94%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-268691060312347/" target="_blank">Facebook</a></li> -->
+            <!-- <li><a href="#">Language：</a></li>
+            <li class="clearfix"> <a href="https://www.umt-tw.com/">中文</a></li> -->
+        </ul>
+
+    </div>
+    <!--mini_menubox-->
+
+
+
+    <div class="top_box clearfix">
+        <div class="top1280 clearfix">
+
+            <div class="mini_menu_open clearfix">
+                <a href="#">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </a>
+            </div>
+
+            <a href="index.php" class="logo_box"><img src="img/logo.png" alt="昇達科技   Universal Microwave Technology"></a>
+
+            <div class="mini_ser clearfix">
+                <a href=""><i class="icon-search"></i></a>
+            </div>
+            <!--mini_ser-->
+
+            <ul class="icon_ul clearfix">
+                <li><a href="https://www.umt-tw.com/tw">中文</a></li>
+                <li><a href="javascript:void(0)">│</a></li>
+                <li><a href="https://www.umt-tw.com/">English</a></li>
+               <!--  <li class="fb"><a href="https://www.facebook.com/%E6%98%87%E9%81%94%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-268691060312347/" target="_blank">f</a></li> -->
+            </ul>
+
+            <ul class="menu_ul clearfix">
+
+                 <li><a href="about.php">About UMT</a>
+                    <ul class="clearfix">
+                        <li>
+                            <div class="menu01 clearfix">
+                                <div class="menu1280 clearfix">
+                                    <div class="left_m clearfix">
+                                        <h3>UMT</h3>
+                                        <div class="bule_boder clearfix"></div>
+                                        <div class="clearfix"></div>
+                                        <p>
+                                            UMT specializes in Microwave/mmWave Wireless Communication industry with more than 20 years of experience in the field and is equipped with R&D ability and capabilities. Our fast/precise design and stable mass production lead us to excellent quality and competitive prices which can satisfy customized requests.                                        </p>
+                                    </div>
+
+                                    <div class="right_m clearfix">
+                                        <div class="right_mm2">
+
+                                            
+                                                                                                <div>
+                                                <a href="about.php?i=1">
+                                                    <img src="/upload/About/F_201709281700MJhBQG64.JPG" alt="Company Profile" />
+                                                    <p>
+                                                        Company Profile                                                    </p>
+                                                </a>
+                                            </div>
+                                                                                                <div>
+                                                <a href="about.php?i=2">
+                                                    <img src="/upload/About/F_2017101311124qpHBb17.JPG" alt="Milestone" />
+                                                    <p>
+                                                        Milestone                                                    </p>
+                                                </a>
+                                            </div>
+                                                                                            <div>
+                                                <a href="contact.php">
+                                                    <img src="img/a18.jpg" alt="Contact Us" />
+                                                    <p>Contact Us</p>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <!--right_mm2-->
+                                    </div>
+                                    <!--right_m-->
+                                </div>
+                                <!--menu1400-->
+                            </div>
+                            <!--menu01-->
+                        </li>
+                    </ul>
+                </li>
+
+                <li><a href="development.php?i=2">D&M</a>
+                    <ul class="clearfix">
+                        <li>
+                            <div class="menu01 clearfix">
+                                <div class="menu1280 clearfix">
+                                    <div class="left_m clearfix">
+                                        <h3>Design and Manufacturing</h3>                                        
+                                        <div class="bule_boder clearfix"></div>
+                                        <div class="clearfix"></div>
+                                        <!--簡介可修改-->
+                                        <p>UMT is the global leading manufacturer of microwave passive components. We pursue the constant technological innovation; focus in the development and fabrication of 5G and mmWave technology; emphasize the stability and high yield of our products and services; thus we are the key in the communication industry.</p>
+                                    </div>
+
+                                    <div class="right_m clearfix">
+                                        <div class="right_mm2">
+
+                                            <!--一組-->
+                                            
+												                                                <div>
+												<a href="development.php?i=2">
+													<img src="/upload/Development/F_201712201150FfE6HS21.JPG" alt="Research and Development" />
+													<p>
+														Research and Development													</p>
+												</a>
+                                                </div>
+												                                                <div>
+												<a href="development.php?i=3">
+													<img src="/upload/Development/F_201709281150513ZYQ50.JPG" alt="Production Expertise" />
+													<p>
+														Production Expertise													</p>
+												</a>
+                                                </div>
+												                                                <div>
+												<a href="development.php?i=4">
+													<img src="/upload/Development/F_201710021116AFSSqb52.JPG" alt="Machinery Capability" />
+													<p>
+														Machinery Capability													</p>
+												</a>
+                                                </div>
+												                                                <div>
+												<a href="development.php?i=5">
+													<img src="/upload/Development/F_202209011410X36jwV95.JPG" alt="Quality Assurance" />
+													<p>
+														Quality Assurance													</p>
+												</a>
+                                                </div>
+												                                            
+                                            <!--一組結束-->
+
+
+                                        </div>
+                                        <!--right_mm2-->
+                                    </div>
+                                    <!--right_m-->
+                                </div>
+                                <!--menu1400-->
+                            </div>
+                            <!--menu01-->
+                        </li>
+                    </ul>
+                </li>
+
+                <li><a href="products_list.php">Products</a></li>
+
+
+                <li><a href="stakeholder.php">Stakeholder</a>
+                    <ul class="clearfix">
+                        <li>
+                            <div class="menu01 clearfix">
+                                <div class="menu1280 clearfix">
+                                    <div class="left_m clearfix">
+                                        <h3>Stakeholder <!-- Engagement --></h3>
+                                        <div class="bule_boder clearfix"></div>
+                                        <div class="clearfix"></div>
+										<p>
+											Through information disclosure and communication with stakeholders, UMT has established an effective connecting bridge between both parties enhancing the mutual understanding and recognition.										</p>
+                                    </div>
+
+                                    <div class="right_m clearfix">
+                                        <div class="right_mm2 clearfix">
+
+                                            <div>
+                                                <a href="finance.php"><img src="img/fin03.jpg" alt="Financials">
+                                                    <p>Financials</p>
+                                                </a>
+                                            </div>
+                                            <div>
+                                                <a href="shareholder.php"><img src="img/demo/a3.jpg" alt="Shareholder Services">
+                                                    <p>Shareholder Services</p>
+                                                </a>
+                                            </div>
+                                            <div>
+                                                <a href="governance.php"><img src="img/demo/a4.jpg" alt="Corporate Governance">
+                                                    <p>Corporate Governance
+                                                    </p>
+                                                </a>
+                                            </div>
+                                            <div>
+                                                <a href="csr.php"><img src="img/demo/p1.jpg" alt="Corporate Social Responsibility">
+                                                    <p>Corporate Social Responsibility
+                                                    </p>
+                                                </a>
+                                            </div>
+                                             <div>
+                                                <a href="stakeholder.php"><img src="img/demo/a5.jpg" alt="Stakeholder">
+                                                    <p>Stakeholder
+                                                    </p>
+                                                </a>
+                                            </div>
+                                            
+
+                                        </div>
+                                    </div>
+                                   
+                                </div>
+                                
+                            </div> 
+                            
+                        </li>
+
+                        
+                    </ul>
+                </li>
+
+                 <li><a href="news.php">Press Center</a>
+                     <ul class="clearfix">
+                        <li>
+                            <div class="menu01 clearfix">
+                                <div class="menu1280 clearfix">
+                                    <div class="left_m clearfix">
+                                        <h3>Press Center</h3>
+                                        <div class="bule_boder clearfix"></div>
+                                        <div class="clearfix"></div>
+                                        <p>
+											UMT disclose information related to corporate governance, sustainable development and corporate social responsibility, providing data query platform to facilitate the communication between the society and UMT.                                        </p>
+                                    </div>
+
+                                    <div class="right_m clearfix">
+                                        <div class="right_mm2">
+
+											
+												                                                <div>
+												<a href="news.php?t=1">
+													<img src="/upload/News/F_201709241643uFiBYo83.JPG" alt="Group Operations" />
+													<p>
+														Group Operations													</p>
+												</a>
+                                                </div>
+												                                                <div>
+												<a href="news.php?t=2">
+													<img src="/upload/News/F_201709241639Stfegq53.JPG" alt="Activities" />
+													<p>
+														Activities													</p>
+												</a>
+                                                </div>
+												 										
+
+
+
+                                         </div>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                            
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- <li><a href="recruit.php" title="Careers">Careers</a>
+                    <ul class="clearfix">
+                        <li>
+                            <div class="menu01 clearfix">
+                                <div class="menu1280 clearfix">
+                                    <div class="left_m clearfix">
+                                        <h3>Human Resources</h3>
+                                        <div class="bule_boder clearfix"></div>
+                                        <div class="clearfix"></div>
+                                        <p>
+											Create infinite future | Become leader in wireless world | Challenge with no boundaries | UMT in pursuit of better self with you                                        </p>
+                                    </div>
+
+                                    <div class="right_m clearfix">
+                                        <div class="right_mm2">
+                                            <div>
+                                                <a href="recruit.php"><img src="img/a11.jpg" alt="Careers">
+                                                    <p>Careers</p>
+                                                </a>
+                                            </div> -->
+                                           <!--  <div>
+                                                <a href="recruit.php#r5"><img src="img/a12.jpg" alt="Research and Development Substitute Services">
+                                                    <p>Research and Development Substitute Services</p>
+                                                </a>
+                                            </div>
+                                            <div>
+                                                <a href="recruit.php#r6"><img src="img/a13.jpg" alt="Research and Development Substitute Services">
+                                                    <p>Research and Development Substitute Services</p>
+                                                </a>
+                                            </div>
+                                            <div>
+                                                <a href="recruit.php#r7"><img src="img/a14.jpg" alt="Employee Training">
+                                                    <p>Employee Training</p>
+                                                </a>
+                                            </div> -->
+
+                                        <!-- </div>
+                                        
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                            
+                        </li>
+                    </ul>
+                </li> -->
+
+               
+
+
+
+
+            </ul>
+        </div>
+        <!--top1280 -->
+    </div>
+    <!--top_box -->
+</header>
+
+
+<style type="text/css">
+    @font-face {
+        font-family: 'fontello';
+        src: url('./font/fontello.eot?13854221');
+        src: url('./font/fontello.eot?13854221#iefix') format('embedded-opentype'), url('./font/fontello.woff?13854221') format('woff'), url('./font/fontello.ttf?13854221') format('truetype'), url('./font/fontello.svg?13854221#fontello') format('svg');
+        font-weight: normal;
+        font-style: normal;
+    }
+    
+    .demo-icon {
+        font-family: "fontello";
+        font-style: normal;
+        font-weight: normal;
+        speak: none;
+        display: inline-block;
+        text-decoration: inherit;
+        width: 1em;
+        margin-right: .2em;
+        text-align: center;
+        /* opacity: .8; */
+        /* For safety - reset parent styles, that can break glyph codes*/
+        font-variant: normal;
+        text-transform: none;
+        /* fix buttons height, for twitter bootstrap */
+        line-height: 1em;
+        /* Animation center compensation - margins should be symmetric */
+        /* remove if not needed */
+        margin-left: .2em;
+        /* You can be more comfortable with increased icons size */
+        /* font-size: 120%; */
+        /* Font smoothing. That was taken from TWBS */
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        /* Uncomment for 3D effect */
+        /* text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3); */
+    }
+    
+    .right_mm2.owl-theme .owl-controls {
+        position: absolute;
+        top: -40px;
+        right: -4px;
+        margin-top: 0;
+    }
+    
+    .right_mm2.owl-theme .owl-controls .owl-nav [class*=owl-] {
+        padding: 0px 7px;
+        font-size: 12px;
+        background: #999;
+    }
+    
+    .owl-theme .owl-controls .owl-nav [class*=owl-] {
+        color: #FFF;
+    }
+    
+    .owl-theme .owl-controls .owl-nav [class*=owl-]:hover {
+        background: #333;
+    }
+
+</style>
+<script type="text/javascript">
+   $(function() {
+
+        $('.right_mm2').each(function() {
+            var $this = $(this),
+                $num = $this.children('div').length
+            console.log($num)
+            if ($num > 4) {
+                $this.owlCarousel({
+                    items: 4,
+                    nav: true,
+                    navText: ['<', '>'],
+                    dots: false,
+                    loop: false,
+                    slideBy:4,
+                    margin: 30,
+                    autoplay: false,
+                    smartSpeed: 200,
+                    autoplayHoverPause: true
+                })
+            } else {
+                $this.owlCarousel({
+                    items: 4,
+                    nav: false,
+                    navText: ['<', '>'],
+                    dots: false,
+                    loop: false,
+                    slideBy:4,
+                    margin: 30,
+                    autoplay: false,
+                    smartSpeed: 200,
+                    autoplayHoverPause: true
+                })
+            }
+
+        })
+
+    })
+
+</script>
+
+<!--形象圖-->
+<div class="ad_img clearfix"> 
+        <div id="pdi_img" class="ad_all" >
+						<div>
+				<a href="javascript:void(0)">
+					<img src="/upload/Banner/Banner01.jpg" alt="The Future of Space Connectivity Starts Here" />
+				</a>
+			</div>
+						<div>
+				<a href="javascript:void(0)">
+					<img src="/upload/Banner/Banner02.jpg" alt="Powering Next-Generation Connectivity" />
+				</a>
+			</div>
+						<div>
+				<a href="javascript:void(0)">
+					<img src="/upload/Banner/Banner03.jpg" alt="Driving Innovation Beyond Earth" />
+				</a>
+			</div>
+			    	</div><!--pro_imgbox-->    
+       
+                   
+        <!--下方對應上方形象圖的文字-->
+        <div class="control_box clearfix">
+        <ul class="control clearfix">
+							<li>The Future of Space Connectivity Starts Here <i class="icon-top"></i></li>
+							<li>Powering Next-Generation Connectivity <i class="icon-top"></i></li>
+							<li>Driving Innovation Beyond Earth <i class="icon-top"></i></li>
+			        </ul><!--/control-->
+        </div><!--control_box-->
+</div> <!--ad_img -->     
+<!--形象圖結束-->  
+
+<div class="i_video">
+	<iframe src="https://www.youtube.com/embed/Q30bzWmVwlA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+</div>
+
+
+<div class="center_box_show clearfix">
+<h2>APPLICATION FIELDS</h2>
+<div class="bule_boder clearfix"></div>
+<p>Universal Microwave Technology, Inc. (UMT) is the leading designer and manufacturer for microwave passive devices. <br> The main markets which UMT serves are Millimeter Wave & 5G, Satcom & LEO, Wireless Backhaul, Precision Machining and Base Station. <!-- The main market UMT serves are Microwave Point-to-Point Link, Cellular Base Station, Wireless Communication and Satellite Communication. --></p>
+</div><!--center_box_show-->
+
+<div class="pro_show clearfix">
+    <div class="pro_img clearfix">
+				<a href="products_d.php?i=87">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201803121055YyMjZf39.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Filter</p>
+		</a>
+				<a href="products_d.php?i=91">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201803011446aEvJvp81.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Machined Components</p>
+		</a>
+				<a href="products_d.php?i=88">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201803011420eeFM9T49.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Circulator & Isolator</p>
+		</a>
+				<a href="products_d.php?i=89">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201803011422Vf2yyf12.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Waveguide Components</p>
+		</a>
+				<a href="products_d.php?i=90">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_2018030114521gVzAf77.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Machined Components</p>
+		</a>
+				<a href="products_d.php?i=92">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_202208151803n8BPwg23.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Cable Assembly</p>
+		</a>
+				<a href="products_d.php?i=81">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_2018030111293e0nBJ70.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Multiplexer & Filter</p>
+		</a>
+				<a href="products_d.php?i=86">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201803011349qkxACA57.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>OMT Assembly</p>
+		</a>
+				<a href="products_d.php?i=82">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201803011133p5BHWv87.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Circulator & Isolator</p>
+		</a>
+				<a href="products_d.php?i=84">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201803011152kEPz1V58.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Machined Components</p>
+		</a>
+				<a href="products_d.php?i=83">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201803011148kZeajB91.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Waveguide Components</p>
+		</a>
+				<a href="products_d.php?i=94">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_202008120846W5TbyU63.JPG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>5G Interference Filter</p>
+		</a>
+				<a href="products_d.php?i=75">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_2020012219322dADw238.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Diplexer & Multiplexer</p>
+		</a>
+				<a href="products_d.php?i=76">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802261420dJlXAs71.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Splitter</p>
+		</a>
+				<a href="products_d.php?i=77">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802261424CQmxJf11.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Hybrid Coupler</p>
+		</a>
+				<a href="products_d.php?i=78">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802261426lZpcbe56.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Tapper</p>
+		</a>
+				<a href="products_d.php?i=80">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201803011057JGFwUw61.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Antenna</p>
+		</a>
+				<a href="products_d.php?i=71">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_2018022611437rU7ga96.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Diplexer & Multiplexer</p>
+		</a>
+				<a href="products_d.php?i=72">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_2020012219365ArmjE66.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Filter</p>
+		</a>
+				<a href="products_d.php?i=73">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_202001221942HmrFsa45.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Machined Components</p>
+		</a>
+				<a href="products_d.php?i=63">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802231346RV0hok32.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Diplexer & Multiplexer</p>
+		</a>
+				<a href="products_d.php?i=64">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_2018022313523cDYTh68.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Coupler</p>
+		</a>
+				<a href="products_d.php?i=65">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802231400jxYAff32.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>OMT</p>
+		</a>
+				<a href="products_d.php?i=66">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802231439rqv7iF35.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Circulator & Isolator</p>
+		</a>
+				<a href="products_d.php?i=68">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802231451wGeDfX34.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Machined Components</p>
+		</a>
+				<a href="products_d.php?i=69">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_202208151808axc7az72.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Antenna</p>
+		</a>
+				<a href="products_d.php?i=70">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_2018022315125c9j7F61.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Remote Mount Kit</p>
+		</a>
+				<a href="products_d.php?i=57">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802141056GR90n018.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Diplexer & Multiplexer</p>
+		</a>
+				<a href="products_d.php?i=55">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802131641GoTSxZ33.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Coupler</p>
+		</a>
+				<a href="products_d.php?i=56">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802141049cbCclX61.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>OMT</p>
+		</a>
+				<a href="products_d.php?i=58">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_2018021411210uvzF452.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Circulator & Isolator</p>
+		</a>
+				<a href="products_d.php?i=59">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802141128wZzGCR90.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Waveguide Components</p>
+		</a>
+				<a href="products_d.php?i=60">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802141135AleipG12.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Machined Components</p>
+		</a>
+				<a href="products_d.php?i=62">
+			<div class="pro_imgbox clearfix" style="background: url(/upload/Product/PHOTO/F_201802231151fTikVp12.PNG) no-repeat; background-size:100% auto; background-position:center center;"></div>
+			<p>Remote Mount Kit</p>
+		</a>
+		    </div><!--pro_img-->
+</div><!--pro_show -->
+
+<div class="search_box clearfix">
+ <a href="" class="close_mini_sec">
+    <img src="img/del.png" alt="關閉選單">
+  </a><!--close_mini_menu-->
+	<div class="search1283 clearfix">
+    <p>Quick Search</p>
+    <select name="qu_class" id="qu_class">
+      <option value="">Application</option>
+                <option value="2">Millimeter Wave & 5G</option>
+                <option value="5">Satcom & LEO</option>
+                <option value="1">Wireless Backhaul</option>
+                <option value="7">Precision Machining</option>
+                <option value="3">Base Station</option>
+            </select>
+    <select name="qu_pd" id="qu_pd">
+        <option value="">Product </option>
+    </select>
+   
+    <button onclick="Search()">Search</button>
+    </div><!--search1400-->
+	<script>
+		$(function () {
+			$('#qu_class').change(function () {
+				GetPD();
+			}).change();
+		});
+
+		function GetPD() {
+			if (!$('#qu_class').val()) return ;
+
+			$.get('index.php?a=pd&t=' + $('#qu_class').val(), function (data) {
+				$('#qu_pd > option').remove();
+				$('#qu_pd').append("<option value=''>Product </option");
+				$(data).each(function (idn, ele) {
+					$('#qu_pd').append("<option value='" + ele["id"] + "'>" + ele["title"] + "</option");
+				});
+			}, "json");
+		}
+
+		function Search() {
+			if ($('#qu_pd').val() > 0) {
+				window.location = 'products_d.php?i=' + $('#qu_pd').val();
+			} else if ($('#qu_class').val() > 0) {
+				window.location = 'products.php?t=' + $('#qu_class').val();
+			} else {
+				window.location = 'products_list.php';
+			}
+		}
+	</script>
+</div><!--search--><footer class="footer_box clearfix">
+<div class="footer_1283 clearfix">
+
+     <ul>
+        <li class="footer_title"><a href="about.php"><h3>About UMT</h3></a></li>
+       <li>
+    <a href="about.php?i=1">Company Profile</a>
+</li>
+<li>
+    <a href="about.php?i=2">Milestone</a>
+</li>
+<li><a href="contact.php">Contact Us</a></li>
+    </ul>
+	
+    <ul>
+    	<li class="footer_title"><a href="development.php?i=2"><h3>Design and Manufacturing</h3></a></li>
+       <li>
+	<a href="development.php?i=2">
+		Research and Development	</a>
+</li>
+<li>
+	<a href="development.php?i=3">
+		Production Expertise	</a>
+</li>
+<li>
+	<a href="development.php?i=4">
+		Machinery Capability	</a>
+</li>
+<li>
+	<a href="development.php?i=5">
+		Quality Assurance	</a>
+</li>
+        
+    </ul>
+    
+    <ul>
+    	<li class="footer_title"><a href="products_list.php"><h3>Products</h3></a></li>
+        <li>
+	<a href="products.php?t=2">
+		Millimeter Wave & 5G	</a>
+</li>
+<li>
+	<a href="products.php?t=5">
+		Satcom & LEO	</a>
+</li>
+<li>
+	<a href="products.php?t=1">
+		Wireless Backhaul	</a>
+</li>
+<li>
+	<a href="products.php?t=7">
+		Precision Machining	</a>
+</li>
+<li>
+	<a href="products.php?t=3">
+		Base Station	</a>
+</li>
+ 
+    </ul>
+    
+    
+
+
+
+    <ul>
+        <li class="footer_title"><a href="stakeholder.php"><h3>Stakeholder</h3></a></li>
+        <li><a href="finance.php">Financials</a></li>
+        <li><a href="shareholder.php">Shareholder Services</a></li>
+        <li><a href="governance.php">Corporate Governance</a></li>
+        <li><a href="csr.php">Corporate Social Responsibility</a></li>
+        <li><a href="stakeholder.php">Stakeholder Engagement</a></li>
+        
+    </ul>
+  
+    <ul>
+    	<li class="footer_title"><a href="news.php"><h3>Press Center</h3></a></li>        
+        <li class="active">
+	<a href="news.php?t=1">
+		Group Operations	</a>
+</li>
+<li class="active">
+	<a href="news.php?t=2">
+		Activities	</a>
+</li>
+<!--<li><a href="photo.php">活動相簿</a></li>-->
+ 
+    </ul>
+    
+
+    
+    
+    
+      
+    <div class="footer_right clearfix">
+		<div class="clearfix">&nbsp;</div>
+
+<div class="clearfix">&nbsp;
+<h2 class="clearfix">Universal Microwave Technology, Inc.</h2>
+<!--<a class="fb black_font2 " href="https://www.facebook.com/%E6%98%87%E9%81%94%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8-268691060312347/" target="_blank">f</a>--><!--<a class="fb black_font2 " href="javascript:void(0)">f</a> --><a class="fb  contact_icon black_font2" href="contact.php"><img alt="" src="img/letter.png" /></a></div>
+<a href="tel:886224525533">+886-2-2452-5533</a>
+
+<p>FAX：+886-2-2452-7722</p>
+
+<p><a href="https://goo.gl/maps/W9QmRpAX7Jx" target="new">No.1 Gongjian Rd., Qidu District, Keelung City, Taiwan 206</a></p>    </div><!--footer_right-->    
+    
+<div class=" clearfix"></div>    
+<div class="footer_cr clearfix">
+	<p>Copyright © Universal Microwave Technology, Inc. All Rights Reserved.</p>
+	<span style="color:#8db4ca;">Designed by Maya Web Design</span>
+</div>  
+</div><!--footer_1283-->  
+</footer><!--footer_box--></body>
+</html>

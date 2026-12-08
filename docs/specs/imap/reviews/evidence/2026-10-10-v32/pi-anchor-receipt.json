@@ -1,0 +1,57 @@
+{
+  "status": "delivered",
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-r2-pi-anchor/20261009T210110Z-2e4a00/receipt.json",
+  "receiptSha256": "d35a0a548d82368b6a753534a6972d681f37261dbbaaeb587e8910f83412c2e7",
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "reads": [
+    {
+      "path": "scripts/imap/e2e/v32-checks.mjs",
+      "sourceSha256": "5d4d1f5c6027028278342a83602528c10151fee4e13d81caa447370bc6eaca1e"
+    },
+    {
+      "path": "scripts/imap/e2e/checks.mjs",
+      "sourceSha256": "63e67c73e894e8346101d90f365890e2f911bad6bcb541c4450ef76c4c902357"
+    },
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sourceSha256": "b8b35e4ae4c446ee0c90da77b80ac8f6c1558647a2a7b332776aa727a54c6c5f"
+    },
+    {
+      "path": "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3-client.js",
+      "sourceSha256": "573a6470909d3101807d55284f4f90ff19171ad67fde71ced62bb59a144df4f5"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-n2.md",
+      "sourceSha256": "f28f9abc0248186674ac063b1b81655fdbd10e83dca4e5f64fcfcf263ba2ae34"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/anchor-full-matrix-failure.json",
+      "sourceSha256": "3b4f9b2a71c22a9040b1aca1f5dc6de269fb8462a5547c786580facf3c948d26"
+    }
+  ],
+  "writes": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-anchor.md",
+      "required": true,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": "2c5d54d5a9d280e18f9cf905ca44172de4d14cba7621ab9b97f34350c5ee3f0c",
+      "bytes": 8753,
+      "writtenByTool": true,
+      "changed": true
+    },
+    {
+      "path": "PI-BLOCKED.json",
+      "required": false,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": null,
+      "bytes": 0,
+      "writtenByTool": false,
+      "changed": false
+    }
+  ],
+  "outputVerified": true
+}

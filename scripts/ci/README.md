@@ -1,0 +1,3 @@
+# 歷史 CI 快照
+
+此目錄是 2026-10 單線版的歷史快照，並非現役 CI（自動檢查程式碼的系統）控制程式；CI 工作流程仍會執行這裡的單元測試與語法檢查（見 [`.github/workflows/p4-ci.yml` 第 69–71 行](../../.github/workflows/p4-ci.yml#L69-L71) 與 [`.jcv/workflow.json`](../../.jcv/workflow.json)），所以保留檔案、不刪除。現行原始碼在 GitHub repo [`qw2811569/jcv-ops` 的 `ci-control/`](https://github.com/qw2811569/jcv-ops/tree/main/ci-control)，現役安裝位置則是 `~/.local/share/jcv-ci-control/`，兩者版本不一定相同；查證說明見該 repo 的 [`docs/ci-control-audit.md`](https://github.com/qw2811569/jcv-ops/blob/main/docs/ci-control-audit.md)，版本雜湊以 `~/.config/jcv-development/CI_ACCEPTANCE.md` 為準。要改 CI，請經 app space 協調者交由 Codex CI 到 jcv-ops 修改，不要改這個目錄；原始碼修正安裝到現役位置仍須本人另外授權。歷史差距與未安裝修正見 [`docs/ops/ci-p4.md`](../../docs/ops/ci-p4.md)。

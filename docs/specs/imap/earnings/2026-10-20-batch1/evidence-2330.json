@@ -1,0 +1,189 @@
+{
+  "privacy": "private，禁止公開；本索引與原件須供Claude逐欄閱讀並在審查檔綁hash",
+  "quarter": "2026Q3",
+  "method": "manual",
+  "author": "codex",
+  "requiredRole": "claude",
+  "sourceCutoff": "2026-10-19(Mon) 本批各URL實際capture時刻；非全天收盤後或23:59完整掃描",
+  "adoptedAt": null,
+  "reviewStatus": "待核閱",
+  "serviceAdopted": false,
+  "baseBundleSha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+  "rubricSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+  "candidateSha256": "d29e7b3b7e9560506518d0878b37a4c63e8a2537c8842d6be7795f7b200930a2",
+  "financialFactor": "整個財因子object不變；仍為2026Q1→Q2；R020候選工程不在本批啟用",
+  "validity": "所有validUntil逐值不變；不縮短、不展延，不以取得新檔全面續期",
+  "formalQ3ReviewedFilingDate": "未知；不能以公司自結／法說／財報摘要發布等同完整核閱季報申報",
+  "companyCode": "2330",
+  "companyName": "台積電",
+  "directionId": 10,
+  "direction": "先進封裝",
+  "firstOfficialAnnouncement": "2026-10-15(Thu)；官網發布時刻未知。本批可驗MOPS為15:21:38 +0800，不能當首次對外發布時刻",
+  "actualConference": "2026-10-15(Thu)14:00（MOPS法說明細及實際會議簡報；非僅預定日曆）",
+  "originalScope": "合併TIFRS公司Q3財報發布／未經查核的簡式財務資訊及Q4展望；單季稀釋EPS不是normalized四季EPS",
+  "sources": [
+    {
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=152138&SPOKE_DATE=20261015&COMPANY_ID=2330",
+      "capturedAt": "2026-10-19(Mon) 09:04:00 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=152138&SPOKE_DATE=20261015&COMPANY_ID=2330",
+      "contentType": "text/html; charset=UTF-8",
+      "file": "raw/2330-mops.html",
+      "bytes": 6558,
+      "sha256": "32b21a1c17d7063c0dff3f2800162e496b377dc8fe191f6d8cf6a706ff0cc081",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/2330-mops.html",
+      "role": "official-original",
+      "scope": "公司Q3發布與Q4指引公告全文"
+    },
+    {
+      "url": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=2330",
+      "capturedAt": "2026-10-19(Mon) 09:03:37 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=2330",
+      "contentType": "application/json;charset=UTF-8",
+      "file": "raw/2330-events.json",
+      "bytes": 8566,
+      "sha256": "bf3d135197e52b384bb16252ef0b30ab5e734c1694a65f488b6eb4a3bc08d1a6",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/2330-events.json",
+      "role": "official-discovery",
+      "scope": "公告發布日及10月法說上架；非核閱申報全歷史"
+    },
+    {
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2330&year=115&month=10",
+      "capturedAt": "2026-10-19(Mon) 09:04:53 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2330&year=115&month=10",
+      "contentType": "text/html; charset=UTF-8",
+      "file": "raw/2330-mops-conference.html",
+      "bytes": 8230,
+      "sha256": "581ada63913b17cc80248d6678870bba9a3a8c31ea2b74bb7cff4b7df7f69971",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/2330-mops-conference.html",
+      "role": "official-event-index",
+      "scope": "實際法說日期時間、議程及原始簡報檔名"
+    },
+    {
+      "url": "https://mopsov.twse.com.tw/nas/STR/233020261015E001.pdf",
+      "capturedAt": "2026-10-19(Mon) 09:05:31 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/nas/STR/233020261015E001.pdf",
+      "contentType": "application/pdf",
+      "file": "raw/2330-mops-deck.pdf",
+      "bytes": 476465,
+      "sha256": "ab0b48f07ce94f2f83e21a756a3334aeea968cab40f0b7c9d7f7d4bc00c37cce",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/2330-mops-deck.pdf",
+      "role": "official-original",
+      "scope": "2026Q3實際法說12頁；已抽文及實開PDF第4、9頁"
+    },
+    {
+      "url": "https://money.udn.com/money/story/5607/9816598?from=edn_newest_index",
+      "capturedAt": "2026-10-19(Mon) 09:03:10 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://money.udn.com/money/story/5607/9816598?from=edn_newest_index",
+      "contentType": "text/html; charset=UTF-8",
+      "file": "raw/tsmc-cna-udn.html",
+      "bytes": 269871,
+      "sha256": "74df608ef80760567ec281f8193c3b33419cb6e462e17ebc002a9cdeac49b55b",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/tsmc-cna-udn.html",
+      "role": "same-day-news",
+      "scope": "2026-10-15(Thu)14:02:05中央社／經濟日報轉載，核對EPS等實績"
+    }
+  ],
+  "checkedFacts": [
+    {
+      "metric": "稀釋單季EPS",
+      "value": "29.43",
+      "unit": "NTD/share",
+      "period": "2026Q3",
+      "crosscheck": [
+        "2330-mops.html",
+        "2330-mops-deck.pdf#PDF-page-4",
+        "tsmc-cna-udn.html"
+      ]
+    },
+    {
+      "metric": "毛利率",
+      "value": "66.4",
+      "unit": "%",
+      "period": "2026Q3",
+      "crosscheck": [
+        "2330-mops.html",
+        "2330-mops-deck.pdf#PDF-page-4",
+        "tsmc-cna-udn.html"
+      ]
+    },
+    {
+      "metric": "Q4展望",
+      "value": "公司營收與利潤率區間",
+      "scope": "指引、非實績及非新催化獲利拆分",
+      "crosscheck": [
+        "2330-mops.html",
+        "2330-mops-deck.pdf#PDF-page-9"
+      ]
+    }
+  ],
+  "modelBranch": "原normalized；剔除Q2世界先進一次性利益、正常化業外與歸母留存比例為研究假設",
+  "missing": [
+    "Q3完整核閱季報及新季稅、非控制權益／股數橋接",
+    "原normalized方法逐季重算，不能以單季29.43替111.13",
+    "Q4及2027H1同窗模型分支／敏感度與25倍依據複核",
+    "先進封裝新業務獨立獲利拆分",
+    "當期缺口量／交期及同品成交價"
+  ],
+  "downloadLimits": "官網新聞頁、FS、Presentation、Transcript及SEC頁從本VM直接取bytes遇403，均有失敗收據。web可讀不冒充HTTP原件封存。已改從MOPS依法公開的實際簡報與公司公告取得原件；未聲稱封存官網FS／Transcript PDF。",
+  "expectedEvents": [
+    "Q3完整核閱報告",
+    "原方法normalized橋接與Claude審核"
+  ],
+  "overturnConditions": [
+    "官方更正Q3或Q4指引時重開",
+    "新業外／稅／股數或Q4及2027H1假設變更時重算",
+    "取得具名Q4事件及獲利拆分才再審催化；不得由強勁需求推定缺貨分"
+  ],
+  "proposedDecision": "漲0／缺0／轉0及催化三false維持；暫停comparable供Claude審，EPS value／periodEnd未更新",
+  "originalValuation": {
+    "method": "pe",
+    "comparable": true,
+    "quality": "research",
+    "sources": [
+      {
+        "label": "r18-unmodeled-directions-20260918.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+      },
+      {
+        "label": "latest-comparison.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+      }
+    ],
+    "validUntil": "2026-11-14",
+    "legacyBasis": "條件模型價：同窗EPS 111.13 × 25.00倍 ≈ 2778.28元；2778.28 ÷ 2026-09-18(Fri)收盤 2460.00 − 1 ≈ 12.94%",
+    "eps": {
+      "value": "111.13",
+      "window": "normalized",
+      "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+      "periodEnd": "2026-06-30"
+    },
+    "multiple": {
+      "value": "25",
+      "sourceTier": "內部凍結研究情境倍數"
+    }
+  },
+  "proposalIds": [
+    "IMAP-E20261020-2330-01",
+    "IMAP-E20261020-2330-02",
+    "IMAP-E20261020-2330-03",
+    "IMAP-E20261020-2330-04",
+    "IMAP-E20261020-2330-05",
+    "IMAP-E20261020-2330-06",
+    "IMAP-E20261020-2330-07",
+    "IMAP-E20261020-2330-08",
+    "IMAP-E20261020-2330-09",
+    "IMAP-E20261020-2330-10",
+    "IMAP-E20261020-2330-11",
+    "IMAP-E20261020-2330-12",
+    "IMAP-E20261020-2330-13",
+    "IMAP-E20261020-2330-14",
+    "IMAP-E20261020-2330-15"
+  ],
+  "noChange": false,
+  "modelBridge": "docs/specs/imap/earnings/2026-10-20-batch1/model-window-status.json"
+}

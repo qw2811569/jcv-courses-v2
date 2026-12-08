@@ -1,0 +1,77 @@
+{
+  "schema": "native-artifact-readback-receipt/1",
+  "written_at": "2026-09-28T04:54:22+08:00",
+  "written_by": "Claude (claude-opus-5-5), copy-only; file contents unchanged",
+  "artifact": {
+    "uuid_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "version_number": 99,
+    "version_id": "1790542224-45d9",
+    "previous_live_version": {
+      "version_number": 98,
+      "version_id": "1790535989-bced",
+      "published_bytes": 942283,
+      "published_sha256": "07519af69a8a02895078ace6829ef79493456234dfe0cd910c5528a52f32fef1"
+    },
+    "sharing_reported_by_tool": "private",
+    "publish_label": "9/29 聯茂轉因子時序修正"
+  },
+  "source": {
+    "file": "frozen-source.html",
+    "bytes": 944541,
+    "sha256": "b9699b58506f3c5360da3c3ab22b9131f0764ee720f51bb53647efb704489230",
+    "origin": "scratchpad frozen copy of docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html, cmp-identical before publish",
+    "local_prep_now": {
+      "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+      "bytes": 944541,
+      "sha256": "b9699b58506f3c5360da3c3ab22b9131f0764ee720f51bb53647efb704489230",
+      "equals_source": true
+    }
+  },
+  "readbacks": [
+    {
+      "file": "readback-uuid.html",
+      "requested_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+      "path_read": "index.html",
+      "bytes": 944911,
+      "sha256": "8011d4d248b892e2ad0e3a06656b510857229a2425d1ada4096d1cd669d35e9d",
+      "prefix_bytes": 355,
+      "suffix_bytes": 15,
+      "core_occurrences": 1,
+      "core_bytes": 944541,
+      "core_sha256": "b9699b58506f3c5360da3c3ab22b9131f0764ee720f51bb53647efb704489230",
+      "core_equals_source": true,
+      "old_b1_sentence_count": 0,
+      "new_b1_sentence_count": 1
+    },
+    {
+      "file": "readback-short.html",
+      "requested_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+      "path_read": "index.html",
+      "bytes": 944911,
+      "sha256": "8011d4d248b892e2ad0e3a06656b510857229a2425d1ada4096d1cd669d35e9d",
+      "prefix_bytes": 355,
+      "suffix_bytes": 15,
+      "core_occurrences": 1,
+      "core_bytes": 944541,
+      "core_sha256": "b9699b58506f3c5360da3c3ab22b9131f0764ee720f51bb53647efb704489230",
+      "core_equals_source": true,
+      "old_b1_sentence_count": 0,
+      "new_b1_sentence_count": 1
+    }
+  ],
+  "readback_independence": "two separate Artifact read calls with path=index.html and distinct out_dir (original scratchpad inodes 266986666 / 266986709); copies here verified byte-identical to those files with cmp",
+  "verification_notes": {
+    "file": "claude-decision.md",
+    "bytes": 39201,
+    "sha256": "dce00cfa9c9fa2224f0a18ed07c5e1eab4475ad96a5d976407aa0f2f1e72cfdb",
+    "what": "Claude review log Round 1-5; Round 5 is the V99 publish/readback receipt"
+  },
+  "not_verified": [
+    "visual rendering in the claude.ai viewer (desktop or phone)",
+    "cross-account access",
+    "six downstream version pins not updated",
+    "check-929-consistency.mjs:20 still pins the old slide-24 sentence and is red"
+  ],
+  "result": "PASS"
+}

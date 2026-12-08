@@ -1,0 +1,1826 @@
+✔ every repo file read or imported by fixture generation is fingerprinted (1849.176098ms)
+✔ real checkout fingerprint is reproducible and covers every fixture file (8438.011687ms)
+✖ base fingerprint is deterministic, sealed, has no unknowns and records secrets-free env (12.82076ms)
+✖ accepted environment values are sealed as digests and never persist URL credentials (2.74893ms)
+✖ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (1.3842ms)
+✖ guard: 5A root reader byte limit changes the fingerprint and blocks reuse (1.34698ms)
+✖ guard: 5A staging reader byte limit changes the fingerprint and blocks reuse (1.22002ms)
+✖ guard: 5A staging reader timeout changes the fingerprint and blocks reuse (1.16059ms)
+✖ guard: 5A staging output limit changes the fingerprint and blocks reuse (0.97699ms)
+✖ guard: staging entry changes the fingerprint and blocks reuse (1.16961ms)
+✖ guard: current-setup entry changes the fingerprint and blocks reuse (1.09909ms)
+✖ guard: v32 assertions changes the fingerprint and blocks reuse (1.37887ms)
+✖ guard: fixture file content changes the fingerprint and blocks reuse (1.06511ms)
+✖ guard: fixture releaseId/date field is not stripped changes the fingerprint and blocks reuse (1.0131ms)
+✖ guard: fixture file added changes the fingerprint and blocks reuse (1.24394ms)
+✖ guard: fixture file deleted changes the fingerprint and blocks reuse (1.00254ms)
+✖ guard: fixture added to set changes the fingerprint and blocks reuse (0.90603ms)
+✖ guard: served Inter font bytes changes the fingerprint and blocks reuse (0.89712ms)
+✖ guard: harness source run.mjs changes the fingerprint and blocks reuse (0.924949ms)
+✖ guard: assertion checks.mjs changes the fingerprint and blocks reuse (0.869549ms)
+✖ guard: fault suite probes.mjs changes the fingerprint and blocks reuse (0.86948ms)
+✖ guard: new harness file changes the fingerprint and blocks reuse (1.09554ms)
+✖ guard: renderer source changes the fingerprint and blocks reuse (0.947309ms)
+✖ guard: renderer asset via import.meta.url changes the fingerprint and blocks reuse (1.154979ms)
+✖ guard: projector/import chain changes the fingerprint and blocks reuse (1.00975ms)
+✖ guard: engine changes the fingerprint and blocks reuse (1.04201ms)
+✖ guard: pipeline changes the fingerprint and blocks reuse (1.04201ms)
+✖ guard: module imported outside source dirs changes the fingerprint and blocks reuse (1.14025ms)
+✖ guard: fixture research input changes the fingerprint and blocks reuse (1.034ms)
+✖ guard: archived preview input changes the fingerprint and blocks reuse (1.00146ms)
+✖ guard: lockfile changes the fingerprint and blocks reuse (0.96182ms)
+✖ guard: Node version string changes the fingerprint and blocks reuse (0.91407ms)
+✖ guard: Node ICU/tz data changes the fingerprint and blocks reuse (0.9937ms)
+✖ guard: Playwright version changes the fingerprint and blocks reuse (0.92185ms)
+✖ guard: playwright-core version changes the fingerprint and blocks reuse (1.0183ms)
+✖ guard: Chromium headless shell build bytes changes the fingerprint and blocks reuse (1.129379ms)
+✖ guard: Firefox build bytes changes the fingerprint and blocks reuse (0.839019ms)
+✖ guard: WebKit build file added changes the fingerprint and blocks reuse (0.86517ms)
+✖ guard: browser revision in browsers.json changes the fingerprint and blocks reuse (1.013939ms)
+✖ guard: OS image /etc/os-release changes the fingerprint and blocks reuse (0.79317ms)
+✖ guard: OS kernel changes the fingerprint and blocks reuse (0.680609ms)
+✖ guard: OS packages changes the fingerprint and blocks reuse (0.72569ms)
+✖ guard: glibc changes the fingerprint and blocks reuse (0.77432ms)
+✖ guard: system font list changes the fingerprint and blocks reuse (0.81935ms)
+✖ guard: font fallback order changes the fingerprint and blocks reuse (1.01245ms)
+✖ guard: fontconfig config changes the fingerprint and blocks reuse (0.82511ms)
+✖ guard: locale changes the fingerprint and blocks reuse (0.68183ms)
+✖ guard: timezone changes the fingerprint and blocks reuse (0.86319ms)
+✖ guard: TZ/LANG environment changes the fingerprint and blocks reuse (5.15032ms)
+✖ guard: Playwright environment flag changes the fingerprint and blocks reuse (0.88647ms)
+✖ guard: shared library search path changes the fingerprint and blocks reuse (0.85453ms)
+✖ guard: GL/Mesa rendering override changes the fingerprint and blocks reuse (0.727899ms)
+✖ guard: installed dependency bytes changes the fingerprint and blocks reuse (0.833001ms)
+✖ guard: system font bytes without metadata change changes the fingerprint and blocks reuse (0.76618ms)
+✖ guard: CPU model/count changes the fingerprint and blocks reuse (0.854789ms)
+✖ guard: deleting a source file changes the fingerprint and reports MISSING_SOURCE (0.7972ms)
+✖ guard: matrix mode changes the fingerprint (0.761501ms)
+✖ guard: matrix engines changes the fingerprint (0.5786ms)
+✖ guard: matrix widths changes the fingerprint (0.62421ms)
+✖ guard: matrix fixtures changes the fingerprint (0.57759ms)
+✖ guard: matrix repeat changes the fingerprint (0.491701ms)
+✖ guard: matrix maxHeight changes the fingerprint (0.565049ms)
+✖ guard: matrix maxRatio changes the fingerprint (0.65161ms)
+✖ guard: matrix clock changes the fingerprint (0.63562ms)
+✖ guard: matrix pageConcurrency changes the fingerprint (0.72947ms)
+✖ guard: matrix credentialsConfigured changes the fingerprint (0.48478ms)
+✔ guard: every declared matrix field is mutated by the matrix guard (1.08999ms)
+✖ unknown input forces FULL_RUN_REQUIRED: browser build not installed (0.88222ms)
+✖ unknown input forces FULL_RUN_REQUIRED: browsers.json unreadable (1.35552ms)
+✖ unknown input forces FULL_RUN_REQUIRED: Playwright not installed (0.72063ms)
+✖ unknown input forces FULL_RUN_REQUIRED: fc-list unavailable (0.71374ms)
+✖ unknown input forces FULL_RUN_REQUIRED: fc-match unavailable (0.56311ms)
+✖ unknown input forces FULL_RUN_REQUIRED: package list unavailable (0.64809ms)
+✖ unknown input forces FULL_RUN_REQUIRED: os-release unreadable (0.59245ms)
+✖ unknown input forces FULL_RUN_REQUIRED: glibc unknown (0.63022ms)
+✖ unknown input forces FULL_RUN_REQUIRED: page references a file the server cannot serve (0.87424ms)
+✖ unknown input forces FULL_RUN_REQUIRED: page loads an external vendor script (0.79006ms)
+✔ page reference scan finds vendor scripts, stylesheets, fonts and literal fetches but not navigation links (1.28937ms)
+✔ smoke matrix keeps full-run thresholds and selects real fixtures and full widths (0.33991ms)
+✖ empty fixture set is unknown even with a sealed full matrix (0.973989ms)
+✖ fontconfig symlink target bytes are fingerprinted and dangling links are unknown (0.599841ms)
+✖ browser symlink target bytes are fingerprinted (0.584921ms)
+✖ unsealed library/font search paths refuse reuse even when their string is unchanged (0.519919ms)
+✖ preload/loader refuses reuse: --require (0.75122ms)
+✖ preload/loader refuses reuse: --loader (0.610171ms)
+✖ preload/loader refuses reuse: --experimental-loader=/private/loader.mjs (0.775679ms)
+✖ preload/loader refuses reuse: -r/private/preload.cjs (0.51971ms)
+✖ secondary srcset candidates and nested stylesheet references cannot hide external resources (0.61504ms)
+✖ Playwright platform revision override hashes the build actually selected by its registry (0.60409ms)
+✖ full green two-round baseline sealed with the same fingerprint may be reused (9.8546ms)
+✖ integrated 5A and e2e sources invalidate an otherwise reusable baseline (2.45903ms)
+✖ real Node preload and loader invocations refuse a valid baseline (1.60679ms)
+✖ FULL_RUN_REQUIRED: baseline two different green rounds falsely claim PASS (1.01935ms)
+✖ FULL_RUN_REQUIRED: baseline duplicates a fault suite and drops another (0.94228ms)
+✖ FULL_RUN_REQUIRED: baseline row metadata disagrees with its id (1.31489ms)
+✖ FULL_RUN_REQUIRED: baseline has a FAIL check (0.87765ms)
+✖ FULL_RUN_REQUIRED: baseline receipt claims 0 FAIL but a row failed (1.17837ms)
+✖ FULL_RUN_REQUIRED: baseline repeatability not PASS (1.19213ms)
+✖ FULL_RUN_REQUIRED: baseline only one round (1.26264ms)
+✖ FULL_RUN_REQUIRED: baseline matrix row missing (coverage 539) (1.05244ms)
+✖ FULL_RUN_REQUIRED: baseline summary claims 540 over a 539-row results file (0.93081ms)
+✖ FULL_RUN_REQUIRED: baseline fault suite missing (0.891391ms)
+✖ FULL_RUN_REQUIRED: baseline row has no checks (empty green) (0.746419ms)
+✖ FULL_RUN_REQUIRED: baseline contains remote rows (0.847891ms)
+✖ FULL_RUN_REQUIRED: baseline receipt lacks inputFingerprint (pre-R023 receipt) (4.884309ms)
+✖ FULL_RUN_REQUIRED: baseline receipt lacks runs (1.06259ms)
+✖ FULL_RUN_REQUIRED: baseline receipt lacks repeatability (0.70052ms)
+✖ FULL_RUN_REQUIRED: baseline results edited after receipt (0.63825ms)
+✖ FULL_RUN_REQUIRED: baseline fingerprint tampered (0.59074ms)
+✖ FULL_RUN_REQUIRED: baseline sealed on a smaller matrix (0.56767ms)
+✖ FULL_RUN_REQUIRED: baseline environment differs (browser build) (0.65665ms)
+✖ FULL_RUN_REQUIRED: baseline browser inputs differ (0.62103ms)
+✖ FULL_RUN_REQUIRED: missing baseline directory or receipt (0.79321ms)
+✖ FULL_RUN_REQUIRED: current fingerprint computed on a reduced matrix or with unknowns (0.77306ms)
+✖ REUSED_BASELINE receipt records baseline SHA, conditions and only the smoke cases as executed (0.99548ms)
+✖ no REUSED_BASELINE when smoke has a FAIL (0.81264ms)
+✖ no REUSED_BASELINE when smoke dropped a width (0.66163ms)
+✖ no REUSED_BASELINE when smoke ran on another environment (0.60505ms)
+✖ no REUSED_BASELINE when smoke served different fixture bytes (0.62748ms)
+✖ no REUSED_BASELINE when smoke receipt missing fingerprint (0.69511ms)
+✖ no REUSED_BASELINE when baseline is not green even if smoke is green (0.71738ms)
+✖ sealed empty manifests and missing environment categories are unknown, not equal evidence (1.29834ms)
+✖ null and scalar receipts refuse reuse instead of producing an empty green gate (0.706009ms)
+✖ CLI --fingerprint cannot substitute an old sealed snapshot for the live checkout (0.928009ms)
+ℹ tests 124
+ℹ suites 0
+ℹ pass 5
+ℹ fail 119
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11852.588717
+
+✖ failing tests:
+
+test at scripts/imap/e2e/fingerprint.test.mjs:51:1
+✖ base fingerprint is deterministic, sealed, has no unknowns and records secrets-free env (12.82076ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-s5TAWw'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:52:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-s5TAWw'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:62:1
+✖ accepted environment values are sealed as digests and never persist URL credentials (2.74893ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-MGTDfh'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:63:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-MGTDfh'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:72:1
+✖ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (1.3842ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-xz9ze9'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:73:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-xz9ze9'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: 5A root reader byte limit changes the fingerprint and blocks reuse (1.34698ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-5Vuq9X'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-5Vuq9X'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: 5A staging reader byte limit changes the fingerprint and blocks reuse (1.22002ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-5y8DzW'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-5y8DzW'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: 5A staging reader timeout changes the fingerprint and blocks reuse (1.16059ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-rHZ6gv'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-rHZ6gv'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: 5A staging output limit changes the fingerprint and blocks reuse (0.97699ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-b22d95'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-b22d95'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: staging entry changes the fingerprint and blocks reuse (1.16961ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-XArHDr'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-XArHDr'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: current-setup entry changes the fingerprint and blocks reuse (1.09909ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-psWawg'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-psWawg'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: v32 assertions changes the fingerprint and blocks reuse (1.37887ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-3cX0rX'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-3cX0rX'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: fixture file content changes the fingerprint and blocks reuse (1.06511ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-12wqea'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-12wqea'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: fixture releaseId/date field is not stripped changes the fingerprint and blocks reuse (1.0131ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-DQNHPj'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-DQNHPj'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: fixture file added changes the fingerprint and blocks reuse (1.24394ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-jsfa9A'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-jsfa9A'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: fixture file deleted changes the fingerprint and blocks reuse (1.00254ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-Vg3r90'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-Vg3r90'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: fixture added to set changes the fingerprint and blocks reuse (0.90603ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-xKPUs3'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-xKPUs3'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: served Inter font bytes changes the fingerprint and blocks reuse (0.89712ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-PXyVBr'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-PXyVBr'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: harness source run.mjs changes the fingerprint and blocks reuse (0.924949ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-1chU56'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-1chU56'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: assertion checks.mjs changes the fingerprint and blocks reuse (0.869549ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-101zNZ'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-101zNZ'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: fault suite probes.mjs changes the fingerprint and blocks reuse (0.86948ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-zQ69eu'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-zQ69eu'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: new harness file changes the fingerprint and blocks reuse (1.09554ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-Z92Ef0'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-Z92Ef0'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: renderer source changes the fingerprint and blocks reuse (0.947309ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-AgRK1o'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-AgRK1o'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: renderer asset via import.meta.url changes the fingerprint and blocks reuse (1.154979ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-KOUyp1'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-KOUyp1'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: projector/import chain changes the fingerprint and blocks reuse (1.00975ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-2ezVLi'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-2ezVLi'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: engine changes the fingerprint and blocks reuse (1.04201ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-koPpNF'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-koPpNF'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: pipeline changes the fingerprint and blocks reuse (1.04201ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-UpwSsD'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-UpwSsD'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: module imported outside source dirs changes the fingerprint and blocks reuse (1.14025ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-YOsv5i'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-YOsv5i'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: fixture research input changes the fingerprint and blocks reuse (1.034ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-w32EIJ'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-w32EIJ'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: archived preview input changes the fingerprint and blocks reuse (1.00146ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-Kl3haK'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-Kl3haK'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: lockfile changes the fingerprint and blocks reuse (0.96182ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-eSokFy'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-eSokFy'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: Node version string changes the fingerprint and blocks reuse (0.91407ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-2H8AcO'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-2H8AcO'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: Node ICU/tz data changes the fingerprint and blocks reuse (0.9937ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-EtzZ5F'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-EtzZ5F'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: Playwright version changes the fingerprint and blocks reuse (0.92185ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-icWkfT'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-icWkfT'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: playwright-core version changes the fingerprint and blocks reuse (1.0183ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-Og2JnX'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-Og2JnX'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: Chromium headless shell build bytes changes the fingerprint and blocks reuse (1.129379ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-g3QNWJ'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-g3QNWJ'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: Firefox build bytes changes the fingerprint and blocks reuse (0.839019ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-f6cL2o'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-f6cL2o'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: WebKit build file added changes the fingerprint and blocks reuse (0.86517ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-sd5Cwa'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-sd5Cwa'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: browser revision in browsers.json changes the fingerprint and blocks reuse (1.013939ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-JIn0cc'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-JIn0cc'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: OS image /etc/os-release changes the fingerprint and blocks reuse (0.79317ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-14vZfY'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-14vZfY'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: OS kernel changes the fingerprint and blocks reuse (0.680609ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-b11QOw'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-b11QOw'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: OS packages changes the fingerprint and blocks reuse (0.72569ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-3T7Vxa'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-3T7Vxa'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: glibc changes the fingerprint and blocks reuse (0.77432ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-ndRdxw'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-ndRdxw'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: system font list changes the fingerprint and blocks reuse (0.81935ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-tF7Etg'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-tF7Etg'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: font fallback order changes the fingerprint and blocks reuse (1.01245ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-BNiVku'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-BNiVku'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: fontconfig config changes the fingerprint and blocks reuse (0.82511ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-DXBVvJ'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-DXBVvJ'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: locale changes the fingerprint and blocks reuse (0.68183ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-9RKBUH'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-9RKBUH'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: timezone changes the fingerprint and blocks reuse (0.86319ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-DwEnZC'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-DwEnZC'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: TZ/LANG environment changes the fingerprint and blocks reuse (5.15032ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-5CC4Xd'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-5CC4Xd'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: Playwright environment flag changes the fingerprint and blocks reuse (0.88647ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-Xssp89'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-Xssp89'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: shared library search path changes the fingerprint and blocks reuse (0.85453ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-xRlDy8'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-xRlDy8'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: GL/Mesa rendering override changes the fingerprint and blocks reuse (0.727899ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-lXVb0G'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-lXVb0G'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: installed dependency bytes changes the fingerprint and blocks reuse (0.833001ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-38prcR'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-38prcR'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: system font bytes without metadata change changes the fingerprint and blocks reuse (0.76618ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-wmJ1gu'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-wmJ1gu'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:138:43
+✖ guard: CPU model/count changes the fingerprint and blocks reuse (0.854789ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-3ql8xb'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-3ql8xb'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:147:1
+✖ guard: deleting a source file changes the fingerprint and reports MISSING_SOURCE (0.7972ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-oQmz5z'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:148:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-oQmz5z'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix mode changes the fingerprint (0.761501ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-7chJqu'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-7chJqu'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix engines changes the fingerprint (0.5786ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-2bk7FM'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-2bk7FM'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix widths changes the fingerprint (0.62421ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-9gN7HC'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-9gN7HC'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix fixtures changes the fingerprint (0.57759ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-RoxLMZ'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-RoxLMZ'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix repeat changes the fingerprint (0.491701ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-KjwoKj'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-KjwoKj'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix maxHeight changes the fingerprint (0.565049ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-mcQSpv'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-mcQSpv'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix maxRatio changes the fingerprint (0.65161ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-gb3Nvz'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-gb3Nvz'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix clock changes the fingerprint (0.63562ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-M0EC8J'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-M0EC8J'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix pageConcurrency changes the fingerprint (0.72947ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-O1AaIT'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-O1AaIT'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix credentialsConfigured changes the fingerprint (0.48478ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-Kd8xFW'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:156:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-Kd8xFW'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: browser build not installed (0.88222ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-UuJwvJ'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-UuJwvJ'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: browsers.json unreadable (1.35552ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-U4AjfE'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-U4AjfE'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: Playwright not installed (0.72063ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-6W7gV1'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-6W7gV1'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: fc-list unavailable (0.71374ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-6aiFmK'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-6aiFmK'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: fc-match unavailable (0.56311ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-gkZ5z1'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-gkZ5z1'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: package list unavailable (0.64809ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-uXd6g2'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-uXd6g2'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: os-release unreadable (0.59245ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-qWxmgh'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-qWxmgh'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: glibc unknown (0.63022ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-ykLpko'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-ykLpko'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: page references a file the server cannot serve (0.87424ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-UdfhDv'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-UdfhDv'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:179:49
+✖ unknown input forces FULL_RUN_REQUIRED: page loads an external vendor script (0.79006ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-hbxwBm'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:180:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-hbxwBm'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:202:1
+✖ empty fixture set is unknown even with a sealed full matrix (0.973989ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-6A321h'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:203:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-6A321h'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:205:1
+✖ fontconfig symlink target bytes are fingerprinted and dangling links are unknown (0.599841ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-WFNLF7'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:206:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-WFNLF7'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:212:1
+✖ browser symlink target bytes are fingerprinted (0.584921ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-folV1z'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:213:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-folV1z'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:218:1
+✖ unsealed library/font search paths refuse reuse even when their string is unchanged (0.519919ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-pcRuXM'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:219:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-pcRuXM'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:221:166
+✖ preload/loader refuses reuse: --require (0.75122ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-fOs4xd'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:222:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-fOs4xd'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:221:166
+✖ preload/loader refuses reuse: --loader (0.610171ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-lpe7Nd'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:222:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-lpe7Nd'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:221:166
+✖ preload/loader refuses reuse: --experimental-loader=/private/loader.mjs (0.775679ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-rQuJLj'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:222:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-rQuJLj'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:221:166
+✖ preload/loader refuses reuse: -r/private/preload.cjs (0.51971ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-9Mz4dJ'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:222:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-9Mz4dJ'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:228:1
+✖ secondary srcset candidates and nested stylesheet references cannot hide external resources (0.61504ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-9XwCzB'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:229:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-9XwCzB'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:236:1
+✖ Playwright platform revision override hashes the build actually selected by its registry (0.60409ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-fp-d8uqNj'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async world (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:18:13)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/fingerprint.test.mjs:237:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-fp-d8uqNj'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:45:1
+✖ full green two-round baseline sealed with the same fingerprint may be reused (9.8546ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-zzQcT3'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:46:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-zzQcT3'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:50:1
+✖ integrated 5A and e2e sources invalidate an otherwise reusable baseline (2.45903ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-sources-VsxDcC'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:51:58)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-sources-VsxDcC'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:87:1
+✖ real Node preload and loader invocations refuse a valid baseline (1.60679ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-8VBtHI'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:88:17)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-8VBtHI'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline two different green rounds falsely claim PASS (1.01935ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-WEpDk1'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-WEpDk1'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline duplicates a fault suite and drops another (0.94228ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-YpI8HP'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-YpI8HP'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline row metadata disagrees with its id (1.31489ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-yvoPNI'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-yvoPNI'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline has a FAIL check (0.87765ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-iHr8AE'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-iHr8AE'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline receipt claims 0 FAIL but a row failed (1.17837ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-AC36FY'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-AC36FY'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline repeatability not PASS (1.19213ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-29drB4'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-29drB4'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline only one round (1.26264ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-1HGray'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-1HGray'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline matrix row missing (coverage 539) (1.05244ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-c3Us2Y'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-c3Us2Y'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline summary claims 540 over a 539-row results file (0.93081ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-G1gmaW'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-G1gmaW'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline fault suite missing (0.891391ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-724w3k'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-724w3k'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline row has no checks (empty green) (0.746419ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-VwMTut'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-VwMTut'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline contains remote rows (0.847891ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-zG7LVu'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-zG7LVu'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline receipt lacks inputFingerprint (pre-R023 receipt) (4.884309ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-KA0zSv'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-KA0zSv'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline receipt lacks runs (1.06259ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-LsM48t'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-LsM48t'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline receipt lacks repeatability (0.70052ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-vdac7E'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-vdac7E'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline results edited after receipt (0.63825ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-R4XEES'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-R4XEES'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline fingerprint tampered (0.59074ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-1f0I6d'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-1f0I6d'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline sealed on a smaller matrix (0.56767ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-8AdsUn'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-8AdsUn'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline environment differs (browser build) (0.65665ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-NGKCQd'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-NGKCQd'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:46
+✖ FULL_RUN_REQUIRED: baseline browser inputs differ (0.62103ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-xo9nyF'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:137:48)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-xo9nyF'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:140:1
+✖ FULL_RUN_REQUIRED: missing baseline directory or receipt (0.79321ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-BLt5un'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:141:14)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-BLt5un'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:145:1
+✖ FULL_RUN_REQUIRED: current fingerprint computed on a reduced matrix or with unknowns (0.77306ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-Nuw3Jb'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:146:17)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-Nuw3Jb'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:152:1
+✖ REUSED_BASELINE receipt records baseline SHA, conditions and only the smoke cases as executed (0.99548ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-nOIWNG'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:153:20)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-nOIWNG'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:173:76
+✖ no REUSED_BASELINE when smoke has a FAIL (0.81264ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-HU88Nd'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:174:17)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-HU88Nd'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:173:76
+✖ no REUSED_BASELINE when smoke dropped a width (0.66163ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-vxjxmo'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:174:17)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-vxjxmo'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:173:76
+✖ no REUSED_BASELINE when smoke ran on another environment (0.60505ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-FOrDFl'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:174:17)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-FOrDFl'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:173:76
+✖ no REUSED_BASELINE when smoke served different fixture bytes (0.62748ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-zZLO8c'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:174:17)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-zZLO8c'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:173:76
+✖ no REUSED_BASELINE when smoke receipt missing fingerprint (0.69511ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-h7nxeG'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:174:17)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-h7nxeG'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:178:1
+✖ no REUSED_BASELINE when baseline is not green even if smoke is green (0.71738ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-31v6CF'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:179:17)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-31v6CF'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:183:1
+✖ sealed empty manifests and missing environment categories are unknown, not equal evidence (1.29834ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-dYIkD0'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async make (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:42:34)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:186:46)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-dYIkD0'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:190:1
+✖ null and scalar receipts refuse reuse instead of producing an empty green gate (0.706009ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-invalid-RSezpU'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:192:13)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-invalid-RSezpU'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:197:1
+✖ CLI --fingerprint cannot substitute an old sealed snapshot for the live checkout (0.928009ms)
+  Error: ENOENT: no such file or directory, mkdtemp '/tmp/imap-reuse-ptI0Kl'
+      at async mkdtemp (node:internal/fs/promises:1176:10)
+      at async runDir (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:30:12)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r2-01-h0/work/scripts/imap/e2e/reuse.test.mjs:198:17)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'mkdtemp',
+    path: '/tmp/imap-reuse-ptI0Kl'
+  }

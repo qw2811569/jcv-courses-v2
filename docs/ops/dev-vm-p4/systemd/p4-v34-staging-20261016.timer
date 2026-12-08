@@ -1,0 +1,7 @@
+[Unit]
+Description=Start P4 IMAP v3.4 staging validation 2026-10-16 01:00
+[Timer]
+OnCalendar=2026-10-16 01:00:00 Asia/Taipei
+Persistent=true
+[Install]
+WantedBy=timers.target

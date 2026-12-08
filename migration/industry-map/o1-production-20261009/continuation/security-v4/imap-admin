@@ -1,0 +1,165 @@
+#!/usr/bin/python3 -I
+"""Root-owned IMAP-only dispatcher. No argv; no caller-controlled root code."""
+import os,sys,re,json,hashlib,pathlib,tempfile,tarfile,subprocess,shutil,fcntl,syslog
+from datetime import datetime
+from zoneinfo import ZoneInfo
+BASE=pathlib.Path('/opt/jcv-imap');STATE=pathlib.Path('/var/lib/jcv-imap');SITE=pathlib.Path('/srv/jcv-imap/site')
+DOMAIN='lecture/新手投資講座/industry-map/'
+ID=r'[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]{1,32}'
+PATTERN=r'(status|rollback|deploy-bundle [a-f0-9]{64}|sync-judgment '+ID+r' [a-f0-9]{64})'
+TEMP_PATHS=[]
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def emit(data):print(json.dumps(data,ensure_ascii=False))
+def audit(action,result):
+ row={'at':datetime.now(ZoneInfo('Asia/Taipei')).strftime('%Y-%m-%d(%a) %H:%M:%S%z'),'action':action,'result':result}
+ with (BASE/'deploy-audit.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
+def run(*argv,**kwargs):return subprocess.run(argv,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,**kwargs)
+def atomlink(target,path):
+ tmp=path.with_name(path.name+'.deploy-new');tmp.unlink(missing_ok=True);tmp.symlink_to(target);os.replace(tmp,path)
+def selector():return (BASE/'active-judgment-id').read_text().strip()
+def select(bundle):
+ if not re.fullmatch(ID,bundle):raise ValueError('bundle id')
+ tmp=BASE/'active-judgment-id.new';tmp.write_text(bundle+'\n');os.chmod(tmp,0o644);os.replace(tmp,BASE/'active-judgment-id')
+def permission():
+ # Site is owned by the runtime. Drop root before traversing/chmod to contain races.
+ run('/usr/sbin/runuser','-u','jcv-imap','--','/opt/jcv-imap/bin/site-permissions.py')
+def status():
+ p=SITE/'current/packet.json';s=SITE/'status.json';program=(BASE/'current').resolve()
+ files=[BASE/'bin'/n for n in ['imap-admin','imap-deploy-gate','run-production.sh','production-maintenance.mjs','site-permissions.py']]+[pathlib.Path('/etc/systemd/system')/n for n in ['jcv-imap.service','jcv-imap-watchdog.service','jcv-imap-rollback.service','jcv-imap.timer','jcv-imap-watchdog.timer']]
+ return {'status':'OK','programRelease':program.name,'judgmentBundleId':selector(),'bundleManifestSha256':digest(program/'bundle-manifest.json'),'packetSha256':digest(p) if p.exists() else None,'siteStatus':json.loads(s.read_text()) if s.exists() else None,'rootOwnedSha256':{str(f):digest(f) for f in files},'timers':{u:subprocess.run(['/usr/bin/systemctl','is-active',u],capture_output=True,text=True).stdout.strip() for u in ['jcv-imap.timer','jcv-imap-watchdog.timer']}}
+def judgment_path(name):
+ return (name.startswith(DOMAIN+'research/') and name[len(DOMAIN+'research/'):].split('/')[0] in ['judgment','approvals','proposals','rubric','calendar','decisions'] and name.endswith(('.json','.jsonl'))) or (name.startswith('docs/specs/imap/reviews/') and name.endswith('.md'))
+def bundle_path(name):
+ return judgment_path(name) or any(name.startswith(DOMAIN+x+'/') for x in ['pipeline','lib','engine','render','schema']) or name.startswith(('node_modules/','source-metadata/','ops/')) or name in ['bundle-manifest.json','package.json','package-lock.json','first-release.mjs','frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-engine.mjs']
+def receive(sha,kind):
+ fd,path=tempfile.mkstemp(prefix='incoming-',suffix='.tar',dir=BASE/'incoming');tar=pathlib.Path(path);TEMP_PATHS.append(tar);h=hashlib.sha256();n=0
+ with os.fdopen(fd,'wb') as f:
+  while True:
+   b=sys.stdin.buffer.read(65536)
+   if not b:break
+   n+=len(b)
+   if n>(4*1024*1024 if kind=='sync-judgment' else 128*1024*1024):raise ValueError('size')
+   f.write(b);h.update(b)
+ if h.hexdigest()!=sha:raise ValueError('sha')
+ dest=pathlib.Path(tempfile.mkdtemp(prefix='verify-',dir=BASE/'incoming'));TEMP_PATHS.append(dest)
+ # Explicit uncompressed tar: a compressed bomb never reaches archive expansion.
+ with tarfile.open(tar,mode='r:') as t:
+  members=t.getmembers();seen=set();expanded=0
+  if len(members)>(512 if kind=='sync-judgment' else 10000):raise ValueError('member count')
+  for m in members:
+   name=m.name.removeprefix('./').rstrip('/');parts=pathlib.PurePosixPath(name).parts
+   if not name or name.startswith('/') or '..' in parts or name in seen:raise ValueError('path')
+   seen.add(name)
+   if m.isdir():continue
+   safe_link=(kind=='deploy-bundle' and m.issym() and (name,m.linkname) in [('node_modules/.bin/playwright','../playwright/cli.js'),('node_modules/.bin/playwright-core','../playwright-core/cli.js')])
+   if not (m.isfile() or safe_link):raise ValueError('type')
+   if not (judgment_path(name) if kind=='sync-judgment' else bundle_path(name)):raise ValueError('scope')
+   expanded+=m.size
+   if expanded>256*1024*1024:raise ValueError('expanded')
+  for m in members:
+   if m.isdir():continue
+   p=dest/m.name;p.parent.mkdir(parents=True,exist_ok=True,mode=0o755)
+   if m.issym():p.symlink_to(m.linkname)
+   else:
+    with t.extractfile(m) as src,p.open('xb') as out:shutil.copyfileobj(src,out)
+    os.chmod(p,0o644)
+ return dest,tar
+def verify_manifest(root):
+ manifest=json.loads((root/'bundle-manifest.json').read_text());rows=manifest['files']
+ if manifest.get('schema')!='imap.deployment-bundle/v1' or not re.fullmatch('[a-f0-9]{40}',manifest.get('sourceCommit','')):raise ValueError('manifest schema')
+ listed=set()
+ for row in rows:
+  name=row['path'];p=root/name
+  if name.startswith('/') or '..' in pathlib.PurePosixPath(name).parts or name in listed or not bundle_path(name) or p.is_symlink() or not p.is_file() or p.stat().st_size!=row['bytes'] or digest(p)!=row['sha256']:raise ValueError('manifest')
+  listed.add(name)
+ actual={str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() and not p.is_symlink()}
+ if actual!=listed|{'bundle-manifest.json'}:raise ValueError('manifest closure')
+ return manifest
+def update_manifest(root):
+ manifest=json.loads((root/'bundle-manifest.json').read_text())
+ manifest['files']=[{'path':str(p.relative_to(root)),'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(root.rglob('*')) if p.is_file() and not p.is_symlink() and p.name!='bundle-manifest.json']
+ (root/'bundle-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+ verify_manifest(root)
+def copied_changed(unpacked,old):
+ return any(not (old/src.relative_to(unpacked)).is_file() or digest(src)!=digest(old/src.relative_to(unpacked)) for src in unpacked.rglob('*') if src.is_file())
+def make_candidate(old,unpacked,sha):
+ # Bind the full current manifest to the data archive; never reuse a stale-code candidate.
+ key=hashlib.sha256((digest(old/'bundle-manifest.json')+sha).encode()).hexdigest();candidate=BASE/'releases'/('judgment-'+key)
+ if not candidate.exists():
+  temp=pathlib.Path(tempfile.mkdtemp(prefix='candidate-',dir=BASE/'incoming'));TEMP_PATHS.append(temp);shutil.copytree(old,temp,dirs_exist_ok=True,symlinks=True)
+  for src in unpacked.rglob('*'):
+   if src.is_file():dst=temp/src.relative_to(unpacked);dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst);os.chmod(dst,0o644)
+  update_manifest(temp);os.chmod(temp,0o755);os.replace(temp,candidate)
+ return candidate
+def supports_selector(root,bundle):
+ # Legacy rollback bundle only implements b; never silently ignore a newer selector.
+ return bundle=='2026-10-09-b' or bool(json.loads((root/'bundle-manifest.json').read_text()).get('o1Extension'))
+def rebuild(bundle):
+ run('/usr/bin/systemctl','start','jcv-imap.service')
+ actual=json.loads((STATE/'runs/input-manifest.json').read_text())['judgmentBundleId']
+ published=json.loads((SITE/'current/packet.json').read_text())['judgment']['bundleId']
+ if actual!=bundle or published!=bundle:raise ValueError('runtime selector readback')
+def approval(root,bundle):
+ code=r"import {readFileSync} from 'node:fs';import {checkApproval} from './lecture/新手投資講座/industry-map/pipeline/approval-gate.mjs';import {defaultCalendar,expectedTradeDate} from './lecture/新手投資講座/industry-map/pipeline/calendar.mjs';const root=process.argv[1],id=process.argv[2];const b=readFileSync(root+'/lecture/新手投資講座/industry-map/research/judgment/'+id+'.json','utf8');const parsed=JSON.parse(b);if(parsed.bundleId!==id)throw new Error('id mismatch');const r=readFileSync(root+'/lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json','utf8');checkApproval({bundle:parsed,bundleBytes:b,rubricBytes:r,root,evaluationDate:expectedTradeDate(new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),defaultCalendar()),runDate:process.argv[3]});"
+ today=datetime.now(ZoneInfo('Asia/Taipei')).strftime('%Y-%m-%d')
+ run('/usr/sbin/runuser','-u','jcv-imap','--',str(BASE/'runtime/bin/node'),'--input-type=module','-e',code,str(root),bundle,today,cwd=BASE/'current')
+def approved_program(sha):
+ # SHA supplied by the uploader is integrity only. O1 pins the accepted code independently.
+ return sha in json.loads((BASE/'approved-bundles.json').read_text())['bundleSha256']
+def capacity(sha):
+ # Preserve old program/site/raw/receipts. Stop before capacity is exhausted.
+ if shutil.disk_usage(BASE).free < 2*1024*1024*1024:raise ValueError('IMAP disk reserve')
+ if not (BASE/'accepted'/sha).exists() and len(list((BASE/'accepted').iterdir()))>=1000:raise ValueError('IMAP receipt capacity')
+def main():
+ if len(sys.argv)!=1:raise ValueError('argv')
+ header=sys.stdin.buffer.readline(513)
+ if len(header)>512:raise ValueError('header')
+ cmd=json.loads(header)['command']
+ if not re.fullmatch(PATTERN,cmd):raise ValueError('command')
+ parts=cmd.split();action=parts[0]
+ with (BASE/'.deployment.lock').open('a') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX)
+  if action=='status':emit(status());audit(action,'OK');return
+  if action=='rollback':
+   before=status()['siteStatus'];run('/usr/bin/systemctl','start','jcv-imap-rollback.service');permission();after=status()
+   if after['siteStatus']['activeReleaseId']!=before['previousReleaseId'] or after['siteStatus']['reasonCode']!='IMAP_ROLLED_BACK':raise ValueError('rollback readback')
+   emit(after);audit(action,'OK');return
+  sha=parts[-1]
+  if action=='deploy-bundle' and not approved_program(sha):raise ValueError('program not approved')
+  capacity(sha)
+  unpacked,tar=receive(sha,action);old=(BASE/'current').resolve();old_id=selector()
+  if action=='sync-judgment':
+   bundle=parts[1];changed=copied_changed(unpacked,old);candidate=make_candidate(old,unpacked,sha) if changed else old
+   if not supports_selector(candidate,bundle):raise ValueError('legacy runtime selector')
+   approval(candidate,bundle)
+   if changed:atomlink(candidate,BASE/'current')
+   select(bundle)
+   try:rebuild(bundle)
+   except Exception:atomlink(old,BASE/'current');select(old_id);raise
+   permission();receipt={**status(),'status':'SYNC_ACCEPTED_REBUILT','bundleId':bundle,'sha256':sha,'contentChanged':changed,'programSwitched':changed}
+  else:
+   verify_manifest(unpacked);candidate=BASE/'releases'/sha
+   if not candidate.exists():os.replace(unpacked,candidate)
+   for p in candidate.rglob('*'):
+    if not p.is_symlink():os.chmod(p,0o755 if p.is_dir() else 0o644)
+   os.chmod(candidate,0o755)
+   if not supports_selector(candidate,old_id):raise ValueError('legacy runtime selector')
+   approval(candidate,old_id)
+   same=(candidate/'bundle-manifest.json').read_bytes()==(old/'bundle-manifest.json').read_bytes()
+   if not same:atomlink(candidate,BASE/'current')
+   try:rebuild(old_id)
+   except Exception:atomlink(old,BASE/'current');raise
+   permission();receipt={**status(),'status':'DEPLOY_ACCEPTED','sha256':sha,'programSwitched':not same}
+  accepted=BASE/'accepted'/sha;accepted.mkdir(mode=0o700,exist_ok=True);shutil.copyfile(tar,accepted/'bundle.tar');os.chmod(accepted/'bundle.tar',0o600)
+  (accepted/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n');os.chmod(accepted/'receipt.json',0o600)
+  audit(action,'OK');emit(receipt)
+def cleanup():
+ for p in TEMP_PATHS:
+  if p.is_dir():shutil.rmtree(p)
+  else:p.unlink(missing_ok=True)
+if __name__=='__main__':
+ try:main()
+ except Exception:
+  syslog.syslog(syslog.LOG_AUTHPRIV|syslog.LOG_WARNING,'IMAP_ADMIN_REJECT validation or operation failed')
+  emit({'status':'DENIED','reasonCode':'IMAP_DEPLOY_VALIDATION_FAILED'});sys.exit(126)
+ finally:cleanup()

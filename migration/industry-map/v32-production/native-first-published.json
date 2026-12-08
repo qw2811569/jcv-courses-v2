@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-11(Sun) 10:49:52+0800",
+  "backupRoot": "/opt/jcv-imap/backups/v32-window-20261011T104629",
+  "releaseId": "20261011-1047-71b8b965",
+  "htmlSha256": "c5909cbf936053e64fce193a032fc1f0d58a36b50010baf4b94c35162817430f",
+  "packetSha256": "85553b54c965a9bf15e1432aa7872158a49cd7230cffd3a6c8969381bca82b8a",
+  "packetChangedPaths": [
+    "baselineRef.releaseId",
+    "releaseId"
+  ],
+  "features": {
+    "近 20 日：": true,
+    "今天因股價換級": true,
+    "B1-chart": true,
+    "C1-chart": true,
+    "D1-chart": true,
+    "E1-chart": true,
+    "F3-chart": true,
+    "G2-chart": true,
+    "重播": true
+  },
+  "checks": {
+    "program": true,
+    "manifest": true,
+    "packetOnlyReleaseIds": true,
+    "protectedHashes": true,
+    "selector": true,
+    "releaseIntegrity": true,
+    "normal": true,
+    "fullCacheNoCalls": true,
+    "runMatches": true,
+    "lieflatAbsent": true,
+    "features": true,
+    "externalReferences": true,
+    "http": true
+  },
+  "externalReferences": [],
+  "http": {
+    "imap": "401",
+    "imapCurrent": "401",
+    "font": "401",
+    "fontLicense": "401",
+    "course": "200",
+    "bridge": "200",
+    "p1": "200",
+    "podcast": "401"
+  },
+  "urls": {
+    "imap": "https://34-80-207-76.sslip.io/industry-map/",
+    "imapCurrent": "https://34-80-207-76.sslip.io/industry-map/current/",
+    "font": "https://34-80-207-76.sslip.io/industry-map/current/assets/fonts/InterVariable.woff2",
+    "fontLicense": "https://34-80-207-76.sslip.io/industry-map/current/assets/fonts/OFL.txt",
+    "course": "https://34-80-207-76.sslip.io/invest-class/",
+    "bridge": "http://127.0.0.1:9527/api/health",
+    "p1": "http://127.0.0.1:3000/healthz",
+    "podcast": "https://34-80-207-76.sslip.io/podcast/"
+  },
+  "nginxSha256": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e",
+  "timerSha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+  "timer": "NextElapseUSecRealtime=Mon 2026-10-12 07:10:00 UTC\nActiveState=active\nUnitFileState=enabled",
+  "run": {
+    "releaseId": "20261011-1047-71b8b965",
+    "runDateLabel": "2026-10-11(Sun)",
+    "dateLabel": "2026-10-08(Thu)",
+    "scope": "full",
+    "finmind": {
+      "actualCalls": 0,
+      "cacheHits": 23,
+      "quota": null
+    },
+    "cacheComplete": true
+  },
+  "status": {
+    "activeReleaseId": "20261011-1047-71b8b965",
+    "consecutiveFailures": 0,
+    "earlyComparison": null,
+    "earlyConfirmed": false,
+    "earlyMismatch": false,
+    "lastAttemptAt": "2026-10-11T02:47:57.737Z",
+    "lastSuccessAt": "2026-10-11T02:47:57.737Z",
+    "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+    "notificationPending": false,
+    "previousReleaseId": "20261010-1000-68bc4e7d",
+    "reasonCode": "OK",
+    "schema": "imap.status/v1",
+    "scope": "full",
+    "status": "normal",
+    "waitingReason": null
+  },
+  "df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root        49G   33G   16G  68% /"
+}

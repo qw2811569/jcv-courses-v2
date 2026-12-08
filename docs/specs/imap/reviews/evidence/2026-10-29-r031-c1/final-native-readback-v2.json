@@ -1,0 +1,52 @@
+{
+  "status": "PASS_FINAL_PROGRAM_PRESERVATION_WITH_VERIFIED_NATURAL_WATCHDOG_DELTA",
+  "at": "2026-10-30(Fri) 00:43:14 +0800",
+  "programSha256": "7ac2b61667b36be241ae4e14e2e7503c12a8d74a496e106fbc8cb236a5365291",
+  "manifestEntries": 1366,
+  "manifestSha256": "dd9852f1713cc4f44499971af98c3a7e0fd3b74e303829bb2c12cc083a033a78",
+  "commitBinding": true,
+  "producerDataTreeExactAcrossWatchdog": false,
+  "otherProducerDataTreeExact": true,
+  "verifiedNaturalPendingTimestampDelta": {
+    "attemptedAt": "2026-10-29T16:35:01.851Z",
+    "reasonCode": "IMAP_DEADLINE_MISSED"
+  },
+  "timerConfigurationExactNaturalNextElapseAdvanced": true,
+  "publishedPayloadExactExceptNaturalStatus": true,
+  "protectedMetadataAclUnitsTimersP2P3Exact": true,
+  "counter": {
+    "calls": 11,
+    "date": "2026-10-27",
+    "dateLabel": "2026-10-27(Tue)",
+    "limit": 40
+  },
+  "lockIdentities": {
+    "/opt/jcv-imap/.deployment.lock": {
+      "dev": 2049,
+      "ino": 48553
+    },
+    "/var/lib/jcv-imap/state/run.lock": {
+      "dev": 2049,
+      "ino": 47637
+    },
+    "/var/lib/jcv-imap/state/publish.flock": {
+      "dev": 2049,
+      "ino": 52626
+    },
+    "/var/lib/jcv-imap/state/finmind-budget.flock": {
+      "dev": 2049,
+      "ino": 5537
+    }
+  },
+  "siteCurrent": {
+    "dev": 2049,
+    "ino": 66333,
+    "target": "releases/20261029-1510-0026ef6d"
+  },
+  "readerStatus": "stale",
+  "readerReason": "IMAP_DEADLINE_MISSED",
+  "watchdogAt": "2026-10-29T16:35:01.851Z",
+  "fullCallsThisWindow": 0,
+  "finmindCallsThisWindow": 0,
+  "telegramCallsThisWindow": 0
+}

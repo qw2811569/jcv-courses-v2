@@ -1,0 +1,52 @@
+{
+  "status": "delivered",
+  "taskId": "imap-v32-staging-code-review",
+  "runId": "20261009T202140Z-ee4740",
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-staging-code-review/20261009T202140Z-ee4740/receipt.json",
+  "receiptSha256": "c2906ef52f4cac3eb1ea863ca1ce6b719b2c52e82e4a012fabbb51a2d682416b",
+  "outputSha256": "ac8342a07dc14598d769756678f022b580d007a9f325e3faadb61ddb0b3d7e55",
+  "sourceFiles": [
+    {
+      "path": "scripts/imap/staging.py",
+      "sourceSha256": "7d4601b48c408ce3d2ba89a5ed35129a08f3f8bf41acb3e64f9dcb54fcffaf5c"
+    },
+    {
+      "path": "scripts/imap/staging-admin.py",
+      "sourceSha256": "9b8e4e246d7a58891d04a8ed81aa991c90edc8b664f10153fd8753e6d6264b58"
+    },
+    {
+      "path": "scripts/imap/staging-v32-tools.py",
+      "sourceSha256": "4b7d470bea5e539995ac1877318cecba8fcf91d7ec90a7bbfbb2c22486ca2186"
+    },
+    {
+      "path": "scripts/imap/staging-fixture-admin.py",
+      "sourceSha256": "445fb23b75a1eae79ef892c0a08d6d8c460c91a86e6afa9c8994a65ff40a9fc9"
+    },
+    {
+      "path": "scripts/imap/staging-replay.mjs",
+      "sourceSha256": "de0b1cfaadb90f0527b61746ae28750ffcb8bc6c134abc5e22d763ad590022f8"
+    },
+    {
+      "path": "scripts/imap/staging-fixtures.conf",
+      "sourceSha256": "b1cb581b2f1b468944312d34917a255955aa55428ecb3d1be9ca8ade243273f9"
+    },
+    {
+      "path": "scripts/imap/verify-staging-fixtures.py",
+      "sourceSha256": "d705fb56c6a8959dcedb5a1cd2429db4e5f1aa0deb5c4053b4ca8cd4f46aa4be"
+    },
+    {
+      "path": "scripts/imap/e2e/export-fixtures.mjs",
+      "sourceSha256": "1f3c993e27d42c361ef829e273dbd85e8773d4b518260c5a0a65c448e7343fd1"
+    },
+    {
+      "path": "scripts/imap/STAGING.md",
+      "sourceSha256": "c7e809561eafb82cbc2db2392609ba44b3349d3e65b26249ac7c8e6131fdaa75"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v31-fixlist-r1.md",
+      "sourceSha256": "53a09a2157aa96bff03391640c7673121450d7bc92e71ef99af4d6de8718bedc"
+    }
+  ],
+  "outputVerified": true,
+  "scope": "STATIC_ONLY; same model as Codex"
+}

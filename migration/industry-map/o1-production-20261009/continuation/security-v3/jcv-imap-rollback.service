@@ -1,0 +1,18 @@
+[Unit]
+ConditionHost=jcv-dev*
+Description=JCV IMAP release rollback
+[Service]
+Type=oneshot
+User=jcv-imap
+Group=jcv-imap
+WorkingDirectory=/opt/jcv-imap/current
+Environment=IMAP_DATA_ROOT=/var/lib/jcv-imap
+ExecStart=/opt/jcv-imap/runtime/bin/node /opt/jcv-imap/bin/production-maintenance.mjs rollback
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/jcv-imap /srv/jcv-imap/site
+IPAddressDeny=169.254.169.254
+InaccessiblePaths=/etc/nginx

@@ -1,0 +1,14 @@
+{
+  "project": {
+    "permissions": [
+      "compute.projects.get",
+      "compute.projects.setCommonInstanceMetadata"
+    ]
+  },
+  "instance": {
+    "permissions": [
+      "compute.instances.get",
+      "compute.instances.setMetadata"
+    ]
+  }
+}

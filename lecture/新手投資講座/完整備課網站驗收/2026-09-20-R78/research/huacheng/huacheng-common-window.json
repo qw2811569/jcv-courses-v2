@@ -1,0 +1,185 @@
+{
+  "schema_version": "R78-huacheng-model.v1",
+  "model_status": "independent_review_not_canonical",
+  "stock": {
+    "code": "1519",
+    "name": "華城",
+    "direction": "重電／電網"
+  },
+  "price_basis": {
+    "date": "2026-09-16(Wed)",
+    "close": 706,
+    "source": "official TWSE raw/twse-20260916.json"
+  },
+  "comparison_price": {
+    "date": "2026-09-18(Fri)",
+    "close": null,
+    "note": "本輪沒有新增 9/18 official raw；不把缺資料冒充價格。"
+  },
+  "window": "2026H2–2027H1",
+  "shares": {
+    "latest_issued": 347468929,
+    "source": "TWSE 1150919 company basics; paid-in capital 3,474,689,290 / par 10",
+    "prior_r18_shares": 315880800,
+    "issue_found": "R18 used 315,880,800; latest official issued shares are 347,468,929, so prior EPS was high by ~10.0% before any operating change."
+  },
+  "official_actuals": {
+    "q1_revenue_k": 4756515,
+    "q1_operating_profit_k": 1008294,
+    "q1_parent_profit_k": 1038511,
+    "q1_eps": 3.29,
+    "q2_revenue_k": 5455671,
+    "q2_operating_profit_k": 1206081,
+    "q2_parent_profit_k": 1021252,
+    "q2_eps": 3.23,
+    "q2_net_margin": 0.18719090648977918,
+    "july_revenue_m": 2049.9,
+    "august_revenue_m": 1916.4,
+    "august_yoy_pct": 12.5
+  },
+  "base_assumptions": {
+    "q3_revenue_m": 5882.7,
+    "q4_revenue_m": 9108.7,
+    "h1_2027_revenue_m": 11488.7,
+    "net_margin": "Q2 2026 parent profit / revenue = 18.71909064898%; held constant for bridge, research assumption",
+    "order_delivery": "official 2025-12 company presentation supports capacity/production milestones, but no 2026Q4 booked-to-revenue amount was found in local official raw; backlog is not converted directly into Q4 revenue",
+    "guidance_status": "No company guidance found in local official corpus that gives 2026Q4 revenue or EPS; R18 revenue bridge assumptions remain research assumptions."
+  },
+  "bridge": {
+    "2026Q3": {
+      "revenue_m": 5882.7,
+      "net_margin": 0.18719090648977918,
+      "net_income_m": 1101.187945607424,
+      "eps": 3.1691695392062638,
+      "basis": "July + August actual plus September assumed equal to August; inherited R18 assumption"
+    },
+    "2026Q4": {
+      "revenue_m": 9108.7,
+      "net_margin": 0.18719090648977918,
+      "net_income_m": 1705.0658099434518,
+      "eps": 4.907102959825947,
+      "basis": "2025Q4 revenue 81.0bn × August 2026 YoY 1.125; inherited R18 assumption"
+    },
+    "2027H1": {
+      "revenue_m": 11488.7,
+      "net_margin": 0.18719090648977918,
+      "net_income_m": 2150.580167389126,
+      "eps": 6.189273307338297,
+      "basis": "2026H1 revenue × 1.125; inherited R18 assumption"
+    }
+  },
+  "base": {
+    "eps_full_precision": 14.265545806370508,
+    "eps_display": 14.27,
+    "pe": 30,
+    "value": 427.9663741911152,
+    "upside_pct": -39.38153340069189,
+    "required_pe_for_40pct": 69.28581727021017,
+    "old_r18_eps": 15.69,
+    "old_r18_value": 470.78,
+    "old_r18_upside_pct": -33.32,
+    "old_r18_gap_reason": "same operating bridge but obsolete 315.8808m share denominator"
+  },
+  "sensitivity": {
+    "20": {
+      "pe": 20,
+      "value": 285.31091612741017,
+      "upside_pct": -59.58768893379459
+    },
+    "25": {
+      "pe": 25,
+      "value": 356.6386451592627,
+      "upside_pct": -49.484611167243244
+    },
+    "30": {
+      "pe": 30,
+      "value": 427.9663741911152,
+      "upside_pct": -39.38153340069189
+    },
+    "35": {
+      "pe": 35,
+      "value": 499.29410322296775,
+      "upside_pct": -29.278455634140542
+    },
+    "40": {
+      "pe": 40,
+      "value": 570.6218322548203,
+      "upside_pct": -19.175377867589184
+    },
+    "49": {
+      "pe": 49,
+      "value": 699.0117445121549,
+      "upside_pct": -0.9898378877967517
+    },
+    "55": {
+      "pe": 55,
+      "value": 784.6050193503779,
+      "upside_pct": 11.133855432064866
+    },
+    "63": {
+      "pe": 63,
+      "value": 898.729385801342,
+      "upside_pct": 27.29877985854703
+    },
+    "69.28245": {
+      "pe": 69.28245,
+      "value": 988.3519640525743,
+      "upside_pct": 39.99319604144112
+    }
+  },
+  "catalyst": {
+    "q4_checkpoints": [
+      "2026-10: September revenue print",
+      "2026-11: Q3 financial statement and net margin",
+      "new backlog/recognition disclosure if company publishes one"
+    ],
+    "official_primary_status": "2025-12 official company presentation documents 3B 2026 production and Taichung expansion targeted 2027Q2 production; it does not prove 2026Q4 recognition.",
+    "official_company_ir": "https://www.fortune.com.tw/tw/Investor_area_03.html",
+    "external_context_urls": [
+      "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=9aa3630e-7e88-4942-b38e-cb787e3f4b44",
+      "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4d745b9a-dc9d-43e0-a216-9d71f9a5dec7"
+    ]
+  },
+  "source_hashes": {
+    "mops_q1": {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-1519-2026Q1.big5.html",
+      "sha256": "b456179a15f022d19bf1bfcad6cc11e47fdbdc426592f0f2b17cbc8bc393bce8",
+      "bytes": 561914
+    },
+    "mops_q2": {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-1519-2026Q2.big5.html",
+      "sha256": "58d8ef191cfff5d312f4d1c44de944dd967703d1656c65a6bbc0bf441c7f8553",
+      "bytes": 625984
+    },
+    "twse_basics": {
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/twse-company-basics-listed.json",
+      "sha256": "bfa7949fece2942248568ffe1b174fd93fed6de3ec48e5698eab8a1cb606a22f",
+      "bytes": 1326320
+    },
+    "twse_price": {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+      "sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff",
+      "bytes": 244816
+    },
+    "r18_model": {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "sha256": "b29ad5bf800daf8e892ea911f9e908e283bc03541ab3c7d37186e02b4ee72e86",
+      "bytes": 60158
+    },
+    "r18_finmind_receipt": {
+      "path": ".tmp/course-gap-closure-20260918-r18/raw/finmind-receipts.json",
+      "sha256": "1f05cea1cbcd0b96e2e3a802346be651a4f4739986aa686c7d9a4c6bacfb76a5",
+      "bytes": 14213
+    },
+    "monthly_revenue": {
+      "path": ".tmp/course-gap-closure-20260918-r18/raw/1519-TaiwanStockMonthRevenue.json",
+      "sha256": "ea2931ea3d71924bcaa94229e1dfb9dc19a539eca4c6448faecc7b435dfe6b3a",
+      "bytes": 2272
+    }
+  },
+  "conclusion": "Latest official issued shares reduce the inherited R18 bridge from EPS 15.69 / -33.32% to EPS 14.2655458064 / value 427.9664 at 30x / -39.38% versus 9/16 706. Orders and long lead times support demand visibility, but no local primary evidence closes 2026Q4 delivery-to-recognition or exact revenue. Do not upgrade to 40%; the unchanged bridge needs 69.28x to reach +40%, and 40x remains -19.18%.",
+  "review_limits": [
+    "No new 9/18 official price raw was available in the permitted corpus.",
+    "No 2026 company IR deck with exact Q4 order recognition amount was found locally; external order/backlog reports are retained as context, not promoted to company guidance."
+  ]
+}

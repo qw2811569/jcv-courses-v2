@@ -1,0 +1,106 @@
+{
+ "round": "R62b",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "scope": "story-keys scoped CSS 修復（46 頁中 31 頁提詞黏成一句）＋ VM 與 Artifact 同步",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 70",
+  "version_id": "1789834029-674b",
+  "prev_version_label": "Version 69",
+  "prev_version_id": "1789833456-33b1",
+  "created_new_artifact": false
+ },
+ "source": {
+  "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 3370902,
+  "sha256": "ebc3f7023f4b762e0e8886cedc9396726dfd9cb15337a25bd956c79b07925897",
+  "matches_freeze": true
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "long url + path + out_dir",
+   "bytes": 3371272,
+   "sha256": "33b37f55da4c542473baf676dd994f0d1e06c13d20259679f1a9c44db252be53",
+   "file_kept": true
+  },
+  {
+   "lane": "B",
+   "mode": "short url + path + out_dir",
+   "executed": false,
+   "note": "本輪未執行；只記實際跑過的 A 路，不補記未做的路"
+  },
+  {
+   "lane": "C/D",
+   "mode": "no-path",
+   "executed": false,
+   "note": "未執行。C 與 D 的本機檔名由 artifact id+version 決定會寫同一檔，不構成兩份獨立 raw；不冒稱四路"
+  }
+ ],
+ "byte_equality": {
+  "published_bytes": 3371272,
+  "source_bytes": 3370902,
+  "delta": 370,
+  "wrapper": "prefix 355 + suffix 15 = 370",
+  "core_sha256": "ebc3f7023f4b762e0e8886cedc9396726dfd9cb15337a25bd956c79b07925897",
+  "core_equals_source": true,
+  "verdict": "回讀剝除 wrapper 後與凍結來源逐位元組相等"
+ },
+ "content_verified_on_readback": {
+  "surface": "私人備課 Artifact",
+  "story_keys_css_present": true,
+  "note": "直接在回讀回來的檔案上驗，不是只驗本機來源"
+ },
+ "defect": {
+  "found_by": "R62 線上 classroom 第 43 頁目視（live-p43.png）",
+  "root_cause": "主稿一直在產 <div class=\"story-keys\"><span>，但 deck 樣式表從未定義該 class；builder 端缺樣式，不是主稿問題",
+  "blast_radius": "46 頁中 31 頁"
+ },
+ "fix": {
+  "file": "deck-selection-layout.mjs",
+  "export": "SELECTION_CSS",
+  "rule": "body.deck .story-keys 用 flex 分隔；第一項實心墨塊當主旨、其餘描邊；650px 以下改直列",
+  "print_generator_untouched": true
+ },
+ "vm": {
+  "baseline_release": "700e6a745fc96020faebde8309fe61ccfb1b95add37d31466fff43fa2416bc75",
+  "release_id": "a9805c7f3826076e7e82f0e3b3e3af40bd62603f8e2b46b53f96c418b5c5cd6f",
+  "payload_sha256": "cd7a46582fb063fad42857223c8066196dbc2fc68112bedfab4a5376b1fad288",
+  "manifest_sha256": "464f4701fd6791e23f91bb21f91291dc24ea9faab82c9ecf2d0c4ccf0ca5bc24",
+  "payload_streamed": true,
+  "payload_local_copy": false,
+  "http_readback": "live-http-readback.json（7 路全部逐位元組相符）",
+  "nginx_or_service_changed": false
+ },
+ "verification": {
+  "slides": 46,
+  "viewports": [
+   "1024x768",
+   "1280x800",
+   "1440x900",
+   "1280x720",
+   "1920x1080",
+   "390x844"
+  ],
+  "pages_with_overflow_elements": 0,
+  "story_key_span_collisions": 0,
+  "story_key_pages": 31,
+  "min_key_font_px": {
+   "projector_sizes": 18,
+   "390px": 17
+  },
+  "live_p43_verified_on_vm": true,
+  "check_deck_fits": "PASS 46 slides x 5 viewports"
+ },
+ "pre_existing_failures_not_caused_here": [
+  "check-deck-diagram-scale",
+  "check-figures-render",
+  "check-flow-layout",
+  "check-content-seams",
+  "check-runbook-slide-map"
+ ],
+ "pre_existing_evidence": "以加 CSS 前的 deck-selection-layout.mjs 備份重建後跑，同樣 rc=1",
+ "schema_note": "沿用 R62(V69) 收據結構：artifact.id / source{bytes,sha256} / readback[] / byte_equality{}。上一版我改掉了這個結構並漏了 artifact.id，helper 正確 FAIL；此版改回，不放寬 helper。"
+}

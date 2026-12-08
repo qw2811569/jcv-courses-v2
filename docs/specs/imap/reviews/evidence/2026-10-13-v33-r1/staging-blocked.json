@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-10-12T17:50:28.457500+00:00",
+  "status": "BLOCKED_STAGING_ACCESS_NOT_VALIDATED",
+  "ssh": {
+    "target": "35.206.219.205:22",
+    "exit": 255,
+    "error": "Connection timed out"
+  },
+  "gcp": {
+    "account": "joyce.lee@cctech-support.com",
+    "project": "jcv-code-dev-20261005",
+    "command": "compute instances describe jcv-staging",
+    "exit": 1,
+    "error": "This API method requires billing to be enabled"
+  },
+  "environmentMutations": 0,
+  "limitation": "Provider error and SSH failure only; actual billing/VM state not independently established; revision13 snapshot cannot establish current accessibility"
+}

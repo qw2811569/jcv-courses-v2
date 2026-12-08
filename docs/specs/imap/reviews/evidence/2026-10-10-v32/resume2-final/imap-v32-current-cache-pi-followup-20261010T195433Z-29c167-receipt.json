@@ -1,0 +1,200 @@
+{
+  "schema": "pi-task-receipt/v1",
+  "taskId": "imap-v32-current-cache-pi-followup",
+  "runId": "20261010T195433Z-29c167",
+  "status": "delivered",
+  "semanticAcceptance": "pending-integrator",
+  "reasons": [],
+  "startedAt": "2026-10-10T19:54:33.198Z",
+  "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+  "workspace": {
+    "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3",
+    "gitHead": "6d36d3fcc1a0916fc416274f162ea77d7279dfd2",
+    "expectedGitHead": null
+  },
+  "isolation": "任務檔案包＋工具層精確白名單；不是 OS 沙箱、不是憑證隔離。Pi 程序與擴充是同一 UID，讀得到 HOME（含 ~/.pi/agent/auth.json）。",
+  "paths": {
+    "runDir": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167",
+    "filesRoot": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/files",
+    "manifest": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/manifest.json",
+    "brief": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/brief.md",
+    "systemPrompt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/system-prompt.md",
+    "packet": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/packet.json",
+    "toolLog": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/tool-log.jsonl",
+    "events": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/events.jsonl",
+    "stderr": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/stderr.log",
+    "receipt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/receipt.json",
+    "lockPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/locks/imap-v32-current-cache-pi-followup.lock"
+  },
+  "manifestSha256": "6722bbe796b74c403f929ec3d2a230e3cf0d03b0af32471f0b6333d909826666",
+  "briefSha256": "dd51b89f472b983ab8e7bf58d996acd636bfc27b6f774858c9375d36d726185e",
+  "preambleInjected": true,
+  "limits": {
+    "maxFileBytes": 1048576,
+    "timeoutSec": 900,
+    "killGraceMs": 10000
+  },
+  "requested": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "thinking": "high",
+    "offline": true
+  },
+  "process": {
+    "piBin": "/home/chenkuichen/.local/bin/pi",
+    "piVersion": "1.1.0",
+    "node": "v24.13.1",
+    "codeSha256": {
+      "launcher": "6938bfb126fb154884c3653f46622370841ee9f2e95113eae610e525491328c3",
+      "runner": "d7ec54c46a4d69078e8e0420f07846edf5d0bab973c109705e6c4469b78ac4c6",
+      "tools": "2525a771ff2e93cf0ce0a8b7aaf33353ba77d0ceab563a650e50ce746933e016"
+    },
+    "argv": [
+      "--print",
+      "--mode",
+      "json",
+      "--no-session",
+      "--model",
+      "openai-codex/gpt-6.1-sol",
+      "--thinking",
+      "high",
+      "--no-builtin-tools",
+      "--tools",
+      "task_read,task_write",
+      "--no-extensions",
+      "-e",
+      "/home/chenkuichen/app/jcv-agent-bridge/scripts/lib/pi-task-tools.mjs",
+      "--no-skills",
+      "--no-prompt-templates",
+      "--no-themes",
+      "--no-context-files",
+      "--no-approve",
+      "--no-mcp",
+      "--offline",
+      "--append-system-prompt",
+      "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/system-prompt.md",
+      "--",
+      "依照上方任務說明執行。只能用 task_read／task_write；完成後依系統指示回報。"
+    ],
+    "envKeys": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "NO_COLOR",
+      "PATH",
+      "PI_SKIP_VERSION_CHECK",
+      "PI_TASK_PACKET",
+      "PI_TELEMETRY",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "pgid": 1555563,
+    "exitCode": 0,
+    "signal": null,
+    "spawnError": null,
+    "timedOut": false,
+    "interrupted": null,
+    "durationMs": 51311,
+    "groupGone": true,
+    "lockReleased": true
+  },
+  "observed": {
+    "eventLines": 1504,
+    "unparsedLines": 0,
+    "sessionHeader": true,
+    "assistantMessages": 7,
+    "models": [
+      "openai-codex/gpt-6.1-sol"
+    ],
+    "stopReasons": [
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "stop"
+    ],
+    "finalStopReason": "stop",
+    "finalErrorMessage": null,
+    "finalText": "已寫入 `.tmp/imap-v32-review/cache-delta/pi-followup.md`，列出具體 finding 與五份 sourceSHA。\n\n**F1 靜態結案：STATIC PASS**，不授予 runtime 授權。未實跑測試；部分故障分支與 live 恢復仍未驗證。\n\n建議主責執行：\n```sh\npython3 scripts/imap/test-staging-current-cache.py -v\n```",
+    "toolStarts": {
+      "task_read": 5,
+      "task_write": 1
+    },
+    "toolErrors": {}
+  },
+  "tools": {
+    "enabled": [
+      "task_read",
+      "task_write"
+    ],
+    "activeToolsObserved": [
+      "task_read,task_write"
+    ],
+    "activeToolsRecords": 2,
+    "blockedCalls": [],
+    "calls": {
+      "task_read": {
+        "ok": 5,
+        "rejected": 0
+      },
+      "task_write": {
+        "ok": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "files": {
+    "read": [
+      {
+        "path": "scripts/imap/staging-current-cache.py",
+        "sourceSha256": "557316aba7b11c5746252734c9d9330791aa968c1c3929a5bfe0a7733e5f0b0f"
+      },
+      {
+        "path": "scripts/imap/staging-nginx-location.conf",
+        "sourceSha256": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a"
+      },
+      {
+        "path": "scripts/imap/verify-staging.py",
+        "sourceSha256": "ffb272c0a3a9f54c89f04e0cb42d9663f1d6b3e0ebdd17c44f6ec5db8b924607"
+      },
+      {
+        "path": "scripts/imap/test-staging-current-cache.py",
+        "sourceSha256": "eec037f2c18c398345afe19083f09df54c44ecb47550536378096dcdaa05d3c7"
+      },
+      {
+        "path": ".tmp/imap-v32-review/resume4-staging-matrix-resume.py",
+        "sourceSha256": "550da95addb9a0a19efa6838f3b0760d32f41624f7306e29ac013be07d7d66a7"
+      }
+    ],
+    "write": [
+      {
+        "path": ".tmp/imap-v32-review/cache-delta/pi-followup.md",
+        "required": true,
+        "sourceSha256": null,
+        "declaredBaseSha256": null,
+        "outputSha256": "97973833d29bec7521f64825ef2c92965e58db5a8667d7b73929d21540666cde",
+        "bytes": 4059,
+        "writtenByTool": true,
+        "changed": true
+      },
+      {
+        "path": "PI-BLOCKED.json",
+        "required": false,
+        "sourceSha256": null,
+        "declaredBaseSha256": null,
+        "outputSha256": null,
+        "bytes": 0,
+        "writtenByTool": false,
+        "changed": false
+      }
+    ]
+  },
+  "unexpectedPacketFiles": [],
+  "endedAt": "2026-10-10T19:55:24.550Z",
+  "nextStep": "整合者讀 /home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/files 裡的產物、跑驗收；通過後 node scripts/lib/pi-task-runner.mjs apply /home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi-followup/20261010T195433Z-29c167/receipt.json"
+}

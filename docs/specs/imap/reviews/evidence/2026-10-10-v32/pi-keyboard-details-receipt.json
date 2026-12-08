@@ -1,0 +1,49 @@
+{
+  "status": "delivered",
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-r2-pi-keyboard-details/20261009T214318Z-65ae62/receipt.json",
+  "receiptSha256": "4ee55a53e3a8f98449d4a9857a1d408a9795aea86cae466e46b03f6befb2cf5f",
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "reads": [
+    {
+      "path": "scripts/imap/e2e/checks.mjs",
+      "sourceSha256": "93c2369cb2664f6e716dbee2d504ae824f358492f4dd121e3b33bebb02d448c4"
+    },
+    {
+      "path": "scripts/imap/e2e/v32-checks.mjs",
+      "sourceSha256": "9965a89e759563686f97ac7417ca119fad2140dfb85b518823bbd7bf36739e87"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/details-expand-full-matrix-failure.json",
+      "sourceSha256": "3b123089d8f4898141f517ea149f5d5714eaa1706b7bd746980b6f79255f7ce9"
+    },
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sourceSha256": "b8b35e4ae4c446ee0c90da77b80ac8f6c1558647a2a7b332776aa727a54c6c5f"
+    }
+  ],
+  "writes": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-keyboard-details.md",
+      "required": true,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": "fed8ca752152203408c5ae1d93da758dd6dd23ee035cc6636878bb2fdaec0349",
+      "bytes": 10809,
+      "writtenByTool": true,
+      "changed": true
+    },
+    {
+      "path": "PI-BLOCKED.json",
+      "required": false,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": null,
+      "bytes": 0,
+      "writtenByTool": false,
+      "changed": false
+    }
+  ],
+  "outputVerified": true
+}

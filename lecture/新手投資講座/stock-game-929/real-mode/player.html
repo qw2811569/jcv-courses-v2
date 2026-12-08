@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>真實股價五輪｜學員</title><link rel="stylesheet" href="game.css"><script src="game.js" defer></script></head>
+<body data-view="player"><main>
+  <header><p class="eyebrow">五輪股市小劇場 · 真實歷史股價</p><h1 id="stock-name">A 航商</h1><p>一家真實上市公司、當年的真實股價。成交價是當年下一交易日的真實開盤，今天的任何選擇都改不了它。</p></header>
+  <p id="connection" class="status" role="status">連線中…</p>
+  <section id="join-panel" class="panel"><h2>加入遊戲</h2><form id="join-form"><label for="nickname">你的暱稱</label><input id="nickname" name="nickname" maxlength="16" required autocomplete="nickname"><button type="submit">領取 100 萬元模擬資金</button></form><p class="hint">同一支手機會保存你的交易單；重開網頁可以接著玩。開局時會從已加入的人抽一位當主力。</p></section>
+  <section id="game-panel" hidden>
+    <div class="panel"><div class="topline"><span id="stage-label">準備開場</span><span id="phase-label"></span></div><p class="price-label" id="price-label"></p><p class="price"><span id="price">—</span> 元</p><p id="change" class="change"></p><p class="truth" id="truth"></p></div>
+    <div class="panel"><h2>這一階段的消息</h2><div id="news"></div><p id="supply" class="prompt"></p><div id="result"></div></div>
+    <div id="main-panel" class="panel main-card" hidden>
+      <h2>你是主力 <span class="badge">別張揚</span></h2>
+      <p>你手上有 <b id="main-lots">10</b> 張；已賣出 <b id="main-sold">0</b> 張，賣出均價 <b id="main-avg">—</b>。任務：散場前至少賣出 6 張，分數＝賣出均價。你也不知道之後的價格。</p>
+      <p>剩餘延後次數：<b id="main-delays">2</b>（最後一階段不能延後）</p>
+      <div id="main-decide" hidden>
+        <h3>這一階段的消息（只有你看得到）</h3><div id="main-private"></div><p id="main-pending" class="hint"></p>
+        <div class="buttons"><button data-disclose="publish">現在公布</button><button data-disclose="delay">延後一輪</button></div>
+        <h3>這一輪放出幾張給散戶</h3><div class="release-row"><button data-release="0">0 張</button><button data-release="1">1 張</button><button data-release="2">2 張</button><button data-release="3">3 張</button></div>
+        <p class="hint">放出的張數先賣給本輪想買的人；沒人買就退回你手上。</p>
+        <button id="main-submit" class="full">送出決定</button>
+      </div>
+      <p id="main-receipt" class="status" role="status"></p>
+    </div>
+    <div id="retail-panel" class="panel" hidden>
+      <h2><span id="my-name"></span> 的交易單 <span id="priority" class="badge" hidden>本輪抽籤優先</span></h2>
+      <div class="metrics"><div>總資產<strong id="wealth">—</strong></div><div>現金<strong id="cash">—</strong></div><div>持股<strong id="lots">—</strong></div><div>買賣剩餘<strong id="actions-left">4 次</strong></div></div>
+      <p class="hint">總資產＝現金＋持股 × 目前顯示的價格。每次只買或賣 1 張（1,000 股）；真的成交才扣一次。</p>
+      <div id="order-panel" hidden><h3>這一輪你要？</h3><div class="buttons"><button data-order="buy">買 1 張</button><button data-order="sell">賣 1 張</button><button data-order="hold" class="quiet full">觀望（不扣次數）</button></div><p class="hint">成交價是下一交易日開盤，現在還看不到。想買的人比張數多就抽籤，上一輪沒抽中的人優先。老師結算前可以改；沒按就觀望。</p></div>
+      <p id="order-receipt" class="status" role="status"></p>
+      <div id="my-review" hidden><h3>我的每一筆</h3><ol id="my-trades" class="history"></ol></div>
+    </div>
+    <div class="panel"><h2>走過的階段</h2><ol id="history" class="history"></ol></div>
+    <section id="reveal" class="panel" hidden>
+      <h2 id="reveal-title">揭曉</h2><p class="truth" id="reveal-truth"></p>
+      <h3>五則消息的真實日期</h3><div class="table-wrap"><table><thead><tr><th>階段</th><th>消息時間</th><th>原始標題</th><th>下一交易日開盤／收盤</th></tr></thead><tbody id="reveal-stages"></tbody></table></div>
+      <h3>主力做了什麼</h3><p id="reveal-main"></p><ul id="reveal-delayed"></ul>
+      <h3>抽籤紀錄</h3><ul id="reveal-lotteries"></ul>
+      <h3>散戶結果（名次含抽籤運氣）</h3><div class="table-wrap"><table><thead><tr><th>名次</th><th>暱稱</th><th>總資產</th><th>報酬</th><th>持股</th><th>抽籤 中／未中</th></tr></thead><tbody id="reveal-board"></tbody></table></div>
+      <h3 id="chart-title">真實日 K</h3><div id="price-chart" class="chart"></div><div id="chart-events" class="chart-events"></div><p id="chart-caption" class="hint"></p>
+    </section>
+  </section>
+</main></body></html>

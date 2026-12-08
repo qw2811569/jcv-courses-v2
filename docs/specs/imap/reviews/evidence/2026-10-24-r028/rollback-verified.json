@@ -1,0 +1,144 @@
+{
+  "at": "2026-10-24(Sat) 10:32:44 +0800",
+  "status": "PASS_SAFE_PROGRAM_AND_APPROVAL_RESTORED_FULL_NOT_ACCEPTED",
+  "program": "/opt/jcv-imap/releases/25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+  "manifestSha256": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+  "manifestEntriesVerified": 1352,
+  "approvalBytesExactRestored": true,
+  "oldAcceptedTarExact": true,
+  "newApprovalAbsent": true,
+  "protectedFilesUnchanged": 14,
+  "unitDropinTimerBytesUnchanged": true,
+  "timeout": "TimeoutStartUSec=30min",
+  "readerReleaseRetained": {
+    "coverage": {
+      "directions": 20,
+      "notRepriced": [],
+      "repriced": 20
+    },
+    "earlyComparison": null,
+    "files": {
+      "assets/fonts/InterVariable.woff2": {
+        "bytes": 352240,
+        "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+      },
+      "assets/fonts/OFL.txt": {
+        "bytes": 4380,
+        "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+      },
+      "data/stocks.json": {
+        "bytes": 2810469,
+        "sha256": "a9931d8008835030094b378bfaf6fba761adf86b81f54baf72134cc1c7949c29"
+      },
+      "index.html": {
+        "bytes": 300071,
+        "sha256": "4fe318b584c8f8fe357f8338370268f04221aaf197c3b99ff0b994b525c26971"
+      },
+      "packet.json": {
+        "bytes": 89583,
+        "sha256": "7fbcde6592814b956b40aaa1ea31aa0a3c39a5cd9ca74ab1d9dde32819cc1dad"
+      }
+    },
+    "fullMarketTradeDate": "2026-10-15",
+    "judgment": {
+      "approvedAt": "2026-10-09",
+      "bundleId": "2026-10-09-c",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+    },
+    "marketTradeDate": "2026-10-22",
+    "releaseId": "20261022-1510-9c72fb63",
+    "rubric": {
+      "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+      "version": "2026-10-09-negval"
+    },
+    "schema": "imap.public-release/v1",
+    "scope": "critical-early"
+  },
+  "publicPayloadBytesVerified": {
+    "assets/fonts/InterVariable.woff2": {
+      "bytes": 352240,
+      "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+    },
+    "assets/fonts/OFL.txt": {
+      "bytes": 4380,
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    "data/stocks.json": {
+      "bytes": 2810469,
+      "sha256": "a9931d8008835030094b378bfaf6fba761adf86b81f54baf72134cc1c7949c29"
+    },
+    "index.html": {
+      "bytes": 300071,
+      "sha256": "4fe318b584c8f8fe357f8338370268f04221aaf197c3b99ff0b994b525c26971"
+    },
+    "packet.json": {
+      "bytes": 89583,
+      "sha256": "7fbcde6592814b956b40aaa1ea31aa0a3c39a5cd9ca74ab1d9dde32819cc1dad"
+    }
+  },
+  "lockInodesUnchanged": {
+    "run.lock": 47637,
+    "publish.flock": 52626,
+    "finmind-budget.flock": 5537
+  },
+  "counter": {
+    "calls": 17,
+    "date": "2026-10-24",
+    "dateLabel": "2026-10-24(Sat)",
+    "limit": 40
+  },
+  "addedAttempts": [
+    "d3dbe5d5-a3f2-4914-be71-964c501e6ecf-finish.json",
+    "d3dbe5d5-a3f2-4914-be71-964c501e6ecf-start.json"
+  ],
+  "oneFullOnly": true,
+  "attempts": {
+    "start": {
+      "attemptId": "d3dbe5d5-a3f2-4914-be71-964c501e6ecf",
+      "evaluationDate": null,
+      "historicalReplay": false,
+      "runDate": "2026-10-24",
+      "scheduled": true,
+      "schema": "imap.attempt/v1",
+      "startedAt": "2026-10-24T02:30:39.059Z",
+      "state": "started"
+    },
+    "finish": {
+      "attemptId": "d3dbe5d5-a3f2-4914-be71-964c501e6ecf",
+      "finishedAt": "2026-10-24T02:30:54.321Z",
+      "report": {
+        "attemptId": "d3dbe5d5-a3f2-4914-be71-964c501e6ecf",
+        "cacheComplete": false,
+        "date": "2026-10-22",
+        "dateLabel": "2026-10-22(Thu)",
+        "endpoints": null,
+        "finmind": {
+          "actualCalls": 13,
+          "cacheHits": 4,
+          "quota": {
+            "checkedAt": "2026-10-24T02:30:39.095Z",
+            "limit": 6000,
+            "remaining": 5750,
+            "reserve": 100,
+            "used": 250
+          }
+        },
+        "finmindCalls": 13,
+        "historicalReplay": false,
+        "reasonCode": "G-DATA-05",
+        "runDate": "2026-10-24",
+        "runDateLabel": "2026-10-24(Sat)",
+        "scope": "full",
+        "status": "STOP"
+      },
+      "schema": "imap.attempt/v1",
+      "startedAt": "2026-10-24T02:30:39.059Z",
+      "state": "finished"
+    }
+  },
+  "sitePointers": {
+    "/srv/jcv-imap/site/current": "releases/20261022-1510-9c72fb63",
+    "/srv/jcv-imap/site/previous": null
+  },
+  "reasonBoundary": "G-DATA-05 generic failure; no individual row or provider root cause proven; no new full release or8908 publish acceptance"
+}

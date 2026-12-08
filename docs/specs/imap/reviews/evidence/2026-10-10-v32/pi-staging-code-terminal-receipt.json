@@ -1,0 +1,47 @@
+{
+  "status": "delivered",
+  "taskId": "imap-v32-staging-code-terminal",
+  "runId": "20261009T203559Z-b221ef",
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-staging-code-terminal/20261009T203559Z-b221ef/receipt.json",
+  "receiptSha256": "a0d0a4a7420228b979adf8d958c2b847a858df24350d45140f7a3f21e0c47ede",
+  "outputSha256": "ca0b899e1e92212359ed468f865288ea024c3f417267902ac018c102d1cf8218",
+  "sourceFiles": [
+    {
+      "path": "scripts/imap/staging-v32-tools.py",
+      "sourceSha256": "3c9355ce89154b82fc325d378cb639d4d010a0802b02887add35d061ec139e8d"
+    },
+    {
+      "path": "scripts/imap/staging-fixture-admin.py",
+      "sourceSha256": "811c459f2362f8a157f1a1577b353cad7c39d8560e283daf6aafc5a1a829ce93"
+    },
+    {
+      "path": "scripts/imap/test-staging-v32-tools.py",
+      "sourceSha256": "0dfcab8ba9a939549f5dd1cb37aac325cef9fe116ecc63b2bdb73234e0947956"
+    },
+    {
+      "path": "scripts/imap/staging-nginx-server.conf",
+      "sourceSha256": "e7709e8ecfe56d7b0a65470e9cdd4f08f71aa0f63211eb4dc382d9df48157d70"
+    },
+    {
+      "path": "scripts/imap/STAGING.md",
+      "sourceSha256": "c2a99ad664cd28e1c1305afc22bef97df908a8294e2eb91a6bd70d778ab8e7c7"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-staging-code-review-pi-followup.md",
+      "sourceSha256": "39c2c80e69f3a4d7f74d95c228e12e85b4e9b02db0c506f9b8471e008622b93f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/staging-tools-local-tests-terminal.json",
+      "sourceSha256": "37b9d4f90bac343c22d00cf4cca0324a183c8ff9f877f3a21d6237acb0bab5d5"
+    },
+    {
+      "path": ".tmp/imap-v32-staging-tools-terminal-tests.log",
+      "sourceSha256": "22b936666f88faae49f57239ac8e22363a8cb37e4ddc7b78848c200a0633e806"
+    }
+  ],
+  "outputVerified": true,
+  "scope": "STATIC_ONLY; same model as Codex, not independent cross-model signature"
+}

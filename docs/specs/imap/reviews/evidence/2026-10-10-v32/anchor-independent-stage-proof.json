@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "execution": "ACTUAL_FIREFOX_FIRST_ENTRY_FAULT_THEN_HEALTHY_RELOAD",
+  "sourceSha256": "9965a89e759563686f97ac7417ca119fad2140dfb85b518823bbd7bf36739e87",
+  "injected": 1,
+  "stages": [
+    {
+      "id": "details.direct-anchor-entry",
+      "pass": false,
+      "evidence": {
+        "stage": "entry",
+        "href": "#detail-1",
+        "expectedPath": "/industry-map/current/#detail-1",
+        "actualPath": "/industry-map/current/#detail-1",
+        "hash": "#detail-1",
+        "readyState": "complete",
+        "detailCount": 1,
+        "detailOpen": null,
+        "expandedVisible": false,
+        "error": "locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.direction-card[data-direction-id=\"1\"] > details').locator('.expanded').first() to be visible\u001b[22m\n\u001b[2m    11 × locator resolved to hidden <div class=\"expanded\">…</div>\u001b[22m\n"
+      }
+    },
+    {
+      "id": "details.direct-anchor-reload",
+      "pass": true,
+      "evidence": {
+        "stage": "reload",
+        "href": "#detail-1",
+        "expectedPath": "/industry-map/current/#detail-1",
+        "actualPath": "/industry-map/current/#detail-1",
+        "hash": "#detail-1",
+        "readyState": "complete",
+        "detailCount": 1,
+        "detailOpen": "",
+        "expandedVisible": true
+      }
+    }
+  ],
+  "acceptedClaim": "Entry FAIL remains distinct despite reload PASS; not a production defect or full-matrix acceptance."
+}

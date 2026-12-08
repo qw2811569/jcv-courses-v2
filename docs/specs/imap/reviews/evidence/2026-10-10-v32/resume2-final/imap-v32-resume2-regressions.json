@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "scope": "Requested IMAP/charts/tools, npm test including games and frozen, deploy scope, staging transaction and native identity tests; not repository-wide check:all",
+  "results": [
+    {
+      "suite": "imap-charts-tools",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/archive/legacy-929/pipeline/score-engine.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r91-q4-audit/catalyst-evidence.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/archive/verify-restore.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/engine/legacy-929/run-sandbox.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/engine/score-engine-v2.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/lib/packet-projector.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/lib/packet-validation.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/lib/valuation-math.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/core.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/data-tiers.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/early.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/ingest.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/live.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/v2-release.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/charts.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v2.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/test/legacy-929-oracle.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/test/p2-judgment-v2.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/test/p3b1-periodend.test.mjs",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/test/reproduce-a.test.mjs",
+        "scripts/imap/e2e/capture.test.mjs",
+        "scripts/imap/e2e/interaction.test.mjs",
+        "scripts/imap/e2e/near-point.test.mjs",
+        "scripts/imap/e2e/replay-mutation.test.mjs",
+        "scripts/imap/e2e/tool.test.mjs",
+        "scripts/imap/e2e/workers.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 164.55,
+      "log": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-regression-imap-charts-tools.log",
+      "logSha256": "9b074a8a3a4b0ffb0228bd9ecb07dac3d8c6b3be703bb879af6f41c00a241870",
+      "tests": 535,
+      "pass": 535,
+      "fail": 0
+    },
+    {
+      "suite": "npm-test",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 15.41,
+      "log": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-regression-npm-test.log",
+      "logSha256": "146c95e0279fa3f9ef4adf6090d4d4090e586138a479d6a86f8580fc7a042c07",
+      "tests": 64,
+      "pass": 64,
+      "fail": 0
+    },
+    {
+      "suite": "deploy-scope",
+      "command": [
+        "python3",
+        "scripts/imap/test-deploy-scope.py"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.1,
+      "log": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-regression-deploy-scope.log",
+      "logSha256": "163c923567e8e722b029dd76b77ba231a080456574f0151f1de8d0a35640da13"
+    },
+    {
+      "suite": "staging-tools",
+      "command": [
+        "python3",
+        "scripts/imap/test-staging-v32-tools.py",
+        "-v"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.65,
+      "log": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-regression-staging-tools.log",
+      "logSha256": "bb5f0f48c13444deb5a45ab37ed5cf903f983908354cb3112d1705002ac305b0",
+      "tests": 13,
+      "fail": 0
+    },
+    {
+      "suite": "native-identity",
+      "command": [
+        "python3",
+        "scripts/imap/test-staging-native-preflight.py",
+        "-v"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.08,
+      "log": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-regression-native-identity.log",
+      "logSha256": "f29d282465e9d8652f24edd05ea3f9c9f92979b542217aa94cc6a5551c769dcb",
+      "tests": 3,
+      "fail": 0
+    },
+    {
+      "suite": "current-cache",
+      "command": [
+        "python3",
+        "scripts/imap/test-staging-current-cache.py",
+        "-v"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.31,
+      "log": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-resume2-regression-current-cache.log",
+      "logSha256": "775ca5e73e8f33ae5a17d6b53580685199cf81b2a5017b6e81e88924cf2c8966",
+      "tests": 10,
+      "fail": 0
+    }
+  ]
+}

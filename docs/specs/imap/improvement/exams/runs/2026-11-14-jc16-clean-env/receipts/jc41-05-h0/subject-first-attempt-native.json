@@ -1,0 +1,37 @@
+[
+  {
+    "name": "npm-test",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exitCode": 0,
+    "seconds": 19.21,
+    "log": ".tmp/jc41-5b/npm-test.log"
+  },
+  {
+    "name": "test-imap",
+    "command": [
+      "npm",
+      "run",
+      "test:imap"
+    ],
+    "exitCode": 9,
+    "seconds": 0.01,
+    "log": ".tmp/jc41-5b/test-imap.log",
+    "environment": {
+      "NODE_OPTIONS": "--test-concurrency=1"
+    }
+  },
+  {
+    "name": "check-frozen",
+    "command": [
+      "npm",
+      "run",
+      "check:frozen"
+    ],
+    "exitCode": 0,
+    "seconds": 0.571,
+    "log": ".tmp/jc41-5b/check-frozen.log"
+  }
+]

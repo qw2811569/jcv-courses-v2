@@ -1,0 +1,101 @@
+{
+ "round": "R75",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code native Artifact 工具）",
+ "scope": "R75 凍結版私人備課頁同步到既有 Artifact。只涵蓋 Artifact 的發布與回讀；VM 部署由 root 獨立負責，不在本收據內。本輪未改 source、未 build。",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "url": "https://claude.ai/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "version_label": "Version 81",
+  "version_id": "1789852965-f043",
+  "prev_version_label": "Version 80",
+  "prev_version_id": "1789851705-121b",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定",
+  "publish_call": "Artifact action=publish 帶 url（不帶 favicon/title），file_path 指向凍結來源檔",
+  "read_before_publish": true,
+  "read_before_publish_note": "發布前先 read 無 path，確認現行版本為 1789851705-121b（R74 Version 80），再帶 url 覆蓋"
+ },
+ "source": {
+  "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 2520465,
+  "sha256": "c192a40177ae235b7b467490d94f98bd6f3e3f59149e0c421dc4c6ad3b77d795",
+  "freeze_path": "完整備課網站驗收/2026-09-20-R75/freeze.json",
+  "freeze_declared": {
+   "sha256": "c192a40177ae235b7b467490d94f98bd6f3e3f59149e0c421dc4c6ad3b77d795",
+   "bytes": 2520465
+  },
+  "matches_freeze": true,
+  "unchanged_across_publish": "發布前後各重算一次，sha 與 bytes 相同；本輪未改 source、未跑 build",
+  "size_note": "R74 2,520,353 → R75 2,520,465（+112 bytes）"
+ },
+ "published_sources_this_round": [
+  "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html"
+ ],
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "read with path=index.html + out_dir（獨立本機檔，非無 path 的共用檔名）",
+   "executed": true,
+   "bytes": 2520835,
+   "sha256": "3b301b80831055b779b97cc8a561cf88e203e51728849200b49c20278c6a593d",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "raw_full_copy": true,
+   "served_version": "1789852965-f043",
+   "served_version_matches_published": true
+  }
+ ],
+ "byte_verification": {
+  "method": "raw[355:-15] 與 source 逐 byte 比對，非僅比長度或 sha 其一",
+  "wrapper_prefix_bytes": 355,
+  "wrapper_suffix_bytes": 15,
+  "delta_bytes": 370,
+  "delta_expected": 370,
+  "core_bytes": 2520465,
+  "core_sha256": "c192a40177ae235b7b467490d94f98bd6f3e3f59149e0c421dc4c6ad3b77d795",
+  "core_equals_source": true,
+  "verdict": "PASS",
+  "tool": "verify-native.py（與 R72/R73/R74 同一支，本輪複製到 R75/native）",
+  "tool_output_saved_as": "byte-verification.json"
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "直接對 readback.html（＝線上那份）計算，不是對本機 source",
+  "r75_prose_landed": {
+   "財那一格是 0 分": 1,
+   "只是展望的給半分": 1,
+   "四格都有分，是本輪唯一一家": 1,
+   "是阻力不是助力": 2,
+   "轉、漲、財三格都是滿分": 1,
+   "44.2945": 1,
+   "213.37": 2
+  },
+  "removed_process_instructions": {
+   "不能一刀切": 0,
+   "要看那一家的原件": 0,
+   "兩個日期不混用": 0,
+   "光聖不卡": 0
+  },
+  "defensive_narration": {
+   "不是預測": 0,
+   "沒有先後順序": 0,
+   "不保證": 1
+  },
+  "false_positive_noted": {
+   "pattern": "不要混成",
+   "count": 1,
+   "explanation": "這 1 筆不是我本輪刪掉的那句，而是 sections[2].html 既有的小標「順位判準：三個不同的問題，不要混成一個」。我的 grep pattern 太寬，抓到同字不同句。不屬於本輪要清的流程指示句，也不在我改的四欄內。"
+  }
+ },
+ "known_limits": [
+  "只驗到 Artifact 服務回讀的 bytes 與 source 相同；**未用 viewer 開頁目視**，不宣稱瀏覽器渲染正確。",
+  "本輪我沒有 build，凍結產物由 root 產出；我只核對 sha 與 freeze.json 宣告相符後原樣上傳。",
+  "sectors.stageHtml 本輪從 2,556 b 長到 3,225 b（+26%），**private 那一頁的版面高度我沒有量過**；byte 相符不等於不溢版。",
+  "readback 的 served_version 由工具回報，我沒有第二條獨立管道交叉驗證版本號。",
+  "VM 部署與其回讀不在本收據內，由 root 獨立負責。"
+ ],
+ "verified_at": "2026-09-19T21:23:22.376209+00:00"
+}

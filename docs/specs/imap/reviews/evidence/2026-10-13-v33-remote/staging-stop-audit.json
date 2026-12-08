@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-10-13(Tue) 05:26:39 +0800",
+  "query": "resource.type=\"gce_instance\" AND resource.labels.instance_id=\"3948745368206475401\" AND protoPayload.methodName:\"compute.instances.stop\" AND timestamp>=\"2026-10-12T21:11:39.286416+00:00\" AND timestamp<=\"2026-10-12T21:26:39.286416+00:00\"",
+  "entries": [
+    {
+      "operation": {
+        "id": "operation-1791840224200-65dab500ec6b1-35ca7f1f-119d6b38",
+        "last": true,
+        "producer": "compute.googleapis.com"
+      },
+      "protoPayload": {
+        "authenticationInfo": {
+          "principalEmail": "joyce.lee@cctech-support.com"
+        },
+        "methodName": "v1.compute.instances.stop",
+        "status": {}
+      },
+      "timestamp": "2026-10-12T21:24:35.679499Z",
+      "clockTaipei": "2026-10-13(Tue) 05:24:35 +0800"
+    },
+    {
+      "operation": {
+        "first": true,
+        "id": "operation-1791840224200-65dab500ec6b1-35ca7f1f-119d6b38",
+        "producer": "compute.googleapis.com"
+      },
+      "protoPayload": {
+        "authenticationInfo": {
+          "principalEmail": "joyce.lee@cctech-support.com"
+        },
+        "methodName": "v1.compute.instances.stop",
+        "status": {}
+      },
+      "timestamp": "2026-10-12T21:23:44.175441Z",
+      "clockTaipei": "2026-10-13(Tue) 05:23:44 +0800"
+    }
+  ]
+}

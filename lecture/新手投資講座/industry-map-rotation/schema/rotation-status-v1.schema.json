@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-status-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "provenance",
+    "channel",
+    "scope",
+    "evaluationDate",
+    "cutoffAt",
+    "coverage",
+    "commitId",
+    "state",
+    "ledgerObservationEligible"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.rotation-status/v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "provenance": {
+      "const": "TEST/SYNTHETIC"
+    },
+    "channel": {
+      "const": "rotation"
+    },
+    "scope": {
+      "enum": [
+        "rotation-full",
+        "rotation-partial",
+        null
+      ]
+    },
+    "evaluationDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "cutoffAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "directions",
+            "active",
+            "carried",
+            "pending",
+            "label"
+          ],
+          "properties": {
+            "directions": {
+              "const": 20
+            },
+            "active": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "carried": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "pending": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commitId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "state": {
+      "enum": [
+        "effective-if-current",
+        "STOP"
+      ]
+    },
+    "ledgerObservationEligible": {
+      "const": false
+    },
+    "reasonCode": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "STOP"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reasonCode"
+        ],
+        "properties": {
+          "scope": {
+            "type": "null"
+          },
+          "coverage": {
+            "type": "null"
+          },
+          "commitId": {
+            "type": "null"
+          },
+          "reasonCode": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "coverage": {
+            "type": "object"
+          },
+          "commitId": {
+            "type": "string"
+          }
+        },
+        "not": {
+          "required": [
+            "reasonCode"
+          ],
+          "properties": {
+            "reasonCode": {}
+          }
+        }
+      }
+    }
+  ]
+}

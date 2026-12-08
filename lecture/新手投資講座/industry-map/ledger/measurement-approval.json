@@ -1,0 +1,29 @@
+{
+  "allowRepeat": true,
+  "decidedAt": "2026-11-14T02:46:05Z",
+  "decidedAtBasis": "confirmation-received-in-JC-44",
+  "role": "owner",
+  "ruleSha256": "2e2b35cb9cc198747833fa401c99df2670f2ae9e89f3c0df9310187c52d356a6",
+  "schema": "imap.measurement-approval/v1",
+  "scope": {
+    "benchmarkPolicy": "own-market",
+    "horizonSessions": 20,
+    "operator": "gt",
+    "purpose": "research-order-relative-performance-association",
+    "returnBasis": "provider-adjusted-vs-official-total-return-index",
+    "rhs": "0"
+  },
+  "source": {
+    "priorConfirmation": { "task": "JC-44", "relay": "t64" },
+    "relay": "app space Assistant via JC-45",
+    "repository": "jcv-self-media",
+    "branch": "research/entry-20261112",
+    "path": "research/docs/harness-evolution/v2-final-design.md",
+    "commit": "432ab0319febbb7e694d94996896b7dd66113ca7",
+    "section": "12, question 2",
+    "ownerApprovedOn": "2026-11-14",
+    "statement": "本人已同意研究層 v2 定稿 §12 三題。二十交易日代表股相對所屬市場含息報酬大於零僅作代理量測，觀察研究排序與後續相對表現的關聯，不能當交易訊號。",
+    "task": "JC-45"
+  },
+  "status": "adopted"
+}

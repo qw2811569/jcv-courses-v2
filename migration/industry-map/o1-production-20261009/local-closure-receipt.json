@@ -1,0 +1,34 @@
+{
+  "status": "LOCAL_CLOSURE_PREVIEW_PASS_NOT_PRODUCTION",
+  "sourceCommit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918",
+  "releaseId": "20261008-0000-989c3048",
+  "staging": "/tmp/imap-o1-closure-gSmgZl/staging/20261008-0000-989c3048-087dff1f-8366-477b-99f5-f48ef33d5a7f",
+  "gates": [
+    "G-CAL-01",
+    "G-DATA-01",
+    "G-DATA-02",
+    "G-DATA-03",
+    "G-DATA-04",
+    "G-DATA-05",
+    "G-ENG-01",
+    "G-ENG-02",
+    "G-ENG-03",
+    "G-DET-01",
+    "G-REND-02",
+    "G-REND-03",
+    "G-REND-04",
+    "G-PROV-01",
+    "G-REND-01"
+  ],
+  "marketDate": "2026-10-08(Thu)",
+  "evaluationDate": "2026-10-08(Thu)",
+  "runDate": "2026-10-09(Fri)",
+  "comparison": {
+    "directions": 20,
+    "differences": 0
+  },
+  "packetSha256": "cfa14cb334cbc17427503bf721cd909bd45702a6501a9ca6cbb71a36b3f4db45",
+  "baselinePacketSha256": "6b7a8370919c915c296f437f9a78cb475a8e8ff35ea0a87baad356708d63cb0f",
+  "externalFetches": 0,
+  "notes": "既有開發輸入只用於閉包驗證；正式版仍須正式主機自行擷取。"
+}

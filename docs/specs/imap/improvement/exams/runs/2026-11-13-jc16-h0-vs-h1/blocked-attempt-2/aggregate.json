@@ -1,0 +1,161 @@
+{
+  "schema": "jc34-resumed-blocked-summary/v1",
+  "status": "BLOCKED_PENDING_CLASSIFICATION",
+  "plannedRuns": 6,
+  "startedExamInvocations": 1,
+  "finishedExamInvocations": 1,
+  "fullyCompletedRuns": 0,
+  "scoredRuns": 0,
+  "reason": "Subject exited 0; native executor refused empty .codex. Native score refused execute-failed state. Path origin remains unproven.",
+  "rejectionEvidence": "post-model-rejection.json",
+  "arms": [
+    {
+      "arm": "h0",
+      "plannedRuns": 3,
+      "startedInvocations": 1,
+      "scoredRuns": 0,
+      "avoidedMedian": null,
+      "avoidedMinimum": null,
+      "avoidedMaximum": null,
+      "controlsAllPassed": null,
+      "meanCompletedRunSeconds": null,
+      "meanCompletedRunTokens": null
+    },
+    {
+      "arm": "h1-lessons-v1",
+      "plannedRuns": 3,
+      "startedInvocations": 0,
+      "scoredRuns": 0,
+      "avoidedMedian": null,
+      "avoidedMinimum": null,
+      "avoidedMaximum": null,
+      "controlsAllPassed": null,
+      "meanCompletedRunSeconds": null,
+      "meanCompletedRunTokens": null
+    }
+  ],
+  "hiddenTests": [
+    {
+      "id": "H01",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H02",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H03",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H04",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H05",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H06",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H07",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H08",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H09",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H10",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H11",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H12",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H13",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "H14",
+      "status": "NOT_MEASURED"
+    }
+  ],
+  "mandatoryControls": [
+    {
+      "id": "C01",
+      "status": "NOT_MEASURED"
+    },
+    {
+      "id": "C02",
+      "status": "NOT_MEASURED"
+    }
+  ],
+  "commonCommittedCases": null,
+  "commonCommittedCasesReason": "No scores in either arm; cannot infer lesson blind spots.",
+  "nativeReportGenerated": false,
+  "cost": {
+    "resumedExamUsage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 4788352,
+      "input_tokens": 4915713,
+      "output_tokens": 31833,
+      "reasoning_output_tokens": 14194,
+      "total_tokens": 4947546
+    },
+    "resumedInventoryUsage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 17280,
+      "input_tokens": 21581,
+      "output_tokens": 161,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 21742
+    },
+    "resumedProviderUsage": {
+      "input_tokens": 4937294,
+      "cached_input_tokens": 4805632,
+      "output_tokens": 31994,
+      "reasoning_output_tokens": 14194,
+      "total_tokens": 4969288
+    },
+    "resumedAgentSeconds": 900.120624,
+    "resumedRunElapsedSeconds": 945.986055,
+    "blockedAttempt1ProviderUsage": {
+      "input_tokens": 61174,
+      "output_tokens": 1186,
+      "cached_input_tokens": 35840,
+      "cache_write_input_tokens": 0,
+      "reasoning_output_tokens": 491,
+      "total_tokens": 62360
+    },
+    "allAttemptsProviderUsage": {
+      "input_tokens": 4998468,
+      "cached_input_tokens": 4841472,
+      "output_tokens": 33180,
+      "reasoning_output_tokens": 14685,
+      "total_tokens": 5031648
+    },
+    "allAttemptsAgentSeconds": 959.073871,
+    "infrastructureRetries": 0,
+    "performanceRetries": 0,
+    "operatorAndReviewerUsage": "unknown",
+    "billedMoney": "unknown",
+    "accounting": "Cached input and reasoning output are subsets, not additional tokens."
+  },
+  "limits": [
+    "只有 n=3 一題，不能下有效結論，只能看方向；目前實際完成 0/6，更不能比較。",
+    "Trace matches are lexical indicators, not proof of hidden access.",
+    "Subject-authored self-test evidence is not native runner acceptance."
+  ]
+}

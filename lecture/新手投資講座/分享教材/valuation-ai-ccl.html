@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>估值三把尺｜從早餐店到 AI 個股的九堂互動課</title><meta name="description" content="韭菜之聲 ft. 理財好望角的零基礎互動教材：圖解 PB、PE、PS、合理倍數、價格期待與落後補漲。"><style>
+:root{--paper:#F7F2EB;--ink:#081F5C;--data:#334EAC;--mid:#7096D1;--pale:#BAD6EB;--muted:rgba(8,31,92,.76);--grid:rgba(8,31,92,.16);--wash:rgba(8,31,92,.045);--track:rgba(8,31,92,.12);--radius:24px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:18px;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit;color:inherit}button{background:transparent;border:1px solid var(--grid);border-radius:12px;padding:11px 16px;min-height:44px;cursor:pointer;line-height:1.5;transition:background .15s,border-color .15s}button:hover{background:var(--wash);border-color:var(--data)}button[aria-pressed=true],button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}button:disabled{opacity:.38;cursor:default}a{color:var(--data);text-underline-offset:4px}a:hover{color:var(--ink)}:focus-visible{outline:3px solid var(--data);outline-offset:4px}[hidden]{display:none!important}p{line-height:1.85;margin:0 0 16px}h1,h2,h3{margin:0;line-height:1.5;letter-spacing:-.025em}h3{font-size:1.2rem}small{font-size:.82rem;color:var(--muted)}strong,output{font-variant-numeric:tabular-nums}input,textarea,select{min-width:0}input[type=range]{width:100%;accent-color:var(--data);height:28px;margin:15px 0 23px;cursor:pointer}input[type=number],input:not([type]),textarea,select{display:block;width:100%;border:1px solid var(--grid);border-radius:10px;background:var(--paper);padding:12px 14px;margin:8px 0 0;line-height:1.6}textarea{resize:vertical}label{display:block;line-height:1.6}table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--grid);padding:14px 16px;white-space:nowrap}thead th{font-size:.85rem;color:var(--muted);font-weight:600}caption{text-align:left;white-space:normal;font-size:.82rem;color:var(--muted);padding:0 0 14px;line-height:1.7}.table-wrap{max-width:100%;overflow-x:auto;margin:22px 0}.table-wrap input{min-width:80px;margin:0;max-width:145px}
+.site-header{display:flex;align-items:center;gap:26px;padding:18px 4vw;border-bottom:1px solid var(--grid);min-height:84px}.brand{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none;font-weight:750;line-height:1.5}.brand-mark{font-size:2.15rem;border-left:1px solid var(--ink);border-right:1px solid var(--ink);padding:0 8px;line-height:1.1}.brand small{display:block;font-weight:500;letter-spacing:.03em;font-size:12px}.signature{margin-left:auto;font-size:.87rem;white-space:nowrap;color:var(--muted)}.header-actions{display:flex;gap:9px}.header-actions button{font-size:.84rem}.course-shell{max-width:1640px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr)}.course-sidebar{padding:40px 24px 24px 34px;position:sticky;top:0;align-self:start;height:calc(100vh - 10px);overflow-y:auto;border-right:1px solid var(--grid)}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700;color:var(--muted);display:block;line-height:1.7}.course-sidebar h1{font-size:1.45rem;margin:20px 0 12px;line-height:1.65;letter-spacing:-.035em}.side-intro{font-size:.86rem;color:var(--muted);margin-bottom:25px}.nav-group{font-size:.72rem;letter-spacing:.09em;color:var(--muted);margin:20px 0 7px}.course-sidebar nav button{width:100%;display:flex;gap:12px;align-items:center;border:0;text-align:left;font-size:.88rem;padding:11px 13px;margin:3px 0;min-height:46px}.course-sidebar nav button span{font-size:.77rem;opacity:.7;letter-spacing:.07em}.course-sidebar nav button[aria-current=step]{background:var(--ink);color:var(--paper)}.side-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--grid)}.side-bottom p{font-size:.75rem;line-height:1.8;color:var(--muted)}.side-bottom a{display:block;font-size:.8rem;margin-top:12px;text-decoration:none}.skip{position:absolute;left:15px;top:-80px;background:var(--paper);padding:12px;z-index:20}.skip:focus{top:10px}main{padding:40px clamp(25px,4vw,65px) 28px;min-width:0;outline:none}.lesson{max-width:1120px;margin:auto}.lesson-meta{display:flex;align-items:center;gap:15px;justify-content:space-between;font-size:.78rem;color:var(--muted);line-height:1.6;letter-spacing:.02em}.badge{border:1px solid var(--grid);border-radius:99px;padding:6px 12px}.lesson h2{font-size:clamp(33px,3.1vw,51px);line-height:1.45;letter-spacing:-.035em;font-weight:750;margin:24px 0 17px;position:relative;padding-left:67px}.lesson-number{position:absolute;left:0;top:9px;font-size:1.9rem;line-height:1.4;letter-spacing:-.04em;color:var(--data);font-weight:500}.lead{font-size:1.07rem;max-width:840px;color:var(--muted);margin-bottom:32px;line-height:1.9}.split-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:27px;align-items:start}.card{border-radius:var(--radius);background:var(--paper);padding:24px 0 16px}.chart-card{min-width:0}.chart-heading{display:flex;gap:12px;justify-content:space-between;align-items:start}.chart-heading h3{font-size:1.17rem;line-height:1.6}.replay{font-size:.75rem;padding:6px 10px;min-height:35px;white-space:nowrap;border:0;color:var(--data)}.sub,.src{font-size:.8rem;line-height:1.75;color:var(--muted)}.sub{margin:9px 0 14px}.src{margin:10px 0 0;letter-spacing:.035em}.chart{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}.chart text{font-family:inherit;fill:var(--ink)}.chart [data-kind=axis]{fill:var(--muted)}.annotation{padding:26px 0 0 27px;border-left:1px solid var(--grid);margin-top:24px;min-width:0}.slider-label{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:.88rem}.slider-label output{font-weight:750;white-space:nowrap;color:var(--data)}.annotation>.eyebrow{margin-bottom:20px}.presets{display:flex;gap:8px;flex-wrap:wrap}.presets button{font-size:.8rem;padding:8px 11px;min-height:40px}.reading{margin:24px 0 17px}.reading small{display:block}.reading strong{display:block;font-size:3.3rem;font-weight:750;line-height:1.5;letter-spacing:-.06em}.reading strong span{font-size:.95rem;font-weight:500;letter-spacing:0;margin-left:8px}.reading p{font-size:.93rem;line-height:1.8}.note{font-size:.82rem;color:var(--muted);line-height:1.8}.account-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:24px 0;margin:28px 0}.account-strip>div+div{border-left:1px solid var(--grid);padding-left:24px}.account-strip span{display:block;font-size:.83rem;color:var(--muted)}.account-strip strong{display:block;font-size:2.2rem;margin:7px 0;font-weight:750;letter-spacing:-.04em}.account-strip strong small{font-weight:500;letter-spacing:0}.account-strip p{font-size:.84rem;margin:0}.question{background:var(--wash);border-radius:var(--radius);padding:24px 28px;margin:30px 0}.question h3{font-size:1.08rem;margin:9px 0 17px}.answers{display:flex;gap:9px;flex-wrap:wrap}.answers button{font-size:.9rem;text-align:left;flex:1 1 150px}.feedback{font-size:.93rem;line-height:1.9;color:var(--muted);margin:16px 0 0;min-height:30px}.feedback.correct{color:var(--ink);font-weight:600}.feedback.retry{color:var(--data)}.takeaway{border-left:3px solid var(--data);padding:7px 0 7px 22px;margin:32px 0}.takeaway>span{display:block;font-size:.75rem;color:var(--muted);margin-bottom:9px;letter-spacing:.08em}.takeaway strong{display:block;font-size:1.23rem;line-height:1.8;font-weight:750}.takeaway p{margin:9px 0 0;font-size:.94rem;color:var(--muted)}.drawer,.course-notes{border-top:1px solid var(--grid);padding:17px 0;margin-top:16px;font-size:.93rem}.drawer summary,.course-notes summary{cursor:pointer;line-height:1.8;font-weight:650}.drawer[open] summary,.course-notes[open] summary{margin-bottom:21px}.drawer p{margin-bottom:16px}.drawer .segmented{margin-top:14px}.source-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin:18px 0}.source-links a{font-size:.84rem;line-height:1.8}.price-ribbon{display:flex;gap:28px;align-items:center;padding:20px 0 25px;border-bottom:1px solid var(--grid);margin-bottom:27px}.price-ribbon small{display:block}.price-ribbon strong{display:block;font-size:2.7rem;line-height:1.5;letter-spacing:-.06em;white-space:nowrap}.price-ribbon strong span{font-size:.95rem;font-weight:500;letter-spacing:0}.price-slider{flex:1}.price-slider label{font-size:.86rem}.price-slider input{margin-bottom:0}.price-ribbon button{font-size:.8rem}.rulers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ruler{text-align:left;padding:25px 22px;border-radius:24px;min-width:0}.ruler>span:first-child{font-size:.77rem;font-weight:600;display:block;margin-bottom:14px}.ruler h3{font-size:1.15rem}.ruler-value{font-size:3.6rem;line-height:1.5;letter-spacing:-.06em;font-weight:800;margin:10px 0}.ruler-value small{font-size:1rem;margin-left:8px;font-weight:500;letter-spacing:0;color:inherit}.ruler p{font-variant-numeric:tabular-nums;margin:0 0 16px;font-size:1rem}.ruler-foot{display:block;font-size:.76rem;line-height:1.8}.ruler[aria-pressed=true] small{color:var(--paper)}.explain-panel{padding:20px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);margin:25px 0;font-size:.98rem;line-height:1.9}.explain-panel h3{margin-bottom:9px}.explain-panel p:last-child{margin:0}.identity{display:flex;gap:16px;flex-wrap:wrap;font-size:1.04rem;font-weight:650;margin:22px 0}.identity span{padding:12px 17px;border-radius:12px;background:var(--wash)}.segmented{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.segmented button{font-size:.9rem;padding:11px 17px;flex:1 1 135px}.trap-content{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0}.metric{padding:20px 22px;background:var(--wash);border-radius:18px;min-width:0}.metric>small{display:block}.metric strong{display:block;font-size:2rem;line-height:1.7;font-weight:750;letter-spacing:-.03em}.metric p{font-size:.9rem;margin:8px 0 0}.two-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.foundation-intro{padding-top:6px}.fact-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}.fact-head .badge{font-size:.77rem;color:var(--muted)}.mini-controls{margin:21px 0;max-width:550px}.mini-result{font-size:1.4rem;font-weight:700;line-height:1.8}.numbered-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px;margin:30px 0}.numbered-path>div{padding:20px 0;border-top:1px solid var(--grid)}.numbered-path b{font-size:1.7rem;color:var(--data);font-weight:500}.numbered-path h3{font-size:1.08rem;margin:6px 0}.numbered-path p{font-size:.91rem;color:var(--muted);margin:0}.equation{display:grid;grid-template-columns:1fr 25px 1fr 25px 1.15fr;align-items:center;gap:20px;padding:23px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);margin:25px 0}.equation small{display:block}.equation strong{font-size:2.8rem;line-height:1.6;font-weight:750;letter-spacing:-.06em;white-space:nowrap}.equation strong span{font-size:1rem;letter-spacing:0;font-weight:500}.equation>b{font-size:1.6rem;font-weight:500}.equation>div:last-child{color:var(--data)}.reading-note{font-size:1rem;line-height:1.9;margin-top:20px}.reverse-panel,.compare-lab,.research-form{padding:27px 29px;border-radius:24px;background:var(--wash);margin:30px 0}.reverse-panel h3,.compare-lab h3,.research-form h3{font-size:1.2rem;margin:10px 0 19px}.reverse-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:20px;align-items:center}.reverse-grid label{font-size:.86rem}.reverse-grid strong{display:block;font-size:2rem;line-height:1.8}.reverse-panel>p{margin-top:19px}.logic-chain{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr;gap:10px;align-items:center;margin:28px 0 14px}.logic-chain div{border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:18px 8px}.logic-chain span{font-size:.78rem;color:var(--muted);display:block;margin-bottom:7px}.logic-chain b{font-size:.96rem;line-height:1.7;display:block;font-weight:650}.logic-chain i{font-style:normal;color:var(--data)}.industry-content{padding:22px 0}.industry-content>h3{font-size:1.4rem;margin:8px 0 18px}.heat-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0}.heat-flow button{padding:18px 8px;border-radius:18px;position:relative;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:.84rem}.heat-flow button>span{font-size:1.7rem;color:var(--data)}.heat-flow button[aria-pressed=true]>span{color:var(--paper)}.heat-flow small{font-size:.75rem}.heat-flow button[aria-pressed=true] small{color:var(--paper)}.heat-note{padding:16px 0;line-height:1.8;border-bottom:1px solid var(--grid)}.product-detail{padding:18px 0}.product-detail h4{font-size:1.07rem;margin:5px 0 12px}.product-detail p{font-size:.95rem}.stage-key{padding:22px 0;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);margin:30px 0}.stage-key h3{margin-bottom:17px}.four-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.four-grid b{font-size:1.07rem}.four-grid p{font-size:.86rem;color:var(--muted);margin:9px 0 0}.evidence-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:23px 0}.evidence-lanes>div+div{border-left:1px solid var(--grid);padding-left:22px}.evidence-lanes p{font-size:.95rem;margin:11px 0}.tag{display:inline-block;border:1px solid var(--grid);border-radius:8px;padding:5px 9px;font-size:.78rem;font-weight:650}.tag.forecast{border-style:dashed}.tag.check{background:var(--track)}.compare-card{padding:20px 0;border-top:1px solid var(--grid);margin-top:20px}.compare-card h4{margin:0 0 12px}.compare-card>div{display:flex;gap:14px;justify-content:space-between;padding:10px 0;font-size:.9rem;border-bottom:1px solid var(--grid)}.compare-card b{white-space:nowrap;font-variant-numeric:tabular-nums}.compare-card>div:last-child{color:var(--data)}.research-form label{font-size:.92rem;margin-bottom:19px}.form-actions{display:flex;gap:10px;flex-wrap:wrap}.form-actions button{font-size:.85rem}.research-example{border-left:3px solid var(--data);padding:10px 0 10px 19px;margin-top:20px;font-size:.93rem;line-height:1.9}.course-controls{display:flex;justify-content:space-between;gap:15px;align-items:center;max-width:1120px;margin:36px auto 20px;padding-top:25px;border-top:1px solid var(--grid)}.course-controls span{font-size:.8rem;color:var(--muted);text-align:center}.course-controls button{font-size:.87rem}.course-notes{max-width:1120px;margin:auto;font-size:.84rem;color:var(--muted)}.site-footer{display:flex;justify-content:space-between;gap:15px;max-width:1120px;margin:24px auto 0;padding-top:18px;border-top:1px solid var(--grid);font-size:.74rem;color:var(--muted)}dialog{border:1px solid var(--grid);border-radius:24px;padding:30px;background:var(--paper);color:var(--ink);max-width:720px;width:calc(100% - 36px);max-height:85vh;overflow:auto}dialog::backdrop{background:rgba(8,31,92,.25)}.dialog-heading{display:flex;gap:15px;justify-content:space-between;align-items:center}.dialog-heading h2{font-size:1.4rem}.dialog-heading button{font-size:1.3rem;border:0}.dialog-heading+dl{margin-bottom:0}dt{font-size:1.05rem;font-weight:750;margin-top:22px}dd{margin:7px 0 0;line-height:1.8;color:var(--muted);font-size:.95rem}
+.fade{animation:fade .7s ease both}.pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.7,.3,1.3) both}.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.4,0,.2,1) both}@keyframes fade{from{opacity:0}}@keyframes pop{from{transform:scale(0)}to{transform:none}}@keyframes draw{to{stroke-dashoffset:0}}
+body.project .course-sidebar{display:none}body.project .course-shell{display:block;max-width:1440px}body.project main{padding:38px 5vw}body.project .signature{display:none}body.project{font-size:21px}body.project .lesson h2{font-size:clamp(38px,4vw,59px)}body.project .sub,body.project .src,body.project .note{font-size:.9rem}
+@media(max-width:1150px){.course-shell{grid-template-columns:220px minmax(0,1fr)}.course-sidebar{padding:32px 15px 20px 24px}.course-sidebar h1{font-size:1.35rem}main{padding:32px 30px}.split-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}.annotation{padding-left:20px}.rulers{gap:12px}.ruler{padding:20px 17px}.ruler h3{font-size:1.04rem}.lesson h2{font-size:36px;padding-left:58px}.lesson-number{font-size:1.65rem;top:8px}.signature{display:none}.header-actions{margin-left:auto}.reading strong{font-size:2.8rem}.equation strong{font-size:2.4rem}.account-strip{gap:18px}.account-strip>div+div{padding-left:18px}}
+@media(max-width:900px){.course-shell{display:block}.course-sidebar{position:static;height:auto;border:0;padding:20px 28px 0;overflow:visible}.course-sidebar>.eyebrow,.course-sidebar h1,.side-intro,.side-bottom{display:none}#courseNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.nav-group{display:none}.course-sidebar nav button{margin:0;border:1px solid var(--grid);font-size:.83rem;gap:8px;padding:9px 12px;min-height:44px}.course-sidebar nav button span{font-size:.76rem}.site-header{padding:16px 27px}.brand small{font-size:12px}main{padding:29px 28px}.split-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.lesson h2{font-size:38px}.heat-flow small{font-size:.8rem}}
+@media(max-width:680px){:root{font-size:17px}.site-header{padding:15px 18px;gap:14px;flex-wrap:wrap}.brand{font-size:1.02rem;gap:10px}.brand-mark{font-size:1.8rem}.brand small{font-size:11px}.header-actions{gap:6px}.header-actions button{font-size:.78rem;padding:8px 10px}.course-sidebar{padding:17px 18px 0}#courseNav{gap:6px}.course-sidebar nav button{font-size:.78rem;gap:6px;padding:8px 7px;line-height:1.5}.course-sidebar nav button span{font-size:.73rem}.lesson-meta{font-size:.77rem;flex-wrap:wrap;justify-content:flex-start;gap:8px}.badge{padding:5px 10px}main{padding:27px 18px}.lesson h2{font-size:32px;line-height:1.5;padding-left:45px;margin-top:22px}.lesson-number{font-size:1.4rem;top:9px}.lead{font-size:1rem;margin-bottom:20px}.split-layout{grid-template-columns:1fr;gap:5px}.card{padding:15px 0}.annotation{border-left:0;border-top:1px solid var(--grid);padding:20px 0 0;margin-top:5px}.annotation>.eyebrow{margin-bottom:14px}.slider-label{font-size:.95rem}.reading{margin-top:20px}.reading strong{font-size:3rem}.reading p{font-size:1rem}.note,.src,.sub{font-size:.85rem}.account-strip{grid-template-columns:1fr;padding:5px 0;gap:0;margin-top:22px}.account-strip>div{padding:18px 0;display:grid;grid-template-columns:1fr auto;column-gap:10px}.account-strip>div+div{border-left:0;border-top:1px solid var(--grid);padding-left:0}.account-strip strong{grid-column:2;grid-row:1/3;font-size:1.9rem;margin:0;align-self:center;white-space:nowrap}.account-strip span{font-size:.88rem}.account-strip p{font-size:.83rem;margin-top:6px}.question{padding:22px 20px;margin:25px 0}.answers{display:grid;gap:9px}.answers button{font-size:.97rem;flex:auto}.takeaway{padding-left:18px}.takeaway strong{font-size:1.16rem}.price-ribbon{flex-wrap:wrap;gap:17px}.price-ribbon strong{font-size:2.5rem}.price-ribbon>div:first-child{flex:1}.price-slider{order:3;flex-basis:100%}.price-ribbon button{font-size:.82rem}.rulers{grid-template-columns:1fr;gap:11px}.ruler{padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:0 14px}.ruler>span:first-child{grid-column:1;margin:0 0 7px;font-size:.83rem}.ruler h3{grid-column:1;font-size:1.13rem}.ruler-value{grid-column:2;grid-row:1/4;align-self:center;font-size:3rem;margin:0;max-width:150px}.ruler p{grid-column:1;margin:8px 0;font-size:.95rem}.ruler-foot{grid-column:1/-1;font-size:.8rem}.two-grid{grid-template-columns:1fr;gap:12px}.trap-content{gap:12px}.metric{padding:18px 16px}.metric strong{font-size:1.8rem}.metric p{font-size:.95rem}.segmented{gap:7px}.segmented button{font-size:.9rem;flex:1 1 90px;padding:10px 9px}.chart-heading h3{font-size:1.16rem}.replay{font-size:.78rem}.numbered-path{grid-template-columns:1fr;gap:0}.numbered-path>div{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:16px 0}.numbered-path b{grid-row:1/3;font-size:1.55rem}.numbered-path h3{margin:0 0 7px}.numbered-path p{font-size:1rem}.equation{gap:8px;grid-template-columns:1fr 13px 1fr 13px 1.15fr;padding:19px 0}.equation strong{font-size:1.8rem;line-height:1.8}.equation strong span{font-size:.82rem}.equation small{font-size:.82rem}.equation>b{font-size:1.15rem}.reverse-panel,.compare-lab,.research-form{padding:23px 20px;margin:26px 0}.reverse-grid{grid-template-columns:1fr 1fr;gap:14px}.reverse-grid>div{grid-column:1/-1}.reverse-grid strong{font-size:2.2rem}.reverse-grid label{font-size:.92rem}.logic-chain{grid-template-columns:1fr 15px 1fr;gap:9px}.logic-chain i:nth-of-type(2){display:none}.logic-chain b{font-size:1rem}.logic-chain div{padding:16px 7px}.four-grid{grid-template-columns:1fr 1fr;gap:20px}.four-grid p{font-size:.94rem}.heat-flow{grid-template-columns:1fr 1fr;gap:10px}.heat-flow button{font-size:.98rem;padding:16px}.heat-flow button:last-child{grid-column:1/-1;flex-direction:row;justify-content:center;gap:15px}.heat-flow small{font-size:.85rem}.evidence-lanes{grid-template-columns:1fr;gap:12px}.evidence-lanes>div+div{border-left:0;border-top:1px solid var(--grid);padding:15px 0 0}.evidence-lanes p{font-size:1rem}.tag{font-size:.83rem}.source-links a{font-size:.9rem}.course-controls{flex-wrap:wrap;gap:10px}.course-controls span{order:3;width:100%;margin-top:4px;font-size:.84rem}.course-controls button{font-size:.93rem}.site-footer{flex-wrap:wrap;font-size:.8rem}.drawer,.course-notes{font-size:.95rem}.drawer summary{font-size:.96rem}.research-form label{font-size:.97rem}.form-actions{display:grid}.form-actions button{font-size:.93rem}.identity{font-size:1rem;gap:10px}.identity span{padding:10px 13px}dialog{padding:24px}.project .lesson h2{font-size:34px!important}.project main{padding:27px 18px}}
+@media(max-width:370px){.site-header{gap:12px}.header-actions{margin-left:0;width:100%;justify-content:flex-end}.course-sidebar nav button{font-size:.74rem;gap:4px}.lesson h2{font-size:29px;padding-left:41px}.equation strong{font-size:1.6rem}.metric strong{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.draw{stroke-dasharray:none;stroke-dashoffset:0}}
+@media print{.site-header,.course-sidebar,.course-controls,.replay,.skip{display:none!important}.course-shell{display:block}main{padding:0}.lesson[hidden]{display:block!important}.lesson{break-before:page}.lesson:first-child{break-before:auto}.split-layout{grid-template-columns:1.5fr 1fr}.card,.takeaway,.question{break-inside:avoid}.site-footer{display:none}.lesson h2{font-size:30px}.lead{font-size:16px}body{background:var(--paper)}.course-notes{break-before:page}.fade,.pop,.draw{animation:none!important;stroke-dashoffset:0}}
+
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23081F5C'/%3E%3Cpath d='M11 29V15M20 29V10M29 29V19' stroke='%23F7F2EB' stroke-width='3'/%3E%3C/svg%3E">
+<!-- Original lieflat-charts license; separate permission reported by the user.
+# PolyForm Noncommercial License 1.0.0
+
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree
+to them as both strict obligations and conditions to all
+your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the
+software to do everything you might do with the software
+that would otherwise infringe the licensor's copyright
+in it for any permitted purpose.  However, you may
+only distribute the software according to [Distribution
+License](#distribution-license) and make changes or new works
+based on the software according to [Changes and New Works
+License](#changes-and-new-works-license).
+
+## Distribution License
+
+The licensor grants you an additional copyright license
+to distribute copies of the software.  Your license
+to distribute covers distributing the software with
+changes and new works permitted by [Changes and New Works
+License](#changes-and-new-works-license).
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of
+the software from you also gets a copy of these terms or the
+URL for them above, as well as copies of any plain-text lines
+beginning with `Required Notice:` that the licensor provided
+with the software.  For example:
+
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+
+## Changes and New Works License
+
+The licensor grants you an additional copyright license to
+make changes and new works based on the software for any
+permitted purpose.
+
+## Patent License
+
+The licensor grants you a patent license for the software that
+covers patent claims the licensor can license, or becomes able
+to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for
+the benefit of public knowledge, personal study, private
+entertainment, hobby projects, amateur pursuits, or religious
+observance, without any anticipated commercial application,
+is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution,
+public research organization, public safety or health
+organization, environmental protection organization,
+or government institution is use for a permitted purpose
+regardless of the source of funding or obligations resulting
+from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the
+law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of
+your licenses to anyone else, or prevent the licensor from
+granting licenses to anyone else.  These terms do not imply
+any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or
+contributes to infringement of any patent, your patent license
+for the software granted under these terms ends immediately. If
+your company makes such a claim, your patent license ends
+immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have
+violated any of these terms, or done anything with the software
+not covered by your licenses, your licenses can nonetheless
+continue if you come into full compliance with these terms,
+and take practical steps to correct past violations, within
+32 days of receiving notice.  Otherwise, all your licenses
+end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without
+any warranty or condition, and the licensor will not be liable
+to you for any damages arising out of these terms or the use
+or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these
+terms, and the **software** is the software the licensor makes
+available under these terms.
+
+**You** refers to the individual or entity agreeing to these
+terms.
+
+**Your company** is any legal entity, sole proprietorship,
+or other kind of organization that you work for, plus all
+organizations that have control over, are under the control of,
+or are under common control with that organization.  **Control**
+means ownership of substantially all the assets of an entity,
+or the power to direct its management and policies by vote,
+contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the
+software under these terms.
+
+**Use** means anything you do with the software requiring one
+of your licenses.
+
+-->
+</head><body>
+<a class="skip" href="#main">跳到課程內容</a><header class="site-header"><a class="brand" href="#lesson-1"><span class="brand-mark" aria-hidden="true">Ⅲ</span><span>估值三把尺<small>從看懂生意，到判斷價格</small></span></a><span class="signature">韭菜之聲 ft. 理財好望角</span><div class="header-actions"><button id="glossaryOpen">白話小抄</button><button id="project" aria-pressed="false">投影模式</button></div></header>
+<div class="course-shell"><aside class="course-sidebar"><div class="eyebrow">VALUATION CLASS</div><h1>每一個價格，<br>背後都有期待。</h1><p class="side-intro">先認識一家店，<br>再看懂一家公司。</p><nav id="courseNav" aria-label="九堂互動課"></nav><div class="side-bottom"><p>九堂互動課 · 可分三次教學<br>左右方向鍵可換課</p><a href="https://three-rulers-breakfast-chen-0918.qw2811569.chatgpt.site/q4.html">AI 產業研究補充 ↗</a><span class="note">這份是離線單檔教材</span></div></aside>
+<main id="main" tabindex="-1">
+<section class="lesson" data-title="分清三種錢" aria-labelledby="h1"><div class="lesson-meta"><span>第一部 · 看懂生意</span><span class="badge">虛構早餐店 · 教學假設</span></div><h2 id="h1"><span class="lesson-number">01</span>收到的錢，<br>有多少真的賺到了？</h2><p class="lead">老闆要把店賣給你。先把「一年做多少生意」、「一年賺多少」和「今天有多少家底」分開。</p>
+<div class="split-layout"><article class="card chart-card"><div class="chart-heading"><h3>做了 100 萬生意，扣完才是獲利</h3><button class="replay" data-replay="profitChart" aria-label="重播收入扣除成本的圖表">重播 ↻</button></div><p class="sub">年度金額 · 萬元 · 實線是總額，虛線是扣除項</p><svg id="profitChart" class="chart" viewBox="0 0 760 380" role="img" aria-label="早餐店年度營收扣除成本的瀑布圖"></svg><p class="src">假設帳本 · 一小格＝1 萬元 · 從零開始</p></article><div class="annotation"><span class="eyebrow">先動手，看看會怎樣</span><label class="slider-label" for="storeCost">全年成本與費用<output id="costLabel">90 萬元</output></label><input id="storeCost" type="range" min="75" max="115" value="90" step="1"><div class="presets"><button data-cost="90">原本的店</button><button data-cost="100">剛好打平</button><button data-cost="110">開始虧損</button></div><div class="reading"><small>一年最後賺了</small><strong id="storeProfit">10<span>萬元</span></strong><p id="profitNote" role="status">收入不是獲利。100 萬生意，最後留下 10 萬。</p></div><p class="note">成本包含材料、薪資、租金、折舊、利息及稅等。獲利也不等於手上現金。</p></div></div>
+<div class="account-strip"><div><span>一年生意大小｜營收</span><strong>100 <small>萬元</small></strong><p>還沒扣費用的銷售金額</p></div><div><span>一年賺錢結果｜獲利</span><strong id="accountProfit">10 <small>萬元</small></strong><p>把所有成本費用扣掉</p></div><div><span>某一天的家底｜淨資產</span><strong>50 <small>萬元</small></strong><p>現金、設備等 80 萬 − 欠款 30 萬</p></div></div>
+<div class="question" data-quiz="money"><span class="eyebrow">先回答，再揭曉</span><h3>老闆說：「我們一年做 100 萬生意。」這句話告訴你什麼？</h3><div class="answers"><button data-answer="0">一年淨賺 100 萬</button><button data-answer="1">一年營收 100 萬</button><button data-answer="2">店的家底值 100 萬</button></div><p class="feedback" role="status">三種錢的時間與用途不同。</p></div><div class="takeaway"><span>這一課，只帶走一句話</span><strong>營收看生意大小，獲利看賺多少，淨資產看帳面家底。</strong></div><details class="drawer"><summary>多想一步｜家底與獲利，為什麼不能直接相加？</summary><p>淨資產是某一天的快照；獲利是一段時間的結果。獲利留在公司，可能增加以後的家底；配息、資產損失等也會改變它。這裡固定用原本 50 萬的帳面快照，方便理解三把尺，不是在編完整的連續財報。</p><p>營收也不一定已經收款。公司可能先認列銷售，晚一點才收到錢。要知道錢是否流入，再看現金流量表。</p></details></section>
+
+<section class="lesson" hidden data-title="認識三把尺" aria-labelledby="h2"><div class="lesson-meta"><span>第一部 · 看懂生意</span><span class="badge">沿用同一家早餐店</span></div><h2 id="h2"><span class="lesson-number">02</span>同一個開價，<br>可以問三個問題。</h2><p class="lead">把開價分別除以家底、獲利與營收，就是三把尺。它們各自回答不同問題。</p>
+<div class="price-ribbon"><div><small>整家店的開價</small><strong id="storePriceValue">100 <span>萬元</span></strong></div><div class="price-slider"><label for="storePrice">拖動開價，比較三把尺</label><input id="storePrice" type="range" min="50" max="200" value="100" step="5"></div><button id="storeReset">重設原始帳本</button></div><div class="rulers" role="group" aria-label="選一把尺，看白話解釋"><button class="ruler" data-ruler="pb" aria-pressed="true"><span>PB · 股價淨值比</span><h3>買 1 元家底，<br>你付多少？</h3><div class="ruler-value" id="pbValue">2<small>倍</small></div><p id="pbFormula">100 ÷ 50</p><span class="ruler-foot">價格 ÷ 帳面淨資產</span></button><button class="ruler" data-ruler="pe" aria-pressed="false"><span>PE · 本益比</span><h3>買 1 元年獲利，<br>你付多少？</h3><div class="ruler-value" id="peValue">10<small>倍</small></div><p id="peFormula">100 ÷ 10</p><span class="ruler-foot">價格 ÷ 年度獲利</span></button><button class="ruler" data-ruler="ps" aria-pressed="false"><span>PS · 股價營收比</span><h3>買 1 元年營收，<br>你付多少？</h3><div class="ruler-value" id="psValue">1<small>倍</small></div><p id="psFormula">100 ÷ 100</p><span class="ruler-foot">價格 ÷ 年度營收</span></button></div><article class="explain-panel" id="rulerExplain" aria-live="polite"></article><div class="question" data-quiz="ruler"><span class="eyebrow">換你選尺</span><h3>一家店營收成長，但目前仍虧損，先用哪把尺觀察？</h3><div class="answers"><button data-answer="0">PE 越負越便宜</button><button data-answer="1">PS 看生意，再查能否獲利</button><button data-answer="2">PB 低就不用看其他資料</button></div><p class="feedback" role="status">選尺，也要說出它看不到什麼。</p></div><div class="takeaway"><span>這一課，只帶走一句話</span><strong>倍數是價格的描述；便不便宜，還要看分母的品質。</strong></div></section>
+
+<section class="lesson" hidden data-title="從整店到一股" aria-labelledby="h3"><div class="lesson-meta"><span>第一部 · 看懂生意</span><span class="badge">沿用目前早餐店帳本</span></div><h2 id="h3"><span class="lesson-number">03</span>買股票，<br>就是買公司的一小份。</h2><p class="lead">把店分成 100 股。價格、家底、獲利和營收都除以 100，三個倍數仍然一樣。</p><div class="split-layout"><article class="card chart-card"><div class="chart-heading"><h3>100 股是同一家店的 100 份</h3><button class="replay" data-replay="sharesChart" aria-label="重播股份點陣圖">重播 ↻</button></div><p class="sub">一點＝1 股 · 深色點是你持有的份數 · 點數代表股數</p><svg id="sharesChart" class="chart" viewBox="0 0 760 360" role="img" aria-label="100 股之中你持有的股數與其他人的股數"></svg><p class="src">假設股份分配 · 點的位置僅為排版，不表示價值高低</p></article><div class="annotation"><label class="slider-label" for="ownedShares">你持有幾股？<output id="ownedLabel">10 股</output></label><input id="ownedShares" type="range" min="1" max="40" value="10"><div class="reading"><small>你持有公司</small><strong id="ownedPercent">10<span>%</span></strong><p id="ownedProfit">對應年度獲利 1 萬元。</p></div><p class="note">帳上獲利不會自動匯給你，配息由公司另行決定。</p></div></div><div class="table-wrap"><table><caption>整家店與每股數字｜金額：新台幣元</caption><thead><tr><th>同一份帳本</th><th>整家店</th><th>每股＝整體 ÷ 100</th></tr></thead><tbody id="shareTable"></tbody></table></div><div class="identity" id="shareRatios"></div><div class="takeaway"><span>這一課，只帶走一句話</span><strong>公司獲利 ÷ 股數＝每股獲利，也就是 EPS。</strong><p>分子分母一起縮小，倍數不會改變。</p></div></section>
+
+<section class="lesson" hidden data-title="低倍數的陷阱" aria-labelledby="h4"><div class="lesson-meta"><span>第二部 · 判斷價格</span><span class="badge">三個獨立練習案例</span></div><h2 id="h4"><span class="lesson-number">04</span>數字很低，<br>就一定很便宜嗎？</h2><p class="lead">先檢查分母。設備可能沒那麼值錢；旺季獲利可能回落；客人變多也可能仍在虧損。</p><div class="segmented" role="group" aria-label="選擇低倍數陷阱"><button data-trap="pb" aria-pressed="true">PB｜家底縮水</button><button data-trap="pe" aria-pressed="false">PE｜旺季回落</button><button data-trap="ps" aria-pressed="false">PS｜做大卻虧錢</button></div><div id="trapContent" class="trap-content" aria-live="polite"></div><article class="card chart-card"><div class="chart-heading"><h3 id="trapChartTitle">同樣付 100 萬，家底沒你想的多</h3><button class="replay" data-replay="trapChart" aria-label="重播分母修正圖">重播 ↻</button></div><p class="sub" id="trapChartSub">金額 · 萬元 · 空心是原先讀數，實心是修正後假設</p><svg id="trapChart" class="chart" viewBox="0 0 760 260" role="img" aria-label="原先讀數與修正後假設的對照"></svg><p class="src" id="trapChartSrc">假設情境 · 一珠＝1 萬元差異 · 不是資產鑑價</p></article><details class="drawer" open><summary>真實案例練習｜PB 與 PS 都有各自的功課</summary><div class="segmented" role="group" aria-label="財報案例"><button data-foundation="fubon" aria-pressed="true">富邦金｜PB</button><button data-foundation="net" aria-pressed="false">Cloudflare｜PS</button><button data-foundation="nanya" aria-pressed="false">南亞科｜PE</button><button data-foundation="tsmc" aria-pressed="false">台積電｜PE</button></div><div id="foundationCase"></div></details><div class="takeaway"><span>這一課，只帶走一句話</span><strong>低 PB 問家底品質，低 PE 問獲利持續性，低 PS 問利潤。</strong></div></section>
+
+<section class="lesson" hidden data-title="合理倍數怎麼給" aria-labelledby="h5"><div class="lesson-meta"><span>第二部 · 判斷價格</span><span class="badge">獨立假設 · 兩家店的未來</span></div><h2 id="h5"><span class="lesson-number">05</span>今年都賺 10 萬，<br>為什麼願付的倍數不同？</h2><p class="lead">你買的是往後的生意。比較倍數之前，要問獲利能長多久、靠不靠一次收入，以及未來有多不確定。</p><div class="segmented" role="group" aria-label="未來獲利假設"><button data-future="stable" aria-pressed="true">A 成長，B 持平</button><button data-future="risk" aria-pressed="false">B 的獲利下滑</button><button data-future="catch" aria-pressed="false">B 開始追上</button></div><article class="card chart-card"><div class="chart-heading"><h3>今天一樣會賺錢，往後可能走不同的路</h3><button class="replay" data-replay="futureChart" aria-label="重播兩家店的獲利比較">重播 ↻</button></div><p class="sub">年度獲利 · 萬元 · 每小格＝1 萬 · 今年是已知假設，未來是預估假設</p><svg id="futureChart" class="chart" viewBox="0 0 760 360" role="img" aria-label="兩家店今年與未來兩年的獲利假設"></svg><p class="src">深色＝A 店 · 中色＝B 店 · 明暗區分公司，不表示可信度</p></article><p class="explain-panel" id="futureExplain" aria-live="polite"></p><div class="numbered-path"><div><b>1</b><h3>先對齊</h3><p>同一年獲利、相近資料日期。單季不能直接跟全年比。</p></div><div><b>2</b><h3>找參照</h3><p>相似產品與風險的同業，以及自己相近景氣期的歷史倍數。</p></div><div><b>3</b><h3>解釋差異</h3><p>成長、獲利穩定性、現金、負債與報酬要求。</p></div></div><details class="drawer" open><summary>20 倍到底合理嗎？用一個完整研究過程理解</summary><p><strong>以下倍數全部是練習假設。</strong>假設你查到可比同業多在 20～24 倍，它只是參考區間。先檢查整個族群是否也高估了成長；再問你的公司憑什麼靠近區間上緣或下緣。</p><p>成長慢、訂單不穩、借款多，可能支持折價。成長較快，也要有毛利與現金證據，並檢查能持續多久。利率與你要求的報酬改變，也會改變願付價格。</p><p>20 倍換成「當年獲利 ÷ 價格」是 5%。它不是保證 5% 配息，更不是一定 20 年回本；公司可能成長、衰退或不配息。成長 30% 也不自動等於合理 PE 30 倍。</p><p>最後用較低獲利與較低倍數做壓力測試。若只有最樂觀情境才支撐價格，便宜理由就很脆弱。</p><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/definitions.html" target="_blank" rel="noopener">倍數、利潤率與報酬率的定義｜Damodaran ↗</a></details><div class="takeaway"><span>這一課，只帶走一句話</span><strong>合理倍數要能解釋，也要能被新證據修正。</strong></div></section>
+
+<section class="lesson" hidden data-title="價格買了多少期望" aria-labelledby="h6"><div class="lesson-meta"><span>第二部 · 判斷價格</span><span class="badge">每股數字 · 獨立練習公司</span></div><h2 id="h6"><span class="lesson-number">06</span>賺得更多，<br>價格也可能更低。</h2><p class="lead">從整家店換成每股，算法一樣：一年每股賺多少 × 願付幾倍。兩個數字可以往不同方向走。</p><div class="equation"><div><small>一年每股賺</small><strong id="earnValue">5 <span>元</span></strong></div><b>×</b><div><small>假設願付</small><strong id="multipleValue">20 <span>倍</span></strong></div><b>＝</b><div><small>試算價格</small><strong id="scenarioPrice">100 <span>元</span></strong></div></div><div class="split-layout"><article class="card chart-card"><div class="chart-heading"><h3>價格要同時看獲利與倍數</h3><button class="replay" data-replay="priceChart" aria-label="重播價格前後對照">重播 ↻</button></div><p class="sub">股價 · 元 · 每小格＝5 元 · 共用零點與尺度</p><svg id="priceChart" class="chart" viewBox="0 0 760 340" role="img" aria-label="起點價格100元與試算價格的對照"></svg><p class="src">練習假設 · 不是個股目標價 · 刻度會依數值調整</p></article><div class="annotation"><label class="slider-label" for="earnings">全年每股獲利<output id="earnLabel">5 元</output></label><input id="earnings" type="range" min="2" max="10" step="0.5" value="5"><label class="slider-label" for="multiple">願付本益比<output id="multipleLabel">20 倍</output></label><input id="multiple" type="range" min="10" max="40" step="1" value="20"><div class="presets"><button data-scenario="5,20">回到起點</button><button data-scenario="6,15">多賺卻降價</button></div><p id="scenarioExplain" class="reading-note" role="status"></p></div></div><article class="reverse-panel"><span class="eyebrow">PRICE IN · 白話就是「價格已買進多少期待」</span><h3>反過來問：這個價格，需要公司賺多少？</h3><div class="reverse-grid"><label for="reversePrice">你看到的股價（元）<input id="reversePrice" type="number" min="0.01" max="100000" step="1" value="100"></label><label for="reversePe">你研究後假設的倍數<input id="reversePe" type="number" min="0.1" max="1000" step="0.1" value="20"></label><div><small>需要全年每股賺</small><strong id="reverseEarnings">5 元</strong></div></div><p id="reverseExplain" role="status"></p><p class="note">股價 ÷ 假設倍數是獲利門檻，不是市場共識。先給倍數依據，再對照可信的同年度獲利。</p></article><div class="takeaway"><span>這一課，只帶走一句話</span><strong>利多是真的，價格也可能早就買進更好的結果。</strong><p>這是可檢查的情境分析，不能精確讀出每位投資人的想法。</p></div></section>
+
+<section class="lesson" hidden data-title="從產業到獲利" aria-labelledby="h7"><div class="lesson-meta"><span>第三部 · 驗證個股</span><span class="badge">歷史案例 · 截至 2026/09/24</span></div><h2 id="h7"><span class="lesson-number">07</span>熱門產業，<br>怎麼變成公司的獲利？</h2><p class="lead">一則利多先放進這條路：它改變需求、出貨、售價還是成本？最後真的留下多少利潤？</p><div class="segmented" role="group" aria-label="產業案例"><button data-industry="cooling" aria-pressed="true">散熱</button><button data-industry="memory" aria-pressed="false">記憶體</button><button data-industry="ccl" aria-pressed="false">CCL 材料</button></div><article id="industryContent" class="industry-content" aria-live="polite"></article><div class="logic-chain"><div><span>需求</span><b>客戶需要什麼？</b></div><i aria-hidden="true">→</i><div><span>收入</span><b>賣多少 × 賣多貴</b></div><i aria-hidden="true">→</i><div><span>獲利</span><b>再扣成本與費用</b></div><i aria-hidden="true">→</i><div><span>估值</span><b>價格要求多好？</b></div></div><p class="note">這是查證順序示意。箭頭不表示已證明的因果，也不表示資金流量。</p><div class="stage-key"><h3>四種利多，問法各不同</h3><div class="four-grid"><div><b>轉機</b><p>從不好變好。改善能否持續？</p></div><div><b>缺貨</b><p>需求超過供應。自己的產品也缺嗎？</p></div><div><b>漲價</b><p>同款賣更貴，或組合變好。成本也漲嗎？</p></div><div><b>財報</b><p>利多變成已公布數字。有超過期待嗎？</p></div></div></div><details class="drawer" open><summary>散熱真實消息｜雙鴻、健策為什麼被重新期待？</summary><div class="segmented" role="group" aria-label="散熱公司消息"><button data-story="0" aria-pressed="true">奇鋐＋雙鴻</button><button data-story="1" aria-pressed="false">雙鴻出貨</button><button data-story="2" aria-pressed="false">健策新產品</button></div><div id="storyDetail"></div></details><div class="question" data-quiz="news"><span class="eyebrow">分清楚結果、預測與解讀</span><h3>「券商估健策新均熱片售價，可能是傳統產品的 5～6 倍。」屬於哪一種？</h3><div class="answers"><button data-answer="0">已經賣出去的結果</button><button data-answer="1">對未來的預測</button><button data-answer="2">股價一定上漲的證明</button></div><p class="feedback" role="status">注意「估」和「可能」。</p></div><div class="takeaway"><span>這一課，只帶走一句話</span><strong>從新聞走到獲利，中間每一步都要公司自己的證據。</strong></div></section>
+
+<section class="lesson" hidden data-title="落後是不是機會" aria-labelledby="h8"><div class="lesson-meta"><span>第三部 · 驗證個股</span><span class="badge">歷史收盤 · 終點 2026/09/24</span></div><h2 id="h8"><span class="lesson-number">08</span>奇鋐比較慢，<br>真的比較便宜嗎？</h2><p class="lead">漲幅落後只是現象。先看同一段時間，再看同一年度的獲利和可比較的產品、風險。</p><div class="segmented" role="group" aria-label="比較起點"><button data-period="0" aria-pressed="true">9/17 起算</button><button data-period="1" aria-pressed="false">9/18 起算</button><button data-period="2" aria-pressed="false">9/15 起算</button></div><article class="card chart-card"><div class="chart-heading"><h3>同一個終點，起點不同，漲幅也不同</h3><button class="replay" data-replay="periodChart" aria-label="重播三檔散熱股的漲幅比較">重播 ↻</button></div><p class="sub" id="periodSubtitle">2026/09/17 → 09/24 · 收盤價變化 · %</p><svg id="periodChart" class="chart" viewBox="0 0 760 340" role="img" aria-label="奇鋐雙鴻健策在相同期間的漲幅"></svg><p class="src">一短刻度＝1 個百分點 · 共用 0～40% · 末端點是實際數值</p></article><p class="explain-panel" id="periodExplain" aria-live="polite"></p><div class="question" data-quiz="lag"><span class="eyebrow">這張圖能證明什麼？</span><h3>三檔在這幾段期間，奇鋐漲得比較少。</h3><div class="answers"><button data-answer="0">奇鋐一定被錯殺</button><button data-answer="1">奇鋐區間漲幅較小</button><button data-answer="2">奇鋐之後一定補漲</button></div><p class="feedback" role="status">圖中還沒放進獲利與風險。</p></div><details class="drawer"><summary>行情與計算｜保留原始價格，讓你重算</summary><div id="priceEvidence"></div><p>漲幅＝（終點 ÷ 起點 − 1）× 100%。未加入股息。9/17 起算包含 9/18 花旗上修消息當天；9/18 收盤起算會排除當天行情。不能事後挑最符合故事的起點。</p><div class="source-links"><a href="https://goodinfo.tw/tw/ShowK_Chart.asp?CHT_CAT=DATE&amp;STOCK_ID=3017" target="_blank" rel="noopener">奇鋐歷史行情 ↗</a><a href="https://goodinfo.tw/tw/ShowK_Chart.asp?CHT_CAT=DATE&amp;STOCK_ID=3324" target="_blank" rel="noopener">雙鴻歷史行情 ↗</a><a href="https://goodinfo.tw/tw/ShowK_Chart.asp?CHT_CAT=DATE&amp;STOCK_ID=3653" target="_blank" rel="noopener">健策歷史行情 ↗</a></div></details><details class="drawer"><summary>真實倍數｜22.7、23.4、46.7 倍，為什麼還不能直接排名？</summary><div class="table-wrap"><table><caption>2026/09/24 收盤 ÷ 各自查得的 2027 EPS 預估｜股價、EPS：元</caption><thead><tr><th>公司</th><th>股價</th><th>2027 EPS 預估</th><th>試算 PE</th><th>預估資料日期</th></tr></thead><tbody><tr><th>奇鋐</th><td>3,555</td><td>156.83</td><td>22.7 倍</td><td>9/22</td></tr><tr><th>雙鴻</th><td>1,710</td><td>73.15</td><td>23.4 倍</td><td>9/15</td></tr><tr><th>健策</th><td>6,920</td><td>148.19</td><td>46.7 倍</td><td>9/14</td></tr></tbody></table></div><p><strong>這是計算示範，不能據此判定哪檔被錯殺。</strong>預估日期不同，早於部分新報告；產品與成長期也不同。尚無齊備同日上修前後資料，不能精算哪檔利多沒有反映。</p><div class="source-links"><a href="https://gfemobile.cnyes.com/news/id/6612647" target="_blank" rel="noopener">奇鋐預估 ↗</a><a href="https://gfemobile.cnyes.com/news/id/6606868" target="_blank" rel="noopener">雙鴻預估 ↗</a><a href="https://gfemobile.cnyes.com/news/id/6605555" target="_blank" rel="noopener">健策預估 ↗</a></div></details>
+<article class="compare-lab"><span class="eyebrow">假設世界，練習可重算的比較</span><h3>兩家獲利都進步，為什麼只有 A 的價格上升？</h3><p>虛構同業：同一段股價期間，同一年度的獲利預估。真實研究還要確認產品與風險。</p><div class="presets"><button id="compareReset">兩家都多賺</button><button id="compareWeak">B 反而少賺</button></div><div class="table-wrap"><table><caption>自行輸入｜股價與 EPS：元，需為正數</caption><thead><tr><th>公司</th><th>起點股價</th><th>終點股價</th><th>原 EPS 預估</th><th>新 EPS 預估</th></tr></thead><tbody><tr><th>A</th><td><input id="aPrice0" type="number" value="100" min="0.01" step="0.01" aria-label="A 起點股價"></td><td><input id="aPrice1" type="number" value="120" min="0.01" step="0.01" aria-label="A 終點股價"></td><td><input id="aEps0" type="number" value="5" min="0.01" step="0.01" aria-label="A 原獲利預估"></td><td><input id="aEps1" type="number" value="6" min="0.01" step="0.01" aria-label="A 新獲利預估"></td></tr><tr><th>B</th><td><input id="bPrice0" type="number" value="100" min="0.01" step="0.01" aria-label="B 起點股價"></td><td><input id="bPrice1" type="number" value="100" min="0.01" step="0.01" aria-label="B 終點股價"></td><td><input id="bEps0" type="number" value="5" min="0.01" step="0.01" aria-label="B 原獲利預估"></td><td><input id="bEps1" type="number" value="6" min="0.01" step="0.01" aria-label="B 新獲利預估"></td></tr></tbody></table></div><div id="compareResult" class="two-grid" aria-live="polite"></div><p id="compareExplain" class="feedback" role="status"></p></article><div class="segmented" role="group" aria-label="差距的三種解釋"><button data-discount="0" aria-pressed="true">折價有理由</button><button data-discount="1" aria-pressed="false">改善值得查</button><button data-discount="2" aria-pressed="false">領漲者太貴</button></div><p id="discountExplain" class="explain-panel" aria-live="polite"></p><div class="takeaway"><span>這一課，只帶走一句話</span><strong>落後＋改善＋可比＋驗證，才有值得研究的補漲假說。</strong><p>沒有通用的「差幾倍就該補漲」。價差收斂也可能是領漲者下跌。</p></div></section>
+
+<section class="lesson" hidden data-title="換你提出判斷" aria-labelledby="h9"><div class="lesson-meta"><span>第三部 · 驗證個股</span><span class="badge">用證據完成研究句子</span></div><h2 id="h9"><span class="lesson-number">09</span>換一個族群，<br>你還會判斷嗎？</h2><p class="lead">從華邦電或 CCL 出發。選一把尺、說出理由，再寫下下一份要查的公告，以及什麼會讓你改變想法。</p><div class="segmented" role="group" aria-label="最後一課的實際案例"><button data-transfer="0" aria-pressed="true">華邦電</button><button data-transfer="1" aria-pressed="false">CCL 同業</button><button data-transfer="2" aria-pressed="false">禾伸堂</button><button data-transfer="3" aria-pressed="false">富采</button></div><article id="transferCase" aria-live="polite"></article><form id="researchForm" class="research-form"><h3>把「感覺會補漲」寫成可以驗證的判斷</h3><div class="two-grid"><label for="researchRuler">你先用哪把尺？<select id="researchRuler"><option value="">請選擇</option><option value="PE">PE｜獲利</option><option value="PB">PB｜帳面家底</option><option value="PS">PS｜營收</option></select></label><label for="researchPeriod">分母是哪個時段／哪種數字？<input id="researchPeriod" placeholder="例如：正常年度獲利；2027 預估" maxlength="150"></label></div><label for="researchReason">價格有吸引力／暫時不能判斷的理由<textarea id="researchReason" rows="3" placeholder="把營運改善、估值與資料限制連在一起。" maxlength="800"></textarea></label><div class="two-grid"><label for="researchNext">下一份要查的證據<textarea id="researchNext" rows="3" placeholder="例如：下一季各產品毛利、出貨或公司法說。" maxlength="500"></textarea></label><label for="researchFalsifier">哪種結果會推翻你的想法？<textarea id="researchFalsifier" rows="3" placeholder="例如：出貨延後、正常獲利下修，或折價已有風險理由。" maxlength="500"></textarea></label></div><div class="form-actions"><button type="submit" class="primary">檢查我的研究框架</button><button type="button" id="copyResearch">複製研究筆記</button><button type="button" id="researchExample">看一份參考作答</button></div><p id="researchFeedback" class="feedback" role="status">內容只留在這個頁面，不會送出。完成框架不等於論點已被證實。</p><div id="researchExampleText" hidden></div></form><div class="takeaway"><span>整堂課，最後帶走</span><strong>選尺 → 檢查分母 → 比較期待 → 找證據 → 寫下推翻條件。</strong><p>你要能說清楚假設，知道下一步查什麼。</p></div></section>
+<footer class="course-controls"><button id="prev" disabled>← 上一課</button><span id="pageCount">1 / 9 · 分清三種錢</span><button id="next" class="primary">下一課 →</button></footer><details class="course-notes"><summary>教材日期與來源</summary><p>教材整理於 2026/09/29，行情案例截至 2026/09/24，並非即時報價。</p><p>資料來源附於各案例旁；財報、預估與練習假設分別標示，券商預估為新聞轉述。</p></details><div class="site-footer"><span>韭菜之聲 ft. 理財好望角</span></div>
+</main></div><dialog id="glossary"><div class="dialog-heading"><h2>遇到術語，先看白話。</h2><button id="glossaryClose" aria-label="關閉白話小抄">×</button></div><dl><dt>營收</dt><dd>賣商品或服務的金額，還沒扣成本，不一定已經收款。</dd><dt>淨利／獲利</dt><dd>扣掉成本、費用與稅等後的結果，可能為負。</dd><dt>淨資產／帳面淨值</dt><dd>帳上資產減掉負債，是某一天的快照，不保證等於轉賣價格。</dd><dt>EPS／每股獲利</dt><dd>獲利分攤到每一股，不等於每股會配多少現金。</dd><dt>PE／本益比</dt><dd>價格是年度獲利的幾倍。零獲利或虧損時不當成便宜尺。</dd><dt>PB／股價淨值比</dt><dd>價格是帳面淨資產的幾倍。淨值為零或負數時不適用。</dd><dt>PS／股價營收比</dt><dd>價格是年度營收的幾倍。還要查最後能留下多少利潤。</dd><dt>毛利率與淨利率</dt><dd>毛利先扣產品成本；淨利再扣其他費用等，兩者不能混用。</dd><dt>ROE</dt><dd>用股東帳面家底賺錢的效率。常用年度獲利除以平均淨值觀察，還要看負債與持續性。</dd><dt>TTM／最近四季</dt><dd>最近四個季度加起來，不一定等於今年全年，也不是未來一年預估。</dd><dt>預估</dt><dd>對未來的估計，會隨資料修正，不是公司保證。</dd><dt>Price in</dt><dd>價格已買進多少期望。用獲利與倍數假設檢查，不能精確讀出所有人的想法。</dd><dt>落後補漲</dt><dd>相對落後的價格之後追上。需要改善、可比估值與驗證證據，不是固定規律。</dd></dl></dialog>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   MONO TOKENS — 风格的唯一正本
+   所有 mono 图表（Chart.js / ECharts / 手写 SVG）共享这一份。
+   任何文件里出现与本文件冲突的颜色、字体、动画参数，以本文件为准。
+   用法：<script src="mono-tokens.js"><\/script>，全部挂在 window.MONO 上；
+   也可以直接把本文件内容内联进单文件 HTML（开源分发时推荐内联）。
+   ═══════════════════════════════════════════════════════════════ */
+(function (global) {
+  'use strict';
+
+  /* ── 1 · 色板 ──────────────────────────────────────────────
+     纸灰底 + 炭黑墨。没有彩色。明度即数据：最重要 = 最黑。   */
+  const INK   = '#1C1C1A';   // 墨：主数据、标题、强调
+  const PAPER = '#F0EFEB';   // 纸：页面底色 = 浅卡底色（卡片无边框，靠留白分卡）
+  const MUTED = '#8F8E88';   // 次级文字、副标题
+  const FAINT = '#C6C5BF';   // 来源行、辅助刻度
+  const GRID  = '#DEDDD6';   // 网格线、发丝线
+
+  // 7 级灰阶 ladder：多系列时按重要性从黑到浅分配
+  const L   = ['#1C1C1A', '#4A4944', '#6A6963', '#8F8E88', '#B0AFA9', '#C6C5BF', '#D8D7D1'];
+  // 5 级简版（waffle 等少系列场景）
+  const LAD = ['#1C1C1A', '#4A4944', '#8F8E88', '#B0AFA9', '#D8D7D1'];
+
+  // 暗卡（dark card）专用：底 #1C1C1A，其上的"墨"反转为纸色
+  const DARK = {
+    bg: '#1C1C1A',
+    ink: '#F0EFEB',          // 暗卡上的主数据色
+    muted: '#8F8E88',
+    faint: '#55554F',        // 暗卡来源行
+    grid: '#2E2D29',         // 暗卡网格 / 发丝线
+    gridSoft: '#2A2925',
+    ladder: ['#F0EFEB', '#DCDAD2', '#C9C7BD', '#B3B0A4', '#8F8E88', '#6A6963', '#4A4944'],
+  };
+
+  /* ── 2 · 字体 ────────────────────────────────────────────── */
+  const FONT = {
+    family: 'Inter',
+    // Google Fonts 引入行（放 <head>）：
+    link: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+    title:    { size: 16.5, weight: 700, spacing: '-.02em' },  // 卡内 h2
+    titleBig: { size: 19,   weight: 700, spacing: '-.02em' },  // 独立大图 h2
+    sub:      { size: 11.5, weight: 400 },                     // 副标题（图例说明写在这里）
+    src:      { size: 9.5,  weight: 500, spacing: '.08em' },   // 来源行，全大写
+    value:    { weight: 800 },                                 // 图内数值一律 800
+    axis:     { size: 9.5,  weight: 600 },                     // 轴标签
+    // SVG 内最小字号下限：半宽卡 6.5px，通栏/大图 5.5px。低于下限改 hover 出。
+    minHalf: 6.5, minWide: 5.5,
+  };
+
+  /* ── 3 · 形状 ────────────────────────────────────────────── */
+  const SHAPE = {
+    cardRadius: 24,          // 卡片圆角
+    cardPad: '28px 28px 20px',
+    barRadius: 99,           // 柱端胶囊圆角（竖柱只圆上端，横柱只圆外端）
+    tooltipRadius: 12,
+  };
+
+  /* ── 4 · 动画性格 ────────────────────────────────────────
+     快进快停，quarticOut / cubicOut，不弹跳（elasticOut 只给波浪入场）。 */
+  const MOTION = {
+    enter: 900,              // 常规入场 ms
+    enterSlow: 1200,         // 大元素 / 关系图
+    easing: 'quarticOut',
+    staggerDot: 12,          // 点阵逐个延迟 ms（8–15 区间）
+    staggerBar: 100,         // 条形逐根延迟 ms（80–130 区间）
+    // CSS 动画类（手写 SVG 用）：pop 缩放入场 / fade 淡入 / draw 描线
+    css: `
+  .pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.7,.3,1.3) both}
+  @keyframes pop{from{transform:scale(0)}to{transform:none}}
+  .fade{animation:fade .9s ease both}
+  @keyframes fade{from{opacity:0}}
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.4,0,.2,1) both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){
+    .pop,.fade{animation:none}
+    .draw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+  }`,
+  };
+
+  /* ── 5 · Tooltip ─────────────────────────────────────────
+     浅卡用黑底纸字，暗卡用纸底黑字。ECharts 直接展开这两个对象。 */
+  const tipLight = { backgroundColor: INK, borderWidth: 0, padding: [10, 14],
+    textStyle: { color: PAPER, fontFamily: 'Inter', fontSize: 12 } };
+  const tipDark  = { backgroundColor: PAPER, borderWidth: 0, padding: [10, 14],
+    textStyle: { color: INK, fontFamily: 'Inter', fontSize: 12 } };
+
+  /* ── 6 · 确定性伪随机 ────────────────────────────────────
+     演示数据一律用它，不用 Math.random()——刷新必须长一样，
+     否则截图 / 录屏 / 回归对比全部失效。                       */
+  const rnd = (i, k) => Math.abs(((i * 73856093) ^ (k * 19349663)) % 1000) / 1000;
+
+  /* ── 7 · 几何 ────────────────────────────────────────────── */
+  const D2R = Math.PI / 180;
+  const pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * D2R), cy + r * Math.sin(deg * D2R)];
+  // 环形扇区 path（cornerRadius 自己在调用处用 ECharts sector 或手动倒角）
+  const sect = (cx, cy, r0, r1, a0, a1) => {
+    const big = a1 - a0 > 180 ? 1 : 0;
+    const [xa, ya] = pol(cx, cy, r1, a0), [xb, yb] = pol(cx, cy, r1, a1);
+    const [xc, yc] = pol(cx, cy, r0, a1), [xd, yd] = pol(cx, cy, r0, a0);
+    return `M${xa} ${ya} A${r1} ${r1} 0 ${big} 1 ${xb} ${yb} L${xc} ${yc} A${r0} ${r0} 0 ${big} 0 ${xd} ${yd} Z`;
+  };
+  // 手绘感圆（editorial 系气泡用）：圆周叠两个慢波 + 噪声，seed 定形
+  const blob = (x, y, r, seed) => {
+    const n = Math.max(14, Math.round(r * 1.6)), pts = [];
+    for (let t = 0; t < n; t++) {
+      const a = t / n * Math.PI * 2;
+      const w = 1 + .055 * Math.sin(a * 2 + seed * 7) + .04 * Math.sin(a * 3 + seed * 13)
+              + (rnd(seed + t, 3) - .5) * .03;
+      pts.push([x + Math.cos(a) * r * w, y + Math.sin(a) * r * w]);
+    }
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let t = 0; t < n; t++) {
+      const p = pts[t], q = pts[(t + 1) % n];
+      d += ` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0]+q[0])/2).toFixed(1)} ${((p[1]+q[1])/2).toFixed(1)}`;
+    }
+    return d + ' Z';
+  };
+
+  /* ── 8 · SVG 快捷 ────────────────────────────────────────── */
+  const NS = 'http://www.w3.org/2000/svg';
+  const el  = (p, t, a) => { const n = document.createElementNS(NS, t);
+    for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n; };
+  const txt = (p, a, s) => { const n = el(p, 'text', a); n.textContent = s; return n; };
+  const tip = (n, s) => { const t = document.createElementNS(NS, 'title');
+    t.textContent = s; n.appendChild(t); };
+
+  /* ── 9 · 统一 reveal：滚入视野才播，点击重播 ──────────────
+     带 timer 登记（keep），重播前清干净，防动画叠加。          */
+  const timers = {};
+  const keep = (id, t) => { (timers[id] = timers[id] || []).push(t); };
+  const obsReveal = (id, fn) => {
+    const n = document.getElementById(id);
+    const go = () => {
+      (timers[id] || []).forEach(clearInterval); timers[id] = [];
+      if (n.tagName === 'svg' || n.tagName === 'SVG') n.innerHTML = '';
+      fn(n);
+    };
+    const io = new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { go(); io.disconnect(); }
+    }, { threshold: .3 });
+    io.observe(n);
+    n.style.cursor = 'pointer';
+    n.addEventListener('click', go);
+  };
+  // ECharts 版 reveal
+  const eReveal = (id, opt) => obsReveal(id, elDom => {
+    const g = echarts.getInstanceByDom(elDom) || echarts.init(elDom);
+    g.clear(); g.setOption(opt);
+  });
+
+  /* ── 10 · 卡片骨架（生成新图时照抄这个结构） ──────────────
+     <div class="card [dark] [wide]">
+       <h2>结论式标题</h2>
+       <div class="sub">副标题 · 图例说明 · 时间范围</div>
+       <div class="ch" id="xx"></div>  或  <svg id="xx" viewBox="0 0 400 320">
+       <div class="src">图型名 · 系列名 · 数据来源（全大写）</div>
+     </div>                                                        */
+  const CARD_CSS = `
+  :root{--bg:${PAPER};--dark:${DARK.bg};--ink:${INK};--muted:${MUTED};--faint:${FAINT};--grid:${GRID}}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--ink);padding:40px;-webkit-font-smoothing:antialiased}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1400px;margin:0 auto}
+  .card{background:var(--bg);border-radius:${SHAPE.cardRadius}px;padding:${SHAPE.cardPad}}
+  .card.dark{background:var(--dark);color:${PAPER}}
+  .card.dark .sub{color:${MUTED}}
+  .card.dark .src{color:${DARK.faint}}
+  .card.wide{grid-column:1/-1}
+  h2{font-weight:${FONT.title.weight};font-size:${FONT.title.size}px;letter-spacing:${FONT.title.spacing};margin-bottom:3px}
+  .sub{font-size:${FONT.sub.size}px;color:var(--muted);margin-bottom:14px}
+  .src{font-size:${FONT.src.size}px;color:var(--faint);margin-top:10px;letter-spacing:${FONT.src.spacing};font-weight:${FONT.src.weight}}
+  .ch{height:320px}
+  svg text{font-family:'Inter',sans-serif}` + MOTION.css;
+
+  global.MONO = { INK, PAPER, MUTED, FAINT, GRID, L, LAD, DARK,
+    FONT, SHAPE, MOTION, tipLight, tipDark,
+    rnd, pol, sect, blob, el, txt, tip, obsReveal, eReveal, keep, CARD_CSS };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script><script>
+/* ═══════════════════════════════════════════════════════════════
+   COLOR PRESETS — 三套内置彩色预设的唯一正本
+   Mono 是保底；数据语义和使用场景明确适配时，可自动选择
+   这里的一套彩色起点。同一交付不得混用多套预设。
+   与 mono-tokens.js 的关系：本文件只覆盖颜色，字体 / 圆角 /
+   动画参数 / 卡片结构一律仍以 mono-tokens.js 为准。
+   任何内置彩色 gallery 里出现与本文件冲突的色值，以本文件为准。
+   用户明确提供的 custom 色板只内联在对应交付中，不写入本文件，
+   也不得借用这里的色值补齐 custom。
+   用法：挂在 window.PRESETS 上，取一套展开进图表代码；
+   开源分发时把选中的那一套内联进单文件 HTML。
+   ═══════════════════════════════════════════════════════════════ */
+(function (global) {
+  'use strict';
+
+  /* ── 彩色版的两条通用加墨规则 ───────────────────────────────
+     灰阶下 0.5px 发丝线看得见，换成彩色淡色就消失了。
+     这不是可选项，三套都要遵守。                              */
+  const INK_BOOST = {
+    strokeScale: 1.8,        // 线宽 ×1.8
+    opacityFloor: 0.85,      // 透明度地板（dot heat 除外，它的墨本来就够）
+    exempt: ['dot heat'],
+  };
+
+  /* ═══════════════════════════════════════════════════════════
+     PORCELAIN — 单色相蓝阶
+     色彩逻辑：明度即数据，完整继承 Mono 的契约，只是把灰换成蓝。
+     适配：有序数据（进度 / 热力 / 时间序列 / 单指标 / 排名）。
+     容量：4 档明度。类目 >4 换 Mono 灰阶。
+     ═══════════════════════════════════════════════════════════ */
+  const PORCELAIN = {
+    name: 'porcelain',
+    cn: '青瓷蓝',
+    logic: 'ordinal',        // 明度=数值，色相恒定
+    BG: '#F7F2EB',
+    TXT: '#081F5C',
+    MUT: 'rgba(8,31,92,.60)',
+    LAB: 'rgba(8,31,92,.72)',
+    FAINT: 'rgba(8,31,92,.32)',
+    FLOOR: 'rgba(8,31,92,.24)',
+    QUIET: 'rgba(8,31,92,.15)',
+    TRACK: 'rgba(8,31,92,.12)',
+    GRID: 'rgba(8,31,92,.16)',
+    DATA: '#334EAC',
+    DATA2: '#7096D1',
+    HERO: '#081F5C',
+    HERODK: '#7096D1',
+    FAINTDATA: '#BAD6EB',
+    BEAD: '#7096D1',
+    HALO: 'rgba(247,242,235,.92)',
+    CAT4: ['#081F5C', '#334EAC', '#7096D1', '#BAD6EB'],
+    CAT3: ['#334EAC', '#7096D1', '#BAD6EB'],
+    HEAT: ['#334EAC', '#7096D1', '#BAD6EB'],
+    SER:  ['#334EAC', '#081F5C', '#7096D1', '#BAD6EB', '#D0E3FF', 'rgba(51,78,172,.4)'],
+    RAMP: ['#D0E3FF', '#BAD6EB', '#7096D1', '#334EAC', '#081F5C'],
+    DRAMP4: ['#D0E3FF', '#BAD6EB', '#7096D1', 'rgba(247,242,235,.26)'],
+    RAMPDK: ['rgba(247,242,235,.26)', 'rgba(247,242,235,.42)',
+             'rgba(247,242,235,.60)', 'rgba(247,242,235,.84)', '#7096D1'],
+    // ── 暗底大图专用（big-circular / big-force / big-threads）──
+    // 卡底压深，8 档单色相阶从亮到暗，编码"离核心多远"（亮 = 核心）
+    DARK: {
+      CARDBG: '#081F5C',
+      DK8: ['#EDEFF1','#D5DBE2','#BCC7D7','#9EB3CD','#809EC6','#6C93C7','#4D82C6','#3472C2'],
+      HL: '#EDEFF1',           // hover 高亮
+      LABEL: '#9EB3CD', SUB: '#809EC6', SRCROW: '#3E5A8F', RULE: '#1B3159',
+      LINK_SAME: '#32517B', LINK_CROSS: '#263E5E',
+      LINK_HEAVY: '#3B6091', LINK_FAINT: '#213650',
+    },
+  };
+
+  /* ═══════════════════════════════════════════════════════════
+     PALM — 绿黄低饱和 + 琥珀强调
+     色彩逻辑：色相=类目（无序），琥珀单独承担"这个是重点"。
+     适配：几个互不排序的类目并列（来源 / 团队 / 产品线 / 地区）。
+     容量：4 个类目干净，6 个勉强。>6 换 porcelain 或 Mono。
+     注意：琥珀 160 和橄榄 167 明度只差 7，靠饱和度差 56 分开。
+           两者语义相反（琥珀跳出、橄榄退后），实际读不混，
+           但别把它们当两个平等类目用。
+     ═══════════════════════════════════════════════════════════ */
+  const PALM = {
+    name: 'palm',
+    cn: '椰林绿',
+    logic: 'categorical',    // 色相=类目
+    BG: '#F0EFEB',
+    TXT: '#58402E',
+    MUT: 'rgba(88,64,46,.60)',
+    LAB: 'rgba(88,64,46,.72)',
+    FAINT: 'rgba(88,64,46,.32)',
+    FLOOR: 'rgba(88,64,46,.24)',
+    QUIET: 'rgba(88,64,46,.15)',
+    TRACK: 'rgba(88,64,46,.12)',
+    GRID: 'rgba(88,64,46,.16)',
+    DATA: '#43593B',         // 深绿，明度 79
+    DATA2: '#58402E',        // 浓咖，明度 69（也是文字色）
+    HERO: '#D4A017',         // 琥珀，明度 160，S80 —— 在一堆 S20 灰绿里跳
+    HERODK: '#F2D17E',       // 暗卡强调：深绿在浓咖底上读不出，改麦黄
+    FAINTDATA: '#ACAD79',
+    BEAD: '#77835A',
+    HALO: 'rgba(240,239,235,.92)',
+    CAT4: ['#43593B', '#77835A', '#ACAD79', '#F2D17E'],   // 79/123/167/209
+    CAT3: ['#43593B', '#929960', '#F2D17E'],              // 79/144/209
+    CAT3L: ['#43593B', '#77835A', '#ACAD79'],
+    HEAT: ['#43593B', '#929960', '#F2D17E'],
+    SER:  ['#43593B', '#D4A017', '#77835A', '#F2D17E', '#ACAD79', '#58402E'],
+    // 序数梯：纯绿→黄六档，明度 79→209 均匀（间距 22/22/21/23/42）
+    RAMP6: ['#43593B', '#5A7049', '#77835A', '#929960', '#ACAD79', '#F2D17E'],
+    RAMP: ['#F2D17E', '#ACAD79', '#929960', '#77835A', '#43593B'],
+    SEG3: ['#43593B', '#77835A', '#ACAD79'],   // 分段：月份等图内既有维度
+    ZONE3: ['#ACAD79', '#929960', '#43593B'],  // 区段：越接近目标越深
+    RAMPDK: ['rgba(240,239,235,.26)', 'rgba(240,239,235,.42)',
+             'rgba(240,239,235,.60)', 'rgba(240,239,235,.84)', '#F2D17E'],
+    DRAMP4: ['#F2D17E', '#ACAD79', 'rgba(240,239,235,.55)', 'rgba(240,239,235,.26)'],
+    // ── 暗底大图专用 ──
+    // 卡底用深绿压暗（浓咖 69 太亮压不住），8 档麦黄→深绿
+    DARK: {
+      CARDBG: '#28311F',
+      DK8: ['#F0EFE9','#DDDBC9','#C8CAA8','#AFB885','#92A763','#7EA056','#658D49','#4F7D3E'],
+      // hover 高亮走麦黄。例外：big-threads 的高亮机制是改 opacity
+      // （线本身恒为 DK8[0]），那张图不使用 HL。
+      HL: '#F2D17E',
+      LABEL: '#ACAD79', SUB: '#92A763', SRCROW: '#5A6B47', RULE: '#38452C',
+      LINK_SAME: '#405333', LINK_CROSS: '#334329',
+      LINK_HEAVY: '#4C6340', LINK_FAINT: '#2C3823',
+    },
+  };
+
+  /* ═══════════════════════════════════════════════════════════
+     WIRE — 黑灰阶 + 一点荧光橙
+     色彩逻辑：灰阶承载全部数据（同 Mono），橙只标一个主角元素
+               （最大柱 / 峰值 / NET / 改版后）。
+     适配：几乎所有场合。想要 Mono 的克制但需要一个视线落点时用它。
+     容量：灰阶 7 档，和 Mono 一样。橙永远只给一个元素——
+           第二处上橙就等于没有主角。
+     ═══════════════════════════════════════════════════════════ */
+  const WIRE = {
+    name: 'wire',
+    cn: '编辑部红',
+    logic: 'mono+accent',    // 灰阶=数据，橙=唯一主角
+    BG: '#F0F0EE',
+    TXT: '#1F1E1C',
+    MUT: 'rgba(31,30,28,.60)',
+    LAB: 'rgba(31,30,28,.72)',
+    FAINT: 'rgba(31,30,28,.32)',
+    FLOOR: 'rgba(31,30,28,.24)',
+    QUIET: 'rgba(31,30,28,.15)',
+    TRACK: 'rgba(31,30,28,.12)',
+    GRID: 'rgba(31,30,28,.16)',
+    DATA: '#22211F',
+    DATA2: '#8F8E86',
+    HERO: '#F5572F',         // 荧光橙 —— 每张图只给一个元素
+    HERODK: '#F5572F',
+    FAINTDATA: '#C0BFB7',
+    BEAD: '#8F8E86',
+    HALO: 'rgba(255,255,255,.92)',
+    CAT4: ['#F5572F', '#22211F', '#8F8E86', '#C0BFB7'],
+    CAT3: ['#F5572F', '#22211F', '#8F8E86'],
+    CAT3L: ['#F5572F', '#22211F', '#6E6D66'],
+    HEAT: ['#F5572F', '#6E6D66', '#C0BFB7'],
+    SER:  ['#22211F', '#8F8E86', '#C0BFB7', 'rgba(34,33,31,.52)', '#DBDAD3', 'rgba(34,33,31,.3)'],
+    RAMP: ['#DBDAD3', '#C0BFB7', '#8F8E86', '#22211F', '#F5572F'],
+    DRAMP4: ['#F5572F', '#C0BFB7', '#8F8E86', 'rgba(240,240,238,.26)'],
+    RAMPDK: ['rgba(240,240,238,.26)', 'rgba(240,240,238,.42)',
+             'rgba(240,240,238,.60)', 'rgba(240,240,238,.84)', '#F5572F'],
+  };
+
+  /* ── 人话映射：用户不会说色系名，会说"蓝一点""暖一点" ── */
+  const BY_WORDS = {
+    '蓝': 'porcelain', '冷': 'porcelain', '学术': 'porcelain',
+    '理性': 'porcelain', '严肃': 'porcelain', '科技': 'porcelain',
+    '绿': 'palm', '暖': 'palm', '自然': 'palm', '温柔': 'palm',
+    '复古': 'palm', '手工': 'palm', '莫兰迪': 'palm',
+    '黑白': 'wire', '克制': 'wire', '杂志': 'wire', '编辑部': 'wire',
+    '简': 'wire', '不要彩色但要一个重点': 'wire',
+  };
+
+  global.PRESETS = { PORCELAIN, PALM, WIRE, INK_BOOST, BY_WORDS,
+    list: ['porcelain', 'palm', 'wire'],
+    get: n => ({ porcelain: PORCELAIN, palm: PALM, wire: WIRE })[String(n).toLowerCase()] || null };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script><script>
+(function (root) {
+  'use strict';
+  const positive = value => value !== '' && value !== null && typeof value !== 'boolean' && Number.isFinite(Number(value)) && Number(value) > 0;
+  const multiple = (price, denominator) => positive(price) && positive(denominator) ? Number(price)/Number(denominator) : null;
+  const change = (start, end) => positive(start) && positive(end) ? (Number(end)/Number(start)-1)*100 : null;
+  const perShare = (shop, shares) => {
+    if (!positive(shares)) return null;
+    return {price: shop.price/shares, book: (shop.assets-shop.debt)/shares, profit: (shop.revenue-shop.cost)/shares, revenue: shop.revenue/shares};
+  };
+  const scenario = (earnings0, multiple0, earnings1, multiple1) => {
+    if (![earnings0,multiple0,earnings1,multiple1].every(positive)) return null;
+    return {price: Number(earnings1)*Number(multiple1), earningsChange: change(earnings0,earnings1), multipleChange: change(multiple0,multiple1), priceChange: change(earnings0*multiple0,earnings1*multiple1)};
+  };
+  const requiredEarnings = multiple;
+  const impliedPE = (ps, marginPercent) => positive(ps) && positive(marginPercent) && Number(marginPercent) <= 100 ? Number(ps)/(Number(marginPercent)/100) : null;
+  const peerComparison = (aInput,bInput) => {
+    if (![...aInput,...bInput].every(positive)) return null;
+    const build = ([p0,p1,e0,e1]) => ({priceChange:change(p0,p1), earningsChange:change(e0,e1), startMultiple:p0/e0, endMultiple:p1/e1, multipleChange:change(p0/e0,p1/e1), unchangedMultiplePrice:p0*e1/e0});
+    const a=build(aInput),b=build(bInput);
+    return {a,b,improvementLag:b.priceChange<a.priceChange && b.earningsChange>=a.earningsChange};
+  };
+  const api = {multiple,change,perShare,scenario,requiredEarnings,impliedPE,peerComparison};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.ValuationMath=api;
+})(typeof window !== 'undefined' ? window : {});
+
+</script><script>
+/* Verified historical teaching evidence; prices through 2026-09-24. */
+window.CourseEvidence={names:['奇鋐','雙鴻','健策'],ends:[3555,1710,6920],periods:[{date:'09/17',starts:[3185,1385,5355],note:'這段包含 9/18 花旗上修當天的行情。健策領漲，奇鋐相對較慢。'},{date:'09/18',starts:[3430,1480,5525],note:'從消息當天收盤起算，排除了 9/18 當日漲幅。健策仍領漲，但三檔漲幅都變小。'},{date:'09/15',starts:[3115,1260,5310],note:'再往前兩個交易日，領漲者換成雙鴻。奇鋐仍相對較慢；排名會受起點影響。'}],products:[{name:'奇鋐',focus:'整體散熱需求與未來獲利',money:'市場預估它未來能賺更多，因此調高估計。',check:'分產品與客戶確認出貨、毛利是否跟上，不能只看整個 AI 題材。',note:'公司官方定位是完整散熱方案供應商；本次 9/18 新聞是獲利預估上修，未把某一個零件訂單當成唯一原因。',areas:[]},{name:'雙鴻',focus:'水冷板、分歧管與專案出貨',money:'盼新平台驗證與客戶專案轉成第四季收入。',check:'驗證是否如期、出貨增加後，營收和毛利有沒有一起改善。',note:'水冷板與分歧管是此次展望重點，不是雙鴻全部產品。公司較早的展望，仍要等後續結果。',areas:[2,3]},{name:'健策',focus:'可拆式均熱片的新設計',money:'券商預測新產品單價更高，盼每片帶來更多收入。',check:'是否真的量產出貨，以及新設計的售價與成本能否轉成利潤。',note:'健策也做液冷模組。圖上標示的是 9/23 新聞焦點，並不是它唯一的產品。',areas:[1]}],stories:[{title:'奇鋐也有上修，不能說它沒有利多。',fact:'9/18 奇鋐上漲 7.69%，雙鴻上漲 6.86%。奇鋐在三個示範期間都有上漲。',forecast:'花旗將奇鋐目標價 3,800 → 4,350 元，2027 年獲利預估上修 13%；雙鴻目標價 1,550 → 1,800 元。',check:'目標價是券商意見。後續須看實際獲利，以及更新預估後的價格是否仍能支撐。',sources:[['9/18 花旗上修報導','https://money.udn.com/money/amp/story/5607/9764013']]},{title:'雙鴻：期待第四季交貨放大，有已公布業績作背景。',fact:'7 月單月每股獲利 6.47 元、年增 115%；8 月營收 31.41 億元、年增約 67.2%。9/24 股價收漲 7.21%。',forecast:'董事長 9/1 談到新平台水冷板驗證、分歧管及 AWS、Meta 專案，期待第四季貢獻。9/22～24 的報導延續此出貨主題；9/24 法人預估第四季營收季增雙位數。',check:'觀察驗證與出貨是否兌現，營收上升是否帶動毛利。這不是 9/24 新公司訂單公告；單月獲利也不能直接乘 12 當全年。',sources:[['9/1 董事長展望','https://gfemobile.cnyes.com/news/id/6593885'],['7 月自結公告轉載','https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=2da743f2-b157-4e5e-a4c5-2f9b0eed912f'],['8 月營收報導','https://finance.technews.tw/2026/09/08/auras-3324-202608-financial-report/'],['9/24 後續報導','https://gfemobile.cnyes.com/news/id/6614889']]},{title:'健策：新產品單價的預測，讓市場想像未來利潤。',fact:'公司 8 月營收 32.26 億元、年增 90.9%。9/23 股價漲停至 6,410 元。',forecast:'9/23 日系券商預估可拆式均熱片售價可能為傳統一體式的 5～6 倍，預期第四季出貨，並上修 2026 年每股獲利預估至 68 元。',check:'高售價是新設計的預測，不能當成已收款的收入。要查量產時間、出貨量、成本與毛利，不能只把售價倍數搬到獲利。',sources:[['9/23 券商預估與股價','https://gfemobile.cnyes.com/news/id/6613908'],['8 月營收公告轉載','https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0ee49ee4-edf5-41c9-b3c3-cafc5e95a6cd']]}],transfers:[{title:'華邦電｜已公布獲利很好，還要看好多久。',description:'記憶體像電子設備暫存與保存資料的空間。供需與產品組合改變，會讓價格與獲利大幅起伏。',metrics:[['2026 Q2 每股獲利','5.40 元'],['Q2 毛利率','66.2%']],stage:'階段：漲價與產品組合改善，已反映在財報。',ruler:'PE（本益比）看獲利，但要用能持續的獲利；PB（股價淨值比）看帳面家底，還要核對資產品質與賺錢效率。PS（股價營收比）無法單獨回答利潤能否維持。',check:'下一季查產品價格、出貨與毛利。若價格回落、毛利惡化，就重新估計正常年度能賺多少。',detail:'公司在客製化記憶體（CMS）說明中披露混合平均售價約季增 100%，包含價格與產品組合影響，不能把它解釋成每一種記憶體都漲價一倍。毛利率 66.2% 表示每 100 元營收扣除產品成本，剩 66.2 元，還沒扣其他費用；它不是最終淨利率。Q2 是單季，不能直接乘 4 當全年預測。股價不漲的確切原因，單靠這份財報不能確定。',sources:[['華邦電 Q2 官方財報','https://www.winbond.com.tw/hq/about-winbond/news-and-events/news/news00582.html?__locale=en']],question:'如果用今年高獲利算出低本益比，接下來應怎麼判斷？',answers:['本益比低就買，獲利不用再查','檢查獲利能否維持，再用 PB 輔助','改用 PS 最低的公司，一定更便宜'],correct:1,why:'循環公司最好的一年會讓 PE 很低；若未來獲利回落，原本的便宜感會消失。PB 也需要資產與獲利效率支持，不能單獨當買進訊號。'},{title:'CCL｜聯茂賺得更多，不等於同業也收到同一筆錢。',description:'CCL 是印刷電路板的基礎材料，像電子線路的底板。高速訊號需要更高規格材料；材料等級、客戶認證與利潤，決定各家公司受惠程度。',metrics:[['聯茂 2026/8 自結每股獲利','2.54 元'],['去年同月每股獲利','0.27 元']],stage:'階段：聯茂公布獲利改善；同族群要各自驗證。',ruler:'PE（本益比）比同一年、相近日期的獲利預估；再查高階材料占比與毛利。PS（股價營收比）只能看營收規模，不能把高營收當成高利潤。',check:'台光電、台燿要看自己的月營收、毛利與獲利預估。若高階材料占比或毛利沒有改善，補漲理由就不足。',detail:'9/23 → 9/24 收盤：聯茂 541 → 595 元（+10.0%），台燿 1,460 → 1,495 元（+2.4%），台光電 5,020 → 5,050 元（+0.6%）。這是一個交易日的價格反應，不能證明後續誰會補漲。聯茂 9/23 公布 8 月自結數字，屬公司自結，並非完整季度查核財報。單月獲利不能直接乘 12 當全年，更不能轉用到同業。',sources:[['聯茂 9/23 自結公告轉載','https://www.nstock.tw/news/article_c?id=20260923-085308540000'],['聯茂自結消息','https://news.ustv.com.tw/newsdetail/20260923A001024?pagefrom=companynews'],['CCL 同業行情','https://www.moneydj.com/z/zh/zha/zh00.djhtm?A=C023211&B=8']],question:'聯茂公布好業績，台燿、台光電漲得較少。什麼才是補漲的研究理由？',answers:['同族群漲幅較少，早晚會輪到','其他公司也有獲利改善，且可比估值仍低','只要營收大，價格就該一樣高'],correct:1,why:'要取得其他公司自己的改善證據，再用可比獲利和風險對照。聯茂公告是聯茂的利多；一天價差不能證明同業錯殺。'}]};
+
+</script><script>
+/* Adapted under the project owner's reported separate authorization from
+ * lieflat-charts/templates/basics-gallery.html: F1, F5, F6, F9, F12;
+ * lieflat-charts/templates/lupi-gallery.html: L14 Hundred Field.
+ * Original repository license and third-party notices are in vendor/.
+ * Core rung/tick/unit decomposition, geometry and reveal rhythm retained;
+ * units, labels and responsive reading dimensions adapted for this course. */
+(function () {
+  'use strict';
+  const C=PRESETS.PORCELAIN,{el,txt,tip,rnd,pol}=MONO,registry=new Map();
+  const nf=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:1});
+  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(svg,height){
+    const width=Math.round(svg.getBoundingClientRect().width);
+    if(!width)return null;
+    svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    return {w:width,h:height,font:width<420?16:18,value:width<420?21:25};
+  }
+  function motion(animate,delay=0,kind='fade'){
+    return animate&&!reduced()?{class:kind,style:`animation-delay:${Math.min(delay,1.1)}s`}:{};
+  }
+  function label(svg,x,y,value,size,anchor='middle',extra={}){
+    return txt(svg,{x,y,'font-size':size,'font-weight':600,fill:C.TXT,'text-anchor':anchor,...extra},value);
+  }
+  function heading(svg,text){const t=el(svg,'title',{});t.textContent=text;}
+  function axis(svg,x1,x2,y){el(svg,'line',{x1,y1:y,x2,y2:y,stroke:C.GRID,'stroke-width':1});}
+  function register(id,draw){
+    registry.set(id,draw);
+    MONO.obsReveal(id,s=>draw(s,true));
+    document.getElementById(id).style.cursor='default';
+  }
+  function render(id,animate=false){const s=document.getElementById(id);if(s&&registry.has(id))registry.get(id)(s,animate);}
+
+  // F9 · Rung Waterfall / gallery C5: running levels, signed rungs, dashed hand-offs.
+  function waterfall(svg,cost,animate){
+    const z=frame(svg,360);if(!z)return;
+    const {w,h,font,value}=z,profit=100-cost;
+    heading(svg,`假設早餐店：營收100萬元，材料40、人事30、其他${cost-70}，年度獲利${profit}萬元。`);
+    const left=38,right=w-17,top=48,bottom=h-65;
+    const yOf=v=>bottom-(v+20)/120*(bottom-top);
+    const x0=i=>left+((right-left)/5)*(i+.5),HW=Math.min(19,(right-left)/5*.24);
+    [-20,0,50,100].forEach(v=>{axis(svg,left-4,right,yOf(v));label(svg,left-9,yOf(v)+5,v,font-2,'end',{'data-kind':'axis'});});
+    const rows=[['營收',100,0,100],['材料',-40,60,100],['人事',-30,30,60],['其他\n費用',70-cost,profit,30],['淨利',profit,Math.min(0,profit),Math.max(0,profit)]];
+    rows.forEach(([name,v,lo,hi],i)=>{
+      const x=x0(i),total=i===0||i===4,negative=v<0&&!total,from=total?Math.min(0,v):lo,to=total?Math.max(0,v):hi,n=Math.abs(to-from);
+      for(let k=0;k<n;k++){
+        const y=yOf(from+k+.5),width=HW-1.2+rnd(k+1,i+2)*2.4;
+        el(svg,'line',{x1:x-width,y1:y,x2:x+width,y2:y,stroke:negative?C.DATA2:C.HERO,'stroke-width':1.6,...(negative?{'stroke-dasharray':'3 3'}:{}),...motion(animate,i*.12+k*.009)});
+      }
+      el(svg,'line',{x1:x-HW,y1:yOf(v===0?0:hi),x2:x+HW,y2:yOf(v===0?0:hi),stroke:C.HERO,'stroke-width':1.5,...motion(animate,.3+i*.1)});
+      if(i<rows.length-1){const level=total?v:lo;el(svg,'line',{x1:x+HW+2,y1:yOf(level),x2:x0(i+1)-HW-2,y2:yOf(level),stroke:C.DATA2,'stroke-width':1,'stroke-dasharray':'3 4',...motion(animate,.3+i*.12)});}
+      const number=label(svg,x,yOf(hi)-13,(v<0?'−':'')+nf.format(Math.abs(v)),value,'middle',{'font-weight':800,...motion(animate,.3+i*.12)});
+      tip(number,`${name.replace('\n','')}：${v}萬元`);
+      name.split('\n').forEach((part,j)=>label(svg,x,h-31+j*19,part,font,'middle',motion(animate,i*.08)));
+    });
+  }
+
+  // L14 · Hundred Field: golden-angle unit dots, cluster guides and marginal labels.
+  function shares(svg,owned,animate){
+    const z=frame(svg,300);if(!z)return;const {w,h,font,value}=z;
+    heading(svg,`100股中，你持有${owned}股，其他股東持有${100-owned}股。每一個資料點代表1股。`);
+    const SEG=[['你',owned,C.HERO],['其他股東',100-owned,C.DATA2]],POS=[[w*.27,125],[w*.71,125]];
+    el(svg,'line',{x1:POS[0][0],y1:125,x2:POS[1][0],y2:125,stroke:C.GRID,'stroke-width':1,'stroke-dasharray':'3 6',...motion(animate,.8)});
+    SEG.forEach(([name,v,shade],ci)=>{
+      const[cx,cy]=POS[ci];let edge=0;
+      const step=w<420?5.0:8.0;
+      for(let k=0;k<v;k++){
+        const a=k*137.508+ci*55,rr=7+Math.sqrt(k)*step+rnd(k+1,ci+2)*2;
+        edge=Math.max(edge,rr);const[x,y]=pol(cx,cy,rr,a);
+        if(k%5===0)el(svg,'line',{x1:cx,y1:cy,x2:x,y2:y,stroke:C.GRID,'stroke-width':1,...motion(animate,ci*.14+k*.012)});
+        const dot=el(svg,'circle',{cx:x,cy:y,r:w<420?2.6:3.4,fill:shade,'data-share':'1',...motion(animate,ci*.14+k*.012,'pop')});
+        tip(dot,`${name}持有的第${k+1}股，共${v}股。`);
+      }
+      // A cross marks the cluster centre; it is not an extra share-shaped dot.
+      el(svg,'path',{d:`M${cx-3},${cy}H${cx+3}M${cx},${cy-3}V${cy+3}`,stroke:C.HERO,'stroke-width':1,...motion(animate,ci*.14)});
+      label(svg,cx,cy+edge+33,name,font,'middle',motion(animate,.6));
+      label(svg,cx,cy+edge+61,`${v} 股`,value,'middle',{'font-weight':800,...motion(animate,.7)});
+    });
+  }
+
+  // F12 · Dumbbell Queue / C8: outlined before, filled after, true-unit beads.
+  function dumbbell(svg,rows,animate){
+    const z=frame(svg,rows.length===1?200:280);if(!z)return;const {w,h,font,value}=z;
+    heading(svg,rows.map(([name,a,b])=>`${name}：原先${a}萬元，修正後${b}萬元`).join('；'));
+    const min=Math.min(0,...rows.flatMap(r=>r.slice(1)))-10,max=Math.max(50,...rows.flatMap(r=>r.slice(1)))+10;
+    const X0=font*4.2,X1=w-28,mapX=v=>X0+(v-min)/(max-min)*(X1-X0);
+    rows.forEach(([name,was,now],i)=>{
+      const y=75+i*80,xa=mapX(was),xb=mapX(now),n=Math.abs(was-now);
+      label(svg,X0-12,y+6,name,font,'end');
+      el(svg,'line',{x1:X0,y1:y,x2:X1,y2:y,stroke:C.GRID,'stroke-width':1,...motion(animate,i*.08)});
+      for(let k=0;k<n;k++){
+        const t=(k+.5)/n,x=xb+t*(xa-xb),yy=y+(rnd(k+1,i+3)-.5)*2.6;
+        el(svg,'circle',{cx:x,cy:yy,r:w<420?1.35:2,fill:C.DATA2,...motion(animate,.3+i*.08+k*.012,'pop')});
+      }
+      el(svg,'circle',{cx:xa,cy:y,r:6,fill:C.BG,stroke:C.HERO,'stroke-width':2,...motion(animate,.2+i*.08,'pop')});
+      const after=el(svg,'circle',{cx:xb,cy:y,r:6.5,fill:C.HERO,...motion(animate,.6+i*.08,'pop')});tip(after,`${name}：${was} → ${now} 萬元`);
+      label(svg,xa,y-23,nf.format(was),value-3,'middle',{'data-kind':'axis',...motion(animate,.3)});
+      label(svg,xb,y+32,nf.format(now),value,'middle',{'font-weight':800,...motion(animate,.7)});
+    });
+    [min,0,max].filter((v,i,a)=>a.indexOf(v)===i).forEach(v=>label(svg,mapX(v),h-20,nf.format(v),font-2,'middle',{'data-kind':'axis'}));
+  }
+
+  // F6 · Paired Rungs / C2: paired ladders, shared baseline, unit-based steps.
+  function paired(svg,bValues,animate){
+    const z=frame(svg,320);if(!z)return;const{w,h,font,value}=z;
+    heading(svg,`假設兩家店獲利：今年A10B10；明年A12B${bValues[1]}；後年A15B${bValues[2]}萬元。`);
+    const D=[['今年',10,bValues[0]],['明年\n預估',12,bValues[1]],['後年\n預估',15,bValues[2]]],base=252,step=12,HW=w<420?10:16,left=30,right=w-15;
+    [0,10,20].forEach(v=>{axis(svg,left,right,base-v*step);label(svg,left-9,base-v*step+5,v,font-2,'end',{'data-kind':'axis'});});
+    D.forEach(([name,a,b],i)=>{
+      const x0=left+(right-left)/3*(i+.5),distance=w<420?15:25;
+      [[a,x0-distance,C.HERO],[b,x0+distance,C.DATA2]].forEach(([v,x,shade],series)=>{
+        for(let k=0;k<v;k++){const y=base-(k+.5)*step,width=HW-1.2+rnd(k+1,i+2+series*5)*2.4;el(svg,'line',{x1:x-width,y1:y,x2:x+width,y2:y,stroke:shade,'stroke-width':2,...(i>0?{'stroke-dasharray':'3 2'}:{}),...motion(animate,i*.08+series*.15+k*.01)});}
+        const num=label(svg,x,base-v*step-14,v,value,'middle',{'font-weight':800,...motion(animate,.5+i*.08)});tip(num,`${series===0?'A':'B'}店 ${name.replace('\n','')}：${v}萬元（假設）。`);
+      });
+      name.split('\n').forEach((part,j)=>label(svg,x0,base+29+j*21,part,font,'middle',motion(animate,i*.08)));
+    });
+  }
+
+  // F1 · Rung Bars / B1: unit-count ladder silhouettes and exact-value endcaps.
+  function rungs(svg,price,animate){
+    const z=frame(svg,320);if(!z)return;const{w,h,font,value}=z;
+    const max=Math.ceil(Math.max(100,price)*1.15/50)*50,base=254,plot=203,step=plot/max*5,HW=w<420?24:40;
+    heading(svg,`起點100元，新的試算價格${nf.format(price)}元。共同刻度0到${max}元，每一小格5元。`);
+    [0,max/2,max].forEach(v=>{axis(svg,38,w-25,base-v/max*plot);label(svg,30,base-v/max*plot+5,nf.format(v),font-2,'end',{'data-kind':'axis'});});
+    [['起點',100,C.DATA2],['試算',price,C.HERO]].forEach(([name,v,shade],i)=>{
+      const x=38+(w-63)*(i===0?.28:.72),n=Math.floor(v/5);
+      for(let k=0;k<n;k++){const y=base-(k+.5)*step,width=HW-1.5+rnd(k+1,i+2)*3;el(svg,'line',{x1:x-width,y1:y,x2:x+width,y2:y,stroke:shade,'stroke-width':2,...motion(animate,i*.08+k*.012)});if(k%5===4)el(svg,'circle',{cx:x+HW+6,cy:y,r:1.1,fill:C.DATA2,...motion(animate,i*.08+k*.012)});}
+      const fraction=v/5-n;if(fraction>0)el(svg,'line',{x1:x-HW*fraction,y1:base-(n+fraction/2)*step,x2:x+HW*fraction,y2:base-(n+fraction/2)*step,stroke:shade,'stroke-width':2,...motion(animate,.5)});
+      el(svg,'line',{x1:x-HW,y1:base-v/max*plot,x2:x+HW,y2:base-v/max*plot,stroke:shade,'stroke-width':1.5,...motion(animate,.4)});
+      const num=label(svg,x,base-v/max*plot-16,nf.format(v),value+2,'middle',{'font-weight':800,...motion(animate,.4+i*.08)});tip(num,`${name}價格：${nf.format(v)}元。`);
+      label(svg,x,base+32,name,font,'middle',motion(animate,i*.08));
+    });
+  }
+
+  // F5 · Tick Rows / C1: countable percentage-point ticks, common tracks and row-end values.
+  function ticks(svg,values,animate){
+    const z=frame(svg,300);if(!z)return;const{w,h,font,value}=z;
+    heading(svg,values.map(([name,v])=>`${name}上漲${nf.format(v)}%`).join('；'));
+    const X0=font*3.2,X1=w-80,PX=(X1-X0)/40;
+    [0,20,40].forEach(v=>{el(svg,'line',{x1:X0+v*PX,y1:32,x2:X0+v*PX,y2:230,stroke:C.GRID,'stroke-width':1,'stroke-dasharray':'3 5'});label(svg,X0+v*PX,260,`${v}%`,font-2,'middle',{'data-kind':'axis'});});
+    values.forEach(([name,v],i)=>{
+      const y=66+i*70;
+      label(svg,X0-12,y+6,name,font,'end',motion(animate,i*.08));axis(svg,X0,X1,y+11);
+      for(let k=0;k<Math.floor(v);k++){const x=X0+(k+.5)*PX,height=13+rnd(k+1,i+2)*8;el(svg,'line',{x1:x,y1:y+11,x2:x,y2:y+11-height,stroke:i===0?C.HERO:C.DATA,'stroke-width':w<420?1.5:2,...motion(animate,i*.08+k*.012)});if(k%5===4)el(svg,'circle',{cx:x,cy:y+17,r:1.2,fill:C.DATA2,...motion(animate,i*.08+k*.012)});}
+      const endpoint=el(svg,'circle',{cx:X0+v*PX,cy:y+11,r:3,fill:C.HERO,...motion(animate,.4+i*.08)});tip(endpoint,`${name}區間漲幅：${nf.format(v)}%。`);
+      label(svg,w-5,y+8,`+${nf.format(v)}%`,value-1,'end',{'font-weight':800,...motion(animate,.4+i*.08)});
+    });
+  }
+  window.CourseCharts={register,render,waterfall,shares,dumbbell,paired,rungs,ticks};
+  const resize=new ResizeObserver(entries=>{for(const entry of entries){if(entry.contentRect.width>0)render(entry.target.id,false);}});
+  document.querySelectorAll('svg.chart').forEach(svg=>resize.observe(svg));
+})();
+
+</script><script>
+(function () {
+  'use strict';
+  const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)],M=ValuationMath,G=CourseCharts,E=CourseEvidence;
+  const fmt=n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2}).format(n),one=n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:1}).format(n);
+  const signed=n=>(n>0?'+':'')+one(n)+'%';
+  const sources=items=>`<div class="source-links">${items.map(([title,url])=>`<a href="${url}" target="_blank" rel="noopener">${title} ↗</a>`).join('')}</div>`;
+  const metric=(label,value,detail='')=>`<div class="metric"><small>${label}</small><strong>${value}</strong>${detail?`<p>${detail}</p>`:''}</div>`;
+  function pressed(selector,value,key){all(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(value))));}
+  const shop={price:1000000,assets:800000,debt:300000,revenue:1000000,cost:900000};
+  let page=0,ruler='pb',trap='pb',future='stable',industry='cooling',transferIndex=0;
+  const lessons=all('.lesson'),titles=lessons.map(s=>s.dataset.title),groups=['看懂生意','判斷價格','驗證個股'];
+  titles.forEach((title,i)=>{if(i%3===0){const p=document.createElement('div');p.className='nav-group';p.textContent=`0${i/3+1} / ${groups[i/3]}`;$('courseNav').append(p);}const b=document.createElement('button');b.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span>${title}`;b.dataset.lesson=String(i+1);b.onclick=()=>show(i,true);$('courseNav').append(b);});
+  function initialPage(){const m=location.hash.match(/^#lesson-([1-9])$/);if(m)return +m[1]-1;if(['#ai-stocks','#ccl-section'].includes(location.hash))return 6;return 0;}
+  function show(index,focus=false){
+    page=Math.max(0,Math.min(8,index));lessons.forEach((s,i)=>s.hidden=i!==page);all('#courseNav button').forEach((b,i)=>b.setAttribute('aria-current',i===page?'step':'false'));
+    $('pageCount').textContent=`${page+1} / 9 · ${titles[page]}`;$('prev').disabled=page===0;$('next').disabled=page===8;$('next').textContent=page===8?'已到最後一課':'下一課 →';
+    history.replaceState(null,'',`#lesson-${page+1}`);if(focus)$('main').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+    lessons[page].querySelectorAll('svg.chart').forEach(s=>G.render(s.id,false));
+  }
+  $('prev').onclick=()=>show(page-1,true);$('next').onclick=()=>show(page+1,true);
+  window.addEventListener('hashchange',()=>show(initialPage(),true));
+  function project(on){document.body.classList.toggle('project',on);$('project').setAttribute('aria-pressed',String(on));$('project').textContent=on?'離開投影':'投影模式';lessons[page].querySelectorAll('svg.chart').forEach(s=>G.render(s.id));}
+  $('project').onclick=()=>project(!document.body.classList.contains('project'));
+  document.addEventListener('keydown',event=>{if($('glossary').open)return;if(event.key==='Escape')project(false);if(event.altKey||event.metaKey||event.ctrlKey||['INPUT','TEXTAREA','SELECT','BUTTON','SUMMARY','A'].includes(document.activeElement.tagName))return;if(event.key==='ArrowRight'){event.preventDefault();show(page+1,true);}if(event.key==='ArrowLeft'){event.preventDefault();show(page-1,true);}});
+  $('glossaryOpen').onclick=()=>$('glossary').showModal();$('glossaryClose').onclick=()=>$('glossary').close();
+  all('[data-replay]').forEach(b=>b.onclick=()=>G.render(b.dataset.replay,true));
+  const quiz={money:{correct:1,why:'100 萬是營收。扣掉全年成本與費用才是獲利；淨資產是另一個日期的家底。'},ruler:{correct:1,why:'PS 能先觀察營收規模，但還要查利潤與資金需求。零獲利、虧損時，PE 不拿來判斷便宜。'},news:{correct:1,why:'這是新產品未來售價的預測。需驗證出貨與成本，不能當成已實現獲利，也不能證明股價只因這則消息上漲。'},lag:{correct:1,why:'圖只能確認這段漲幅。要判斷錯殺或補漲，還要有可比估值、營運改善與風險證據。'}};
+  all('[data-quiz]').forEach(block=>{const q=quiz[block.dataset.quiz];block.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{block.querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const correct=+b.dataset.answer===q.correct;const f=block.querySelector('.feedback');f.textContent=(correct?'答對了。':'再想一步。')+q.why;f.classList.toggle('correct',correct);f.classList.toggle('retry',!correct);});});
+
+  // Lessons 1–3 share a single account book; modifications carry forward.
+  G.register('profitChart',(s,animate)=>G.waterfall(s,shop.cost/10000,animate));
+  G.register('sharesChart',(s,animate)=>G.shares(s,+$('ownedShares').value,animate));
+  function store(){
+    const cost=shop.cost/10000,profit=(shop.revenue-shop.cost)/10000,price=shop.price/10000;
+    $('storeCost').value=cost;$('storePrice').value=price;$('costLabel').textContent=cost+' 萬元';
+    $('storeProfit').innerHTML=`${fmt(profit)}<span>萬元</span>`;$('accountProfit').innerHTML=`${fmt(profit)} <small>萬元</small>`;
+    $('profitNote').textContent=profit>0?`100 萬營收，扣掉 ${cost} 萬成本費用，最後賺 ${profit} 萬。`:profit===0?'收入剛好等於成本。這一年沒有獲利，也沒有可用的 PE。':`不是賺得少，而是虧了 ${Math.abs(profit)} 萬。負本益比不表示便宜。`;
+    $('storePriceValue').innerHTML=`${price} <span>萬元</span>`;
+    [['pb',50],['pe',profit],['ps',100]].forEach(([key,denominator])=>{const r=M.multiple(price,denominator);$(key+'Value').innerHTML=r===null?'不適用':`${fmt(r)}<small>倍</small>`;$(key+'Formula').textContent=`${price} ÷ ${fmt(denominator)}${r===null?'｜零獲利或虧損':''}`;});
+    rulerExplain();shareAccounts();G.render('profitChart');
+  }
+  $('storeCost').oninput=()=>{shop.cost=+$('storeCost').value*10000;store();};
+  $('storePrice').oninput=()=>{shop.price=+$('storePrice').value*10000;store();};
+  all('[data-cost]').forEach(b=>b.onclick=()=>{shop.cost=+b.dataset.cost*10000;store();G.render('profitChart',true);});
+  $('storeReset').onclick=()=>{shop.price=1000000;shop.cost=900000;store();};
+  function rulerExplain(){
+    const profit=(shop.revenue-shop.cost)/10000,price=shop.price/10000;
+    const wording={pb:['PB 看家底，還要問家底怎麼用。',`你付 ${price} 萬，買帳上 ${50} 萬的淨資產。設備帳面值不保證等於轉賣價；還要看這些家底能不能持續賺錢。`],pe:['PE 看獲利，先問這一年能否代表平常。',profit>0?`你付 ${price} 萬，買一年 ${profit} 萬的獲利。低倍數可能便宜，也可能只是今年特別好。未來若少賺，價格沒有變，倍數也會升高。`:'這份帳本目前沒有正獲利，不能算出可用來判斷便宜的 PE。先研究何時、如何能穩定轉盈。'],ps:['PS 看生意，再問有多少能留下。',`你付 ${price} 萬，買一年 100 萬的營收。營收越大不代表利潤越大；兩家公司若利潤率與負債差很多，也不宜只比 PS。`]};
+    $('rulerExplain').innerHTML=`<h3>${wording[ruler][0]}</h3><p>${wording[ruler][1]}</p>`;
+  }
+  all('[data-ruler]').forEach(b=>b.onclick=()=>{ruler=b.dataset.ruler;pressed('[data-ruler]',ruler,'ruler');rulerExplain();});
+  function shareAccounts(){
+    const owned=+$('ownedShares').value,per=M.perShare(shop,100),whole={price:shop.price,book:shop.assets-shop.debt,profit:shop.revenue-shop.cost,revenue:shop.revenue};
+    $('ownedLabel').textContent=owned+' 股';$('ownedPercent').innerHTML=`${owned}<span>%</span>`;$('ownedProfit').textContent=`對應年度${per.profit<0?'虧損':'獲利'} ${fmt(Math.abs(per.profit*owned)/10000)} 萬元；不是自動配息。`;
+    $('shareTable').innerHTML=[['價格','price'],['帳面家底','book'],['年度獲利／EPS','profit'],['年度營收','revenue']].map(([name,key])=>`<tr><th>${name}</th><td>${fmt(whole[key])}</td><td>${fmt(per[key])}</td></tr>`).join('');
+    $('shareRatios').innerHTML=[['PB',per.book],['PE',per.profit],['PS',per.revenue]].map(([name,d])=>`<span>${name}：${M.multiple(per.price,d)===null?'不適用':fmt(M.multiple(per.price,d))+' 倍'}，與整家店相同</span>`).join('');G.render('sharesChart');
+  }
+  $('ownedShares').oninput=shareAccounts;
+
+  // Lesson 4: distinguish a reduction in book value from a mere resale quote.
+  const traps={
+    pb:{title:'同樣付 100 萬，認列減損後的家底更少',rows:[['淨資產',50,20]],before:['原本 PB','2 倍','價格 100 萬 ÷ 帳面淨資產 50 萬'],after:['假設減損後 PB','5 倍','假設帳上認列 30 萬減損，淨資產剩 20 萬'],note:'這是帳面減損假設。單純有人喊出較低轉賣價，不會自動改變已公布 PB。'},
+    pe:{title:'用旺季算很便宜，回到平常就不同',rows:[['年獲利',20,5]],before:['用特別好的一年','5 倍 PE','價格 100 萬 ÷ 當年獲利 20 萬'],after:['換成平常年度假設','20 倍 PE','價格 100 萬 ÷ 正常年度獲利 5 萬'],note:'不是先認定已到高峰，而是檢查：最好的獲利，能否每年重來？'},
+    ps:{title:'營收大了，虧損也變多了',rows:[['年營收',100,150],['成本費用',110,165]],before:['原本 PS','1 倍','價格 100 萬；營收 100 萬；虧 10 萬'],after:['營收成長後 PS','0.67 倍','價格未變；營收 150 萬；反而虧 15 萬'],note:'PS 降低不等於獲利改善。這兩個情境都沒有可用來判斷便宜的 PE。'}
+  };
+  G.register('trapChart',(s,a)=>G.dumbbell(s,traps[trap].rows,a));
+  function trapView(key){trap=key;pressed('[data-trap]',key,'trap');const t=traps[key];$('trapContent').innerHTML=metric(...t.before)+metric(...t.after);$('trapChartTitle').textContent=t.title;$('trapChartSrc').textContent='獨立假設 · 一珠＝1 萬元差異 · '+t.note;G.render('trapChart',true);}
+  all('[data-trap]').forEach(b=>b.onclick=()=>trapView(b.dataset.trap));
+  const foundationSources={fubon:'https://www.fubon.com/financialholdings/news/news_1260824_566102.htm',net:'https://www.cloudflare.net/news/news-details/2026/Cloudflare-Announces-Second-Quarter-2026-Financial-Results/default.aspx',nanya:'https://www.nanya.com/tw/IR/16/%E6%96%B0%E8%81%9E%E7%A8%BF?IRId=13150',tsmc:'https://www.sec.gov/Archives/edgar/data/1046179/000104617926000451/a2q26presentatione.htm'};
+  function foundation(key){
+    pressed('[data-foundation]',key,'foundation');
+    const root=$('foundationCase');
+    if(key==='fubon'){
+      root.innerHTML=`<div class="fact-head"><h3>富邦金｜買帳面家底，還要看賺錢效率</h3><span class="badge">淨值日 2026/06/30 · 公告 08/24</span></div><p>普通股每股帳面淨值 <strong>83.7 元</strong>；另公布調整後 <strong>109.3 元</strong>。兩個口徑不同，不能挑大分母讓自己看起來買得便宜。</p><div class="mini-controls"><label class="slider-label" for="fubonPrice">練習股價（不是市場報價）<output id="fubonLabel">100 元</output></label><input id="fubonPrice" type="range" min="50" max="160" value="100"></div><p id="foundationResult" class="mini-result" role="status"></p><p class="note">PB 低還要看：資產品質、損失風險、用家底賺錢的效率（ROE）。與同業比較時，淨值日期及會計口徑要一致。</p>${sources([['富邦金官方上半年公告',foundationSources.fubon]])}`;
+      const update=()=>{const p=+$('fubonPrice').value;$('fubonLabel').textContent=p+' 元';$('foundationResult').textContent=`假設 ${p} ÷ 83.7＝${fmt(p/83.7)} 倍 PB。`};$('fubonPrice').oninput=update;update();
+    }else if(key==='net'){
+      root.innerHTML=`<div class="fact-head"><h3>Cloudflare｜有生意，不等於有利潤</h3><span class="badge">2026 Q2 · 08/06 公告</span></div><p>第二季營收約 <strong>6.961 億美元</strong>，年增 <strong>36%</strong>；一般會計規則（GAAP）下淨虧損約 <strong>1.70 億美元</strong>。所以不能用虧損的 PE 說便宜。</p><div class="two-grid mini-controls"><div><label class="slider-label" for="netPS">你假設的年度 PS<output id="netPSLabel">20 倍</output></label><input id="netPS" type="range" min="5" max="30" value="20"></div><div><label class="slider-label" for="netMargin">未來淨利率假設<output id="netMarginLabel">20%</output></label><input id="netMargin" type="range" min="0" max="30" value="20"></div></div><p id="foundationResult" class="mini-result" role="status"></p><p class="note">PS ÷ 淨利率＝假設轉盈後的 PE，這不是目前 PE，也不是公司保證。20 倍 PS 配 20% 淨利率，仍相當於 100 倍 PE；還要問多久做到、期間需多少資金。</p>${sources([['Cloudflare 官方 Q2 財報',foundationSources.net]])}`;
+      const update=()=>{const ps=+$('netPS').value,m=+$('netMargin').value,v=M.impliedPE(ps,m);$('netPSLabel').textContent=ps+' 倍';$('netMarginLabel').textContent=m+'%';$('foundationResult').textContent=v===null?'淨利率是零：仍沒有可用 PE。':`假設 ${ps} 倍 PS ÷ ${m}% 淨利率＝${fmt(v)} 倍 PE。`};$('netPS').oninput=update;$('netMargin').oninput=update;update();
+    }else if(key==='nanya'){
+      root.innerHTML=`<div class="fact-head"><h3>南亞科｜別用一季的好生意，代替每年的平常</h3><span class="badge">2026 Q2 · 07/10 自結，當時未經核閱</span></div><p>第二季自結 EPS <strong>14.66 元</strong>，產品平均售價比上季增加超過 <strong>60%</strong>。單季乘 4 得到 58.64 元，只是在假設四季都一樣。</p><div class="mini-controls"><label class="slider-label" for="normalEarnings">你假設正常年度 EPS<output id="normalLabel">15 元</output></label><input id="normalEarnings" type="range" min="5" max="65" value="15"></div><p id="foundationResult" class="mini-result" role="status"></p><p class="note">300 元是練習股價，不是當天收盤。換分母是檢查持續性，不表示已證實景氣在高峰。</p>${sources([['南亞科官方 Q2 自結公告',foundationSources.nanya]])}`;
+      const update=()=>{const e=+$('normalEarnings').value;$('normalLabel').textContent=e+' 元';$('foundationResult').textContent=`假設 300 元股價：用單季×4，PE ${fmt(300/58.64)} 倍；用正常年度 ${e} 元，PE ${fmt(300/e)} 倍。`};$('normalEarnings').oninput=update;update();
+    }else{
+      root.innerHTML=`<div class="fact-head"><h3>台積電｜先對齊年度，才談本益比</h3><span class="badge">2026 Q2 法說 · 07/16</span></div><p>第一季 EPS <strong>22.08 元</strong>，第二季 <strong>27.25 元</strong>。單季數字並不是全年獲利。</p><div class="mini-controls"><label class="slider-label" for="tsmcEarnings">你假設全年 EPS<output id="tsmcLabel">100 元</output></label><input id="tsmcEarnings" type="range" min="60" max="140" value="100"></div><p id="foundationResult" class="mini-result" role="status"></p><p class="note">2,500 元是練習股價。全年 EPS 是你的假設，不是公司預測，也不能把某一季直接當全年。</p>${sources([['台積電 Q2 官方簡報（SEC）',foundationSources.tsmc]])}`;
+      const update=()=>{const e=+$('tsmcEarnings').value;$('tsmcLabel').textContent=e+' 元';$('foundationResult').textContent=`假設股價 2,500 ÷ 全年 EPS ${e}＝${fmt(2500/e)} 倍 PE。`};$('tsmcEarnings').oninput=update;update();
+    }
+  }
+  all('[data-foundation]').forEach(b=>b.onclick=()=>foundation(b.dataset.foundation));
+
+  // Lesson 5: no formula assigns a universally fair earnings multiple.
+  const futures={stable:{b:[10,10,10],text:'A 假設能持續成長，B 假設持平。這能解釋為什麼有人願意替 A 付較高倍數；但如果 A 的價格已要求更快成長，仍可能太貴。'},risk:{b:[10,8,6],text:'B 的獲利假設下滑。低倍數可能是對風險的折價，不能只把 A 的倍數搬過來。還要查：下滑是暫時，還是生意本身變差？'},catch:{b:[10,12,14],text:'B 的獲利假設逐漸追上。接著要驗證客戶、毛利與現金是否也追上。若估值仍折價，才是值得研究的線索，不是保證補漲。'}};
+  G.register('futureChart',(s,a)=>G.paired(s,futures[future].b,a));
+  function futureView(key){future=key;pressed('[data-future]',key,'future');$('futureExplain').textContent=futures[key].text;G.render('futureChart',true);}
+  all('[data-future]').forEach(b=>b.onclick=()=>futureView(b.dataset.future));
+
+  // Lesson 6: percentage changes multiply, they do not add.
+  G.register('priceChart',(s,a)=>G.rungs(s,+$('earnings').value*+$('multiple').value,a));
+  function scenario(){
+    const e=+$('earnings').value,m=+$('multiple').value,v=M.scenario(5,20,e,m);
+    $('earnValue').innerHTML=`${fmt(e)} <span>元</span>`;$('multipleValue').innerHTML=`${m} <span>倍</span>`;$('scenarioPrice').innerHTML=`${fmt(v.price)} <span>元</span>`;$('earnLabel').textContent=fmt(e)+' 元';$('multipleLabel').textContent=m+' 倍';
+    $('scenarioExplain').textContent=`相較起點：獲利 ${signed(v.earningsChange)}，倍數 ${signed(v.multipleChange)}，價格 ${signed(v.priceChange)}。例如 1.2 × 0.75＝0.9，不是直接把兩個百分比相加。`;G.render('priceChart');
+  }
+  $('earnings').oninput=scenario;$('multiple').oninput=scenario;
+  all('[data-scenario]').forEach(b=>b.onclick=()=>{const[e,m]=b.dataset.scenario.split(',');$('earnings').value=e;$('multiple').value=m;scenario();G.render('priceChart',true);});
+  function reverse(){const p=$('reversePrice').value,m=$('reversePe').value,e=M.requiredEarnings(p,m);$('reverseEarnings').textContent=e===null?'請輸入正數':fmt(e)+' 元';$('reverseExplain').textContent=e===null?'股價與倍數要大於 0。虧損公司不能用 PE 反推。':`若你選 ${fmt(+m)} 倍，${fmt(+p)} 元價格需要全年 EPS ${fmt(e)} 元。若只能賺 ${fmt(e*.8)} 元，同倍數只支撐 ${fmt(+p*.8)} 元；要撐住原價，必須有更高倍數或更遠期成長的依據。`;}
+  $('reversePrice').oninput=reverse;$('reversePe').oninput=reverse;
+
+  // Lesson 7: functional diagram, product overlap and independently sourced stages.
+  const heat=[['熱','晶片','產生熱','晶片運算時產生熱。算力需求要轉成供應商收入，仍需產品、客戶與訂單證據。'],['⇆','均熱片','把熱攤開','均熱片把局部的熱攤開。健策 9/23 消息焦點是新設計可能帶來更高售價。'],['≈','水冷板','把熱交給液體','水冷板讓液體帶走熱。產品驗證是出貨前的步驟，不能直接算成已實現營收。'],['分流','分歧管','送出與收回液體','分歧管像岔路口，分配與收回液體。機櫃設計與每櫃用量影響供應商收入。'],['↻','換熱系統','把熱帶離機櫃','換熱系統把熱交出去，再讓液體繼續循環。需求增加不代表每個零件毛利都增加。']];
+  function product(i){const p=E.products[i];pressed('[data-company]',i,'company');$('productDetail').innerHTML=`<h4>${p.name}｜${p.focus}</h4><div class="two-grid"><div><span class="eyebrow">怎麼多賺？</span><p>${p.money}</p></div><div><span class="eyebrow">接下來查什麼？</span><p>${p.check}</p></div></div><p class="note">${p.note}</p>`;}
+  function industryView(key){
+    industry=key;pressed('[data-industry]',key,'industry');const root=$('industryContent');
+    if(key==='cooling'){
+      root.innerHTML=`<h3>散熱：把晶片的熱，帶到機櫃外。</h3><p>先把熱攤開，再交給液體，最後帶離機櫃。不同公司賣的產品、量產時間與客戶不同。</p><div class="heat-flow" role="group" aria-label="散熱產品的位置">${heat.map(([symbol,name,plain],i)=>`<button data-part="${i}" aria-pressed="${i===0}"><span aria-hidden="true">${symbol}</span><b>${i+1} · ${name}</b><small>${plain}</small></button>`).join('')}</div><p class="heat-note" id="heatNote">${heat[0][3]}</p><p class="note">功能簡圖，不是每台設備都按這個順序串接。</p><div class="segmented" role="group" aria-label="公司產品焦點">${E.products.map((p,i)=>`<button data-company="${i}" aria-pressed="${i===0}">${p.name}</button>`).join('')}</div><div class="product-detail" id="productDetail"></div><p><span class="tag forecast">當時階段：獲利上修與出貨／新產品期待</span></p><p class="note">沒有足夠資料證明整個散熱族群已缺貨。健策的新設計高售價預測，也不是所有舊產品全面漲價。</p>${sources([['健策均熱片','https://www.jentech.com.tw/zh/heatspreader'],['健策液冷模組','https://www.jentech.com.tw/zh/liquid-cooling-module-1-1'],['雙鴻液冷產品','https://www.auras.com.tw/News/NewsContent/14-8']])}`;
+      all('[data-part]').forEach(b=>b.onclick=()=>{pressed('[data-part]',b.dataset.part,'part');$('heatNote').textContent=heat[+b.dataset.part][3];});all('[data-company]').forEach(b=>b.onclick=()=>product(+b.dataset.company));product(0);
+    }else if(key==='memory'){
+      root.innerHTML=`<h3>記憶體：讓電子設備暫存或保存資料。</h3><div class="two-grid">${metric('用途之一','暫存','處理中的資料先放這裡。')}${metric('用途之二','保存','程式與資料需要留存。不同產品服務不同需求。')}</div><p style="margin-top:22px">華邦電做客製化記憶體與 Flash 等產品，並不等於所有 AI 記憶體。要查的是它自己的產品價格、出貨與成本。</p><p><span class="tag fact">2026 Q2：漲價／組合改善已進入財報</span></p><p>Q2 EPS 5.40 元、毛利率 66.2%。公司在客製化記憶體（CMS）段落披露混合平均售價約季增 100%，同時受到純售價與產品組合影響。</p><p class="note">不能解讀為每種產品都翻倍，也不能由好財報單獨推定股價為何不漲。下一季看產品價格、出貨與毛利是否維持。</p>${sources(E.transfers[0].sources)}`;
+    }else{
+      root.innerHTML=`<h3>CCL：電子線路板的基礎材料。</h3><div class="two-grid">${metric('你可以想成','線路的底板','銅箔和絕緣材料結合，之後做成電路板。')}${metric('AI 高速傳輸的要求','材料更講究','規格、客戶認證與高階材料占比，影響各公司利潤。')}</div><p style="margin-top:22px">台光電、台燿、聯茂都做 CCL，但客戶、規格與高階產品占比不同。聯茂的好消息不能直接算成同業的獲利。</p><p><span class="tag fact">聯茂：2026/08 自結獲利改善 · 09/23 公告</span></p><p>8 月自結 EPS 2.54 元，去年同月 0.27 元。這是單月自結，不是全年，也不是完整季度查核財報。</p><p class="note">下一步查各家公司自己的高階材料出貨、毛利與獲利預估。沒有產能、交期或公司說明等證據，不直接宣稱整個族群缺貨。</p>${sources(E.transfers[1].sources)}`;
+    }
+  }
+  all('[data-industry]').forEach(b=>b.onclick=()=>industryView(b.dataset.industry));
+  function story(i){const s=E.stories[i];pressed('[data-story]',i,'story');$('storyDetail').innerHTML=`<h3>${s.title}</h3><div class="evidence-lanes"><div><span class="tag fact">已公布結果</span><p>${s.fact}</p></div><div><span class="tag forecast">公司展望／券商預估</span><p>${s.forecast}</p></div><div><span class="tag check">下一次驗證</span><p>${s.check}</p></div></div>${sources(s.sources)}<p class="note">券商資訊為媒體轉述，未取得完整原報告。新聞和上漲同時出現，不表示消息解釋了全部漲幅。</p>`;}
+  all('[data-story]').forEach(b=>b.onclick=()=>story(+b.dataset.story));
+
+  // Lesson 8: shared dates for price returns; forecast dates remain explicitly distinct.
+  let periodIndex=0;
+  G.register('periodChart',(s,a)=>G.ticks(s,E.names.map((n,i)=>[n,M.change(E.periods[periodIndex].starts[i],E.ends[i])]),a));
+  function period(i){periodIndex=i;const p=E.periods[i];pressed('[data-period]',i,'period');$('periodSubtitle').textContent=`2026/${p.date} → 09/24 · 收盤價變化 · %`;$('periodExplain').textContent=p.note+' 三檔在這幾段都上漲，不能把奇鋐說成完全沒有漲。';$('priceEvidence').innerHTML=`<div class="table-wrap"><table><caption>2026/${p.date} → 09/24｜股價單位：元</caption><thead><tr><th>公司</th><th>起點收盤</th><th>終點收盤</th><th>漲幅</th></tr></thead><tbody>${E.names.map((n,j)=>`<tr><th>${n}</th><td>${fmt(p.starts[j])}</td><td>${fmt(E.ends[j])}</td><td>+${one(M.change(p.starts[j],E.ends[j]))}%</td></tr>`).join('')}</tbody></table></div>`;G.render('periodChart',true);}
+  all('[data-period]').forEach(b=>b.onclick=()=>period(+b.dataset.period));
+  const compareIds=['aPrice0','aPrice1','aEps0','aEps1','bPrice0','bPrice1','bEps0','bEps1'];
+  function compare(){
+    const values=compareIds.map(id=>$(id).value),v=M.peerComparison(values.slice(0,4),values.slice(4));
+    if(!v){$('compareResult').innerHTML='';$('compareExplain').textContent='每欄都要是大於 0 的數字。零獲利或虧損，不用這個 PE 拆解。';return;}
+    $('compareResult').innerHTML=[['A',v.a],['B',v.b]].map(([name,r])=>`<div class="compare-card"><h4>${name} 公司</h4><div><span>股價變化</span><b>${signed(r.priceChange)}</b></div><div><span>獲利預估變化</span><b>${signed(r.earningsChange)}</b></div><div><span>PE 原先 → 現在</span><b>${fmt(r.startMultiple)} → ${fmt(r.endMultiple)}</b></div><div><span>若維持原倍數</span><b>${fmt(r.unchangedMultiplePrice)} 元</b></div></div>`).join('');
+    $('compareExplain').textContent=(v.b.priceChange>=v.a.priceChange?'B 在這段沒有落後，先重新確認比較期間。':v.improvementLag?'B 股價落後，但獲利預估沒有落後，是研究線索。再檢查產品、風險與改善持續性。':'B 股價落後，獲利預估也更弱。低價格可能有理由，不能跳到錯殺結論。')+'「維持原倍數」只是對照假設；價差收斂也可能由 A 下跌完成。';
+  }
+  compareIds.forEach(id=>$(id).oninput=compare);
+  function compareReset(){[100,120,5,6,100,100,5,6].forEach((v,i)=>$(compareIds[i]).value=v);compare();}
+  $('compareReset').onclick=compareReset;$('compareWeak').onclick=()=>{compareReset();$('bEps1').value=4;compare();};
+  const discounts=['假設 A 30 倍、B 20 倍。A 成長 30%且客戶分散，B 成長 5%且依賴一個客戶；B 可能有折價理由。只差 10 倍，不能證明差距過大。','同樣假設 A 30 倍、B 20 倍。若 B 成長 25%、新產品出貨、毛利和現金都追上，才值得查折價是否仍合理。這不保證 B 會漲到 30 倍。','換一組假設：A 45 倍、B 30 倍，兩者成長都只有 10%。B 相對便宜三分之一，但整組仍可能太貴。差距縮小也可能是 A 跌下來。'];
+  function discount(i){pressed('[data-discount]',i,'discount');$('discountExplain').textContent=discounts[i];}
+  all('[data-discount]').forEach(b=>b.onclick=()=>discount(+b.dataset.discount));
+
+  // Lesson 9: real-case transfer plus an open-ended, falsifiable research note.
+  const researchDrafts={};let currentDraft=null;
+  const draftFields=['researchRuler','researchPeriod','researchReason','researchNext','researchFalsifier'];
+  function transfer(i){
+    if(currentDraft!==null)researchDrafts[currentDraft]=draftFields.map(id=>$(id).value);
+    draftFields.forEach((id,j)=>$(id).value=(researchDrafts[i]||[])[j]||'');currentDraft=i;
+    transferIndex=i;pressed('[data-transfer]',i,'transfer');const root=$('transferCase');
+    if(i<2){const t=E.transfers[i];root.innerHTML=`<div class="fact-head"><h3>${t.title}</h3><span class="badge">${i===0?'2026 Q2 · 官方公告 08/06':'2026/08 自結 · 09/23 公告'}</span></div><p>${t.description}</p><div class="two-grid">${t.metrics.map(([label,value])=>metric(label,value)).join('')}</div><p style="margin-top:20px"><span class="tag fact">${t.stage}</span></p><div class="two-grid"><div><h3>用哪把尺？</h3><p>${t.ruler}</p></div><div><h3>什麼會推翻想法？</h3><p>${t.check}</p></div></div><details class="drawer"><summary>原始證據與容易誤用的地方</summary><p>${t.detail}</p>${sources(t.sources)}</details>`;
+      if(i===0){root.insertAdjacentHTML('beforeend',`<details class="drawer"><summary>華邦電低 PE 練習｜同一價格，分母改變會怎樣？</summary><p>歷史股價引用 <strong>2026/09/18 收盤 179.5 元</strong>；9/8 FactSet 對 <strong>2027 年 EPS 中位數預估 50.05 元</strong>，預估範圍 32.04～69.97 元。這和 Q2 實績是不同年度、不同性質，不能混用。</p><label class="slider-label" for="winbondEarnings">你假設全年 EPS<output id="winbondLabel">50.05 元</output></label><input id="winbondEarnings" type="range" min="5" max="75" step="0.01" value="50.05"><p id="winbondResult" class="mini-result" role="status"></p><p class="note">滑桿是壓力測試，不是新分析師共識。要解釋股價，需要持續性與價格期待資料，這些數字不能單獨證明漲不動的原因。</p>${sources([['9/8 FactSet 預估','https://news.cnyes.com/news/id/6600446'],['華邦電歷史股價','https://tw.finance.yahoo.com/quote/2344.TW/history']])}</details>`);
+        const update=()=>{const e=+$('winbondEarnings').value;$('winbondLabel').textContent=fmt(e)+' 元';$('winbondResult').textContent=`179.5 ÷ 假設 ${fmt(e)} 元 EPS＝${fmt(179.5/e)} 倍 PE。`};$('winbondEarnings').oninput=update;update();
+      }
+    }else if(i===2){root.innerHTML=`<div class="fact-head"><h3>禾伸堂｜今天的價格，需要多大的成長？</h3><span class="badge">股價 2026/09/18 · 最近四季口徑</span></div><p>歷史收盤 797 元，查得最近四季 EPS 10.24 元，試算約 77.8 倍。上半年 EPS 6.73 元，已高於去年全年 6.58 元；成長是線索，價格也可能要求更多。</p><label class="slider-label" for="holyMultiple">你假設合理 PE<output id="holyLabel">30 倍</output></label><input id="holyMultiple" type="range" min="15" max="80" value="30"><p id="holyResult" class="mini-result" role="status"></p><p class="note">30 倍不是標準答案。先說明倍數依據，再查未來獲利能不能達到門檻。上半年、最近四季與未來年度預估不能混成同一個分母。</p>${sources([['股價與最近四季資料','https://signova.tw/stock/3026'],['9/7 營運說明','https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0d45661b-309d-4c66-b501-32a79d38755c']])}`;const update=()=>{const m=+$('holyMultiple').value;$('holyLabel').textContent=m+' 倍';$('holyResult').textContent=`797 元 ÷ ${m} 倍＝需要全年 EPS ${fmt(797/m)} 元。`};$('holyMultiple').oninput=update;update();
+    }else{root.innerHTML=`<div class="fact-head"><h3>富采｜最後帳上有賺，本業也有賺嗎？</h3><span class="badge">2026 Q2 · 已公布結果</span></div><div class="two-grid">${metric('歸屬母公司淨利','約 12.5 億元','含賣廠房及其他業外收入影響。')}${metric('營業損益','虧約 3.8 億元','正常做生意的部分仍虧損。')}</div><p style="margin-top:22px">Q2 EPS 1.69 元；賣廠房及其他業外淨收益約 16.3 億元。一次收入不能當成每年都有，先查不靠賣資產是否也能賺錢。</p><p class="note">營業損益、業外淨收益及歸屬母公司淨利口徑不同，中間有稅與其他項目，不直接相加。PB 可輔助看家底，但設備帳面值不保證能變現，持續虧損也會消耗家底。</p>${sources([['第二季財報說明','https://www.ledinside.com.tw/news/20260810-40736.html']])}`;}
+    $('researchExampleText').hidden=true;$('researchFeedback').textContent='內容只留在這個頁面，不會送出。完成框架不等於論點已被證實。';
+  }
+  all('[data-transfer]').forEach(b=>b.onclick=()=>transfer(+b.dataset.transfer));
+  const researchFields=['researchRuler','researchPeriod','researchReason','researchNext','researchFalsifier'];
+  const fieldNames=['選一把尺','寫出分母時段與實績／預估性質','說明判斷理由','指定下一份證據','寫出推翻條件'];
+  function researchText(){return `研究對象：${['華邦電','CCL 同業','禾伸堂','富采'][transferIndex]}\n主要估值尺：${$('researchRuler').value}\n分母口徑：${$('researchPeriod').value.trim()}\n判斷理由：${$('researchReason').value.trim()}\n下一份證據：${$('researchNext').value.trim()}\n推翻條件：${$('researchFalsifier').value.trim()}\n\n整理框架不代表已驗證資料；個股數字依各案例日期。`;}
+  $('researchForm').onsubmit=event=>{event.preventDefault();const missing=researchFields.map((id,i)=>$(id).value.trim()?null:fieldNames[i]).filter(Boolean);$('researchFeedback').textContent=missing.length?'還需要：'+missing.join('；')+'。':'五項框架已填齊。現在逐項附上日期與來源，檢查證據能否支持理由。這裡只檢查框架完整，不會判定股票一定便宜。';if(missing.length)$(researchFields.find(id=>!$(id).value.trim())).focus();};
+  $('copyResearch').onclick=async()=>{const missing=researchFields.some(id=>!$(id).value.trim());if(missing){$('researchFeedback').textContent='先完成五項研究框架，再複製筆記。';return;}try{await navigator.clipboard.writeText(researchText());$('researchFeedback').textContent='已複製研究筆記。資料來源與日期請另外附上。';}catch{$('researchFeedback').textContent='瀏覽器未允許自動複製，請選取下方文字複製。';const p=document.createElement('pre');p.style.whiteSpace='pre-wrap';p.textContent=researchText();$('researchExampleText').replaceChildren(p);$('researchExampleText').hidden=false;}};
+  const examples=[
+    '我先用 PE，但分母想用可持續的正常年度獲利，並以 PB 查資產品質與賺錢效率。華邦電 Q2 已公布高獲利，但不足以確認高獲利能一直維持，所以我暫時不能只因低 PE 判定錯殺。下一季查 CMS 售價、組合、出貨與毛利；如果價格回落或正常獲利下修，就推翻原先便宜的假設。',
+    '我先用 PE，對齊同年度、相近日期的各公司獲利預估。聯茂單月自結改善不能代替台燿、台光電的證據，因此目前不能只因漲幅落後就判定補漲。下一步查各公司的高階材料出貨、毛利和預估修正；若落後公司沒有改善，或折價足以解釋其風險，就放棄補漲假說。',
+    '我先用 PE，將最近四季實績與未來年度預估分開。上半年成長不能單獨支持目前的高倍數。下一步查可持續獲利與新產品收入，再用有依據的倍數反推價格門檻；如果成長不足、或只有最樂觀倍數能支撐價格，就推翻便宜的假設。',
+    '我先以 PB 輔助看帳面家底，但會查資產能否使用、變現以及本業轉盈。富采帳上淨利含一次收入，本業仍虧損，不能把單季 EPS 當可持續獲利。下一季查營業損益、現金及資產減損；若本業持續虧損、家底繼續消耗，就推翻轉機便宜的假設。'
+  ];
+  $('researchExample').onclick=()=>{const p=document.createElement('p');p.className='research-example';p.textContent=examples[transferIndex];$('researchExampleText').replaceChildren(p);$('researchExampleText').hidden=!$('researchExampleText').hidden;};
+  // Rendering stays local: no analytics, hidden network calls or form submission.
+  store();trapView('pb');foundation('fubon');futureView('stable');scenario();reverse();industryView('cooling');story(0);period(0);compare();discount(0);transfer(0);show(initialPage());
+})();
+
+</script>
+</body></html>

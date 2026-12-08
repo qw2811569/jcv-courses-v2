@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-carry-binding/TEST-v1",
+  "$defs": {
+    "exactRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^*?\\[\\]]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "repo",
+        "commit",
+        "path",
+        "sha256"
+      ]
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "imap.rotation-carry-binding/TEST-v1"
+        },
+        "version": {
+          "const": 1
+        },
+        "provenance": {
+          "const": "TEST/SYNTHETIC"
+        },
+        "status": {
+          "const": "test-simulation"
+        },
+        "timeZone": {
+          "const": "Asia/Taipei"
+        },
+        "parentRefs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "policy": {
+              "$ref": "#/$defs/exactRef"
+            },
+            "pool": {
+              "$ref": "#/$defs/exactRef"
+            },
+            "selection": {
+              "$ref": "#/$defs/exactRef"
+            },
+            "delegation": {
+              "$ref": "#/$defs/exactRef"
+            },
+            "seed": {
+              "$ref": "#/$defs/exactRef"
+            },
+            "state": {
+              "$ref": "#/$defs/exactRef"
+            },
+            "baseline": {
+              "$ref": "#/$defs/exactRef"
+            },
+            "calendar": {
+              "$ref": "#/$defs/exactRef"
+            },
+            "implementation": {
+              "$ref": "#/$defs/exactRef"
+            }
+          },
+          "required": [
+            "policy",
+            "pool",
+            "selection",
+            "delegation",
+            "seed",
+            "state",
+            "baseline",
+            "calendar",
+            "implementation"
+          ]
+        },
+        "whitelist": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "directionId": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "code": {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              "market": {
+                "enum": [
+                  "TWSE",
+                  "TPEx"
+                ]
+              }
+            },
+            "required": [
+              "directionId",
+              "code",
+              "market"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "perDirection": {
+              "const": 1
+            },
+            "total": {
+              "const": 3
+            },
+            "adjacentQuarterOnly": {
+              "const": true
+            },
+            "calendarDays": {
+              "const": 3
+            }
+          },
+          "required": [
+            "perDirection",
+            "total",
+            "adjacentQuarterOnly",
+            "calendarDays"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "directionId": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "code": {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              "market": {
+                "enum": [
+                  "TWSE",
+                  "TPEx"
+                ]
+              },
+              "judgmentRef": {
+                "$ref": "#/$defs/exactRef"
+              },
+              "bundleId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "researchRef": {
+                "$ref": "#/$defs/exactRef"
+              },
+              "reviewRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/exactRef"
+                },
+                "minItems": 1
+              },
+              "expectedQuarter": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}Q[1-4]$"
+              },
+              "carriedFromQuarter": {
+                "type": "string",
+                "pattern": "^20[0-9]{2}Q[1-4]$"
+              },
+              "source": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "judgmentRef": {
+                    "$ref": "#/$defs/exactRef"
+                  },
+                  "bundleId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "acceptedFullRef": {
+                    "$ref": "#/$defs/exactRef"
+                  },
+                  "packetRef": {
+                    "$ref": "#/$defs/exactRef"
+                  },
+                  "filingsRef": {
+                    "$ref": "#/$defs/exactRef"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "rawSources": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "url": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "market": {
+                          "enum": [
+                            "TWSE",
+                            "TPEx"
+                          ]
+                        },
+                        "rawRef": {
+                          "$ref": "#/$defs/exactRef"
+                        },
+                        "fetchedAt": {
+                          "type": "string",
+                          "format": "taipei-time"
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "market",
+                        "rawRef",
+                        "fetchedAt"
+                      ]
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "judgmentRef",
+                  "bundleId",
+                  "acceptedFullRef",
+                  "packetRef",
+                  "filingsRef",
+                  "date",
+                  "rawSources"
+                ]
+              },
+              "legalDeadlineRef": {
+                "$ref": "#/$defs/exactRef"
+              },
+              "oldARef": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/exactRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "effectiveFrom": {
+                "type": "string",
+                "format": "taipei-time"
+              },
+              "effectiveUntil": {
+                "type": "string",
+                "format": "taipei-time"
+              }
+            },
+            "required": [
+              "directionId",
+              "code",
+              "market",
+              "judgmentRef",
+              "bundleId",
+              "researchRef",
+              "reviewRefs",
+              "expectedQuarter",
+              "carriedFromQuarter",
+              "source",
+              "legalDeadlineRef",
+              "oldARef",
+              "effectiveFrom",
+              "effectiveUntil"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "schema",
+        "version",
+        "provenance",
+        "status",
+        "timeZone",
+        "parentRefs",
+        "whitelist",
+        "limits",
+        "targets"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "imap.rotation-carry-decision/TEST-v1"
+        },
+        "version": {
+          "const": 1
+        },
+        "provenance": {
+          "const": "TEST/SYNTHETIC"
+        },
+        "mode": {
+          "const": "simulation"
+        },
+        "purpose": {
+          "const": "Q7-B-rotation-carry"
+        },
+        "ownerRef": {
+          "$ref": "#/$defs/exactRef"
+        },
+        "manifestRef": {
+          "$ref": "#/$defs/exactRef"
+        },
+        "r9Ref": {
+          "$ref": "#/$defs/exactRef"
+        },
+        "availableAt": {
+          "type": "string",
+          "format": "taipei-time"
+        },
+        "validFrom": {
+          "type": "string",
+          "format": "taipei-time"
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "taipei-time"
+        }
+      },
+      "required": [
+        "schema",
+        "version",
+        "provenance",
+        "mode",
+        "purpose",
+        "ownerRef",
+        "manifestRef",
+        "r9Ref",
+        "availableAt",
+        "validFrom",
+        "validUntil"
+      ]
+    }
+  },
+  "$ref": "#/$defs/manifest"
+}

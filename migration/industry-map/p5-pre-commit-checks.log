@@ -1,0 +1,26 @@
+
+> portfolio-dashboard@1.0.0 theme:check
+> node scripts/sync-theme-from-canonical.mjs --check
+
+theme artifacts are in sync
+
+> portfolio-dashboard@1.0.0 check:locale
+> node scripts/check-user-facing-locale.mjs
+
+user-facing locale lint passed (0 finding(s), 0 known baseline)
+
+> portfolio-dashboard@1.0.0 check:tscheck-new
+> node scripts/check-new-file-has-tscheck.mjs
+
+[check-new-file-has-tscheck] OK · 0 new file(s) all have @ts-check
+→ lint-staged could not find any staged files.
+
+> portfolio-dashboard@1.0.0 theme:check
+> node scripts/sync-theme-from-canonical.mjs --check
+
+theme artifacts are in sync
+
+> portfolio-dashboard@1.0.0 check:facade-alias
+> node scripts/check-facade-alias.mjs --staged
+
+[check-facade-alias] OK: no matching source changes to inspect.

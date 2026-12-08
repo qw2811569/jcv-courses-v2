@@ -1,0 +1,178 @@
+✖ low-load setting reaches the CLI fingerprint and receipt setup at both bounds (5328.765548ms)
+✖ guard: matrix lowLoadSeconds changes the fingerprint (150.570431ms)
+✖ falsy baseline fingerprint refuses reuse: false (35.025338ms)
+✖ falsy baseline fingerprint refuses reuse: 0 (22.921909ms)
+✖ falsy baseline fingerprint refuses reuse: "" (15.504919ms)
+✖ falsy smoke fingerprint refuses reuse: false (14.607089ms)
+✖ falsy smoke fingerprint refuses reuse: 0 (4.7763ms)
+✖ falsy smoke fingerprint refuses reuse: "" (5.563799ms)
+✖ CLI rejects a parsed null imported fingerprint with an explicit reason (7012.164251ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14409.267477
+
+✖ failing tests:
+
+test at scripts/imap/e2e/current-setup.test.mjs:45:1
+✖ low-load setting reaches the CLI fingerprint and receipt setup at both bounds (5328.765548ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/scripts/imap/e2e/current-setup.test.mjs:55:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix lowLoadSeconds changes the fingerprint (150.570431ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  '22bdd70965c364ebcf93f76c0c3cf7d98873fdba12b8e146c2c108aa20ea3ed4'
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/scripts/imap/e2e/fingerprint.test.mjs:158:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '22bdd70965c364ebcf93f76c0c3cf7d98873fdba12b8e146c2c108aa20ea3ed4',
+    expected: '22bdd70965c364ebcf93f76c0c3cf7d98873fdba12b8e146c2c108aa20ea3ed4',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:49:30
+✖ falsy baseline fingerprint refuses reuse: false (35.025338ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REUSE_ALLOWED'
+  - 'FULL_RUN_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/scripts/imap/e2e/reuse.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REUSE_ALLOWED',
+    expected: 'FULL_RUN_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:49:30
+✖ falsy baseline fingerprint refuses reuse: 0 (22.921909ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REUSE_ALLOWED'
+  - 'FULL_RUN_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/scripts/imap/e2e/reuse.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REUSE_ALLOWED',
+    expected: 'FULL_RUN_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:49:30
+✖ falsy baseline fingerprint refuses reuse: "" (15.504919ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'REUSE_ALLOWED'
+  - 'FULL_RUN_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/scripts/imap/e2e/reuse.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'REUSE_ALLOWED',
+    expected: 'FULL_RUN_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:56:30
+✖ falsy smoke fingerprint refuses reuse: false (14.607089ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(verifySmoke({current:FULL_FP,smoke}).includes('smoke: FINGERPRINT_SEAL_INVALID'))
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/scripts/imap/e2e/reuse.test.mjs:58:9)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:56:30
+✖ falsy smoke fingerprint refuses reuse: 0 (4.7763ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(verifySmoke({current:FULL_FP,smoke}).includes('smoke: FINGERPRINT_SEAL_INVALID'))
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/scripts/imap/e2e/reuse.test.mjs:58:9)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:56:30
+✖ falsy smoke fingerprint refuses reuse: "" (5.563799ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(verifySmoke({current:FULL_FP,smoke}).includes('smoke: FINGERPRINT_SEAL_INVALID'))
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/scripts/imap/e2e/reuse.test.mjs:58:9)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:154:1
+✖ CLI rejects a parsed null imported fingerprint with an explicit reason (7012.164251ms)
+  AssertionError [ERR_ASSERTION]: current: UNKNOWN eligibility.browsers.firefox.tree
+  current: UNKNOWN eligibility.browsers.webkit.tree
+  current: UNKNOWN eligibility.os.packages
+  BROWSER_INPUTS_CHANGED fixtures.all-negative.files[assets/fonts/InterVariable.woff2] ADDED, fixtures.all-negative.files[assets/fonts/OFL.txt] ADDED, fixtures.all-negative.files[data/stocks.json] ADDED, fixtures.all-negative.files[index.html] CHANGED, fixtures.all-negative.files[packet.json] ADDED, fixtures.all-negative.files[release.json] ADDED, fixtures.all-negative.files[status.json] ADDED, fixtures.all-negative.references.local, fixtures.all-zero.files[assets/fonts/InterVariable.woff2] ADDED, fixtures.all-zero.files[assets/fonts/OFL.txt] ADDED, fixtures.all-zero.files[data/stocks.json] ADDED, fixtures.all-zero.files[index.html] CHANGED, fixtures.all-zero.files[packet.json] ADDED, fixtures.all-zero.files[release.json] ADDED, fixtures.all-zero.files[status.json] ADDED, fixtures.all-zero.references.local, fixtures.cross-zero.files[assets/fonts/InterVariable.woff2] ADDED, fixtures.cross-zero.files[assets/fonts/OFL.txt] ADDED, fixtures.cross-zero.files[data/stocks.json] ADDED, fixtures.cross-zero.files[index.html] CHANGED
+  ELIGIBILITY_CHANGED browsers.chromium.browserVersion, browsers.chromium.tree.bytes, browsers.chromium.tree.entries, browsers.chromium.tree.files, browsers.chromium.tree.sha256, browsers.chromium-headless-shell.browserVersion, browsers.chromium-headless-shell.installDir, browsers.chromium-headless-shell.tree.bytes, browsers.chromium-headless-shell.tree.entries, browsers.chromium-headless-shell.tree.files, browsers.chromium-headless-shell.tree.sha256, browsers.firefox.browserVersion, browsers.firefox.installDir, browsers.firefox.revision, browsers.firefox.tree, browsers.webkit.browserVersion, browsers.webkit.installDir, browsers.webkit.revision, browsers.webkit.tree, fonts.fallback.Inter
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/scripts/imap/e2e/reuse.test.mjs:160:9)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

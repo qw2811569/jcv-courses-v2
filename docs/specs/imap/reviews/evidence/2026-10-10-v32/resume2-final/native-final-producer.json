@@ -1,0 +1,25 @@
+{
+  "status": "READONLY_NATIVE_RESULT_VERIFIED",
+  "command": [
+    "python3",
+    ".tmp/imap-v32-review/cache-delta/witness.py",
+    ".tmp/imap-v32-resume6-native-final.json"
+  ],
+  "producerSources": [
+    {
+      "path": ".tmp/imap-v32-review/cache-delta/witness.py",
+      "sha256": "0663e381b2ee137aa1cb3d49592c0fe07701cfe0d50d0b4e7392b9f1a24ece44"
+    },
+    {
+      "path": ".tmp/imap-v32-review/native-witness.py",
+      "sha256": "4d26a36fac788e4caf8165def2731fb2304942e356f1d0d4dfe45bce6ff0fa96"
+    },
+    {
+      "path": "scripts/imap/staging.py",
+      "sha256": "e9f1461e674e9ee3e8023c95819d043423cd07d699f7dbc2e50e342366b662d8"
+    }
+  ],
+  "result": "imap-v32-resume6-native-final.json",
+  "resultSha256": "532884ccf517c48cc469c031444804bb320fa98efd6e44c227939e76b3befdfa",
+  "recordingScope": "Producer metadata recorded after observed exec exit 0; original result clock retained; no fabricated standalone command log."
+}

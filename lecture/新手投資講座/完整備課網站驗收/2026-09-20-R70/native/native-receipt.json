@@ -1,0 +1,111 @@
+{
+ "round": "R70",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "scope": "R70 重凍結版私人備課頁同步到既有 Artifact。只涵蓋 Artifact 的發布與回讀；VM 部署由 root 負責，不在本收據內。",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 76",
+  "version_id": "1789845451-22b3",
+  "prev_version_label": "Version 75",
+  "prev_version_id": "1789845377-cd7f",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL；本輪未動 Share 設定"
+ },
+ "supersedes": {
+  "version_label": "Version 75",
+  "version_id": "1789845377-cd7f",
+  "why": "V75 在用戶撤回指令送達前即已發布，其 source sha 為 31a997ef…（含 互嗆×2／吐槽×5）。V76 以重凍結後的 460b1908… 取代之。",
+  "note": "V75 無法撤銷，但 artifact 全程 private，僅擁有者可開啟；線上現行版本為 V76。"
+ },
+ "source": {
+  "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 4050076,
+  "sha256": "460b1908d6b9dc94624b406444b64f0a14cbc78bcc828e6c69202a75f39dce3c",
+  "matches_freeze": true,
+  "freeze_path": ".tmp/course-r70/freeze.json",
+  "freeze_frozen_at": "2026-09-19T19:17:01.223811+00:00",
+  "freeze_declared": {
+   "sha256": "460b1908d6b9dc94624b406444b64f0a14cbc78bcc828e6c69202a75f39dce3c",
+   "bytes": 4050076
+  },
+  "freeze_note": "sha 與 bytes 我自己重算，非引用 freeze 的數字；發布前後皆未改 source",
+  "master_sha256": "66869b7959395915eba10c518c63179f2912fd7eeb97a7606c9181c602199f98",
+  "master_bytes": 368028
+ },
+ "owner_restriction_check": {
+  "rule": "用戶禁止投影出現『互嗆／吐槽／陷害／拆台』，僅 private 講師面得保留",
+  "method": "對每一個公開面產物與 private source 各自實際計數（非抽樣、非引用他人回報）",
+  "counts": {
+   "互嗆": {
+    "private_source": 2,
+    "classroom": 0,
+    "game_projection": 0,
+    "after_class": 0
+   },
+   "吐槽": {
+    "private_source": 3,
+    "classroom": 0,
+    "game_projection": 0,
+    "after_class": 0
+   },
+   "陷害": {
+    "private_source": 0,
+    "classroom": 0,
+    "game_projection": 0,
+    "after_class": 0
+   },
+   "拆台": {
+    "private_source": 0,
+    "classroom": 0,
+    "game_projection": 0,
+    "after_class": 0
+   }
+  },
+  "public_surfaces_all_zero": true,
+  "published_copy_counts": {
+   "互嗆": 2,
+   "吐槽": 3,
+   "陷害": 0,
+   "拆台": 0
+  },
+  "verdict": "公開面 0 命中；private 保留 互嗆2／吐槽3，符合『只留 private』"
+ },
+ "published_sources_this_round": [
+  "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html"
+ ],
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "read with path=index.html + out_dir（獨立本機檔，非無 path 的共用檔名）",
+   "executed": true,
+   "bytes": 4050446,
+   "sha256": "98cf1d0f4f9c41bf2b7ef90ed5f268eb312bd1c42713cc0bd2faaef11a971a8d",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "served_version": "1789845451-22b3"
+  }
+ ],
+ "byte_verification": {
+  "method": "raw[355:-15] 與 source 逐 byte 比對，非僅比長度或 sha 其一",
+  "wrapper_prefix_bytes": 355,
+  "wrapper_suffix_bytes": 15,
+  "delta_bytes": 370,
+  "delta_expected": 370,
+  "core_bytes": 4050076,
+  "core_sha256": "460b1908d6b9dc94624b406444b64f0a14cbc78bcc828e6c69202a75f39dce3c",
+  "core_equals_source": true,
+  "verdict": "PASS",
+  "tool": "verify-native.py（不符會印第一個 diff offset 與前後文）"
+ },
+ "known_limits": [
+  "只驗到 Artifact 服務回讀的 bytes 與 source 相同；**未用 viewer 開頁目視**，不宣稱瀏覽器渲染正確。",
+  "禁用字檢查只涵蓋這四個詞的字面計數，**不保證語氣整體符合用戶意圖**；同義的互相調侃寫法不在此檢查範圍。",
+  "本輪 source 由 root 修改，我未讀改動內容，只驗 bytes 與 freeze 相符。",
+  "V75 已發布且無法撤銷；本收據記錄其被 V76 取代。",
+  "VM 部署與其回讀不在本收據內，由 root 負責。"
+ ],
+ "verified_at": "2026-09-19T19:17:52.390036+00:00"
+}

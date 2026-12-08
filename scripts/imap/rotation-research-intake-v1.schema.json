@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-research-intake/v1",
+  "$ref": "#/$defs/manifest",
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "provenance", "status", "ownerRuling", "researchCommit", "asOf", "files"],
+      "properties": {
+        "schema": { "const": "imap.rotation-research-intake/v1" },
+        "version": { "const": 1 },
+        "provenance": { "const": "RESEARCH_CANDIDATE" },
+        "status": { "const": "pending" },
+        "ownerRuling": { "type": "null" },
+        "researchCommit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "asOf": { "$ref": "#/$defs/timestamp" },
+        "files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rotation-policy.json", "candidate-library.json", "rotation-seed.json", "rotation-baseline.json", "rotation-state.json", "field-evidence.json", "missing-evidence.json", "pending-fields.json"],
+          "properties": {
+            "rotation-policy.json": { "$ref": "#/$defs/sha" },
+            "candidate-library.json": { "$ref": "#/$defs/sha" },
+            "rotation-seed.json": { "$ref": "#/$defs/sha" },
+            "rotation-baseline.json": { "$ref": "#/$defs/sha" },
+            "rotation-state.json": { "$ref": "#/$defs/sha" },
+            "field-evidence.json": { "$ref": "#/$defs/sha" },
+            "missing-evidence.json": { "$ref": "#/$defs/sha" },
+            "pending-fields.json": { "$ref": "#/$defs/sha" }
+          }
+        }
+      }
+    },
+    "seed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "provenance", "status", "ownerRuling", "directions"],
+      "properties": {
+        "schema": { "const": "imap.rotation-seed-proposal/v1" },
+        "version": { "const": 1 },
+        "provenance": { "const": "RESEARCH_CANDIDATE" },
+        "status": { "const": "pending" },
+        "ownerRuling": { "type": "null" },
+        "directions": {
+          "type": "array",
+          "minItems": 20,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["directionId", "code", "market", "effectiveFrom"],
+            "properties": {
+              "directionId": { "$ref": "#/$defs/directionId" },
+              "code": { "$ref": "#/$defs/code" },
+              "market": { "$ref": "#/$defs/market" },
+              "effectiveFrom": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] }
+            }
+          }
+        }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "provenance", "status", "ownerRuling", "date", "calendarRef", "directions"],
+      "properties": {
+        "schema": { "const": "imap.rotation-baseline-proposal/v1" },
+        "version": { "const": 1 },
+        "provenance": { "const": "RESEARCH_CANDIDATE" },
+        "status": { "const": "pending" },
+        "ownerRuling": { "type": "null" },
+        "date": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+        "calendarRef": { "$ref": "#/$defs/ref" },
+        "directions": {
+          "type": "array",
+          "minItems": 20,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["directionId", "code", "market", "sourceRef"],
+            "properties": {
+              "directionId": { "$ref": "#/$defs/directionId" },
+              "code": { "$ref": "#/$defs/code" },
+              "market": { "$ref": "#/$defs/market" },
+              "sourceRef": { "$ref": "#/$defs/ref" }
+            }
+          }
+        }
+      }
+    },
+    "fieldEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "provenance", "rows"],
+      "allOf": [{
+        "if": { "properties": { "rows": { "minItems": 1 } } },
+        "then": { "required": ["sources"] }
+      }],
+      "properties": {
+        "schema": { "const": "imap.rotation-field-evidence/v1" },
+        "version": { "const": 1 },
+        "provenance": { "const": "RESEARCH_CANDIDATE" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256", "url"],
+            "properties": {
+              "path": { "$ref": "#/$defs/refPath" },
+              "sha256": { "$ref": "#/$defs/sha" },
+              "url": { "type": "string", "format": "source-url" }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["directionId", "code", "field", "value", "sourceUrl", "sourceSha256", "fetchedAt", "validFrom", "validUntil"],
+            "properties": {
+              "directionId": { "$ref": "#/$defs/directionId" },
+              "code": { "$ref": "#/$defs/code" },
+              "field": { "$ref": "#/$defs/field" },
+              "value": {},
+              "sourceUrl": { "type": "string", "format": "source-url" },
+              "sourceSha256": { "$ref": "#/$defs/sha" },
+              "fetchedAt": { "$ref": "#/$defs/timestamp" },
+              "validFrom": { "$ref": "#/$defs/timestamp" },
+              "validUntil": { "anyOf": [{ "$ref": "#/$defs/date" }, { "$ref": "#/$defs/timestamp" }] }
+            },
+            "allOf": [
+              {
+                "if": { "properties": { "field": { "const": "factors" } } },
+                "then": { "properties": { "value": { "$ref": "https://schemas.jcv.invalid/imap/judgment/v2#/$defs/direction/properties/factors" } } }
+              },
+              {
+                "if": { "properties": { "field": { "const": "valuation" } } },
+                "then": { "properties": { "value": { "$ref": "https://schemas.jcv.invalid/imap/judgment/v2#/$defs/valuation" } } }
+              },
+              {
+                "if": { "properties": { "field": { "const": "catalyst" } } },
+                "then": { "properties": { "value": { "$ref": "https://schemas.jcv.invalid/imap/judgment/v2#/$defs/catalyst" } } }
+              },
+              {
+                "if": { "properties": { "field": { "const": "headlineTemplate" } } },
+                "then": { "properties": { "value": { "$ref": "#/$defs/nonblank" } } }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "missingEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "provenance", "rows"],
+      "properties": {
+        "schema": { "const": "imap.rotation-missing-evidence/v1" },
+        "version": { "const": 1 },
+        "provenance": { "const": "RESEARCH_CANDIDATE" },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["directionId", "code", "field", "reason", "detail"],
+            "properties": {
+              "directionId": { "$ref": "#/$defs/directionId" },
+              "code": { "$ref": "#/$defs/code" },
+              "field": { "$ref": "#/$defs/field" },
+              "reason": { "enum": ["missing-source", "missing-value", "missing-review", "missing-validity", "other"] },
+              "detail": { "$ref": "#/$defs/nonblank" }
+            }
+          }
+        }
+      }
+    },
+    "pendingFields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version", "provenance", "rows"],
+      "properties": {
+        "schema": { "const": "imap.rotation-pending-fields/v1" },
+        "version": { "const": 1 },
+        "provenance": { "const": "RESEARCH_CANDIDATE" },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file", "jsonPointer", "reason", "owner", "expectedBy"],
+            "properties": {
+              "file": { "enum": ["rotation-policy.json", "candidate-library.json", "rotation-state.json", "rotation-seed.json", "rotation-baseline.json"] },
+              "jsonPointer": { "type": "string", "pattern": "^/" },
+              "reason": { "$ref": "#/$defs/nonblank" },
+              "owner": { "enum": ["研究", "本人", "P4"] },
+              "expectedBy": { "$ref": "#/$defs/nonblank" }
+            }
+          }
+        }
+      }
+    },
+    "directionId": { "type": "integer", "minimum": 1, "maximum": 20 },
+    "code": { "type": "string", "pattern": "^[0-9]{4}$" },
+    "market": { "enum": ["TWSE", "TPEx"] },
+    "field": { "enum": ["factors", "valuation", "catalyst", "headlineTemplate"] },
+    "date": { "type": "string", "format": "date" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "sha": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "nonblank": { "type": "string", "pattern": "\\S" },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/refPath" },
+        "sha256": { "$ref": "#/$defs/sha" }
+      }
+    },
+    "refPath": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)[^\\x00-\\x1f]+$" }
+  }
+}

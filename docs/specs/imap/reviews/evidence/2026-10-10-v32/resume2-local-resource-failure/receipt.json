@@ -1,0 +1,402 @@
+{
+  "status": "INCOMPLETE_CONTROLLED_STOP_AFTER_FAIL_NOT_ACCEPTANCE",
+  "resourcesAtStop": {
+    "clockUTC": "2026-10-10(Sat) 05:42:04 UTC",
+    "meminfo": {
+      "MemTotal": "32856988 kB",
+      "MemAvailable": "6717596 kB"
+    },
+    "loadavg": [
+      18.6357421875,
+      16.51123046875,
+      12.7919921875
+    ]
+  },
+  "casesLogged": 428,
+  "checksFailedLogged": 16,
+  "failures": [
+    {
+      "case": "signed-top-webkit-1024-normal",
+      "id": "B1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2982.376999999862ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "signed-top-webkit-1024-normal",
+      "id": "C1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2976.6750000002794ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "signed-top-webkit-1280-normal",
+      "id": "B1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2980.3020000001416ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "signed-top-webkit-1280-normal",
+      "id": "C1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2986.420000000391ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "signed-top-webkit-1440-normal",
+      "id": "query.more",
+      "evidence": {
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '顯示更多', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\">顯示更多</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "signed-top-webkit-1440-normal",
+      "id": "B1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2989.4229999999516ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "signed-top-webkit-1440-normal",
+      "id": "C1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2972.348999999929ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "signed-top-webkit-1440-normal",
+      "id": "D1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2978.7900000000373ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "signed-top-webkit-1920-normal",
+      "id": "B1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2987.2819999996573ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "all-negative-webkit-768-normal",
+      "id": "parallel.click",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2980.345999999903ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "all-negative-webkit-768-normal",
+      "id": "B1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2980.149999999907ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "all-negative-webkit-1024-normal",
+      "id": "parallel.replay-selection",
+      "evidence": {
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-chart=\"E1-chart\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"chart-replay\" data-chart=\"E1-chart\" aria-label=\"重播 E1 圖表\">重播</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "all-negative-webkit-1024-normal",
+      "id": "B1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2979.279000000097ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "all-negative-webkit-1440-normal",
+      "id": "query.more",
+      "evidence": {
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '顯示更多', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\">顯示更多</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n"
+      }
+    },
+    {
+      "case": "all-negative-webkit-1440-normal",
+      "id": "B1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2992.621999999974ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    },
+    {
+      "case": "all-negative-webkit-1280-normal",
+      "id": "B1.replay",
+      "evidence": {
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 2984.158999999985ms exceeded.\nCall log:\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m\n"
+      }
+    }
+  ],
+  "ownedProcesses": [
+    {
+      "pid": 2861659,
+      "ppid": 2773163,
+      "name": "MainThread"
+    },
+    {
+      "pid": 3220236,
+      "ppid": 2861659,
+      "name": "bash"
+    },
+    {
+      "pid": 3220242,
+      "ppid": 3220236,
+      "name": "MiniBrowser"
+    },
+    {
+      "pid": 3305501,
+      "ppid": 3220242,
+      "name": "WPENetworkProce"
+    },
+    {
+      "pid": 3305504,
+      "ppid": 3220242,
+      "name": "WPENetworkProce"
+    },
+    {
+      "pid": 3305507,
+      "ppid": 3220242,
+      "name": "WPEWebProcess"
+    },
+    {
+      "pid": 3305508,
+      "ppid": 3220242,
+      "name": "WPEWebProcess"
+    }
+  ],
+  "remainingOwnedPids": [],
+  "screenshots": [
+    {
+      "file": "signed-top-webkit-1280-normal.png",
+      "sha256": "8c9bc49cdac88b3b6778ec86339500dd23997d0ee85c91f4f0f03710aae934a4"
+    },
+    {
+      "file": "signed-top-webkit-1440-normal.png",
+      "sha256": "c99dfedd0dbb523993cf7b8e6226fb17ff0d772b4e8e48d38db345baf6aeb371"
+    },
+    {
+      "file": "all-negative-webkit-768-normal.png",
+      "sha256": "cfa50358640f86b4060193ae9bd027343b28bbff54f50372b0f269d561254b50"
+    },
+    {
+      "file": "signed-top-webkit-1280-normal-B1.png",
+      "sha256": "f6144eed8e051acf261ba01cd7d118dee1dc0b2f1e49529147af97e2447417fc"
+    },
+    {
+      "file": "signed-top-webkit-1440-normal-C1.png",
+      "sha256": "4c6ea21da4d54ce034173dd41d06ff40302a121ab811f4105cac785ff5e77678"
+    },
+    {
+      "file": "signed-top-webkit-1920-normal-B1.png",
+      "sha256": "f6144eed8e051acf261ba01cd7d118dee1dc0b2f1e49529147af97e2447417fc"
+    },
+    {
+      "file": "all-negative-webkit-1440-normal-B1.png",
+      "sha256": "0e28a4885d5bff5fafa50549f8c8c3f91384e821fa0eaf28461c7a5fb85b67ba"
+    },
+    {
+      "file": "all-negative-webkit-1280-normal-B1.png",
+      "sha256": "0e28a4885d5bff5fafa50549f8c8c3f91384e821fa0eaf28461c7a5fb85b67ba"
+    },
+    {
+      "file": "signed-top-webkit-1024-normal-C1.png",
+      "sha256": "7bf85fce2bdfd31e5ade2402315cea378ec21a30002aeede0a37588e67d08623"
+    },
+    {
+      "file": "all-negative-webkit-1280-normal.png",
+      "sha256": "73a78493a9d4836feeb9ed2f3f33b988bedc6a3e8a76b6b76769c207ef38ece2"
+    },
+    {
+      "file": "all-negative-webkit-1440-normal.png",
+      "sha256": "db0e3967035396bc20ff7317914810dceae5eb46397b985464a0f2c113a05bd8"
+    },
+    {
+      "file": "all-negative-webkit-768-normal-B1.png",
+      "sha256": "99271e9570009451d7dc645f46b3bb03476b42e5d487f0f70103939998ad930b"
+    },
+    {
+      "file": "all-negative-webkit-1280-normal-G2-review.png",
+      "sha256": "30d1a83816010aeb02c298bbf41a98256e800c7807720942e619ac6a28174e2c"
+    },
+    {
+      "file": "signed-top-webkit-1024-normal-B1.png",
+      "sha256": "4f9c4474a8c42f1dba2eeb37d238d8e451854fd3c90588c83a577058033f3450"
+    },
+    {
+      "file": "all-negative-webkit-1280-normal-F3-review.png",
+      "sha256": "3fc835df2f25e917feb91c0311145831eea1c7444f527b559ca08c3ba513b3e4"
+    },
+    {
+      "file": "all-negative-webkit-1280-normal-C1-review.png",
+      "sha256": "b1aa219c340d0d2e7fc5bd4927e3231b07b21e958f0416d8cab980506b276766"
+    },
+    {
+      "file": "all-negative-webkit-1280-normal-D1-review.png",
+      "sha256": "89ca5553c24b7776e080b459f73ee931ebc287faad24dff8270049c56bce851b"
+    },
+    {
+      "file": "signed-top-webkit-1440-normal-B1.png",
+      "sha256": "f6144eed8e051acf261ba01cd7d118dee1dc0b2f1e49529147af97e2447417fc"
+    },
+    {
+      "file": "all-negative-webkit-1280-normal-E1-review.png",
+      "sha256": "27375c150c6439d7493fec8fac31d1127793235e6fe058b09372d65e704ea8fb"
+    },
+    {
+      "file": "signed-top-webkit-1280-normal-C1.png",
+      "sha256": "4c6ea21da4d54ce034173dd41d06ff40302a121ab811f4105cac785ff5e77678"
+    },
+    {
+      "file": "signed-top-webkit-1920-normal.png",
+      "sha256": "34ef3454429c8cc25f164b5dc7175fc2da7c54acc36305e2e42655cfd523a991"
+    },
+    {
+      "file": "all-negative-webkit-1024-normal.png",
+      "sha256": "7724303c807d4bfcb23fea58977a51d0e378cffded6eae008e46226ddf11940d"
+    },
+    {
+      "file": "all-negative-webkit-1280-normal-A3-review.png",
+      "sha256": "4bc3782651f526f1c030240dcc33ed33d900aea1c30976cf3ef9a482f995756f"
+    },
+    {
+      "file": "all-negative-webkit-1280-normal-B1-review.png",
+      "sha256": "0e28a4885d5bff5fafa50549f8c8c3f91384e821fa0eaf28461c7a5fb85b67ba"
+    },
+    {
+      "file": "signed-top-webkit-1024-normal.png",
+      "sha256": "4f0e8659c2fd1073720c9ed1723616e881737d399eec60bfd6e1a87bfa079a43"
+    },
+    {
+      "file": "all-negative-webkit-1024-normal-B1.png",
+      "sha256": "3882616f173c8d7a3ddcfb4966e7989a8f51dc101978ce7ae271ad7bae400089"
+    },
+    {
+      "file": "signed-top-webkit-1440-normal-D1.png",
+      "sha256": "95216d3880eea933cc0a9fbaf0a4563bd7ac62264cb5a4b62447d2bbb321d146"
+    }
+  ],
+  "logSha256": "6576531bf45f1aa411e920ada66cd2fddc8f7529a6c2cd2ef9392c89440f8e19",
+  "sourceFiles": [
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sha256": "25b0048fa3cdb9c670b50694cd3d414d88c2776acd6e4d2aeaa48f4ae12c7d39"
+    },
+    {
+      "path": "scripts/imap/e2e/workers.mjs",
+      "sha256": "171b5533b582962484212a25d7676ad62f53cad59d5a247c0fe59966babca388"
+    },
+    {
+      "path": "scripts/imap/e2e/workers.test.mjs",
+      "sha256": "8aeebeb1a9b52b2fbccc871b551c70ea921879f79674a8e3ef6bcfd130c5b30a"
+    },
+    {
+      "path": "scripts/imap/e2e/README.md",
+      "sha256": "d1165af33364d5073dac4c568c8b5f5dd379e89b9246a3eb7e318374ebc9ede8"
+    }
+  ],
+  "scope": "Only this matrix process and its freshly established descendants; no other owner process was signalled; resource correlation does not prove unique cause",
+  "sourceFilesAtControlledStop": [
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sha256": "25b0048fa3cdb9c670b50694cd3d414d88c2776acd6e4d2aeaa48f4ae12c7d39"
+    },
+    {
+      "path": "scripts/imap/e2e/checks.mjs",
+      "sha256": "2090898fd8bc14e371a75f04d28653238ac669e4ec4411a92b91a59e396a7bc8"
+    },
+    {
+      "path": "scripts/imap/e2e/v32-checks.mjs",
+      "sha256": "9965a89e759563686f97ac7417ca119fad2140dfb85b518823bbd7bf36739e87"
+    },
+    {
+      "path": "scripts/imap/e2e/new-discoveries.mjs",
+      "sha256": "868d37f2431367e7bd3e21fb1e4a52502f2b2e69e4bc7db25ddebd808385f714"
+    },
+    {
+      "path": "scripts/imap/e2e/geometry.mjs",
+      "sha256": "2bd8e656e6f0e4a5574b68c1f8ce860c524a75cfb6a697d8c7cb91bc125f9574"
+    },
+    {
+      "path": "scripts/imap/e2e/probes.mjs",
+      "sha256": "9765ca7c700dbdf3a144edb5ef938529100d4a030015d2378b2e525bb936241b"
+    },
+    {
+      "path": "scripts/imap/e2e/fixtures.mjs",
+      "sha256": "10ac5e5ecf0ac0c1e63faf05629f506b0e60a7b505363818f40985b60fa7a1c5"
+    },
+    {
+      "path": "scripts/imap/e2e/server.mjs",
+      "sha256": "6c277f8540f92937b0dd123b9d950122eb0d200f9f34d09f1a500d654e23e0be"
+    },
+    {
+      "path": "scripts/imap/e2e/security.mjs",
+      "sha256": "b8eccd1a98f5f99dffd2375dc189e85d89f42b07457a1791a703c6270a598837"
+    },
+    {
+      "path": "scripts/imap/e2e/metadata.mjs",
+      "sha256": "3d716b81d26ad87ca4a7b6fa3686802298ad2ee218deb87798345b37ad20bb09"
+    },
+    {
+      "path": "scripts/imap/e2e/capture.mjs",
+      "sha256": "810454e6e3168d261ecf309907947288d464399ef0cac031267bac58b3f1a6d5"
+    },
+    {
+      "path": "scripts/imap/e2e/workers.mjs",
+      "sha256": "171b5533b582962484212a25d7676ad62f53cad59d5a247c0fe59966babca388"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3.mjs",
+      "sha256": "b2a38b9f5068c87897d6a570b24ce7887ed394c5981d5e325c0ed8c4b14587cc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3-client.js",
+      "sha256": "573a6470909d3101807d55284f4f90ff19171ad67fde71ced62bb59a144df4f5"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3-charts.js",
+      "sha256": "167dda03a19b46fd4b60120f7d1183ae23e05c71383a466d04bddf1b2d763c4a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3-chart-data.mjs",
+      "sha256": "8e201dc2a53ff2e1b5d42da07b268399b6fa1fe86cfd7119ded21d83851f94fa"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3.css",
+      "sha256": "7c481b6f1a558e7713a05333a81dd2d4a0cd073b0b687b028c8c792f505b8860"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v2.css",
+      "sha256": "421871e51af0d49ab50cd7aba7292cddc3be4c0c033d47b49e3c79a6581a72db"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/charts.mjs",
+      "sha256": "e42cf1ecdca730ea53d0624a50fbf156f5ef6cc3f615d04de7fb046ef5085405"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/market-summary.mjs",
+      "sha256": "e1fe4e61a470c6ce6653ffb9b030104ab964045586956c325956b73f469164df"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+      "sha256": "99e788c0340239dc1eee7581821e72432a3d3a5ae940a7379f2c5076e898ad5c"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/engine/score-engine-v2.mjs",
+      "sha256": "538852822ca17a7d7e9fd3b0225cd4452853523ee177cc79899fb5cc3d8e3cc3"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+      "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/rubric-v2-20261008.json",
+      "sha256": "fc48ae88928020b4e1dbb75ab3fc8037f1a3127496486f3d32a4356c41e25865"
+    }
+  ],
+  "sourceCommit": "052d3c8bc93c7c329daab8629793fcdb1bd3bcd9"
+}

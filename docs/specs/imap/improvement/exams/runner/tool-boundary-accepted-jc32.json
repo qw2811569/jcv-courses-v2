@@ -1,0 +1,38 @@
+{
+  "schema": "p4-exec-acceptance/v1",
+  "status": "SUPERSEDED",
+  "codexVersion": "codex-cli 0.167.2",
+  "route": "codex exec",
+  "configSha256": "c5dc8a632e3328b0e8fd9089f06a029f33fede94c9edcf108a9d7bfa7692ab44",
+  "configHashDefinition": "SHA256 of exact template bytes; each run renders only CODEX_HOME, WORK, NODE_DIR, CODEX_BINARY, HOST_HOME and verifies the rendered bytes",
+  "configTemplate": "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml",
+  "observedConfigSha256": "9eb8ffeb54da5c3d4957fb6d8f0f688d896a2c339fc97c3177831efc5cb39d16",
+  "toolNamesSha256": "bd9fa6bce24769f9a6382d80cf6dbf4a14d46a3bd01c25b6d9a44a1c86b160c4",
+  "toolHashDefinition": "SHA256 of UTF-8 compact JSON sorted array: direct namespace.tool names plus tools.NAME for every ALL_TOOLS name; ALL_TOOLS must equal actual declarations",
+  "directNamesSha256": "96e8e034d489c7e5ebf46906cca53c1e26ae71a02ad298be008fdcf2731bd974",
+  "nestedNamesSha256": "3e2fc1fa90101f13bfad241eedfcdf9304d4c140d48342f0d7fd047cc75af8c3",
+  "binarySha256": "a9672d0fa0dd8fcf8cad136fa0d056b914bc046f5ac3d78f4a5cf390655af56b",
+  "decisionDocument": "docs/specs/imap/improvement/exams/tool-boundary/exec-route-acceptance.md",
+  "conditions": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS"
+  },
+  "scope": "P4 engineering exams only",
+  "invalidatedBy": [
+    "codex version change",
+    "route change",
+    "configuration change",
+    "actual tool catalog hash change",
+    "binary bytes change"
+  ],
+  "evidence": {
+    "1": "../tool-boundary/exec-acceptance-inventory-final.json",
+    "2": "../tool-boundary/exec-acceptance-remote.json",
+    "3": "../tool-boundary/exec-acceptance-denies.json"
+  },
+  "modelExamExecutions": 0,
+  "supersededBy": "tool-boundary-accepted.json",
+  "originalReceiptSha256": "52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73",
+  "supersededReason": "JC-38 aligns shell TMPDIR and isolated read-only Chromium; previous config hash no longer applies."
+}

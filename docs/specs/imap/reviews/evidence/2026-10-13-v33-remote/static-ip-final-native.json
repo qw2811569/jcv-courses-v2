@@ -1,0 +1,25 @@
+{
+  "args": [
+    "gcloud",
+    "compute",
+    "addresses",
+    "describe",
+    "jcv-staging-static-ip",
+    "--region=asia-east1",
+    "--account=joyce.lee@cctech-support.com",
+    "--project=jcv-code-dev-20261005",
+    "--format=json(name,address,status,users,region,networkTier,addressType)"
+  ],
+  "metadata": {
+    "address": "35.206.209.228",
+    "addressType": "EXTERNAL",
+    "name": "jcv-staging-static-ip",
+    "networkTier": "STANDARD",
+    "region": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/regions/asia-east1",
+    "status": "IN_USE",
+    "users": [
+      "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/zones/asia-east1-b/instances/jcv-staging"
+    ]
+  },
+  "checkedAt": "2026-10-13(Tue) 06:50:59 +0800"
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "pi-task-receipt/v1",
+  "taskId": "imap-v32-resume2-scheduler-terminal",
+  "runId": "20261010T034825Z-38dc60",
+  "status": "delivered",
+  "semanticAcceptance": "pending-integrator",
+  "reasons": [],
+  "startedAt": "2026-10-10T03:48:25.494Z",
+  "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+  "workspace": {
+    "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3",
+    "gitHead": "1e34157719957074a780dc057471489b8fd27817",
+    "expectedGitHead": null
+  },
+  "isolation": "任務檔案包＋工具層精確白名單；不是 OS 沙箱、不是憑證隔離。Pi 程序與擴充是同一 UID，讀得到 HOME（含 ~/.pi/agent/auth.json）。",
+  "paths": {
+    "runDir": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60",
+    "filesRoot": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/files",
+    "manifest": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/manifest.json",
+    "brief": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/brief.md",
+    "systemPrompt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/system-prompt.md",
+    "packet": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/packet.json",
+    "toolLog": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/tool-log.jsonl",
+    "events": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/events.jsonl",
+    "stderr": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/stderr.log",
+    "receipt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/receipt.json",
+    "lockPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/locks/imap-v32-resume2-scheduler-terminal.lock"
+  },
+  "manifestSha256": "2b5cead0678dc0838ec5ffab45780fbae5da445658300e06922c37529b7349ca",
+  "briefSha256": "02af1fe7b79e9e54b509e09e551376e86a1f2c3d2e8636aab3f15d25e9a28b20",
+  "preambleInjected": true,
+  "limits": {
+    "maxFileBytes": 1048576,
+    "timeoutSec": 1800,
+    "killGraceMs": 10000
+  },
+  "requested": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "thinking": "high",
+    "offline": true
+  },
+  "process": {
+    "piBin": "/home/chenkuichen/.local/bin/pi",
+    "piVersion": "1.1.0",
+    "node": "v24.13.1",
+    "codeSha256": {
+      "launcher": "6938bfb126fb154884c3653f46622370841ee9f2e95113eae610e525491328c3",
+      "runner": "e63268249f9a34ec320948f61921050ce16c1616b2a6eb224aac61749dbf268d",
+      "tools": "2525a771ff2e93cf0ce0a8b7aaf33353ba77d0ceab563a650e50ce746933e016"
+    },
+    "argv": [
+      "--print",
+      "--mode",
+      "json",
+      "--no-session",
+      "--model",
+      "openai-codex/gpt-6.1-sol",
+      "--thinking",
+      "high",
+      "--no-builtin-tools",
+      "--tools",
+      "task_read,task_write",
+      "--no-extensions",
+      "-e",
+      "/home/chenkuichen/app/jcv-agent-bridge/scripts/lib/pi-task-tools.mjs",
+      "--no-skills",
+      "--no-prompt-templates",
+      "--no-themes",
+      "--no-context-files",
+      "--no-approve",
+      "--no-mcp",
+      "--offline",
+      "--append-system-prompt",
+      "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/system-prompt.md",
+      "--",
+      "依照上方任務說明執行。只能用 task_read／task_write；完成後依系統指示回報。"
+    ],
+    "envKeys": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "NO_COLOR",
+      "PATH",
+      "PI_SKIP_VERSION_CHECK",
+      "PI_TASK_PACKET",
+      "PI_TELEMETRY",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "pgid": 2436674,
+    "exitCode": 0,
+    "signal": null,
+    "spawnError": null,
+    "timedOut": false,
+    "interrupted": null,
+    "durationMs": 93634,
+    "groupGone": true,
+    "lockReleased": true
+  },
+  "observed": {
+    "eventLines": 2481,
+    "unparsedLines": 0,
+    "sessionHeader": true,
+    "assistantMessages": 9,
+    "models": [
+      "openai-codex/gpt-6.1-sol"
+    ],
+    "stopReasons": [
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "stop"
+    ],
+    "finalStopReason": "stop",
+    "finalErrorMessage": null,
+    "finalText": "已寫入 `docs/specs/imap/reviews/2026-10-10-v32-resume2-pi-scheduler-terminal.md`。\n\n- **STATIC PASS**：S-01 靜態結清，scheduler delta 無具體未結項；未改 code。\n- 風險界線：native browser、失敗清理及兩輪完整 bytes repeatability 未親驗；21 tests／0 FAIL 僅引用主責回報。非跨模型簽字。\n- 建議主責執行報告內 `node --check`、workers 測試及 page concurrency=1／4 的三引擎兩輪小矩陣。",
+    "toolStarts": {
+      "task_read": 7,
+      "task_write": 1
+    },
+    "toolErrors": {}
+  },
+  "tools": {
+    "enabled": [
+      "task_read",
+      "task_write"
+    ],
+    "activeToolsObserved": [
+      "task_read,task_write"
+    ],
+    "activeToolsRecords": 2,
+    "blockedCalls": [],
+    "calls": {
+      "task_read": {
+        "ok": 7,
+        "rejected": 0
+      },
+      "task_write": {
+        "ok": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "files": {
+    "read": [
+      {
+        "path": "scripts/imap/e2e/run.mjs",
+        "sourceSha256": "07e16b84c654980aac8bf177cc36847b589884700ca415ea1dfc14b42cbdfc4f"
+      },
+      {
+        "path": "scripts/imap/e2e/workers.mjs",
+        "sourceSha256": "21ca67d471edbb2cf6266f2fbdd71c5624780a989997de94c8fd7c22df74d0ac"
+      },
+      {
+        "path": "scripts/imap/e2e/workers.test.mjs",
+        "sourceSha256": "6d44714084dae998294010ed9bccf032230090ff06db6ef7e1cbc75871b6133e"
+      },
+      {
+        "path": "scripts/imap/e2e/checks.mjs",
+        "sourceSha256": "2090898fd8bc14e371a75f04d28653238ac669e4ec4411a92b91a59e396a7bc8"
+      },
+      {
+        "path": "docs/specs/imap/reviews/2026-10-10-v32-resume-pi-scheduler.md",
+        "sourceSha256": "c331ac7d7ed529a29dfff34de5b64b29de1814d73e0886fa69eb1d305f953633"
+      }
+    ],
+    "write": [
+      {
+        "path": "docs/specs/imap/reviews/2026-10-10-v32-resume2-pi-scheduler-terminal.md",
+        "required": true,
+        "sourceSha256": null,
+        "declaredBaseSha256": null,
+        "outputSha256": "c1da9ecfd81736bfe0a91eda80541c9734f571839489029dc5e75a2d45e72058",
+        "bytes": 7113,
+        "writtenByTool": true,
+        "changed": true
+      },
+      {
+        "path": "PI-BLOCKED.json",
+        "required": false,
+        "sourceSha256": null,
+        "declaredBaseSha256": null,
+        "outputSha256": null,
+        "bytes": 0,
+        "writtenByTool": false,
+        "changed": false
+      }
+    ]
+  },
+  "unexpectedPacketFiles": [],
+  "endedAt": "2026-10-10T03:49:59.161Z",
+  "nextStep": "整合者讀 /home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/files 裡的產物、跑驗收；通過後 node scripts/lib/pi-task-runner.mjs apply /home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-scheduler-terminal/20261010T034825Z-38dc60/receipt.json"
+}

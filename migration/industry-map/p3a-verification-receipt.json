@@ -1,0 +1,611 @@
+{
+  "schema": "imap.p3a-verification/v1",
+  "status": "IMPLEMENTED_AWAITING_CLAUDE_REVIEW_WITH_BLOCKERS",
+  "branch": "feat/imap-p3a-core",
+  "baseCommit": "03f664076647a84d59f585be4ceca4f2990e8baf",
+  "physicalRoot": "/home/chenkuichen/app/jcv-courses.worktrees/imap-p3a",
+  "host": "jcv-code-dev",
+  "node": "v24.13.1",
+  "environmentCheck": {
+    "status": "PASS",
+    "revision": 2,
+    "stateSha256": "be863d76b3f9a5463a470cfd2ee9ad57e596dd6e21ef38a9d30b24bd6836226a"
+  },
+  "newDependencies": [],
+  "keyCheck": {
+    "FINMIND_TOKEN_present": false,
+    "locations": [
+      {
+        "path": "/home/chenkuichen/app/test/.env.local",
+        "FINMIND_TOKEN_line": true
+      },
+      {
+        "path": "/home/chenkuichen/.config/jcv-dev-env.sh",
+        "FINMIND_TOKEN_line": false
+      },
+      {
+        "path": "/home/chenkuichen/.config/jcv-portable-env.sh",
+        "FINMIND_TOKEN_line": false
+      }
+    ]
+  },
+  "checks": {
+    "test:imap": {
+      "passed": 281,
+      "failed": 0,
+      "newP3aTests": 86,
+      "adoptedPiBTests": 44,
+      "existingTests": 151
+    },
+    "npm test": {
+      "passed": 64,
+      "failed": 0,
+      "frozen": "PASS"
+    },
+    "check:frozen": {
+      "status": "PASS",
+      "files": 105
+    },
+    "verify:build": {
+      "status": "PASS",
+      "scope": "isolated local build"
+    }
+  },
+  "gates": [
+    "G-CAL-01",
+    "G-DATA-01",
+    "G-DATA-02",
+    "G-DATA-03",
+    "G-DATA-04",
+    "G-DATA-05",
+    "G-ENG-01",
+    "G-ENG-02",
+    "G-ENG-03",
+    "G-DET-01",
+    "G-DIFF-01"
+  ],
+  "explicitFailureInjectionTests": {
+    "count": 65,
+    "names": [
+      "packet Schema fails closed on malformed exact, leaked extra field, invalid seat, missing threshold",
+      "G-CAL-01 rejects official status timeout",
+      "G-CAL-01 rejects official status error",
+      "G-CAL-01 rejects official status empty",
+      "G-CAL-01 rejects official status partial",
+      "G-CAL-01 rejects official status unknown",
+      "G-CAL-01 rejects source hash drift and invented holiday",
+      "G-CAL-01 missing market data never becomes a holiday",
+      "G-DATA-01 wrong returned year",
+      "G-DATA-01 wrong weekday",
+      "G-DATA-02 zero close",
+      "G-DATA-02 infinite close",
+      "G-DATA-02 rounds to zero",
+      "G-DATA-02 missing window",
+      "G-DATA-02 nonfinite benchmark",
+      "G-DATA-02 wrong basis",
+      "G-DATA-02 holiday window",
+      "G-DATA-03 duplicate code",
+      "G-DATA-03 missing representative",
+      "G-DATA-03 invalid market",
+      "G-DATA-03 missing filings",
+      "G-DATA-04 empty anchors",
+      "G-DATA-04 rounded match is insufficient",
+      "G-DATA-04 wrong deterministic seed",
+      "G-DATA-05 exceptional return missing event",
+      "G-DATA-05 label without record",
+      "G-ENG-02 invalid factor edit blocked before engine",
+      "G-ENG-02 edited unapproved bundle",
+      "G-ENG-03 expired rubric",
+      "G-ENG-03 historical date conflict stays blocked",
+      "G-ENG-01 rejects corrupted score sum/range and frozen-engine rule mismatch",
+      "G-DET-01 intentionally nondeterministic builder blocked",
+      "G-DIFF-01 baseline and three-way price attribution; tampered prior scores blocked",
+      "G-DIFF-01 no evidence for changed tracked field blocks",
+      "G-ENG-02 changed rubric bytes cannot silently inherit judgment approval",
+      "G-DATA-03 each unexplained universe addition blocks even below 2 percent",
+      "G-DATA-03 addition accepts a byte-bound native TWSE listing record; altered bytes block",
+      "official parsers reject old year and empty partial market",
+      "G-ENG-02 missing adopted record",
+      "G-ENG-02 missing ruling id",
+      "G-ENG-02 review hash mismatch",
+      "G-ENG-02 wrong required role/scope",
+      "G-ENG-02 approval validity expired",
+      "G-ENG-02 unbound base migration",
+      "G-ENG-02 rejects superseded-ruling",
+      "G-ENG-02 rejects partially-superseded-unknown-scope",
+      "G-ENG-02 rejects missing-review",
+      "G-ENG-02 rejects review-FAIL",
+      "raw cannot be stored inside the worktree",
+      "SECRET_IN_RESPONSE blocks reflected credential before raw/index write, even HTTP error",
+      "SECRET_IN_RESPONSE also checks decoded JSON strings",
+      "G-CAL-01 network timeout stays unknown",
+      "G-CAL-01 network http-error stays unknown",
+      "G-CAL-01 network empty stays unknown",
+      "G-CAL-01 network html stays unknown",
+      "ingest failure year returns no market snapshot",
+      "ingest failure empty returns no market snapshot",
+      "ingest failure partial returns no market snapshot",
+      "ingest failure mismatch returns no market snapshot",
+      "filings unknown empty market blocks whole snapshot",
+      "filings unknown missing representative blocks whole snapshot",
+      "filings unknown invalid quarter blocks whole snapshot",
+      "filings unknown future year blocks whole snapshot",
+      "missing canonical EPS periodEnd fails rather than defaulting to no new filing",
+      "filings endpoint failure rejects; it does not produce unchanged-quarter fallback"
+    ]
+  },
+  "logs": {
+    "test:imap": {
+      "path": "/tmp/imap-p3a-all-tests.log",
+      "sha256": "d92c100e7647d4f341768945a5b70b3bc51a10a8bf1cdd522181f09a094bbd25"
+    },
+    "npm test": {
+      "path": "/tmp/imap-p3a-npm-test.log",
+      "sha256": "38388c8d9c4dfdaebd4b57b34e286ffcab91ad58b60fd7fd52c6cae80f8287ee"
+    },
+    "check:frozen": {
+      "path": "/tmp/imap-p3a-frozen.log",
+      "sha256": "d593520097e02e9622db3d0975e0596fb3fd28eb35ff325378528a96b5e80b48"
+    },
+    "verify:build": {
+      "path": "/tmp/imap-p3a-build.log",
+      "sha256": "219bc7a4ce6b78bc43e8b5ec105ce92d7c17b139aeb63b6a23eb6b0d263ac2e2"
+    }
+  },
+  "sourceClosure": [
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/approval-gate.mjs",
+      "sha256": "cbef3b1614b5ebb988f739fc1bbd025823aa24e904657a371cd37fe974d54b74",
+      "bytes": 6286
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+      "sha256": "3fc8b1ca233a7b3fa35facb21b2acd77d31e4eb4cd647d4e2d6b6ed540816889",
+      "bytes": 15623
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/calendar.mjs",
+      "sha256": "343268af3d3901821917787c853a0f5828c89d442e3fa38917a8eb2377432df9",
+      "bytes": 3483
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/core.test.mjs",
+      "sha256": "ba6d9e46dc17fe245c545cbaeb9202c688760e36a9c789b922681e7dcb7fd786",
+      "bytes": 18442
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/filings.mjs",
+      "sha256": "e01001f4a5d9877c20d791dbd1a5ce813281c3ddbacaa3e2c2d18ffbb34d93d8",
+      "bytes": 3520
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/fixture-adapter.mjs",
+      "sha256": "74ac2f5a120cc7c06e85c4efe591555bbf37dd98c3e08f1b4dc3ad0830410b13",
+      "bytes": 4503
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs",
+      "sha256": "ddb957a29f516dfde9087bd3d0d85b2a4dcd50fb6554aaa6fa39ce2b0f8483fb",
+      "bytes": 10213
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "sha256": "1e21a375ecc2843030f81168099310f8555e88d5f08f2de823f4eed20fdffa21",
+      "bytes": 18900
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/raw-store.mjs",
+      "sha256": "e37e3541db55d603aba544da884e63042b05dfa70e8bba22772a2d41c952e11f",
+      "bytes": 3448
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-core.mjs",
+      "sha256": "b392c8f94a3ae0e0b46e22bb023c10de53016a4d8da14ce6785e51d8c19680e6",
+      "bytes": 6020
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/core-data.mjs",
+      "sha256": "53eab8aa87eab4858681e3086c6a96574fdf09d69e0c7648d58ab1856662bba5",
+      "bytes": 947
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/judgment-validation.mjs",
+      "sha256": "a02a603bd91567cef324c6a5e5023355c671fac599474182b634e09e0570aa99",
+      "bytes": 2101
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/packet-projector.mjs",
+      "sha256": "9d2798811fa591ed0b11a59f823721593ee2cd435c1f4c3f417fb2297c4d4005",
+      "bytes": 9363
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/packet-projector.test.mjs",
+      "sha256": "b1d8a7a0c3d252104ca4ac5f0ba46c7ace3dd62334add51705d1b43ead3a6ee0",
+      "bytes": 14627
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/packet-validation.mjs",
+      "sha256": "836c2fcf36f860f1563534add65a9e0b7fda98d7a0cd76845f4bb140eab5b3c8",
+      "bytes": 656
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/packet-validation.test.mjs",
+      "sha256": "dca4251de53ecaa4dd35863f3f48697e0845bfe063b3997596b18cf288044030",
+      "bytes": 1614
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/snapshot-validation.mjs",
+      "sha256": "8c5c396991fb229686f0f576f337a935a4736754575333ab8ea6a271766aeb6b",
+      "bytes": 544
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/to-legacy-score-input.mjs",
+      "sha256": "159f2c9bc4cc65510a6ece3d5d9245b91c0a7dd66a5348867c4d921ed0807fa0",
+      "bytes": 2305
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/valuation-math.mjs",
+      "sha256": "eb64333d3644d72982888d2c3ec369fb912cdaa1ed0c802eddb62c4956031aaf",
+      "bytes": 12462
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/valuation-math.test.mjs",
+      "sha256": "778250af6bb2b498e60820529935057f8dc7961170fcde9da3e5d27e5180066a",
+      "bytes": 25481
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/approval-v1.schema.json",
+      "sha256": "76c360cced88ddca687ca3abf53916a64f3bcf19d6e3168049d4ea04905f9b4a",
+      "bytes": 2929
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/assembled-v1.schema.json",
+      "sha256": "349e3a4d97f6b64fcb6e1a98e5d8a0ef7f772244843d8a9d6c3d2bf60d0ef1ab",
+      "bytes": 15935
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/calendar-v1.schema.json",
+      "sha256": "d3ac592fa178bd312886ab03175a37c2c3dab788c4fcfaec3c1ae32f1f3b507c",
+      "bytes": 1539
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/filings-v1.schema.json",
+      "sha256": "b274132f32c5b27bfa66bd53c54eb2337e25b1431c1cef1ad908cb9c5d4e0920",
+      "bytes": 2597
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/judgment-v2.schema.json",
+      "sha256": "9d63863b7086e8cc51da581e16b0ee5c4d6e9cc82cd6a7763e620c2a8ffebaea",
+      "bytes": 10909
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+      "sha256": "1c6e92d06de65f4874ebd0df63f3b84d778990595d203da5b4f6feb4ec7b78b1",
+      "bytes": 28339
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/packet-v1.contract.md",
+      "sha256": "3f85dea4b0a4e62e29a1656da14f4b706f72382ad273eae6f77af67666ae01e8",
+      "bytes": 7223
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/packet-v1.schema.json",
+      "sha256": "dfd4d851de5ead637bc6aed20010a79b6481f5e6ef4d690efd07323217c1f307",
+      "bytes": 15995
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/proposal-v1.schema.json",
+      "sha256": "766b8f8e3c19e129182780a93e7a7569a962624e3f52f846f8bbe0f753e64e0a",
+      "bytes": 1349
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/rubric-v1.schema.json",
+      "sha256": "0ca369381ae21276263f8908073a435cbf6f293c86e2acdbd7494f770ab54cfa",
+      "bytes": 4750
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/valuation-math.contract.md",
+      "sha256": "ea9b43facf70ba5739d9eff5f46ebf0bb2e7f32f1a1c657c62f6f53b6cd88ac3",
+      "bytes": 7276
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-a.json",
+      "sha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc",
+      "bytes": 135295
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a.json",
+      "sha256": "3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae",
+      "bytes": 2716
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/calendar/2026.json",
+      "sha256": "98206f7280b95a7e468123b449de6288948586186281824ba3c88dba7286181b",
+      "bytes": 6106
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+      "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5",
+      "bytes": 3118
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "f19d0701d1a09ddd46813aa7d106999e8377759c98a52eb32dd7fdf020142af1",
+      "bytes": 22126
+    },
+    {
+      "path": "package.json",
+      "sha256": "599e1ac60e1efa7767bb3103ced38a11161c661532a7d3955b549887ed7cc5ab",
+      "bytes": 2564
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/core-fixtures.mjs",
+      "sha256": "0f57a700eb52c442d1035f1fe20d3e1c54b78e78afb36581c72f1bd91da7f2a4",
+      "bytes": 6330
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/packet-cases.json",
+      "sha256": "7d819b18dfb0bcf5bc95f29bef6cee82fbfd88451d4188d2502df824df78784f",
+      "bytes": 123716
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/legacy-929-scored.json",
+      "sha256": "00cfa22dc45c79ab78ee35184408ceceeb3057660cc20fa101e782efe98ec9a6",
+      "bytes": 119048
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/legacy-929-prices-0918.json",
+      "sha256": "3e1d0fded8cdbe6fb9d8e9ffcecdf6f0a4eccf7c2202f25ab4046c79736013a8",
+      "bytes": 377
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-08-legacy929.json",
+      "sha256": "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c",
+      "bytes": 135385
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/decisions/owner-rulings.jsonl",
+      "sha256": "a925a20e46826ef845ac7aea0694ac2b9580b663497ac90501a175125cec3d22",
+      "bytes": 5858
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-headlines.json",
+      "sha256": "ffec54bee5e2d8e5f13d9ec649b5ccebd5bda4684d7b25a8af8c96beecdc8ed0",
+      "bytes": 5381
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/reviews/2026-10-09-headlines-codex-review.md",
+      "sha256": "778da2092ee2fc79ef6503b17f72f7eb652d45866232f3c65cc655a2300823b8",
+      "bytes": 2095
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-p2-claude-review.md",
+      "sha256": "da352dd1d736a20f7232eea27d4846a009c694753059db320b4fb3bd2179ed31",
+      "bytes": 4529
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-engine.mjs",
+      "sha256": "52d9e92a8fb2f0c2aae229f8d1f55e05083ade030787e6885666412b2bedee8f",
+      "bytes": 6281
+    }
+  ],
+  "T0": {
+    "status": "BYTE_IDENTICAL_IMPORTS_VERIFIED",
+    "receiptSha256": "50d0a2d7d5ec8596ac3fb7dc0d55542dc109bff544d7325bbfeb6d531efb1115",
+    "entries": 10
+  },
+  "T1": {
+    "headlines": 12,
+    "review": "PASS",
+    "bundleSha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc",
+    "approvalBindingCheck": "PASS as of 2026-10-09(Fri); procedure only"
+  },
+  "T9": {
+    "status": "IMPORTED_AFTER_CLAUDE_PASS",
+    "packetProjectorSha256": "9d2798811fa591ed0b11a59f823721593ee2cd435c1f4c3f417fb2297c4d4005",
+    "packetProjectorTestsSha256": "b1d8a7a0c3d252104ca4ac5f0ba46c7ace3dd62334add51705d1b43ead3a6ee0",
+    "packetSchema": "IMPLEMENTED_AWAITING_CLAUDE_REVIEW"
+  },
+  "historicalReplay": {
+    "status": "REPLAY_PASS_NOT_ASSEMBLED",
+    "evaluationDateLabel": "2026-09-18(Fri)",
+    "path": "/home/chenkuichen/.local/share/jcv-imap/historical-replay-20260918.json",
+    "sha256": "95edb09db203818c168c2025c4dd0fbcad9bd8a57ace25e3cddd6678626c86b2",
+    "priority": [
+      "3231",
+      "6213"
+    ],
+    "watch": [
+      "1303",
+      "1560",
+      "3017"
+    ],
+    "diffReasons": [],
+    "directions": [
+      {
+        "code": "3231",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 54,
+        "rank": 3,
+        "seat": "priority"
+      },
+      {
+        "code": "2345",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 32,
+        "rank": 9,
+        "seat": "none"
+      },
+      {
+        "code": "3017",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 44,
+        "rank": 5,
+        "seat": "watch"
+      },
+      {
+        "code": "2344",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 37,
+        "rank": 6,
+        "seat": "none"
+      },
+      {
+        "code": "6213",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 59,
+        "rank": 1,
+        "seat": "priority"
+      },
+      {
+        "code": "6442",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 34,
+        "rank": 7,
+        "seat": "none"
+      },
+      {
+        "code": "3661",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 20,
+        "rank": 14,
+        "seat": "none"
+      },
+      {
+        "code": "6781",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 32,
+        "rank": 9,
+        "seat": "none"
+      },
+      {
+        "code": "1560",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 47,
+        "rank": 4,
+        "seat": "watch"
+      },
+      {
+        "code": "2330",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 14,
+        "rank": 17,
+        "seat": "none"
+      },
+      {
+        "code": "3037",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 27,
+        "rank": 11,
+        "seat": "none"
+      },
+      {
+        "code": "1519",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 18,
+        "rank": 15,
+        "seat": "none"
+      },
+      {
+        "code": "2404",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 10,
+        "rank": 18,
+        "seat": "none"
+      },
+      {
+        "code": "2327",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 17,
+        "rank": 16,
+        "seat": "none"
+      },
+      {
+        "code": "6446",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 34,
+        "rank": 7,
+        "seat": "none"
+      },
+      {
+        "code": "2883",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 24,
+        "rank": 12,
+        "seat": "none"
+      },
+      {
+        "code": "3029",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 10,
+        "rank": 18,
+        "seat": "none"
+      },
+      {
+        "code": "6782",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 10,
+        "rank": 18,
+        "seat": "none"
+      },
+      {
+        "code": "1303",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 59,
+        "rank": 1,
+        "seat": "watch"
+      },
+      {
+        "code": "3491",
+        "dateLabel": "2026-09-18(Fri)",
+        "total": 24,
+        "rank": 12,
+        "seat": "none"
+      }
+    ]
+  },
+  "live": {
+    "status": "NOT_CALCULATED",
+    "expectedTradeDateLabel": "2026-10-08(Thu)",
+    "reasonCode": "G-DATA-03",
+    "missingEPSPeriodEnd": [
+      "3231",
+      "2345",
+      "3017",
+      "2344",
+      "6213",
+      "6442",
+      "3661",
+      "6781",
+      "1560",
+      "2330",
+      "3037",
+      "1519",
+      "2404",
+      "2327",
+      "6446",
+      "3029",
+      "6782",
+      "1303"
+    ],
+    "officialSnapshotCoverage": 20,
+    "nativeFilingsProbePath": "/home/chenkuichen/.local/share/jcv-imap/filings-native-probe.json",
+    "nativeFilingsProbeSha256": "02587ed523a1f4fb8f0e47bde8948101cceafef7b6d19ff5573a7990aec2af68",
+    "directionScores": null,
+    "diffReasons": null
+  },
+  "blockers": [
+    "18 EPS models omit periodEnd; do not infer",
+    "Historical T10 predates rule effectiveFrom and approval validFrom",
+    "Archived 2026-09-16 adjusted response empty; 2026-09-18 raw market/window packets absent",
+    "FINMIND_TOKEN absent from caller environment; env file was only counted, never loaded"
+  ],
+  "preservation": {
+    "archiveFrozenValuationMathDiff": "EMPTY",
+    "mainWorktreeEdits": "NONE",
+    "publisher": "NOT_IMPLEMENTED_P3B",
+    "PiCalls": 0,
+    "PR": "NOT_CREATED",
+    "merge": "NOT_PERFORMED"
+  }
+}

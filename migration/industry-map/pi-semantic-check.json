@@ -1,0 +1,12 @@
+{
+  "threadId": "616c9611-8442-47fa-80b7-11fbface6c87",
+  "methodology": "read-only semantic review of supplied packet; no filesystem or numeric verification; same model, no independent sign-off",
+  "adopted": [
+    "Separate static imports, snapshot runtime reads and spec-required supplemental inputs.",
+    "Verify migrated source SHA256 against final Git commit blobs, not only working files.",
+    "Include nested evidence and whole source in the backup proposal, not only root raw/derived.",
+    "Declare historical mirror assumptions and SRC-external dependency limits."
+  ],
+  "reviewSummary": "Pi cautioned that one captured execution does not prove future branch coverage; Git/Prettier can alter source bytes; full backup and judgment migration have different sets; legacy citations must not be rewritten silently. Those points are reflected in input graph scope, format guards, commit verification and backup proposal.",
+  "crossModelReview": "PENDING_CLAUDE"
+}

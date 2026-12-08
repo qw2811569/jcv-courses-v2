@@ -1,0 +1,13 @@
+[check-pr-scope] Checking 95 touched file(s) from origin/main...HEAD; body source: file /home/chenkuichen/app/jcv-courses/migration/industry-map/p5-pr-body.md.
+[check-pr-scope] OK: all 95 touched file(s) are covered by 3 exact/focused scope declaration(s).
+[check-pr-scope] SUMMARY: PASS; 95 touched file(s), 3 declaration(s), 0 uncovered, 0 invalid/unused.
+[check-pr-scope] KNOWN GAP S1: This gate proves declaration completeness, not that the author was entitled to authorize a declared file; reviewers must still judge the stated reasons.
+[check-pr-scope] KNOWN GAP S2: UNMITIGATED: a coordinated change that weakens this gate logic and its tests, or removes/replaces 
+the trusted-base CI loader and its mutation-tooth test, is NOT caught by anything. This line used 
+to claim branch-protection/CODEOWNERS enforcement covered it; the main ruleset actually has 
+requireCodeOwnerReview:false and requiredApprovingReviewCount:0, and .github/CODEOWNERS was deleted 
+on 2026-07-29 rather than left as a false compensating control. See 
+docs/decisions/2026-07-29-stale-green-and-declared-but-unwired-controls.md.
+[check-pr-scope] KNOWN GAP S3: UNMITIGATED: CI runs the PR-head copy of this gate only for the one-time bootstrap case where the 
+verified base commit has no scripts/check-pr-scope.mjs; that fallback can modify its own judge. 
+This line used to say it relies on CODEOWNERS review — there is no such review (see S2).

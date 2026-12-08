@@ -1,0 +1,183 @@
+{
+  "clock": "2026-10-13(Tue) 09:37:05 +0800",
+  "decision": "NO_GO",
+  "rootCauseStatus": "INCONCLUSIVE_ORIGINAL_PREPARATION_TIMEOUT",
+  "reason": "Mandatory remote current early/full and HTTPS repeatability not performed: GCP reauthentication required and pinned native operator unavailable. No production authorization.",
+  "sourceCommit": "0d576fcf70959dc8355cf98cf8973eeaa12d9a9e",
+  "candidateSha256": "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+  "groups": {
+    "low": {
+      "cases": 80,
+      "fail": 0,
+      "targetCounts": {
+        "1440": 20,
+        "768": 20,
+        "1024": 20
+      },
+      "lowLoadInvalid": 26,
+      "initialPreparationRevealFailures": 0,
+      "targetInitialPreparationRevealFailures": 0,
+      "revealCount": 1120,
+      "revealFailures": 0,
+      "inFlight": 0,
+      "loadMin": 0.77,
+      "loadMax": 9.38,
+      "runnableMax": 46,
+      "cpuBusyMaxPct": 100,
+      "cpuStealMaxPct": 2.5641025641025643,
+      "psiMaxPct": 137.85432390473986,
+      "zeroTickOrInitialUnknown": 81,
+      "sampleGapMaxMs": 222.74999099969864,
+      "charts": {
+        "A3": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 249.1896310000011,
+          "medianMs": 181.40362850006204
+        },
+        "B1": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 660.1151250000112,
+          "medianMs": 436.1577100001741
+        },
+        "C1": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 214.91793300001882,
+          "medianMs": 155.34055600012653
+        },
+        "D1": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 275.6009770000819,
+          "medianMs": 226.88218750013039
+        },
+        "E1": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 524.7976359995082,
+          "medianMs": 301.24508650018834
+        },
+        "F3": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 185.57523200009018,
+          "medianMs": 157.18816350004636
+        },
+        "G2": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 258.4946589998435,
+          "medianMs": 152.8187274998054
+        }
+      }
+    },
+    "stress": {
+      "cases": 80,
+      "fail": 26,
+      "targetCounts": {
+        "1440": 20,
+        "768": 20,
+        "1024": 20
+      },
+      "lowLoadInvalid": 0,
+      "initialPreparationRevealFailures": 0,
+      "targetInitialPreparationRevealFailures": 0,
+      "revealCount": 1115,
+      "revealFailures": 1,
+      "inFlight": 0,
+      "loadMin": 5.37,
+      "loadMax": 41.49,
+      "runnableMax": 136,
+      "cpuBusyMaxPct": 100,
+      "cpuStealMaxPct": 2.542372881355932,
+      "psiMaxPct": 15916.598263332,
+      "zeroTickOrInitialUnknown": 80,
+      "sampleGapMaxMs": 1069.813358000014,
+      "charts": {
+        "A3": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 613.785574000096,
+          "medianMs": 288.27586300019175
+        },
+        "B1": {
+          "revealCount": 160,
+          "fail": 1,
+          "inFlight": 0,
+          "maxMs": 3814.260493000038,
+          "medianMs": 1694.0554500001017
+        },
+        "C1": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 455.7330559999682,
+          "medianMs": 249.0251519996673
+        },
+        "D1": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 2504.9354039998725,
+          "medianMs": 773.9041510000825
+        },
+        "E1": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 1962.5706909999717,
+          "medianMs": 969.1316989995539
+        },
+        "F3": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 1479.4154259997886,
+          "medianMs": 294.1890320000239
+        },
+        "G2": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 1612.6483689998277,
+          "medianMs": 352.24806500039995
+        }
+      }
+    }
+  },
+  "harnessReview": "CLAUDE_PASS_1fc0eb0_WITH_SELF_VERIFIED_TWO_RECOMMENDED_LINES_0d576fc",
+  "all1120PressureWorkersExited": true,
+  "remoteRevalidationPerformed": false,
+  "stagingStartCalls": 0,
+  "productionTouched": false,
+  "telegramRealCalls": 0,
+  "finmindCalls": 0,
+  "sourceDrift": false,
+  "originalDerivedPsiRateRejected": true,
+  "psiGuardCommit": "5ca35dc",
+  "psiGuardDidNotRerun160": true,
+  "qualifiedLowCases": 54,
+  "qualifiedLowTargetCounts": {
+    "1440": 16,
+    "768": 11,
+    "1024": 11
+  },
+  "acceptanceBlockers": [
+    "original preparation timeout not reproduced or uniquely located",
+    "strict low-load targets have fewer than 20 qualifying cases each",
+    "old derived PSI rate field rejected entirely",
+    "mandatory remote matrices not executed due to unavailable authorized access"
+  ],
+  "latestHarnessCommit": "5ca35dc",
+  "latestHarnessReview": "CLAUDE_PSI_GUARD_PASS_ONLY_BOUNDS_CHECK_NOT_FULL160_RERUN"
+}

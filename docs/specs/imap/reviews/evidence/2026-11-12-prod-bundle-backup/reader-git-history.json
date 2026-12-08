@@ -1,0 +1,11 @@
+{
+  "query": "git rev-list --objects --all; hash historical source-code blobs (.py/.sh/.mjs/.js/.cjs/.ts and extensionless IMAP tools), excluding credential-shaped filenames",
+  "objectsListed": 11940,
+  "sourceBlobsHashed": 1334,
+  "targetHashes": {
+    "imap-reader-command": "ebd4083dbc9cb186bbe3cfa16a27f12d46d7a1f70ef4460ba4340c4b00f97929",
+    "imap-reader-gate.py": "4bbd543e5818944b65a75c49644ed4111ef821bb0a0438e5b6ba568db8b3edba"
+  },
+  "exactMatches": [],
+  "namedPathHistory": "git log --all --name-status -- **/*imap-reader*: reader unit only; no original reader-command or reader-gate file"
+}

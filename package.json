@@ -1,0 +1,41 @@
+{
+  "name": "jcv-courses",
+  "version": "0.0.0",
+  "private": true,
+  "description": "新手投資講座：教案、簡報、學員教材與互動遊戲（P4 private course repo）",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "jsdom": "29.0.1",
+    "parse5": "8.0.0",
+    "playwright": "1.59.1"
+  },
+  "scripts": {
+    "install:browsers": "playwright install chromium",
+    "start:pen-game": "node \"lecture/新手投資講座/game-live/server.mjs\"",
+    "start:game-929": "node \"lecture/新手投資講座/stock-game-929/server.mjs\"",
+    "start:game-929-live": "node \"lecture/新手投資講座/stock-game-929/live-mode/server.mjs\"",
+    "start:game-929-real": "node \"lecture/新手投資講座/stock-game-929/real-mode/server.mjs\"",
+    "start:game-929-v2": "node \"lecture/新手投資講座/stock-game-929/v2-mode/server.mjs\"",
+    "start:presenter-sync": "node \"lecture/新手投資講座/presenter-sync/server.mjs\"",
+    "build:materials": "node \"lecture/新手投資講座/build-course-materials.mjs\" --require-figures --out .tmp/build/materials",
+    "build:after-class": "node \"lecture/新手投資講座/build-course-materials.mjs\" --require-figures --after-class-only",
+    "verify:build": "node scripts/verify-isolated-build.mjs",
+    "test": "npm run test:games && npm run test:baseline && npm run check:frozen",
+    "test:games": "node --test --test-concurrency=1 \"lecture/新手投資講座/game-live/server.test.mjs\" \"lecture/新手投資講座/game-live/deploy/package-release.test.mjs\" \"lecture/新手投資講座/stock-game-929/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/live-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/real-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/server.test.mjs\" \"lecture/新手投資講座/presenter-sync/server.test.mjs\"",
+    "test:games:ui": "node --test --test-concurrency=1 \"lecture/新手投資講座/stock-game-929/live-mode/ui.test.mjs\" \"lecture/新手投資講座/stock-game-929/real-mode/ui.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/ui.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/rules-20260929.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/archival.test.mjs\"",
+    "check:frozen": "node scripts/check-frozen-inputs.mjs",
+    "check:all": "node \"lecture/新手投資講座/run-all-checks.mjs\"",
+    "check:all:baseline": "node \"lecture/新手投資講座/run-all-checks.mjs\" --baseline \"lecture/新手投資講座/checks/known-red-baseline.json\"",
+    "test:baseline": "node --test \"lecture/新手投資講座/run-all-baseline.test.mjs\"",
+    "check:owner": "node \"lecture/新手投資講座/run-all-checks.mjs\" --strict-owner",
+    "test:imap": "node --import ./lecture/新手投資講座/industry-map/test/shard-preload.mjs --test-concurrency=2 --test \"lecture/新手投資講座/industry-map/**/*.test.mjs\" \"lecture/新手投資講座/industry-map-rotation/**/*.test.mjs\"",
+    "imap:preview": "node \"lecture/新手投資講座/industry-map/pipeline/run-live.mjs\" --preview",
+    "imap:live": "node \"lecture/新手投資講座/industry-map/pipeline/run-live.mjs\"",
+    "test:research-gate": "python3 scripts/research/test_finmind_research_gate.py"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}

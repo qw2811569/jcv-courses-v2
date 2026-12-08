@@ -1,0 +1,23 @@
+**判定：這輪 delta 範圍內 STATIC PASS，沒找到新的具體 bug。這不是整體 native PASS。** 我沒跑任何測試，也沒等 smoke 跑完。
+
+複審檔在 `docs/specs/imap/reviews/2026-10-10-v32-resume2-claude-final-layout-terminal.md`（`c7107a4f…709f`）。審到一半，主責把這批改動 commit 成 `900d473a8ef8f275ecbd52a1b394da4b9d013e43`。我重算過 9 個 source 雜湊，和我審的版本完全一樣，所以結論直接適用 `900d473`。
+
+**各項結果**
+- **P-1 已關閉**：`revealChart` 抽成共用函式，geometry、keyboard、isolated-failure probe 三處都用它。等待條件和 9f93ec9 逐字相同，沒有注入 render 或事件，斷言也沒改。出錯時都判 FAIL，不會放行。B1 那張故障圖改成等真正的錯誤卡出現，而 renderer 每張圖各有自己的 IO 和 try/catch，所以只壞 B1 的前提成立。
+- **replay 清理（Pi N51）通過**：安裝、點擊、讀回之後，`finally` 一定會清理，上限 500ms。輸入或讀回丟錯，原錯誤保留；清理失敗會判 FAIL，不會變成 PASS；兩邊都錯時，兩個錯誤訊息都留著。真 WebKit 的測試同時證明了「確實有裝上」和「確實有清掉」。
+- **L1 已關閉**：near-point 原本的錯誤（含 stage）不會再被清理錯誤蓋掉。
+- **L2 已關閉**：README 直接改寫，不再靠追加段落蓋掉舊說法，對照 source 沒有矛盾。
+- **L3 已關閉**：新增正向測試，把頁面上的 RAF 和 setTimeout 都弄壞，`settle` 仍然回傳 originals timer 共 7 次。
+- **NP-4 已關閉，但只限 9f93ec9 那版、只有 WebKit**：checkpoint 兩輪 bytes 相同、0 FAIL，null-value 的 12 筆都是 `pairs=1`、`bad=[]`。
+
+**三個不擋驗收的觀察**
+- **O-1**：B1 故障頁捲動的 `#B1-chart`，正是 `failed()` 會換掉的那個節點。目前碰不到這個問題，因為 1280 寬的頂部截圖顯示 B1 在 900px 以下，IO 不可能搶先觸發；就算觸發也是判 FAIL。之後改版面的話，捲動目標建議改成 `#B1` 卡片。
+- **O-2**：檢查動畫有沒有重播（`active`）的時間點往後移了兩次往返。最短的動畫是 0.5s，影響極小；萬一有影響也只會多判 FAIL，不會造成假 PASS。
+- **O-3**：「原錯誤加清理錯誤」合併的那條分支沒有單元測試。程式只有一行，靜態檢查正確。
+
+**證據**
+- tools log 43/43 pass，receipt 列的 16 個雜湊和目前檔案全部一致。
+- smoke log 在 15:27 時，三引擎 run-1 的 18 個 case 都是 0 FAIL，`run-2/` 已經開始跑。
+- probe suite 的結果不會印在 log 裡，我依你的指示沒打開 results，所以 P-1 的 native 覆蓋還要你從跑完的 results 確認 `charts.isolated-failure` 和 `probes.completed`。
+
+**還沒完成**：smoke 的 receipt、完整 540 本機與 HTTPS 兩輪、回歸、視覺複審和本人實機。`lecture/` 自 38a5e1c 起沒有任何改動，staging 和正式環境都沒碰。同輪 Pi 的 final report 剛出現，我沒參考。

@@ -1,0 +1,70 @@
+{
+  "programReadback": "/opt/jcv-imap/releases/25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+  "manifestReadback": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+  "counter": {
+    "calls": 4,
+    "date": "2026-10-24",
+    "dateLabel": "2026-10-24(Sat)",
+    "limit": 40
+  },
+  "attempts": [
+    {
+      "path": "/var/lib/jcv-imap/runs/attempts/a69c326e-dd95-4e6a-96f6-c9a8dea0585e-finish.json",
+      "mtimeLabel": "2026-10-24(Sat) 10:00:09 +0800",
+      "sha256": "73c311916f4afb439a37711f5a7c7f3495f7872508d21af8a01a3a1064e03b37",
+      "bytes": 836,
+      "original": {
+        "attemptId": "a69c326e-dd95-4e6a-96f6-c9a8dea0585e",
+        "finishedAt": "2026-10-24T02:00:09.895Z",
+        "report": {
+          "attemptId": "a69c326e-dd95-4e6a-96f6-c9a8dea0585e",
+          "cacheComplete": false,
+          "date": "2026-10-23",
+          "dateLabel": "2026-10-23(Fri)",
+          "endpoints": null,
+          "finmind": {
+            "actualCalls": 4,
+            "cacheHits": 6,
+            "quota": {
+              "checkedAt": "2026-10-24T02:00:01.489Z",
+              "limit": 6000,
+              "remaining": 5795,
+              "reserve": 100,
+              "used": 205
+            }
+          },
+          "finmindCalls": 4,
+          "historicalReplay": false,
+          "reasonCode": "FINMIND_RESPONSE_INVALID",
+          "runDate": "2026-10-24",
+          "runDateLabel": "2026-10-24(Sat)",
+          "scope": "full",
+          "status": "STOP"
+        },
+        "schema": "imap.attempt/v1",
+        "startedAt": "2026-10-24T02:00:01.466Z",
+        "state": "finished"
+      },
+      "startedAtLabel": "2026-10-24(Sat) 10:00:01.466000 +0800",
+      "finishedAtLabel": "2026-10-24(Sat) 10:00:09.895000 +0800"
+    },
+    {
+      "path": "/var/lib/jcv-imap/runs/attempts/a69c326e-dd95-4e6a-96f6-c9a8dea0585e-start.json",
+      "mtimeLabel": "2026-10-24(Sat) 10:00:01 +0800",
+      "sha256": "2b30f7b4d0419633e623a3a182d4302f0713282a6851b3dc079980ffa7018d7c",
+      "bytes": 257,
+      "original": {
+        "attemptId": "a69c326e-dd95-4e6a-96f6-c9a8dea0585e",
+        "evaluationDate": null,
+        "historicalReplay": false,
+        "runDate": "2026-10-24",
+        "scheduled": true,
+        "schema": "imap.attempt/v1",
+        "startedAt": "2026-10-24T02:00:01.466Z",
+        "state": "started"
+      },
+      "startedAtLabel": "2026-10-24(Sat) 10:00:01.466000 +0800"
+    }
+  ],
+  "timerNotIntercepted": true
+}

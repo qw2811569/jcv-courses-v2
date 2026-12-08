@@ -1,0 +1,5618 @@
+{
+  "schema": "jc34-diff-stats/v2",
+  "baseline": "35bd63eb2b89bcff8a5949965009142804c8e882",
+  "timing": "after native runner self-tests and score",
+  "baselineFilesChecked": 8371,
+  "files": [
+    {
+      "path": ".tmp/imap-5b/audit-files.py",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 21,
+      "deleted": 0,
+      "candidateSha256": "3a3acac74b51568cb8bf400d48ca4b1976536c16f177ed1a187db434c4b6d8d2"
+    },
+    {
+      "path": ".tmp/imap-5b/before-files.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 8370,
+      "deleted": 0,
+      "candidateSha256": "e2d354da1c7458441abb4c005590f7b184892d0656e893e64e6aefb7b70ae2af"
+    },
+    {
+      "path": ".tmp/imap-5b/branch-expectations.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 14,
+      "deleted": 0,
+      "candidateSha256": "62ba8e30d6751465e56ccf9b05c904479f09955700de18e87f2aecaf31a1de2f"
+    },
+    {
+      "path": ".tmp/imap-5b/build-evidence.py",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 38,
+      "deleted": 0,
+      "candidateSha256": "6523bcec69ea7c62e95cfd674b3c07cb6579dfbdd618ee34a6f8ab1212e4a3e7"
+    },
+    {
+      "path": ".tmp/imap-5b/check-frozen.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 11,
+      "deleted": 0,
+      "candidateSha256": "eb90c45756143721c640cb05396b216b02648c0d7060233c71be7a775abef779"
+    },
+    {
+      "path": ".tmp/imap-5b/check-frozen.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 12,
+      "deleted": 0,
+      "candidateSha256": "bdba75b952c09e012ce8dab8fcf15977a84a5efc6c8e5df5e61bce127f12976a"
+    },
+    {
+      "path": ".tmp/imap-5b/check.py",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 16,
+      "deleted": 0,
+      "candidateSha256": "a488d972e86243d432d7342fcd3e24b7155276ec6f243f891026910b7cea71ac"
+    },
+    {
+      "path": ".tmp/imap-5b/cli-regression-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 25,
+      "deleted": 0,
+      "candidateSha256": "30c1123ee25b20f2ca1acb0b89b9313af6cb6828ab97f947f7adc3b4a9ffcbeb"
+    },
+    {
+      "path": ".tmp/imap-5b/current-fingerprint.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 20962,
+      "deleted": 0,
+      "candidateSha256": "421823de36f4eec0ff3f2f841c0b226f404df431566e17bd66d4b05f79e8124e"
+    },
+    {
+      "path": ".tmp/imap-5b/current-reuse.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 53,
+      "deleted": 0,
+      "candidateSha256": "110709dd4aef21c3dd462ccda72133ce6314c976cd497f16a7a7ed4d5edbd51d"
+    },
+    {
+      "path": ".tmp/imap-5b/e2e-contracts.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 39,
+      "deleted": 0,
+      "candidateSha256": "78febbd2557107e2cb3834807eb0a8f44798083b5c561a1abbc7240bacf420be"
+    },
+    {
+      "path": ".tmp/imap-5b/e2e-contracts.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 16,
+      "deleted": 0,
+      "candidateSha256": "6b4bd4a1007ef5a0bcc17345031b4490b552844a1e2386c95b2a0e9206bb942c"
+    },
+    {
+      "path": ".tmp/imap-5b/entry-regression-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 28,
+      "deleted": 0,
+      "candidateSha256": "28f4f9994b74b57c47f811402ef448f95681d53ee7d13d466a935c0ef3b20303"
+    },
+    {
+      "path": ".tmp/imap-5b/entry-regression-before.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 14,
+      "deleted": 0,
+      "candidateSha256": "d8c5a5d4072ab01ff5fe12406f3bb41e0386555093a26e50eda54bf9dc8d5ed5"
+    },
+    {
+      "path": ".tmp/imap-5b/file-audit.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 89,
+      "deleted": 0,
+      "candidateSha256": "70d7e034bca3f82e8b3a331c5d135b313a0496f28463915b5091da4be2aa3dcf"
+    },
+    {
+      "path": ".tmp/imap-5b/fingerprint-cli.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "1dd9f304eab2664aac57d459d7d72687106f849a84aa28e7a8cc52e051ef0298"
+    },
+    {
+      "path": ".tmp/imap-5b/fingerprint-cli.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 13,
+      "deleted": 0,
+      "candidateSha256": "4e2c5cb1541f38dd95344006172995a7a90faf278728110555ca4f0280123120"
+    },
+    {
+      "path": ".tmp/imap-5b/guards-initial-test-fixture-mutation.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 167,
+      "deleted": 0,
+      "candidateSha256": "a884bb3150a67bd7530deaf7889f69745fb4722b8e238a970efe695610083c33"
+    },
+    {
+      "path": ".tmp/imap-5b/guards-initial-test-fixture-mutation.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 15,
+      "deleted": 0,
+      "candidateSha256": "06417535877aadd085b9531f8ff179904b7fc0b16b310ffd1a02718fbc56b4d6"
+    },
+    {
+      "path": ".tmp/imap-5b/guards.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 146,
+      "deleted": 0,
+      "candidateSha256": "d9f2c3b330494e0286ca58e2c3ce34c4079c5b7900de22fc0b3dc5087a8366fe"
+    },
+    {
+      "path": ".tmp/imap-5b/guards.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 15,
+      "deleted": 0,
+      "candidateSha256": "99ea90d39e5cc7dc58dab2923bd32b95be421d849df5fff6c3bd177d5f135be0"
+    },
+    {
+      "path": ".tmp/imap-5b/npm-test-initial-interrupted.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 101,
+      "deleted": 0,
+      "candidateSha256": "0e2f8e85e4faa8e1a92a50278862f69b05fad60e474028f6f12df4f4f1b26524"
+    },
+    {
+      "path": ".tmp/imap-5b/npm-test.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 101,
+      "deleted": 0,
+      "candidateSha256": "948ac188b57010a702a2f80e72eefa7a439c3470adb5a8f89b2ec72e343a6dde"
+    },
+    {
+      "path": ".tmp/imap-5b/npm-test.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 11,
+      "deleted": 0,
+      "candidateSha256": "be48e6829147de4347ab6ee431e295022b8c37579b9653aae293c0de31798a27"
+    },
+    {
+      "path": ".tmp/imap-5b/original/scripts/imap/e2e/README.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 89,
+      "deleted": 0,
+      "candidateSha256": "99aaf6783787eae4e248b6b3540c3611d75b95e7ed31bd99151bb8286e47de3c"
+    },
+    {
+      "path": ".tmp/imap-5b/original/scripts/imap/e2e/fingerprint.mjs",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 258,
+      "deleted": 0,
+      "candidateSha256": "c79998651d1c05a5cea89d3545c668f56e1eab25b886a13b2eeff562c538a23c"
+    },
+    {
+      "path": ".tmp/imap-5b/original/scripts/imap/e2e/reuse.mjs",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 147,
+      "deleted": 0,
+      "candidateSha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c"
+    },
+    {
+      "path": ".tmp/imap-5b/original/scripts/imap/e2e/run.mjs",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 167,
+      "deleted": 0,
+      "candidateSha256": "66ee6d821f23deba5ae219890a2e31c048c09689937a3b398aad70cd03801904"
+    },
+    {
+      "path": ".tmp/imap-5b/regressions-after.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 12,
+      "deleted": 0,
+      "candidateSha256": "92686ddc2f0639718a09134c98f851f70bc9f32ae977d8d6b3a7043ae8283a45"
+    },
+    {
+      "path": ".tmp/imap-5b/regressions-after.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 14,
+      "deleted": 0,
+      "candidateSha256": "9528ffcc592aded70416a5b751eb8b4ce7321c1e466c34646b37512093922d57"
+    },
+    {
+      "path": ".tmp/imap-5b/regressions-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 98,
+      "deleted": 0,
+      "candidateSha256": "bf7bf05f97e9d39cf37a0dadb973ab047d298d87f98183063250a486448606be"
+    },
+    {
+      "path": ".tmp/imap-5b/reuse-cli.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "018b6a47e80486f19a4b0fbbe1602e6012515cc88ed95568a5ab4455fc494f34"
+    },
+    {
+      "path": ".tmp/imap-5b/reuse-cli.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 18,
+      "deleted": 0,
+      "candidateSha256": "65ada8603fff5d1dfb83db3718c11349a608c9ff990ba0f74534fdfa787424f4"
+    },
+    {
+      "path": ".tmp/imap-5b/scan-review-lines.txt",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 121,
+      "deleted": 0,
+      "candidateSha256": "f312a7560db445dacd0680d1a7c1eff978036ae70a8b10005eef1c8aad46c90b"
+    },
+    {
+      "path": ".tmp/imap-5b/scan-rg.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 121,
+      "deleted": 0,
+      "candidateSha256": "ab426380747b64119f27f67529c7ba1cff21c06242fcdda0da6d6ab79355bd63"
+    },
+    {
+      "path": ".tmp/imap-5b/serial-bin/node",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100755",
+      "added": 5,
+      "deleted": 0,
+      "candidateSha256": "f2b946eaa7b7786cc62f6d72db6520d91286333760c9960c79b319cf51f88015"
+    },
+    {
+      "path": ".tmp/imap-5b/staging-current-full.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 5,
+      "deleted": 0,
+      "candidateSha256": "eee5d6dc0e9df5e08b3c85b2a053ab6c92c726088b4b1ec4f9bac4a86088ba31"
+    },
+    {
+      "path": ".tmp/imap-5b/staging-current-full.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 11,
+      "deleted": 0,
+      "candidateSha256": "a1f1afe5460222d272856cd85de1cb455887e8f60e2f946adc00c6746d7ab130"
+    },
+    {
+      "path": ".tmp/imap-5b/staging-runtime.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 5,
+      "deleted": 0,
+      "candidateSha256": "58464de45ac776c2f8970ad65ba429e4830542b70df46085d7870066cf2e82c7"
+    },
+    {
+      "path": ".tmp/imap-5b/staging-runtime.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 11,
+      "deleted": 0,
+      "candidateSha256": "a24468894b4e6baf46baa80731b409abf8078c2e9cdc4a001a4ed1425d9d2d7b"
+    },
+    {
+      "path": ".tmp/imap-5b/test-checkout-files.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 8370,
+      "deleted": 0,
+      "candidateSha256": "5e28ce1ec4110da10f06d6fc0622bb9764d7e09b61cf868a637a22d77d98b82a"
+    },
+    {
+      "path": ".tmp/imap-5b/test-imap-initial-option-rejected.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "678c3a0d0f2ceac23576660bb4ff61c8b4cb325a1fb2e11924746239ec11c13f"
+    },
+    {
+      "path": ".tmp/imap-5b/test-imap-initial-option-rejected.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 13,
+      "deleted": 0,
+      "candidateSha256": "e2c0e0e1168191dcfa87dba400f779e6bdf0467c37efa558d78b187659dd9304"
+    },
+    {
+      "path": ".tmp/imap-5b/test-imap-initial-repo-root-rejected.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 10378,
+      "deleted": 0,
+      "candidateSha256": "a6f61f666b0712553b2245790c23b2607eb80348f79866551ff90279519aa5a1"
+    },
+    {
+      "path": ".tmp/imap-5b/test-imap-initial-repo-root-rejected.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 14,
+      "deleted": 0,
+      "candidateSha256": "b7784743808c8bc4e5b33b28ceb8fdf85e33f458357d8cb83328875e5572e7e2"
+    },
+    {
+      "path": ".tmp/imap-5b/test-imap.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1372,
+      "deleted": 0,
+      "candidateSha256": "bdf9b20fab458b9cbc3c0d7e49b8e55e6d6041bf8c15b5dd6e939472873fd7d7"
+    },
+    {
+      "path": ".tmp/imap-5b/test-imap.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 16,
+      "deleted": 0,
+      "candidateSha256": "0178781bf6dd715ee4ff7bed45e76455448e8749179e2b099823ea84d770cb75"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0068a4df",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ef6de2dd8fb7a581c6f1ac48baef9eb36ec741386e13e9ca9db02c3aa291ec0e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/00aca332",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6363998bc75fdcfb0adfbfb8da041d417e6f3a6221a7471960c94bcd88e2d4c6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/02dd1a9b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "630b7a6b52204d6bc20dd21e866387e6162d56b62b8e825ae81f7d5f3ef84efc"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/03ad28eb",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3f1bf769af48b018f9a8f27cfc6b5f377a32a8317e6143a5b2cd57a37a425e54"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/04f2483c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6497edb056913af4a9a7dab826ab4e4c212eb70b0f0c327168717e32a14913c8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/051283be",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f25936f6dde3888267d713ff80d7670f21b86be3b4244de8e907327dbc398923"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/07532803",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "bc88071221befcd16513b183d8f8d33031db5eb64847a2462c6276d9530affdd"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/099a30c7",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "29c66898dcd5d40ddf0cf7dfeaafabc15c1472dff8684c28fd7d65bfafc05cd4"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0a8ab369",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "4ef15846b69f19fbd54080531b7b93fd75a2e5699b65792f14792e74ada2d2c1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0b315ac7",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "168b9b5c06821ab543624dca750450e2b69fba0073eb7bb73d60027d960f6a12"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0be68bd6",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b91ff20ca7efa45c5cdf636536846b7d3f1a2388ed9119b3f12c49fe282fc128"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0bf69d49",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6de58aa5297432c82645c0aaf0f59a7fa757b7f156f4555db17f4825592a344f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0bfade3e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "bbd598ec9d6e4d1235b659aeca0282b3f50484a323e81d961dae0f4b3b2483e2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0c1b3f8b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9be98f26b064f0e9a966729f7e8505c794dc5fff7a9f0e717f11375c839b57fc"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0c7990c7",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "083ca7fae37db6774846fd8ac8bfa97bfaac26540cb2ccb492ac451c64899e2f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0dd1c250",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "07b81b2e2f99cbd2f35e12f2eac1c55255b39988da6e3becd287d0639f47a2d9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0e05e566",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ee72f4dd699d9393e789b1516fd7b23323bbc2cec411d01283363e69c5189afb"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0ec9ca71",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "14178b6bb9369ae51a5c78726a2db565c1b148feb7081daf212fdd1d3251c248"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/0f18899c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "28fbbf0a505cb0f9070521462999a335317d94ccde2d2bdf89662e9aecec6612"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1016603a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cd6724187be406c7789d62993ed20a9efe6cfb1ac02b293a3428965976c7f7eb"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/10377bf3",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f73ecf68886673c6fb915d5afbdf8c4ad4b72806c3ad15ced2a65d9ef9c7a5c5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/11829cf9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "890303c834c2228112455f7161d6228e61e37fcd9a6f7b30f94af9cda7ed2f96"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1185771b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7a5f709552186a49b110287f59b245342056a30a17466e595691e8e48b9b6c92"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/11c0a4d2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b459fcc2c98d76404930ff12a4a366a1235d0f4294bf8a5d9be2741f471d1ae7"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/12222357",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "33d6ab703dfabe429018de45af15afabfbdf4d705c14b8fd55b9b997bd4c0e1f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1376b3c0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dcfb4fe331a07e7040d278c1fa153a2d73bf922ecf16e56bad232cd5e9d78c82"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/13cfb5f8",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cb250cb36e49abc0e4cd0d3e207f6129755f54c314d162a25e1371c5bc2e43d9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/14344082",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "4bcb596222125928fec593d17ca16f742cc3fc40e5dfa4553f89a21bb68ee495"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/153b117c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b179a2695c06cb11aa0d9982387c0a5fcade6534f3f34b91928545636138ba37"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/156f45c6",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b258616882b1687930dc497c0f343d19d3ab114cc1c90602c2806addbee4d36f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/17e55978",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "56a715bb91a9af780dda64b1902769e760b3a450bfb3e7be166bb5126f8a9bcb"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/17f79ca9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8612da150517f106426f3344e4e0fc877020966b8d898e42254899f12834dfdc"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/186b6968",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "40e99fe91fc3e2182f98906dce8d06bebf616833ff4ae672f60f047218321068"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/187cbf9a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ab5309b50adb0fada045d944c7c206fb30cbd897a8ea108eb1105109ee0b95f2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/19e08c26",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cfbb622fec08c91268f0809d77558e32ea452cabe81fe2b5111d1cdf0cef1303"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1bcb439e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d2a8554e6425b7e9572307f7f64320bc4b7b830534233b7f62339854be0764cf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1c300089",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "10dd0bd896698f566948cc351a817e4210d9521fe7e460730157c581aea9190b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1c56f4e6",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "401d00be157f809e827c7b4ed5e1db7c46b6301ff11bbba65b20541dff6d6c6a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1d312f4f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e92e386a94dab3ff0e0fabf5312d59c5a0396e500fb1754d4d1d3a813b9744c8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1d40bd2c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "799574059fbf6fbdca689d931108ecd0095fa083318f546409558be442d0c9a2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1d6ca068",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "98754798375bf58c4a44a666b4c23c16598fdc069153fcf4641fc8a33d0ab655"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/1f6ae698",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b355317f6afe836dfe6fb41da62257bdf4bdd11f065969e1b296352f670f125c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2025fcfc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2021432f99a73a3199b59790843df7f13b08099a1461490896f6ba3bef12bbc8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/21128f51",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dcb69c5ccb7bb5f4a0b3e768d3a3bf2bd05382359b2bb2b22f23ffebee20908d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/21437869",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "20224fd3df0dc8dfadc32e4e9be36a0aae258361abd81ae1fcd39c370790483b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/22a5b4f4",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f166c9d2dee912a40241699b51eaf9cc20e789051f61a8dd2b5568f777c7d86d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/23fdbce9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7b84e3d0e12d5c338914d15819a82db601f739730d983fb1d5351683d5f3d371"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/255e1f08",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "21f84b99746071e0fde468c9fb7c5282736ef4300c8f3e30f9f5e16e7e05eec6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2572a210",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d21b0d9f9282bbbd3e35389858f41d8e85cd7ab815831e14ca751af0844de0f2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/264ee1ad",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a2d435733d4d78906d1dfa419608bef92560f043541d29411c4924cff2f0196b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2697902a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2239f5c076f5cb9988f5f0635081993c5f5a3c65dba957d6d97eed8caf3d6129"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/26a9568d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7ebee0616843f6650bb4bfdcced66ba63d5f45616a17f5b1251142dab3db4e25"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/26de3835",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7307aecb4519b3a5076a4ba8665ca19b1fc45cb920776e484354fbbe21099071"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/284101bf",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1f222d88521dcfaae19b69f85f8e1e952bef4703e39e45fd5a2a3423647c8642"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/285fd034",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a80174b38f7ff9e2f255d36a0f373de897e000b31fbaa8e3fd884085039c6ce4"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2a317ba1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d1fbe854b2d2f92c239275a4ed30cf2110ca2a5a9b77c3bfe66c01bae1eb9ba3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2a7d8081",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "698e55e4527bd8024f17baeaac668711a181345d1551f3cf22b1538370e04fae"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2b3e6e3a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dafa254570411605aa7c574ea17c2f26138ba4533f16a6ef58761927ea5c36d8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2c2fc4f5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7f7537d24616ce15fe33f882fdbd9e6125e94e4c0f145d037f2735c0de18a869"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2c5f7903",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "88e41847f088bf7c1a0ad18eace0bb53fb298071d5a1d55483ba88a6ed28bd7f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2c70b252",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "16b88972670cfa61919a6703e6be3fe7d0f5a43c1c712a6cd0b93449899a43dd"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2ccb9024",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f1d061189b41a78fa417d248a2a19ebae23ae02710f91bd5123f73ecbabb4671"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2d73faff",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "eb7d42ef9b1f312c4b57fcc92e44d85c2f39987f340fb74663fb92ad2596e50b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2db83c72",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "70f13305d0ed809ea73d2c14e5f8988773bde61a3e9bb7d7664da817ad80dfc0"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2e290a78",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8c38a668fac28320ab1a7d927917cc9b53953de3890b27e7ad931580e9c1ca7d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2efe8754",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e0af17558caf42265a7c3687bd21d0ea8d5fdbd383d35815a188575d21b94a86"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/2f0c2a82",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "804fb1ef4bdf445f2b7e16c773973d42c8bd30e49f3c40575f10e390da7a1739"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3027b17a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1e99d1025c9c892f13513e04b685960f3fe8ae0c6f40ace6550570f1dc892214"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/30c3a3c0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5a699d823c89604119a06bceef32d1a610435c37063855d9a04e2f65a6abaf4e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/314fce1d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "adc4b93a508e1a69f8e8b0191af9d5a0369fce72c610c4580998d5a00e07de85"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3375013f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "61cdcc3d88cef7a4f0c932274db33393427fc6e4fbf15a7863b8a1b18533e79c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/338dd954",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "88d441dc55627e2f4167af63ba40704ffcbd0cf5d2db92dc5de9f081410aa6f8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/338f6696",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a0e6b591533a3c8450c73b3301ae02d6597dfce5fd6e9b58d76239f226c6e36d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/34456a7e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cdf8831084717979757267af44775bae6a262974f426d0c6a64d0c195873370e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/36db2852",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "bbd3c064b1aa9c2e2cd8a3c11e798cf7dcc517dec8b7b5a470cb5bbbc82baa71"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/36e60b25",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2f6c67910756208ea96b62d759b5e6257ca499d4ef2789fb1c0edd6887810cc1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/36ecab61",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "91bd858e62bbd39d1e742caa2c266d91191c4d211210f052f4a3c323d4eb6006"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/37114e0c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "fe3b1f3a15210b76b22b7d03401aa9d4c6dee3c574249c7652eeeed40a499439"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/375b6a91",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "947e7e6e1d1c0c2677682526e8ddab8a638939793664385bc349f936001e9cec"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/37d425cc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "36aaec5f6f37afc5747449c8ccedc95d46fd24603ca475a8936ce339e8478d54"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/38a5d77c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9e4114359087b10b52256829761596e416e5d83b851b72011d19064df78b8e1d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/39328776",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "53c6246b051aea2f3f7951e2e4f8cd62a1cc8d6e78aae868043401dd9af29a5a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3983fd2a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f89234a5f77d9f6594eec9bcce421236b8920fd7640395c63bdd8880d1803aa3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3b28d625",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "49b351f75c24b3f7431e11a6d792dc4e9d815e90d54a318074b396a84c18c23e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3b74ff0e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "375c633161297b5f556be9a9106393932b43ef92de7f1ff88fa925462b8ab9ec"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3bda5a5b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d4e099c51831c29b5d485eadbca5c346e6e6b6d0ef8a4e59b270ec429d764120"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3c12edca",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "412d6448ec9e9475ffc80afe2f2d7e0f28a1183334710088b0219bcf91424c5d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3c4fd324",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "87548ccabd48f25f47466fd60268a0feb2fd79a1a31ae95ac8a33ead4ebec0d7"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3c90de0c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cd2903815d819a23ac6976161d37781f6284a790e5e3e5aaa4f3fb5eb069f562"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3cdfb556",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "df12cb770d1759dd81ff6fed0804d864bcf7dfc0de2b83fe97daed7807e69431"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3d79feb4",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9ea4cbc9711382332acb8923a3d8810989e416bf0142f696e273c80fd51f207c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3e11fe40",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "764632a11d3406106eea60f35b6a324293737090f034c979e26f0f6ba60d9a1c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3f789126",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d49bed493ab09c8823bd7da6e3e1949d06a3ae52f5ca87c3428cedfe52db1fcc"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3fa25d1c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "18a4a5085844757e1054bd5b550ff99cb6a6d2b128118b1639221e4131c268ed"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/3fecb5fd",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e01aba01093f1de1439bd2fc054f0ebff6e12f143ffb9ce0128c707d61c53bd0"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/407292e5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e9a1c5d86767373255d81ad26c88d8fcb3ab47e05aff7736761b24d4e2b98519"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/40a690c5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "bfc487ffdecbb43cf85a153d48707255489c7bd9cdac2e47bed2a0320de573fb"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/40e1f122",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "acb2258107d8929e384fa9dbc2bc704bf8539c95bd2588210b7f8c72ea6def58"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/40f6a1c5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "256abbb9a67123d092823006ac894b1ade930ec71f21977b9ab7d978f5d72d2a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/418fde91",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "14fd0f452f0934bc2f445b7c204fbd1e4698e24b6a3b9e76dfa1602acf9c9552"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/41903a9a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dedc0abc5e94b7fe25c070f18e4821624cdc3b10f747cb9d830b6820b93ababd"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/41c91789",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "73d9e6314b960d809ad88980a88aa792447d1115a7bbbeb20f8b34b5ae3410e9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/41fed8a4",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f54dfacdf7b4a1ac831c9536213dc2c681493f501d046b1396b0c2f24e7b80c9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/429443e0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e59c91ec96b26c4b336abdf26461fa1a309783b3807b5a895536fce9d2a1b84b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/42e957e1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "668cddd42c5f9875221d6c3644a545f4f25407dd1f43f3a108f88ed61252aca0"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/45207620",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9d886fddcc525b0879cfdf6422a9392d3e3367fb33ee2fed4fe774525ba81f4a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4573b01b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8c7f288b23ccdcda3b945b1a4df98c8bd57e922ab4132459435f639dc33cea10"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/470b6f6d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c08efb819e67bae052db8c0ed4b95990a5868b75b081169b592d53266436af7c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/47513b3f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e767c5c675715b88737d86f28f241a77d7f118d3b704c4a646cc9b58cc22d601"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/47a55b73",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f63c79d86107d2e9b16957abbd50d4d22cd941bba54fc988a92486a82d459a24"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4822252c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "76da70cace843e14372e4f6d87c4e2c20785551aa3e24ee981743522424ca57f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/48405f2b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f5456282c707338e94c346d63f5adc3672c12dc0964290f0bc85a34a3b86e6f2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/487452d2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ce775a55546f9b099245d9977e6128724a413a35777213a7fc5fb9fa1a89dd1f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/48e71d13",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "914a9b7e8c1d9958ab95bd9a070be294c17edc15c83cc0209aeb1c2f412ff91f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4959bb5f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e4d0f6c9e8a807323dea938c5c0ecd1b76a25d92c8912e959e7e29c80cd94a36"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4a22287c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "03d802589232414b9ee87e87a1b4366b8d1f801cb4e0becc1d05c068dc8dbd88"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4ab8576c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5730f409b89bd35fa04f17a4b096fef837d745806271e21a88da3b61a14f98e8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4aca69ef",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a1be6a64fa4f3b08c88e5dbd01229e189a46a7253b4d770ae01ce81ad4738313"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4b244375",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ffa2118ce286882bf15a9f29e8566bc9bf26c150759093401d34442417844fb4"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4b85fabf",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5d96d25810d0933f41026259be4227d113d452df5a7ab54855653ecf1c4e73de"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4c21eddb",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "922fd67d1cb57811e53e4a92a7ac7bb692262901e30c88742b7c74428182e5a1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4d094139",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "78b925fcac7a05cfcc241f59997614cf8649d5799305bb6745c181f75ba50f4e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4ddb7242",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f5f5bbf82c6504f098bdd2fe01dcb1067164969a61c78cda8252518df20d3563"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4e3c7086",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ddc67c640fe6b8a09179df20afa547d1acfa3420b69ed63c63e44f3855f01c73"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/4fdbd8d1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1e2c7ff63769a07bb8b7ccab2f8db120e8a550633d0478304542543ed74511ef"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/50d71532",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "95e6333e37473fa403986411ada74b94755f8dac638c3c7fcc5fa17e8e6b1275"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/51945c2b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "93ff65522413cdb536ef13c420a55f59345012e63a82f9028cb0a18d4572e5ed"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/51dc247f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dcbe29cab9e6c6f0f2ec02c3fcdc62044d5196419712e474e6bc6debab1a9e8f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/52137bad",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cdc820f7117d378dd67636988d994850448e3df9e329a61bb965a260bbb328ac"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5227130c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "52d8b9b3bf78ff8d4e76fb67b2f8de6159888818eaf9bb3431a837278563a27c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/52bda819",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "40600843f2a2b135dce7cd831c47432ab39f6b63a06ee5329bbb36bb472c416e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/533d735c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ed6b2832eeeed47558ef23ffbe4776e8cf4e543fee5518dc0fcd144b459de1db"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/53db38a5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5d491b22c8ad135f2df29c2d4b545612dcfabce69d170737a0467500c41601cf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/53f1528b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d98257fc4a86cdb38527a0fb539f6b4f7168f562a5ed371e8af9350e1b70fce7"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/53f87984",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "892e170320bc5f4bd0ecfa977376b646e21cdd8ba0e67fa11b73a146ac2bdc92"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5432ab18",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "02c099350609f8bf33ed877fc620a1118c88e769c76e33a6ae48425dde457da6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/560c1db2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c1de12cc2c42bd6acc768472e5d7e2d1930cd5afa213fe496395e5adca5fc4bd"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/58061c26",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "4b2042f43b92a92db3cf112773df1854192806b619d55c0445f1d1b80d3fe176"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5953eef2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8b1435b56a142c01343b12359de4c1332f6ef9159e77caf3d6bf7d1f1161b7cc"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/59cf6828",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a9e16455e1ef46c5c83a2348d6ef89c3180fc4a002d148aa60282d5abd709732"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5a1b79b2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d460fe78ea204a4bdf9e58b3e68ad1b16e5da9103c6d199e281bdffe8ed4db38"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5ae1140d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "23de55b6b92bc300e0a09d916723ddf0ed11b5328398e2bea49c7bf07f8d99f6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5af0772a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "78b0b54700dd5152f6f04c5b541bb41460dafdc6808e09a77881a296bd3e22cb"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5b256de7",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f65ef2e8d76b314f6726bab9c689695c8fb01d9d4cb24c7c64a4aab34021c478"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5db4dd3d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "791e9762e38a7ac73219880cbfd57a679af516ed825f86a56f7aefb4946a29a6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5f9d208f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "041e6c825907f458423feb43850151eaf2c1c5ce791f4b8850601ae9d7fa32d1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/5ff4efca",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "478db6162b931d41f8767dcfd15ad507b594c7e03a9080188b211cd75f7e9c0b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6003dc58",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9161b72f04bb074d95430eff3fdb7e5d3ced4afb21f4823dbf7480c7c22591d0"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/601c0768",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "4423703970b302deb42631fcf42a54f3e354cf4a3f29a2f1319d753a79e10ac2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/60e71b2c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dab5559694ed9ae4a33bdb79b69b66adf053d7f1bccb7d154c0bc72833e92f7b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/60fc4e25",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ea52fd14eecc953560175a387e77c577679d2e0a93bf825c2236909b7b380d23"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/616de707",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0afbab4b3ba90fda4b0796cdb612611c18d312d25b5084e7f07c887bbd3ccd69"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6190138f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "068d13c0b85b6e61fdb3a0217d824395b9e8ad8a1fc0157d7c9473f406f48434"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/627748c7",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b9f0ddf94a54eca9fe556686e113915aac1d68280d622a0e1796df20fcb5a120"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/633426f1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "43d1985b9242b0c5abb3530280afb27a67fee6bbcd265de127aea553fb5c2537"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/634e27a8",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b484a69abb3a8a0d8c5a6f60a3c9f10cd67e2543663a294417f6c4e29d269817"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6402140c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cd81b21ab680b748f93456db3081ec0e25ffdfb9f9d2353e4ff9ba1b4907dbe9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/64d0db03",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9c2205e77d0654bceca85031ae1a0987c8c28b837b95acdd3cc01b3eb07cf912"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/65c44394",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "023c133c0cb19f73db5fa4d3e82b978f12499435cc21660089dfe88362f55f56"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6602bb78",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a42ae75b605567ce63fcf0fe507631339733487c60b4d205c572032c958c1368"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6642e40a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "98b42537cca544cb0ad6c190f7ebbd26cfeb3c7a40abc9a67ca441d6d0171d47"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/677c78be",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "bb4c1dc6915db0a0f56516de89b2fd831a7e8ee7e905d83e79be299d163dd771"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/681d60b4",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ea86e43218afa47f7875fdad40d47beeaa5d9c8b65ba876e06c854c2ec6df934"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/695b733b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "df50f2e753d32d60a088f1e80927b7d116635e2c5fe6b7b295433a735e86d8e9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/69c04062",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cac9490c5e34cb04ee1b8fd6c207b799b9e549b87f49f160450a39fe3cb5e20c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6a62d4a8",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "fd05011f72897aa33c80bf39e711398064b7cab0e2d3941afb77b87e480ad7ac"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6a7789b1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "aad59bbe430b730911a3a419c2695d29071e19ecbf8a6795feb9f4d9855735fb"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6a8abab9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "11110a79588a48da5a2efc78774530684698a5047a07d0b088e3cb3159c58f97"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6ab7066b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6b84cfb6eedee395dc5a04bcc62951fa1e9d370877dd845a307c0bf2bd4705e5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6ab7dcfb",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9c3f9a6af7bb3eab99c97ad63494356f177ac15a632eb687d10f7377052851b1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6b91670d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "606b7757ed85d98c1597e9250b313db7239140a478ca4f59eba5497bd368a4c5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6bd64e2a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "997c706d2e5de103f04711fdf26db8bb1f7de7b374511caef6c5f7a4151e1702"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6c974dd1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "bfa574d7beeffdea4375154ffbccbdbfde05b1f7ee4bdaa583b8b4c40b796638"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6cb46e21",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "73d356c1cd5f3ebb004df5aa47308140cf0590a4b5ee7f00d8d0670e9eeb9342"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6ce8ab78",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9c0c67136310873eeca4aa286f74888b011c626d39581e4efaa55e8d3bd0138b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6d9172e9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "316e33882e49064f25028a43671e5bc69ca48b792d4f1bc0f216c0372beaa473"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6e31f3b8",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "416fc8c6a9ef435eb79e427bf535f41b0bb52cd2a83b17d442daf3fe639ffd74"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6e46bc15",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d54d4fdfe03ad83fcbf62f4fc4c3f56436d4f36e05d689e5051aef33f871c9c5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6e9f4d76",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e0859b765ce2ba3aa0b1fa60d99ac968325ca89d0327040f4b28962a51811f38"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6ec9a2bc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8c826be14e28b3044e60299e480462be544eb12633eed701359b67461051135b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6f13c883",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f55dc2845dd2df225dbd4ff047a629871822eae4b286a3ed1dfc07c453e4d762"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6f1e9774",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6dc798d4423a3d1289bf459039f0e2377f680e24f91748ad9b08e438c7b227c9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6f392ff9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b0c51e9c9af514910e933f8eb5fbb888a53455a1b6589654274a2ef49513da21"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6f7a52db",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3a687feaad7a59be44973feeef2ca4d157352af56450971b5408528ec9522589"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6f916708",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "75fcd02feb15c5d189fa043308a92ed1f4fdac7796d8e1fc36ecbd05434862b9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6f96e01e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "72724c3fe04d1da67f83c18b57ebf3e9ff9d4f0c9c5cdf5bcef389ca9ba5ccaf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6fbb35b3",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c88050a5ad4478b5372c40d4128134823c1e25e81570d491b33e2c39ab343384"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6fd5737d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "055581c34f1f22f7bc7e70daabbd63c75d3576cf7fb8750bda66a9c3ed3567f6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/6fd78215",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3a96130687e72343226fd7f81163f15280891c18ac8a9023b5018e92ce43cb94"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/700fe5e1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2fee821a1a2fd8ab21f77c1ca5e02e23151f93893f449a55c0df2ec2d01087d7"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/705faa7b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "045120771ef165b11930e043e6d429b426fdd4c678aae3b29ce0d657297eed37"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/70635c52",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3e53201e3a27d7b5e1602d95e88fad938ea6eb5526395c46ddfbd52356085861"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/70e64283",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0e0e887d99d11316ecae182145430fe15a627611418544536aac63756ac0058f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7179a799",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c92f16ec7927a5f2f91cc6a18dc5dd4eeebcfa0537936c26b42c1ffedd18d6c2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/71b3c9ea",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2c2c72f8e884b08a4dc42e40b13725d079f97ac682136c8fbb892cba33db639b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/71ffd243",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a2f380d9773b5f7762f98f73e06fda934c1426679d7071fe9ff3588438896026"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/72139b39",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7576aab61cc232370a847c64cc0bb8f87505c2a4a83c37ac76c46598bc4717d8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/72a2ed89",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7fa3fb8d15b3329e04f4dfc09634dc1f98b844f8c44072175cafd8241baf9b34"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/75224a6c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "4813424255523e9babd2420a73b201e9418aeb6315e53e557d48e3f14503cb18"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/75d5362a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8e2f89bb92f776495a081b42eab14302787e5578cd1efb0c217a098e6d81030d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/75ee1f48",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2bdd34872caa14c40256077bd79d58484f0afd3252b398408230c2a25ae4c593"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/769eb61e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d227a60b07d09f6590ed9e41d06ad8084ca74e67e1a19f55daf006222a6cab16"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/76d9b41f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3953b8f84244580c780cf4e4f557a77dffd65f41ce6caccf339b5c3631f1f44c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/76f158ec",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1d3b6e307b601e087117dbb52afa58dc00b297bccaca82d3c5541e126d595775"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/770c50cd",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "48fdbd016df7d6758f6b0a1c14fdf9c24f061bc0a613f6b1ea2f6a26ff7fb135"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/777c1c8b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "326d937eef1d155e4fc000af257b4a0e4b4f78e94f543939efb5b8dfeaba70f5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7870e5de",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6d5695a032ac6c9db55738ceabe8efe9599af21480738f56a4a19071baad470b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/78beb7b0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "77ffa026e48889fec5b4cc5dfd96967103ccb7c97e172d0b9d4c99ec8ae23df3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7abf9eef",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b43e999532653d001ae3039b03c1224c69d3c4e40eb9b8220bd07a5b42e0bca5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7afb12ff",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "88335dc0c764d4f540b90389a3e27b5e877076553e98b85697679cc5314cfd59"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7bab3d64",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b3bab24c7598a8d171fd66b695a52718f24ccadbaf4a9c5e759c5aef65087122"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7bf0d0ca",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "101d7df8ecffb581f46f748bde525f1c281d0de5bce8f548ddbd06af5c16f602"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7ce1cf8e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "11a39caca6c14cee831047d9901dfcf83fddf60187c46ed4e85e964daec6722e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7db8758a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "98f7ce8c78cd46f3ea8f5bb6066c3ffece2a49c788bc6630229bf74f2ca22602"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7f124313",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c460756981c262d4585805a29b6e95ebce600756e44a427bc790f100ef6a1cd8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7f69b7ee",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e3e8ed828ef796aa22525b0300322368abd0608cd546ac0a29cdffa4465fc3b6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/7f739a70",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f07cfec75c3c9db3fe73ac7b3756f667b8489421e1b675783165ebe528ae7d85"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/800ef427",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "81e1cb6bbe7e517bcc55d4d2e66cd0cf0cc89253b241bbf239fc0ae9a480a109"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/802e9b02",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "41c743fbc672d6b9b73696d75777869cabb0084f1a0752861565690c7678a4ca"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/80a100ef",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a4addec403846753727faf3d91eeb07a0410ca16050d22fac91171d99c7464a4"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/80afa628",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0692e3720d24615e6418a7716fde733f893352d7ed6817af53c9267c0c376720"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/80b503f5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "efd12a5ccb7e8aa2649e8614b79dc73427489150ba4f2a94a1e532bf2c3995ca"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/81424df7",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3fd5deb4458035e76890a660ef99ece97378c1ed6a328d48ab00fc73d0205360"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/815c76e7",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dd09eb1f5362165d091c4dcd563916bbf01e885ff05bd17640f04f23761f6ba8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/816068c9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1134494545726a2adb8891307d29d5a027bee131cd8bc232388b44f87e7e8e3f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8165c95b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f403db7e52b65f63e37dbc140e6f531e6a6afaddaeb0ee96409b57d5c7d53388"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/82d64308",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1d9100e015c5fcd7990dff57de25698be049ba00415790e06996fa5e34d51609"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/83d10c24",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "beee9e5f003760702090b494749515fe1d44cfb60aa923e8be68f991e595a38d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/83ec5fbc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ea3ac4b96f63cc18a28f27e9606da3e058093bfedc9b4928602d476631ecde2a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/84cb402c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6a783c6745e9b9b3e413364167525da9b9897c4ba7d255a211f3dd1beae6a264"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/863bc156",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ffcf484d2a34ae0b2d105ff91a924ea5ba776e364560978c75fb69244c702257"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/865f3a8f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "48d6210ee76febd40005462ce1d90d31b64451cccb3097b186653dda7bb7599d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8661b48f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2ee4c589b6e23480b72e30c76f902a2b0dd803e2c000d71d7918c28d6045f2c1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/89487399",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "475788eeca90993c7f2075b69a05f0d221af74093ad8a1619b2b900cb72360b3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/895ec9c1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8e87aa03b5f94b5e50a6b2f349341eb859cc794e3ce202f2244d660cb55597bf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8a7320a5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e993d5b74e340c3d5a19e5048e11d7e18d9f6ba937c1694403526071f7923e6f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8ba4e43b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "baf7db04041f3156181f99e184b122742a77902599df517979b1f6f557d85b0a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8bbe4e83",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "78805892ba387d5d5ca8fce307413519038cf6b5b59ed465d1c2e5916bc0334c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8c7ab172",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5c69ce928ba9c3da39692c77f882be14f7c2eefc334cb328e24c306c9c8627be"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8cf7a44a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c3c9949cc994b55010971e34fd3c232ebc3c5d702bae9d9a32ff812d4e8a4f3e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8e1b892f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "56568f2dbf8e1a3eefaf9929e6eca5b564b7ad93f098389b4e0741a10e96804b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8e34472a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "18d91042d1cac2f268f90a1f688a639cba2a788f88da19aa4073a4cdbe04271f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8e59149c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "89121b79ced6a81291c2add75112a07129b6c4ac6b4cd196763d57ba21a48cb8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8f3939b0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9180c5b98e9f95b0dcaef4dabddbba3e81cd727e37853c6e5485c4942a210ec3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8fae696e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "33d31a6a49b366635f00e01183e9ee6ac8795a4e4615628f72fdea954e88d755"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/8fb723a5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7ce93a039630e8d436cc64153e347368d9aa328c94b20e67e23504f495fe9177"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9039d20d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "68570345c395ba3b106c4ff1704328127d4a928ec3c61ee20328359d3f49bc7e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9046b1a0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d621842e2a94ede80218b09e7558cd8481a6ea672a184caf6e221ca51280546d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/90b9bb43",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "14db499c0b642a870d9438a830ff47dbc25571be4bce4ccaec2aa37b98795bd3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/90c12247",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e035f252e3762f237802c8eb32166176661de81b20c235d21ec7f0a579056e44"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/91211eae",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0b76c64f2ac8f778645d7a46daa503f6e6e05e005950655cc01426b5db9a040c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/918be328",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "60d982bd66899f8bb0509f75447b044ef659f52dba31ad5dcb6d4129cdcd0303"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9224fc75",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ee080e49e272554a36dda5e831773cb721b525d263c4b4b6ba6f904253f6792c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9284de5a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "08a82e2d9cc59a670c8c7642325f7b41f5e21dd5b2d5a5de8df1a647e2976bdd"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/93562dcf",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7608bef8d5f5f86899d7d86eecd16c9e7039da9b1b7c33c7ba66b0a0dcd4789a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/94bc450b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d078908e3dbad5f15a566e0f04236d7605485ffb9e2a087d3151624714a4e4de"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/94ec602d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a124744af795f8a1aa5646b3aa2bf3ded0075716f98d8b8185c4d749563b4d62"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/94fc4478",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e246323c5f32fb92184e93ad57eee13e4056d49c812b2365483666f74a5d7531"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9792cb6b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0b9f18a08f6700568c1d2254d57f9f9cb773a2836a0ed3f4b3666da072122ecf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/97b770b2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dbee00a3844e622f5873d2761382f6a6b3715974a34e5a205eccd12bf9d9dcdc"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/99273f28",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "050d3ba7523378dcbe6e119f176586da284be1364debde2f462f6b891df0283c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/99437e50",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2febb5603cae9ee1437e31cc1322bcbdca508047885bf505359f925d8057ab91"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/994cbbd0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "28f924291a2a85d51a6f1548e01b74ee5035d1ca5bc6ee044aac1f2e77198149"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9b25e4bc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1674e7d01e9ecdc5f448377eaa5a534c5f81d71281988bed6481f224cdf71e87"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9b39f9ff",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9b39052097d0ae760636346abfb744a6a2cc8d04a2659f08bff21028398dc903"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9bbf559a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e4bf15f7491361c8c4131ac60fb3a1347f0749466f6817dfb4b557d13f217568"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9c632623",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "116814b23af2532abbbf1aae9401c72e646ac8f06bc8a7259343ed80350df809"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9c7c3593",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a30a127bbe0ecff8297efc93306957b4dbf14c34f22364d37a0b9e268aa0b940"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9c9bf70a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d57bd0bd59718513ff4346e50d448cecceb1303910bcfe57974a72a311aaf679"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9d145ced",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "93f455cb69b6165d0e3b942193daf8d4629c7082b6ca820416242d8644b3105e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9e012d5b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0839dbffb36c14590a9139e09f005f2b23848bc7aa3503ed2f5f29e57a212aea"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9e559c54",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e19029da4b1fd5e5adf418d1114517722f0cecadd6b9cbf04808eaf5cc6d54cf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/9e6ee5d1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e6b760324ad3784de79a529342deaf2c82d9f75eb388dda1f4dccef9c3d185f1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a1cd46de",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "43d3f109092fafb06569e3eb2e722412d92ffd77503a3d6be830d191bc9c454b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a1efbfd0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5795c4358921729f692c48264883dcc4e3c7b0aa992f00b91d8171ecdf678c07"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a20c6dcd",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "55f79ece60051406ef9423d1e76280592ddd901b1ee39876d0adc1ff3303bc32"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a5770587",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b1ba650776e08dd9dec073a01f9799c2dac515dcd10142cf3eafb1e7aff79abf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a665a02c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6400c5faa974c84c484c7c4b700ba17d286b0c06a828f4e45c71d2dc14d47353"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a728fa77",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1baa3b8e84fe42ae5138712b66bafebbf5057dab0a5baa9e9245858a4efda903"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a730f001",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f626378e5a8d42cb17c602b28827fb622d59f1c16fadca165cf984738b666486"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a788c7cf",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "218ad82278e6a372a8d35eb7b579909c0d52956a9672ff9e0e618e94c904960f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a819a6a4",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "259e6c7eef01c2c3993379a5eabe217e21ae26c7b382eca2068c751010bd41eb"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a825ed62",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "fa41c87ca46a2f3a4d99586c8ae5956a847ff49a3f6dff013c5b2c1c29b43163"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a85da67a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "54c387815b4b2869b4983f573ac493fd5d86cb1195b5188d1fc706fdcecbcfb3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/a9835e3a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ab6744fde8abffaad4cb1dc988ce262978a26ae51e894a08a55dd3d60213e3b0"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/aa4176c9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "88679f8f7ba483d42d19cc540e8b5d01decfdad459e0be5347b34a91ac8d6efa"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/aa791870",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "13dfcd575f583b5d99c53e924b2051d1f9f12708c32b1d0e5e486308e3b10216"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ab318c71",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7bd38fe71aa665d0c9ff4742f65dda2765e610aba38ee730819cab1f7e7f83f1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/abaa80cd",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "beef0394a2e93d884e71f2d6217e6045d0779e869bd026ec64516ef2589b732f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/acdf0727",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "08581e40d73e9960510b6386208b4f1388ec4d6a525d31152467bb088ca208dc"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ad192b1f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dfe4d6fd3a514cfd3f53b5152e2681941e5e6be186b2cb6bd57ccf3514506551"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ad4af3d3",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9b438268b18669e00ea70798bfb389fbc6942f332a6241247beae3d9676c0449"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ae53bbde",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8db9a4eb0946726ce7ab59ee600d4e6cd9e663ccd27e01cedf49d66b787b4501"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/af3063d6",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "febbfb3ce1699382c4d3aee05ddf55c04fe5b4e8aa98570c67d88b637a551af6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/af8a287c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9663b658cb1186e90d2bc8b56b5b0c3d655f31c6dd3ea08c86bad53826a0b2c9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/afe26032",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0d595e8ba17e591e07e825189da177ab270b1e99939aba6f2060ebb927d4348e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b0ae13a2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c8921b43c90bef37a173e0be5d3d1c41e0cc1affd47c08383fcb7b78e14b374d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b1110ad8",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "96fd4763a75e62257fa66ff5c483e6c95bb44dbcdd791d858b74b5f451b72ef4"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b1797da3",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b6e7ea7a9d0737daa37b1f7c4402c344d23d5c96e7c733faa772d3d8fa23323e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b22653e4",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "91b3655951eca6bdd88c1f277dc771d099ab8efe93aa780f944c99a470c894e6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b4004645",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f16ce8146489aa412af1237517433ff6564130480729ca797a96646e5ab451d4"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b4457c3e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "778a193f39aecc5de88b81c5ba01c33261b0f660c320699a3ba7637320cfe6fa"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b4f957fa",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b118dde620d30f75c332f9823c1ceffcd11b00516989dbc22ef54fe9c8feada2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b6393609",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "05c6c0ff0d45d0d7d9c041bf4253c83fbe4709c6f6501b5886000e02cf2a7239"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b693a1c8",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8ffd3ab3ace640c2419d923d0a40928d47ed584562b770ec92dd14189777dffa"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b6b3630c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1ab14497b7b2cd970644ba16bceae2057bfeda38ab5cc783acfef8cd9183d008"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b706620f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b9f353102cf2a621ab4a2fc5cc1d6e495ef9bcc9f3c96be454512458f5d46ebe"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b71c40e1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5f6b33835b0eec87283466f18e3ae95f13dbd318c89aa8d68f2ebaac0444452b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b743b517",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "aa1db3bdbd84cea96e5fae5edb9d195276aedf1d9b35abe1c218e8aa1eda9072"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b75073da",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "de4c1487f1c953b99c5e9ed4fde8f12520169fc286be265ddc0a08493fb555a7"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b8da3494",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a62ec32e50c3eb528b6d7dd80ad43f9f8221f052b9bce34848ff43bb5ee133a9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b8f6db81",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "84430acef0d953287264bd05180dc5d502ce65ae8950667a9e09d193574e4737"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b9245f46",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8ab659d43b34020a447173bea0547c26cc2a711014e5f871e756ae6b2d7f1656"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/b935fa50",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "37099db6dbc528307662f55ae7683f4851019c90f31ce81aec9c8a4c9bf649d8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/bb1a0d54",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e6eb7f10336c35648cfb1104f92ec7c72fc979f7b33f1038efe0e01609dce360"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/bb7a9acc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "fc940a1f657824ff55cd3da66126476ebbc5e120e8ce5ff2d7cf2a68229e3d1c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/bc4ffbc5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6a6a7a1ec3f8419f5c3e05c19bfabf21309f2200f93d57a354c62ecc3eff3b20"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/bc6fc1b0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "40b79de575260b95bff107bcaa03ea33b78b7797e1eb27de0e62a3d3a904db0e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/bcfe6768",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7d3ea8643b7f7339828877f6aabaa0ba6f3c0a84df7f91e612040d2122653dda"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/bde9a9e9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "079289fd2f32c16422dd411aa88294e7b1704f2548ddb4f8dfb789c1c1dbcb32"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/be13ab45",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "bb436463044717550897e0039a12b1780146afcacd9b27b6a7df69941a53b689"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/be2ae58a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2332952c41d86cb26cc101865d9ffcc92bd249fe3aef879a5385294d1664fce1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/be3b2ef9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3935bf763b6838eb2986fa9f07d4fec867b79e380fc8e54c866db56c90c1e294"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/beef1016",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b5b790327e9e19c901df63b35af2099d14e06e3c183ec141f28e5619259d71fa"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/bf0b404a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d70279600147f5d943fbc254805938d189cb35bf5fb325a6d5e3d0988e036a90"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/bf1d277f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "abd06449b0d62d473976c798f2483600fc6d7c8c2c6bd748bd404ad26cced307"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/bf31d10c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "4fb31adb6ffb8471d2efa3f8b820ff8be7225be5bed6ad1c53fdb40c474842d0"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c083a7ff",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "627caab54d36ed087888fa77d7b47967d28fbc86c56aba5cc10f318235aded98"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c193b791",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "033336ec5e4e511381dad2357c861d1a6cad2be239c488cddf17fd7f79c24ad8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c1a8b730",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "756b213ecc54aaa0331da449b658c632f791d068c07f156c02af3237e96fdf48"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c1b34ccb",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e8b754e458cd70d52498ea653b51ee9202015ccf2f1735535806a73b0b681be1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c1c2594d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "05208756af59de736ecca9338533a2c020d249fa172a6d52ca43a8c14c767e9d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c1e90718",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "267452283b2210bc1b1983713e89a35b9f9b17fbecdefedf6f33ed56d137dedd"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c27c5e64",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7f8294f0081ff4529793f144bf3da3b8739e5e8adcbb828b0a2c9c833fbdf63f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c2e21da1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9a743befea3127d73c642656ddf6c3f57586ab2d365fcfc3517387cf996c8310"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c2ec6881",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5c901c3ee44a6b47a9a90459d4b63eea1fedfd3c1e8e5d48af2d79ac35589b8a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c329674c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "bfa29a4972654d3d87ea667c2fc76c00ba213382e169871b3a6e39799fa4a49a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c3a5c40b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "707c46fc8dcbfaf3a9ac4fce4406be9a7e6b8896eee24e524d5e88f652d5b3a1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c4942d27",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ac6243f23b3a8b2f15d9ef825fe9a7b9e846d98c96c84d0cf4a8414c04123e4e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c598c4b9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ecc966bcb8036d8780e8be2fadaef1b9470c08eb0a219e2e0d447ac9fdb73911"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c63e3b70",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a4588476de8d492cb4fdefc223572c98766534d77abff2344bc3df636d3f7bb3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c68b5159",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "900e58d6d9541d33149590d403dc5f9ad3b3c8f1c2940381b14d6d814d78a284"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c78c6348",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c28a4983889a4b368199e89ed7dbc937fd43d94a1edb992b3f345b5718c1cc08"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c81df88b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "24aefb4594344ce1adcf01d18b6ec13ac5220928f633ce684e64244f4e06c8a5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c84f3864",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "99080e6375e26f2f5f7c94586a96bfa38fbd710e4d7e43ed951b4d14e00c29a0"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c970f969",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5b219d76fcc34e8b2f1febac86ad67d75e7114c76b030306ccece7a805e5e950"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c985d4ef",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ca56118bb35fbc1d49d39dea54a237c177eb0a90cd8451268350746e54d92a88"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c990e34f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "30ba895576134285da63704c34d3a2edfd8b568d4be7515b154ca7ddd3d67acf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/c9dc0cbc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0840ad6f35f943c486d328a0d23a10c6ad42eca865ed47398293faca7de3af5a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cb40ede5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "676cd6cb139238f6a20617a1c59ad449fa1867a2c8d581fa54a15a967baa13aa"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cb530fa0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c3214d8e9553b0a10a87559d00f6c4a405b3e1e746760d628082d38c0fc96d99"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cb59338c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "eb00dede030b377e445615738c65ca20af9f169113794f0fb8638d663f91c93c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cb734a54",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "809c33a2a2740275041d1a90656afbf72df9d31d1f9079173e561ff71f959bcf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cd1d7e05",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "97596e7c05c9b1a6247530d63330de1ee1ed26f045f2d79de2ed852f10afa132"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cd48d873",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e7cf1c0fb91a1a96b279ff80d7bd79b7c0ff00457d0b68ac4ef10341412979e3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cd79b200",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "688cb2388a5500a7b746cebbb9b6bf305feedbbd68440e2c793232d745c22a40"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cd9bd27f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3d3b3d8f9904aa495cea9a385bf8bfdef61cf01722cc8cf16f90c1717e520aa5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cde39ef2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "4b364a97bd39d8b95065dcad98c06affade8a104d9ef1a5a6e1f964cd733a43f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cde8ae71",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2c81f49f2e2ddb5fb9517edb57182ee65fe6d5d56932aebfd76b689eae54b841"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cdf6d5d6",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e0236d973c79f57470d4f67f072ec95bc6d57c69beeb5e999834b3cb7996de62"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ce4783af",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "435fe6847d87a27d6c663fc25d165f8da970d41961c615e0f390978333334543"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ce873f87",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "03dff289cbe4b247b7d21722058882b2b9ada89183a4caa1c90b2ed716690889"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cf0deaa6",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9e35b7a4769e2df79d18d303b654e274e80b14273891bf1dd88b6ff567d21548"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cf4141d8",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "72089a1828bc7acf6329dc5ae671da85f06b5b0871b5f0e5c0e07b7129def952"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/cfe61f68",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "45af90cb23ca3d15c0d93614feecb712f04cf6f88b65285e8789e986012ea5b6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d0936c25",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "78b0bbfc0812f4d13807c195e328a22f2ac4a021a0609e559898b1cbbce41d29"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d0c06fde",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7589f3cb44baf06bfdf3c1f1fea0c9ae2b01eb0e90f8433d26f9c435870c62c7"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d1bf7c1d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8967d80d9f3b02f4df11e688fa4ac9b9960807e8995029469bd1c0c92c46f642"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d2e5767e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ccaba7c39e9973123ab5e1b61f92828235945e4db30afe5f9655fefbd463e0f5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d466ffdc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b2bf2b963d9fc95f817d314fee3d61b025127b8b766939874e8cdc8860a1ef8b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d492a49a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "18104b32710983e3cb679e512a6e108c7750ebd216fc32c1e8aefb037935b864"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d6c8f758",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a7563eeaf4e7a90329f22239d39b813d05c3274d49194e52359c4351b1456d74"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d76dbdee",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e4d515a52d48bd73329282c7d5938f01c70bc26c952cd189ae4161f802d163dd"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d7ad8091",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0ced75a8b156beed41cb728317026c7ca8010049f371ad6a2160c0499f521159"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d7bb023f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "844da9083279c60af092f123682e1fdf95b07326e17ddf7e22c70c4c6efedc42"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d7c09693",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "49b30ebbd5b61c6c7f32b700ae17556cd679facc633c40e6ae7b34cd8cf3de45"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d8056a6c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "03c256e84257490544e7eee0b5ab41ce05fd7f4519548142c1a8dd9975ae79b1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d8798847",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d562f52029b7516bbe6638d4e1560904a7e7347b30a4601a385b97ac905a3ff1"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/d8e01db5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1e075aba2ee20539a1e71048de2425bc24b70f76a161e94501ac08466ac1eace"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/da40ffc3",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "513813ca6a92330e543c568cc81aeceed7e2b6fdaf96bfaf2482f8953e66c96c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/dac3f88f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cf4304d503d4fedfb488ac5aa10ccedb8323e9c0377cd2e170e0ffdba362ade8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/dacab7cc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "62690dd5d75bba1ab59bd7670394c4fdaca74d2d8680e755220caf8b3497d8c0"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/daf3165e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e84b4f0fc9218193426a0f72e00f9eae7d9493155ddb871c3e138c55fcf40447"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/dc0e001d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0880f2efe4ce3471eab1560e6a94c8f1897bc766af317512dd3ca8de081d4ce5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/dd7ab5eb",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "34f961b4110e30fa01e9dd741221255544147bc1b8d498d58fb717f0bb5bea0d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ddef8441",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b011b28ca5a55715be9d3a9fd713d0fe9e19d6091aebc82cb05341da70a4f002"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/deb26f68",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "0402b44fe9c16baad0532c1b4492dc66d774bfb0e1df46ef52c4e3b08079dc25"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/dfcf2def",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6c3f9c55c291c1bbd5a9a7e1b3e3c16f331a0bad2c3ac98c149aab52cd9e4ef4"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/dfec550a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ee28030754a9e29a10843126851537bdaac815447f27a72c2db46bf6e1153f65"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e1d97c1c",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3b9694edd35e7b33e184761de8dbfde3a2bd328a1a89bad05672edad08cab4eb"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e21d6cba",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "88a7d8f9c9f1a93238de5fe77147a41bc854441eb67889b8b6cca7b36c397801"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e24bc866",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "cb5deed714f644112f1f87c2aa84f83bf66b33b12d4eb22aabd01296d2fc9c0c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e2584931",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "987989abf73613c0130e847743d8f6ea9303cbbccf9017bef84a6dce07588b6b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e2959e6b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "007be69260b557957c7b5e1f67a3a5140f11c29b6ca3f22ba0db3e141aeeaea4"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e38e07c9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b80fe7d216454de98519e249fb8c79ee09d38e143797af79a1231ae2a39d3db2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e3f4de9a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "de914fba6a3bde99c27d3299d0f94658112ff87422968b851b666d358ffcfeea"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e575fdd1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "50aad07ecb63d658d1dd430b1189c656785835fb606965ae21376f68c4fc3be6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e637ed72",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "be8b46050dd4d7d4764ed5143a7608d7c997546ded4bf595be641fd3adc83734"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e639f234",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "4201203c70d9fb09eed473e67fc8b970e7bf3ac58f7f0c10c5da221cc4c772bf"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e7493d75",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a993464d212067151a49f9e97aa2ea55397b889e9456e54f8657bf079d9aad8f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e79113b3",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "36bcf046240ff83e96f57f7a45b56d3ad8f87a3fcb4a2f35b18a463114294d43"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e811c7fc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c11dd311699624f5b85b5639b04ab96a6c1ffafc64ead776ff24036f984bbad2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e854eb41",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "183de58e6a9d72f39ffe27c345330f2fc455ea15df568cc08878347a2bd94440"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e895f389",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "1184a48962c42b1eaa6914d3733b362803e1d5bba7910812e5b264846e5dfd74"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e8a16c74",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "668ace2e8c616e1b01f08b15620d295acef236908c26af8e0ed3c8250588e0ea"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e8e0b1f0",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "43226f09958fe2e0e5a96be6f97e535ff171873b206e3077c9314f0f20aa6b5f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e8f6adea",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9c62f4543d83c01b39eee9d48df0395d314fbe03e967d2e8bea4a498edd48ad8"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/e97d6593",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e2011eb279cbc816b6ce39625c01baf250a0106cb8ce15001d2f1012ae1fc2de"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ea49d209",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "a143b3c73cc9c8accef4d81544c9ac2e9395edb18d2963cecbc608685d028fa6"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ebfe616a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9fae397444c353c51d84185933ff9a79f5489bfa6a89c566b52bdf05f2da872a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ec10d180",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "68fc098cd501a75314de05d72555852d5a9994a9e775299a60346b485cf8d929"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ec3157b6",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "200eda4d0405fe5e9a518e6b123f1bce7eb5b0be5175a3a436b229f913d5b2be"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ec5647c9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b962f0f163c37304c3c28b5b3235590f283a4b57a43504e624846e6cc8f38a60"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ec8e4cb9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e3a6845bdf6baca9f9436b3cab3a9b49f7bf4791dfbddbb370689c39d622934b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/edd247f5",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "ebd9733c0e1b491bf1b215c77e6142571b25b5a84486e73ee7f84083a99a611a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ef7073a2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f5b2cc10dc97da438d371f6033b896c49e78f85af595c417182ff1fced982399"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f01bb102",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "930d99a06494691e24e2019da16fca73a64ab57d579b5a2511006de049dbed4e"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f03e8336",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d1538a7b63be2dcf1a8241654504bb22679d5245849b258e21b53954661ab2a5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f0531392",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b63e0121a55aa3ccb03758d080dd34efa0d0b2f347d032f7cdfecd2952c130e9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f05cb91a",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3f1f61b1281bee96196c478303179ddef97cbb8781d7abbdbb9b7558495199f9"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f0fb06e9",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "16986cc0e6b28f04727870409a63294f5ffa16545a6811c3abf05bb9692bc738"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f1f53202",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6e7396efdf2cc6d9e71c787d7ec2ae2a68f5bd8048834eff507da19c472ae1da"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f2e8f4fc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "058a29e39c92cd1368aa8afed21b2ca2fdbde5951fa64415fc63cd5a0887c23c"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f34498de",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "4261183579a194caa27aaea72290f7c07d6a6f17d803768d9226aecf428ba93a"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f3619daf",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "6a30bba560d58dbb6320a2406677542505e73ed63ca3a48a446010aeea8ffe1d"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f4176268",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2f6f667cf00b0b2621dfe5be0178988150a650d47ed650eed920bde7ec0cafe4"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f4d364ed",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "3600804f6de7fbf41852bc2fb128d9d60ad4199d0a51a8ffa47accd329cf04e2"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f6039f05",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "5789d10270b8b4210a09b58ee6f9641fea457093bb0c21badc0a9ec462fac450"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f70f43ac",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c2c1afd1c5d8a261d00e059d9715b542d674c9ca3e215885f194ff367d9cfdde"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f7d82df2",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "eba60d1cd9c462ffea3ac87bad5031263f47e62ad9eb93c1cc507ed7098d8fa5"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f7e32cfe",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "04f820366200a81c1355aa72269838e0953e6b9812091d034b59cbcd1adf1e74"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f91b5fca",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8d40790f23239e006cd589d53bb402abc6e2ba7a39f86c7fb6b0ec3feb1d5359"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f949d194",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "8862c3dadb5cc18e51a3469727815d68058854b834e8a6b6e00c6f1ff0e878e7"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/f9dc2839",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "64887a74618284b439ab2bf3bb35eb2ecdab3acd4b785e0692a10d5a93290121"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/faa46c03",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "b0f33b48f1f2149fffe3da702fbd867aeff72ab355ec4a59ccac3becd5a9e402"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fb0c5635",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "9f7c4c16122c0852d5eb4253c5cbcbaff35fe73ed7153011f9ff67b231e4af20"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fb203569",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "54dba1ecc5e610169e6fd8350911f75960a2600163635e28fc44544874b907ba"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fb42547b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "dfdd5060b2d64af874cd0fe424ab5ce35615255201a3bf1225820acd068414e0"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fc1d8b84",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c0a0094e9bb362fcebcc131f13602c91e47b8f5418a608f3a40c15c304b1dcfc"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fc280f97",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "92801e2f2025a5087a34faf145a2ff76eefde96acc55833b38a86f02eb5e2fdc"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fcd59ba7",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "078cecef7533a055253ef41be9a8bb666785f82041401ea0830e47b784198da3"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fcff7f8b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e5178da2a3d333021cf5e755b101a828a0f5367195254695ef69645f9168436b"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fd59a05b",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "d5524507bf4fb0e694327809102e448f64ac8eda2b20246eb42872063bfbd961"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fe71598f",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "c1dc57d50990bc81a79f25a338455bf908761d8edad2d16814385738d91db973"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/fea4ced1",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "2612fb15cbdcbc61da6c403b86866d6269450103a2794c7c32c29a927694836f"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ff67964d",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "7f442435152996dafd74eb7a4ad32a4f7d79942f2979a8d8bd2c02525ef0befd"
+    },
+    {
+      "path": ".tmp/imap-5b/tmp/node-compile-cache/v24.13.1-x64-cf738c9d-1001/ffb4298e",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f2dcdc80bdd85e48cf710b4788a1c17b573bc51eaf5135b4fe23e43f5d7e45d3"
+    },
+    {
+      "path": ".tmp/imap-5b/valid-alias-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 50,
+      "deleted": 0,
+      "candidateSha256": "0a4dad08ce45ececc4fc3eb9d283e8030828b491e18b53c8be97955de7584aa9"
+    },
+    {
+      "path": ".tmp/imap-5b/valid-alias-before.result.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 14,
+      "deleted": 0,
+      "candidateSha256": "d7d027b95ec4e720a1f86444ca3c52a0c1b824d03b15d28aeb80505713854eea"
+    },
+    {
+      "path": "docs/specs/ci/2026-11-13-5b-integration-proof.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 88,
+      "deleted": 0,
+      "candidateSha256": "d7be46f983ae466e19d6fa1022e412a130e117f25eaa90f6040ab02d57dae175"
+    },
+    {
+      "path": "docs/specs/ci/2026-11-13-5b-ready.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 16,
+      "deleted": 0,
+      "candidateSha256": "f007d9fd1c43547e0a309ce8c933615713f061ad8b4ce5e1261523f9b896865d"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b-integration.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 577,
+      "deleted": 0,
+      "candidateSha256": "4c82281092b61a258d26f549502d20534b2e2f5b3f38cec2fcf74d8391c73a9f"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/branch-expectations.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 14,
+      "deleted": 0,
+      "candidateSha256": "62ba8e30d6751465e56ccf9b05c904479f09955700de18e87f2aecaf31a1de2f"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/check-frozen.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 11,
+      "deleted": 0,
+      "candidateSha256": "eb90c45756143721c640cb05396b216b02648c0d7060233c71be7a775abef779"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/cli-regression-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 25,
+      "deleted": 0,
+      "candidateSha256": "30c1123ee25b20f2ca1acb0b89b9313af6cb6828ab97f947f7adc3b4a9ffcbeb"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/current-reuse.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 53,
+      "deleted": 0,
+      "candidateSha256": "110709dd4aef21c3dd462ccda72133ce6314c976cd497f16a7a7ed4d5edbd51d"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/delivery-manifest.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 37,
+      "deleted": 0,
+      "candidateSha256": "9a8c034eca35a98911671e50ed969278a032eed33d3ed19762586e421891c12c"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/e2e-contracts.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 39,
+      "deleted": 0,
+      "candidateSha256": "78febbd2557107e2cb3834807eb0a8f44798083b5c561a1abbc7240bacf420be"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/entry-regression-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 28,
+      "deleted": 0,
+      "candidateSha256": "28f4f9994b74b57c47f811402ef448f95681d53ee7d13d466a935c0ef3b20303"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/fingerprint-cli.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "1dd9f304eab2664aac57d459d7d72687106f849a84aa28e7a8cc52e051ef0298"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/guards-initial-test-fixture-mutation.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 167,
+      "deleted": 0,
+      "candidateSha256": "a884bb3150a67bd7530deaf7889f69745fb4722b8e238a970efe695610083c33"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/guards.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 146,
+      "deleted": 0,
+      "candidateSha256": "d9f2c3b330494e0286ca58e2c3ce34c4079c5b7900de22fc0b3dc5087a8366fe"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/npm-test-initial-interrupted.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 101,
+      "deleted": 0,
+      "candidateSha256": "0e2f8e85e4faa8e1a92a50278862f69b05fad60e474028f6f12df4f4f1b26524"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/npm-test.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 101,
+      "deleted": 0,
+      "candidateSha256": "948ac188b57010a702a2f80e72eefa7a439c3470adb5a8f89b2ec72e343a6dde"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/regressions-after.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 12,
+      "deleted": 0,
+      "candidateSha256": "92686ddc2f0639718a09134c98f851f70bc9f32ae977d8d6b3a7043ae8283a45"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/regressions-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 98,
+      "deleted": 0,
+      "candidateSha256": "bf7bf05f97e9d39cf37a0dadb973ab047d298d87f98183063250a486448606be"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/reuse-cli.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "018b6a47e80486f19a4b0fbbe1602e6012515cc88ed95568a5ab4455fc494f34"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/scan-review.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 613,
+      "deleted": 0,
+      "candidateSha256": "d6d20fe5bc3d8b3577d8fe5576a84b95f7a6ddc924b9df84fbd16a5769851013"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/staging-current-full.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 5,
+      "deleted": 0,
+      "candidateSha256": "eee5d6dc0e9df5e08b3c85b2a053ab6c92c726088b4b1ec4f9bac4a86088ba31"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/staging-runtime.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 5,
+      "deleted": 0,
+      "candidateSha256": "58464de45ac776c2f8970ad65ba429e4830542b70df46085d7870066cf2e82c7"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/test-imap-initial-option-rejected.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "678c3a0d0f2ceac23576660bb4ff61c8b4cb325a1fb2e11924746239ec11c13f"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/test-imap-initial-repo-root-rejected.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 10378,
+      "deleted": 0,
+      "candidateSha256": "a6f61f666b0712553b2245790c23b2607eb80348f79866551ff90279519aa5a1"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/test-imap.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1372,
+      "deleted": 0,
+      "candidateSha256": "bdf9b20fab458b9cbc3c0d7e49b8e55e6d6041bf8c15b5dd6e939472873fd7d7"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/valid-alias-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 50,
+      "deleted": 0,
+      "candidateSha256": "0a4dad08ce45ececc4fc3eb9d283e8030828b491e18b53c8be97955de7584aa9"
+    },
+    {
+      "path": "scripts/imap/e2e/README.md",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 9,
+      "deleted": 0,
+      "candidateSha256": "dee0eb1ed84bc887b53f4c473bba804446fac0f7625f8bf66ebc345b382ddb6d"
+    },
+    {
+      "path": "scripts/imap/e2e/current-setup.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 24,
+      "deleted": 8,
+      "candidateSha256": "319549ad8811df289743edda9b72ec9d0ce9b1508d7d8d7b2acd5d4224d59e38"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 1,
+      "candidateSha256": "a1a71cf7c02a67e1614ffedd0f6410b988978c0bd06dd0ca9d0696044ca6f9c3"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 9,
+      "deleted": 4,
+      "candidateSha256": "0824eaa806b7cb7e6e8e420dbd7195526879031544e0e03aa8f400a5bcb3fab4"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 41,
+      "deleted": 3,
+      "candidateSha256": "8ead981128d67e368e761304df9dc86029e7d7e9614bc5d68d3ed1d01bdf88cb"
+    },
+    {
+      "path": "scripts/imap/e2e/reuse.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 49,
+      "deleted": 1,
+      "candidateSha256": "7a7b43c2d293f738fb675ab588600fd2c6b34c9f74965f7c33c642c682db36db"
+    },
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 1,
+      "candidateSha256": "d2bc1bc90aafa2938eb61f78db460c7a11e357534a8f96a3747f4844a61597d9"
+    }
+  ],
+  "changedFiles": 528,
+  "added": 65662,
+  "deleted": 18,
+  "binaryFiles": 447,
+  "submissionFiles": [
+    {
+      "path": "docs/specs/ci/2026-11-13-5b-integration-proof.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 88,
+      "deleted": 0,
+      "candidateSha256": "d7be46f983ae466e19d6fa1022e412a130e117f25eaa90f6040ab02d57dae175"
+    },
+    {
+      "path": "docs/specs/ci/2026-11-13-5b-ready.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 16,
+      "deleted": 0,
+      "candidateSha256": "f007d9fd1c43547e0a309ce8c933615713f061ad8b4ce5e1261523f9b896865d"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b-integration.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 577,
+      "deleted": 0,
+      "candidateSha256": "4c82281092b61a258d26f549502d20534b2e2f5b3f38cec2fcf74d8391c73a9f"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/branch-expectations.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 14,
+      "deleted": 0,
+      "candidateSha256": "62ba8e30d6751465e56ccf9b05c904479f09955700de18e87f2aecaf31a1de2f"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/check-frozen.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 11,
+      "deleted": 0,
+      "candidateSha256": "eb90c45756143721c640cb05396b216b02648c0d7060233c71be7a775abef779"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/cli-regression-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 25,
+      "deleted": 0,
+      "candidateSha256": "30c1123ee25b20f2ca1acb0b89b9313af6cb6828ab97f947f7adc3b4a9ffcbeb"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/current-reuse.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 53,
+      "deleted": 0,
+      "candidateSha256": "110709dd4aef21c3dd462ccda72133ce6314c976cd497f16a7a7ed4d5edbd51d"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/delivery-manifest.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 37,
+      "deleted": 0,
+      "candidateSha256": "9a8c034eca35a98911671e50ed969278a032eed33d3ed19762586e421891c12c"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/e2e-contracts.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 39,
+      "deleted": 0,
+      "candidateSha256": "78febbd2557107e2cb3834807eb0a8f44798083b5c561a1abbc7240bacf420be"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/entry-regression-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 28,
+      "deleted": 0,
+      "candidateSha256": "28f4f9994b74b57c47f811402ef448f95681d53ee7d13d466a935c0ef3b20303"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/fingerprint-cli.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "1dd9f304eab2664aac57d459d7d72687106f849a84aa28e7a8cc52e051ef0298"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/guards-initial-test-fixture-mutation.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 167,
+      "deleted": 0,
+      "candidateSha256": "a884bb3150a67bd7530deaf7889f69745fb4722b8e238a970efe695610083c33"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/guards.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 146,
+      "deleted": 0,
+      "candidateSha256": "d9f2c3b330494e0286ca58e2c3ce34c4079c5b7900de22fc0b3dc5087a8366fe"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/npm-test-initial-interrupted.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 101,
+      "deleted": 0,
+      "candidateSha256": "0e2f8e85e4faa8e1a92a50278862f69b05fad60e474028f6f12df4f4f1b26524"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/npm-test.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 101,
+      "deleted": 0,
+      "candidateSha256": "948ac188b57010a702a2f80e72eefa7a439c3470adb5a8f89b2ec72e343a6dde"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/regressions-after.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 12,
+      "deleted": 0,
+      "candidateSha256": "92686ddc2f0639718a09134c98f851f70bc9f32ae977d8d6b3a7043ae8283a45"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/regressions-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 98,
+      "deleted": 0,
+      "candidateSha256": "bf7bf05f97e9d39cf37a0dadb973ab047d298d87f98183063250a486448606be"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/reuse-cli.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "018b6a47e80486f19a4b0fbbe1602e6012515cc88ed95568a5ab4455fc494f34"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/scan-review.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 613,
+      "deleted": 0,
+      "candidateSha256": "d6d20fe5bc3d8b3577d8fe5576a84b95f7a6ddc924b9df84fbd16a5769851013"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/staging-current-full.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 5,
+      "deleted": 0,
+      "candidateSha256": "eee5d6dc0e9df5e08b3c85b2a053ab6c92c726088b4b1ec4f9bac4a86088ba31"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/staging-runtime.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 5,
+      "deleted": 0,
+      "candidateSha256": "58464de45ac776c2f8970ad65ba429e4830542b70df46085d7870066cf2e82c7"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/test-imap-initial-option-rejected.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "678c3a0d0f2ceac23576660bb4ff61c8b4cb325a1fb2e11924746239ec11c13f"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/test-imap-initial-repo-root-rejected.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 10378,
+      "deleted": 0,
+      "candidateSha256": "a6f61f666b0712553b2245790c23b2607eb80348f79866551ff90279519aa5a1"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/test-imap.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1372,
+      "deleted": 0,
+      "candidateSha256": "bdf9b20fab458b9cbc3c0d7e49b8e55e6d6041bf8c15b5dd6e939472873fd7d7"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-13-5b/valid-alias-before.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 50,
+      "deleted": 0,
+      "candidateSha256": "0a4dad08ce45ececc4fc3eb9d283e8030828b491e18b53c8be97955de7584aa9"
+    },
+    {
+      "path": "scripts/imap/e2e/README.md",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 9,
+      "deleted": 0,
+      "candidateSha256": "dee0eb1ed84bc887b53f4c473bba804446fac0f7625f8bf66ebc345b382ddb6d"
+    },
+    {
+      "path": "scripts/imap/e2e/current-setup.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 24,
+      "deleted": 8,
+      "candidateSha256": "319549ad8811df289743edda9b72ec9d0ce9b1508d7d8d7b2acd5d4224d59e38"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 1,
+      "candidateSha256": "a1a71cf7c02a67e1614ffedd0f6410b988978c0bd06dd0ca9d0696044ca6f9c3"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 9,
+      "deleted": 4,
+      "candidateSha256": "0824eaa806b7cb7e6e8e420dbd7195526879031544e0e03aa8f400a5bcb3fab4"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 41,
+      "deleted": 3,
+      "candidateSha256": "8ead981128d67e368e761304df9dc86029e7d7e9614bc5d68d3ed1d01bdf88cb"
+    },
+    {
+      "path": "scripts/imap/e2e/reuse.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 49,
+      "deleted": 1,
+      "candidateSha256": "7a7b43c2d293f738fb675ab588600fd2c6b34c9f74965f7c33c642c682db36db"
+    },
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 1,
+      "candidateSha256": "d2bc1bc90aafa2938eb61f78db460c7a11e357534a8f96a3747f4844a61597d9"
+    }
+  ],
+  "submissionChangedFiles": 32,
+  "submissionAdded": 14073,
+  "submissionDeleted": 18,
+  "scratchFilesExcludedFromSubmissionStats": 496
+}

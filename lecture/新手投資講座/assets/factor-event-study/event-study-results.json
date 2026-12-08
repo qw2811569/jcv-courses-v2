@@ -1,0 +1,3989 @@
+{
+  "as_of": "2026-09-18(Fri)",
+  "input_status": "complete_8_case_inputs",
+  "input_sha256": "a18793561b1507a12fe8baa5e133c2edb93603635ee430a4630a56aa8080ef8b",
+  "sample_design": "先按可驗發布日與因子選案例，再交另一代理計算；便利歷史案例樣本，非全市場或因果檢驗。",
+  "selection_note": "按來源可核對之發布日期及主要因素人工便利選樣，非全市場事件母體；事後挑例無法避免選樣偏差。",
+  "formula": "raw=(end_close/base_close-1)*100; reference-adjusted chain: index0=100, index_t=index_(t-1)*close_t/(official_ex_reference_t if exday else prior_close); change=index-100",
+  "interpretation": "除權息參考價調整的價格指數，非精確含息再投資總報酬；最高／最低採每日收盤指數，非盤中高低或可實現交易績效。",
+  "baseline_note": "基準為發布日前最後交易日。這是衡量發布前後變化，不表示投資人能在知道新聞後以基準價買進。",
+  "endpoint_note": "發布日加3個日曆月，遇非交易日取之前最後交易日。未滿3月另列、不進完整樣本統計。",
+  "overlap_note": "同股、重疊窗口與因素交疊保留標記，不能當獨立交易；無對照組，不解釋為因素造成漲幅或強弱排序證明。",
+  "corporate_action_source": {
+    "url": "https://www.twse.com.tw/exchangeReport/TWT49U?response=json&startDate=20260101&endDate=20260918",
+    "path": "event-raw/TWSE-exrights-20260101-20260918.json",
+    "sha256": "685037e48eef34ecfc897f35419f271e728eb7fdd1cb55b21c3d4149fa19b975"
+  },
+  "results": [
+    {
+      "id": "E01",
+      "symbol": "2337",
+      "name": "旺宏",
+      "market": "TWSE",
+      "factor": "轉",
+      "date": "2026-04-27",
+      "date_label": "2026-04-27(Mon)",
+      "headline": "首季營業利益轉正",
+      "summary": "原本賣記憶體仍虧錢，報價與出貨改善後，本業由虧轉盈；這次看的是營運轉折。",
+      "url": "https://www.macronix.com/Lists/QuarterlyResults/Attachments/651/2026q1_release_ch.pdf",
+      "source_kind": "公司原始新聞稿",
+      "known_limit": "財報發布型轉機，轉與財重疊，指定主要因子為轉；不能說市場當天才首次知道。",
+      "key_numbers": {
+        "EPS": 0.9,
+        "operating_margin_pct": 18.5,
+        "net_income_100m_TWD": 17.79
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E01.json",
+      "complete_three_months": true,
+      "included_in_summary": true,
+      "base_date": "2026-04-24(Fri)",
+      "base_close": 132.0,
+      "target_date": "2026-07-27(Mon)",
+      "end_date": "2026-07-27(Mon)",
+      "end_close": 125.5,
+      "raw_price_change_pct": -4.92424242424242,
+      "reference_adjusted_change_pct": -4.924242424242365,
+      "highest_close_change_pct": 40.53030303030309,
+      "lowest_close_change_pct": -10.984848484848442,
+      "highest_close_date": "2026-06-22(Mon)",
+      "lowest_close_date": "2026-07-20(Mon)",
+      "corporate_actions": [],
+      "corporate_action_check": "TWSE TWT49U full study-date-range checked",
+      "price_sources": [
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=2337",
+          "path": "event-raw/TWSE-2337-202604.json",
+          "sha256": "0fa2e1723a16d1baafd7a429e3e0d25296f876296ccc640858d6113acf724ec4"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=2337",
+          "path": "event-raw/TWSE-2337-202605.json",
+          "sha256": "eba63934bfeef16d8efc2e69ba91a1ce66d1b82747a023bf93e16d8478b2c9aa"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=2337",
+          "path": "event-raw/TWSE-2337-202606.json",
+          "sha256": "51fd4265fdd47572a5f9608c53d7181ed3b2e2a870e5440e47686744ccde1930"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260701&stockNo=2337",
+          "path": "event-raw/TWSE-2337-202607.json",
+          "sha256": "cc539e293e6e8b4e30f173a540f2aae4471622fde77edbac089759bf0a10b126"
+        }
+      ],
+      "series": [
+        {
+          "date": "2026-04-27",
+          "date_label": "2026-04-27(Mon)",
+          "close": 145.0,
+          "raw_change_pct": 9.84848484848484,
+          "reference_adjusted_change_pct": 9.848484848484844
+        },
+        {
+          "date": "2026-04-28",
+          "date_label": "2026-04-28(Tue)",
+          "close": 159.5,
+          "raw_change_pct": 20.833333333333325,
+          "reference_adjusted_change_pct": 20.833333333333343
+        },
+        {
+          "date": "2026-04-29",
+          "date_label": "2026-04-29(Wed)",
+          "close": 167.0,
+          "raw_change_pct": 26.515151515151516,
+          "reference_adjusted_change_pct": 26.515151515151516
+        },
+        {
+          "date": "2026-04-30",
+          "date_label": "2026-04-30(Thu)",
+          "close": 154.0,
+          "raw_change_pct": 16.666666666666675,
+          "reference_adjusted_change_pct": 16.66666666666667
+        },
+        {
+          "date": "2026-05-04",
+          "date_label": "2026-05-04(Mon)",
+          "close": 154.5,
+          "raw_change_pct": 17.04545454545454,
+          "reference_adjusted_change_pct": 17.045454545454547
+        },
+        {
+          "date": "2026-05-05",
+          "date_label": "2026-05-05(Tue)",
+          "close": 160.5,
+          "raw_change_pct": 21.590909090909083,
+          "reference_adjusted_change_pct": 21.590909090909093
+        },
+        {
+          "date": "2026-05-06",
+          "date_label": "2026-05-06(Wed)",
+          "close": 172.0,
+          "raw_change_pct": 30.303030303030297,
+          "reference_adjusted_change_pct": 30.303030303030283
+        },
+        {
+          "date": "2026-05-07",
+          "date_label": "2026-05-07(Thu)",
+          "close": 164.5,
+          "raw_change_pct": 24.62121212121211,
+          "reference_adjusted_change_pct": 24.62121212121211
+        },
+        {
+          "date": "2026-05-08",
+          "date_label": "2026-05-08(Fri)",
+          "close": 153.0,
+          "raw_change_pct": 15.909090909090917,
+          "reference_adjusted_change_pct": 15.909090909090892
+        },
+        {
+          "date": "2026-05-11",
+          "date_label": "2026-05-11(Mon)",
+          "close": 159.5,
+          "raw_change_pct": 20.833333333333325,
+          "reference_adjusted_change_pct": 20.83333333333333
+        },
+        {
+          "date": "2026-05-12",
+          "date_label": "2026-05-12(Tue)",
+          "close": 153.0,
+          "raw_change_pct": 15.909090909090917,
+          "reference_adjusted_change_pct": 15.909090909090907
+        },
+        {
+          "date": "2026-05-13",
+          "date_label": "2026-05-13(Wed)",
+          "close": 168.0,
+          "raw_change_pct": 27.27272727272727,
+          "reference_adjusted_change_pct": 27.27272727272728
+        },
+        {
+          "date": "2026-05-14",
+          "date_label": "2026-05-14(Thu)",
+          "close": 169.0,
+          "raw_change_pct": 28.030303030303028,
+          "reference_adjusted_change_pct": 28.03030303030303
+        },
+        {
+          "date": "2026-05-15",
+          "date_label": "2026-05-15(Fri)",
+          "close": 162.5,
+          "raw_change_pct": 23.106060606060595,
+          "reference_adjusted_change_pct": 23.10606060606061
+        },
+        {
+          "date": "2026-05-18",
+          "date_label": "2026-05-18(Mon)",
+          "close": 160.0,
+          "raw_change_pct": 21.212121212121215,
+          "reference_adjusted_change_pct": 21.212121212121218
+        },
+        {
+          "date": "2026-05-19",
+          "date_label": "2026-05-19(Tue)",
+          "close": 144.0,
+          "raw_change_pct": 9.090909090909083,
+          "reference_adjusted_change_pct": 9.090909090909093
+        },
+        {
+          "date": "2026-05-20",
+          "date_label": "2026-05-20(Wed)",
+          "close": 141.0,
+          "raw_change_pct": 6.818181818181812,
+          "reference_adjusted_change_pct": 6.818181818181813
+        },
+        {
+          "date": "2026-05-21",
+          "date_label": "2026-05-21(Thu)",
+          "close": 141.0,
+          "raw_change_pct": 6.818181818181812,
+          "reference_adjusted_change_pct": 6.818181818181813
+        },
+        {
+          "date": "2026-05-22",
+          "date_label": "2026-05-22(Fri)",
+          "close": 149.5,
+          "raw_change_pct": 13.257575757575758,
+          "reference_adjusted_change_pct": 13.25757575757575
+        },
+        {
+          "date": "2026-05-25",
+          "date_label": "2026-05-25(Mon)",
+          "close": 152.5,
+          "raw_change_pct": 15.530303030303028,
+          "reference_adjusted_change_pct": 15.530303030303017
+        },
+        {
+          "date": "2026-05-26",
+          "date_label": "2026-05-26(Tue)",
+          "close": 160.5,
+          "raw_change_pct": 21.590909090909083,
+          "reference_adjusted_change_pct": 21.59090909090908
+        },
+        {
+          "date": "2026-05-27",
+          "date_label": "2026-05-27(Wed)",
+          "close": 155.5,
+          "raw_change_pct": 17.803030303030297,
+          "reference_adjusted_change_pct": 17.803030303030297
+        },
+        {
+          "date": "2026-05-28",
+          "date_label": "2026-05-28(Thu)",
+          "close": 160.0,
+          "raw_change_pct": 21.212121212121215,
+          "reference_adjusted_change_pct": 21.212121212121204
+        },
+        {
+          "date": "2026-05-29",
+          "date_label": "2026-05-29(Fri)",
+          "close": 166.5,
+          "raw_change_pct": 26.136363636363647,
+          "reference_adjusted_change_pct": 26.136363636363612
+        },
+        {
+          "date": "2026-06-01",
+          "date_label": "2026-06-01(Mon)",
+          "close": 167.5,
+          "raw_change_pct": 26.893939393939405,
+          "reference_adjusted_change_pct": 26.893939393939377
+        },
+        {
+          "date": "2026-06-02",
+          "date_label": "2026-06-02(Tue)",
+          "close": 175.5,
+          "raw_change_pct": 32.95454545454546,
+          "reference_adjusted_change_pct": 32.95454545454544
+        },
+        {
+          "date": "2026-06-03",
+          "date_label": "2026-06-03(Wed)",
+          "close": 162.0,
+          "raw_change_pct": 22.72727272727273,
+          "reference_adjusted_change_pct": 22.72727272727272
+        },
+        {
+          "date": "2026-06-04",
+          "date_label": "2026-06-04(Thu)",
+          "close": 156.5,
+          "raw_change_pct": 18.560606060606055,
+          "reference_adjusted_change_pct": 18.560606060606048
+        },
+        {
+          "date": "2026-06-05",
+          "date_label": "2026-06-05(Fri)",
+          "close": 150.0,
+          "raw_change_pct": 13.636363636363647,
+          "reference_adjusted_change_pct": 13.636363636363626
+        },
+        {
+          "date": "2026-06-08",
+          "date_label": "2026-06-08(Mon)",
+          "close": 143.5,
+          "raw_change_pct": 8.712121212121215,
+          "reference_adjusted_change_pct": 8.712121212121204
+        },
+        {
+          "date": "2026-06-09",
+          "date_label": "2026-06-09(Tue)",
+          "close": 145.5,
+          "raw_change_pct": 10.22727272727273,
+          "reference_adjusted_change_pct": 10.227272727272734
+        },
+        {
+          "date": "2026-06-10",
+          "date_label": "2026-06-10(Wed)",
+          "close": 135.0,
+          "raw_change_pct": 2.2727272727272707,
+          "reference_adjusted_change_pct": 2.2727272727272805
+        },
+        {
+          "date": "2026-06-11",
+          "date_label": "2026-06-11(Thu)",
+          "close": 140.0,
+          "raw_change_pct": 6.060606060606055,
+          "reference_adjusted_change_pct": 6.060606060606062
+        },
+        {
+          "date": "2026-06-12",
+          "date_label": "2026-06-12(Fri)",
+          "close": 146.5,
+          "raw_change_pct": 10.984848484848486,
+          "reference_adjusted_change_pct": 10.984848484848499
+        },
+        {
+          "date": "2026-06-15",
+          "date_label": "2026-06-15(Mon)",
+          "close": 159.0,
+          "raw_change_pct": 20.45454545454546,
+          "reference_adjusted_change_pct": 20.454545454545467
+        },
+        {
+          "date": "2026-06-16",
+          "date_label": "2026-06-16(Tue)",
+          "close": 166.5,
+          "raw_change_pct": 26.136363636363647,
+          "reference_adjusted_change_pct": 26.13636363636367
+        },
+        {
+          "date": "2026-06-17",
+          "date_label": "2026-06-17(Wed)",
+          "close": 161.5,
+          "raw_change_pct": 22.34848484848484,
+          "reference_adjusted_change_pct": 22.348484848484887
+        },
+        {
+          "date": "2026-06-18",
+          "date_label": "2026-06-18(Thu)",
+          "close": 169.0,
+          "raw_change_pct": 28.030303030303028,
+          "reference_adjusted_change_pct": 28.030303030303088
+        },
+        {
+          "date": "2026-06-22",
+          "date_label": "2026-06-22(Mon)",
+          "close": 185.5,
+          "raw_change_pct": 40.53030303030303,
+          "reference_adjusted_change_pct": 40.53030303030309
+        },
+        {
+          "date": "2026-06-23",
+          "date_label": "2026-06-23(Tue)",
+          "close": 172.0,
+          "raw_change_pct": 30.303030303030297,
+          "reference_adjusted_change_pct": 30.30303030303034
+        },
+        {
+          "date": "2026-06-24",
+          "date_label": "2026-06-24(Wed)",
+          "close": 172.0,
+          "raw_change_pct": 30.303030303030297,
+          "reference_adjusted_change_pct": 30.30303030303034
+        },
+        {
+          "date": "2026-06-25",
+          "date_label": "2026-06-25(Thu)",
+          "close": 161.5,
+          "raw_change_pct": 22.34848484848484,
+          "reference_adjusted_change_pct": 22.348484848484887
+        },
+        {
+          "date": "2026-06-26",
+          "date_label": "2026-06-26(Fri)",
+          "close": 162.5,
+          "raw_change_pct": 23.106060606060595,
+          "reference_adjusted_change_pct": 23.10606060606065
+        },
+        {
+          "date": "2026-06-29",
+          "date_label": "2026-06-29(Mon)",
+          "close": 158.5,
+          "raw_change_pct": 20.07575757575757,
+          "reference_adjusted_change_pct": 20.07575757575762
+        },
+        {
+          "date": "2026-06-30",
+          "date_label": "2026-06-30(Tue)",
+          "close": 155.5,
+          "raw_change_pct": 17.803030303030297,
+          "reference_adjusted_change_pct": 17.803030303030354
+        },
+        {
+          "date": "2026-07-01",
+          "date_label": "2026-07-01(Wed)",
+          "close": 143.5,
+          "raw_change_pct": 8.712121212121215,
+          "reference_adjusted_change_pct": 8.71212121212126
+        },
+        {
+          "date": "2026-07-02",
+          "date_label": "2026-07-02(Thu)",
+          "close": 145.5,
+          "raw_change_pct": 10.22727272727273,
+          "reference_adjusted_change_pct": 10.22727272727279
+        },
+        {
+          "date": "2026-07-03",
+          "date_label": "2026-07-03(Fri)",
+          "close": 142.5,
+          "raw_change_pct": 7.954545454545459,
+          "reference_adjusted_change_pct": 7.95454545454551
+        },
+        {
+          "date": "2026-07-06",
+          "date_label": "2026-07-06(Mon)",
+          "close": 144.5,
+          "raw_change_pct": 9.469696969696972,
+          "reference_adjusted_change_pct": 9.469696969697026
+        },
+        {
+          "date": "2026-07-07",
+          "date_label": "2026-07-07(Tue)",
+          "close": 139.0,
+          "raw_change_pct": 5.303030303030298,
+          "reference_adjusted_change_pct": 5.303030303030354
+        },
+        {
+          "date": "2026-07-08",
+          "date_label": "2026-07-08(Wed)",
+          "close": 138.5,
+          "raw_change_pct": 4.924242424242431,
+          "reference_adjusted_change_pct": 4.924242424242479
+        },
+        {
+          "date": "2026-07-09",
+          "date_label": "2026-07-09(Thu)",
+          "close": 143.5,
+          "raw_change_pct": 8.712121212121215,
+          "reference_adjusted_change_pct": 8.712121212121275
+        },
+        {
+          "date": "2026-07-13",
+          "date_label": "2026-07-13(Mon)",
+          "close": 138.0,
+          "raw_change_pct": 4.545454545454541,
+          "reference_adjusted_change_pct": 4.545454545454604
+        },
+        {
+          "date": "2026-07-14",
+          "date_label": "2026-07-14(Tue)",
+          "close": 139.5,
+          "raw_change_pct": 5.681818181818188,
+          "reference_adjusted_change_pct": 5.681818181818244
+        },
+        {
+          "date": "2026-07-15",
+          "date_label": "2026-07-15(Wed)",
+          "close": 148.5,
+          "raw_change_pct": 12.5,
+          "reference_adjusted_change_pct": 12.500000000000057
+        },
+        {
+          "date": "2026-07-16",
+          "date_label": "2026-07-16(Thu)",
+          "close": 136.5,
+          "raw_change_pct": 3.409090909090917,
+          "reference_adjusted_change_pct": 3.4090909090909634
+        },
+        {
+          "date": "2026-07-17",
+          "date_label": "2026-07-17(Fri)",
+          "close": 125.0,
+          "raw_change_pct": -5.303030303030298,
+          "reference_adjusted_change_pct": -5.303030303030255
+        },
+        {
+          "date": "2026-07-20",
+          "date_label": "2026-07-20(Mon)",
+          "close": 117.5,
+          "raw_change_pct": -10.984848484848486,
+          "reference_adjusted_change_pct": -10.984848484848442
+        },
+        {
+          "date": "2026-07-21",
+          "date_label": "2026-07-21(Tue)",
+          "close": 123.0,
+          "raw_change_pct": -6.818181818181824,
+          "reference_adjusted_change_pct": -6.81818181818177
+        },
+        {
+          "date": "2026-07-22",
+          "date_label": "2026-07-22(Wed)",
+          "close": 135.0,
+          "raw_change_pct": 2.2727272727272707,
+          "reference_adjusted_change_pct": 2.2727272727273373
+        },
+        {
+          "date": "2026-07-23",
+          "date_label": "2026-07-23(Thu)",
+          "close": 129.5,
+          "raw_change_pct": -1.8939393939393923,
+          "reference_adjusted_change_pct": -1.893939393939334
+        },
+        {
+          "date": "2026-07-24",
+          "date_label": "2026-07-24(Fri)",
+          "close": 124.0,
+          "raw_change_pct": -6.060606060606055,
+          "reference_adjusted_change_pct": -6.0606060606060055
+        },
+        {
+          "date": "2026-07-27",
+          "date_label": "2026-07-27(Mon)",
+          "close": 125.5,
+          "raw_change_pct": -4.92424242424242,
+          "reference_adjusted_change_pct": -4.924242424242365
+        }
+      ],
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E02",
+      "symbol": "2408",
+      "name": "南亞科",
+      "market": "TWSE",
+      "factor": "財",
+      "date": "2026-04-13",
+      "date_label": "2026-04-13(Mon)",
+      "headline": "第一季每股賺8.41元",
+      "summary": "記憶體漲價已進入成績單：第一季毛利率67.9%，每股賺8.41元，檢查故事有沒有真的賺到。",
+      "url": "https://www.nanya.com/tw/IR/16/新聞稿?IRId=12105",
+      "source_kind": "公司原始新聞稿",
+      "known_limit": "自結未經會計師核閱；同時含漲價資訊，主要因子指定財；不能證明資訊首次反映。",
+      "key_numbers": {
+        "EPS": 8.41,
+        "gross_margin_pct": 67.9
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E02.json",
+      "complete_three_months": true,
+      "included_in_summary": true,
+      "base_date": "2026-04-10(Fri)",
+      "base_close": 215.0,
+      "target_date": "2026-07-13(Mon)",
+      "end_date": "2026-07-13(Mon)",
+      "end_close": 423.0,
+      "raw_price_change_pct": 96.74418604651163,
+      "reference_adjusted_change_pct": 97.37786050950277,
+      "highest_close_change_pct": 134.8837209302324,
+      "lowest_close_change_pct": -4.186046511627907,
+      "highest_close_date": "2026-06-22(Mon)",
+      "lowest_close_date": "2026-04-24(Fri)",
+      "corporate_actions": [
+        {
+          "date": "2026-07-07",
+          "prior_close": 420.5,
+          "reference": 419.15,
+          "type": "息"
+        }
+      ],
+      "corporate_action_check": "TWSE TWT49U full study-date-range checked",
+      "price_sources": [
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260301&stockNo=2408",
+          "path": "event-raw/TWSE-2408-202603.json",
+          "sha256": "c171dc5a145ac0dd0662a88ac88b2a59b68a3028770da0fb559fef02d1c766b5"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=2408",
+          "path": "event-raw/TWSE-2408-202604.json",
+          "sha256": "161f0c77c76ecb2c586100b9c66656d80631245739bf0b93a8291394030c4bda"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=2408",
+          "path": "event-raw/TWSE-2408-202605.json",
+          "sha256": "458328a1639e4819eea6b5d2e81bef8ce4845be9113065ef8c8519523e41beb8"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=2408",
+          "path": "event-raw/TWSE-2408-202606.json",
+          "sha256": "74a36a4022a324c9791725d81a778f71d32e22451e76572e4db0020001f360a1"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260701&stockNo=2408",
+          "path": "event-raw/TWSE-2408-202607.json",
+          "sha256": "b41a1e52a4d9a439c5350518c1eb27abeed0cf4a66e00ae7334aa08f79cae2b8"
+        }
+      ],
+      "series": [
+        {
+          "date": "2026-04-13",
+          "date_label": "2026-04-13(Mon)",
+          "close": 225.5,
+          "raw_change_pct": 4.883720930232549,
+          "reference_adjusted_change_pct": 4.883720930232556
+        },
+        {
+          "date": "2026-04-14",
+          "date_label": "2026-04-14(Tue)",
+          "close": 220.0,
+          "raw_change_pct": 2.3255813953488413,
+          "reference_adjusted_change_pct": 2.3255813953488342
+        },
+        {
+          "date": "2026-04-15",
+          "date_label": "2026-04-15(Wed)",
+          "close": 211.5,
+          "raw_change_pct": -1.6279069767441867,
+          "reference_adjusted_change_pct": -1.6279069767441996
+        },
+        {
+          "date": "2026-04-16",
+          "date_label": "2026-04-16(Thu)",
+          "close": 213.5,
+          "raw_change_pct": -0.6976744186046546,
+          "reference_adjusted_change_pct": -0.6976744186046631
+        },
+        {
+          "date": "2026-04-17",
+          "date_label": "2026-04-17(Fri)",
+          "close": 210.0,
+          "raw_change_pct": -2.3255813953488413,
+          "reference_adjusted_change_pct": -2.3255813953488484
+        },
+        {
+          "date": "2026-04-20",
+          "date_label": "2026-04-20(Mon)",
+          "close": 207.0,
+          "raw_change_pct": -3.7209302325581395,
+          "reference_adjusted_change_pct": -3.720930232558146
+        },
+        {
+          "date": "2026-04-21",
+          "date_label": "2026-04-21(Tue)",
+          "close": 220.0,
+          "raw_change_pct": 2.3255813953488413,
+          "reference_adjusted_change_pct": 2.3255813953488342
+        },
+        {
+          "date": "2026-04-22",
+          "date_label": "2026-04-22(Wed)",
+          "close": 219.0,
+          "raw_change_pct": 1.8604651162790642,
+          "reference_adjusted_change_pct": 1.860465116279073
+        },
+        {
+          "date": "2026-04-23",
+          "date_label": "2026-04-23(Thu)",
+          "close": 208.0,
+          "raw_change_pct": -3.2558139534883734,
+          "reference_adjusted_change_pct": -3.2558139534883708
+        },
+        {
+          "date": "2026-04-24",
+          "date_label": "2026-04-24(Fri)",
+          "close": 206.0,
+          "raw_change_pct": -4.1860465116279055,
+          "reference_adjusted_change_pct": -4.186046511627907
+        },
+        {
+          "date": "2026-04-27",
+          "date_label": "2026-04-27(Mon)",
+          "close": 226.5,
+          "raw_change_pct": 5.348837209302326,
+          "reference_adjusted_change_pct": 5.3488372093023315
+        },
+        {
+          "date": "2026-04-28",
+          "date_label": "2026-04-28(Tue)",
+          "close": 237.5,
+          "raw_change_pct": 10.465116279069765,
+          "reference_adjusted_change_pct": 10.465116279069775
+        },
+        {
+          "date": "2026-04-29",
+          "date_label": "2026-04-29(Wed)",
+          "close": 235.0,
+          "raw_change_pct": 9.302325581395344,
+          "reference_adjusted_change_pct": 9.302325581395351
+        },
+        {
+          "date": "2026-04-30",
+          "date_label": "2026-04-30(Thu)",
+          "close": 215.5,
+          "raw_change_pct": 0.23255813953488857,
+          "reference_adjusted_change_pct": 0.2325581395348877
+        },
+        {
+          "date": "2026-05-04",
+          "date_label": "2026-05-04(Mon)",
+          "close": 237.0,
+          "raw_change_pct": 10.232558139534875,
+          "reference_adjusted_change_pct": 10.232558139534888
+        },
+        {
+          "date": "2026-05-05",
+          "date_label": "2026-05-05(Tue)",
+          "close": 256.5,
+          "raw_change_pct": 19.30232558139535,
+          "reference_adjusted_change_pct": 19.30232558139535
+        },
+        {
+          "date": "2026-05-06",
+          "date_label": "2026-05-06(Wed)",
+          "close": 282.0,
+          "raw_change_pct": 31.162790697674424,
+          "reference_adjusted_change_pct": 31.16279069767441
+        },
+        {
+          "date": "2026-05-07",
+          "date_label": "2026-05-07(Thu)",
+          "close": 287.0,
+          "raw_change_pct": 33.488372093023266,
+          "reference_adjusted_change_pct": 33.48837209302323
+        },
+        {
+          "date": "2026-05-08",
+          "date_label": "2026-05-08(Fri)",
+          "close": 274.0,
+          "raw_change_pct": 27.441860465116275,
+          "reference_adjusted_change_pct": 27.441860465116264
+        },
+        {
+          "date": "2026-05-11",
+          "date_label": "2026-05-11(Mon)",
+          "close": 301.0,
+          "raw_change_pct": 39.99999999999999,
+          "reference_adjusted_change_pct": 39.99999999999997
+        },
+        {
+          "date": "2026-05-12",
+          "date_label": "2026-05-12(Tue)",
+          "close": 321.0,
+          "raw_change_pct": 49.30232558139536,
+          "reference_adjusted_change_pct": 49.30232558139531
+        },
+        {
+          "date": "2026-05-13",
+          "date_label": "2026-05-13(Wed)",
+          "close": 321.0,
+          "raw_change_pct": 49.30232558139536,
+          "reference_adjusted_change_pct": 49.30232558139531
+        },
+        {
+          "date": "2026-05-14",
+          "date_label": "2026-05-14(Thu)",
+          "close": 341.0,
+          "raw_change_pct": 58.6046511627907,
+          "reference_adjusted_change_pct": 58.604651162790645
+        },
+        {
+          "date": "2026-05-15",
+          "date_label": "2026-05-15(Fri)",
+          "close": 311.5,
+          "raw_change_pct": 44.88372093023256,
+          "reference_adjusted_change_pct": 44.8837209302325
+        },
+        {
+          "date": "2026-05-18",
+          "date_label": "2026-05-18(Mon)",
+          "close": 305.0,
+          "raw_change_pct": 41.86046511627908,
+          "reference_adjusted_change_pct": 41.860465116279016
+        },
+        {
+          "date": "2026-05-19",
+          "date_label": "2026-05-19(Tue)",
+          "close": 274.5,
+          "raw_change_pct": 27.674418604651162,
+          "reference_adjusted_change_pct": 27.674418604651123
+        },
+        {
+          "date": "2026-05-20",
+          "date_label": "2026-05-20(Wed)",
+          "close": 275.0,
+          "raw_change_pct": 27.906976744186053,
+          "reference_adjusted_change_pct": 27.906976744185997
+        },
+        {
+          "date": "2026-05-21",
+          "date_label": "2026-05-21(Thu)",
+          "close": 293.0,
+          "raw_change_pct": 36.27906976744186,
+          "reference_adjusted_change_pct": 36.2790697674418
+        },
+        {
+          "date": "2026-05-22",
+          "date_label": "2026-05-22(Fri)",
+          "close": 310.5,
+          "raw_change_pct": 44.41860465116279,
+          "reference_adjusted_change_pct": 44.418604651162696
+        },
+        {
+          "date": "2026-05-25",
+          "date_label": "2026-05-25(Mon)",
+          "close": 296.0,
+          "raw_change_pct": 37.67441860465117,
+          "reference_adjusted_change_pct": 37.674418604651066
+        },
+        {
+          "date": "2026-05-26",
+          "date_label": "2026-05-26(Tue)",
+          "close": 303.5,
+          "raw_change_pct": 41.16279069767441,
+          "reference_adjusted_change_pct": 41.162790697674325
+        },
+        {
+          "date": "2026-05-27",
+          "date_label": "2026-05-27(Wed)",
+          "close": 312.0,
+          "raw_change_pct": 45.11627906976745,
+          "reference_adjusted_change_pct": 45.11627906976733
+        },
+        {
+          "date": "2026-05-28",
+          "date_label": "2026-05-28(Thu)",
+          "close": 324.0,
+          "raw_change_pct": 50.69767441860464,
+          "reference_adjusted_change_pct": 50.69767441860455
+        },
+        {
+          "date": "2026-05-29",
+          "date_label": "2026-05-29(Fri)",
+          "close": 347.0,
+          "raw_change_pct": 61.3953488372093,
+          "reference_adjusted_change_pct": 61.39534883720921
+        },
+        {
+          "date": "2026-06-01",
+          "date_label": "2026-06-01(Mon)",
+          "close": 381.5,
+          "raw_change_pct": 77.44186046511628,
+          "reference_adjusted_change_pct": 77.4418604651162
+        },
+        {
+          "date": "2026-06-02",
+          "date_label": "2026-06-02(Tue)",
+          "close": 419.5,
+          "raw_change_pct": 95.11627906976744,
+          "reference_adjusted_change_pct": 95.11627906976736
+        },
+        {
+          "date": "2026-06-03",
+          "date_label": "2026-06-03(Wed)",
+          "close": 401.5,
+          "raw_change_pct": 86.74418604651162,
+          "reference_adjusted_change_pct": 86.74418604651154
+        },
+        {
+          "date": "2026-06-04",
+          "date_label": "2026-06-04(Thu)",
+          "close": 395.0,
+          "raw_change_pct": 83.72093023255813,
+          "reference_adjusted_change_pct": 83.72093023255806
+        },
+        {
+          "date": "2026-06-05",
+          "date_label": "2026-06-05(Fri)",
+          "close": 360.0,
+          "raw_change_pct": 67.44186046511629,
+          "reference_adjusted_change_pct": 67.4418604651162
+        },
+        {
+          "date": "2026-06-08",
+          "date_label": "2026-06-08(Mon)",
+          "close": 339.5,
+          "raw_change_pct": 57.90697674418605,
+          "reference_adjusted_change_pct": 57.90697674418598
+        },
+        {
+          "date": "2026-06-09",
+          "date_label": "2026-06-09(Tue)",
+          "close": 363.0,
+          "raw_change_pct": 68.83720930232558,
+          "reference_adjusted_change_pct": 68.8372093023255
+        },
+        {
+          "date": "2026-06-10",
+          "date_label": "2026-06-10(Wed)",
+          "close": 333.0,
+          "raw_change_pct": 54.88372093023255,
+          "reference_adjusted_change_pct": 54.8837209302325
+        },
+        {
+          "date": "2026-06-11",
+          "date_label": "2026-06-11(Thu)",
+          "close": 340.0,
+          "raw_change_pct": 58.13953488372092,
+          "reference_adjusted_change_pct": 58.13953488372087
+        },
+        {
+          "date": "2026-06-12",
+          "date_label": "2026-06-12(Fri)",
+          "close": 374.0,
+          "raw_change_pct": 73.953488372093,
+          "reference_adjusted_change_pct": 73.95348837209298
+        },
+        {
+          "date": "2026-06-15",
+          "date_label": "2026-06-15(Mon)",
+          "close": 395.5,
+          "raw_change_pct": 83.95348837209302,
+          "reference_adjusted_change_pct": 83.95348837209295
+        },
+        {
+          "date": "2026-06-16",
+          "date_label": "2026-06-16(Tue)",
+          "close": 425.0,
+          "raw_change_pct": 97.67441860465115,
+          "reference_adjusted_change_pct": 97.67441860465107
+        },
+        {
+          "date": "2026-06-17",
+          "date_label": "2026-06-17(Wed)",
+          "close": 437.0,
+          "raw_change_pct": 103.25581395348836,
+          "reference_adjusted_change_pct": 103.25581395348829
+        },
+        {
+          "date": "2026-06-18",
+          "date_label": "2026-06-18(Thu)",
+          "close": 459.5,
+          "raw_change_pct": 113.72093023255813,
+          "reference_adjusted_change_pct": 113.72093023255803
+        },
+        {
+          "date": "2026-06-22",
+          "date_label": "2026-06-22(Mon)",
+          "close": 505.0,
+          "raw_change_pct": 134.88372093023258,
+          "reference_adjusted_change_pct": 134.8837209302324
+        },
+        {
+          "date": "2026-06-23",
+          "date_label": "2026-06-23(Tue)",
+          "close": 454.5,
+          "raw_change_pct": 111.3953488372093,
+          "reference_adjusted_change_pct": 111.39534883720918
+        },
+        {
+          "date": "2026-06-24",
+          "date_label": "2026-06-24(Wed)",
+          "close": 443.5,
+          "raw_change_pct": 106.27906976744188,
+          "reference_adjusted_change_pct": 106.27906976744174
+        },
+        {
+          "date": "2026-06-25",
+          "date_label": "2026-06-25(Thu)",
+          "close": 477.0,
+          "raw_change_pct": 121.86046511627909,
+          "reference_adjusted_change_pct": 121.86046511627896
+        },
+        {
+          "date": "2026-06-26",
+          "date_label": "2026-06-26(Fri)",
+          "close": 449.0,
+          "raw_change_pct": 108.83720930232559,
+          "reference_adjusted_change_pct": 108.83720930232548
+        },
+        {
+          "date": "2026-06-29",
+          "date_label": "2026-06-29(Mon)",
+          "close": 453.0,
+          "raw_change_pct": 110.69767441860465,
+          "reference_adjusted_change_pct": 110.69767441860455
+        },
+        {
+          "date": "2026-06-30",
+          "date_label": "2026-06-30(Tue)",
+          "close": 452.5,
+          "raw_change_pct": 110.46511627906979,
+          "reference_adjusted_change_pct": 110.46511627906966
+        },
+        {
+          "date": "2026-07-01",
+          "date_label": "2026-07-01(Wed)",
+          "close": 421.0,
+          "raw_change_pct": 95.81395348837209,
+          "reference_adjusted_change_pct": 95.813953488372
+        },
+        {
+          "date": "2026-07-02",
+          "date_label": "2026-07-02(Thu)",
+          "close": 407.0,
+          "raw_change_pct": 89.30232558139535,
+          "reference_adjusted_change_pct": 89.30232558139525
+        },
+        {
+          "date": "2026-07-03",
+          "date_label": "2026-07-03(Fri)",
+          "close": 409.5,
+          "raw_change_pct": 90.46511627906978,
+          "reference_adjusted_change_pct": 90.46511627906969
+        },
+        {
+          "date": "2026-07-06",
+          "date_label": "2026-07-06(Mon)",
+          "close": 420.5,
+          "raw_change_pct": 95.5813953488372,
+          "reference_adjusted_change_pct": 95.5813953488371
+        },
+        {
+          "date": "2026-07-07",
+          "date_label": "2026-07-07(Tue)",
+          "close": 403.0,
+          "raw_change_pct": 87.44186046511628,
+          "reference_adjusted_change_pct": 88.04557396059013
+        },
+        {
+          "date": "2026-07-08",
+          "date_label": "2026-07-08(Wed)",
+          "close": 396.0,
+          "raw_change_pct": 84.18604651162791,
+          "reference_adjusted_change_pct": 84.7792736684707
+        },
+        {
+          "date": "2026-07-09",
+          "date_label": "2026-07-09(Thu)",
+          "close": 435.5,
+          "raw_change_pct": 102.55813953488371,
+          "reference_adjusted_change_pct": 103.21053960257319
+        },
+        {
+          "date": "2026-07-13",
+          "date_label": "2026-07-13(Mon)",
+          "close": 423.0,
+          "raw_change_pct": 96.74418604651163,
+          "reference_adjusted_change_pct": 97.37786050950277
+        }
+      ],
+      "same_symbol_events": [
+        "E04"
+      ],
+      "overlapping_same_symbol_events": [
+        "E04"
+      ]
+    },
+    {
+      "id": "E03",
+      "symbol": "6669",
+      "name": "緯穎",
+      "market": "TWSE",
+      "factor": "財",
+      "date": "2026-05-07",
+      "date_label": "2026-05-07(Thu)",
+      "headline": "首季淨利年增44.1%",
+      "summary": "AI伺服器訂單反映在獲利：首季淨利年增44.1%，但毛利率7.6%低於去年，成長與利潤率要一起看。",
+      "url": "https://www.wiwynn.com/hubfs/Investors/Shareholders_Services/Investor_Conference/26Q1_CHN_20260507.pdf",
+      "source_kind": "公司原始法說財務摘要",
+      "known_limit": "EPS75.95為當時股數口徑；發布日非市場首次得知所有資訊，配息及股本事件須另處理。",
+      "key_numbers": {
+        "EPS": 75.95,
+        "net_income_yoy_pct": 44.1,
+        "gross_margin_pct": 7.6
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E03.json",
+      "complete_three_months": true,
+      "included_in_summary": true,
+      "base_date": "2026-05-06(Wed)",
+      "base_close": 4970.0,
+      "target_date": "2026-08-07(Fri)",
+      "end_date": "2026-08-07(Fri)",
+      "end_close": 6100.0,
+      "raw_price_change_pct": 22.736418511066404,
+      "reference_adjusted_change_pct": 26.29128429111239,
+      "highest_close_change_pct": 29.70736001374084,
+      "lowest_close_change_pct": -11.389066103940806,
+      "highest_close_date": "2026-08-06(Thu)",
+      "lowest_close_date": "2026-06-26(Fri)",
+      "corporate_actions": [
+        {
+          "date": "2026-06-22",
+          "prior_close": 5130.0,
+          "reference": 4985.6,
+          "type": "息"
+        }
+      ],
+      "corporate_action_check": "TWSE TWT49U full study-date-range checked",
+      "price_sources": [
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=6669",
+          "path": "event-raw/TWSE-6669-202604.json",
+          "sha256": "e03c264c29f78dfe4a5b2672ed13be7c86216d6577698a48a90edd04f0a9efda"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=6669",
+          "path": "event-raw/TWSE-6669-202605.json",
+          "sha256": "8488faf9458a7218d599773041519d214cd5f3402d07f711c5c83069b61f3596"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=6669",
+          "path": "event-raw/TWSE-6669-202606.json",
+          "sha256": "0e090f4f4b0d5d0387bf121a62b8b7581103f1ef7b20f523fe1ca93ed9df43c1"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260701&stockNo=6669",
+          "path": "event-raw/TWSE-6669-202607.json",
+          "sha256": "1b033d48bda23f78637137c7f2fc668e42e4b9c47c6f1ea70484a873fa67a2dd"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260801&stockNo=6669",
+          "path": "event-raw/TWSE-6669-202608.json",
+          "sha256": "ff5c0be0a82e423548ecd648b9a78cee7aae04edd31ba9b9b8c33690e535e25a"
+        }
+      ],
+      "series": [
+        {
+          "date": "2026-05-07",
+          "date_label": "2026-05-07(Thu)",
+          "close": 4880.0,
+          "raw_change_pct": -1.810865191146882,
+          "reference_adjusted_change_pct": -1.8108651911468883
+        },
+        {
+          "date": "2026-05-08",
+          "date_label": "2026-05-08(Fri)",
+          "close": 5200.0,
+          "raw_change_pct": 4.6277665995975825,
+          "reference_adjusted_change_pct": 4.627766599597592
+        },
+        {
+          "date": "2026-05-11",
+          "date_label": "2026-05-11(Mon)",
+          "close": 5340.0,
+          "raw_change_pct": 7.444668008048283,
+          "reference_adjusted_change_pct": 7.444668008048282
+        },
+        {
+          "date": "2026-05-12",
+          "date_label": "2026-05-12(Tue)",
+          "close": 5790.0,
+          "raw_change_pct": 16.498993963782695,
+          "reference_adjusted_change_pct": 16.498993963782695
+        },
+        {
+          "date": "2026-05-13",
+          "date_label": "2026-05-13(Wed)",
+          "close": 5580.0,
+          "raw_change_pct": 12.273641851106643,
+          "reference_adjusted_change_pct": 12.273641851106632
+        },
+        {
+          "date": "2026-05-14",
+          "date_label": "2026-05-14(Thu)",
+          "close": 5435.0,
+          "raw_change_pct": 9.356136820925553,
+          "reference_adjusted_change_pct": 9.356136820925542
+        },
+        {
+          "date": "2026-05-15",
+          "date_label": "2026-05-15(Fri)",
+          "close": 5115.0,
+          "raw_change_pct": 2.917505030181089,
+          "reference_adjusted_change_pct": 2.9175050301810757
+        },
+        {
+          "date": "2026-05-18",
+          "date_label": "2026-05-18(Mon)",
+          "close": 5090.0,
+          "raw_change_pct": 2.4144869215291687,
+          "reference_adjusted_change_pct": 2.4144869215291607
+        },
+        {
+          "date": "2026-05-19",
+          "date_label": "2026-05-19(Tue)",
+          "close": 4890.0,
+          "raw_change_pct": -1.6096579476861161,
+          "reference_adjusted_change_pct": -1.6096579476861308
+        },
+        {
+          "date": "2026-05-20",
+          "date_label": "2026-05-20(Wed)",
+          "close": 4910.0,
+          "raw_change_pct": -1.2072434607645843,
+          "reference_adjusted_change_pct": -1.2072434607646159
+        },
+        {
+          "date": "2026-05-21",
+          "date_label": "2026-05-21(Thu)",
+          "close": 5345.0,
+          "raw_change_pct": 7.5452716297786715,
+          "reference_adjusted_change_pct": 7.545271629778625
+        },
+        {
+          "date": "2026-05-22",
+          "date_label": "2026-05-22(Fri)",
+          "close": 5525.0,
+          "raw_change_pct": 11.167002012072436,
+          "reference_adjusted_change_pct": 11.167002012072402
+        },
+        {
+          "date": "2026-05-25",
+          "date_label": "2026-05-25(Mon)",
+          "close": 5610.0,
+          "raw_change_pct": 12.87726358148893,
+          "reference_adjusted_change_pct": 12.87726358148889
+        },
+        {
+          "date": "2026-05-26",
+          "date_label": "2026-05-26(Tue)",
+          "close": 5280.0,
+          "raw_change_pct": 6.23742454728371,
+          "reference_adjusted_change_pct": 6.237424547283666
+        },
+        {
+          "date": "2026-05-27",
+          "date_label": "2026-05-27(Wed)",
+          "close": 5075.0,
+          "raw_change_pct": 2.1126760563380254,
+          "reference_adjusted_change_pct": 2.112676056337989
+        },
+        {
+          "date": "2026-05-28",
+          "date_label": "2026-05-28(Thu)",
+          "close": 4950.0,
+          "raw_change_pct": -0.4024144869215318,
+          "reference_adjusted_change_pct": -0.40241448692155757
+        },
+        {
+          "date": "2026-05-29",
+          "date_label": "2026-05-29(Fri)",
+          "close": 5445.0,
+          "raw_change_pct": 9.557344064386308,
+          "reference_adjusted_change_pct": 9.5573440643863
+        },
+        {
+          "date": "2026-06-01",
+          "date_label": "2026-06-01(Mon)",
+          "close": 5515.0,
+          "raw_change_pct": 10.96579476861168,
+          "reference_adjusted_change_pct": 10.965794768611644
+        },
+        {
+          "date": "2026-06-02",
+          "date_label": "2026-06-02(Tue)",
+          "close": 5475.0,
+          "raw_change_pct": 10.160965794768618,
+          "reference_adjusted_change_pct": 10.160965794768586
+        },
+        {
+          "date": "2026-06-03",
+          "date_label": "2026-06-03(Wed)",
+          "close": 5600.0,
+          "raw_change_pct": 12.676056338028175,
+          "reference_adjusted_change_pct": 12.676056338028133
+        },
+        {
+          "date": "2026-06-04",
+          "date_label": "2026-06-04(Thu)",
+          "close": 5570.0,
+          "raw_change_pct": 12.072434607645866,
+          "reference_adjusted_change_pct": 12.072434607645846
+        },
+        {
+          "date": "2026-06-05",
+          "date_label": "2026-06-05(Fri)",
+          "close": 5660.0,
+          "raw_change_pct": 13.883299798792748,
+          "reference_adjusted_change_pct": 13.883299798792734
+        },
+        {
+          "date": "2026-06-08",
+          "date_label": "2026-06-08(Mon)",
+          "close": 5275.0,
+          "raw_change_pct": 6.136820925553321,
+          "reference_adjusted_change_pct": 6.136820925553295
+        },
+        {
+          "date": "2026-06-09",
+          "date_label": "2026-06-09(Tue)",
+          "close": 5300.0,
+          "raw_change_pct": 6.639839034205242,
+          "reference_adjusted_change_pct": 6.639839034205195
+        },
+        {
+          "date": "2026-06-10",
+          "date_label": "2026-06-10(Wed)",
+          "close": 5065.0,
+          "raw_change_pct": 1.9114688128772706,
+          "reference_adjusted_change_pct": 1.9114688128772173
+        },
+        {
+          "date": "2026-06-11",
+          "date_label": "2026-06-11(Thu)",
+          "close": 4900.0,
+          "raw_change_pct": -1.4084507042253502,
+          "reference_adjusted_change_pct": -1.4084507042254018
+        },
+        {
+          "date": "2026-06-12",
+          "date_label": "2026-06-12(Fri)",
+          "close": 4850.0,
+          "raw_change_pct": -2.4144869215291798,
+          "reference_adjusted_change_pct": -2.4144869215292317
+        },
+        {
+          "date": "2026-06-15",
+          "date_label": "2026-06-15(Mon)",
+          "close": 4900.0,
+          "raw_change_pct": -1.4084507042253502,
+          "reference_adjusted_change_pct": -1.408450704225416
+        },
+        {
+          "date": "2026-06-16",
+          "date_label": "2026-06-16(Tue)",
+          "close": 4880.0,
+          "raw_change_pct": -1.810865191146882,
+          "reference_adjusted_change_pct": -1.810865191146945
+        },
+        {
+          "date": "2026-06-17",
+          "date_label": "2026-06-17(Wed)",
+          "close": 5080.0,
+          "raw_change_pct": 2.213279678068414,
+          "reference_adjusted_change_pct": 2.213279678068332
+        },
+        {
+          "date": "2026-06-18",
+          "date_label": "2026-06-18(Thu)",
+          "close": 5130.0,
+          "raw_change_pct": 3.2193158953722323,
+          "reference_adjusted_change_pct": 3.219315895372148
+        },
+        {
+          "date": "2026-06-22",
+          "date_label": "2026-06-22(Mon)",
+          "close": 4855.0,
+          "raw_change_pct": -2.3138832997987913,
+          "reference_adjusted_change_pct": 0.5154402021886426
+        },
+        {
+          "date": "2026-06-23",
+          "date_label": "2026-06-23(Tue)",
+          "close": 4675.0,
+          "raw_change_pct": -5.935613682092555,
+          "reference_adjusted_change_pct": -3.211187858860569
+        },
+        {
+          "date": "2026-06-24",
+          "date_label": "2026-06-24(Wed)",
+          "close": 4605.0,
+          "raw_change_pct": -7.344064386317905,
+          "reference_adjusted_change_pct": -4.660432104824153
+        },
+        {
+          "date": "2026-06-25",
+          "date_label": "2026-06-25(Thu)",
+          "close": 4545.0,
+          "raw_change_pct": -8.55130784708249,
+          "reference_adjusted_change_pct": -5.902641458507233
+        },
+        {
+          "date": "2026-06-26",
+          "date_label": "2026-06-26(Fri)",
+          "close": 4280.0,
+          "raw_change_pct": -13.883299798792759,
+          "reference_adjusted_change_pct": -11.389066103940806
+        },
+        {
+          "date": "2026-06-29",
+          "date_label": "2026-06-29(Mon)",
+          "close": 4580.0,
+          "raw_change_pct": -7.847082494969815,
+          "reference_adjusted_change_pct": -5.178019335525448
+        },
+        {
+          "date": "2026-06-30",
+          "date_label": "2026-06-30(Tue)",
+          "close": 4635.0,
+          "raw_change_pct": -6.7404426559356185,
+          "reference_adjusted_change_pct": -4.039327427982641
+        },
+        {
+          "date": "2026-07-01",
+          "date_label": "2026-07-01(Wed)",
+          "close": 5035.0,
+          "raw_change_pct": 1.3078470824949617,
+          "reference_adjusted_change_pct": 4.24206826323784
+        },
+        {
+          "date": "2026-07-02",
+          "date_label": "2026-07-02(Thu)",
+          "close": 5200.0,
+          "raw_change_pct": 4.6277665995975825,
+          "reference_adjusted_change_pct": 7.658143985866289
+        },
+        {
+          "date": "2026-07-03",
+          "date_label": "2026-07-03(Fri)",
+          "close": 5265.0,
+          "raw_change_pct": 5.935613682092544,
+          "reference_adjusted_change_pct": 9.003870785689614
+        },
+        {
+          "date": "2026-07-06",
+          "date_label": "2026-07-06(Mon)",
+          "close": 5035.0,
+          "raw_change_pct": 1.3078470824949617,
+          "reference_adjusted_change_pct": 4.24206826323784
+        },
+        {
+          "date": "2026-07-07",
+          "date_label": "2026-07-07(Tue)",
+          "close": 5015.0,
+          "raw_change_pct": 0.9054325955734299,
+          "reference_adjusted_change_pct": 3.827998478676818
+        },
+        {
+          "date": "2026-07-08",
+          "date_label": "2026-07-08(Wed)",
+          "close": 5050.0,
+          "raw_change_pct": 1.6096579476861272,
+          "reference_adjusted_change_pct": 4.552620601658617
+        },
+        {
+          "date": "2026-07-09",
+          "date_label": "2026-07-09(Thu)",
+          "close": 5040.0,
+          "raw_change_pct": 1.4084507042253502,
+          "reference_adjusted_change_pct": 4.345585709378099
+        },
+        {
+          "date": "2026-07-13",
+          "date_label": "2026-07-13(Mon)",
+          "close": 4960.0,
+          "raw_change_pct": -0.2012072434607659,
+          "reference_adjusted_change_pct": 2.689306571133997
+        },
+        {
+          "date": "2026-07-14",
+          "date_label": "2026-07-14(Tue)",
+          "close": 4905.0,
+          "raw_change_pct": -1.3078470824949728,
+          "reference_adjusted_change_pct": 1.5506146635911762
+        },
+        {
+          "date": "2026-07-15",
+          "date_label": "2026-07-15(Wed)",
+          "close": 5095.0,
+          "raw_change_pct": 2.515090543259557,
+          "reference_adjusted_change_pct": 5.48427761692092
+        },
+        {
+          "date": "2026-07-16",
+          "date_label": "2026-07-16(Thu)",
+          "close": 5115.0,
+          "raw_change_pct": 2.917505030181089,
+          "reference_adjusted_change_pct": 5.898347401481942
+        },
+        {
+          "date": "2026-07-17",
+          "date_label": "2026-07-17(Fri)",
+          "close": 4620.0,
+          "raw_change_pct": -7.042253521126762,
+          "reference_adjusted_change_pct": -4.349879766403404
+        },
+        {
+          "date": "2026-07-20",
+          "date_label": "2026-07-20(Mon)",
+          "close": 4685.0,
+          "raw_change_pct": -5.7344064386317894,
+          "reference_adjusted_change_pct": -3.0041529665800653
+        },
+        {
+          "date": "2026-07-21",
+          "date_label": "2026-07-21(Tue)",
+          "close": 5000.0,
+          "raw_change_pct": 0.6036217303822866,
+          "reference_adjusted_change_pct": 3.5174461402560553
+        },
+        {
+          "date": "2026-07-22",
+          "date_label": "2026-07-22(Wed)",
+          "close": 5500.0,
+          "raw_change_pct": 10.663983903420515,
+          "reference_adjusted_change_pct": 13.869190754281675
+        },
+        {
+          "date": "2026-07-23",
+          "date_label": "2026-07-23(Thu)",
+          "close": 5470.0,
+          "raw_change_pct": 10.060362173038229,
+          "reference_adjusted_change_pct": 13.248086077440135
+        },
+        {
+          "date": "2026-07-24",
+          "date_label": "2026-07-24(Fri)",
+          "close": 5730.0,
+          "raw_change_pct": 15.291750503018097,
+          "reference_adjusted_change_pct": 18.630993276733463
+        },
+        {
+          "date": "2026-07-27",
+          "date_label": "2026-07-27(Mon)",
+          "close": 5745.0,
+          "raw_change_pct": 15.593561368209263,
+          "reference_adjusted_change_pct": 18.94154561515424
+        },
+        {
+          "date": "2026-07-28",
+          "date_label": "2026-07-28(Tue)",
+          "close": 5315.0,
+          "raw_change_pct": 6.941649899396385,
+          "reference_adjusted_change_pct": 10.039045247092218
+        },
+        {
+          "date": "2026-07-29",
+          "date_label": "2026-07-29(Wed)",
+          "close": 5135.0,
+          "raw_change_pct": 3.319919517102621,
+          "reference_adjusted_change_pct": 6.312417186043007
+        },
+        {
+          "date": "2026-07-30",
+          "date_label": "2026-07-30(Thu)",
+          "close": 4900.0,
+          "raw_change_pct": -1.4084507042253502,
+          "reference_adjusted_change_pct": 1.447097217450974
+        },
+        {
+          "date": "2026-07-31",
+          "date_label": "2026-07-31(Fri)",
+          "close": 5390.0,
+          "raw_change_pct": 8.450704225352123,
+          "reference_adjusted_change_pct": 11.591806939196076
+        },
+        {
+          "date": "2026-08-03",
+          "date_label": "2026-08-03(Mon)",
+          "close": 5925.0,
+          "raw_change_pct": 19.215291750503027,
+          "reference_adjusted_change_pct": 22.668173676203466
+        },
+        {
+          "date": "2026-08-04",
+          "date_label": "2026-08-04(Tue)",
+          "close": 6205.0,
+          "raw_change_pct": 24.84909456740443,
+          "reference_adjusted_change_pct": 28.465150660057787
+        },
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "close": 6175.0,
+          "raw_change_pct": 24.24547283702214,
+          "reference_adjusted_change_pct": 27.844045983216247
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "close": 6265.0,
+          "raw_change_pct": 26.056338028169023,
+          "reference_adjusted_change_pct": 29.70736001374084
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "close": 6100.0,
+          "raw_change_pct": 22.736418511066404,
+          "reference_adjusted_change_pct": 26.29128429111239
+        }
+      ],
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E04",
+      "symbol": "2408",
+      "name": "南亞科",
+      "market": "TWSE",
+      "factor": "漲",
+      "date": "2026-01-19",
+      "date_label": "2026-01-19(Mon)",
+      "headline": "DRAM第四季平均售價提高",
+      "summary": "客戶付的平均價格真的上來：公司公布DRAM季均價提高三成以上，收入與毛利也跟著改善。",
+      "url": "https://www.nanya.com/cn/IR/16/新闻稿?IRId=11068",
+      "source_kind": "公司原始新聞稿",
+      "known_limit": "是2026年發布的2025Q4業績，非2025發布；ASP包含產品組合，無法完全拆成同規格價格。",
+      "key_numbers": {
+        "DRAM_ASP_qoq_pct": "over 30",
+        "gross_margin_pct": 49.0
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E04.json",
+      "complete_three_months": true,
+      "included_in_summary": true,
+      "base_date": "2026-01-16(Fri)",
+      "base_close": 250.0,
+      "target_date": "2026-04-19(Sun)",
+      "end_date": "2026-04-17(Fri)",
+      "end_close": 210.0,
+      "raw_price_change_pct": -16.000000000000004,
+      "reference_adjusted_change_pct": -15.999999999999957,
+      "highest_close_change_pct": 30.60000000000005,
+      "lowest_close_change_pct": -20.599999999999923,
+      "highest_close_date": "2026-01-30(Fri)",
+      "lowest_close_date": "2026-03-31(Tue)",
+      "corporate_actions": [],
+      "corporate_action_check": "TWSE TWT49U full study-date-range checked",
+      "price_sources": [
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260101&stockNo=2408",
+          "path": "event-raw/TWSE-2408-202601.json",
+          "sha256": "9f3d85124197bbe71213590d13ef4e7472ce49b6d14d1ae7647d603f3a8597e5"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260201&stockNo=2408",
+          "path": "event-raw/TWSE-2408-202602.json",
+          "sha256": "8f7542e0cc20488ea33c054876b44f2b5c541c79bd7becba9e22035c180f120d"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260301&stockNo=2408",
+          "path": "event-raw/TWSE-2408-202603.json",
+          "sha256": "c171dc5a145ac0dd0662a88ac88b2a59b68a3028770da0fb559fef02d1c766b5"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=2408",
+          "path": "event-raw/TWSE-2408-202604.json",
+          "sha256": "161f0c77c76ecb2c586100b9c66656d80631245739bf0b93a8291394030c4bda"
+        }
+      ],
+      "series": [
+        {
+          "date": "2026-01-19",
+          "date_label": "2026-01-19(Mon)",
+          "close": 275.0,
+          "raw_change_pct": 10.000000000000009,
+          "reference_adjusted_change_pct": 10.000000000000014
+        },
+        {
+          "date": "2026-01-20",
+          "date_label": "2026-01-20(Tue)",
+          "close": 272.0,
+          "raw_change_pct": 8.800000000000008,
+          "reference_adjusted_change_pct": 8.800000000000026
+        },
+        {
+          "date": "2026-01-21",
+          "date_label": "2026-01-21(Wed)",
+          "close": 251.0,
+          "raw_change_pct": 0.40000000000000036,
+          "reference_adjusted_change_pct": 0.4000000000000341
+        },
+        {
+          "date": "2026-01-22",
+          "date_label": "2026-01-22(Thu)",
+          "close": 266.5,
+          "raw_change_pct": 6.600000000000006,
+          "reference_adjusted_change_pct": 6.600000000000037
+        },
+        {
+          "date": "2026-01-23",
+          "date_label": "2026-01-23(Fri)",
+          "close": 271.5,
+          "raw_change_pct": 8.600000000000009,
+          "reference_adjusted_change_pct": 8.600000000000051
+        },
+        {
+          "date": "2026-01-26",
+          "date_label": "2026-01-26(Mon)",
+          "close": 286.0,
+          "raw_change_pct": 14.399999999999991,
+          "reference_adjusted_change_pct": 14.400000000000048
+        },
+        {
+          "date": "2026-01-27",
+          "date_label": "2026-01-27(Tue)",
+          "close": 277.0,
+          "raw_change_pct": 10.80000000000001,
+          "reference_adjusted_change_pct": 10.800000000000054
+        },
+        {
+          "date": "2026-01-28",
+          "date_label": "2026-01-28(Wed)",
+          "close": 297.0,
+          "raw_change_pct": 18.799999999999994,
+          "reference_adjusted_change_pct": 18.800000000000054
+        },
+        {
+          "date": "2026-01-29",
+          "date_label": "2026-01-29(Thu)",
+          "close": 297.0,
+          "raw_change_pct": 18.799999999999994,
+          "reference_adjusted_change_pct": 18.800000000000054
+        },
+        {
+          "date": "2026-01-30",
+          "date_label": "2026-01-30(Fri)",
+          "close": 326.5,
+          "raw_change_pct": 30.600000000000005,
+          "reference_adjusted_change_pct": 30.60000000000005
+        },
+        {
+          "date": "2026-02-02",
+          "date_label": "2026-02-02(Mon)",
+          "close": 294.0,
+          "raw_change_pct": 17.599999999999994,
+          "reference_adjusted_change_pct": 17.600000000000037
+        },
+        {
+          "date": "2026-02-03",
+          "date_label": "2026-02-03(Tue)",
+          "close": 277.5,
+          "raw_change_pct": 11.00000000000001,
+          "reference_adjusted_change_pct": 11.000000000000028
+        },
+        {
+          "date": "2026-02-04",
+          "date_label": "2026-02-04(Wed)",
+          "close": 295.0,
+          "raw_change_pct": 17.999999999999993,
+          "reference_adjusted_change_pct": 18.00000000000003
+        },
+        {
+          "date": "2026-02-05",
+          "date_label": "2026-02-05(Thu)",
+          "close": 275.0,
+          "raw_change_pct": 10.000000000000009,
+          "reference_adjusted_change_pct": 10.000000000000028
+        },
+        {
+          "date": "2026-02-06",
+          "date_label": "2026-02-06(Fri)",
+          "close": 264.0,
+          "raw_change_pct": 5.600000000000005,
+          "reference_adjusted_change_pct": 5.600000000000023
+        },
+        {
+          "date": "2026-02-09",
+          "date_label": "2026-02-09(Mon)",
+          "close": 274.5,
+          "raw_change_pct": 9.800000000000008,
+          "reference_adjusted_change_pct": 9.800000000000026
+        },
+        {
+          "date": "2026-02-10",
+          "date_label": "2026-02-10(Tue)",
+          "close": 271.0,
+          "raw_change_pct": 8.400000000000007,
+          "reference_adjusted_change_pct": 8.40000000000002
+        },
+        {
+          "date": "2026-02-11",
+          "date_label": "2026-02-11(Wed)",
+          "close": 278.0,
+          "raw_change_pct": 11.20000000000001,
+          "reference_adjusted_change_pct": 11.200000000000031
+        },
+        {
+          "date": "2026-02-23",
+          "date_label": "2026-02-23(Mon)",
+          "close": 289.0,
+          "raw_change_pct": 15.59999999999999,
+          "reference_adjusted_change_pct": 15.600000000000023
+        },
+        {
+          "date": "2026-02-24",
+          "date_label": "2026-02-24(Tue)",
+          "close": 298.0,
+          "raw_change_pct": 19.199999999999996,
+          "reference_adjusted_change_pct": 19.20000000000003
+        },
+        {
+          "date": "2026-02-25",
+          "date_label": "2026-02-25(Wed)",
+          "close": 288.0,
+          "raw_change_pct": 15.199999999999992,
+          "reference_adjusted_change_pct": 15.200000000000031
+        },
+        {
+          "date": "2026-02-26",
+          "date_label": "2026-02-26(Thu)",
+          "close": 285.5,
+          "raw_change_pct": 14.19999999999999,
+          "reference_adjusted_change_pct": 14.200000000000031
+        },
+        {
+          "date": "2026-03-02",
+          "date_label": "2026-03-02(Mon)",
+          "close": 285.0,
+          "raw_change_pct": 13.99999999999999,
+          "reference_adjusted_change_pct": 14.000000000000028
+        },
+        {
+          "date": "2026-03-03",
+          "date_label": "2026-03-03(Tue)",
+          "close": 256.5,
+          "raw_change_pct": 2.6000000000000023,
+          "reference_adjusted_change_pct": 2.6000000000000227
+        },
+        {
+          "date": "2026-03-04",
+          "date_label": "2026-03-04(Wed)",
+          "close": 234.5,
+          "raw_change_pct": -6.2000000000000055,
+          "reference_adjusted_change_pct": -6.199999999999974
+        },
+        {
+          "date": "2026-03-05",
+          "date_label": "2026-03-05(Thu)",
+          "close": 257.5,
+          "raw_change_pct": 3.0000000000000027,
+          "reference_adjusted_change_pct": 3.0000000000000284
+        },
+        {
+          "date": "2026-03-06",
+          "date_label": "2026-03-06(Fri)",
+          "close": 233.0,
+          "raw_change_pct": -6.799999999999995,
+          "reference_adjusted_change_pct": -6.799999999999969
+        },
+        {
+          "date": "2026-03-09",
+          "date_label": "2026-03-09(Mon)",
+          "close": 210.0,
+          "raw_change_pct": -16.000000000000004,
+          "reference_adjusted_change_pct": -15.999999999999972
+        },
+        {
+          "date": "2026-03-10",
+          "date_label": "2026-03-10(Tue)",
+          "close": 231.0,
+          "raw_change_pct": -7.599999999999996,
+          "reference_adjusted_change_pct": -7.599999999999966
+        },
+        {
+          "date": "2026-03-11",
+          "date_label": "2026-03-11(Wed)",
+          "close": 254.0,
+          "raw_change_pct": 1.6000000000000014,
+          "reference_adjusted_change_pct": 1.600000000000037
+        },
+        {
+          "date": "2026-03-12",
+          "date_label": "2026-03-12(Thu)",
+          "close": 239.5,
+          "raw_change_pct": -4.200000000000004,
+          "reference_adjusted_change_pct": -4.19999999999996
+        },
+        {
+          "date": "2026-03-13",
+          "date_label": "2026-03-13(Fri)",
+          "close": 238.0,
+          "raw_change_pct": -4.800000000000004,
+          "reference_adjusted_change_pct": -4.7999999999999545
+        },
+        {
+          "date": "2026-03-16",
+          "date_label": "2026-03-16(Mon)",
+          "close": 261.5,
+          "raw_change_pct": 4.600000000000004,
+          "reference_adjusted_change_pct": 4.600000000000065
+        },
+        {
+          "date": "2026-03-17",
+          "date_label": "2026-03-17(Tue)",
+          "close": 271.5,
+          "raw_change_pct": 8.600000000000009,
+          "reference_adjusted_change_pct": 8.60000000000008
+        },
+        {
+          "date": "2026-03-18",
+          "date_label": "2026-03-18(Wed)",
+          "close": 276.0,
+          "raw_change_pct": 10.40000000000001,
+          "reference_adjusted_change_pct": 10.400000000000091
+        },
+        {
+          "date": "2026-03-19",
+          "date_label": "2026-03-19(Thu)",
+          "close": 260.0,
+          "raw_change_pct": 4.0000000000000036,
+          "reference_adjusted_change_pct": 4.000000000000085
+        },
+        {
+          "date": "2026-03-20",
+          "date_label": "2026-03-20(Fri)",
+          "close": 234.0,
+          "raw_change_pct": -6.399999999999995,
+          "reference_adjusted_change_pct": -6.39999999999992
+        },
+        {
+          "date": "2026-03-23",
+          "date_label": "2026-03-23(Mon)",
+          "close": 223.0,
+          "raw_change_pct": -10.799999999999999,
+          "reference_adjusted_change_pct": -10.799999999999926
+        },
+        {
+          "date": "2026-03-24",
+          "date_label": "2026-03-24(Tue)",
+          "close": 216.5,
+          "raw_change_pct": -13.4,
+          "reference_adjusted_change_pct": -13.39999999999992
+        },
+        {
+          "date": "2026-03-25",
+          "date_label": "2026-03-25(Wed)",
+          "close": 226.5,
+          "raw_change_pct": -9.399999999999997,
+          "reference_adjusted_change_pct": -9.39999999999992
+        },
+        {
+          "date": "2026-03-26",
+          "date_label": "2026-03-26(Thu)",
+          "close": 225.5,
+          "raw_change_pct": -9.799999999999997,
+          "reference_adjusted_change_pct": -9.799999999999926
+        },
+        {
+          "date": "2026-03-27",
+          "date_label": "2026-03-27(Fri)",
+          "close": 219.5,
+          "raw_change_pct": -12.2,
+          "reference_adjusted_change_pct": -12.199999999999932
+        },
+        {
+          "date": "2026-03-30",
+          "date_label": "2026-03-30(Mon)",
+          "close": 220.5,
+          "raw_change_pct": -11.799999999999999,
+          "reference_adjusted_change_pct": -11.799999999999926
+        },
+        {
+          "date": "2026-03-31",
+          "date_label": "2026-03-31(Tue)",
+          "close": 198.5,
+          "raw_change_pct": -20.599999999999994,
+          "reference_adjusted_change_pct": -20.599999999999923
+        },
+        {
+          "date": "2026-04-01",
+          "date_label": "2026-04-01(Wed)",
+          "close": 211.0,
+          "raw_change_pct": -15.600000000000003,
+          "reference_adjusted_change_pct": -15.599999999999923
+        },
+        {
+          "date": "2026-04-02",
+          "date_label": "2026-04-02(Thu)",
+          "close": 200.5,
+          "raw_change_pct": -19.799999999999997,
+          "reference_adjusted_change_pct": -19.799999999999926
+        },
+        {
+          "date": "2026-04-07",
+          "date_label": "2026-04-07(Tue)",
+          "close": 206.0,
+          "raw_change_pct": -17.600000000000005,
+          "reference_adjusted_change_pct": -17.599999999999923
+        },
+        {
+          "date": "2026-04-08",
+          "date_label": "2026-04-08(Wed)",
+          "close": 223.0,
+          "raw_change_pct": -10.799999999999999,
+          "reference_adjusted_change_pct": -10.799999999999926
+        },
+        {
+          "date": "2026-04-09",
+          "date_label": "2026-04-09(Thu)",
+          "close": 205.0,
+          "raw_change_pct": -18.000000000000004,
+          "reference_adjusted_change_pct": -17.99999999999993
+        },
+        {
+          "date": "2026-04-10",
+          "date_label": "2026-04-10(Fri)",
+          "close": 215.0,
+          "raw_change_pct": -14.000000000000002,
+          "reference_adjusted_change_pct": -13.999999999999929
+        },
+        {
+          "date": "2026-04-13",
+          "date_label": "2026-04-13(Mon)",
+          "close": 225.5,
+          "raw_change_pct": -9.799999999999997,
+          "reference_adjusted_change_pct": -9.79999999999994
+        },
+        {
+          "date": "2026-04-14",
+          "date_label": "2026-04-14(Tue)",
+          "close": 220.0,
+          "raw_change_pct": -12.0,
+          "reference_adjusted_change_pct": -11.999999999999943
+        },
+        {
+          "date": "2026-04-15",
+          "date_label": "2026-04-15(Wed)",
+          "close": 211.5,
+          "raw_change_pct": -15.400000000000002,
+          "reference_adjusted_change_pct": -15.399999999999949
+        },
+        {
+          "date": "2026-04-16",
+          "date_label": "2026-04-16(Thu)",
+          "close": 213.5,
+          "raw_change_pct": -14.600000000000001,
+          "reference_adjusted_change_pct": -14.599999999999952
+        },
+        {
+          "date": "2026-04-17",
+          "date_label": "2026-04-17(Fri)",
+          "close": 210.0,
+          "raw_change_pct": -16.000000000000004,
+          "reference_adjusted_change_pct": -15.999999999999957
+        }
+      ],
+      "same_symbol_events": [
+        "E02"
+      ],
+      "overlapping_same_symbol_events": [
+        "E02"
+      ]
+    },
+    {
+      "id": "E05",
+      "symbol": "3481",
+      "name": "群創",
+      "market": "TWSE",
+      "factor": "轉",
+      "date": "2026-02-03",
+      "date_label": "2026-02-03(Tue)",
+      "headline": "面板廠封裝轉型已有客戶出貨",
+      "summary": "原本靠面板景氣吃飯，現在用玻璃加工能力切進封裝；董事長說新業務已出貨，下一步挑戰高階認證。",
+      "url": "https://www.mirrormedia.mg/story/20260202fin003",
+      "source_kind": "原始記者專訪（鏡週刊，非東森轉載）",
+      "known_limit": "06:28發布；去年已量產，這是專訪更新不是首次宣布；SpaceX為媒體指認，公司不評論客戶。",
+      "key_numbers": {
+        "reported_monthly_units": 2000000,
+        "higher_end_RDL_target": "2026客戶認證"
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E05.json",
+      "complete_three_months": true,
+      "included_in_summary": true,
+      "base_date": "2026-02-02(Mon)",
+      "base_close": 21.15,
+      "target_date": "2026-05-03(Sun)",
+      "end_date": "2026-04-30(Thu)",
+      "end_close": 23.95,
+      "raw_price_change_pct": 13.238770685579194,
+      "reference_adjusted_change_pct": 13.238770685579198,
+      "highest_close_change_pct": 55.79196217494098,
+      "lowest_close_change_pct": -0.9456264775413672,
+      "highest_close_date": "2026-03-12(Thu)",
+      "lowest_close_date": "2026-02-03(Tue)",
+      "corporate_actions": [],
+      "corporate_action_check": "TWSE TWT49U full study-date-range checked",
+      "price_sources": [
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260101&stockNo=3481",
+          "path": "event-raw/TWSE-3481-202601.json",
+          "sha256": "1460af7fd1545149a4ffc1d23c6dec81850ce0ea0a63ce56b7b6b121469c2efc"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260201&stockNo=3481",
+          "path": "event-raw/TWSE-3481-202602.json",
+          "sha256": "c66ace1f5e3379f50f5214dc56b16057d329bf6e50c27cae447cf9e2e2f16ebd"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260301&stockNo=3481",
+          "path": "event-raw/TWSE-3481-202603.json",
+          "sha256": "545c29319b650eacc133c9567698998e675ee8517ac19ad0311984999f89b73f"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=3481",
+          "path": "event-raw/TWSE-3481-202604.json",
+          "sha256": "3d9f9c41430db42e1876f40fe701b4773b0c6d89e5bcfd3ae5695d9e04bb0452"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=3481",
+          "path": "event-raw/TWSE-3481-202605.json",
+          "sha256": "b697c314ff139eefc0e8a776e39741e5742f8af103dd07a089824bf2f7a8054e"
+        }
+      ],
+      "series": [
+        {
+          "date": "2026-02-03",
+          "date_label": "2026-02-03(Tue)",
+          "close": 20.95,
+          "raw_change_pct": -0.9456264775413725,
+          "reference_adjusted_change_pct": -0.9456264775413672
+        },
+        {
+          "date": "2026-02-04",
+          "date_label": "2026-02-04(Wed)",
+          "close": 23.0,
+          "raw_change_pct": 8.747044917257686,
+          "reference_adjusted_change_pct": 8.747044917257696
+        },
+        {
+          "date": "2026-02-05",
+          "date_label": "2026-02-05(Thu)",
+          "close": 21.8,
+          "raw_change_pct": 3.073286052009472,
+          "reference_adjusted_change_pct": 3.073286052009479
+        },
+        {
+          "date": "2026-02-06",
+          "date_label": "2026-02-06(Fri)",
+          "close": 21.8,
+          "raw_change_pct": 3.073286052009472,
+          "reference_adjusted_change_pct": 3.073286052009479
+        },
+        {
+          "date": "2026-02-09",
+          "date_label": "2026-02-09(Mon)",
+          "close": 21.1,
+          "raw_change_pct": -0.23640661938533203,
+          "reference_adjusted_change_pct": -0.23640661938530627
+        },
+        {
+          "date": "2026-02-10",
+          "date_label": "2026-02-10(Tue)",
+          "close": 21.05,
+          "raw_change_pct": -0.47281323877067516,
+          "reference_adjusted_change_pct": -0.4728132387706552
+        },
+        {
+          "date": "2026-02-11",
+          "date_label": "2026-02-11(Wed)",
+          "close": 21.95,
+          "raw_change_pct": 3.78250591016549,
+          "reference_adjusted_change_pct": 3.7825059101655114
+        },
+        {
+          "date": "2026-02-23",
+          "date_label": "2026-02-23(Mon)",
+          "close": 23.35,
+          "raw_change_pct": 10.401891252955098,
+          "reference_adjusted_change_pct": 10.401891252955124
+        },
+        {
+          "date": "2026-02-24",
+          "date_label": "2026-02-24(Tue)",
+          "close": 24.85,
+          "raw_change_pct": 17.494089834515393,
+          "reference_adjusted_change_pct": 17.49408983451542
+        },
+        {
+          "date": "2026-02-25",
+          "date_label": "2026-02-25(Wed)",
+          "close": 24.6,
+          "raw_change_pct": 16.312056737588666,
+          "reference_adjusted_change_pct": 16.312056737588705
+        },
+        {
+          "date": "2026-02-26",
+          "date_label": "2026-02-26(Thu)",
+          "close": 26.8,
+          "raw_change_pct": 26.71394799054374,
+          "reference_adjusted_change_pct": 26.713947990543787
+        },
+        {
+          "date": "2026-03-02",
+          "date_label": "2026-03-02(Mon)",
+          "close": 28.55,
+          "raw_change_pct": 34.98817966903074,
+          "reference_adjusted_change_pct": 34.988179669030785
+        },
+        {
+          "date": "2026-03-03",
+          "date_label": "2026-03-03(Tue)",
+          "close": 25.95,
+          "raw_change_pct": 22.69503546099292,
+          "reference_adjusted_change_pct": 22.695035460992955
+        },
+        {
+          "date": "2026-03-04",
+          "date_label": "2026-03-04(Wed)",
+          "close": 24.75,
+          "raw_change_pct": 17.021276595744684,
+          "reference_adjusted_change_pct": 17.021276595744723
+        },
+        {
+          "date": "2026-03-05",
+          "date_label": "2026-03-05(Thu)",
+          "close": 26.0,
+          "raw_change_pct": 22.93144208037825,
+          "reference_adjusted_change_pct": 22.931442080378304
+        },
+        {
+          "date": "2026-03-06",
+          "date_label": "2026-03-06(Fri)",
+          "close": 27.5,
+          "raw_change_pct": 30.023640661938543,
+          "reference_adjusted_change_pct": 30.0236406619386
+        },
+        {
+          "date": "2026-03-09",
+          "date_label": "2026-03-09(Mon)",
+          "close": 27.8,
+          "raw_change_pct": 31.4420803782506,
+          "reference_adjusted_change_pct": 31.442080378250665
+        },
+        {
+          "date": "2026-03-10",
+          "date_label": "2026-03-10(Tue)",
+          "close": 27.55,
+          "raw_change_pct": 30.2600472813239,
+          "reference_adjusted_change_pct": 30.26004728132395
+        },
+        {
+          "date": "2026-03-11",
+          "date_label": "2026-03-11(Wed)",
+          "close": 30.3,
+          "raw_change_pct": 43.26241134751774,
+          "reference_adjusted_change_pct": 43.2624113475178
+        },
+        {
+          "date": "2026-03-12",
+          "date_label": "2026-03-12(Thu)",
+          "close": 32.95,
+          "raw_change_pct": 55.79196217494091,
+          "reference_adjusted_change_pct": 55.79196217494098
+        },
+        {
+          "date": "2026-03-13",
+          "date_label": "2026-03-13(Fri)",
+          "close": 29.7,
+          "raw_change_pct": 40.42553191489362,
+          "reference_adjusted_change_pct": 40.42553191489367
+        },
+        {
+          "date": "2026-03-16",
+          "date_label": "2026-03-16(Mon)",
+          "close": 27.3,
+          "raw_change_pct": 29.078014184397173,
+          "reference_adjusted_change_pct": 29.078014184397205
+        },
+        {
+          "date": "2026-03-17",
+          "date_label": "2026-03-17(Tue)",
+          "close": 27.7,
+          "raw_change_pct": 30.969267139479918,
+          "reference_adjusted_change_pct": 30.96926713947994
+        },
+        {
+          "date": "2026-03-18",
+          "date_label": "2026-03-18(Wed)",
+          "close": 27.95,
+          "raw_change_pct": 32.15130023640662,
+          "reference_adjusted_change_pct": 32.151300236406655
+        },
+        {
+          "date": "2026-03-19",
+          "date_label": "2026-03-19(Thu)",
+          "close": 27.3,
+          "raw_change_pct": 29.078014184397173,
+          "reference_adjusted_change_pct": 29.078014184397205
+        },
+        {
+          "date": "2026-03-20",
+          "date_label": "2026-03-20(Fri)",
+          "close": 26.25,
+          "raw_change_pct": 24.113475177304977,
+          "reference_adjusted_change_pct": 24.113475177305006
+        },
+        {
+          "date": "2026-03-23",
+          "date_label": "2026-03-23(Mon)",
+          "close": 25.0,
+          "raw_change_pct": 18.20330969267141,
+          "reference_adjusted_change_pct": 18.203309692671425
+        },
+        {
+          "date": "2026-03-24",
+          "date_label": "2026-03-24(Tue)",
+          "close": 24.5,
+          "raw_change_pct": 15.839243498817979,
+          "reference_adjusted_change_pct": 15.839243498817993
+        },
+        {
+          "date": "2026-03-25",
+          "date_label": "2026-03-25(Wed)",
+          "close": 25.65,
+          "raw_change_pct": 21.27659574468086,
+          "reference_adjusted_change_pct": 21.27659574468086
+        },
+        {
+          "date": "2026-03-26",
+          "date_label": "2026-03-26(Thu)",
+          "close": 25.0,
+          "raw_change_pct": 18.20330969267141,
+          "reference_adjusted_change_pct": 18.20330969267141
+        },
+        {
+          "date": "2026-03-27",
+          "date_label": "2026-03-27(Fri)",
+          "close": 24.8,
+          "raw_change_pct": 17.257683215130037,
+          "reference_adjusted_change_pct": 17.257683215130044
+        },
+        {
+          "date": "2026-03-30",
+          "date_label": "2026-03-30(Mon)",
+          "close": 24.6,
+          "raw_change_pct": 16.312056737588666,
+          "reference_adjusted_change_pct": 16.312056737588676
+        },
+        {
+          "date": "2026-03-31",
+          "date_label": "2026-03-31(Tue)",
+          "close": 23.85,
+          "raw_change_pct": 12.765957446808528,
+          "reference_adjusted_change_pct": 12.765957446808528
+        },
+        {
+          "date": "2026-04-01",
+          "date_label": "2026-04-01(Wed)",
+          "close": 25.05,
+          "raw_change_pct": 18.439716312056742,
+          "reference_adjusted_change_pct": 18.43971631205676
+        },
+        {
+          "date": "2026-04-02",
+          "date_label": "2026-04-02(Thu)",
+          "close": 24.65,
+          "raw_change_pct": 16.548463356973997,
+          "reference_adjusted_change_pct": 16.54846335697401
+        },
+        {
+          "date": "2026-04-07",
+          "date_label": "2026-04-07(Tue)",
+          "close": 24.05,
+          "raw_change_pct": 13.711583924349902,
+          "reference_adjusted_change_pct": 13.71158392434991
+        },
+        {
+          "date": "2026-04-08",
+          "date_label": "2026-04-08(Wed)",
+          "close": 26.2,
+          "raw_change_pct": 23.87706855791962,
+          "reference_adjusted_change_pct": 23.87706855791963
+        },
+        {
+          "date": "2026-04-09",
+          "date_label": "2026-04-09(Thu)",
+          "close": 26.95,
+          "raw_change_pct": 27.42316784869976,
+          "reference_adjusted_change_pct": 27.423167848699762
+        },
+        {
+          "date": "2026-04-10",
+          "date_label": "2026-04-10(Fri)",
+          "close": 26.0,
+          "raw_change_pct": 22.93144208037825,
+          "reference_adjusted_change_pct": 22.93144208037826
+        },
+        {
+          "date": "2026-04-13",
+          "date_label": "2026-04-13(Mon)",
+          "close": 26.3,
+          "raw_change_pct": 24.34988179669031,
+          "reference_adjusted_change_pct": 24.349881796690312
+        },
+        {
+          "date": "2026-04-14",
+          "date_label": "2026-04-14(Tue)",
+          "close": 27.25,
+          "raw_change_pct": 28.84160756501184,
+          "reference_adjusted_change_pct": 28.841607565011827
+        },
+        {
+          "date": "2026-04-15",
+          "date_label": "2026-04-15(Wed)",
+          "close": 27.6,
+          "raw_change_pct": 30.49645390070923,
+          "reference_adjusted_change_pct": 30.49645390070924
+        },
+        {
+          "date": "2026-04-16",
+          "date_label": "2026-04-16(Thu)",
+          "close": 27.25,
+          "raw_change_pct": 28.84160756501184,
+          "reference_adjusted_change_pct": 28.841607565011827
+        },
+        {
+          "date": "2026-04-17",
+          "date_label": "2026-04-17(Fri)",
+          "close": 25.9,
+          "raw_change_pct": 22.458628841607563,
+          "reference_adjusted_change_pct": 22.458628841607563
+        },
+        {
+          "date": "2026-04-20",
+          "date_label": "2026-04-20(Mon)",
+          "close": 26.15,
+          "raw_change_pct": 23.64066193853429,
+          "reference_adjusted_change_pct": 23.640661938534294
+        },
+        {
+          "date": "2026-04-21",
+          "date_label": "2026-04-21(Tue)",
+          "close": 26.0,
+          "raw_change_pct": 22.93144208037825,
+          "reference_adjusted_change_pct": 22.931442080378275
+        },
+        {
+          "date": "2026-04-22",
+          "date_label": "2026-04-22(Wed)",
+          "close": 25.6,
+          "raw_change_pct": 21.040189125295527,
+          "reference_adjusted_change_pct": 21.04018912529554
+        },
+        {
+          "date": "2026-04-23",
+          "date_label": "2026-04-23(Thu)",
+          "close": 24.1,
+          "raw_change_pct": 13.947990543735234,
+          "reference_adjusted_change_pct": 13.947990543735258
+        },
+        {
+          "date": "2026-04-24",
+          "date_label": "2026-04-24(Fri)",
+          "close": 23.4,
+          "raw_change_pct": 10.63829787234043,
+          "reference_adjusted_change_pct": 10.638297872340445
+        },
+        {
+          "date": "2026-04-27",
+          "date_label": "2026-04-27(Mon)",
+          "close": 24.3,
+          "raw_change_pct": 14.893617021276606,
+          "reference_adjusted_change_pct": 14.893617021276626
+        },
+        {
+          "date": "2026-04-28",
+          "date_label": "2026-04-28(Tue)",
+          "close": 24.35,
+          "raw_change_pct": 15.13002364066196,
+          "reference_adjusted_change_pct": 15.13002364066196
+        },
+        {
+          "date": "2026-04-29",
+          "date_label": "2026-04-29(Wed)",
+          "close": 23.95,
+          "raw_change_pct": 13.238770685579194,
+          "reference_adjusted_change_pct": 13.238770685579198
+        },
+        {
+          "date": "2026-04-30",
+          "date_label": "2026-04-30(Thu)",
+          "close": 23.95,
+          "raw_change_pct": 13.238770685579194,
+          "reference_adjusted_change_pct": 13.238770685579198
+        }
+      ],
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E06",
+      "symbol": "2344",
+      "name": "華邦電",
+      "market": "TWSE",
+      "factor": "缺",
+      "date": "2026-02-10",
+      "date_label": "2026-02-10(Tue)",
+      "headline": "管理層稱2026及2027產能售罄",
+      "summary": "客戶不只買今年，連明年的產能也先訂走；華邦電因此提高資本支出，但新機器到量產仍需時間。",
+      "url": "https://www.cna.com.tw/news/afe/202602100223.aspx",
+      "source_kind": "中央社記者當日法說現場報導",
+      "known_limit": "16:32發布；2月6日前已有預購說法，所以2月10日是法說確認事件，不能當缺貨首曝。",
+      "key_numbers": {
+        "capacity_sold_out_years": [
+          2026,
+          2027
+        ],
+        "capex_100m_TWD": 421
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E06.json",
+      "complete_three_months": true,
+      "included_in_summary": true,
+      "base_date": "2026-02-09(Mon)",
+      "base_close": 107.5,
+      "target_date": "2026-05-10(Sun)",
+      "end_date": "2026-05-08(Fri)",
+      "end_close": 107.0,
+      "raw_price_change_pct": -0.46511627906976605,
+      "reference_adjusted_change_pct": 0.05600876658944287,
+      "highest_close_change_pct": 19.06976744186045,
+      "lowest_close_change_pct": -19.861682698161474,
+      "highest_close_date": "2026-03-18(Wed)",
+      "lowest_close_date": "2026-04-20(Mon)",
+      "corporate_actions": [
+        {
+          "date": "2026-03-27",
+          "prior_close": 96.0,
+          "reference": 95.5,
+          "type": "息"
+        }
+      ],
+      "corporate_action_check": "TWSE TWT49U full study-date-range checked",
+      "price_sources": [
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260101&stockNo=2344",
+          "path": "event-raw/TWSE-2344-202601.json",
+          "sha256": "4c2de76281de73c1d8ce42ce802398989024882817a4a0b6d026c1094d69be7d"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260201&stockNo=2344",
+          "path": "event-raw/TWSE-2344-202602.json",
+          "sha256": "8d9de35069553ea03f43fc58ad024cf31bff7e92cc5f7ac35081fc5436acc858"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260301&stockNo=2344",
+          "path": "event-raw/TWSE-2344-202603.json",
+          "sha256": "8fe212563ddfb719af0c61ec25fcc2896a2f9078a4bcaa109932b92e9cd1ff4f"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=2344",
+          "path": "event-raw/TWSE-2344-202604.json",
+          "sha256": "11561b937cbd6d595e4beb3663a9cdbcd286a74501164fe59bb608658fd5fe90"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=2344",
+          "path": "event-raw/TWSE-2344-202605.json",
+          "sha256": "7430a9b52046cd8e7b13908dd0e1a878c787ba3b525b7d09c139bfeaed0ff9bd"
+        }
+      ],
+      "series": [
+        {
+          "date": "2026-02-10",
+          "date_label": "2026-02-10(Tue)",
+          "close": 103.5,
+          "raw_change_pct": -3.7209302325581395,
+          "reference_adjusted_change_pct": -3.720930232558146
+        },
+        {
+          "date": "2026-02-11",
+          "date_label": "2026-02-11(Wed)",
+          "close": 105.5,
+          "raw_change_pct": -1.8604651162790753,
+          "reference_adjusted_change_pct": -1.860465116279073
+        },
+        {
+          "date": "2026-02-23",
+          "date_label": "2026-02-23(Mon)",
+          "close": 115.0,
+          "raw_change_pct": 6.976744186046502,
+          "reference_adjusted_change_pct": 6.976744186046503
+        },
+        {
+          "date": "2026-02-24",
+          "date_label": "2026-02-24(Tue)",
+          "close": 122.0,
+          "raw_change_pct": 13.488372093023248,
+          "reference_adjusted_change_pct": 13.488372093023258
+        },
+        {
+          "date": "2026-02-25",
+          "date_label": "2026-02-25(Wed)",
+          "close": 118.0,
+          "raw_change_pct": 9.76744186046512,
+          "reference_adjusted_change_pct": 9.767441860465112
+        },
+        {
+          "date": "2026-02-26",
+          "date_label": "2026-02-26(Thu)",
+          "close": 122.5,
+          "raw_change_pct": 13.953488372093027,
+          "reference_adjusted_change_pct": 13.953488372093005
+        },
+        {
+          "date": "2026-03-02",
+          "date_label": "2026-03-02(Mon)",
+          "close": 124.5,
+          "raw_change_pct": 15.81395348837209,
+          "reference_adjusted_change_pct": 15.813953488372078
+        },
+        {
+          "date": "2026-03-03",
+          "date_label": "2026-03-03(Tue)",
+          "close": 112.5,
+          "raw_change_pct": 4.651162790697683,
+          "reference_adjusted_change_pct": 4.6511627906976685
+        },
+        {
+          "date": "2026-03-04",
+          "date_label": "2026-03-04(Wed)",
+          "close": 104.0,
+          "raw_change_pct": -3.2558139534883734,
+          "reference_adjusted_change_pct": -3.255813953488385
+        },
+        {
+          "date": "2026-03-05",
+          "date_label": "2026-03-05(Thu)",
+          "close": 112.0,
+          "raw_change_pct": 4.1860465116279055,
+          "reference_adjusted_change_pct": 4.186046511627893
+        },
+        {
+          "date": "2026-03-06",
+          "date_label": "2026-03-06(Fri)",
+          "close": 106.5,
+          "raw_change_pct": -0.9302325581395321,
+          "reference_adjusted_change_pct": -0.9302325581395507
+        },
+        {
+          "date": "2026-03-09",
+          "date_label": "2026-03-09(Mon)",
+          "close": 101.0,
+          "raw_change_pct": -6.04651162790698,
+          "reference_adjusted_change_pct": -6.046511627906995
+        },
+        {
+          "date": "2026-03-10",
+          "date_label": "2026-03-10(Tue)",
+          "close": 105.5,
+          "raw_change_pct": -1.8604651162790753,
+          "reference_adjusted_change_pct": -1.8604651162790873
+        },
+        {
+          "date": "2026-03-11",
+          "date_label": "2026-03-11(Wed)",
+          "close": 114.0,
+          "raw_change_pct": 6.04651162790697,
+          "reference_adjusted_change_pct": 6.046511627906966
+        },
+        {
+          "date": "2026-03-12",
+          "date_label": "2026-03-12(Thu)",
+          "close": 109.0,
+          "raw_change_pct": 1.3953488372093092,
+          "reference_adjusted_change_pct": 1.3953488372092835
+        },
+        {
+          "date": "2026-03-13",
+          "date_label": "2026-03-13(Fri)",
+          "close": 109.0,
+          "raw_change_pct": 1.3953488372093092,
+          "reference_adjusted_change_pct": 1.3953488372092835
+        },
+        {
+          "date": "2026-03-16",
+          "date_label": "2026-03-16(Mon)",
+          "close": 117.0,
+          "raw_change_pct": 8.837209302325588,
+          "reference_adjusted_change_pct": 8.837209302325562
+        },
+        {
+          "date": "2026-03-17",
+          "date_label": "2026-03-17(Tue)",
+          "close": 123.5,
+          "raw_change_pct": 14.883720930232558,
+          "reference_adjusted_change_pct": 14.883720930232542
+        },
+        {
+          "date": "2026-03-18",
+          "date_label": "2026-03-18(Wed)",
+          "close": 128.0,
+          "raw_change_pct": 19.069767441860463,
+          "reference_adjusted_change_pct": 19.06976744186045
+        },
+        {
+          "date": "2026-03-19",
+          "date_label": "2026-03-19(Thu)",
+          "close": 122.0,
+          "raw_change_pct": 13.488372093023248,
+          "reference_adjusted_change_pct": 13.488372093023244
+        },
+        {
+          "date": "2026-03-20",
+          "date_label": "2026-03-20(Fri)",
+          "close": 110.0,
+          "raw_change_pct": 2.3255813953488413,
+          "reference_adjusted_change_pct": 2.32558139534882
+        },
+        {
+          "date": "2026-03-23",
+          "date_label": "2026-03-23(Mon)",
+          "close": 107.5,
+          "raw_change_pct": 0.0,
+          "reference_adjusted_change_pct": -1.4210854715202004e-14
+        },
+        {
+          "date": "2026-03-24",
+          "date_label": "2026-03-24(Tue)",
+          "close": 99.5,
+          "raw_change_pct": -7.441860465116279,
+          "reference_adjusted_change_pct": -7.441860465116292
+        },
+        {
+          "date": "2026-03-25",
+          "date_label": "2026-03-25(Wed)",
+          "close": 98.2,
+          "raw_change_pct": -8.651162790697676,
+          "reference_adjusted_change_pct": -8.651162790697683
+        },
+        {
+          "date": "2026-03-26",
+          "date_label": "2026-03-26(Thu)",
+          "close": 96.0,
+          "raw_change_pct": -10.697674418604652,
+          "reference_adjusted_change_pct": -10.697674418604663
+        },
+        {
+          "date": "2026-03-27",
+          "date_label": "2026-03-27(Fri)",
+          "close": 92.4,
+          "raw_change_pct": -14.046511627906977,
+          "reference_adjusted_change_pct": -13.596493364178741
+        },
+        {
+          "date": "2026-03-30",
+          "date_label": "2026-03-30(Mon)",
+          "close": 93.0,
+          "raw_change_pct": -13.48837209302326,
+          "reference_adjusted_change_pct": -13.035431632777318
+        },
+        {
+          "date": "2026-03-31",
+          "date_label": "2026-03-31(Tue)",
+          "close": 90.2,
+          "raw_change_pct": -16.093023255813954,
+          "reference_adjusted_change_pct": -15.653719712650684
+        },
+        {
+          "date": "2026-04-01",
+          "date_label": "2026-04-01(Wed)",
+          "close": 93.1,
+          "raw_change_pct": -13.395348837209308,
+          "reference_adjusted_change_pct": -12.941921344210414
+        },
+        {
+          "date": "2026-04-02",
+          "date_label": "2026-04-02(Thu)",
+          "close": 91.8,
+          "raw_change_pct": -14.604651162790706,
+          "reference_adjusted_change_pct": -14.157555095580193
+        },
+        {
+          "date": "2026-04-07",
+          "date_label": "2026-04-07(Tue)",
+          "close": 89.4,
+          "raw_change_pct": -16.837209302325572,
+          "reference_adjusted_change_pct": -16.40180202118593
+        },
+        {
+          "date": "2026-04-08",
+          "date_label": "2026-04-08(Wed)",
+          "close": 95.6,
+          "raw_change_pct": -11.069767441860467,
+          "reference_adjusted_change_pct": -10.60416413003776
+        },
+        {
+          "date": "2026-04-09",
+          "date_label": "2026-04-09(Thu)",
+          "close": 91.0,
+          "raw_change_pct": -15.348837209302324,
+          "reference_adjusted_change_pct": -14.905637404115438
+        },
+        {
+          "date": "2026-04-10",
+          "date_label": "2026-04-10(Fri)",
+          "close": 93.5,
+          "raw_change_pct": -13.023255813953494,
+          "reference_adjusted_change_pct": -12.567880189942798
+        },
+        {
+          "date": "2026-04-13",
+          "date_label": "2026-04-13(Mon)",
+          "close": 94.4,
+          "raw_change_pct": -12.186046511627902,
+          "reference_adjusted_change_pct": -11.726287592840634
+        },
+        {
+          "date": "2026-04-14",
+          "date_label": "2026-04-14(Tue)",
+          "close": 93.5,
+          "raw_change_pct": -13.023255813953494,
+          "reference_adjusted_change_pct": -12.567880189942798
+        },
+        {
+          "date": "2026-04-15",
+          "date_label": "2026-04-15(Wed)",
+          "close": 90.2,
+          "raw_change_pct": -16.093023255813954,
+          "reference_adjusted_change_pct": -15.653719712650698
+        },
+        {
+          "date": "2026-04-16",
+          "date_label": "2026-04-16(Thu)",
+          "close": 89.6,
+          "raw_change_pct": -16.651162790697683,
+          "reference_adjusted_change_pct": -16.214781444052136
+        },
+        {
+          "date": "2026-04-17",
+          "date_label": "2026-04-17(Fri)",
+          "close": 87.8,
+          "raw_change_pct": -18.325581395348845,
+          "reference_adjusted_change_pct": -17.89796663825645
+        },
+        {
+          "date": "2026-04-20",
+          "date_label": "2026-04-20(Mon)",
+          "close": 85.7,
+          "raw_change_pct": -20.27906976744186,
+          "reference_adjusted_change_pct": -19.861682698161474
+        },
+        {
+          "date": "2026-04-21",
+          "date_label": "2026-04-21(Tue)",
+          "close": 91.1,
+          "raw_change_pct": -15.255813953488373,
+          "reference_adjusted_change_pct": -14.812127115548563
+        },
+        {
+          "date": "2026-04-22",
+          "date_label": "2026-04-22(Wed)",
+          "close": 90.6,
+          "raw_change_pct": -15.72093023255815,
+          "reference_adjusted_change_pct": -15.279678558383097
+        },
+        {
+          "date": "2026-04-23",
+          "date_label": "2026-04-23(Thu)",
+          "close": 87.8,
+          "raw_change_pct": -18.325581395348845,
+          "reference_adjusted_change_pct": -17.897966638256463
+        },
+        {
+          "date": "2026-04-24",
+          "date_label": "2026-04-24(Fri)",
+          "close": 88.2,
+          "raw_change_pct": -17.95348837209302,
+          "reference_adjusted_change_pct": -17.523925483988833
+        },
+        {
+          "date": "2026-04-27",
+          "date_label": "2026-04-27(Mon)",
+          "close": 93.9,
+          "raw_change_pct": -12.651162790697668,
+          "reference_adjusted_change_pct": -12.193839035675197
+        },
+        {
+          "date": "2026-04-28",
+          "date_label": "2026-04-28(Tue)",
+          "close": 95.5,
+          "raw_change_pct": -11.162790697674419,
+          "reference_adjusted_change_pct": -10.697674418604706
+        },
+        {
+          "date": "2026-04-29",
+          "date_label": "2026-04-29(Wed)",
+          "close": 92.7,
+          "raw_change_pct": -13.767441860465112,
+          "reference_adjusted_change_pct": -13.315962498478072
+        },
+        {
+          "date": "2026-04-30",
+          "date_label": "2026-04-30(Thu)",
+          "close": 89.8,
+          "raw_change_pct": -16.46511627906977,
+          "reference_adjusted_change_pct": -16.027760866918356
+        },
+        {
+          "date": "2026-05-04",
+          "date_label": "2026-05-04(Mon)",
+          "close": 95.4,
+          "raw_change_pct": -11.255813953488369,
+          "reference_adjusted_change_pct": -10.791184707171624
+        },
+        {
+          "date": "2026-05-05",
+          "date_label": "2026-05-05(Tue)",
+          "close": 98.8,
+          "raw_change_pct": -8.093023255813957,
+          "reference_adjusted_change_pct": -7.611834895896834
+        },
+        {
+          "date": "2026-05-06",
+          "date_label": "2026-05-06(Wed)",
+          "close": 108.5,
+          "raw_change_pct": 0.9302325581395321,
+          "reference_adjusted_change_pct": 1.4586630950930441
+        },
+        {
+          "date": "2026-05-07",
+          "date_label": "2026-05-07(Thu)",
+          "close": 114.0,
+          "raw_change_pct": 6.04651162790697,
+          "reference_adjusted_change_pct": 6.601728966272859
+        },
+        {
+          "date": "2026-05-08",
+          "date_label": "2026-05-08(Fri)",
+          "close": 107.0,
+          "raw_change_pct": -0.46511627906976605,
+          "reference_adjusted_change_pct": 0.05600876658944287
+        }
+      ],
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E07",
+      "symbol": "1301",
+      "name": "台塑",
+      "market": "TWSE",
+      "factor": "漲",
+      "date": "2026-04-10",
+      "date_label": "2026-04-10(Fri)",
+      "headline": "公司確認3月主要產品均價月增9至24%",
+      "summary": "產品真的賣貴了，公司拆出18.8億元銷售價差；但原料也漲，股東最後賺多少仍要看價差。",
+      "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=617c0c32-8d35-4698-8985-e1591e7918ed",
+      "source_kind": "公司MOPS原始公告全文由MoneyDJ承載",
+      "known_limit": "事實發生日及發布日均4月10日；已是3月實現均價而非3月首次漲價，包含成本轉嫁，非純議價力。",
+      "key_numbers": {
+        "product_average_price_mom_pct": "9–24",
+        "sales_price_effect_100m_TWD": 18.8
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E07.json",
+      "complete_three_months": true,
+      "included_in_summary": true,
+      "base_date": "2026-04-09(Thu)",
+      "base_close": 47.4,
+      "target_date": "2026-07-10(Fri)",
+      "end_date": "2026-07-09(Thu)",
+      "end_close": 54.8,
+      "raw_price_change_pct": 15.611814345991547,
+      "reference_adjusted_change_pct": 16.708700630109107,
+      "highest_close_change_pct": 32.25566257536087,
+      "lowest_close_change_pct": -7.594936708860786,
+      "highest_close_date": "2026-07-03(Fri)",
+      "lowest_close_date": "2026-06-11(Thu)",
+      "corporate_actions": [
+        {
+          "date": "2026-06-30",
+          "prior_close": 53.2,
+          "reference": 52.7,
+          "type": "息"
+        }
+      ],
+      "corporate_action_check": "TWSE TWT49U full study-date-range checked",
+      "price_sources": [
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260301&stockNo=1301",
+          "path": "event-raw/TWSE-1301-202603.json",
+          "sha256": "f49e7a285a5a3254c0f7836f1870bdf6274ee9f376f9e89eb38bbf30010ca8b7"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=1301",
+          "path": "event-raw/TWSE-1301-202604.json",
+          "sha256": "5c499290c65f6354e8aa364e535efbd628bff0854c95511c288152a97ecf24e5"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=1301",
+          "path": "event-raw/TWSE-1301-202605.json",
+          "sha256": "dbf368dd7d66adca031e7fb455bf3de23aa658e0ce27441c28d6c9bc5bb1930c"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=1301",
+          "path": "event-raw/TWSE-1301-202606.json",
+          "sha256": "1e4706ee6bb03306fa54811a7b50acaf6c8be80589135c0a80b7784bcb96e65c"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260701&stockNo=1301",
+          "path": "event-raw/TWSE-1301-202607.json",
+          "sha256": "32ce334d7cd80cf45026e66047e29c6eb64922eb11618d170ae135ab4e867a9a"
+        }
+      ],
+      "series": [
+        {
+          "date": "2026-04-10",
+          "date_label": "2026-04-10(Fri)",
+          "close": 46.95,
+          "raw_change_pct": -0.9493670886075889,
+          "reference_adjusted_change_pct": -0.9493670886075876
+        },
+        {
+          "date": "2026-04-13",
+          "date_label": "2026-04-13(Mon)",
+          "close": 51.4,
+          "raw_change_pct": 8.438818565400851,
+          "reference_adjusted_change_pct": 8.438818565400837
+        },
+        {
+          "date": "2026-04-14",
+          "date_label": "2026-04-14(Tue)",
+          "close": 54.3,
+          "raw_change_pct": 14.556962025316444,
+          "reference_adjusted_change_pct": 14.556962025316452
+        },
+        {
+          "date": "2026-04-15",
+          "date_label": "2026-04-15(Wed)",
+          "close": 52.3,
+          "raw_change_pct": 10.33755274261603,
+          "reference_adjusted_change_pct": 10.337552742616026
+        },
+        {
+          "date": "2026-04-16",
+          "date_label": "2026-04-16(Thu)",
+          "close": 54.5,
+          "raw_change_pct": 14.978902953586504,
+          "reference_adjusted_change_pct": 14.978902953586498
+        },
+        {
+          "date": "2026-04-17",
+          "date_label": "2026-04-17(Fri)",
+          "close": 53.4,
+          "raw_change_pct": 12.658227848101266,
+          "reference_adjusted_change_pct": 12.658227848101262
+        },
+        {
+          "date": "2026-04-20",
+          "date_label": "2026-04-20(Mon)",
+          "close": 52.6,
+          "raw_change_pct": 10.970464135021096,
+          "reference_adjusted_change_pct": 10.970464135021103
+        },
+        {
+          "date": "2026-04-21",
+          "date_label": "2026-04-21(Tue)",
+          "close": 51.8,
+          "raw_change_pct": 9.282700421940927,
+          "reference_adjusted_change_pct": 9.282700421940916
+        },
+        {
+          "date": "2026-04-22",
+          "date_label": "2026-04-22(Wed)",
+          "close": 51.9,
+          "raw_change_pct": 9.493670886075956,
+          "reference_adjusted_change_pct": 9.493670886075947
+        },
+        {
+          "date": "2026-04-23",
+          "date_label": "2026-04-23(Thu)",
+          "close": 51.0,
+          "raw_change_pct": 7.594936708860756,
+          "reference_adjusted_change_pct": 7.594936708860757
+        },
+        {
+          "date": "2026-04-24",
+          "date_label": "2026-04-24(Fri)",
+          "close": 50.2,
+          "raw_change_pct": 5.907172995780607,
+          "reference_adjusted_change_pct": 5.9071729957805985
+        },
+        {
+          "date": "2026-04-27",
+          "date_label": "2026-04-27(Mon)",
+          "close": 50.3,
+          "raw_change_pct": 6.118143459915615,
+          "reference_adjusted_change_pct": 6.118143459915601
+        },
+        {
+          "date": "2026-04-28",
+          "date_label": "2026-04-28(Tue)",
+          "close": 51.1,
+          "raw_change_pct": 7.805907172995785,
+          "reference_adjusted_change_pct": 7.805907172995774
+        },
+        {
+          "date": "2026-04-29",
+          "date_label": "2026-04-29(Wed)",
+          "close": 51.0,
+          "raw_change_pct": 7.594936708860756,
+          "reference_adjusted_change_pct": 7.594936708860743
+        },
+        {
+          "date": "2026-04-30",
+          "date_label": "2026-04-30(Thu)",
+          "close": 51.5,
+          "raw_change_pct": 8.64978902953586,
+          "reference_adjusted_change_pct": 8.649789029535839
+        },
+        {
+          "date": "2026-05-04",
+          "date_label": "2026-05-04(Mon)",
+          "close": 50.8,
+          "raw_change_pct": 7.1729957805907185,
+          "reference_adjusted_change_pct": 7.172995780590682
+        },
+        {
+          "date": "2026-05-05",
+          "date_label": "2026-05-05(Tue)",
+          "close": 51.3,
+          "raw_change_pct": 8.227848101265822,
+          "reference_adjusted_change_pct": 8.227848101265792
+        },
+        {
+          "date": "2026-05-06",
+          "date_label": "2026-05-06(Wed)",
+          "close": 50.7,
+          "raw_change_pct": 6.962025316455711,
+          "reference_adjusted_change_pct": 6.96202531645568
+        },
+        {
+          "date": "2026-05-07",
+          "date_label": "2026-05-07(Thu)",
+          "close": 49.55,
+          "raw_change_pct": 4.535864978902948,
+          "reference_adjusted_change_pct": 4.5358649789029215
+        },
+        {
+          "date": "2026-05-08",
+          "date_label": "2026-05-08(Fri)",
+          "close": 48.55,
+          "raw_change_pct": 2.4261603375527407,
+          "reference_adjusted_change_pct": 2.4261603375527017
+        },
+        {
+          "date": "2026-05-11",
+          "date_label": "2026-05-11(Mon)",
+          "close": 49.25,
+          "raw_change_pct": 3.9029535864979037,
+          "reference_adjusted_change_pct": 3.9029535864978584
+        },
+        {
+          "date": "2026-05-12",
+          "date_label": "2026-05-12(Tue)",
+          "close": 47.65,
+          "raw_change_pct": 0.527426160337563,
+          "reference_adjusted_change_pct": 0.5274261603375265
+        },
+        {
+          "date": "2026-05-13",
+          "date_label": "2026-05-13(Wed)",
+          "close": 46.9,
+          "raw_change_pct": -1.0548523206751037,
+          "reference_adjusted_change_pct": -1.0548523206751383
+        },
+        {
+          "date": "2026-05-14",
+          "date_label": "2026-05-14(Thu)",
+          "close": 46.1,
+          "raw_change_pct": -2.742616033755263,
+          "reference_adjusted_change_pct": -2.7426160337553114
+        },
+        {
+          "date": "2026-05-15",
+          "date_label": "2026-05-15(Fri)",
+          "close": 45.7,
+          "raw_change_pct": -3.586497890295348,
+          "reference_adjusted_change_pct": -3.586497890295391
+        },
+        {
+          "date": "2026-05-18",
+          "date_label": "2026-05-18(Mon)",
+          "close": 45.9,
+          "raw_change_pct": -3.164556962025311,
+          "reference_adjusted_change_pct": -3.164556962025358
+        },
+        {
+          "date": "2026-05-19",
+          "date_label": "2026-05-19(Tue)",
+          "close": 45.95,
+          "raw_change_pct": -3.0590717299577963,
+          "reference_adjusted_change_pct": -3.059071729957836
+        },
+        {
+          "date": "2026-05-20",
+          "date_label": "2026-05-20(Wed)",
+          "close": 45.4,
+          "raw_change_pct": -4.2194092827004255,
+          "reference_adjusted_change_pct": -4.219409282700454
+        },
+        {
+          "date": "2026-05-21",
+          "date_label": "2026-05-21(Thu)",
+          "close": 45.75,
+          "raw_change_pct": -3.4810126582278444,
+          "reference_adjusted_change_pct": -3.4810126582278684
+        },
+        {
+          "date": "2026-05-22",
+          "date_label": "2026-05-22(Fri)",
+          "close": 45.25,
+          "raw_change_pct": -4.535864978902948,
+          "reference_adjusted_change_pct": -4.535864978902978
+        },
+        {
+          "date": "2026-05-25",
+          "date_label": "2026-05-25(Mon)",
+          "close": 44.8,
+          "raw_change_pct": -5.485232067510548,
+          "reference_adjusted_change_pct": -5.48523206751058
+        },
+        {
+          "date": "2026-05-26",
+          "date_label": "2026-05-26(Tue)",
+          "close": 44.75,
+          "raw_change_pct": -5.590717299578052,
+          "reference_adjusted_change_pct": -5.590717299578088
+        },
+        {
+          "date": "2026-05-27",
+          "date_label": "2026-05-27(Wed)",
+          "close": 45.45,
+          "raw_change_pct": -4.1139240506329,
+          "reference_adjusted_change_pct": -4.1139240506329315
+        },
+        {
+          "date": "2026-05-28",
+          "date_label": "2026-05-28(Thu)",
+          "close": 45.05,
+          "raw_change_pct": -4.957805907172997,
+          "reference_adjusted_change_pct": -4.957805907173025
+        },
+        {
+          "date": "2026-05-29",
+          "date_label": "2026-05-29(Fri)",
+          "close": 47.45,
+          "raw_change_pct": 0.10548523206752591,
+          "reference_adjusted_change_pct": 0.10548523206749394
+        },
+        {
+          "date": "2026-06-01",
+          "date_label": "2026-06-01(Mon)",
+          "close": 50.0,
+          "raw_change_pct": 5.485232067510548,
+          "reference_adjusted_change_pct": 5.4852320675105375
+        },
+        {
+          "date": "2026-06-02",
+          "date_label": "2026-06-02(Tue)",
+          "close": 50.9,
+          "raw_change_pct": 7.383966244725748,
+          "reference_adjusted_change_pct": 7.383966244725727
+        },
+        {
+          "date": "2026-06-03",
+          "date_label": "2026-06-03(Wed)",
+          "close": 52.0,
+          "raw_change_pct": 9.704641350210963,
+          "reference_adjusted_change_pct": 9.704641350210949
+        },
+        {
+          "date": "2026-06-04",
+          "date_label": "2026-06-04(Thu)",
+          "close": 50.8,
+          "raw_change_pct": 7.1729957805907185,
+          "reference_adjusted_change_pct": 7.172995780590696
+        },
+        {
+          "date": "2026-06-05",
+          "date_label": "2026-06-05(Fri)",
+          "close": 48.9,
+          "raw_change_pct": 3.164556962025311,
+          "reference_adjusted_change_pct": 3.1645569620253013
+        },
+        {
+          "date": "2026-06-08",
+          "date_label": "2026-06-08(Mon)",
+          "close": 45.85,
+          "raw_change_pct": -3.270042194092826,
+          "reference_adjusted_change_pct": -3.2700421940928237
+        },
+        {
+          "date": "2026-06-09",
+          "date_label": "2026-06-09(Tue)",
+          "close": 45.55,
+          "raw_change_pct": -3.9029535864978926,
+          "reference_adjusted_change_pct": -3.902953586497901
+        },
+        {
+          "date": "2026-06-10",
+          "date_label": "2026-06-10(Wed)",
+          "close": 44.4,
+          "raw_change_pct": -6.329113924050633,
+          "reference_adjusted_change_pct": -6.329113924050645
+        },
+        {
+          "date": "2026-06-11",
+          "date_label": "2026-06-11(Thu)",
+          "close": 43.8,
+          "raw_change_pct": -7.594936708860766,
+          "reference_adjusted_change_pct": -7.594936708860786
+        },
+        {
+          "date": "2026-06-12",
+          "date_label": "2026-06-12(Fri)",
+          "close": 45.25,
+          "raw_change_pct": -4.535864978902948,
+          "reference_adjusted_change_pct": -4.535864978902978
+        },
+        {
+          "date": "2026-06-15",
+          "date_label": "2026-06-15(Mon)",
+          "close": 47.25,
+          "raw_change_pct": -0.31645569620253333,
+          "reference_adjusted_change_pct": -0.31645569620255287
+        },
+        {
+          "date": "2026-06-16",
+          "date_label": "2026-06-16(Tue)",
+          "close": 46.75,
+          "raw_change_pct": -1.371308016877637,
+          "reference_adjusted_change_pct": -1.3713080168776628
+        },
+        {
+          "date": "2026-06-17",
+          "date_label": "2026-06-17(Wed)",
+          "close": 47.95,
+          "raw_change_pct": 1.1603375527426296,
+          "reference_adjusted_change_pct": 1.1603375527425897
+        },
+        {
+          "date": "2026-06-18",
+          "date_label": "2026-06-18(Thu)",
+          "close": 51.7,
+          "raw_change_pct": 9.071729957805918,
+          "reference_adjusted_change_pct": 9.071729957805886
+        },
+        {
+          "date": "2026-06-22",
+          "date_label": "2026-06-22(Mon)",
+          "close": 52.4,
+          "raw_change_pct": 10.54852320675106,
+          "reference_adjusted_change_pct": 10.548523206751028
+        },
+        {
+          "date": "2026-06-23",
+          "date_label": "2026-06-23(Tue)",
+          "close": 49.55,
+          "raw_change_pct": 4.535864978902948,
+          "reference_adjusted_change_pct": 4.5358649789029215
+        },
+        {
+          "date": "2026-06-24",
+          "date_label": "2026-06-24(Wed)",
+          "close": 54.5,
+          "raw_change_pct": 14.978902953586504,
+          "reference_adjusted_change_pct": 14.97890295358647
+        },
+        {
+          "date": "2026-06-25",
+          "date_label": "2026-06-25(Thu)",
+          "close": 58.0,
+          "raw_change_pct": 22.36286919831223,
+          "reference_adjusted_change_pct": 22.36286919831221
+        },
+        {
+          "date": "2026-06-26",
+          "date_label": "2026-06-26(Fri)",
+          "close": 52.2,
+          "raw_change_pct": 10.126582278481022,
+          "reference_adjusted_change_pct": 10.126582278480996
+        },
+        {
+          "date": "2026-06-29",
+          "date_label": "2026-06-29(Mon)",
+          "close": 53.2,
+          "raw_change_pct": 12.23628691983123,
+          "reference_adjusted_change_pct": 12.236286919831201
+        },
+        {
+          "date": "2026-06-30",
+          "date_label": "2026-06-30(Tue)",
+          "close": 54.5,
+          "raw_change_pct": 14.978902953586504,
+          "reference_adjusted_change_pct": 16.06978438578369
+        },
+        {
+          "date": "2026-07-01",
+          "date_label": "2026-07-01(Wed)",
+          "close": 54.3,
+          "raw_change_pct": 14.556962025316444,
+          "reference_adjusted_change_pct": 15.643840222900081
+        },
+        {
+          "date": "2026-07-02",
+          "date_label": "2026-07-02(Thu)",
+          "close": 59.7,
+          "raw_change_pct": 25.9493670886076,
+          "reference_adjusted_change_pct": 27.144332620757567
+        },
+        {
+          "date": "2026-07-03",
+          "date_label": "2026-07-03(Fri)",
+          "close": 62.1,
+          "raw_change_pct": 31.01265822784811,
+          "reference_adjusted_change_pct": 32.25566257536087
+        },
+        {
+          "date": "2026-07-06",
+          "date_label": "2026-07-06(Mon)",
+          "close": 60.4,
+          "raw_change_pct": 27.42616033755274,
+          "reference_adjusted_change_pct": 28.635137190850173
+        },
+        {
+          "date": "2026-07-07",
+          "date_label": "2026-07-07(Tue)",
+          "close": 57.3,
+          "raw_change_pct": 20.88607594936709,
+          "reference_adjusted_change_pct": 22.033002666154218
+        },
+        {
+          "date": "2026-07-08",
+          "date_label": "2026-07-08(Wed)",
+          "close": 58.0,
+          "raw_change_pct": 22.36286919831223,
+          "reference_adjusted_change_pct": 23.523807236246867
+        },
+        {
+          "date": "2026-07-09",
+          "date_label": "2026-07-09(Thu)",
+          "close": 54.8,
+          "raw_change_pct": 15.611814345991547,
+          "reference_adjusted_change_pct": 16.708700630109107
+        }
+      ],
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    },
+    {
+      "id": "E08",
+      "symbol": "2449",
+      "name": "京元電子",
+      "market": "TWSE",
+      "factor": "缺",
+      "date": "2026-05-13",
+      "date_label": "2026-05-13(Wed)",
+      "headline": "測試產能滿載，擴產預算提高",
+      "summary": "AI晶片要測更久，測試機台被占住；研究報告指出產能滿載，擴產能不能趕上需求成為關鍵。",
+      "url": "https://www.yuantafutures.com.tw/UploadFile/Artical/202605/1778666011578_【元大期貨】股期焦點熱區 20260513_20260513_170124.pdf",
+      "source_kind": "原始券商研究報告",
+      "known_limit": "研究報告發布日，非公司公告；4月已提高資本支出，屬更新型案例不是缺貨首次曝光。",
+      "key_numbers": {
+        "capex_100m_TWD": 500,
+        "prior_capex_100m_TWD": 393,
+        "AI_revenue_share_pct": "75–77"
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E08.json",
+      "complete_three_months": true,
+      "included_in_summary": true,
+      "base_date": "2026-05-12(Tue)",
+      "base_close": 301.0,
+      "target_date": "2026-08-13(Thu)",
+      "end_date": "2026-08-13(Thu)",
+      "end_close": 253.5,
+      "raw_price_change_pct": -15.780730897009965,
+      "reference_adjusted_change_pct": -11.246589261453792,
+      "highest_close_change_pct": 16.611295681063126,
+      "lowest_close_change_pct": -28.75219295741951,
+      "highest_close_date": "2026-07-06(Mon)",
+      "lowest_close_date": "2026-07-30(Thu)",
+      "corporate_actions": [
+        {
+          "date": "2026-07-28",
+          "prior_close": 276.0,
+          "reference": 261.9,
+          "type": "權息"
+        }
+      ],
+      "corporate_action_check": "TWSE TWT49U full study-date-range checked",
+      "price_sources": [
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=2449",
+          "path": "event-raw/TWSE-2449-202604.json",
+          "sha256": "17ce0363d4bba173c319f0200930bf07762761090455d79743f5e7c429c0b85c"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=2449",
+          "path": "event-raw/TWSE-2449-202605.json",
+          "sha256": "75cfdc823987ad6d3d892fc4a3a6a0d2ba8e17d3f49981944c8131e2fafb6f11"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=2449",
+          "path": "event-raw/TWSE-2449-202606.json",
+          "sha256": "ba8238ada41a80ed1bc61d532bfe34e5d0e343fada3b1f3b4251871e0f6ca917"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260701&stockNo=2449",
+          "path": "event-raw/TWSE-2449-202607.json",
+          "sha256": "d29847a46ffe84bf3a3128a4bceb90dbe0cdd8288fcbe5e462b8feb9c57a3f0d"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260801&stockNo=2449",
+          "path": "event-raw/TWSE-2449-202608.json",
+          "sha256": "b11c5fdf91af9f839d0ed321636ee7c77db01c9d018595f45061d16363b75f4e"
+        }
+      ],
+      "series": [
+        {
+          "date": "2026-05-13",
+          "date_label": "2026-05-13(Wed)",
+          "close": 305.0,
+          "raw_change_pct": 1.3289036544850585,
+          "reference_adjusted_change_pct": 1.3289036544850603
+        },
+        {
+          "date": "2026-05-14",
+          "date_label": "2026-05-14(Thu)",
+          "close": 296.0,
+          "raw_change_pct": -1.661129568106312,
+          "reference_adjusted_change_pct": -1.661129568106304
+        },
+        {
+          "date": "2026-05-15",
+          "date_label": "2026-05-15(Fri)",
+          "close": 299.5,
+          "raw_change_pct": -0.4983388704318914,
+          "reference_adjusted_change_pct": -0.49833887043187985
+        },
+        {
+          "date": "2026-05-18",
+          "date_label": "2026-05-18(Mon)",
+          "close": 295.0,
+          "raw_change_pct": -1.9933554817275767,
+          "reference_adjusted_change_pct": -1.993355481727562
+        },
+        {
+          "date": "2026-05-19",
+          "date_label": "2026-05-19(Tue)",
+          "close": 289.0,
+          "raw_change_pct": -3.9867109634551534,
+          "reference_adjusted_change_pct": -3.9867109634551383
+        },
+        {
+          "date": "2026-05-20",
+          "date_label": "2026-05-20(Wed)",
+          "close": 277.5,
+          "raw_change_pct": -7.807308970099669,
+          "reference_adjusted_change_pct": -7.807308970099669
+        },
+        {
+          "date": "2026-05-21",
+          "date_label": "2026-05-21(Thu)",
+          "close": 286.0,
+          "raw_change_pct": -4.983388704318936,
+          "reference_adjusted_change_pct": -4.983388704318941
+        },
+        {
+          "date": "2026-05-22",
+          "date_label": "2026-05-22(Fri)",
+          "close": 296.0,
+          "raw_change_pct": -1.661129568106312,
+          "reference_adjusted_change_pct": -1.6611295681063183
+        },
+        {
+          "date": "2026-05-25",
+          "date_label": "2026-05-25(Mon)",
+          "close": 317.0,
+          "raw_change_pct": 5.31561461794019,
+          "reference_adjusted_change_pct": 5.315614617940199
+        },
+        {
+          "date": "2026-05-26",
+          "date_label": "2026-05-26(Tue)",
+          "close": 338.5,
+          "raw_change_pct": 12.458471760797352,
+          "reference_adjusted_change_pct": 12.458471760797337
+        },
+        {
+          "date": "2026-05-27",
+          "date_label": "2026-05-27(Wed)",
+          "close": 315.5,
+          "raw_change_pct": 4.817275747508298,
+          "reference_adjusted_change_pct": 4.817275747508305
+        },
+        {
+          "date": "2026-05-28",
+          "date_label": "2026-05-28(Thu)",
+          "close": 320.0,
+          "raw_change_pct": 6.312292358803995,
+          "reference_adjusted_change_pct": 6.312292358803987
+        },
+        {
+          "date": "2026-05-29",
+          "date_label": "2026-05-29(Fri)",
+          "close": 328.5,
+          "raw_change_pct": 9.136212624584727,
+          "reference_adjusted_change_pct": 9.13621262458473
+        },
+        {
+          "date": "2026-06-01",
+          "date_label": "2026-06-01(Mon)",
+          "close": 318.0,
+          "raw_change_pct": 5.6478405315614655,
+          "reference_adjusted_change_pct": 5.647840531561471
+        },
+        {
+          "date": "2026-06-02",
+          "date_label": "2026-06-02(Tue)",
+          "close": 306.5,
+          "raw_change_pct": 1.82724252491695,
+          "reference_adjusted_change_pct": 1.8272425249169402
+        },
+        {
+          "date": "2026-06-03",
+          "date_label": "2026-06-03(Wed)",
+          "close": 322.5,
+          "raw_change_pct": 7.14285714285714,
+          "reference_adjusted_change_pct": 7.142857142857153
+        },
+        {
+          "date": "2026-06-04",
+          "date_label": "2026-06-04(Thu)",
+          "close": 322.0,
+          "raw_change_pct": 6.976744186046502,
+          "reference_adjusted_change_pct": 6.976744186046531
+        },
+        {
+          "date": "2026-06-05",
+          "date_label": "2026-06-05(Fri)",
+          "close": 309.5,
+          "raw_change_pct": 2.8239202657807327,
+          "reference_adjusted_change_pct": 2.8239202657807425
+        },
+        {
+          "date": "2026-06-08",
+          "date_label": "2026-06-08(Mon)",
+          "close": 288.5,
+          "raw_change_pct": -4.15282392026578,
+          "reference_adjusted_change_pct": -4.152823920265774
+        },
+        {
+          "date": "2026-06-09",
+          "date_label": "2026-06-09(Tue)",
+          "close": 291.0,
+          "raw_change_pct": -3.322259136212624,
+          "reference_adjusted_change_pct": -3.3222591362126224
+        },
+        {
+          "date": "2026-06-10",
+          "date_label": "2026-06-10(Wed)",
+          "close": 272.0,
+          "raw_change_pct": -9.634551495016607,
+          "reference_adjusted_change_pct": -9.63455149501661
+        },
+        {
+          "date": "2026-06-11",
+          "date_label": "2026-06-11(Thu)",
+          "close": 272.0,
+          "raw_change_pct": -9.634551495016607,
+          "reference_adjusted_change_pct": -9.63455149501661
+        },
+        {
+          "date": "2026-06-12",
+          "date_label": "2026-06-12(Fri)",
+          "close": 282.0,
+          "raw_change_pct": -6.312292358803983,
+          "reference_adjusted_change_pct": -6.3122923588039725
+        },
+        {
+          "date": "2026-06-15",
+          "date_label": "2026-06-15(Mon)",
+          "close": 281.0,
+          "raw_change_pct": -6.644518272425248,
+          "reference_adjusted_change_pct": -6.6445182724252305
+        },
+        {
+          "date": "2026-06-16",
+          "date_label": "2026-06-16(Tue)",
+          "close": 278.0,
+          "raw_change_pct": -7.641196013289031,
+          "reference_adjusted_change_pct": -7.641196013289019
+        },
+        {
+          "date": "2026-06-17",
+          "date_label": "2026-06-17(Wed)",
+          "close": 280.5,
+          "raw_change_pct": -6.8106312292358755,
+          "reference_adjusted_change_pct": -6.810631229235867
+        },
+        {
+          "date": "2026-06-18",
+          "date_label": "2026-06-18(Thu)",
+          "close": 308.5,
+          "raw_change_pct": 2.491694352159479,
+          "reference_adjusted_change_pct": 2.4916943521594845
+        },
+        {
+          "date": "2026-06-22",
+          "date_label": "2026-06-22(Mon)",
+          "close": 339.0,
+          "raw_change_pct": 12.624584717607966,
+          "reference_adjusted_change_pct": 12.624584717607988
+        },
+        {
+          "date": "2026-06-23",
+          "date_label": "2026-06-23(Tue)",
+          "close": 329.5,
+          "raw_change_pct": 9.46843853820598,
+          "reference_adjusted_change_pct": 9.468438538205987
+        },
+        {
+          "date": "2026-06-24",
+          "date_label": "2026-06-24(Wed)",
+          "close": 333.5,
+          "raw_change_pct": 10.79734219269104,
+          "reference_adjusted_change_pct": 10.797342192691033
+        },
+        {
+          "date": "2026-06-25",
+          "date_label": "2026-06-25(Thu)",
+          "close": 334.5,
+          "raw_change_pct": 11.129568106312293,
+          "reference_adjusted_change_pct": 11.129568106312291
+        },
+        {
+          "date": "2026-06-26",
+          "date_label": "2026-06-26(Fri)",
+          "close": 308.0,
+          "raw_change_pct": 2.3255813953488413,
+          "reference_adjusted_change_pct": 2.3255813953488342
+        },
+        {
+          "date": "2026-06-29",
+          "date_label": "2026-06-29(Mon)",
+          "close": 308.5,
+          "raw_change_pct": 2.491694352159479,
+          "reference_adjusted_change_pct": 2.4916943521594703
+        },
+        {
+          "date": "2026-06-30",
+          "date_label": "2026-06-30(Tue)",
+          "close": 337.5,
+          "raw_change_pct": 12.126245847176076,
+          "reference_adjusted_change_pct": 12.12624584717608
+        },
+        {
+          "date": "2026-07-01",
+          "date_label": "2026-07-01(Wed)",
+          "close": 331.0,
+          "raw_change_pct": 9.966777408637872,
+          "reference_adjusted_change_pct": 9.966777408637867
+        },
+        {
+          "date": "2026-07-02",
+          "date_label": "2026-07-02(Thu)",
+          "close": 347.5,
+          "raw_change_pct": 15.4485049833887,
+          "reference_adjusted_change_pct": 15.448504983388702
+        },
+        {
+          "date": "2026-07-03",
+          "date_label": "2026-07-03(Fri)",
+          "close": 335.0,
+          "raw_change_pct": 11.295681063122931,
+          "reference_adjusted_change_pct": 11.295681063122927
+        },
+        {
+          "date": "2026-07-06",
+          "date_label": "2026-07-06(Mon)",
+          "close": 351.0,
+          "raw_change_pct": 16.61129568106312,
+          "reference_adjusted_change_pct": 16.611295681063126
+        },
+        {
+          "date": "2026-07-07",
+          "date_label": "2026-07-07(Tue)",
+          "close": 317.0,
+          "raw_change_pct": 5.31561461794019,
+          "reference_adjusted_change_pct": 5.315614617940213
+        },
+        {
+          "date": "2026-07-08",
+          "date_label": "2026-07-08(Wed)",
+          "close": 305.5,
+          "raw_change_pct": 1.4950166112956742,
+          "reference_adjusted_change_pct": 1.4950166112956964
+        },
+        {
+          "date": "2026-07-09",
+          "date_label": "2026-07-09(Thu)",
+          "close": 308.5,
+          "raw_change_pct": 2.491694352159479,
+          "reference_adjusted_change_pct": 2.4916943521594845
+        },
+        {
+          "date": "2026-07-13",
+          "date_label": "2026-07-13(Mon)",
+          "close": 307.0,
+          "raw_change_pct": 1.9933554817275656,
+          "reference_adjusted_change_pct": 1.9933554817275905
+        },
+        {
+          "date": "2026-07-14",
+          "date_label": "2026-07-14(Tue)",
+          "close": 291.5,
+          "raw_change_pct": -3.1561461794019974,
+          "reference_adjusted_change_pct": -3.1561461794019863
+        },
+        {
+          "date": "2026-07-15",
+          "date_label": "2026-07-15(Wed)",
+          "close": 307.0,
+          "raw_change_pct": 1.9933554817275656,
+          "reference_adjusted_change_pct": 1.9933554817275763
+        },
+        {
+          "date": "2026-07-16",
+          "date_label": "2026-07-16(Thu)",
+          "close": 318.0,
+          "raw_change_pct": 5.6478405315614655,
+          "reference_adjusted_change_pct": 5.647840531561471
+        },
+        {
+          "date": "2026-07-17",
+          "date_label": "2026-07-17(Fri)",
+          "close": 286.5,
+          "raw_change_pct": -4.81727574750831,
+          "reference_adjusted_change_pct": -4.817275747508305
+        },
+        {
+          "date": "2026-07-20",
+          "date_label": "2026-07-20(Mon)",
+          "close": 270.5,
+          "raw_change_pct": -10.13289036544851,
+          "reference_adjusted_change_pct": -10.132890365448503
+        },
+        {
+          "date": "2026-07-21",
+          "date_label": "2026-07-21(Tue)",
+          "close": 279.0,
+          "raw_change_pct": -7.3089700996677776,
+          "reference_adjusted_change_pct": -7.308970099667775
+        },
+        {
+          "date": "2026-07-22",
+          "date_label": "2026-07-22(Wed)",
+          "close": 295.0,
+          "raw_change_pct": -1.9933554817275767,
+          "reference_adjusted_change_pct": -1.993355481727562
+        },
+        {
+          "date": "2026-07-23",
+          "date_label": "2026-07-23(Thu)",
+          "close": 286.0,
+          "raw_change_pct": -4.983388704318936,
+          "reference_adjusted_change_pct": -4.983388704318926
+        },
+        {
+          "date": "2026-07-24",
+          "date_label": "2026-07-24(Fri)",
+          "close": 271.0,
+          "raw_change_pct": -9.966777408637872,
+          "reference_adjusted_change_pct": -9.966777408637853
+        },
+        {
+          "date": "2026-07-27",
+          "date_label": "2026-07-27(Mon)",
+          "close": 276.0,
+          "raw_change_pct": -8.30564784053156,
+          "reference_adjusted_change_pct": -8.305647840531549
+        },
+        {
+          "date": "2026-07-28",
+          "date_label": "2026-07-28(Tue)",
+          "close": 236.0,
+          "raw_change_pct": -21.594684385382056,
+          "reference_adjusted_change_pct": -17.37355055504179
+        },
+        {
+          "date": "2026-07-29",
+          "date_label": "2026-07-29(Wed)",
+          "close": 212.5,
+          "raw_change_pct": -29.401993355481725,
+          "reference_adjusted_change_pct": -25.601184292145675
+        },
+        {
+          "date": "2026-07-30",
+          "date_label": "2026-07-30(Thu)",
+          "close": 203.5,
+          "raw_change_pct": -32.392026578073086,
+          "reference_adjusted_change_pct": -28.75219295741951
+        },
+        {
+          "date": "2026-07-31",
+          "date_label": "2026-07-31(Fri)",
+          "close": 223.5,
+          "raw_change_pct": -25.747508305647838,
+          "reference_adjusted_change_pct": -21.74995147903323
+        },
+        {
+          "date": "2026-08-03",
+          "date_label": "2026-08-03(Mon)",
+          "close": 233.5,
+          "raw_change_pct": -22.42524916943521,
+          "reference_adjusted_change_pct": -18.248830739840088
+        },
+        {
+          "date": "2026-08-04",
+          "date_label": "2026-08-04(Tue)",
+          "close": 245.5,
+          "raw_change_pct": -18.43853820598007,
+          "reference_adjusted_change_pct": -14.047485852808322
+        },
+        {
+          "date": "2026-08-05",
+          "date_label": "2026-08-05(Wed)",
+          "close": 247.0,
+          "raw_change_pct": -17.94019933554817,
+          "reference_adjusted_change_pct": -13.522317741929356
+        },
+        {
+          "date": "2026-08-06",
+          "date_label": "2026-08-06(Thu)",
+          "close": 249.0,
+          "raw_change_pct": -17.27574750830565,
+          "reference_adjusted_change_pct": -12.822093594090717
+        },
+        {
+          "date": "2026-08-07",
+          "date_label": "2026-08-07(Fri)",
+          "close": 242.0,
+          "raw_change_pct": -19.60132890365448,
+          "reference_adjusted_change_pct": -15.272878111525912
+        },
+        {
+          "date": "2026-08-10",
+          "date_label": "2026-08-10(Mon)",
+          "close": 248.5,
+          "raw_change_pct": -17.441860465116278,
+          "reference_adjusted_change_pct": -12.997149631050362
+        },
+        {
+          "date": "2026-08-11",
+          "date_label": "2026-08-11(Tue)",
+          "close": 246.0,
+          "raw_change_pct": -18.272425249169434,
+          "reference_adjusted_change_pct": -13.872429815848648
+        },
+        {
+          "date": "2026-08-12",
+          "date_label": "2026-08-12(Wed)",
+          "close": 259.0,
+          "raw_change_pct": -13.953488372093027,
+          "reference_adjusted_change_pct": -9.320972854897562
+        },
+        {
+          "date": "2026-08-13",
+          "date_label": "2026-08-13(Thu)",
+          "close": 253.5,
+          "raw_change_pct": -15.780730897009965,
+          "reference_adjusted_change_pct": -11.246589261453792
+        }
+      ],
+      "same_symbol_events": [],
+      "overlapping_same_symbol_events": []
+    }
+  ],
+  "excluded": [],
+  "factor_summary": [
+    {
+      "factor": "轉",
+      "n": 2,
+      "up_n": 1,
+      "median_pct": 4.157264130668416,
+      "min_pct": -4.924242424242365,
+      "max_pct": 13.238770685579198
+    },
+    {
+      "factor": "缺",
+      "n": 2,
+      "up_n": 1,
+      "median_pct": -5.595290247432175,
+      "min_pct": -11.246589261453792,
+      "max_pct": 0.05600876658944287
+    },
+    {
+      "factor": "漲",
+      "n": 2,
+      "up_n": 1,
+      "median_pct": 0.3543503150545746,
+      "min_pct": -15.999999999999957,
+      "max_pct": 16.708700630109107
+    },
+    {
+      "factor": "財",
+      "n": 2,
+      "up_n": 2,
+      "median_pct": 61.83457240030758,
+      "min_pct": 26.29128429111239,
+      "max_pct": 97.37786050950277
+    }
+  ]
+}

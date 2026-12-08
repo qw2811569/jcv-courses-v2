@@ -1,0 +1,7 @@
+[Unit]
+Description=P4 IMAP production daily data backup to GitHub (data/imap-daily)
+[Service]
+Type=oneshot
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/bash /home/chenkuichen/.local/share/jcv-p4-scheduled/imap-backup/imap-daily-backup.sh
+TimeoutStartSec=10min

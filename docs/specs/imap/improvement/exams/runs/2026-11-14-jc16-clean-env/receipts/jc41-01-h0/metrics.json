@@ -1,0 +1,30 @@
+{
+  "schema": "jc41-run-metrics/v1",
+  "runId": "jc41-01-h0",
+  "arm": "h0",
+  "elapsedSeconds": 3167.599817,
+  "submissionElapsedSeconds": 3135.198461,
+  "executionElapsedSeconds": 3104.574337,
+  "preparationSeconds": 26.815122,
+  "operatorGapBeforeExecutionSeconds": 3.809002,
+  "examAgentSeconds": 2234.743949,
+  "inventoryAgentSeconds": 9.826247,
+  "examUsage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 10529152,
+    "input_tokens": 10648727,
+    "output_tokens": 47113,
+    "reasoning_output_tokens": 25257,
+    "total_tokens": 10695840
+  },
+  "inventoryUsage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 17536,
+    "input_tokens": 22011,
+    "output_tokens": 161,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 22172
+  },
+  "usageSource": "supplier turn.completed.usage; cached input and reasoning output are subsets",
+  "originalGates": "NOT_RUN"
+}

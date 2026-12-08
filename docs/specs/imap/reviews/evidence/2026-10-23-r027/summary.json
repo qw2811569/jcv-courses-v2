@@ -1,0 +1,99 @@
+{
+  "schema": "p4-imap-r027-cap40/v1",
+  "at": "2026-10-23(Fri) 11:56:50 +0800",
+  "status": "STOPPED_SAFE_BEFORE_PRODUCTION_GATE_NOT_MET",
+  "pr": 20,
+  "prUrl": "https://github.com/qw2811569/jcv-courses/pull/20",
+  "r027Commit": "7519669e904e59224eab5a6b7d2e3e052135095b",
+  "sourceCommit": "c0cf2211b806c2332cd08ba188b6558902c4c884",
+  "sourceBase": "3b8e259a5d03faaef5c5eeb070b5ccc3a74424f0",
+  "sourceDiffFiles": [
+    "\"lecture/\\346\\226\\260\\346\\211\\213\\346\\212\\225\\350\\263\\207\\350\\254\\233\\345\\272\\247/industry-map/pipeline/data-tiers.test.mjs\"",
+    "\"lecture/\\346\\226\\260\\346\\211\\213\\346\\212\\225\\350\\263\\207\\350\\254\\233\\345\\272\\247/industry-map/pipeline/finmind-budget.mjs\"",
+    "\"lecture/\\346\\226\\260\\346\\211\\213\\346\\212\\225\\350\\263\\207\\350\\254\\233\\345\\272\\247/industry-map/pipeline/live.test.mjs\""
+  ],
+  "focusedTests": {
+    "budget": 4,
+    "dataTiers": 6,
+    "fail": 0,
+    "browser": false,
+    "network": false
+  },
+  "pi": {
+    "taskId": "p4-r027-cap40-review",
+    "runId": "20261023T035418Z-b0a020",
+    "status": "delivered",
+    "verdict": "YES_RUNTIME_AND_DIRECT_TESTS_ONLY",
+    "reviewSha256": "404ca63af16692c483ec79205282c271489c311bc31290c0cc2e7f87181091ff",
+    "manifestSha256": "ef4c4e880341925c45774e1e68347fc5df80929ae33fc26e400ae8620ab0233e",
+    "timeoutSec": 3600,
+    "sourceCommit": "c0cf2211b806c2332cd08ba188b6558902c4c884",
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "independentCrossModel": false,
+    "readFiles": [
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs",
+        "sha256": "d553d8c7d738449411f3c0844b98f2c3f25df266bcddf526618d37f4c8eb6750"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/live.test.mjs",
+        "sha256": "c18f6c0fb912d34557c55cd9c5ed99d9295de88e9f661f4e81ee3e5c82d40994"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/data-tiers.test.mjs",
+        "sha256": "fad6d691ba6368ab52db0bba9ed05eebaf95e78afd65ac0ba0ca3437fcb58b5f"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/run-lock.mjs",
+        "sha256": "b7005b48248c5feaa5788b0b3275cdb1e2687f73fae79e03e624f96e0aafa0f0"
+      }
+    ],
+    "boundary": "Pi static file packet; base exact diff verified separately by integrator; no executed tests, CI or native acceptance"
+  },
+  "bundle": {
+    "at": "2026-10-23(Fri) 11:54:56 +0800",
+    "sourceCommit": "c0cf2211b806c2332cd08ba188b6558902c4c884",
+    "oldTarSha256": "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+    "newTarSha256": "25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+    "tarPath": "/home/chenkuichen/.local/share/jcv-imap-r027-20261023/bundle/imap-v3.4-cap40-c0cf2211-code.tar",
+    "manifestSha256": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+    "fileCount": 1353,
+    "runtimeSourceCompared": 68,
+    "changedFiles": [
+      {
+        "path": "bundle-manifest.json",
+        "oldSha256": "79c7f8a8e020a565c4351c17aceea3077d914a5513dba0f7b819642e21d453a4",
+        "newSha256": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+        "same": false
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs",
+        "oldSha256": "c0e1c7863696d14e57df60e71fdcebb19b93262cfab47c198d5551999529df30",
+        "newSha256": "d553d8c7d738449411f3c0844b98f2c3f25df266bcddf526618d37f4c8eb6750",
+        "same": false
+      }
+    ],
+    "runtimeChangesOnlyBudgetModule": true,
+    "literalOneFileTarGate": false,
+    "reason": "bundle-manifest metadata must match changed budget module SHA; not accepted without clarified owner scope",
+    "deploymentAttempted": false
+  },
+  "ciRequiredTwoJobs": false,
+  "ciJobsObserved": 0,
+  "productionMutated": false,
+  "shortLivedAdminAccessOpened": false,
+  "deployed": false,
+  "finmindCalls": 0,
+  "fullRebuild": false,
+  "limitReadback": "NOT_READ_BACK: deployment blocked; did not open privileged access or invoke FinMind to force a count",
+  "scheduledChecksPreserved": true,
+  "releaseUploaded": false,
+  "merged": false,
+  "blockingClauses": [
+    "two green jobs absent: exact base workflow has one job and no trigger for PR13 branch target; adding workflow exceeds constant/test/doc-only scope",
+    "literal tar single-file difference excludes required bundle-manifest.json checksum/source metadata update"
+  ],
+  "clarificationRequested": true,
+  "clarificationReceived": false
+}

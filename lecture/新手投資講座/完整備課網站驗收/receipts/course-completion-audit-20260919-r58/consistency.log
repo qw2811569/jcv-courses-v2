@@ -1,0 +1,20 @@
+PASS check-user-requirements-consistency
+{
+  "matrix_rows": 70,
+  "landed_rows": 64,
+  "partial_rows": [
+    "U24",
+    "U25",
+    "U37",
+    "U41",
+    "U46",
+    "U67"
+  ],
+  "current_release": "R47",
+  "vm_release": "R47",
+  "artifact": "Version 64",
+  "artifact_model": "claude-opus-5",
+  "candidate_rows": 5,
+  "core_rows": 1,
+  "source_sha256": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d"
+}

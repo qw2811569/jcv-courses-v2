@@ -1,0 +1,42 @@
+{
+  "schema": "imap.expired-evidence-disposition/v1",
+  "dataClass": "TEST/SYNTHETIC",
+  "populationSha256": "97b64e4cea0fc481b75d959cef5269928b026c32133b4c81d42404a9bbb4fe54",
+  "rows": [
+    {
+      "directionId": 1,
+      "code": "0001",
+      "field": "valuation",
+      "disposition": "await_source",
+      "sources": [],
+      "notes": "合成案例：還缺同一估值窗口的倍數原件。"
+    },
+    {
+      "directionId": 1,
+      "code": "0001",
+      "field": "valuation.eps",
+      "disposition": "update",
+      "newValue": { "value": "1.25", "window": "four-quarter", "periodEnd": "2026-09-30" },
+      "validUntil": "2026-12-01",
+      "sources": [
+        {
+          "url": "https://example.invalid/rs52-synthetic-eps",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "location": "合成第 2 頁，每股盈餘欄",
+          "retrievedAt": "2026-11-21T09:00:00+08:00",
+          "observedAt": "2026-11-21",
+          "validUntil": "2026-12-01"
+        }
+      ],
+      "notes": "合成案例：EPS 已有候選，整組估值仍等倍數。"
+    },
+    {
+      "directionId": 1,
+      "code": "0001",
+      "field": "factors.缺",
+      "disposition": "withdraw",
+      "sources": [],
+      "notes": "合成案例：撤出舊供需引用。"
+    }
+  ]
+}

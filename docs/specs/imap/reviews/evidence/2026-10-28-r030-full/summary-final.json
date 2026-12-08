@@ -1,0 +1,157 @@
+{
+  "schema": "p4-imap-r030-full-readonly/v1",
+  "status": "FULL_STOP_G_DATA_03_NO_NEW_RELEASE",
+  "at": "2026-10-28(Wed) 18:52:55 +0800",
+  "targetDateLabel": "2026-10-28(Wed)",
+  "tarSha256": "f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+  "sourceCommit": "6d09874ca91a5fb326236d14dd1997f5e2ae9dfe",
+  "manifestSha256": "538203ef9f2bffa99834bb029005704a1dde2d7fb5248f6738980bb4e13b40aa",
+  "manifestEntriesVerified": 1364,
+  "programDrift": false,
+  "naturalRun": {
+    "attemptId": "50536747-5653-496d-bc5f-36c00a1aa02f",
+    "invocationId": "6d237183bd474c75b7d6d2701ae68523",
+    "scheduled": true,
+    "historicalReplay": false,
+    "scope": "full",
+    "dateLabel": "2026-10-28(Wed)",
+    "startedAt": "2026-10-28(Wed) 18:30:01.545000 +0800",
+    "finishedAt": "2026-10-28(Wed) 18:30:18.235000 +0800",
+    "status": "STOP",
+    "reasonCode": "G-DATA-03",
+    "systemdResult": "exit-code",
+    "exitCode": 2,
+    "writerActive": false,
+    "timerLastTrigger": "2026-10-28(Wed) 18:30:00 +0800"
+  },
+  "reader": {
+    "releaseId": "20261028-1237-a7d126c3",
+    "scope": "full",
+    "marketTradeDateLabel": "2026-10-27(Tue)",
+    "fullMarketTradeDateLabel": "2026-10-27(Tue)",
+    "packetBytes": 89990,
+    "packetSha256": "f05973ab292f863052d8bd2a4b5f0e816359ec0ae9bcabd952e89913dd83a88d",
+    "publicFilesVerified": 5,
+    "status": "stopped",
+    "reasonCode": "G-DATA-03",
+    "lastAttemptAt": "2026-10-28(Wed) 18:30:18.226000 +0800",
+    "lastSuccessAt": "2026-10-28(Wed) 12:38:03.223000 +0800",
+    "nextExpectedAt": "2026-10-28(Wed) 19:30:00.000000 +0800",
+    "consecutiveFailures": 5,
+    "newFullRelease": false,
+    "earlyConfirmedIsHistorical": true
+  },
+  "finmind": {
+    "actualCalls": 0,
+    "cacheHits": 0,
+    "quota": null,
+    "operatorApiCalls": 0,
+    "operatorUserInfoCalls": 0,
+    "persistedCounter": {
+      "calls": 11,
+      "date": "2026-10-27",
+      "dateLabel": "2026-10-27(Tue)",
+      "limit": 40
+    },
+    "counterUnchangedFromDeployment": true,
+    "quotaAvailabilityRechecked": false
+  },
+  "targetFullGatesAccepted": false,
+  "targetMarketMigrationAccepted": false,
+  "historicalReleaseEvidence": {
+    "releaseId": "20261028-1237-a7d126c3",
+    "dataDateLabel": "2026-10-27(Tue)",
+    "gates": [
+      "G-CAL-01",
+      "G-DATA-01",
+      "G-DATA-02",
+      "G-DATA-03",
+      "G-DATA-04",
+      "G-DATA-05",
+      "G-ENG-01",
+      "G-ENG-02",
+      "G-ENG-03",
+      "G-DET-01",
+      "G-DIFF-01",
+      "G-REND-02",
+      "G-REND-03",
+      "G-REND-04",
+      "G-PROV-01",
+      "G-REND-01"
+    ],
+    "stocks": [
+      {
+        "code": "8908",
+        "market": "TWSE",
+        "dateLabel": "2026-10-27(Tue)",
+        "publicMarket": "TWSE",
+        "ownBenchmarks": {
+          "20": "TWSE",
+          "5": "TWSE",
+          "60": "TWSE"
+        }
+      },
+      {
+        "code": "2249",
+        "market": "TPEx",
+        "dateLabel": "2026-10-27(Tue)",
+        "publicMarket": "TPEx",
+        "ownBenchmarks": {
+          "20": "TPEx",
+          "5": "TPEx",
+          "60": "TPEx"
+        }
+      }
+    ],
+    "priceExceptionEvents2249": []
+  },
+  "preserved": {
+    "protectedFiles": 16,
+    "flockInodes": {
+      "finmind-budget.flock": 5537,
+      "publish.flock": 52626,
+      "run.lock": 47637
+    },
+    "timeout": "30min",
+    "dailyLimit": 40,
+    "p2Health": "200",
+    "p2PidRestartsUnitUnchanged": true,
+    "failedAttemptAndStatusRetained": true,
+    "timersEnabledActive": true,
+    "todayAttemptFilesInventoried": 12
+  },
+  "watchdog": {
+    "result": "success",
+    "exitCode": 0,
+    "invocationId": "773742275e6f41ea8da2eeb3a30a5d8c",
+    "observedAt": "2026-10-28(Wed) 18:35:01.520381 +0800",
+    "noBusy": true,
+    "afterTargetFull": true
+  },
+  "temporaryEntryTtlMinutes": 45,
+  "accessClosed": {
+    "at": "2026-10-28(Wed) 18:53:13 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "metadataOriginalExactRestored": true,
+    "beforeSha256": {},
+    "afterSha256": {},
+    "beforeFingerprint": "GuP6b2Bon9U=",
+    "afterFingerprint": "GuP6b2Bon9U=",
+    "newSshRejected": true,
+    "probeExit": 255,
+    "probeError": "chenkuichen@34.80.207.76: Permission denied (publickey).\r\n",
+    "localKeyPairDeleted": true
+  },
+  "monitorStatus": "NOT_INSTALLED_STOP_REMAINS",
+  "telegramSent": 0,
+  "deployment": 0,
+  "rebuild": 0,
+  "rollback": 0,
+  "timerChanges": 0,
+  "stagingOperations": 0,
+  "developmentBrowser": 0,
+  "merge": false,
+  "sharedContextRefresh": false,
+  "acceptanceBoundary": "Natural full STOP receipt and native integrity verified. No target-day full publication, full migration or free-gate completion. G-DATA-03 root cause unproven. No new market-data double-source, ten-day stability or notification acceptance."
+}

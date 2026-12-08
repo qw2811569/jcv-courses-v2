@@ -1,0 +1,50 @@
+name: IMAP market migration CI
+
+on:
+  pull_request:
+    branches: [feat/imap-v34, feat/imap-v35-stability]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: p4-migration-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  imap-tests:
+    # Fork PRs always use hosted; dispatch overrides the repo variable.
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 'ubuntu-24.04' || fromJSON('["self-hosted","jcv-ci-1","p4"]') }}
+    timeout-minutes: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 25 || 30 }}
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      TZ: Asia/Taipei
+      LANG: C.UTF-8
+    steps:
+      - name: Record runner and source provenance
+        run: |
+          printf 'runner=%s\nworkflow_sha=%s\ncheckout_sha=%s\n' "$RUNNER_NAME" "$GITHUB_WORKFLOW_SHA" "$GITHUB_SHA"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium, OS dependencies and CJK fonts on hosted
+        if: runner.environment == 'github-hosted'
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Install Chromium only on self-hosted
+        if: runner.environment != 'github-hosted'
+        run: npx --no-install playwright install chromium
+      - run: npm test
+      - name: Full offline IMAP suite including browser checks on CI
+        run: npm run test:imap
+      - name: Offline monitor fake transport tests
+        run: node --test --test-concurrency=1 scripts/imap/monitor.test.mjs scripts/imap/production-monitor.test.mjs scripts/imap/monitor-reader.test.mjs
+      - name: Standalone monitor package and permission positive and negative controls
+        run: python3 scripts/imap/monitor-package.test.py
+      - name: Preserve historical boundary receipts
+        if: always()
+        run: git diff --exit-code HEAD -- 'migration/industry-map/page-v3-preview/boundary-*-receipt.json'

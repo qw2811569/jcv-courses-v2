@@ -1,0 +1,147 @@
+
+
+
+<html>
+<head>
+	<title>公開資訊觀測站</title>
+	
+	
+	<link href="css/css2.css" rel="stylesheet" type="text/css" Media="Screen"/> 
+	
+	<script type="text/javascript" src="js/mops2.js"></script>
+	
+	
+	
+</head>
+
+<body>
+
+
+<div id="div01" >
+<table class='noBorder' align='center'><tr class='compName'><td align='center'>
+<b>
+本資料由　
+(上市公司) 2883 
+凱基金　公司提供
+</b>
+</td></tr></table>
+<table class='hasBorder' align='center'>
+<tr><th class='tblHead' nowrap>序號</th>
+<td class='odd'>1</td>
+<th class='tblHead' nowrap>發言日期</th>
+<td class='odd' style='text-align:left !important;'>115/10/14</td>
+<th class='tblHead' nowrap>發言時間</th>
+<td class='odd' style='text-align:left !important;'>18:10:39</td></tr>
+<th class='tblHead' nowrap>發言人</th>
+<td class='odd' style='text-align:left !important;'>黃碧玲</td>
+<th class='tblHead' nowrap>發言人職稱</th>
+<td class='odd' style='text-align:left !important;'>資深副總經理</td>
+<th class='tblHead' nowrap>發言人電話</th>
+<td class='odd' style='text-align:left !important;'>02-27638800</td></tr>
+<tr><th class='tblHead' nowrap>主旨</th>
+<td class='odd' colspan='5' style='text-align:left !important;'>公告本公司暨主要子公司115年9月份自結合併盈餘</td></tr>
+<tr><th class='tblHead' nowrap>符合條款</th>
+<th class='tblHead' nowrap>第</th>
+<td class='odd' style='text-align:left !important;'>51</td>
+<th class='tblHead' nowrap>款</th>
+<th class='tblHead' nowrap>事實發生日</th>
+<td class='odd' style='text-align:left !important;'>115/10/14</td></tr>
+<tr><th class='tblHead'>說明</th>
+<td class='odd' colspan='5' style='!important;text-align:left; !important;'><pre style='font-family:細明體; !important;'>1.事實發生日:115/10/14
+2.公司名稱:凱基金融控股股份有限公司(原名稱：中華開發金融控股股份有限公司)
+3.與公司關係(請輸入本公司或子公司):本公司
+4.相互持股比例:不適用
+5.發生緣由:公告本公司暨主要子公司115年9月份自結合併盈餘
+6.因應措施:無
+7.其他應敘明事項(若事件發生或決議之主體係屬公開發行以上公司，本則重大訊息同時
+  符合證券交易法施行細則第7條第9款所定對股東權益或證券價格有重大影響之事項):
+
+                                合併稅後(億元)
+--------------------------------------------------------------------------
+　                     9月份                 累計 1 至 9 月份
+--------------------------------------------------------------------------
+　           總損益   母公司  非控制   總損益   母公司  非控制  稅後每股
+　　　　               業主    權益              業主    權益    盈餘(元)
+--------------------------------------------------------------------------
+凱基金控      26.41    26.41   0.00    389.40   389.31    0.09    2.26
+凱基人壽       7.99     7.99   0.00    134.51   134.51    0.00    2.55
+凱基銀行       6.14     6.14   0.00     52.69    52.69    0.00    1.12
+中華開發資本   4.05     4.05   0.00     13.74    13.71    0.03    0.67
+凱基證券      14.73    14.73   0.00    242.34   242.26    0.08   11.44
+上述資料均係公司自結數。
+註1：凱基人壽累計9月未適用外匯價格變動準備金之EPS(元)：3.98
+註2：金控累計9月淨利加計透過其他綜合損益按公允價值衡量之股票累計處分利益
+為936.26億元。</pre></td></tr>
+</table><br>
+<table class='noBorder' style='text-align:left !important;'><tr class='note'><td><B>以上資料均由各公司依發言當時所屬市場別之規定申報後，由本系統對外公佈，資料如有虛偽不實，均由該公司負責.</B></td></tr></table><BR><br>
+
+</div>
+
+
+</body>
+
+
+
+<script>
+	try {
+		if(!document.querySelector('#table01')){
+			var table01 = document.createElement("div");
+			table01.id = "table01"; 
+			document.body.appendChild(table01);
+			if(document.querySelector("#div01")){
+				table01.appendChild(div01);
+			};
+		};
+
+		if (document.autoForm!=null && document.autoForm!=undefined && document.autoForm.run.value==''){
+			ajax1(document.autoForm,'div01');
+			document.querySelector('form[name=autoForm]').remove();
+		};
+
+		if (document.autoForm1!=null && document.autoForm1!=undefined && document.autoForm1.run.value==''){
+			ajax1(document.autoForm1,'div01');
+			document.querySelector('form[name=autoForm1]').remove();
+		};
+
+		if (document.autoRunScript!=null && document.autoRunScript!=undefined && document.autoRunScript.run!=null && document.autoRunScript.run.value!=''){
+			let s = document.autoRunScript.run.value;
+			let script = document.createElement("script");
+
+			script.innerText = s;
+			document.body.appendChild(script);
+			document.querySelector('form[name=autoRunScript] > input[name=run]').remove();
+		};
+
+		if (document.autoRunScript1!=null && document.autoRunScript1!=undefined){
+			if (document.autoRunScript1.count!=null && document.autoRunScript1.count!=undefined && document.autoRunScript1.count.value!=''){
+				var count = parseInt(document.autoRunScript1.count.value);
+				for (var i=0;i<count;i++){
+					var run = eval("document.autoRunScript1.run"+i);
+					if (run!=null && run!=undefined && run.value!=''){
+						var s = run.value;
+
+						var script = document.createElement("script");
+						script.textContent = s;
+						document.querySelector("body").appendChild(script);
+
+						run.remove();
+					};
+				};
+			}else if (document.autoRunScript1.run!=null && document.autoRunScript1.run!=undefined && document.autoRunScript1.run.value!=''){
+				var s = document.autoRunScript1.run.value;
+				s = htmlEncode(s);
+				var script = document.createElement("script");
+				script.textContent = s;
+				document.querySelector("body").appendChild(script);
+
+				document.querySelector('form[name=autoRunScript1] > input[name=run]').remove();
+			};
+		};
+	} catch (error) {
+		console.error("Script Error:", error);
+	};
+</script>
+
+
+
+</html>

@@ -1,0 +1,200 @@
+{
+  "schema": "imap.official-format-evidence/v1",
+  "retrievalDateLabel": "2026-10-23(Fri)",
+  "purpose": "Original official identity/action format evidence only; not quote data or publication acceptance. Never substitute frozen fixtures for current live admission.",
+  "originalBytes": [
+    {
+      "url": "https://www.tpex.org.tw/zh-tw/mainboard/listed/delisted.html",
+      "retrievedAt": "2026-10-23T09:43:08.204825+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "status": 200,
+      "bytes": 11160,
+      "sha256": "1b2d900b7727597d0e65c472546b2b896670622dd18cd1314c1e1da8638809a1",
+      "contentType": "text/html",
+      "file": "tpex-delisted.html"
+    },
+    {
+      "url": "https://www.twse.com.tw/zh/listed/suspend-listing.html",
+      "retrievedAt": "2026-10-23T09:43:08.317410+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "status": 200,
+      "bytes": 11577,
+      "sha256": "bfcbd0d99af8d4a67e2013215503233c8a681634caae4792dcb774f123764f8a",
+      "contentType": "text/html",
+      "file": "twse-delisted.html"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/company/suspendListingCsvAndHtml",
+      "retrievedAt": "2026-10-23T09:43:08.504642+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "status": 200,
+      "bytes": 17933,
+      "sha256": "b5e2c7a94e40503482d9d74e8be9c0e7ed9df58fd14805b90d63e7c3f47bcd50",
+      "contentType": "application/json",
+      "file": "twse-delisted.json"
+    },
+    {
+      "file": "tpex-tables.js",
+      "url": "https://www.tpex.org.tw/rsrc/js/tables.js",
+      "retrievedAt": "2026-10-23T09:43:59.849089+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "status": 200,
+      "bytes": 168139,
+      "sha256": "085fd65b4e15e2af4f3adb3f256f0058d0176dd2d98ce53217ede16667a04a90"
+    },
+    {
+      "file": "tpex-profile.json",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+      "retrievedAt": "2026-10-23T09:43:59.852912+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "status": 200,
+      "bytes": 1075669,
+      "sha256": "88903c26922eee2847aa399698ba6713ffa40a0a8631ca84af4a4b6fe8fc3d5a"
+    },
+    {
+      "file": "tpex-2026-page0.json",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/deListed?code=&date=2026&reason=-1&response=json&paging-offset=0&paging-size=10",
+      "method": "GET",
+      "retrievedAt": "2026-10-23T09:45:13.537814+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "status": 200,
+      "bytes": 1524,
+      "sha256": "1baa7b38a0a0803ea485b51e671d3c80fe4d46f0552f3082d0ea68b12eebeacb",
+      "schema": {
+        "keys": [
+          "tables",
+          "date",
+          "stat"
+        ],
+        "stat": "ok",
+        "totalCount": null,
+        "dataRows": 0,
+        "tables": [
+          {
+            "fields": [
+              "股票代號",
+              "公司名稱",
+              "終止上櫃日期",
+              "終止上櫃原因",
+              "公司資料網址"
+            ],
+            "totalCount": 7,
+            "dataRows": 7
+          }
+        ]
+      }
+    },
+    {
+      "file": "tpex-2025-page0.json",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/deListed?code=&date=2025&reason=-1&response=json&paging-offset=0&paging-size=10",
+      "method": "GET",
+      "retrievedAt": "2026-10-23T09:45:13.540853+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "status": 200,
+      "bytes": 1287,
+      "sha256": "5a9fa7ded68777ea68e0bf6ac09142374325c8c56dd9079f85ee296370127ebf",
+      "schema": {
+        "keys": [
+          "tables",
+          "date",
+          "stat"
+        ],
+        "stat": "ok",
+        "totalCount": null,
+        "dataRows": 0,
+        "tables": [
+          {
+            "fields": [
+              "股票代號",
+              "公司名稱",
+              "終止上櫃日期",
+              "終止上櫃原因",
+              "公司資料網址"
+            ],
+            "totalCount": 6,
+            "dataRows": 6
+          }
+        ]
+      }
+    },
+    {
+      "file": "tpex-all-page0.json",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/deListed?code=&date=ALL&reason=-1&response=json&paging-offset=0&paging-size=10",
+      "method": "GET",
+      "retrievedAt": "2026-10-23T09:45:13.538805+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "status": 200,
+      "bytes": 2068,
+      "sha256": "f5404067482fc9b699b281ce071a821eb335dc928bceca4818436f6e2d4384de",
+      "schema": {
+        "keys": [
+          "tables",
+          "date",
+          "stat"
+        ],
+        "stat": "ok",
+        "totalCount": null,
+        "dataRows": 0,
+        "tables": [
+          {
+            "fields": [
+              "股票代號",
+              "公司名稱",
+              "終止上櫃日期",
+              "終止上櫃原因",
+              "公司資料網址"
+            ],
+            "totalCount": 583,
+            "dataRows": 10
+          }
+        ]
+      }
+    },
+    {
+      "file": "tpex-all-page1.json",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/deListed?code=&date=ALL&reason=-1&response=json&paging-offset=10&paging-size=10&paging-table=0&paging-order=0&paging-dir=asc",
+      "method": "GET",
+      "retrievedAt": "2026-10-23T09:45:13.539675+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "status": 200,
+      "bytes": 1857,
+      "sha256": "a81aca3f5a9cfb7af4007ddfa99482378c1469b05d4d608acd6252041d4b60d5",
+      "schema": {
+        "keys": [
+          "data",
+          "totalCount",
+          "date",
+          "stat"
+        ],
+        "stat": "ok",
+        "totalCount": 583,
+        "dataRows": 10,
+        "tables": []
+      }
+    },
+    {
+      "file": "tpex-all-last.json",
+      "url": "https://www.tpex.org.tw/www/zh-tw/company/deListed?code=&date=ALL&reason=-1&response=json&paging-offset=580&paging-size=10&paging-table=0&paging-order=0&paging-dir=asc",
+      "method": "GET",
+      "retrievedAt": "2026-10-23T09:46:00.624373+08:00",
+      "dateLabel": "2026-10-23(Fri)",
+      "sha256": "3687c39a872c212d745d6e5e341d1c1e85ed8cb552332d4e90b2d59712050abb",
+      "bytes": 304,
+      "keys": [
+        "data",
+        "totalCount",
+        "date",
+        "stat"
+      ],
+      "totalCount": 583,
+      "rows": 3
+    }
+  ],
+  "limits": [
+    "Initial TPEx ALL response and second/last-page samples prove response shapes, not a collected complete583-row replay.",
+    "tpex-main.js exact original is retained locally; API_PATTERN /www/{LANG}/{ACTION} observed there, not included because unrelated site content is unnecessary.",
+    "TWSE newlisting URL re-fetched hash matches original pinned5bacd575; pin unchanged.",
+    "No direction inferred from delisting reason alone; require original/current membership and explicit effective listing date plus confirmed source semantics.",
+    "Local development HTTP200 corrects Cloud-only403 as an environment-specific limitation."
+  ]
+}

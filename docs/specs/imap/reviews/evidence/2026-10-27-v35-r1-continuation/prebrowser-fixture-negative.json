@@ -1,0 +1,16 @@
+{
+  "status": "TEST_FIXTURE_CLOSURE_REJECTED_NOT_PRODUCT_ACCEPTANCE",
+  "tests": 496,
+  "pass": 445,
+  "fail": 51,
+  "skip": 0,
+  "failureCodes": {
+    "ENOENT": 7,
+    "G-ENG-02": 44
+  },
+  "rootCause": "coreFixture syntheticApproval first invocation lacks research/approvals/2026-10-09-a.json; cached partial fixture root subsequently fails adopted-approval gate",
+  "runtimeChanged": false,
+  "negativeLogSha256": "693e256e1bffd350038f39f5bfb3e85b08ed21c0365db90a5008355ae8635034",
+  "browserLaunched": false,
+  "correctedFixtureSmoke": "../p4-v35-staging-r1-attempt5-20261027/fixture-smoke.stdout"
+}

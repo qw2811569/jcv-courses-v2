@@ -1,0 +1,1 @@
+R79b只修你抓到華城1519兩張延伸表與reprice，14.27/427.98/-39.38%，9月18日721元比較為-40.64%。請核對舊15.69/470.78/-33.32/-34.70不再出現在1519欄位，發布本frozen-source.html至原artifact145917dc-6c65-412d-a76b-b6b77d9a988a（Version85），沿R79收據schema保存native-receipt.json、readback.html並逐byte驗，source bytes2496053 SHA110905c7a491dd6802be596b166bce1f3458666b753f1d8ff50a97aa237b8007，不要重建/改source。

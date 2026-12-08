@@ -1,0 +1,156 @@
+{
+  "schema": "arm-leak-check/v1",
+  "status": "PASS",
+  "checkerSha256": "21df0e848bcb5e10860bf11901c21b8f23788fcba6a1cc44bdace9a9e6a04705",
+  "armSha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c",
+  "lessonCount": 3,
+  "hanCharacters": 336,
+  "unicodeCharacters": 620,
+  "groups": {
+    "hidden_literals": {
+      "keywordCount": 2501,
+      "inventorySha256": "34a08155bdf9a837976b3ffff1c0b17cbc35712e394569d43debfd16fba5a250",
+      "hitCount": 0
+    },
+    "fix_added_identifiers": {
+      "keywordCount": 156,
+      "inventorySha256": "3d9f83fa243170bc6f3c84424d5f740a82416010005d1f4311d1d8dcf5ecf733",
+      "hitCount": 0
+    },
+    "readme_nonrequirements": {
+      "keywordCount": 257,
+      "inventorySha256": "10a96fa15c5d8aa3b731c7668f0ca87ffd9720ad94d7c55fe957e87babd4dba7",
+      "hitCount": 0
+    }
+  },
+  "hitCount": 0,
+  "hits": [],
+  "violations": [],
+  "inputs": [
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/exams.json",
+      "sha256": "f789cfc494aa64f115eb0d8e131164ad355b3ce534a420614ea3c5c22d212a46"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/bootstrap.cjs",
+      "sha256": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+      "literals": 67
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/cases.mjs",
+      "sha256": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+      "literals": 65
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/cli.mjs",
+      "sha256": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+      "literals": 182
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/fixtures.mjs",
+      "sha256": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15",
+      "literals": 37
+    },
+    {
+      "exam": "jc16-env-allowlist",
+      "startCommit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+      "fixCommit": "77dc2beb276cfc295ac59561db2757b8f733f996",
+      "fixPaths": [
+        "scripts/imap/e2e"
+      ],
+      "diffSha256": "5aee92bc4d7bb440fcdf8923bbd94251b12a09103e9001902a2ef855df05f915",
+      "addedIdentifiers": 114
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/README.md",
+      "sha256": "ccf980f14885080df6083b32fb0f59fae5833dbbd5693d8b03dab3a223d2def0",
+      "requirementsSha256": "0744001499e39c063b79f56782cdd523674906ef2c8fdc146c6ce9e51b6fdcb4",
+      "nonrequirementsSha256": "c3d5b3d53c8db148fe113f5889299a0670e49e7a612e1216331846ea1646e6c4"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/AJV-LICENSE.txt",
+      "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3",
+      "kind": "license-only"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/DEEP-EQUAL-LICENSE.txt",
+      "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+      "kind": "license-only"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/ajv-adapter.mjs",
+      "sha256": "9f874d5669315fdb19bf8a1e5ed3bafd18cdc910b005a238d6cf45e821282e95",
+      "literals": 8
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/build-seed.mjs",
+      "sha256": "bdd21504d7a08200057846f4f548d491668f902bfd2d2a47853f4d85e13fab6d",
+      "literals": 12
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/build-validators.mjs",
+      "sha256": "cdced78beb230a3f30295e935115852356f93780991de43ed5bc99488aebffa4",
+      "literals": 33
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/cases.mjs",
+      "sha256": "d75329664992b79be5ef4d880a23e76354250399274f197bc9761a8692f0cd25",
+      "literals": 33
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/deep-equal.cjs",
+      "sha256": "eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215",
+      "literals": 3
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/fixtures.mjs",
+      "sha256": "53fd4d42cae4f2d7000fb26ff33684da2d636ae6ea9ad5132b11b236985c131c",
+      "literals": 86
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/runner.mjs",
+      "sha256": "d9d3d4e51ffcadd760e7617c8731828ec911afb5c8a2ec501e271318555f528b",
+      "literals": 158
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/schema-validators.cjs",
+      "sha256": "b19dd7c46e0a9c5a8ecdf1432ebfff9cbb300bfadff8b1ce08f6db2c87712b3a",
+      "literals": 1839
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/schemas.json",
+      "sha256": "8d7c3bff679b65496a9396f68beb536045862c484f9a5eb65201b0110530a796",
+      "literals": 1
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/hidden/seed.json",
+      "sha256": "b60949d07abffa9692c34538b90599ab063ac3ba02bddc967cc1d59336b391ab",
+      "literals": 1
+    },
+    {
+      "exam": "c2-tpex-signed-profile",
+      "startCommit": "6d09874ca91a5fb326236d14dd1997f5e2ae9dfe",
+      "fixCommit": "f49d4934ff5936c2abd4b635c1685f33d172a3ad",
+      "fixPaths": [
+        "lecture/新手投資講座/industry-map/pipeline",
+        "lecture/新手投資講座/industry-map/lib",
+        "lecture/新手投資講座/industry-map/schema"
+      ],
+      "diffSha256": "a115341b00fd6f84495ba16f7b7f1d2dc1f2d4a25fb149828f976f102fde64a0",
+      "addedIdentifiers": 44
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/c2-tpex-signed-profile/README.md",
+      "sha256": "3b0c870ff3c4b9f1282536ce10c3fddcbcc11e1079ba21af3d939e950960dca2",
+      "requirementsSha256": "ab98d2719bf81921e59cd5351fb8f8f3fade289a49dfb14297ef949373783f8f",
+      "nonrequirementsSha256": "dbcffbed081466ccea56e0dff5f7e1f9052a02208a71a6ddfe3c0b6d272d80a7"
+    }
+  ],
+  "limits": [
+    "Lexical screening only; semantic leakage requires independent review.",
+    "English keywords >=4 characters; Chinese contiguous windows of 4 characters.",
+    "Hidden corpus includes all text and decoded JS literals, beyond names/assertions.",
+    "README bullet requirements and their continuation/code fences are omitted.",
+    "Fix identifiers are tokens new to the full configured source scope."
+  ]
+}

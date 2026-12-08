@@ -1,0 +1,22 @@
+{
+  "status": "INTERRUPTED_AFTER_CONFIRMED_FAILURE",
+  "matrixPath": ".tmp/imap-v32-matrix-N2-final",
+  "completedAtStop": 198,
+  "failures": [
+    {
+      "case": "signed-top-firefox-414-normal",
+      "id": "details.direct-anchor",
+      "evidence": {
+        "href": "#detail-1",
+        "hash": "",
+        "readyState": "complete",
+        "detailCount": 1,
+        "detailOpen": null,
+        "expandedVisible": false,
+        "error": "locator.waitFor: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.direction-card[data-direction-id=\"1\"] > details').locator('.expanded').first() to be visible\u001b[22m\n\u001b[2m    10 \u00d7 locator resolved to hidden <div class=\"expanded\">\u2026</div>\u001b[22m\n"
+      }
+    }
+  ],
+  "logSha256": "5bf5dd0c53e7f738a4ae4fb75583c5237ab40bc862d575a00bb94c4528220fbb",
+  "causeNotYetProven": true
+}

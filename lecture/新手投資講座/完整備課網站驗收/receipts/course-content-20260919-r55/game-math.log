@@ -1,0 +1,64 @@
+{
+ "result": "PASS",
+ "model": "single counterparty (lecturer as 主力); students are all 股民",
+ "conservation": {
+  "cards": 12,
+  "points": 2200
+ },
+ "maker_position_path": [
+  4,
+  6,
+  8,
+  4
+ ],
+ "do_nothing_benchmark": 480,
+ "settlements": [
+  {
+   "payout": 40,
+   "tables": [
+    400,
+    400,
+    360,
+    360
+   ],
+   "maker": 1160
+  },
+  {
+   "payout": 160,
+   "tables": [
+    520,
+    520,
+    720,
+    720
+   ],
+   "maker": 1640
+  }
+ ],
+ "negative_controls": [
+  "same direction = no fill",
+  "all hold = maker unchanged",
+  "maker out of cards = no fill (synthetic state; NOT reachable from START in this script)",
+  "maker out of cash = one fill only (synthetic state; NOT reachable from START in this script)"
+ ],
+ "reachability": {
+  "paths_enumerated": 531441,
+  "denied_paths": 0,
+  "worst_case_maker_cash": 120,
+  "max_maker_cards": 12,
+  "note": "600 點在本腳本任何打法下都不會拒絕成交，所以「我沒貨了／點數會用完」不得寫成現場口白"
+ },
+ "game_seconds_from_doc": 900,
+ "interference_beat_in_each_round": {
+  "deck": [
+   "title-3",
+   "title-4",
+   "title-5"
+  ],
+  "lesson_plan": "§六 ×3"
+ },
+ "historical_course_minutes": 90,
+ "current_teaching_minutes": 75,
+ "current_elapsed_minutes": 95,
+ "document": "file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/%E4%B8%80%E6%94%AF%E7%AD%86%E5%B8%82%E5%A0%B4%E9%81%8A%E6%88%B2-15%E5%88%86%E9%90%98%E6%95%99%E6%A1%88.md",
+ "claim": "arithmetic, documented schedule and deck contract only; no live playtest"
+}

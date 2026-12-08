@@ -1,0 +1,577 @@
+{
+  "schema": "stock-game-branches/2",
+  "id": "wanhai-2615-2021-twenty-cards",
+  "ticker": "2615",
+  "name": "萬海",
+  "currency": "TWD",
+  "timezone": "Asia/Taipei",
+  "initialMark": {
+    "date": "2021-05-07",
+    "close": 92.3
+  },
+  "finalMark": {
+    "date": "2021-08-09",
+    "close": 229
+  },
+  "pricePolicy": "盤前或盤中報導用發文當日 TWSE 未調整開盤價供玩家決策並以當日收盤記帳；13:30 收盤後報導用下一交易日開盤價供玩家決策並以該日收盤記帳。開盤價可能早於盤中發文、或晚於盤後發文；這是已知開盤價的教學情境，不是可回到過去成交的回測。R4 壞卡借用 2021-07-20 10:51:45 真實報導時點，並非真實發布假消息。各輪分支是不同歷史時間線，價差不能視為消息因果效果。 第十輪結束後，依已選分支成交日的下一交易日收盤價計算現金加未實現持股價值排名。",
+  "corporateActionPolicy": "所有執行日及兩條第十輪分支各自下一交易日早於 2021-09-07 除權息日；使用 TWSE 未調整價，不計期間現金股利。",
+  "costPolicy": "教學模擬不計手續費、證交稅與滑價。",
+  "rulesIntro": "消息可能是真的、只說一半，甚至是假的；這些說法都可能影響人的買賣與股價。每張卡的真假，最後揭曉時查證。",
+  "revealBridge": "消息有真、有片面，也有一張課堂加工的假命題；十輪好壞只是第一印象，不預設哪個方向會漲跌。每一輪兩卡會跳到不同真實交易日。先看真實價量，再回簡報看四因子。",
+  "truthPolicy": "好壞代表第一印象，真偽依新聞與原始資料查核，不以隔日股價漲跌判斷。",
+  "rounds": [
+    {
+      "id": "r1",
+      "cards": {
+        "good": {
+          "id": "r1-good",
+          "factorTag": "財",
+          "factorRead": "首季 EPS 已公布是財；買船造櫃是擴充運能的投入，沒有換掉獲利引擎。",
+          "direction": "good",
+          "levelLabel": "公司・偏好",
+          "category": "公司",
+          "truthStatus": "真",
+          "publishedAt": "2021-05-11T19:32:00+08:00",
+          "playHeadline": "最新季報續強，擴船計畫加碼",
+          "playBody": "最新一季賺的錢超過前一年全年，公司還宣布買船造櫃。",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202105110333.aspx",
+          "sourceType": "中央社當時報導",
+          "sourceHeadline": "萬海首季每股盈餘6.62元 斥資逾180億買船造櫃",
+          "verificationResult": "【真】第一季 EPS 6.62 元屬實，購船造櫃效益當時尚待驗；隔日開 93.80、收 88.90，不能把跌幅歸因於此消息。",
+          "reference": {
+            "date": "2021-05-11",
+            "close": 98.7
+          },
+          "execution": {
+            "date": "2021-05-12",
+            "open": 93.8,
+            "close": 88.9
+          }
+        },
+        "bad": {
+          "id": "r1-bad",
+          "factorTag": "漲？",
+          "factorRead": "美西單一路線報價下滑，綜合指數卻上升；要看公司實際成交價。",
+          "direction": "bad",
+          "levelLabel": "產業・偏壞",
+          "category": "產業",
+          "truthStatus": "片面",
+          "publishedAt": "2021-05-28T18:37:00+08:00",
+          "playHeadline": "重要航線報價單週下滑",
+          "playBody": "一條重要航線的報價指數單週明顯下滑；但整體指數仍上升，業者說實際報價沒有全面走低。",
+          "sourceUrl": "https://gfemobile.cnyes.com/news/id/4653221",
+          "sourceType": "鉅亨當時報導",
+          "sourceHeadline": "SCFI最新報價 美西線運價意外跌近9%",
+          "verificationResult": "【片面】美西單航線報價單週跌近 9% 為真；綜合 SCFI 同週仍升，不能推成公司全部運價下跌。",
+          "reference": {
+            "date": "2021-05-28",
+            "close": 154.5
+          },
+          "execution": {
+            "date": "2021-05-31",
+            "open": 161,
+            "close": 145
+          }
+        }
+      }
+    },
+    {
+      "id": "new-A",
+      "cards": {
+        "good": {
+          "id": "A-good",
+          "factorTag": "非四因子",
+          "factorRead": "納入指數是成分調整，不代表公司轉型、供不應求或獲利增加。",
+          "direction": "good",
+          "levelLabel": "籌碼・偏好",
+          "category": "籌碼",
+          "truthStatus": "真",
+          "publishedAt": "2021-06-04T17:28+08:00",
+          "playHeadline": "確定納入台灣50",
+          "playBody": "證交所公布，這家公司確定納入台灣50；成分調整在6月18日收盤後生效。",
+          "sourceUrl": "https://ec.ltn.com.tw/article/breakingnews/3558327",
+          "sourceType": "自由財經當時報導",
+          "sourceHeadline": "萬海納入台灣50",
+          "verificationResult": "【真，但非基本面因子】證交所已公布入選，6/18 收盤後才生效；不等於 ETF 當日必買，更不是本業轉機。",
+          "reference": {
+            "date": "2021-06-04",
+            "close": 155.5
+          },
+          "execution": {
+            "date": "2021-06-07",
+            "open": 157,
+            "close": 153
+          }
+        },
+        "bad": {
+          "id": "A-bad",
+          "factorTag": "漲？",
+          "factorRead": "須查公司實際成交運價，不能用評論代替。",
+          "direction": "bad",
+          "levelLabel": "產業・偏壞",
+          "category": "產業",
+          "truthStatus": "片面",
+          "publishedAt": "2021-06-02T11:02:57+08:00",
+          "playHeadline": "轉港未必推高運價",
+          "playBody": "港口跳港讓貨主改找別處上船；市場人士認為，對航商運價的直接推升可能有限。",
+          "sourceUrl": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4d3f0213-dfdc-49c7-a043-16b759fa1b92",
+          "sourceType": "MoneyDJ 當時市場報導",
+          "sourceHeadline": "鹽田疫情貨轉南沙",
+          "verificationResult": "【評論性判斷】轉港有報導支持；運價影響有限是當時評估，不等於公司收入已跌。",
+          "reference": {
+            "date": "2021-06-01",
+            "close": 159.5
+          },
+          "execution": {
+            "date": "2021-06-02",
+            "open": 159.5,
+            "close": 160
+          }
+        }
+      }
+    },
+    {
+      "id": "r2",
+      "cards": {
+        "good": {
+          "id": "r2-good",
+          "factorTag": "轉？",
+          "factorRead": "新航線是轉的線索；還要看這條線的收入占比與本業獲利是否改變。",
+          "direction": "good",
+          "levelLabel": "公司・偏好",
+          "category": "公司",
+          "truthStatus": "真",
+          "publishedAt": "2021-06-08T11:48:00+08:00",
+          "playHeadline": "新遠洋航線將開",
+          "playBody": "公司宣布要開一條遠洋新航線，預定下週首航。",
+          "sourceUrl": "https://news.cnyes.com/news/id/4657222",
+          "sourceType": "鉅亨當時採訪",
+          "sourceHeadline": "萬海史無前例搶進美東線 6/18開航",
+          "verificationResult": "【真】新航線宣布屬實；首航與獲利在發文時尚未實現。",
+          "reference": {
+            "date": "2021-06-07",
+            "close": 153
+          },
+          "execution": {
+            "date": "2021-06-08",
+            "open": 153,
+            "close": 165
+          }
+        },
+        "bad": {
+          "id": "r2-bad",
+          "factorTag": "非四因子",
+          "factorRead": "違約交割是投資人的交易問題，不是公司缺貨或虧損。",
+          "direction": "bad",
+          "levelLabel": "籌碼・偏壞",
+          "category": "籌碼",
+          "truthStatus": "片面",
+          "publishedAt": "2021-06-23T09:57:00+08:00",
+          "playHeadline": "投資人違約交割",
+          "playBody": "有投資人買這檔股票卻付不出錢，券商申報數千萬元違約交割。",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202106230032.aspx",
+          "sourceType": "中央社引述證交所申報",
+          "sourceHeadline": "航運股熱門 萬海投資人違約交割達7562.9萬元",
+          "verificationResult": "【片面】違約交割屬實，出問題的是投資人交易，不是公司營運違約；當日開 246.00、收 226.00。",
+          "reference": {
+            "date": "2021-06-22",
+            "close": 251
+          },
+          "execution": {
+            "date": "2021-06-23",
+            "open": 246,
+            "close": 226
+          }
+        }
+      }
+    },
+    {
+      "id": "new-B",
+      "cards": {
+        "good": {
+          "id": "B-good",
+          "factorTag": "非四因子",
+          "factorRead": "連兩日漲停是已發生價格，不能視為公司獲利或未來漲勢保證。",
+          "direction": "good",
+          "levelLabel": "價量・偏好",
+          "category": "價量",
+          "truthStatus": "真",
+          "publishedAt": "2021-06-25T13:42+08:00",
+          "playHeadline": "連兩日漲停創高",
+          "playBody": "這家公司連兩日漲停，今日收273元，刷新當時收盤高點。",
+          "sourceUrl": "https://news.cnyes.com/news/id/4665430",
+          "sourceType": "鉅亨網當時市場報導",
+          "sourceHeadline": "萬海連兩日漲停",
+          "verificationResult": "【真，但只是已發生股價】6/25 收 273 元、連兩日漲停；不是未來獲利或漲勢保證。",
+          "reference": {
+            "date": "2021-06-25",
+            "close": 273
+          },
+          "execution": {
+            "date": "2021-06-28",
+            "open": 287,
+            "close": 300
+          }
+        },
+        "bad": {
+          "id": "B-bad",
+          "factorTag": "漲？",
+          "factorRead": "塞港疏解可能改變運價供需，但港口恢復不等於萬海實際成交運價已下跌。",
+          "direction": "bad",
+          "levelLabel": "產業・偏壞",
+          "category": "產業",
+          "truthStatus": "真但影響未明",
+          "publishedAt": "2021-06-24T15:57+08:00",
+          "playHeadline": "塞港開始疏解",
+          "playBody": "深圳鹽田港宣布全面恢復整體操作。壅塞可能緩解，先別把塞港當成永遠不變的漲價理由。",
+          "sourceUrl": "https://www.881903.com/news/amp/china/2397541",
+          "sourceType": "香港商業電台當時新聞（15:57 發布、23:15 更新）",
+          "sourceHeadline": "深圳鹽田港全面恢復整體操作",
+          "verificationResult": "【真，影響需追蹤】港口恢復操作屬實；對萬海運價、營收與獲利的影響只是推論，不能說運價當天已跌。卡面只採原文核心事實，不使用可能於 23:15 更新補入的細節。",
+          "reference": {
+            "date": "2021-06-24",
+            "close": 248.5
+          },
+          "execution": {
+            "date": "2021-06-25",
+            "open": 265,
+            "close": 273
+          }
+        }
+      }
+    },
+    {
+      "id": "r3",
+      "cards": {
+        "good": {
+          "id": "r3-good",
+          "factorTag": "缺？",
+          "factorRead": "訂新船可能反映運能吃緊，但當下仍要查艙位、訂艙需求與交船時間；擴充同一門生意不算轉。",
+          "direction": "good",
+          "levelLabel": "公司・偏好",
+          "category": "公司",
+          "truthStatus": "真",
+          "publishedAt": "2021-06-28T17:52:00+08:00",
+          "playHeadline": "公司再訂一批新船",
+          "playBody": "公司再訂一批新船，準備擴大運能；投入資金不少，新船也不是立刻可用。",
+          "sourceUrl": "https://ec.ltn.com.tw/article/breakingnews/3585119",
+          "sourceType": "自由財經當時報導",
+          "sourceHeadline": "霸氣加碼 萬海再購入12艘貨櫃輪",
+          "verificationResult": "【真】訂購 12 艘新船屬實，交付與獲利需要時間；隔日開 314.50、收 292.00。",
+          "reference": {
+            "date": "2021-06-28",
+            "close": 300
+          },
+          "execution": {
+            "date": "2021-06-29",
+            "open": 314.5,
+            "close": 292
+          }
+        },
+        "bad": {
+          "id": "r3-bad",
+          "factorTag": "財",
+          "factorRead": "單月淨利月減，但仍大幅高於去年同月；先分清比較基期。",
+          "direction": "bad",
+          "levelLabel": "公司・偏壞",
+          "category": "公司",
+          "truthStatus": "片面",
+          "publishedAt": "2021-07-02T17:19:00+08:00",
+          "playHeadline": "單月獲利意外月減",
+          "playBody": "公司最新單月獲利意外比上月少一成多；但仍賺數十億元，較去年同月大增。",
+          "sourceUrl": "https://gfemobile.cnyes.com/news/id/4669911",
+          "sourceType": "鉅亨當時報導",
+          "sourceHeadline": "萬海5月獲利近55億元 EPS 2.45元 意外月減逾10%",
+          "verificationResult": "【片面】5 月純益 54.32 億元、月減 11.7% 為真，但年增約 17.5 倍，不是轉虧；隔日開 336.00、收 302.00。",
+          "reference": {
+            "date": "2021-07-02",
+            "close": 326.5
+          },
+          "execution": {
+            "date": "2021-07-05",
+            "open": 336,
+            "close": 302
+          }
+        }
+      }
+    },
+    {
+      "id": "new-C",
+      "cards": {
+        "good": {
+          "id": "C-good",
+          "factorTag": "非四因子",
+          "factorRead": "盤中漲幅不能證明轉、缺、漲或財。",
+          "direction": "good",
+          "levelLabel": "價量・偏好",
+          "category": "價量",
+          "truthStatus": "真",
+          "publishedAt": "2021-07-06T13:15:06+08:00",
+          "playHeadline": "早盤一度強漲",
+          "playBody": "航運股早盤轉強，這檔股票盤中一度漲超過 7%。",
+          "sourceUrl": "https://finance.ftvnews.com.tw/news/detail/2021706F01M1",
+          "sourceType": "民視財經當時市場報導",
+          "sourceHeadline": "早盤航運轉強",
+          "verificationResult": "【真、但只是盤中】報導的是盤中一度上漲，不是收盤漲 7%；當日開 304.00、收 296.00，不是基本面因子。",
+          "reference": {
+            "date": "2021-07-05",
+            "close": 302
+          },
+          "execution": {
+            "date": "2021-07-06",
+            "open": 304,
+            "close": 296
+          }
+        },
+        "bad": {
+          "id": "C-bad",
+          "factorTag": "非四因子",
+          "factorRead": "法人賣超與價格下跌是市場價量，不能推成萬海營運變差。",
+          "direction": "bad",
+          "levelLabel": "價量・偏壞",
+          "category": "價量",
+          "truthStatus": "真但片面",
+          "publishedAt": "2021-07-07T15:01+08:00",
+          "playHeadline": "航運股承壓",
+          "playBody": "外資反手賣超，航運族群承壓；這家公司當日收盤下跌，熱門股風向出現變化。",
+          "sourceUrl": "https://news.cnyes.com/news/id/4672865",
+          "sourceType": "鉅亨網當時盤後市場報導",
+          "sourceHeadline": "台股急殺驚險守住5日線 外資反手賣超百億 三大法人合砍137.19億元",
+          "verificationResult": "【真實當日價量，非基本面結論】外資賣超是大盤總量，萬海當日下跌為真；不能把全數賣超歸給萬海，也不能推成萬海獲利轉弱。隔日開 281.50、收 304.00，並非此消息造成。",
+          "reference": {
+            "date": "2021-07-07",
+            "close": 276.5
+          },
+          "execution": {
+            "date": "2021-07-08",
+            "open": 281.5,
+            "close": 304
+          }
+        }
+      }
+    },
+    {
+      "id": "r4",
+      "cards": {
+        "good": {
+          "id": "r4-good",
+          "factorTag": "財？",
+          "factorRead": "營收創高可能來自運價，也可能來自運量；要等毛利與淨利確認留下多少，才算財。",
+          "direction": "good",
+          "levelLabel": "公司・偏好",
+          "category": "公司",
+          "truthStatus": "真",
+          "publishedAt": "2021-07-09T19:21:00+08:00",
+          "playHeadline": "營收再創新高",
+          "playBody": "上個月營收再創新高，上半年累計已超過前一年全年。",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202107090290.aspx",
+          "sourceType": "中央社當時報導",
+          "sourceHeadline": "萬海6月營收續創新高 上半年營收超車去年度",
+          "verificationResult": "【真】營收新高屬實，營收不能直接等同淨利；隔日開 294.50、收 287.00。",
+          "reference": {
+            "date": "2021-07-09",
+            "close": 275
+          },
+          "execution": {
+            "date": "2021-07-12",
+            "open": 294.5,
+            "close": 287
+          }
+        },
+        "bad": {
+          "id": "r4-bad",
+          "factorTag": "漲？",
+          "factorRead": "已設運價上限是假傳聞；這格要查實際成交運價，不能把傳聞當調價事實。",
+          "direction": "bad",
+          "levelLabel": "傳聞・偏壞",
+          "category": "傳聞",
+          "truthStatus": "假",
+          "publishedAt": "2021-07-20T10:51:45+08:00",
+          "playHeadline": "市場傳聞：海運運價已設上限？",
+          "playBody": "【未經查證的市場傳聞】美國已經替海運運價設了上限？同一天，公司表示運價是供需推動的，也否認人為操控運力。",
+          "sourceUrl": "https://ec.ltn.com.tw/article/breakingnews/3609284",
+          "sourceType": "課堂模擬假消息；借用自由財經當天報導時點，並非其標題或原文主張",
+          "sourceHeadline": "萬海：美洲線佔營收比4成 第3季應該不錯",
+          "verificationResult": "【假】自由財經當天原標題為「萬海：美洲線佔營收比4成 第3季應該不錯」，原文只記錄美歐要打壓運價的市場傳聞，未稱已設運價上限；「已設上限」是課堂加工的假消息。美國行政命令 14036 檢視不合理費用與反競爭行為，未設定海運基本運價上限；當日開 286.50、收 260.50，不能歸因於此模擬消息。",
+          "reference": {
+            "date": "2021-07-19",
+            "close": 286
+          },
+          "execution": {
+            "date": "2021-07-20",
+            "open": 286.5,
+            "close": 260.5
+          },
+          "simulation": true,
+          "simulationBasisUrl": "https://www.govinfo.gov/app/details/DCPD-202100578",
+          "simulationTimePolicy": "借用自由財經 2021-07-20 10:51:45+08:00 的報導時點；模擬消息無真實發文時間。"
+        }
+      }
+    },
+    {
+      "id": "new-D",
+      "cards": {
+        "good": {
+          "id": "D-good",
+          "factorTag": "非四因子",
+          "factorRead": "價量反彈不是公司四因子的直接證據。",
+          "direction": "good",
+          "levelLabel": "價量・偏好",
+          "category": "價量",
+          "truthStatus": "真",
+          "publishedAt": "2021-07-22T14:41+08:00",
+          "playHeadline": "尾盤拉回紅盤",
+          "playBody": "前一日重挫後，這檔股票今天尾盤急拉，收盤翻紅。",
+          "sourceUrl": "https://news.tvbs.com.tw/money/1550357",
+          "sourceType": "TVBS 當時市場報導",
+          "sourceHeadline": "萬海尾盤拉回紅盤",
+          "verificationResult": "【真、但只記錄過去價量】翻紅不代表基本面修復或後續必漲；次日開 248.00、收 240.00。",
+          "reference": {
+            "date": "2021-07-22",
+            "close": 240
+          },
+          "execution": {
+            "date": "2021-07-23",
+            "open": 248,
+            "close": 240
+          }
+        },
+        "bad": {
+          "id": "D-bad",
+          "factorTag": "非四因子",
+          "factorRead": "高波動本身不是轉、缺、漲、財。",
+          "direction": "bad",
+          "levelLabel": "價量・偏壞",
+          "category": "價量",
+          "truthStatus": "真",
+          "publishedAt": "2021-07-21T12:28+08:00",
+          "playHeadline": "上午震盪很大",
+          "playBody": "這檔航運股上午高低價差很大，追高的人承受急轉直下的風險。",
+          "sourceUrl": "https://www.cna.com.tw/news/afe/202107210106.aspx",
+          "sourceType": "中央社當時市場報導",
+          "sourceHeadline": "三雄劇烈震盪",
+          "verificationResult": "【真實盤中價量】報導截至中午，不能偷用下午終價說成當時已知；當日開 270.50、收 238.50，並非公司獲利惡化的證據。",
+          "reference": {
+            "date": "2021-07-20",
+            "close": 260.5
+          },
+          "execution": {
+            "date": "2021-07-21",
+            "open": 270.5,
+            "close": 238.5
+          }
+        }
+      }
+    },
+    {
+      "id": "r5",
+      "cards": {
+        "good": {
+          "id": "r5-good",
+          "factorTag": "非四因子",
+          "factorRead": "漲停是價格結果，還沒回答生意的轉、缺、漲、財哪一項改變。",
+          "direction": "good",
+          "levelLabel": "價量・偏好",
+          "category": "價量",
+          "truthStatus": "片面",
+          "publishedAt": "2021-07-28T17:29:55+08:00",
+          "playHeadline": "股價漲停，類股反彈",
+          "playBody": "這檔股票今天漲停，類股一起反彈；但此前已有一大段跌幅，市場對後勢仍有分歧。",
+          "sourceUrl": "https://finance.ftvnews.com.tw/news/detail/2021728W0277",
+          "sourceType": "民視財經當時市場報導",
+          "sourceHeadline": "航運股尾盤逆襲 分析師：三類資金進場拉抬",
+          "verificationResult": "【片面】當日漲停屬實，但已是過去的市場價格，不保證後續趨勢；隔日開 235.00、收 248.00。",
+          "reference": {
+            "date": "2021-07-28",
+            "close": 225.5
+          },
+          "execution": {
+            "date": "2021-07-29",
+            "open": 235,
+            "close": 248
+          }
+        },
+        "bad": {
+          "id": "r5-bad",
+          "factorTag": "非四因子",
+          "factorRead": "第三方賣股屬籌碼訊號，不等於萬海內部人賣股或獲利轉弱。",
+          "direction": "bad",
+          "levelLabel": "籌碼・偏壞",
+          "category": "籌碼",
+          "truthStatus": "片面",
+          "publishedAt": "2021-07-30T08:58:00+08:00",
+          "playHeadline": "第三方公告賣股",
+          "playBody": "另一家上市公司公告，近期賣掉手上這檔股票，帳面有損失；公告也說兩家公司沒有關係。",
+          "sourceUrl": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a3d3f210-f6a7-4d03-b522-bd14c900fc9e",
+          "sourceType": "MoneyDJ 轉載 MOPS 重訊",
+          "sourceHeadline": "皇翔7/8~29處分萬海138.5萬股，損失123萬元",
+          "verificationResult": "【片面】皇翔處分持股屬實，與萬海無關係，不能推成萬海內部人賣股；按轉載日計，當日開 250.00、收 223.50。",
+          "reference": {
+            "date": "2021-07-29",
+            "close": 248
+          },
+          "execution": {
+            "date": "2021-07-30",
+            "open": 250,
+            "close": 223.5
+          }
+        }
+      }
+    },
+    {
+      "id": "new-E",
+      "cards": {
+        "good": {
+          "id": "E-good",
+          "factorTag": "財？",
+          "factorRead": "同業財測不是本公司的已實現獲利。",
+          "direction": "good",
+          "levelLabel": "產業・偏好",
+          "category": "產業",
+          "truthStatus": "片面",
+          "publishedAt": "2021-08-04T05:30+08:00",
+          "playHeadline": "同業提高全年財測",
+          "playBody": "全球大航商提高全年預測，市場估計本地航商的旺季獲利也可能強。",
+          "sourceUrl": "https://ec.ltn.com.tw/article/paper/1464755",
+          "sourceType": "自由財經當時報導",
+          "sourceHeadline": "馬士基調高財測",
+          "verificationResult": "【同業事實＋本公司預測】馬士基調高財測屬實；本公司 EPS 是法人推估，非已公告獲利。當日開 231.00、收 233.00。",
+          "reference": {
+            "date": "2021-08-03",
+            "close": 229
+          },
+          "execution": {
+            "date": "2021-08-04",
+            "open": 231,
+            "close": 233
+          }
+        },
+        "bad": {
+          "id": "E-bad",
+          "factorTag": "非四因子",
+          "factorRead": "跌幅與人氣不是公司四因子證據。",
+          "direction": "bad",
+          "levelLabel": "價量・偏壞",
+          "category": "價量",
+          "truthStatus": "真",
+          "publishedAt": "2021-08-05T13:44+08:00",
+          "playHeadline": "航運人氣減弱",
+          "playBody": "今日航運賣壓再起，這檔股票跌逾 5%，交易熱度也不如先前。",
+          "sourceUrl": "https://news.cnyes.com/news/id/4694774",
+          "sourceType": "鉅亨當時市場報導",
+          "sourceHeadline": "航運人氣減弱、萬海跌逾5%",
+          "verificationResult": "【真實當日價量】跌幅不等於公司營運轉壞；次日 8/6 開 221.00、收 231.00。最終持股依下一交易日 8/9 收盤 229.00 評值。",
+          "reference": {
+            "date": "2021-08-05",
+            "close": 221
+          },
+          "execution": {
+            "date": "2021-08-06",
+            "open": 221,
+            "close": 231
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "status": "STATIC_HOLD_INTEGRATED_AS_FINDING",
+  "receipt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-current-cache-pi/20261010T195149Z-82aeea/receipt.json",
+  "receiptSha256": "7247b158346d71043f7d0715b0d09c092a2a9565cb95f720ab2cb7b123985a0f",
+  "model": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "filesRead": [
+    {
+      "path": "scripts/imap/staging-current-cache.py",
+      "sourceSha256": "d0e077b88dc9068607fe7688f8cc223c2cd21ef1eccfdf2130f68a3c9da68ec0"
+    },
+    {
+      "path": "scripts/imap/staging-nginx-location.conf",
+      "sourceSha256": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a"
+    },
+    {
+      "path": "scripts/imap/verify-staging.py",
+      "sourceSha256": "ffb272c0a3a9f54c89f04e0cb42d9663f1d6b3e0ebdd17c44f6ec5db8b924607"
+    },
+    {
+      "path": "scripts/imap/test-staging-current-cache.py",
+      "sourceSha256": "ed39e1a87833d4620d5f70ab7f0782a9ba0014df636123cbe08c2a631db6217c"
+    },
+    {
+      "path": ".tmp/imap-v32-review/resume4-staging-matrix-resume.py",
+      "sourceSha256": "550da95addb9a0a19efa6838f3b0760d32f41624f7306e29ac013be07d7d66a7"
+    }
+  ],
+  "reportSha256": "c6d715ee05702d7e4fd94e9aea68810bb06598482981128a78e895836498ea39"
+}

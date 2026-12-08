@@ -1,0 +1,200 @@
+{
+  "asset": "game-four-stages.png",
+  "asset_sha256": "2fdebfd04553d39fb656db22d576779296caec4a39c79d69823afea27a944732",
+  "asset_bytes": 159041,
+  "canvas": [
+    1800,
+    1000
+  ],
+  "company": {
+    "code": "3481",
+    "name": "群創"
+  },
+  "window": [
+    "2026-03-23(Mon)",
+    "2026-06-10(Wed)"
+  ],
+  "candles": 55,
+  "adjusted": false,
+  "ohlc_input": {
+    "path": "assets/market-charts/daily-ohlc.json",
+    "sha256": "92e6bff39ea8a62d5163578af744bca3ca1dcbbe5f7422f38110b6775d0b07d7",
+    "source": "TWSE STOCK_DAY official exchange",
+    "source_rows": [
+      {
+        "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260301&stockNo=3481",
+        "path": ".tmp/course-r61-stage/chart-raw/3481-202603.json",
+        "sha256": "545c29319b650eacc133c9567698998e675ee8517ac19ad0311984999f89b73f",
+        "status": "OK",
+        "fields": [
+          "日期",
+          "成交股數",
+          "成交金額",
+          "開盤價",
+          "最高價",
+          "最低價",
+          "收盤價",
+          "漲跌價差",
+          "成交筆數",
+          "註記"
+        ]
+      },
+      {
+        "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260401&stockNo=3481",
+        "path": ".tmp/course-r61-stage/chart-raw/3481-202604.json",
+        "sha256": "3d9f9c41430db42e1876f40fe701b4773b0c6d89e5bcfd3ae5695d9e04bb0452",
+        "status": "OK",
+        "fields": [
+          "日期",
+          "成交股數",
+          "成交金額",
+          "開盤價",
+          "最高價",
+          "最低價",
+          "收盤價",
+          "漲跌價差",
+          "成交筆數",
+          "註記"
+        ]
+      },
+      {
+        "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=3481",
+        "path": ".tmp/course-r61-stage/chart-raw/3481-202605.json",
+        "sha256": "b697c314ff139eefc0e8a776e39741e5742f8af103dd07a089824bf2f7a8054e",
+        "status": "OK",
+        "fields": [
+          "日期",
+          "成交股數",
+          "成交金額",
+          "開盤價",
+          "最高價",
+          "最低價",
+          "收盤價",
+          "漲跌價差",
+          "成交筆數",
+          "註記"
+        ]
+      },
+      {
+        "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=3481",
+        "path": ".tmp/course-r61-stage/chart-raw/3481-202606.json",
+        "sha256": "da6bc49a279faba925a7ae6cc207cb095c11624301f877c69cbab0d6055320a7",
+        "status": "OK",
+        "fields": [
+          "日期",
+          "成交股數",
+          "成交金額",
+          "開盤價",
+          "最高價",
+          "最低價",
+          "收盤價",
+          "漲跌價差",
+          "成交筆數",
+          "註記"
+        ]
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "低檔整理｜吸籌觀察",
+      "start": "2026-03-23(Mon)",
+      "end": "2026-04-22(Wed)"
+    },
+    {
+      "label": "跌破收回｜測試觀察",
+      "start": "2026-04-23(Thu)",
+      "end": "2026-05-04(Mon)"
+    },
+    {
+      "label": "突破上漲",
+      "start": "2026-05-05(Tue)",
+      "end": "2026-06-01(Mon)"
+    },
+    {
+      "label": "高檔換手｜派籌觀察",
+      "start": "2026-06-02(Tue)",
+      "end": "2026-06-10(Wed)"
+    }
+  ],
+  "key_rows": [
+    {
+      "date": "2026-03-30",
+      "date_label": "2026-03-30(Mon)",
+      "open": 24.25,
+      "high": 24.6,
+      "low": 23.65,
+      "close": 24.6,
+      "volume": 192998701,
+      "traded_value": 4649438004
+    },
+    {
+      "date": "2026-04-24",
+      "date_label": "2026-04-24(Fri)",
+      "open": 24.2,
+      "high": 24.3,
+      "low": 23.0,
+      "close": 23.4,
+      "volume": 233909107,
+      "traded_value": 5495171019
+    },
+    {
+      "date": "2026-04-27",
+      "date_label": "2026-04-27(Mon)",
+      "open": 23.5,
+      "high": 24.7,
+      "low": 22.95,
+      "close": 24.3,
+      "volume": 259067260,
+      "traded_value": 6189617167
+    },
+    {
+      "date": "2026-05-11",
+      "date_label": "2026-05-11(Mon)",
+      "open": 32.0,
+      "high": 32.3,
+      "low": 31.05,
+      "close": 32.3,
+      "volume": 417999548,
+      "traded_value": 13384298780
+    },
+    {
+      "date": "2026-06-01",
+      "date_label": "2026-06-01(Mon)",
+      "open": 54.5,
+      "high": 56.1,
+      "low": 53.7,
+      "close": 56.1,
+      "volume": 478118322,
+      "traded_value": 26313894519
+    },
+    {
+      "date": "2026-06-10",
+      "date_label": "2026-06-10(Wed)",
+      "open": 47.4,
+      "high": 50.0,
+      "low": 44.3,
+      "close": 44.3,
+      "volume": 130115713,
+      "traded_value": 6111204565
+    }
+  ],
+  "news": {
+    "title": "群創:群創光電2026年第一季財務報告",
+    "url": "https://news.cnyes.com/news/print/6453375",
+    "published_at": "2026-05-11(Mon) 15:55",
+    "company_code": "3481",
+    "period": "2026-01-01–2026-03-31",
+    "attributable_net_income_thousand_twd": 1629503,
+    "attributable_net_income_twd": 1629503000,
+    "attributable_net_income_hundred_million_twd": 16.29503,
+    "basic_eps_twd": 0.2,
+    "raw_path": "完整備課網站驗收/2026-09-20-R74/raw/cnyes-6453375.html",
+    "raw_sha256": "4b7f797e9b4de1ef17ac4e63844d27c6c570c7948cb57797539a69f2a1bcd045"
+  },
+  "interpretation_boundary": "四階段是價格與量的教學觀察；吸籌、測試、派籌須再用分點持股核對。",
+  "renderer": {
+    "path": "完整備課網站驗收/2026-09-20-R74/render-game-four-stages.py",
+    "sha256": "c535fc9bc71f047d0a0e68d4b0ef033d74bbfdc3c5ffbb2eeca21d8185c85108"
+  }
+}

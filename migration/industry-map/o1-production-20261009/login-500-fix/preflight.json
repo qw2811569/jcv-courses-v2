@@ -1,0 +1,22 @@
+{
+  "sharedContext": {
+    "status": "PASS",
+    "revision": 3,
+    "stateSha256": "29bdfdac5789c3e7865e637a85a74f9fd0796d41ef3ae7419343ce567660959f"
+  },
+  "developmentHost": "jcv-code-dev",
+  "productionHost": "jcv-dev",
+  "productionInstanceId": "6713727124463636319",
+  "productionIP": "34.80.207.76",
+  "originalErrorReasons": [
+    "ERROR_REASON: 1973220#1973220: *8507 \"/srv/jcv-imap/site/current/index.htmlindex.html\" is not a directory",
+    "ERROR_REASON: 1973220#1973220: *8507 \"/srv/jcv-imap/site/current/index.htmlindex.html\" is not a directory"
+  ],
+  "wwwDataReadChecks": [
+    "WWW_READ /etc/nginx/auth/podcast-cron.htpasswd True",
+    "WWW_READ /srv/jcv-imap/site/current True",
+    "WWW_READ /srv/jcv-imap/site/current/index.html True"
+  ],
+  "disableSymlinksPresent": false,
+  "originalSnippet": "# Replace both placeholders ONLY from the live /podcast-cron/ auth configuration.\n# Include within its existing TLS server; do not change any existing locations.\n# Check original URI before nginx normalization sends traversal to another route.\nif ($request_uri ~* \"^/industry-map/.*(\\.\\.|%2e|%2f|%5c)\") { return 404; }\nlocation ^~ /industry-map/ {\n    auth_basic \"podcast cron\";\n    auth_basic_user_file /etc/nginx/auth/podcast-cron.htpasswd;\n    autoindex off;\n    location = /industry-map/ {\n        # try_files executes after auth. Redirect preserves the renderer's\n        # approved relative status URL without changing any published bytes.\n        root /srv/jcv-imap/site;\n        try_files /__imap_entry_must_not_exist__ =404;\n        error_page 404 =302 /industry-map/current/;\n    }\n    location = /industry-map/status.json {\n        alias /srv/jcv-imap/site/status.json;\n        add_header Cache-Control \"no-store\" always;\n    }\n    location = /industry-map/current/ {\n        alias /srv/jcv-imap/site/current/index.html;\n    }\n    location ~ \"^/industry-map/current/(index\\.html|data/stocks\\.json|packet\\.json|release\\.json)$\" {\n        alias /srv/jcv-imap/site/current/$1;\n    }\n    location ~ \"^/industry-map/releases/([0-9]{8}-[0-9]{4}-[a-f0-9]{8})/$\" {\n        alias /srv/jcv-imap/site/releases/$1/index.html;\n    }\n    location ~ \"^/industry-map/releases/([0-9]{8}-[0-9]{4}-[a-f0-9]{8})/(index\\.html|data/stocks\\.json|packet\\.json|release\\.json)$\" {\n        alias /srv/jcv-imap/site/releases/$1/$2;\n    }\n    location ~ \"^/industry-map/\" { deny all; }\n}\n\n"
+}

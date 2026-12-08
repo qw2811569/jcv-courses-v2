@@ -1,0 +1,711 @@
+{
+  "schema": "imap.rotation-carry-binding-signing-draft/v1",
+  "status": "DRAFT",
+  "signatureStatus": "UNSIGNED",
+  "runtimeEnabled": false,
+  "note": "待簽欄位清單；null 代表未提供，不能簽空白後由工程補值。合成驗證不等於正式授權。",
+  "sourcePlan": {
+    "repo": "qw2811569/jcv-courses",
+    "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+    "path": "docs/specs/imap/2026-11-17-rotation-engineering-plan.md",
+    "sha256": "a2c7713ad42cc595203af6c153841d7d9c7129b695b98f88af4719a6fe325057"
+  },
+  "researchDraft": {
+    "repo": "qw2811569/jcv-self-media",
+    "commit": "b5c7005494933289973dd400322a1d121eb79e1e",
+    "path": "research/docs/imap/rotation/Q7-B-DRAFT.md",
+    "sha256": "dbee8958a7781bd3add3b9cc7249eb482ac7839bf7a254bb76f929901e625fcc",
+    "note": "範圍以本票較新續令及主線計畫為準；此來源原文不回填。"
+  },
+  "scopeStatus": "範圍已簽；exact bytes 未簽，研究層登記待 RS 補齊",
+  "whitelist": [
+    {
+      "directionId": 1,
+      "code": "3231",
+      "name": "緯創",
+      "market": "TWSE"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "name": "奇鋐",
+      "market": "TWSE"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "name": "欣興",
+      "market": "TWSE"
+    }
+  ],
+  "limits": {
+    "perDirection": 1,
+    "total": 3,
+    "adjacentQuarterOnly": true,
+    "calendarDays": 3,
+    "timeZone": "Asia/Taipei"
+  },
+  "evidenceRequirements": {
+    "requireValidReplayedResearch": true,
+    "requireEpsPeriodEqualsReviewedQuarter": true,
+    "sameDayCurrentFilingsReceipt": true,
+    "latestReceiptBeforeCutoff": true,
+    "rejectContradictoryPriorAliases": true,
+    "requiredPeerAvailableByCutoff": true,
+    "rejectPeerInvalidatedByCutoff": true
+  },
+  "intervalRule": {
+    "originalStart": "法定期限翌日 00:00:00+08:00",
+    "originalEnd": "法定期限後第 3 曆日 23:59:59.999+08:00",
+    "effectiveFrom": "max(原定起點, 完整新批准可用時間, 新批准 validFrom, 父政策起點)",
+    "effectiveUntil": "min(原定三曆日終點, 新 carry 終點, R9／輪替政策終點, 研究／逐欄證據／peer 效期, 同事件舊 A 已簽終點)",
+    "immediateStop": "新季首次可驗或其他必要條件失效即停；不追溯、不重新起算；交集不明／為空即拒絕"
+  },
+  "decision": {
+    "schema": null,
+    "version": null,
+    "purpose": "Q7-B-rotation-carry",
+    "ownerRef": null,
+    "approvalReceiptRef": null,
+    "availableAt": null,
+    "validFrom": null,
+    "validUntil": null,
+    "manifestRef": null,
+    "r9Ref": null,
+    "provider": "Assistant 彙整工程與 RS 原件，交本人簽；工程不自行產生批准"
+  },
+  "parentRefs": {
+    "policy": null,
+    "pool": null,
+    "selection": null,
+    "delegation": null,
+    "seed": null,
+    "state": null,
+    "baseline": null,
+    "calendar": null,
+    "implementation": null
+  },
+  "targets": [
+    {
+      "directionId": 1,
+      "code": "3231",
+      "market": "TWSE",
+      "bundleId": null,
+      "judgmentRef": null,
+      "researchRef": null,
+      "reviewRefs": [],
+      "selectionRef": null,
+      "parentDelegationRef": null,
+      "expectedQuarter": null,
+      "carriedFromQuarter": null,
+      "source": {
+        "bundleId": null,
+        "judgmentRef": null,
+        "acceptedFullRef": null,
+        "packetRef": null,
+        "filingsRef": null,
+        "rawSources": [],
+        "date": null,
+        "quarter": null
+      },
+      "legalWindow": {
+        "status": "pending",
+        "companyCategory": null,
+        "exception": null,
+        "officialRuleRef": null,
+        "calendarRef": null,
+        "statutoryDeadlineDate": null,
+        "oldAEventRegisterRef": null,
+        "oldARef": null,
+        "originalFrom": null,
+        "originalUntil": null,
+        "effectiveFrom": null,
+        "effectiveUntil": null,
+        "provider": "RS 提逐股官方法定依據／類別／例外；維運提 calendar 與同事件舊 A 原件；工程驗證並重算絕對起迄"
+      }
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "market": "TWSE",
+      "bundleId": null,
+      "judgmentRef": null,
+      "researchRef": null,
+      "reviewRefs": [],
+      "selectionRef": null,
+      "parentDelegationRef": null,
+      "expectedQuarter": null,
+      "carriedFromQuarter": null,
+      "source": {
+        "bundleId": null,
+        "judgmentRef": null,
+        "acceptedFullRef": null,
+        "packetRef": null,
+        "filingsRef": null,
+        "rawSources": [],
+        "date": null,
+        "quarter": null
+      },
+      "legalWindow": {
+        "status": "pending",
+        "companyCategory": null,
+        "exception": null,
+        "officialRuleRef": null,
+        "calendarRef": null,
+        "statutoryDeadlineDate": null,
+        "oldAEventRegisterRef": null,
+        "oldARef": null,
+        "originalFrom": null,
+        "originalUntil": null,
+        "effectiveFrom": null,
+        "effectiveUntil": null,
+        "provider": "RS 提逐股官方法定依據／類別／例外；維運提 calendar 與同事件舊 A 原件；工程驗證並重算絕對起迄"
+      }
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "market": "TWSE",
+      "bundleId": null,
+      "judgmentRef": null,
+      "researchRef": null,
+      "reviewRefs": [],
+      "selectionRef": null,
+      "parentDelegationRef": null,
+      "expectedQuarter": null,
+      "carriedFromQuarter": null,
+      "source": {
+        "bundleId": null,
+        "judgmentRef": null,
+        "acceptedFullRef": null,
+        "packetRef": null,
+        "filingsRef": null,
+        "rawSources": [],
+        "date": null,
+        "quarter": null
+      },
+      "legalWindow": {
+        "status": "pending",
+        "companyCategory": null,
+        "exception": null,
+        "officialRuleRef": null,
+        "calendarRef": null,
+        "statutoryDeadlineDate": null,
+        "oldAEventRegisterRef": null,
+        "oldARef": null,
+        "originalFrom": null,
+        "originalUntil": null,
+        "effectiveFrom": null,
+        "effectiveUntil": null,
+        "provider": "RS 提逐股官方法定依據／類別／例外；維運提 calendar 與同事件舊 A 原件；工程驗證並重算絕對起迄"
+      }
+    }
+  ],
+  "engineering": {
+    "status": "U0-U4b component bytes only; final R9 closure pending",
+    "repo": "qw2811569/jcv-courses",
+    "engineeringCommit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+    "files": [
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-engine.mjs",
+        "sha256": "52d9e92a8fb2f0c2aae229f8d1f55e05083ade030787e6885666412b2bedee8f"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/admission.mjs",
+        "sha256": "89770ba6f1462339527f22f7572cf5ecc71b2d43e4a6d543f4ad2eb524ccac96"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/baseline.mjs",
+        "sha256": "e956d37fc0087fb1a33466d6a6fc6d1e38a80c9e8f6482e2478be6e3b2a96429"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/candidate-filings.mjs",
+        "sha256": "80a326a58a139e064b0cca6c290c374183cbd1d4aecc14a9c462b8d230770c5b"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/candidate-market.mjs",
+        "sha256": "346634bedd75a7f7e4c9660933e1b7588aadd08f2e786e60175b0269877be878"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/carry-adapter.mjs",
+        "sha256": "4821042b3c88e16aa67c274d90812520101f34f732b180932cc207009d6bef5a"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/carry-binding.mjs",
+        "sha256": "b44bdc95dd827039f4fd6a0b3d720266b42158ebd7ca40e813feed0a46de2d04"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/carry-implementation.mjs",
+        "sha256": "aa8b3b60bc5f7b7f65adbb18603b081b1d810bd08dce6da9110a2d431fc0c77a"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/carry-state.mjs",
+        "sha256": "020d990c17ad94fe390f5e56a7cfff1048b45dd5ca59c6336f22258722cab3fe"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/contracts.mjs",
+        "sha256": "6d9621cc4ef7f49b73ff41fd522cc90229ef87707e646a58df944609912b7f2f"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/diff.mjs",
+        "sha256": "a37508374d1b3c289ce0d3942294fb920a8c95ef3eb2ba0db96563db43781341"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/exact.mjs",
+        "sha256": "5b9dadded882aca19dba9d0d6f4fdca0a112275c75d69ba19d6436a9f311a45e"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/pin.mjs",
+        "sha256": "2c964c0a6a823b2c43a327ba1d30adfe4a1b524a162f71c8570c46597d90c61f"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/price-dependencies.mjs",
+        "sha256": "23a4074e6108b6289d238ccedb417b7da027167bf5b367562dba1028eafc70e5"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/select.mjs",
+        "sha256": "07a54eef56205effbda5c95df3fecab3d9d06b96b4b7ccaecf8c8023fcbea582"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/state.mjs",
+        "sha256": "e54fd59639d8197224830cd5757d1253e7ffe15e8eed499cb63819695b279799"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/rotation/transition.mjs",
+        "sha256": "e73fc9c21cb05b85311443f38338076c22dcac298c89730e8f07fc7c6d8a6d83"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-candidate-filings-v1.schema.json",
+        "sha256": "438b84e276aea79534eb3e065d9eac9d80411303b60ded89560d04a279ab3180"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-candidate-market-v1.schema.json",
+        "sha256": "4d4291f60c133d625082846b0811044a11750e503a5c7bd14320e7490401494c"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-carry-binding-v1.schema.json",
+        "sha256": "ac556d87578568a0d6b74ac91211744e3ebd48f1d5a8ffc5a16bcc3494526757"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-policy-v1.schema.json",
+        "sha256": "661c23d89643ab137fc2282d34790187ad3ef7e435c48bdb80b179d287bca5ef"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-pool-v1.schema.json",
+        "sha256": "2d6b403f4dcdc0c229b9bba83f66dd9c5a3e097c6d41555e07c73c1fcd8f83d6"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-selection-v1.schema.json",
+        "sha256": "6fd52d858585ac03bc949d5cc7523134526de800c063ed6e49ce089c39871fdb"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-state-v1.schema.json",
+        "sha256": "7c9e1253565a364a98b0dc5d88773e739ef181cbe4bb10336187b3992da7d2fa"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-transition-v1.schema.json",
+        "sha256": "3e35f4a623401fd48534beae13283bbcb0ff27c9bf1f9bc7fec8270b30f3095e"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/engine/score-engine-v2.mjs",
+        "sha256": "f4711280565b5b8eb48a59a8587402a80d26f3d35aa8c5678460a63b73b18a63"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/adoption-diff.mjs",
+        "sha256": "44cc8fc81a7f6c545b68ee363b33075066a5d2136317eb6e14db64b4e0349dba"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/core-data.mjs",
+        "sha256": "740a02b50061ceb470f7b93fe9ffcceca01a83c61629cb15a868f6559b2da29e"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/judgment-validation.mjs",
+        "sha256": "289503bfad1a21873672351ac3eccf87cd2c2e6a93b8e66e2a93df3dcd54ef96"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/packet-projector.mjs",
+        "sha256": "0aa77642aad73934cba2d5a52d694ca26cda5e5d8d5fa9e8fac918227e667257"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/packet-validation.mjs",
+        "sha256": "836c2fcf36f860f1563534add65a9e0b7fda98d7a0cd76845f4bb140eab5b3c8"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/renewal-owner-binding.mjs",
+        "sha256": "0acd21b25906e01ed8bdb55f65425471d9fb0857824ba8f3d7432ee9bd24b616"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/rubric-contract.mjs",
+        "sha256": "076abd98932da244d672a00d68db8acc23adf796137a3bd784402545e69344ac"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/snapshot-validation.mjs",
+        "sha256": "02c127abc7ca450567fa3706e54fc27dac21ffd61a389997410b47b632f54a3e"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/to-legacy-score-input.mjs",
+        "sha256": "03da869691cde2c1852cf8d63296304a0ae7f75049166d2b36c96fcd0a49ef9b"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/lib/valuation-math.mjs",
+        "sha256": "7ffb1dcc711369c0d68c1655c0220e6effd81ae6bd4894b98caf0cb1bf2b440e"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/approval-gate.mjs",
+        "sha256": "fe6755c7c6f69c4bbeabdea74f0e2f662bf053c4a8afee911499670e1264402b"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+        "sha256": "ce48341c43f8d9401f16447a41cfe4c7cd76c388f0a3c25ac2197be7b32dcf82"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/baseline-admission.mjs",
+        "sha256": "cca930bec3f55f90c6be53b38e3e18cec9a872a09b02d7e1387eec31edcb6dec"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/cache-validation.mjs",
+        "sha256": "adb7862cbfeca142bd37f53d75484dc09b9250b48e83d0f11af2787867ef05ba"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/calendar.mjs",
+        "sha256": "03076ba324ef5f03281106fb3da57eb9faf11195095c4356e2c03a0443974e45"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/critical-codes.mjs",
+        "sha256": "9a8418c92f0ac0c288a517a20efd35038e2ae0ffe114abd70e7b49c569488986"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/early-market.mjs",
+        "sha256": "faca95b6f43e5879e30148114b93292391465a7e0fd18bc9bc8b24ab80208f13"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/filing-carry-policy.mjs",
+        "sha256": "ecbf3e20380ff2d967e5f3e6a1b298566878950595b42f35710de01f93df6f24"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/filings.mjs",
+        "sha256": "85912adb025cbff5afc5595cfa1f5858716764aab8628646463f54bd92cb2235"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+        "sha256": "f83cbeac131209ce2e9996e5e67ffccea332a50f694236913b6e92e0afe5f8cd"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.mjs",
+        "sha256": "5d338956f17aa252638f5a8da81b05a2988199c23e10bec39dfa4e1a62c1d2c9"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/official-actions.mjs",
+        "sha256": "2a4414a5a04c74b27f6f9ce8152925b6c80c7765c7e19ad8fc989bceac42d819"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/official-universe.mjs",
+        "sha256": "22e29dbf842edcf2f2eec0b8bcd4179a3329f6975f0cb57d5d1f681fae98895f"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/profile-reconciliation.mjs",
+        "sha256": "7d66f4152bc42e03cd2ccb652d4d316a96fc5113ae04417d946791d7c2917960"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/raw-store.mjs",
+        "sha256": "503204db820b89ba90cb97ebb7ba44a186a7b09b9c202282a31df6c0d665548d"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/renewal-admission.mjs",
+        "sha256": "5660c31a24a1f2085c2d1e5656ef526c0f6f11bae2e37f43810fa529ecbe507a"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/pipeline/renewal-baseline.mjs",
+        "sha256": "62fa009dc957fa892782312ae5cd0ff77c6c31adddd0bfff411c7fa29cc8b44b"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/approval-v1.schema.json",
+        "sha256": "55e980d9dafcac825982a12e0590a67ddf3ddbdc3f0a21080f395a1833625275"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/assembled-v1.schema.json",
+        "sha256": "bfb847bd4815b2c65c898d0173449735c95eced5e2d3c9bae7099b2e48a679d1"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/calendar-set-v1.schema.json",
+        "sha256": "2aae42e971884d3912c88b990841afd47a6fb7ed4a52a0be3337232cf4426bdf"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/calendar-v1.schema.json",
+        "sha256": "4999f3b73afb706a69a9b1d4e84357b2f6997e54e8f7412376a6616e059ab4d0"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/critical-market-v1.schema.json",
+        "sha256": "fddfe548968fb76c0d7b680ac94e24c3c9b61f11cf6e00a0cf1aef890181eeac"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/filing-carry-policy-v1.schema.json",
+        "sha256": "4ae916cec28bd4828c86c0ab7b82e3ecf7abc5e27c830cd13f0b82e04fa9a58e"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/filings-v1.schema.json",
+        "sha256": "14982bef728cf62e25fa0dceb94e054277afe1ca69e96bd66cad560ab826846f"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/judgment-v2.schema.json",
+        "sha256": "9d63863b7086e8cc51da581e16b0ee5c4d6e9cc82cd6a7763e620c2a8ffebaea"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+        "sha256": "26d61f564037fe1d6c4493961e0da52184a7971a719325ace09083fbf943b3fe"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/packet-v1.schema.json",
+        "sha256": "16de38512e35c377dd3552b554de423ee36f5b560fa8eab55ba4015d50d244d1"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/prediction-v1.schema.json",
+        "sha256": "0a425f8f1f31aef8d842ce3c1be55e0ad680d34c805735ab50cf7222df5843ea"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/projection-v1.schema.json",
+        "sha256": "a95b66f3762526f1c51e80e71011015f92357a052c3d4d212ae3bf61f839e472"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/proposal-v1.schema.json",
+        "sha256": "766b8f8e3c19e129182780a93e7a7569a962624e3f52f846f8bbe0f753e64e0a"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/reconciliation-v1.schema.json",
+        "sha256": "0d12f254326fb6123404593ef26ba9462e02cd062f7a5819156b46535489d9fc"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/rubric-2027-q1.schema.json",
+        "sha256": "5f39059dbde14d1b4830f3d141f756e029ddbe704eee6a5330ed3253f5d846c3"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/rubric-v1.schema.json",
+        "sha256": "ea6c8dd2118c7f718e49afdf151e68235546f1bacaf6a4bf265b83d898e5c393"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "lecture/新手投資講座/industry-map/schema/rubric-v2.schema.json",
+        "sha256": "dc07d1cec9e5187f73183931bf10efbae15cff93e0ddf14390d8ce2677245147"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "package-lock.json",
+        "sha256": "f19d0701d1a09ddd46813aa7d106999e8377759c98a52eb32dd7fdf020142af1"
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "commit": "b90ac6d3acd85b0e3c626ac18b119124e2524d2c",
+        "path": "package.json",
+        "sha256": "92c11e32217c1c629523b357d415d4e083b3820390c3e07c299a5a6650532fe9"
+      }
+    ],
+    "closureSha256": "7e20e22813723dfaa11818288acfe7fbcc8989e0b262bdb965993a873d2ad141",
+    "hashProjection": "canonicalJson(files.map(({path,sha256}) => ({path,sha256})))；依 path 排序，UTF-8，末尾一個 LF",
+    "pendingConsumers": [
+      "U5 assemble/projector/publish",
+      "U6 renderer/assets",
+      "U7 ledger adapter/intake/projection/backup",
+      "U8 run/commit/monitor/recovery/rollback"
+    ],
+    "testContract": {
+      "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-carry-binding-v1.schema.json",
+      "status": "TEST/SYNTHETIC only; not a production signature contract"
+    }
+  },
+  "r9Missing": [
+    {
+      "item": "真池與 policy exact bytes、本人原件及正式委任",
+      "provider": "RS／Assistant／本人",
+      "status": "pending"
+    },
+    {
+      "item": "逐股完整研究、獨立 review、有效期及必要 peer",
+      "provider": "RS",
+      "status": "pending"
+    },
+    {
+      "item": "seed、初始 state、baseline、生效日／市場",
+      "provider": "本人指定，工程驗證",
+      "status": "pending"
+    },
+    {
+      "item": "逐股法定依據／例外與 calendar",
+      "provider": "RS／維運提供官方原件，工程重算",
+      "status": "pending"
+    },
+    {
+      "item": "資料來源與 request/cost 額度授權",
+      "provider": "本人／資料源 owner",
+      "status": "pending"
+    },
+    {
+      "item": "R5 from/to、U5-U8 完整工程／consumer／回退清單",
+      "provider": "後續工程切片",
+      "status": "pending"
+    },
+    {
+      "item": "60 日暖身與固定 20 日真影子、分母／缺件／失敗恢復",
+      "provider": "U8／RS",
+      "status": "pending"
+    },
+    {
+      "item": "OPS-11 等價確認及帳本／備份讀回",
+      "provider": "U7／維運",
+      "status": "pending"
+    },
+    {
+      "item": "最終本人 R9 exact 簽核；原 2027 採用／O1-O6／部署啟用",
+      "provider": "各原 owner 另案驗收",
+      "status": "pending"
+    }
+  ],
+  "acceptance": {
+    "syntheticReaderTests": "carry-binding.test.mjs",
+    "legacyEquivalence": "full/early/valid JC-60 carry/STOP bytes",
+    "hostChecks": "pending Assistant receipt",
+    "ci": "pending Herdr PR",
+    "review": "pending same-head independent reviewer"
+  },
+  "signingEffect": "全部原件填齊並經本人簽 Q7-B 後，只限定該 manifest 的有限 judgment；還須 R9 與正式入口／部署門。",
+  "unsignedEffect": "正式 carry 拒絕；缺件待補，補位沿原規則；JC-60 舊 A 不變。"
+}

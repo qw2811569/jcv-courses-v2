@@ -1,0 +1,30 @@
+{
+  "status": "NO_GO",
+  "reasonCode": "LOW_LOAD_ADMISSION_TIMEOUT",
+  "checkedAt": "2026-10-15(Thu) 16:00:45 +0800",
+  "gate": {
+    "load1Below": 8,
+    "continuousSeconds": 120,
+    "timeoutSeconds": 600,
+    "exitCode": 1
+  },
+  "currentLoad1": 18.13037109375,
+  "currentLoadScope": "Final observation only; not a reconstruction of all 600 seconds",
+  "vmStarted": false,
+  "stagingMatrices": {
+    "current-early": "NOT_RUN",
+    "current-full": "NOT_RUN",
+    "https-subset": "NOT_RUN"
+  },
+  "stagingScheduling": "NOT_RUN",
+  "s2BrowserSupplement": "NOT_RUN",
+  "rollback": "NOT_APPLICABLE_NO_MUTATION",
+  "spendConfigWritten": false,
+  "newRunningIntervals": 0,
+  "stagingFinalStatus": "TERMINATED",
+  "productionMutation": false,
+  "finmindCalls": 0,
+  "trueTelegramSent": false,
+  "candidateTarSha256": "de4f9c08db65c10b2a2ee8faf83e44ad53f644b31338fa56f8ea31f5c1fe48c3",
+  "candidateManifestSha256": "508b91796f0b8ea7e4861d1bed5aa70f6116ed7046a68982440129c1e5141d6d"
+}

@@ -1,0 +1,424 @@
+[
+  {
+    "event": "runner-present",
+    "runnerId": 566,
+    "status": "online",
+    "busy": true,
+    "demand": [
+      {
+        "runId": 39865054644,
+        "jobId": 120215931949,
+        "head": "352d08a41378b15b33fd2dddef75fdadfee48313",
+        "event": "pull_request",
+        "labels": [
+          "self-hosted",
+          "jcv-dev"
+        ]
+      },
+      {
+        "runId": 39865054644,
+        "jobId": 120215932390,
+        "head": "352d08a41378b15b33fd2dddef75fdadfee48313",
+        "event": "pull_request",
+        "labels": [
+          "self-hosted",
+          "jcv-dev"
+        ]
+      },
+      {
+        "runId": 39865055868,
+        "jobId": 120216465315,
+        "head": "a3e15d234eb44315f236bea4646e363f22499afe",
+        "event": "pull_request",
+        "labels": [
+          "self-hosted",
+          "jcv-dev"
+        ]
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "runId": 39898975195,
+        "jobId": 120235883771,
+        "head": "28336587f429f68f590bdc141c2301a20c73492a",
+        "event": "workflow_dispatch",
+        "labels": [
+          "self-hosted",
+          "jcv-ci-1",
+          "p4"
+        ]
+      }
+    ],
+    "at": "2026-10-23(Fri) 04:13:05 UTC"
+  },
+  {
+    "event": "p4-registered",
+    "guest": {
+      "ok": true,
+      "at": "2026-10-23(Fri) 04:13:14 UTC",
+      "active": true,
+      "freeBytes": 93024690176,
+      "controlSha256": "c4f7b87cf4bb53a6a253878ee3369c28a02f2130d40c989315e3789757b92449",
+      "runnerVersion": "2.338.0",
+      "runnerCommit": "197ca027b90de199464dee3bb9ff198a1db60967",
+      "registerWrapperSha256": "ce7519a422e1a3eb6e65f254dceb6bbc4ca2e26e523f2d79e2b3721143e2c7ad",
+      "resources": {
+        "jcv-ci-runner.service": {
+          "MainPID": "317606",
+          "ControlGroup": "/system.slice/jcv-ci-runner.service",
+          "MemoryCurrent": "1521688576",
+          "MemoryPeak": "3139493888",
+          "CPUUsageNSec": "1767844529000",
+          "EffectiveCPUs": "0-5",
+          "CPUWeight": "[not set]",
+          "CPUQuotaPerSecUSec": "infinity",
+          "AllowedCPUs": "0-5",
+          "MemoryMax": "25769803776",
+          "ActiveState": "active"
+        },
+        "jcv-p2-ci-runner.service": {
+          "MainPID": "0",
+          "ControlGroup": "",
+          "MemoryCurrent": "[not set]",
+          "MemoryPeak": "[not set]",
+          "CPUUsageNSec": "[not set]",
+          "EffectiveCPUs": "",
+          "CPUWeight": "10",
+          "CPUQuotaPerSecUSec": "infinity",
+          "AllowedCPUs": "6-7",
+          "MemoryMax": "4294967296",
+          "ActiveState": "inactive"
+        },
+        "jcv-p3-ci-runner.service": {
+          "MainPID": "0",
+          "ControlGroup": "",
+          "MemoryCurrent": "[not set]",
+          "MemoryPeak": "2148093952",
+          "CPUUsageNSec": "232912202000",
+          "EffectiveCPUs": "",
+          "CPUWeight": "10",
+          "CPUQuotaPerSecUSec": "infinity",
+          "AllowedCPUs": "6-7",
+          "MemoryMax": "4294967296",
+          "ActiveState": "failed"
+        },
+        "jcv-p4-ci-runner.service": {
+          "MainPID": "405328",
+          "ControlGroup": "/jcvextras.slice/jcv-p4-ci-runner.service",
+          "MemoryCurrent": "262144",
+          "MemoryPeak": "262144",
+          "CPUUsageNSec": "33934000",
+          "EffectiveCPUs": "6-7",
+          "CPUWeight": "10",
+          "CPUQuotaPerSecUSec": "infinity",
+          "AllowedCPUs": "6-7",
+          "MemoryMax": "4294967296",
+          "ActiveState": "active"
+        },
+        "jcvextras.slice": {
+          "ControlGroup": "/jcvextras.slice",
+          "MemoryCurrent": "342458368",
+          "MemoryPeak": "4295454720",
+          "CPUUsageNSec": "913511554000",
+          "EffectiveCPUs": "6-7",
+          "CPUWeight": "10",
+          "CPUQuotaPerSecUSec": "2s",
+          "AllowedCPUs": "6-7",
+          "MemoryMax": "6442450944",
+          "ActiveState": "active"
+        },
+        "meminfo": {
+          "MemTotal": "32858344 kB",
+          "MemAvailable": "31708512 kB",
+          "SwapTotal": "0 kB",
+          "SwapFree": "0 kB"
+        },
+        "cpuTicks": "cpu  786524 6 178778 3332064 41845 0 6011 0 0 0"
+      },
+      "recentReceipts": [
+        {
+          "at": "2026-10-23(Fri) 04:07:30 UTC",
+          "event": "runner-ended"
+        },
+        {
+          "at": "2026-10-23(Fri) 04:07:31 UTC",
+          "event": "cleanup-after",
+          "mainPid": "0",
+          "credentialsRemoved": true,
+          "scratchEmpty": true
+        },
+        {
+          "at": "2026-10-23(Fri) 04:08:01 UTC",
+          "event": "cleanup-after",
+          "mainPid": "0",
+          "credentialsRemoved": true,
+          "scratchEmpty": true
+        },
+        {
+          "at": "2026-10-23(Fri) 04:08:04 UTC",
+          "event": "registered",
+          "name": "jcv-ci-1-p4",
+          "labels": [
+            "self-hosted",
+            "jcv-ci-1",
+            "p4"
+          ]
+        },
+        {
+          "at": "2026-10-23(Fri) 04:11:41 UTC",
+          "event": "runner-ended"
+        },
+        {
+          "at": "2026-10-23(Fri) 04:11:42 UTC",
+          "event": "cleanup-after",
+          "mainPid": "0",
+          "credentialsRemoved": true,
+          "scratchEmpty": true
+        },
+        {
+          "at": "2026-10-23(Fri) 04:13:11 UTC",
+          "event": "cleanup-after",
+          "mainPid": "0",
+          "credentialsRemoved": true,
+          "scratchEmpty": true
+        },
+        {
+          "at": "2026-10-23(Fri) 04:13:14 UTC",
+          "event": "registered",
+          "name": "jcv-ci-1-p4",
+          "labels": [
+            "self-hosted",
+            "jcv-ci-1",
+            "p4"
+          ]
+        }
+      ]
+    },
+    "demand": [
+      {
+        "repo": "qw2811569/jcv-courses",
+        "runId": 39898975195,
+        "jobId": 120235883771,
+        "head": "28336587f429f68f590bdc141c2301a20c73492a",
+        "event": "workflow_dispatch",
+        "labels": [
+          "self-hosted",
+          "jcv-ci-1",
+          "p4"
+        ]
+      }
+    ],
+    "hours": 111.7608224936111,
+    "at": "2026-10-23(Fri) 04:13:15 UTC"
+  },
+  {
+    "event": "runner-present",
+    "runnerId": 566,
+    "status": "online",
+    "busy": true,
+    "demand": [
+      {
+        "runId": 39865054644,
+        "jobId": 120215931949,
+        "head": "352d08a41378b15b33fd2dddef75fdadfee48313",
+        "event": "pull_request",
+        "labels": [
+          "self-hosted",
+          "jcv-dev"
+        ]
+      },
+      {
+        "runId": 39865054644,
+        "jobId": 120215932390,
+        "head": "352d08a41378b15b33fd2dddef75fdadfee48313",
+        "event": "pull_request",
+        "labels": [
+          "self-hosted",
+          "jcv-dev"
+        ]
+      },
+      {
+        "runId": 39865055868,
+        "jobId": 120216465315,
+        "head": "a3e15d234eb44315f236bea4646e363f22499afe",
+        "event": "pull_request",
+        "labels": [
+          "self-hosted",
+          "jcv-dev"
+        ]
+      },
+      {
+        "repo": "qw2811569/jcv-courses",
+        "runId": 39898975195,
+        "jobId": 120236761019,
+        "head": "28336587f429f68f590bdc141c2301a20c73492a",
+        "event": "workflow_dispatch",
+        "labels": [
+          "self-hosted",
+          "jcv-ci-1",
+          "p4"
+        ]
+      }
+    ],
+    "at": "2026-10-23(Fri) 04:14:52 UTC"
+  },
+  {
+    "event": "p4-registered",
+    "guest": {
+      "ok": true,
+      "at": "2026-10-23(Fri) 04:15:03 UTC",
+      "active": true,
+      "freeBytes": 93024346112,
+      "controlSha256": "c4f7b87cf4bb53a6a253878ee3369c28a02f2130d40c989315e3789757b92449",
+      "runnerVersion": "2.338.0",
+      "runnerCommit": "197ca027b90de199464dee3bb9ff198a1db60967",
+      "registerWrapperSha256": "ce7519a422e1a3eb6e65f254dceb6bbc4ca2e26e523f2d79e2b3721143e2c7ad",
+      "resources": {
+        "jcv-ci-runner.service": {
+          "MainPID": "317606",
+          "ControlGroup": "/system.slice/jcv-ci-runner.service",
+          "MemoryCurrent": "1522003968",
+          "MemoryPeak": "3139493888",
+          "CPUUsageNSec": "1770521241000",
+          "EffectiveCPUs": "0-5",
+          "CPUWeight": "[not set]",
+          "CPUQuotaPerSecUSec": "infinity",
+          "AllowedCPUs": "0-5",
+          "MemoryMax": "25769803776",
+          "ActiveState": "active"
+        },
+        "jcv-p2-ci-runner.service": {
+          "MainPID": "0",
+          "ControlGroup": "",
+          "MemoryCurrent": "[not set]",
+          "MemoryPeak": "[not set]",
+          "CPUUsageNSec": "[not set]",
+          "EffectiveCPUs": "",
+          "CPUWeight": "10",
+          "CPUQuotaPerSecUSec": "infinity",
+          "AllowedCPUs": "6-7",
+          "MemoryMax": "4294967296",
+          "ActiveState": "inactive"
+        },
+        "jcv-p3-ci-runner.service": {
+          "MainPID": "0",
+          "ControlGroup": "",
+          "MemoryCurrent": "[not set]",
+          "MemoryPeak": "2148093952",
+          "CPUUsageNSec": "232912202000",
+          "EffectiveCPUs": "",
+          "CPUWeight": "10",
+          "CPUQuotaPerSecUSec": "infinity",
+          "AllowedCPUs": "6-7",
+          "MemoryMax": "4294967296",
+          "ActiveState": "failed"
+        },
+        "jcv-p4-ci-runner.service": {
+          "MainPID": "407562",
+          "ControlGroup": "/jcvextras.slice/jcv-p4-ci-runner.service",
+          "MemoryCurrent": "258048",
+          "MemoryPeak": "262144",
+          "CPUUsageNSec": "29027000",
+          "EffectiveCPUs": "6-7",
+          "CPUWeight": "10",
+          "CPUQuotaPerSecUSec": "infinity",
+          "AllowedCPUs": "6-7",
+          "MemoryMax": "4294967296",
+          "ActiveState": "active"
+        },
+        "jcvextras.slice": {
+          "ControlGroup": "/jcvextras.slice",
+          "MemoryCurrent": "346497024",
+          "MemoryPeak": "4295454720",
+          "CPUUsageNSec": "947959244000",
+          "EffectiveCPUs": "6-7",
+          "CPUWeight": "10",
+          "CPUQuotaPerSecUSec": "2s",
+          "AllowedCPUs": "6-7",
+          "MemoryMax": "6442450944",
+          "ActiveState": "active"
+        },
+        "meminfo": {
+          "MemTotal": "32858344 kB",
+          "MemAvailable": "31720664 kB",
+          "SwapTotal": "0 kB",
+          "SwapFree": "0 kB"
+        },
+        "cpuTicks": "cpu  789458 6 179966 3411164 44912 0 6080 0 0 0"
+      },
+      "recentReceipts": [
+        {
+          "at": "2026-10-23(Fri) 04:11:41 UTC",
+          "event": "runner-ended"
+        },
+        {
+          "at": "2026-10-23(Fri) 04:11:42 UTC",
+          "event": "cleanup-after",
+          "mainPid": "0",
+          "credentialsRemoved": true,
+          "scratchEmpty": true
+        },
+        {
+          "at": "2026-10-23(Fri) 04:13:11 UTC",
+          "event": "cleanup-after",
+          "mainPid": "0",
+          "credentialsRemoved": true,
+          "scratchEmpty": true
+        },
+        {
+          "at": "2026-10-23(Fri) 04:13:14 UTC",
+          "event": "registered",
+          "name": "jcv-ci-1-p4",
+          "labels": [
+            "self-hosted",
+            "jcv-ci-1",
+            "p4"
+          ]
+        },
+        {
+          "at": "2026-10-23(Fri) 04:14:25 UTC",
+          "event": "runner-ended"
+        },
+        {
+          "at": "2026-10-23(Fri) 04:14:26 UTC",
+          "event": "cleanup-after",
+          "mainPid": "0",
+          "credentialsRemoved": true,
+          "scratchEmpty": true
+        },
+        {
+          "at": "2026-10-23(Fri) 04:15:00 UTC",
+          "event": "cleanup-after",
+          "mainPid": "0",
+          "credentialsRemoved": true,
+          "scratchEmpty": true
+        },
+        {
+          "at": "2026-10-23(Fri) 04:15:03 UTC",
+          "event": "registered",
+          "name": "jcv-ci-1-p4",
+          "labels": [
+            "self-hosted",
+            "jcv-ci-1",
+            "p4"
+          ]
+        }
+      ]
+    },
+    "demand": [
+      {
+        "repo": "qw2811569/jcv-courses",
+        "runId": 39898975195,
+        "jobId": 120236761019,
+        "head": "28336587f429f68f590bdc141c2301a20c73492a",
+        "event": "workflow_dispatch",
+        "labels": [
+          "self-hosted",
+          "jcv-ci-1",
+          "p4"
+        ]
+      }
+    ],
+    "hours": 111.79069251444444,
+    "at": "2026-10-23(Fri) 04:15:03 UTC"
+  }
+]

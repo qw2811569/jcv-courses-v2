@@ -1,0 +1,29 @@
+[
+  {
+    "unit": "p4-r026-early-20261022",
+    "calendar": "2026-10-22 15:25:00 Asia/Taipei",
+    "target": "2026-10-22(Thu) 15:10 early",
+    "timerShow": "TimersCalendar={ OnCalendar=2026-10-22 15:25:00 Asia/Taipei ; next_elapse=Thu 2026-10-22 15:25:00 CST }\nNextElapseUSecRealtime=Thu 2026-10-22 15:25:00 CST\nActiveState=active\nFragmentPath=/run/user/1001/systemd/transient/p4-r026-early-20261022.timer\n",
+    "brief": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-early-20261022/brief.md",
+    "briefSha256": "6816c9a962dd9ec1a73d4be6fce9b5fc67a588ab1e47852e7ff87fb82ec2968d",
+    "runner": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-early-20261022/run.sh"
+  },
+  {
+    "unit": "p4-r026-full-20261023",
+    "calendar": "2026-10-23 18:45:00 Asia/Taipei",
+    "target": "2026-10-23(Fri) 18:30 full",
+    "timerShow": "TimersCalendar={ OnCalendar=2026-10-23 18:45:00 Asia/Taipei ; next_elapse=Fri 2026-10-23 18:45:00 CST }\nNextElapseUSecRealtime=Fri 2026-10-23 18:45:00 CST\nActiveState=active\nFragmentPath=/run/user/1001/systemd/transient/p4-r026-full-20261023.timer\n",
+    "brief": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-full-20261023/brief.md",
+    "briefSha256": "3803a528eb4306d2cae88c096b3f88223a0f3d6d914262398007d099fe32718c",
+    "runner": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-full-20261023/run.sh"
+  },
+  {
+    "unit": "p4-r026-retry-20261023",
+    "calendar": "2026-10-23 20:15:00 Asia/Taipei",
+    "target": "2026-10-23(Fri) 20:00 full（18:30未成功才驗第二次）",
+    "timerShow": "TimersCalendar={ OnCalendar=2026-10-23 20:15:00 Asia/Taipei ; next_elapse=Fri 2026-10-23 20:15:00 CST }\nNextElapseUSecRealtime=Fri 2026-10-23 20:15:00 CST\nActiveState=active\nFragmentPath=/run/user/1001/systemd/transient/p4-r026-retry-20261023.timer\n",
+    "brief": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-retry-20261023/brief.md",
+    "briefSha256": "a0e2597ae4a669e8f90fbc6325d5fde99bb0f00d942e414a9c28b547dcc72026",
+    "runner": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-retry-20261023/run.sh"
+  }
+]

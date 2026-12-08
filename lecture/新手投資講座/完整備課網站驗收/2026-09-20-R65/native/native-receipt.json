@@ -1,0 +1,106 @@
+{
+ "round": "R65",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "scope": "R65 凍結版私人備課頁同步到既有 Artifact。本收據只涵蓋 Artifact 的發布與回讀；VM、manifest、公開分享權限都沒有動。",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 72",
+  "version_id": "1789837872-7471",
+  "prev_version_label": "Version 71",
+  "prev_version_id": "1789836149-b6af",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private；本輪未開啟任何公開分享，也未動 Share 設定"
+ },
+ "source": {
+  "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 3379183,
+  "sha256": "1cf0628f650859278b4e6b7a4657e0d81731253ddaaaf64d4f65a6a81db5fb2e",
+  "matches_freeze": true,
+  "freeze_note": "與 freeze-review.md 指定的 bytes/SHA 完全相符；發布前後皆未改 source",
+  "master_sha256": "610f2c35be05b01edbf03d06967d065a6d53073477c18fb33058a44f8fd5362c",
+  "classroom_sha256": "ca6fc52b31206af6f9fd94fa7ca1a76f696c58cdce71fe3db93daf8b97709709",
+  "classroom_bytes": 3328345
+ },
+ "published_sources_this_round": [
+  "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html"
+ ],
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "long url + path=index.html + out_dir",
+   "executed": true,
+   "bytes": 3379553,
+   "sha256": "7fe55f9ac17559ca559ddff3604149d1d35f3e89e5b442ed453bfab61ea76dfe",
+   "saved_as": "readback.html",
+   "file_kept": true
+  },
+  {
+   "lane": "B",
+   "mode": "short url + path + out_dir",
+   "executed": false,
+   "note": "本輪未執行。只記實際跑過的 A 路，不補記未做的路。"
+  },
+  {
+   "lane": "C",
+   "mode": "no-path read（長網址）",
+   "executed": true,
+   "purpose": "publish 前的必要讀取（沒有先讀就不准 republish）",
+   "file_kept": false,
+   "note": "這一路是為了取得 republish 資格而讀的，落地檔名由 artifact id+version 決定，不是一份獨立的 raw。不拿它當第二份比對來源。"
+  },
+  {
+   "lane": "D",
+   "mode": "no-path read（短網址）",
+   "executed": false,
+   "note": "未執行。C 與 D 的本機檔名都由 id+version 決定會寫進同一個檔，兩路不構成兩份獨立 raw；不冒稱四路都跑過。"
+  }
+ ],
+ "byte_equality": {
+  "published_bytes": 3379553,
+  "source_bytes": 3379183,
+  "delta": 370,
+  "wrapper": "prefix 355 + suffix 15 = 370",
+  "core_sha256": "1cf0628f650859278b4e6b7a4657e0d81731253ddaaaf64d4f65a6a81db5fb2e",
+  "core_equals_source": true,
+  "verdict": "回讀剝除 wrapper 後與凍結來源逐位元組相等"
+ },
+ "content_verified_on_readback": {
+  "surface": "私人備課 Artifact",
+  "note": "以下計數直接數在回讀回來的 readback.html 上，不是數本機來源",
+  "counts": {"世芯": 37, "技嘉": 23, "勤誠": 21, "quarter-sum": 43, "插圖尚未產生": 0},
+  "deck_only_strings_absent_by_design": {
+   "台燿：25倍 PE": 0,
+   "pe-four-quarter-title": 0,
+   "why": "這兩個字串住在 val-ps.slide[0] 與 val-pe.slide[5]，只會出現在課堂投影。私人頁渲染的是 section html 與 readingDiagramSlides，所以 0 是預期值，不是缺漏。"
+  }
+ },
+ "viewer_not_verified": {
+  "claimed": false,
+  "note": "未在 Artifact viewer 內渲染或截圖，因此不宣稱 viewer 已驗。本輪的視覺證據是本機 Chrome 對 classroom.html 的量測（1280x720／1920x1080）。"
+ },
+ "gates_run_locally_this_round": {
+  "check-deck-fits": "PASS",
+  "check-deck-diagram-scale": "PASS",
+  "check-content-seams": "PASS",
+  "check-flow-layout": "PASS",
+  "check-flow-locations.test": "PASS",
+  "check-figures-render": "PASS",
+  "check-figures-render.test": "PASS (33)",
+  "check-runbook-slide-map": "PASS",
+  "check-valuation-units": "PASS",
+  "check-conditional-surface": "PASS",
+  "boundary": "這 10 支是我在本機跑的，不是全套 46 步。root 平行跑的本機 gate 與 VM replay 由 root 記錄；本收據不代表整課通過或研究門檻已滿足。"
+ },
+ "not_touched_this_round": [
+  "課堂主稿.json 與任何 source",
+  "build-*.mjs 與教材產物",
+  "current-materials-manifest.json",
+  "VM 與 nginx",
+  "run-all-checks.mjs",
+  "Artifact 的分享權限"
+ ],
+ "schema_note": "沿用 R62(V69)/R62b(V70)/R64(V71) 收據結構：artifact.id / source{bytes,sha256} / readback[] / byte_equality{}；未放寬 helper。"
+}

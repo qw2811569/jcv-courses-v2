@@ -1,0 +1,75 @@
+{
+  "artifact": "old-stage-cleanup-review",
+  "round": "R56",
+  "date": "2026-09-19",
+  "reviewer": {
+    "model": "Claude Opus 5",
+    "model_id": "claude-opus-5",
+    "role": "non-executing cross-model reviewer"
+  },
+  "target": ".tmp/course-r56-reading/old-stage-inventory.json",
+  "decision": "GO",
+  "scope": {
+    "directories": [
+      "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r51-public-stage",
+      "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r53-public-stage",
+      "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r54-public-stage",
+      "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r55-public-stage"
+    ],
+    "all_under_tmpdir": true,
+    "files_total": 52,
+    "bytes_total": 35538535,
+    "mib_total": 33.9
+  },
+  "verified_by_reviewer_independently": [
+    "inventory completeness: os.walk over each live directory compared against the listed paths — 13 on disk vs 13 listed for all four; zero files present on disk but absent from the inventory, zero listed paths absent from disk",
+    "recoverability: each retained .tar.gz opened with tarfile, every listed member extracted and hashed — 52/52 files match both the inventory sha256 and the byte count; 0 mismatches, 0 missing from archive",
+    "all four retained archives exist (5,694,168 / 5,513,860 / 5,514,081 / 5,523,762 bytes)",
+    "every target path is under the macOS TMPDIR (/var/folders/.../T/); none points anywhere else"
+  ],
+  "per_directory": [
+    {
+      "directory": "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r51-public-stage",
+      "retained_archive": "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r51-public-payload.tar.gz",
+      "files_listed": 13,
+      "files_on_disk": 13,
+      "archive_roundtrip_bytewise": "13/13"
+    },
+    {
+      "directory": "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r53-public-stage",
+      "retained_archive": "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r53-public-payload.tar.gz",
+      "files_listed": 13,
+      "files_on_disk": 13,
+      "archive_roundtrip_bytewise": "13/13"
+    },
+    {
+      "directory": "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r54-public-stage",
+      "retained_archive": "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r54-public-payload.tar.gz",
+      "files_listed": 13,
+      "files_on_disk": 13,
+      "archive_roundtrip_bytewise": "13/13"
+    },
+    {
+      "directory": "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r55-public-stage",
+      "retained_archive": "/var/folders/9d/1xymrv252bnchrf443f8fbj80000gn/T/course-r55-public-payload.tar.gz",
+      "files_listed": 13,
+      "files_on_disk": 13,
+      "archive_roundtrip_bytewise": "13/13"
+    }
+  ],
+  "boundary_stated": "The four .tar.gz archives also live in TMPDIR. A TMPDIR purge removes the stages AND the archives together, so the archive is not durable storage — it only establishes that deleting the stages now loses nothing. The durable floor is elsewhere: the 12 source files are canonical in the repo, and the manifests plus payload SHAs are recorded in the per-round remote-publish.json under docs/.../完整備課網站驗收/.",
+  "not_verified": [
+    "reviewer did not delete anything and did not execute the cleanup",
+    "reviewer did not verify that every retained archive is itself reproducible from canonical sources",
+    "reviewer did not check whether any other process holds open file handles in those directories"
+  ],
+  "conditions": [
+    "delete only the four listed directories, path by path, not by glob",
+    "leave the four .tar.gz archives and every durable receipt untouched",
+    "measure the reclaim with df before/after, not du"
+  ],
+  "cross_model_review": {
+    "signed_scope": "inventory completeness, archive round-trip byte equality, path containment",
+    "unsigned_scope": "none — every claim in this GO was measured by the reviewer, not taken from the executor's report"
+  }
+}

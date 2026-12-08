@@ -1,0 +1,30 @@
+✔ observation preserves return values and exact thrown error, records stage and continuous host samples separately (271.559845ms)
+✔ zero CPU tick interval is unknown; retain actual tick deltas and PSI separately (0.407552ms)
+✔ sampling errors are preserved, sampling resumes, falsy throws remain FAIL, in-flight reveal survives stop (30.9108ms)
+✔ concurrent observation rows append through one queue without interleaving (15.751408ms)
+✔ PSI interval rate outside physical range is unknown with explicit raw-delta evidence, never clamped (0.396723ms)
+✔ fixed workers start and every actual exit is awaited and recorded (114.131165ms)
+✔ Linux parent-death protection stops the busy worker after parent SIGKILL (120.532486ms)
+✔ worker start failure rejects the group and closes every initialized resource (6.914455ms)
+✔ worker launch failure rejects the group and closes every initialized resource (0.580168ms)
+✔ worker task failure rejects the group and closes every initialized resource (0.470779ms)
+✔ worker disk failure rejects the group and closes every initialized resource (0.342814ms)
+✔ worker browser-close failure rejects the group and closes every initialized resource (0.343673ms)
+✔ worker server-close failure rejects the group and closes every initialized resource (0.39449ms)
+✔ deferred tasks obey concurrency and stop admitting work after a failure (72.346061ms)
+✔ every deferred engine rechecks capacity before launch and cleans its server on denial (1.412637ms)
+✔ page admission rechecks headroom at each batch and never exceeds the requested limit (7.920239ms)
+✔ admission failure publishes abort and closes the engine before any page task starts (1.515729ms)
+✔ resource gate admits no browser under memory pressure or excessive load, then samples again before launch (0.993882ms)
+✔ unresponsive resource sampling times out, closes the initialized server, and never launches a browser (9.005586ms)
+✔ stalled page handshake exceeds its outer deadline, waits for admitted peers, then closes resources and blocks the next engine (13.3252ms)
+✔ peer at its last case observes a cleanup failure before probes; both cleanup attempts still run (0.902243ms)
+✔ extra low-load eligibility preserves the true sample and original admission deadline (6.053132ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 941.389569

@@ -1,0 +1,79 @@
+{
+  "researchSource": {
+    "repo": "jcv-self-media",
+    "commit": "4208dbe",
+    "access": "git show only",
+    "files": [
+      {
+        "path": "next-steps.md",
+        "sha256": "320f714fe8ccef92c3b163b605cce6980f594d5f2d77d622b0717d6b6b71be31"
+      },
+      {
+        "path": "README.md",
+        "sha256": "f04689d986524f9e1883b2c920348b454e0c2208747738469b1160fc075947d0"
+      },
+      {
+        "path": "evidence/tool-boundary.json",
+        "sha256": "347b502e2b3a6f28b97a5d0ba4942cb1b9c3de5c062d9248011bb2f2f0d92266"
+      },
+      {
+        "path": "config.toml",
+        "sha256": "62a55908c3f1a0933a4151c531aca19f9b1a6e81fb94d4b357a19d29eb29719d"
+      }
+    ]
+  },
+  "codePin": "4490060db60a2053bc3c6095127cfc10a9f3e34d",
+  "method": "Moli fetch --dump markdown --wait-until done; hashes bind retrieved Markdown, not binary provenance",
+  "binaryMatchesSourcePin": "NOT_PROVEN",
+  "sources": [
+    {
+      "file": "app-server-session.txt",
+      "retrievedMarkdownSha256": "a8856fdf7c03717322fa8882a24b6009f84d583754dcde81c71764d89dccdea9",
+      "bytes": 209471,
+      "url": "https://raw.githubusercontent.com/openai/codex/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/tui/src/app_server_session.rs",
+      "retrievedAtFileMtimeUtc": "2026-11-13T04:19:14.121172+00:00"
+    },
+    {
+      "file": "client-lib.txt",
+      "retrievedMarkdownSha256": "51a804547d8d255c930730ecc503992ec590ea5851c38b84ca1a1044a1fd548e",
+      "bytes": 90875,
+      "url": "https://raw.githubusercontent.com/openai/codex/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/app-server-client/src/lib.rs",
+      "retrievedAtFileMtimeUtc": "2026-11-13T04:21:39.256976+00:00"
+    },
+    {
+      "file": "config-schema.txt",
+      "retrievedMarkdownSha256": "c440fc0366ceeba4e832af0f74657146fe248eec7c7611a15aaecbf01faecc7a",
+      "bytes": 268822,
+      "url": "https://developers.openai.com/codex/config-schema.json",
+      "retrievedAtFileMtimeUtc": "2026-11-13T04:17:12.723336+00:00"
+    },
+    {
+      "file": "dynamic_tools.txt",
+      "retrievedMarkdownSha256": "9841c398bbff53fe111fa74ddc6c8fbe5d5abaffface499e7cee62472204f66e",
+      "bytes": 72855,
+      "url": "https://raw.githubusercontent.com/openai/codex/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/tui/src/dynamic_tools.rs",
+      "retrievedAtFileMtimeUtc": "2026-11-13T04:17:59.349273+00:00"
+    },
+    {
+      "file": "dynamic_tools_mcp.txt",
+      "retrievedMarkdownSha256": "ec6d7f501a8d9d3e1cbb0d847f3a6b1c92eec322d0a9868ba4580c37c6f513bb",
+      "bytes": 12953,
+      "url": "https://raw.githubusercontent.com/openai/codex/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/tui/src/dynamic_tools_mcp.rs",
+      "retrievedAtFileMtimeUtc": "2026-11-13T04:17:12.365336+00:00"
+    },
+    {
+      "file": "tui-app.txt",
+      "retrievedMarkdownSha256": "273d13b77c79d6f1085bf3de2754bf42e6fbc34bff0f4a9c86ee9c270c24f6d6",
+      "bytes": 63962,
+      "url": "https://raw.githubusercontent.com/openai/codex/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/tui/src/app.rs",
+      "retrievedAtFileMtimeUtc": "2026-11-13T04:18:44.259212+00:00"
+    },
+    {
+      "file": "tui-lib.txt",
+      "retrievedMarkdownSha256": "1ef2ba41612f3c087fd06d98c6cd78ade57df2c6f96e7ad60c0d7cceee4b4786",
+      "bytes": 96402,
+      "url": "https://raw.githubusercontent.com/openai/codex/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/tui/src/lib.rs",
+      "retrievedAtFileMtimeUtc": "2026-11-13T04:18:28.146234+00:00"
+    }
+  ]
+}

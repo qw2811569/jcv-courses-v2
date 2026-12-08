@@ -1,0 +1,75 @@
+{
+  "clock": "2026-10-13(Tue) 05:25:17 +0800",
+  "commands": [
+    {
+      "checkedAt": "2026-10-13(Tue) 05:25:14 +0800",
+      "args": [
+        "gcloud",
+        "compute",
+        "instances",
+        "describe",
+        "jcv-staging",
+        "--zone=asia-east1-b",
+        "--account=joyce.lee@cctech-support.com",
+        "--project=jcv-code-dev-20261005",
+        "--format=json(name,id,status,networkInterfaces,lastStartTimestamp,lastStopTimestamp)"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"id\": \"3948745368206475401\",\n  \"lastStartTimestamp\": \"2026-10-12T14:03:17.725-07:00\",\n  \"lastStopTimestamp\": \"2026-10-12T14:24:35.065-07:00\",\n  \"name\": \"jcv-staging\",\n  \"networkInterfaces\": [\n    {\n      \"accessConfigs\": [\n        {\n          \"kind\": \"compute#accessConfig\",\n          \"name\": \"external-nat\",\n          \"natIP\": \"35.206.209.228\",\n          \"networkTier\": \"STANDARD\",\n          \"type\": \"ONE_TO_ONE_NAT\"\n        }\n      ],\n      \"fingerprint\": \"5pft2Sq_mEA=\",\n      \"kind\": \"compute#networkInterface\",\n      \"name\": \"nic0\",\n      \"network\": \"https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/global/networks/jcv-staging-net\",\n      \"networkIP\": \"10.43.0.2\",\n      \"stackType\": \"IPV4_ONLY\",\n      \"subnetwork\": \"https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/regions/asia-east1/subnetworks/jcv-staging-subnet\"\n    }\n  ],\n  \"status\": \"TERMINATED\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "checkedAt": "2026-10-13(Tue) 05:25:17 +0800",
+      "args": [
+        "python3",
+        "scripts/imap/staging.py",
+        "status"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/scripts/imap/staging.py\", line 141, in <module>\n    main()\n  File \"/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/scripts/imap/staging.py\", line 101, in main\n    ip = target(native=args.native_preflight)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/scripts/imap/staging.py\", line 32, in target\n    raise RuntimeError('STAGING_METADATA_MISMATCH')\nRuntimeError: STAGING_METADATA_MISMATCH\n"
+    },
+    {
+      "checkedAt": "2026-10-13(Tue) 05:25:17 +0800",
+      "args": [
+        "df",
+        "-h",
+        "/"
+      ],
+      "exit": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  216G   26G  90% /\n",
+      "stderr": ""
+    },
+    {
+      "checkedAt": "2026-10-13(Tue) 05:25:17 +0800",
+      "args": [
+        "free",
+        "-g"
+      ],
+      "exit": 0,
+      "stdout": "               total        used        free      shared  buff/cache   available\nMem:              31          10           8           0          12          20\nSwap:              0           0           0\n",
+      "stderr": ""
+    },
+    {
+      "checkedAt": "2026-10-13(Tue) 05:25:17 +0800",
+      "args": [
+        "uptime"
+      ],
+      "exit": 0,
+      "stdout": " 05:25:17 up 16:07,  3 users,  load average: 10.23, 9.81, 12.29\n",
+      "stderr": ""
+    }
+  ],
+  "artifacts": {
+    "code.tar": {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v33-candidate-r2-20261013/code.tar",
+      "bytes": 19773440,
+      "sha256": "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59"
+    },
+    "staging-tools.tar": {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v33-candidate-r2-20261013/staging-tools.tar",
+      "bytes": 20480,
+      "sha256": "0498686dade573b800ae9517c045febb545383121e7768bad27439a7ebd10840"
+    }
+  }
+}

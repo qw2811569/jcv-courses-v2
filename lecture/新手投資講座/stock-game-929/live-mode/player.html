@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五輪股市小劇場｜學員</title><link rel="stylesheet" href="game.css" defer><script src="game.js" defer></script></head>
+<body data-view="player"><main>
+  <header><p class="eyebrow">五輪股市小劇場 · 課堂模擬</p><h1>一支筆公司</h1><p>虛構教學情境。老師先公布消息與成交價，你看見兩者後決定；四次買賣機會，觀望不扣。</p></header>
+  <p id="connection" class="status" role="status">連線中…</p>
+  <section id="join-panel" class="panel"><h2>加入遊戲</h2><form id="join-form"><label for="nickname">你的暱稱</label><input id="nickname" name="nickname" maxlength="16" required autocomplete="nickname"><button class="primary" type="submit">領取 100 萬元模擬資金</button></form><p>同一支手機會保存你的交易單；重開網頁可以繼續。</p></section>
+  <section id="game-panel" hidden>
+    <div class="panel"><div class="topline"><span id="round-label">等待開場</span><span id="phase-label"></span></div><p class="price-label" id="price-label">開場參考價（課堂模擬）</p><p class="price"><span id="price">1,000</span> 元</p><p id="trade-rule" class="hint"></p><p id="news" class="news">老師正在選消息。</p><div id="factors" class="tags"></div></div>
+    <div class="panel account"><h2><span id="my-name"></span> 的交易單</h2><div class="metrics"><div>總資產<strong id="wealth">—</strong></div><div>現金<strong id="cash">—</strong></div><div>持股<strong id="shares">—</strong></div><div>買賣剩餘<strong id="actions-left">4 次</strong></div></div><p class="hint">總資產＝現金＋持股 × 目前課堂模擬價。</p></div>
+    <div id="order-panel" class="panel" hidden><h2>這一輪，你怎麼做？</h2><p>上方就是本輪成交價。買賣實際成交才扣一次機會；可在老師結算前改選。沒按就維持。若老師撤回本輪，會清掉本輪選擇，請重新下單。</p><div class="buttons"><button data-action="buyAll">用剩餘現金買</button><button data-action="buyQuarter">拿 ¼ 資金試單</button><button data-action="sellQuarter">賣 ¼ 持股</button><button data-action="sellAll">全部賣出</button><button data-action="hold" class="quiet">觀望／維持（不扣）</button></div><p class="hint">¼ 資金＝起始 100 萬的 25 萬元；若現金較少，最多用現有現金。持股以整股計，¼ 持股至少賣 1 股。</p><p id="order-receipt" class="status" role="status"></p></div>
+    <div class="panel"><h2>五輪進度</h2><ol id="history" class="history"></ol><div id="reveal" hidden><h2>另一面的消息</h2><div id="reveal-list"></div></div></div>
+  </section>
+</main></body></html>

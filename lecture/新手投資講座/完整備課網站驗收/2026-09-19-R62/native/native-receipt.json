@@ -1,0 +1,73 @@
+{
+ "round": "R62",
+ "date": "2026-09-19",
+ "model": "claude-opus-5",
+ "scope": "等號精度修正（＝→≈／輸入捨入拆開）＋ 列印 generator 重寫後的同步",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 69",
+  "version_id": "1789833456-33b1",
+  "prev_version_label": "Version 68",
+  "prev_version_id": "1789832631-136d",
+  "created_new_artifact": false
+ },
+ "source": {
+  "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 3368704,
+  "sha256": "8b3cb38231824de01ef585f985f2527ac569b83cd1c02e13f692317218b20ae7",
+  "matches_freeze": true
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "long url + path + out_dir",
+   "bytes": 3369074,
+   "sha256": "5f3737f80414ba62513c4e0940b90ccbe4deb5ca5e57a27309085b4347dbed61",
+   "file_kept": true
+  },
+  {
+   "lane": "B",
+   "mode": "short url + path + out_dir",
+   "bytes": 3369074,
+   "sha256": "5f3737f80414ba62513c4e0940b90ccbe4deb5ca5e57a27309085b4347dbed61",
+   "file_kept": false,
+   "note": "與 A 逐位元組相同；raw 已刪留 hash"
+  },
+  {
+   "lane": "C/D",
+   "mode": "no-path",
+   "executed": false,
+   "note": "未執行。C 與 D 的本機檔名由 artifact id+version 決定會寫同一檔，不構成兩份獨立 raw；不冒稱四路"
+  }
+ ],
+ "byte_equality": {
+  "published_bytes": 3369074,
+  "source_bytes": 3368704,
+  "delta": 370,
+  "wrapper": "prefix 355 + suffix 15 = 370",
+  "core_sha256": "8b3cb38231824de01ef585f985f2527ac569b83cd1c02e13f692317218b20ae7",
+  "core_equals_source": true,
+  "lane_A_equals_lane_B": true,
+  "verdict": "回讀剝除 wrapper 後與凍結來源逐位元組相等"
+ },
+ "content_verified_on_readback": {
+  "equations_exact_with_equals": 6,
+  "equations_approx_ok": 21,
+  "equations_bad": 0,
+  "old_chain_gone": true,
+  "note": "直接在回讀回來的檔案上驗，不是只驗本機來源",
+  "surface": "私人備課 Artifact（不含 slide 的 story-keys；story-keys 出現 0 次）",
+  "correction": "初稿把「台燿 slide 拆開」這條斷言下在私人備課頁上，但那頁根本不含 story-keys（0 次），斷言必然為 False 卻與修法無關。已移到下面的 deck 面向驗證。"
+ },
+ "deck_verified_local": {
+  "file": "分享教材/classroom.html",
+  "bytes": 3306679,
+  "sha256": "707734a9f7b420aa85bcdea84ad260b4b0e9e487e326b8a76abe4be10aaf82a3",
+  "story_keys": 31,
+  "taiyao_split_present": true,
+  "taiyao_model_values_present": true,
+  "old_chain_gone": true,
+  "note": "deck 由 VM 服務，不在本次 Artifact 發布範圍；此處驗的是本機建置產物"
+ }
+}

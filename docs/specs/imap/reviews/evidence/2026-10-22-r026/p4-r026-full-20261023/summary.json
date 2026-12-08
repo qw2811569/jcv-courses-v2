@@ -1,0 +1,97 @@
+{
+  "schema": "p4-imap-r026-full-observation/v1",
+  "task": "p4-r026-full-20261023",
+  "status": "FULL_NOT_ACCEPTED_FINMIND_RESPONSE_INVALID_COUNTER40_VERIFIED",
+  "at": "2026-10-23(Fri) 18:47:33 +0800",
+  "startedLabel": "2026-10-23(Fri) 18:30:01 +0800",
+  "finishedLabel": "2026-10-23(Fri) 18:30:23 +0800",
+  "attemptId": "de942842-b61f-4ef8-a74b-5a055a803766",
+  "scope": "full",
+  "invocationId": "871c950d599c4e4bbdf5dc79fc7b9b70",
+  "serviceExit": 2,
+  "runDateLabel": "2026-10-23(Fri)",
+  "marketDateRequestedLabel": "2026-10-23(Fri)",
+  "sourceCommit": "c0cf2211b806c2332cd08ba188b6558902c4c884",
+  "tarSha256": "25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+  "manifestSha256": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+  "naturalFullFinmindCalls": 10,
+  "dailyCounter": {
+    "calls": 10,
+    "date": "2026-10-23",
+    "dateLabel": "2026-10-23(Fri)",
+    "limit": 40
+  },
+  "manualUserInfoCalls": 0,
+  "manualDataEndpointCalls": 0,
+  "telegramCalls": 0,
+  "readerReleaseId": "20261022-1510-9c72fb63",
+  "readerScope": "critical-early",
+  "readerMarketTradeDateLabel": "2026-10-22(Thu)",
+  "readerFullMarketTradeDateLabel": "2026-10-15(Thu)",
+  "packet": {
+    "bytes": 89583,
+    "sha256": "7fbcde6592814b956b40aaa1ea31aa0a3c39a5cd9ca74ab1d9dde32819cc1dad"
+  },
+  "statusReadback": {
+    "activeReleaseId": "20261022-1510-9c72fb63",
+    "consecutiveFailures": 8,
+    "earlyConfirmed": true,
+    "earlyMismatch": false,
+    "lastAttemptAt": "2026-10-23T10:30:22.914Z",
+    "lastFailure": {
+      "attemptedAt": "2026-10-23T10:30:22.914Z",
+      "reasonCode": "FINMIND_RESPONSE_INVALID"
+    },
+    "lastSuccessAt": "2026-10-22T07:10:25.087Z",
+    "nextExpectedAt": "2026-10-22T19:30:00+08:00",
+    "notificationPending": true,
+    "previousReleaseId": "20261020-1510-342031b8",
+    "reasonCode": "IMAP_DEADLINE_MISSED",
+    "schema": "imap.status/v1",
+    "scope": "full",
+    "status": "stale",
+    "waitingReason": null,
+    "watchdogAt": "2026-10-23T10:35:01.387Z"
+  },
+  "newFullRelease": false,
+  "full8908PublishAccepted": false,
+  "publicStocks8908": [
+    {
+      "jsonPath": "/stocks/1914",
+      "identity": {
+        "code": "8908",
+        "date": "2026-10-15",
+        "dateLabel": "2026-10-15(Thu)",
+        "market": "TPEx"
+      }
+    }
+  ],
+  "checks": {
+    "all1352InstalledFilesExact": true,
+    "cap40ManifestExact": true,
+    "sourceCommitExact": true,
+    "protectedFilesApprovalSelectorExact": true,
+    "programAndPayloadPointersUnchanged": true,
+    "kernelLockInodesExact": true,
+    "p2PidAndRestartsUnchanged": true,
+    "p2Health200": true,
+    "readerReleaseNativeBytesExact": true,
+    "readerPacketNativeBytesExact": true,
+    "readerStatusNativeBytesExact": true,
+    "readerLatestIsCurrentRelease": true,
+    "counterNaturalToday40": true,
+    "fullAttemptStopped": true,
+    "serviceWriterIdle": true,
+    "timeout30min": true,
+    "twoTimersEnabledActive": true,
+    "failureDeadlineNotCleaned": true,
+    "shortLivedAccessClosed": true
+  },
+  "rollbackPerformed": false,
+  "programConfigTimerMutation": false,
+  "sharedContextRevision": 84,
+  "sharedContextStateSha256": "a4c0e1ae6ab4498a5daa5a0eec080f766848939e27a0e9bfef0495cccec675d0",
+  "readOnlyNoDeploymentRefresh": true,
+  "nextCheckLabel": "2026-10-23(Fri) 20:15:00 +0800 (existing schedule)",
+  "boundary": "Negative full acceptance; cap40 natural counter accepted independently. No failed response body/stack or proven rollback condition. Existing raw/cache/attempts/status preserved."
+}

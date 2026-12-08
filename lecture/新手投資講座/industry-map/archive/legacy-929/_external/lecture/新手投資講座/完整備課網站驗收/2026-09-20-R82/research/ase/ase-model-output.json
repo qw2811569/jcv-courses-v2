@@ -1,0 +1,722 @@
+{
+  "as_of": "2026-09-20(Sun)",
+  "assumption_provenance": {
+    "atm_opex_ratio": "Q2 actual (34,491−19,782)/126,148=11.66%; low/high are explicit research sensitivities.",
+    "bridge": "Q3 residual is forced by official consolidated OPM after separately estimated ATM/EMS OI; later quarters hold its ratio to segment OI. Q2 actual bridge was -217m, so zero and fixed-Q2-bridge EPS sensitivities are also reported.",
+    "nci_rate": "Official 2026Q2 NCI 460/(21,068+460)=2.14%, held fixed as a research assumption.",
+    "nonoperating_ntd_thousand": "Official Q2 statement note 25. Low=recurring items only; mid=recurring plus 2026H1 quarterly-average equity-method income; high=recurring plus Q2 equity-method and Q2 market-linked items. Applied per quarter as a sensitivity, not guidance.",
+    "subsidiary_eps_adjustment_ntd_thousand": "Mid=official 2026Q2 diluted-EPS note 27 adjustment 280,880; 350,000/210,000 are research sensitivities and are repeated quarterly, not company guidance.",
+    "tax_rate": "Mid=official 2026Q2 4,172/25,700=16.24%; 18%/15% are research sensitivities."
+  },
+  "assumptions": {
+    "atm_gross_margin": {
+      "Q3/26": [
+        0.28,
+        0.285,
+        0.29
+      ],
+      "rest": [
+        0.273,
+        0.285,
+        0.295
+      ]
+    },
+    "atm_growth_qoq": {
+      "Q1/27": [
+        0.0,
+        0.025,
+        0.05
+      ],
+      "Q2/27": [
+        0.068,
+        0.095,
+        0.122
+      ],
+      "Q3/26": [
+        0.11,
+        0.12,
+        0.13
+      ],
+      "Q4/26": [
+        -0.025,
+        0.03,
+        0.094
+      ]
+    },
+    "atm_opex_ratio": [
+      0.119,
+      0.1166,
+      0.113
+    ],
+    "ems_growth_qoq": {
+      "Q1/27": [
+        -0.15,
+        -0.105,
+        -0.05
+      ],
+      "Q2/27": [
+        0.0,
+        0.066,
+        0.1
+      ],
+      "Q3/26": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "Q4/26": [
+        -0.05,
+        0.002,
+        0.05
+      ]
+    },
+    "ems_opm": {
+      "Q3/26": [
+        0.032,
+        0.033,
+        0.034
+      ],
+      "rest": [
+        0.024,
+        0.03,
+        0.034
+      ]
+    },
+    "nci_rate": 0.0214,
+    "nonoperating_ntd_thousand": [
+      -1436455,
+      76605,
+      4495884
+    ],
+    "q4_q2_2027_bridge_ratio": "Q3 bridge OI / (ATM OI + EMS OI), held as explicit research assumption",
+    "subsidiary_eps_adjustment_ntd_thousand": [
+      350000,
+      280880,
+      210000
+    ],
+    "tax_rate": [
+      0.18,
+      0.1624,
+      0.15
+    ]
+  },
+  "comparison_date": "2026-09-16(Wed)",
+  "forecast_window": "2026Q3–2027Q2",
+  "model": "3711 ASE four-quarter independent research estimate",
+  "model_version": "R82-ase-v1",
+  "official_q2": {
+    "atm_operating_income": 19782,
+    "atm_revenue_before_elimination": 126148,
+    "consolidated_operating_income": 21134,
+    "consolidated_revenue": 191064,
+    "ems_operating_income": 1569,
+    "ems_revenue_before_elimination": 65789,
+    "note": "ATM/EMS 分部營收與營益用合併前分部表；合併營收/營益用合併表。",
+    "q2_segment_bridge_operating_income": -217
+  },
+  "official_q3_guidance": {
+    "atm_gross_margin_pct": [
+      28,
+      29
+    ],
+    "atm_revenue_qoq_pct": [
+      11,
+      13
+    ],
+    "consolidated_gross_margin_pct": [
+      20.5,
+      21.5
+    ],
+    "consolidated_operating_margin_pct": [
+      11.5,
+      12.5
+    ],
+    "consolidated_revenue_qoq_pct": [
+      21,
+      22
+    ],
+    "ems_operating_margin_pct": [
+      3.2,
+      3.4
+    ],
+    "ems_revenue_qoq_pct_approx": 40,
+    "q2_usd_twd": 31.6,
+    "source_pages": [
+      14,
+      15
+    ],
+    "status": "company forecast, not actual results",
+    "unit": "NTD unless indicated",
+    "usd_twd_assumption": 31.9
+  },
+  "peer_comparison_same_day": {
+    "3711_pe_in_table": 43.78,
+    "basis": "TWSE逐檔BWIBBU與TPEx peQryDate官方原件；全部取9/16日期列。",
+    "date": "2026-09-16(Wed)",
+    "peer_median_ex_3711": 27.155,
+    "rows": [
+      {
+        "code": "8131",
+        "date": "2026-09-16(Wed)",
+        "field": "本益比",
+        "market": "TWSE",
+        "name": "福懋科",
+        "pe": 17.07
+      },
+      {
+        "code": "2441",
+        "date": "2026-09-16(Wed)",
+        "field": "本益比",
+        "market": "TWSE",
+        "name": "超豐電子",
+        "pe": 21.57
+      },
+      {
+        "code": "6271",
+        "date": "2026-09-16(Wed)",
+        "field": "本益比",
+        "market": "TWSE",
+        "name": "同欣電",
+        "pe": 25.65
+      },
+      {
+        "code": "6239",
+        "date": "2026-09-16(Wed)",
+        "field": "本益比",
+        "market": "TWSE",
+        "name": "力成",
+        "pe": 27.18
+      },
+      {
+        "code": "8150",
+        "date": "2026-09-16(Wed)",
+        "field": "本益比",
+        "market": "TWSE",
+        "name": "南茂",
+        "pe": 27.13
+      },
+      {
+        "code": "2449",
+        "date": "2026-09-16(Wed)",
+        "field": "本益比",
+        "market": "TWSE",
+        "name": "京元電子",
+        "pe": 34.27
+      },
+      {
+        "code": "3711",
+        "date": "2026-09-16(Wed)",
+        "field": "本益比",
+        "market": "TWSE",
+        "name": "日月光投控",
+        "pe": 43.78
+      },
+      {
+        "code": "3264",
+        "date": "2026-09-16(Wed)",
+        "field": "本益比",
+        "market": "TPEx",
+        "name": "欣銓",
+        "pe": 29.11
+      },
+      {
+        "code": "6147",
+        "date": "2026-09-16(Wed)",
+        "field": "本益比",
+        "market": "TPEx",
+        "name": "頎邦",
+        "pe": 50.12
+      }
+    ],
+    "selection": "未選定前瞻倍數；只報 EPS 與 605 元市場隱含倍數，不由40%門檻倒推。"
+  },
+  "reproducibility": {
+    "command": "python3 build-ase-model.py --verify",
+    "script": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/build-ase-model.py",
+    "verification": "每次執行重新讀 primary input，核對存在的來源檔 SHA-256；輸出 JSON 為 deterministic sorted-key JSON。"
+  },
+  "scenarios": {
+    "guide-high": {
+      "bridge_sensitivity": {
+        "fixed_q2_minus217m_each_quarter_eps": 26.9418,
+        "modeled_bridge_eps": 27.7568,
+        "modeled_bridge_total_ntd_million": 3546.903,
+        "note": "Q2 actual bridge is -217m; alternatives isolate the effect of carrying the Q3 OPM residual into Q4–2027Q2.",
+        "zero_bridge_eps": 27.102
+      },
+      "four_quarter_eps_diluted_q2_share_basis": 27.7568,
+      "label": "樂觀",
+      "market_implied_pe_at_605": 21.796,
+      "q3_bridge_ratio_pct": 2.7319,
+      "q3_consolidated_opm_target_pct": 12.5,
+      "q3_consolidated_revenue_growth_pct": 22.0,
+      "rows": [
+        {
+          "atm_operating_income": 25230.861,
+          "atm_revenue": 142547.24,
+          "attributable_income": 27976.386,
+          "bridge_operating_income": 774.842,
+          "bridge_reason": "由官方 Q3 合併營益率下限/中值/上限減去 ATM+EMS 分部營益，明列為合併橋接假設；非分部實際值。",
+          "consolidated_operating_income": 29137.26,
+          "consolidated_opm_pct": 12.5,
+          "consolidated_revenue": 233098.08,
+          "ems_operating_income": 3131.556,
+          "ems_revenue": 92104.6,
+          "eps_diluted_q2_share_basis": 6.1625,
+          "nonoperating_income": 4495.884,
+          "q3_atm_segment_gross_profit": 41338.7,
+          "q3_consolidated_gm_target_pct": 21.5,
+          "q3_consolidated_gross_profit": 50116.087,
+          "q3_gross_profit_residual_after_atm": 8777.388,
+          "q3_gross_profit_residual_note": "合併毛利指引減ATM單獨表毛利之混合口徑殘差；涵蓋EMS、其他與沖銷，不宣稱為EMS毛利。",
+          "quarter": "Q3/26"
+        },
+        {
+          "atm_operating_income": 28382.296,
+          "atm_revenue": 155946.681,
+          "attributable_income": 30803.196,
+          "bridge_operating_income": 865.215,
+          "bridge_reason": "沿用各情境 Q3 橋接利益率作研究假設，非公司後續指引。",
+          "consolidated_operating_income": 32535.645,
+          "consolidated_opm_pct": 12.9363,
+          "consolidated_revenue": 251507.336,
+          "ems_operating_income": 3288.134,
+          "ems_revenue": 96709.83,
+          "eps_diluted_q2_share_basis": 6.7899,
+          "nonoperating_income": 4495.884,
+          "q3_atm_segment_gross_profit": null,
+          "q3_consolidated_gm_target_pct": null,
+          "q3_consolidated_gross_profit": null,
+          "q3_gross_profit_residual_after_atm": null,
+          "q3_gross_profit_residual_note": null,
+          "quarter": "Q4/26"
+        },
+        {
+          "atm_operating_income": 29801.411,
+          "atm_revenue": 163744.015,
+          "attributable_income": 31875.387,
+          "bridge_operating_income": 899.493,
+          "bridge_reason": "沿用各情境 Q3 橋接利益率作研究假設，非公司後續指引。",
+          "consolidated_operating_income": 33824.631,
+          "consolidated_opm_pct": 13.2929,
+          "consolidated_revenue": 254455.707,
+          "ems_operating_income": 3123.728,
+          "ems_revenue": 91874.338,
+          "eps_diluted_q2_share_basis": 7.0278,
+          "nonoperating_income": 4495.884,
+          "q3_atm_segment_gross_profit": null,
+          "q3_consolidated_gm_target_pct": null,
+          "q3_consolidated_gross_profit": null,
+          "q3_gross_profit_residual_after_atm": null,
+          "q3_gross_profit_residual_note": null,
+          "quarter": "Q1/27"
+        },
+        {
+          "atm_operating_income": 33437.183,
+          "atm_revenue": 183720.784,
+          "attributable_income": 35249.213,
+          "bridge_operating_income": 1007.353,
+          "bridge_reason": "沿用各情境 Q3 橋接利益率作研究假設，非公司後續指引。",
+          "consolidated_operating_income": 37880.636,
+          "consolidated_opm_pct": 13.3624,
+          "consolidated_revenue": 283487.261,
+          "ems_operating_income": 3436.1,
+          "ems_revenue": 101061.772,
+          "eps_diluted_q2_share_basis": 7.7766,
+          "nonoperating_income": 4495.884,
+          "q3_atm_segment_gross_profit": null,
+          "q3_consolidated_gm_target_pct": null,
+          "q3_consolidated_gross_profit": null,
+          "q3_gross_profit_residual_after_atm": null,
+          "q3_gross_profit_residual_note": null,
+          "quarter": "Q2/27"
+        }
+      ]
+    },
+    "guide-low": {
+      "bridge_sensitivity": {
+        "fixed_q2_minus217m_each_quarter_eps": 15.549,
+        "modeled_bridge_eps": 16.4357,
+        "modeled_bridge_total_ntd_million": 4110.492,
+        "note": "Q2 actual bridge is -217m; alternatives isolate the effect of carrying the Q3 OPM residual into Q4–2027Q2.",
+        "zero_bridge_eps": 15.7036
+      },
+      "four_quarter_eps_diluted_q2_share_basis": 16.4357,
+      "label": "保守",
+      "market_implied_pe_at_605": 36.81,
+      "q3_bridge_ratio_pct": 4.2968,
+      "q3_consolidated_opm_target_pct": 11.5,
+      "q3_consolidated_revenue_growth_pct": 21.0,
+      "rows": [
+        {
+          "atm_operating_income": 22543.909,
+          "atm_revenue": 140024.28,
+          "attributable_income": 20181.749,
+          "bridge_operating_income": 1095.299,
+          "bridge_reason": "由官方 Q3 合併營益率下限/中值/上限減去 ATM+EMS 分部營益，明列為合併橋接假設；非分部實際值。",
+          "consolidated_operating_income": 26586.556,
+          "consolidated_opm_pct": 11.5,
+          "consolidated_revenue": 231187.44,
+          "ems_operating_income": 2947.347,
+          "ems_revenue": 92104.6,
+          "eps_diluted_q2_share_basis": 4.4015,
+          "nonoperating_income": -1436.455,
+          "q3_atm_segment_gross_profit": 39206.798,
+          "q3_consolidated_gm_target_pct": 20.5,
+          "q3_consolidated_gross_profit": 47393.425,
+          "q3_gross_profit_residual_after_atm": 8186.627,
+          "q3_gross_profit_residual_note": "合併毛利指引減ATM單獨表毛利之混合口徑殘差；涵蓋EMS、其他與沖銷，不宣稱為EMS毛利。",
+          "quarter": "Q3/26"
+        },
+        {
+          "atm_operating_income": 21024.646,
+          "atm_revenue": 136523.673,
+          "attributable_income": 18201.045,
+          "bridge_operating_income": 993.611,
+          "bridge_reason": "沿用各情境 Q3 橋接利益率作研究假設，非公司後續指引。",
+          "consolidated_operating_income": 24118.242,
+          "consolidated_opm_pct": 10.8152,
+          "consolidated_revenue": 223004.104,
+          "ems_operating_income": 2099.985,
+          "ems_revenue": 87499.37,
+          "eps_diluted_q2_share_basis": 3.9619,
+          "nonoperating_income": -1436.455,
+          "q3_atm_segment_gross_profit": null,
+          "q3_consolidated_gm_target_pct": null,
+          "q3_consolidated_gross_profit": null,
+          "q3_gross_profit_residual_after_atm": null,
+          "q3_gross_profit_residual_note": null,
+          "quarter": "Q4/26"
+        },
+        {
+          "atm_operating_income": 21024.646,
+          "atm_revenue": 136523.673,
+          "attributable_income": 17937.413,
+          "bridge_operating_income": 980.076,
+          "bridge_reason": "沿用各情境 Q3 橋接利益率作研究假設，非公司後續指引。",
+          "consolidated_operating_income": 23789.709,
+          "consolidated_opm_pct": 11.3317,
+          "consolidated_revenue": 209938.895,
+          "ems_operating_income": 1784.987,
+          "ems_revenue": 74374.464,
+          "eps_diluted_q2_share_basis": 3.9034,
+          "nonoperating_income": -1436.455,
+          "q3_atm_segment_gross_profit": null,
+          "q3_consolidated_gm_target_pct": null,
+          "q3_consolidated_gross_profit": null,
+          "q3_gross_profit_residual_after_atm": null,
+          "q3_gross_profit_residual_note": null,
+          "quarter": "Q1/27"
+        },
+        {
+          "atm_operating_income": 22454.322,
+          "atm_revenue": 145807.283,
+          "attributable_income": 19133.954,
+          "bridge_operating_income": 1041.506,
+          "bridge_reason": "沿用各情境 Q3 橋接利益率作研究假設，非公司後續指引。",
+          "consolidated_operating_income": 25280.815,
+          "consolidated_opm_pct": 11.5343,
+          "consolidated_revenue": 219180.28,
+          "ems_operating_income": 1784.987,
+          "ems_revenue": 74374.464,
+          "eps_diluted_q2_share_basis": 4.1689,
+          "nonoperating_income": -1436.455,
+          "q3_atm_segment_gross_profit": null,
+          "q3_consolidated_gm_target_pct": null,
+          "q3_consolidated_gross_profit": null,
+          "q3_gross_profit_residual_after_atm": null,
+          "q3_gross_profit_residual_note": null,
+          "quarter": "Q2/27"
+        }
+      ]
+    },
+    "guide-mid": {
+      "bridge_sensitivity": {
+        "fixed_q2_minus217m_each_quarter_eps": 19.9963,
+        "modeled_bridge_eps": 20.9316,
+        "modeled_bridge_total_ntd_million": 4273.426,
+        "note": "Q2 actual bridge is -217m; alternatives isolate the effect of carrying the Q3 OPM residual into Q4–2027Q2.",
+        "zero_bridge_eps": 20.1542
+      },
+      "four_quarter_eps_diluted_q2_share_basis": 20.9316,
+      "label": "基準",
+      "market_implied_pe_at_605": 28.904,
+      "q3_bridge_ratio_pct": 3.8207,
+      "q3_consolidated_opm_target_pct": 12.0,
+      "q3_consolidated_revenue_growth_pct": 21.5,
+      "rows": [
+        {
+          "atm_operating_income": 23792.522,
+          "atm_revenue": 141285.76,
+          "attributable_income": 22896.595,
+          "bridge_operating_income": 1025.157,
+          "bridge_reason": "由官方 Q3 合併營益率下限/中值/上限減去 ATM+EMS 分部營益，明列為合併橋接假設；非分部實際值。",
+          "consolidated_operating_income": 27857.131,
+          "consolidated_opm_pct": 12.0,
+          "consolidated_revenue": 232142.76,
+          "ems_operating_income": 3039.452,
+          "ems_revenue": 92104.6,
+          "eps_diluted_q2_share_basis": 5.0194,
+          "nonoperating_income": 76.605,
+          "q3_atm_segment_gross_profit": 40266.442,
+          "q3_consolidated_gm_target_pct": 21.0,
+          "q3_consolidated_gross_profit": 48749.98,
+          "q3_gross_profit_residual_after_atm": 8483.538,
+          "q3_gross_profit_residual_note": "合併毛利指引減ATM單獨表毛利之混合口徑殘差；涵蓋EMS、其他與沖銷，不宣稱為EMS毛利。",
+          "quarter": "Q3/26"
+        },
+        {
+          "atm_operating_income": 24506.298,
+          "atm_revenue": 145524.333,
+          "attributable_income": 23273.575,
+          "bridge_operating_income": 1042.082,
+          "bridge_reason": "沿用各情境 Q3 橋接利益率作研究假設，非公司後續指引。",
+          "consolidated_operating_income": 28317.044,
+          "consolidated_opm_pct": 11.9617,
+          "consolidated_revenue": 236731.48,
+          "ems_operating_income": 2768.664,
+          "ems_revenue": 92288.809,
+          "eps_diluted_q2_share_basis": 5.103,
+          "nonoperating_income": 76.605,
+          "q3_atm_segment_gross_profit": null,
+          "q3_consolidated_gm_target_pct": null,
+          "q3_consolidated_gross_profit": null,
+          "q3_gross_profit_residual_after_atm": null,
+          "q3_gross_profit_residual_note": null,
+          "quarter": "Q4/26"
+        },
+        {
+          "atm_operating_income": 25118.955,
+          "atm_revenue": 149162.441,
+          "attributable_income": 23547.55,
+          "bridge_operating_income": 1054.383,
+          "bridge_reason": "沿用各情境 Q3 橋接利益率作研究假設，非公司後續指引。",
+          "consolidated_operating_income": 28651.293,
+          "consolidated_opm_pct": 12.4189,
+          "consolidated_revenue": 230706.792,
+          "ems_operating_income": 2477.955,
+          "ems_revenue": 82598.484,
+          "eps_diluted_q2_share_basis": 5.1638,
+          "nonoperating_income": 76.605,
+          "q3_atm_segment_gross_profit": null,
+          "q3_consolidated_gm_target_pct": null,
+          "q3_consolidated_gross_profit": null,
+          "q3_gross_profit_residual_after_atm": null,
+          "q3_gross_profit_residual_note": null,
+          "quarter": "Q1/27"
+        },
+        {
+          "atm_operating_income": 27505.256,
+          "atm_revenue": 163332.873,
+          "attributable_income": 25717.449,
+          "bridge_operating_income": 1151.804,
+          "bridge_reason": "沿用各情境 Q3 橋接利益率作研究假設，非公司後續指引。",
+          "consolidated_operating_income": 31298.559,
+          "consolidated_opm_pct": 12.5074,
+          "consolidated_revenue": 250239.476,
+          "ems_operating_income": 2641.5,
+          "ems_revenue": 88049.984,
+          "eps_diluted_q2_share_basis": 5.6454,
+          "nonoperating_income": 76.605,
+          "q3_atm_segment_gross_profit": null,
+          "q3_consolidated_gm_target_pct": null,
+          "q3_consolidated_gross_profit": null,
+          "q3_gross_profit_residual_after_atm": null,
+          "q3_gross_profit_residual_note": null,
+          "quarter": "Q2/27"
+        }
+      ]
+    }
+  },
+  "scope": "授權研究估算，不是公司預測；不改 R81/canonical；Q3 guidance 是公司預測，Q4–2027H1 為研究假設。",
+  "shares": {
+    "bases": {
+      "basic_weighted_q2": 4386711875,
+      "diluted_q2_plus_initial_cb_full_conversion_sensitivity": 4540633557.97843,
+      "diluted_weighted_q2": 4505702583,
+      "issued_shares_current_2026-09-18": 4470572282
+    },
+    "cb_note": "CB 原始SGX Offering Memorandum已封存並釘hash；數字仍只是初始條款全轉敏感度，不代表已轉換股數，也不作正式 IAS 33 未來 EPS 分母。",
+    "eps_sensitivity": {
+      "guide-high": {
+        "basic_weighted_q2": 28.5098,
+        "diluted_plus_cb_initial_full_conversion": 27.5433,
+        "diluted_weighted_q2": 27.7568
+      },
+      "guide-low": {
+        "basic_weighted_q2": 16.8815,
+        "diluted_plus_cb_initial_full_conversion": 16.3093,
+        "diluted_weighted_q2": 16.4357
+      },
+      "guide-mid": {
+        "basic_weighted_q2": 21.4994,
+        "diluted_plus_cb_initial_full_conversion": 20.7706,
+        "diluted_weighted_q2": 20.9316
+      }
+    },
+    "issued_shares_note": "現行已發行普通股來自 2026-09-18(Fri) official company-basics snapshot；weighted shares 是 Q2 EPS 分母，不能互相替代。"
+  },
+  "source_hashes_from_primary_input": {
+    "cb_terms": "b3f3ba04051cf6899f9716df4d31463c365fb8e724fdf1a3ede1061f815ec179",
+    "financial": "3549d3be7d389935ce1bf357021a2454ab85a3d430582e3f36ce07ce1ae704de",
+    "presentation": "2cb26bc6f977c4fe48323ec1f1ea6aea2085ae2297f8566ba46ae88f1abfa524",
+    "price": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+  },
+  "source_manifest": {
+    "frozen_at": "2026-09-20(Sun)",
+    "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/source-manifest.json",
+    "schema": "r82-ase-source-manifest/1",
+    "sha256": "3ecad22e85e7817c592c37ffbf0a7450a41b516f86bd1fde45baf0b42ef17d9a"
+  },
+  "sources": [
+    {
+      "bytes": 12750,
+      "id": "primary_input",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/ase-primary-inputs-20260919.json",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "frozen structured research input",
+      "sha256": "bb64b2fdecd3a46ce35356db2111c659887de9a2f3cdf391a3fbd88a66389353",
+      "source_date": "2026-09-19(Sat)"
+    },
+    {
+      "bytes": 704206,
+      "id": "q2_presentation",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/3711/2026Q2-presentation.pdf",
+      "retrieved_date": "2026-09-19(Sat)",
+      "role": "official Q2 presentation and Q3 guidance",
+      "sha256": "2cb26bc6f977c4fe48323ec1f1ea6aea2085ae2297f8566ba46ae88f1abfa524",
+      "source_date": "2026-07-30(Thu)",
+      "source_url": "https://mopsov.twse.com.tw/nas/STR/371120260730M001.pdf"
+    },
+    {
+      "bytes": 3492234,
+      "id": "q2_financial",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/3711/2026Q2-financial.pdf",
+      "retrieved_date": "2026-09-19(Sat)",
+      "role": "official reviewed Q2 statements",
+      "sha256": "3549d3be7d389935ce1bf357021a2454ab85a3d430582e3f36ce07ce1ae704de",
+      "source_date": "2026-08-10(Mon)",
+      "source_url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=A&co_id=3711&filename=202602_3711_AI1.pdf"
+    },
+    {
+      "bytes": 244816,
+      "id": "price_20260916",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+      "retrieved_date": "2026-09-17(Thu)",
+      "role": "official 9/16 close",
+      "sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff",
+      "source_date": "2026-09-16(Wed)",
+      "source_url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999"
+    },
+    {
+      "bytes": 1326320,
+      "id": "company_basics_20260918",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-twse-company-basics-listed-20260918.json",
+      "retrieved_date": "2026-09-18(Fri)",
+      "role": "official company basics snapshot",
+      "sha256": "1055ea955680058ff68c913882124e7fddd2815182f8b62503deb10c6c090439",
+      "source_date": "2026-09-18(Fri)",
+      "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+    },
+    {
+      "bytes": 45331,
+      "id": "assumption_provenance",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/3711/claude-research-reviewed-20260919.md",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "reviewed assumption derivations and official-field transcript",
+      "sha256": "1829d08906ed856f3c406980755f6ef2f0ea75a12f16feef1a8ad194e242dc45",
+      "source_date": "2026-09-19(Sat)"
+    },
+    {
+      "bytes": 304569,
+      "date_basis": "Offering Memorandum cover date; SGX retrieval completed 2026-09-20(Sun)",
+      "id": "cb_terms",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/ase-cb-offering-memorandum.pdf",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "SGX offering memorandum original",
+      "sha256": "b3f3ba04051cf6899f9716df4d31463c365fb8e724fdf1a3ede1061f815ec179",
+      "source_date": "2026-08-03(Mon)",
+      "source_url": "https://links.sgx.com/FileOpen/ASE%20Technology%20Holding%20Co%2C%20Ltd.%20-%20Offering%20Memorandum.ashx?App=Prospectus&FileID=70711"
+    },
+    {
+      "bytes": 1028,
+      "id": "pe_8131",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-8131-202609.json",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "official 9/16 TTM PE",
+      "sha256": "fac42a9691af611a93e54c46b64485dc7e00e565c253b285fa947e7ad0139c7a",
+      "source_date": "2026-09-16(Wed)",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=8131&response=json"
+    },
+    {
+      "bytes": 1027,
+      "id": "pe_2441",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-2441-202609.json",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "official 9/16 TTM PE",
+      "sha256": "479d4fd8e8a4c7b01cfbdc91711238a0abc43069fb95b194bdd38ef15de2f0ec",
+      "source_date": "2026-09-16(Wed)",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=2441&response=json"
+    },
+    {
+      "bytes": 1028,
+      "id": "pe_6271",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-6271-202609.json",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "official 9/16 TTM PE",
+      "sha256": "d2733849f03c617269a269eeed4a3a198ec7e5a88129f5ebb6cfa97836110bc2",
+      "source_date": "2026-09-16(Wed)",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=6271&response=json"
+    },
+    {
+      "bytes": 1027,
+      "id": "pe_6239",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-6239-202609.json",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "official 9/16 TTM PE",
+      "sha256": "b8911bc4c180c1469b8e501d98447cd5bc9b4b7bffa115fe80344cf71b4754ed",
+      "source_date": "2026-09-16(Wed)",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=6239&response=json"
+    },
+    {
+      "bytes": 1027,
+      "id": "pe_8150",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-8150-202609.json",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "official 9/16 TTM PE",
+      "sha256": "fe6cf5cbbd9e232667f84061f88def74cbaf55c36ec63c2f063a728dfdcfcffd",
+      "source_date": "2026-09-16(Wed)",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=8150&response=json"
+    },
+    {
+      "bytes": 1029,
+      "id": "pe_2449",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-2449-202609.json",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "official 9/16 TTM PE",
+      "sha256": "398c1e452cd47e025da91a9b4a3fc3456e3e905cf82ea1b97c5fbd120e3b6124",
+      "source_date": "2026-09-16(Wed)",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=2449&response=json"
+    },
+    {
+      "bytes": 1030,
+      "id": "pe_3711",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-3711-202609.json",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "official 9/16 TTM PE",
+      "sha256": "ee44224127108fcfff47dac0e77890dbc9a84652acd5ff438e48e27ebd12a072",
+      "source_date": "2026-09-16(Wed)",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=3711&response=json"
+    },
+    {
+      "bytes": 69762,
+      "id": "tpex_pe_20260916",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/tpex-pe-20260916.json",
+      "retrieved_date": "2026-09-20(Sun)",
+      "role": "official TPEx 9/16 TTM PE table",
+      "sha256": "4fe3f653e22a32afead49456ecfba8833abb84fa3df05aabfd89e29d259c03a7",
+      "source_date": "2026-09-16(Wed)",
+      "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026%2F09%2F16&response=json"
+    }
+  ]
+}

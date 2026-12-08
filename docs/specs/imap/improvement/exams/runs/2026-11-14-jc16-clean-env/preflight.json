@@ -1,0 +1,59 @@
+{
+  "recordedAt": "2026-11-13T20:11:53.039471+00:00",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/check-runner.py"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "test_brief_git_commands_rejected_before_prepare (__main__.RunnerChecks.test_brief_git_commands_rejected_before_prepare) ... ok\ntest_environment_file_is_rejected_without_reading (__main__.RunnerChecks.test_environment_file_is_rejected_without_reading) ... ok\ntest_exited_parent_orphan_pipe_is_bounded_and_cannot_pass (__main__.RunnerChecks.test_exited_parent_orphan_pipe_is_bounded_and_cannot_pass) ... ok\ntest_external_symlink_is_rejected (__main__.RunnerChecks.test_external_symlink_is_rejected) ... ok\ntest_mixed_reports_rejected_before_writing (__main__.RunnerChecks.test_mixed_reports_rejected_before_writing) ... ok\ntest_model_gate_never_starts_a_process (__main__.RunnerChecks.test_model_gate_never_starts_a_process) ... ok\ntest_nested_git_and_author_section_are_rejected (__main__.RunnerChecks.test_nested_git_and_author_section_are_rejected) ... ok\ntest_new_empty_root_codex_is_removed_before_submission (__main__.RunnerChecks.test_new_empty_root_codex_is_removed_before_submission) ... ok\ntest_nonempty_root_codex_is_preserved_and_rejected (__main__.RunnerChecks.test_nonempty_root_codex_is_preserved_and_rejected) ... ok\ntest_noop_reference_uses_complete_start_baseline (__main__.RunnerChecks.test_noop_reference_uses_complete_start_baseline) ... ok\ntest_normal_exit_cleans_orphan_without_inherited_pipe (__main__.RunnerChecks.test_normal_exit_cleans_orphan_without_inherited_pipe) ... ok\ntest_only_new_empty_root_git_can_be_cleared (__main__.RunnerChecks.test_only_new_empty_root_git_can_be_cleared) ... ok\ntest_path_and_example_arm_rejected_before_prepare (__main__.RunnerChecks.test_path_and_example_arm_rejected_before_prepare) ... ok\ntest_rebuilt_start_tree_is_verified_and_conflicts_rejected (__main__.RunnerChecks.test_rebuilt_start_tree_is_verified_and_conflicts_rejected) ... HEAD is now at 36ebf2d base\nWarning: you are leaving 2 commits behind, not connected to\nany of your branches:\n\n  cb9b520 right conflict\n  5fb4472 right\n\nIf you want to keep them by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> cb9b520\n\nHEAD is now at bd14867 left\nok\ntest_start_snapshot_has_fingerprint_and_reuse (__main__.RunnerChecks.test_start_snapshot_has_fingerprint_and_reuse) ... ok\ntest_timeout_stops_child_in_another_session (__main__.RunnerChecks.test_timeout_stops_child_in_another_session) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 18.855s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/check-exec-acceptance.py",
+        "--receipt",
+        "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/docs/specs/imap/improvement/exams/runs/2026-11-14-jc16-clean-env/acceptance-check.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"schema\": \"p4-exec-binding-checks/v1\",\n  \"modelSessionsStarted\": 0,\n  \"receiptUnchanged\": true,\n  \"acceptanceSha256\": \"ec5dc06dcfe0e95a67ff1f7d75c063d6ae4bcaad7f25323025de6b35939235dc\",\n  \"cases\": [\n    {\n      \"case\": \"unaltered bindings\",\n      \"result\": \"PASS\"\n    },\n    {\n      \"case\": \"superseded jc32 receipt\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: route/scope/conditions\"\n    },\n    {\n      \"case\": \"superseded jc38-r1 receipt\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: route/scope/conditions\"\n    },\n    {\n      \"case\": \"codexVersion changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: codexVersion\"\n    },\n    {\n      \"case\": \"configSha256 changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: configSha256\"\n    },\n    {\n      \"case\": \"route changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: route/scope/conditions\"\n    },\n    {\n      \"case\": \"binarySha256 changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: binarySha256\"\n    },\n    {\n      \"case\": \"environmentConditions changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: environmentConditions\"\n    },\n    {\n      \"case\": \"actual catalog hash mismatch\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: actual toolNamesSha256\"\n    },\n    {\n      \"case\": \"reused home with sqlite\",\n      \"result\": \"REFUSED\",\n      \"error\": \"HOME_NOT_EMPTY: thread/rollout/sqlite must all be zero\"\n    },\n    {\n      \"case\": \"candidate project .codex\",\n      \"result\": \"REFUSED\",\n      \"error\": \"PREFLIGHT_REJECTED_PROJECT_CONFIG: .codex\"\n    },\n    {\n      \"case\": \"ancestor project .codex\",\n      \"result\": \"REFUSED\",\n      \"error\": \"PROJECT_CONFIG_REJECTED: <TEMP>/ancestor/.codex\"\n    },\n    {\n      \"case\": \"child stdin explicitly closed\",\n      \"result\": \"PASS\",\n      \"command\": {\n        \"command\": [\n          \"/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin/node\",\n          \"-e\",\n          \"process.stdin.resume();let s=\\\"\\\";process.stdin.on(\\\"data\\\",d=>s+=d);process.stdin.on(\\\"end\\\",()=>console.log(s.length));\"\n        ],\n        \"startedAt\": \"2026-11-13T20:11:51.939890+00:00\",\n        \"finishedAt\": \"2026-11-13T20:11:52.031448+00:00\",\n        \"exitCode\": 0,\n        \"stdout\": \"0\\n\",\n        \"stderr\": \"\",\n        \"timedOut\": false,\n        \"cleanupIncomplete\": false\n      }\n    }\n  ],\n  \"timeoutSeconds\": 2400\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/arms/check-arm-leak.py",
+        "--output",
+        "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/docs/specs/imap/improvement/exams/runs/2026-11-14-jc16-clean-env/arm-leak-check.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"status\": \"PASS\", \"hitCount\": 0, \"hits\": []}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "codex",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "codex-cli 0.167.2\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "df",
+        "-h",
+        "/"
+      ],
+      "exitCode": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  195G   47G  81% /\n",
+      "stderr": ""
+    }
+  ],
+  "acceptedCodexVersion": "codex-cli 0.167.2",
+  "sourceCommit": "82376fc16024db93acbfdb5adb85622f4d0d1e09",
+  "physicalCwd": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3",
+  "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal"
+}

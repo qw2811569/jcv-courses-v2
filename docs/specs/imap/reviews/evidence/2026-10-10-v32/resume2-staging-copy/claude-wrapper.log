@@ -1,0 +1,20 @@
+N60 複審結論是 **STATIC PASS**：沒找到能重現的 bug。這次只讀 source 和證據，沒跑 tests、沒部署、沒改 source。報告寫在 `docs/specs/imap/reviews/2026-10-10-v32-resume2-claude-staging-copy-terminal.md`，source SHA 是 `1a8c1f90…e48e438e73`，跟 guard 收據一致。
+
+**為什麼過：**
+- **根因對得上 native 證據。** bootstrap 把 site 目錄設成 `2750`（帶 setgid 位元），底下新建的目錄都會自動帶上它。舊的 Node `cp` 複製完會把這個位元 chmod 回新目錄，被 `RestrictSUIDSGID=yes`（禁止設定 setgid 的沙箱規則）擋下，回 EPERM。journal 的 `staging-replay.mjs:50:189` 正好是舊版 seed 複製那一行 `await cp(`，我用腳本核對過。
+- **新做法不碰被禁的動作。** `copyReplayTree` 開新目錄時直接給 `0700`，事後不再 chmod；檔案先確認沒有 setgid 這類特殊位元，才用不覆蓋既有檔的方式複製，再設成 `0600`。這個前置檢查有實際作用：依 libuv 的實作，copyFile 會把來源的 mode 套到新檔（這點是讀實作得知，本機沒重跑）。沒有檢查的話，帶 setgid 的來源檔一樣會 EPERM。遇到 symlink 或特殊檔案就停下報錯，比舊 `cp` 更嚴，也跟 `verifyRelease` 的規則一致。
+- **guard 測的就是 source 裡那段 function。** 測試裡的 function 跟 source 第 18–27 行逐字相同，腳本 SHA `e77b5168…` 也對上。真 systemd unit `exit 0`，六項檢查都在 log 裡。測試 unit 少設 `UMask` 等幾個屬性，但目標權限是 0700／0600，umask 不影響結果。
+- 原本的 `verifyRelease`、`wx` 寫入時的碰撞檢查、siteLock 都逐字保留；unit、updater、permissions、publish 都沒改。
+
+**還沒證明的事：**
+- guard 只複製了一個自建的小 seed，沒有複製真正的 `20261008-1830-49fc3a4c`。
+- `staging-tools-frozen.json` 釘的還是舊 SHA `de0b1cfa…`，staging 上裝的也是舊版。所以現在去跑 early **一定還會 EPERM**，要先重建 tools tar 再上線。
+- 13 項 tools tests 只測 updater，沒測到這支檔案；本機那兩輪 58797 checks 被 hostname 檢查擋掉，不會執行它，所以兩者都不能當 N60 的證據。
+
+**不擋、但建議處理（原本的 `cp` 也有，不是這次改壞的）：**
+- import 回 root 時如果中途失敗，可能留下沒有 manifest 的 release 目錄。之後的清理步驟或 early 掃描讀檔時會出錯（ENOENT）。正常流程很難觸發，建議在失敗收據加一條人工檢查。
+- N60 文件寫失敗的 driver「原件另存」，但沒附路徑，建議在交接補上。
+
+**下一步（主責）：** 重建新版 tools tar 和 frozen 清單並送審；在 staging 實跑 apply → rollback → reapply，再實跑完整 early service 和 HTTPS 矩陣。
+
+另外，複審途中工作樹多出 `…-pi-staging-copy-terminal.md`，照指示沒讀。

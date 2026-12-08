@@ -1,0 +1,140 @@
+{
+  "round": "course-artifact-sync-20260919-r57",
+  "as_of": "2026-09-19",
+  "session_model": {
+    "model_id": "claude-opus-5",
+    "display_name": "Claude Opus 5",
+    "normalization": "recorded from the running session, not copied from the brief"
+  },
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact_both_urls": true,
+    "same_artifact_evidence": "every lane's tool output header printed the identical artifact id 145917dc-6c65-412d-a76b-b6b77d9a988a and the identical version id 1789827356-8cfe",
+    "private": true,
+    "sharing": "unchanged by this round; this lane cannot and did not change sharing",
+    "new_artifact_created": false,
+    "version_before": "1789825947-096d (Version 63)",
+    "version_after": "1789827356-8cfe (Version 64)",
+    "pre_publish_state_confirmed": "read before publishing: still 1789825947-096d and private, so nobody else had republished",
+    "published_version_id": "1789827356-8cfe",
+    "published_version": "64"
+  },
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2302192,
+    "sha256": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d",
+    "frozen_declaration_matches": true,
+    "also_equals": "preview/private.html used for the R57 visual review in final-review.md"
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "total": 370,
+    "derived_not_assumed": "prefix/suffix derived per lane by locating the source bytes inside each raw file (raw.find(source)), not by assuming a constant",
+    "matches_r56": "same 355/15 measured independently in the R56 round"
+  },
+  "four_lane_readback": {
+    "lanes": [
+      "long_path_index",
+      "short_path_index",
+      "long_nopath",
+      "short_nopath"
+    ],
+    "raw_bytes": 2302562,
+    "all_four_raw_sha_identical": true,
+    "raw_sha256": "1a4b2217e966f552cb038d128e0887750f20faf40b9d1b52f1aa03d0c9c17447",
+    "all_four_unwrapped_sha_identical": true,
+    "unwrapped_sha256": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d",
+    "unwrapped_equals_source": true,
+    "per_lane": {
+      "long_path_index": {
+        "raw_bytes": 2302562,
+        "raw_sha256": "1a4b2217e966f552cb038d128e0887750f20faf40b9d1b52f1aa03d0c9c17447",
+        "source_occurrences": 1,
+        "prefix_bytes": 355,
+        "suffix_bytes": 15,
+        "unwrapped_sha256": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d",
+        "unwrapped_equals_source": true
+      },
+      "short_path_index": {
+        "raw_bytes": 2302562,
+        "raw_sha256": "1a4b2217e966f552cb038d128e0887750f20faf40b9d1b52f1aa03d0c9c17447",
+        "source_occurrences": 1,
+        "prefix_bytes": 355,
+        "suffix_bytes": 15,
+        "unwrapped_sha256": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d",
+        "unwrapped_equals_source": true
+      },
+      "long_nopath": {
+        "raw_bytes": 2302562,
+        "raw_sha256": "1a4b2217e966f552cb038d128e0887750f20faf40b9d1b52f1aa03d0c9c17447",
+        "source_occurrences": 1,
+        "prefix_bytes": 355,
+        "suffix_bytes": 15,
+        "unwrapped_sha256": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d",
+        "unwrapped_equals_source": true
+      },
+      "short_nopath": {
+        "raw_bytes": 2302562,
+        "raw_sha256": "1a4b2217e966f552cb038d128e0887750f20faf40b9d1b52f1aa03d0c9c17447",
+        "source_occurrences": 1,
+        "prefix_bytes": 355,
+        "suffix_bytes": 15,
+        "unwrapped_sha256": "492438719e7a8662fd1572da0709e32c5d8a4c4de641910b13dca6b302f0d54d",
+        "unwrapped_equals_source": true
+      }
+    },
+    "no_path_cache_reuse_ruled_out": {
+      "shared_file_deleted_between_lanes": true,
+      "short_lane_file_recreated": true,
+      "long_lane_file_mtime": 1789827372,
+      "short_lane_file_mtime": 1789827384
+    }
+  },
+  "cache_rebuild_evidence": {
+    "shared_cache_path": "~/.claude/.../tool-results/artifact-145917dc-1789827356-8cfe.html",
+    "note": "a no-path read's local filename is determined by artifact id + version, so both no-path lanes write the same file",
+    "long_nopath_mtime_epoch": 1789827372,
+    "cache_deleted_between_lanes": true,
+    "short_nopath_mtime_epoch": 1789827384,
+    "rebuilt_after_delete": true,
+    "delta_seconds": 12
+  },
+  "publish": {
+    "attempted": true,
+    "new_version_id": "1789827356-8cfe"
+  },
+  "readback": {
+    "all_four_body_equal_source_bytewise": true
+  },
+  "content_state_published": {
+    "r57_needles": [
+      "publicStageHtml 九節齊（builder 缺摘要即 build fail）",
+      "industry-roles / role-item（投影第10頁與閱讀頁孿生）",
+      "backup-brief（第17／18頁）",
+      "runbook 逐頁建議秒數"
+    ],
+    "measured_on": "the canonical source before publish and re-confirmed on the de-wrapped published body via byte equality"
+  },
+  "body_copies": {
+    "written": false,
+    "reason": "user instruction: keep the four raw files only, no duplicate body copies; unwrapped comparison computed in memory; root archives by COW"
+  },
+  "not_done_in_this_round": [
+    "no VM publish from this lane — root executes it; this lane only read over ssh",
+    "no commit, no push, no edits to any tracked source file from the native lane",
+    "no cross-account viewer, no iPhone Safari real device, no projector, no human rehearsal",
+    "no HTTP-layer verification of the VM routes in this round",
+    "no sharing change — this tool cannot change sharing and did not"
+  ],
+  "outcome": "PUBLISHED_AND_VERIFIED",
+  "normalization_note": "Codex added outcome, publish.attempted, publish.new_version_id and readback.all_four_body_equal_source_bytewise after independent four-body byte comparison; original Claude native-receipt.raw.json retained bytewise.",
+  "schema": {
+    "base": "course-artifact-sync-20260919-r56",
+    "r57_additions": [
+      "artifact.pre_publish_state_confirmed"
+    ]
+  }
+}

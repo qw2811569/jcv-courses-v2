@@ -1,0 +1,29 @@
+{
+  "exit": 0,
+  "elapsedSeconds": 2.44,
+  "before": "20261008-0000-9b6a055c",
+  "readback": {
+    "status": "OK",
+    "programRelease": "59c1cc25",
+    "bundleManifestSha256": "6d1d6e42da6dab5108636f4babf3ca2101a06ab63d4174b13d440a7a42e8f77c",
+    "packetSha256": "3f1af0082c3aad828ba6d32e303a5f52600aafb58ae4c6f8eea7d5596f87015b",
+    "siteStatus": {
+      "activeReleaseId": "20261008-0000-3192bb1b",
+      "consecutiveFailures": 0,
+      "lastAttemptAt": "2026-10-09T03:48:16.036Z",
+      "lastSuccessAt": "2026-10-09T03:48:16.036Z",
+      "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+      "notificationPending": false,
+      "previousReleaseId": "20261008-0000-9b6a055c",
+      "reasonCode": "IMAP_ROLLED_BACK",
+      "rollbackAt": "2026-10-09T03:50:02.753Z",
+      "schema": "imap.status/v1",
+      "status": "stopped"
+    },
+    "timers": {
+      "jcv-imap.timer": "inactive",
+      "jcv-imap-watchdog.timer": "inactive"
+    }
+  },
+  "pass": true
+}

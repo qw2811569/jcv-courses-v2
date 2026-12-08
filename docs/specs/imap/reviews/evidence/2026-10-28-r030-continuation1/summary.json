@@ -1,0 +1,244 @@
+{
+  "schema": "p4-imap-r030-v35-deploy/v1",
+  "status": "PASS_PROGRAM_FULL_NATIVE_READBACK_AND_CLEANUP_MONITOR_DEFERRED",
+  "at": "2026-10-28(Wed) 13:05:46 +0800",
+  "authorization": "IMAP-R030",
+  "r030Commit": "0db927f4216d5dab028f5a407dfa56a4ef028a4e",
+  "sourceCommit": "6d09874ca91a5fb326236d14dd1997f5e2ae9dfe",
+  "tarSha256": "f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+  "rollbackTarSha256": "14e42f490cb19f2cfeff904708b67fa6a6462148a4d62eb7578a708705b01fb7",
+  "manifestSha256": "538203ef9f2bffa99834bb029005704a1dde2d7fb5248f6738980bb4e13b40aa",
+  "manifestEntries": 1364,
+  "installedAt": "2026-10-28(Wed) 12:37:11 +0800",
+  "fullStartedAt": "2026-10-28(Wed) 12:37:21 +0800",
+  "fullFinishedAt": "2026-10-28(Wed) 12:38:03 +0800",
+  "releaseId": "20261028-1237-a7d126c3",
+  "dataDateLabel": "2026-10-27(Tue)",
+  "fullAccepted": true,
+  "manualFullAttempts": 1,
+  "finmindActualCalls": 0,
+  "cacheHits": 22,
+  "quotaOnlyPreflightRequests": 1,
+  "counterBefore": {
+    "calls": 11,
+    "date": "2026-10-27",
+    "dateLabel": "2026-10-27(Tue)",
+    "limit": 40
+  },
+  "counterAfter": {
+    "calls": 11,
+    "date": "2026-10-27",
+    "dateLabel": "2026-10-27(Tue)",
+    "limit": 40
+  },
+  "counterUnmodifiedByOperator": true,
+  "dailyLimit": 40,
+  "timeout": "30min",
+  "stock8908": {
+    "market": "TWSE",
+    "dateLabel": "2026-10-27(Tue)",
+    "ownBenchmarks": {
+      "20": "TWSE",
+      "5": "TWSE",
+      "60": "TWSE"
+    }
+  },
+  "stock2249": {
+    "market": "TPEx",
+    "dateLabel": "2026-10-27(Tue)",
+    "priceExceptionEventsThisRun": []
+  },
+  "gateNames": [
+    "G-CAL-01",
+    "G-DATA-01",
+    "G-DATA-02",
+    "G-DATA-03",
+    "G-DATA-04",
+    "G-DATA-05",
+    "G-ENG-01",
+    "G-ENG-02",
+    "G-ENG-03",
+    "G-DET-01",
+    "G-DIFF-01",
+    "G-REND-02",
+    "G-REND-03",
+    "G-REND-04",
+    "G-PROV-01",
+    "G-REND-01"
+  ],
+  "codeClosureExact": true,
+  "publicPayloadBytesVerified": true,
+  "reader": {
+    "at": "2026-10-28(Wed) 12:38:45 +0800",
+    "releaseId": "20261028-1237-a7d126c3",
+    "scope": "full",
+    "marketTradeDateLabel": "2026-10-27(Tue)",
+    "fullMarketTradeDateLabel": "2026-10-27(Tue)",
+    "packetSha256": "f05973ab292f863052d8bd2a4b5f0e816359ec0ae9bcabd952e89913dd83a88d",
+    "packetBytes": 89990,
+    "matchesNative": true,
+    "readerStatus": "normal",
+    "newFullRelease": true,
+    "existingForcedReaderEntry": true
+  },
+  "protectedFilesUnchanged": 15,
+  "p2PidRestartsUnitUnchanged": true,
+  "p2Health": "200",
+  "flockInodesUnchanged": true,
+  "rollbackExecuted": false,
+  "backupRoot": "/opt/jcv-imap/backups/r030-v35-20261028T123709",
+  "monitor": {
+    "status": "NOT_INSTALLED_STOP_REMAINS",
+    "at": "2026-10-28(Wed) 12:38:18 +0800",
+    "sourceCommit": "6d09874ca91a5fb326236d14dd1997f5e2ae9dfe",
+    "stops": [
+      {
+        "id": "MONITOR_CAP40",
+        "verdict": "STOP",
+        "monitorDailyLimit": 20,
+        "publisherDailyLimit": 40,
+        "messageSaysLimit": 20,
+        "readerAndRunAlignmentAccepted": false,
+        "reason": "Exact reviewed monitor hardcodes20, including reader/run validation and message. Closing needs reviewed source change; not patched into exact deployment."
+      },
+      {
+        "id": "MONITOR_STANDALONE_DEPLOYMENT",
+        "verdict": "STOP",
+        "monitorIncludedInRuntimeTar": false,
+        "packageImportsUidGroupAclSocketStateRollbackAccepted": false,
+        "nativeAudit": "monitor-native-audit.json",
+        "reason": "No independent accepted monitor package/closure; candidate unit points at file absent from exact runtime."
+      }
+    ],
+    "telegramSent": false,
+    "telegramSentAt": null,
+    "monitorSystemChanges": 0,
+    "followup": "Next authorized monitor window: align cap/reader/run/message and provide exact independent package, UID/group/ACL/socket/state/rollback acceptance before one approved test message."
+  },
+  "telegram": {
+    "sent": false,
+    "sentAt": null,
+    "reason": "Monitor STOPs remain; latest user continuation makes installation prerequisite for test message."
+  },
+  "releaseBackup": {
+    "releaseTag": "imap-artifacts-20261028-r030",
+    "repositoryPrivate": true,
+    "tarSha256": "f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+    "bytes": 21278720,
+    "sourceTarUnchanged": true,
+    "downloadedBytesExact": true,
+    "checksumDownloadedExact": true,
+    "assets": [
+      "imap-v35-r030-f87b42c5-code.tar",
+      "SHA256SUMS"
+    ]
+  },
+  "postDeployChecks": {
+    "at": "2026-10-28(Wed) 12:39:50 +0800",
+    "timers": "Unit=imap-r030-early-20261028.service\nNextElapseUSecRealtime=Wed 2026-10-28 15:25:00 CST\nId=imap-r030-early-20261028.timer\nActiveState=active\n\nUnit=imap-r030-full-20261028.service\nNextElapseUSecRealtime=Wed 2026-10-28 18:50:00 CST\nId=imap-r030-full-20261028.timer\nActiveState=active\n",
+    "briefSha256": {
+      "early": "8cb8e5732d5a476b53cbf50ecb8f4a39af9a67b98f9531dcd74be961fa2c1aad",
+      "full": "f6ee700acefaed36e8ca2003909bd6b234770a14bd159d8aa98d572351171568"
+    },
+    "scope": "readonly; no rebuild, rollback, Telegram or staging"
+  },
+  "stagingTouched": false,
+  "developmentBrowser": false,
+  "merged": false,
+  "watchdog": {
+    "result": "success",
+    "exitCode": 0,
+    "noBusy": true,
+    "invocationId": "2841905e38064ff5918b0c39d0e0678d",
+    "journal": [
+      {
+        "at": "2026-10-28(Wed) 13:05:00.502428 +0800",
+        "invocationId": null,
+        "message": "Starting JCV IMAP production watchdog..."
+      },
+      {
+        "at": "2026-10-28(Wed) 13:05:01.752072 +0800",
+        "invocationId": "2841905e38064ff5918b0c39d0e0678d",
+        "message": "{\"activeReleaseId\":\"20261028-1237-a7d126c3\",\"consecutiveFailures\":0,\"earlyComparison\":{\"closes\":[{\"code\":\"1303\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"297.5\",\"full\":\"297.5\",\"match\":true},{\"code\":\"1519\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"585\",\"full\":\"585\",\"match\":true},{\"code\":\"1560\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"832\",\"full\":\"832\",\"match\":true},{\"code\":\"2327\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"521\",\"full\":\"521\",\"match\":true},{\"code\":\"2330\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"2400\",\"full\":\"2400\",\"match\":true},{\"code\":\"2344\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"163\",\"full\":\"163\",\"match\":true},{\"code\":\"2345\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"1760\",\"full\":\"1760\",\"match\":true},{\"code\":\"2404\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"1085\",\"full\":\"1085\",\"match\":true},{\"code\":\"2882\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"114\",\"full\":\"114\",\"match\":true},{\"code\":\"2883\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"38.45\",\"full\":\"38.45\",\"match\":true},{\"code\":\"3017\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"3130\",\"full\":\"3130\",\"match\":true},{\"code\":\"3029\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"129\",\"full\":\"129\",\"match\":true},{\"code\":\"3037\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"1060\",\"full\":\"1060\",\"match\":true},{\"code\":\"3231\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"190.5\",\"full\":\"190.5\",\"match\":true},{\"code\":\"3491\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"1275\",\"full\":\"1275\",\"match\":true},{\"code\":\"3661\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"3495\",\"full\":\"3495\",\"match\":true},{\"code\":\"6213\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"746\",\"full\":\"746\",\"match\":true},{\"code\":\"6442\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"1380\",\"full\":\"1380\",\"match\":true},{\"code\":\"6446\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"1190\",\"full\":\"1190\",\"match\":true},{\"code\":\"6781\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"918\",\"full\":\"918\",\"match\":true},{\"code\":\"6782\",\"dateLabel\":\"2026-10-27(Tue)\",\"early\":\"265.5\",\"full\":\"265.5\",\"match\":true}],\"earlyReleaseId\":\"20261027-1510-6ca1bf81\",\"fullReleaseId\":\"20261028-1237-a7d126c3\",\"scores\":[{\"code\":\"3231\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":1,\"early\":{\"breakdown\":{\"catalyst\":14,\"valuation\":20,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":1,\"total\":54},\"full\":{\"breakdown\":{\"catalyst\":14,\"valuation\":20,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":1,\"total\":54},\"match\":true},{\"code\":\"2345\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":2,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":16,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":7,\"total\":36},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":16,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":7,\"total\":36},\"match\":true},{\"code\":\"3017\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":3,\"early\":{\"breakdown\":{\"catalyst\":20,\"valuation\":12,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":2,\"total\":52},\"full\":{\"breakdown\":{\"catalyst\":20,\"valuation\":12,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":2,\"total\":52},\"match\":true},{\"code\":\"2344\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":4,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":16,\"漲\":7,\"缺\":8,\"財\":10,\"轉\":0},\"rank\":6,\"total\":41},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":16,\"漲\":7,\"缺\":8,\"財\":10,\"轉\":0},\"rank\":6,\"total\":41},\"match\":true},{\"code\":\"6213\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":5,\"early\":{\"breakdown\":{\"catalyst\":20,\"valuation\":0,\"漲\":7,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":4,\"total\":47},\"full\":{\"breakdown\":{\"catalyst\":20,\"valuation\":0,\"漲\":7,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":4,\"total\":47},\"match\":true},{\"code\":\"6442\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":6,\"early\":{\"breakdown\":{\"catalyst\":20,\"valuation\":12,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":5,\"total\":42},\"full\":{\"breakdown\":{\"catalyst\":20,\"valuation\":12,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":5,\"total\":42},\"match\":true},{\"code\":\"3661\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":7,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":13,\"total\":20},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":13,\"total\":20},\"match\":true},{\"code\":\"6781\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":8,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":16,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":7,\"total\":36},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":16,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":7,\"total\":36},\"match\":true},{\"code\":\"1560\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":9,\"early\":{\"breakdown\":{\"catalyst\":20,\"valuation\":-16,\"漲\":7,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":10,\"total\":31},\"full\":{\"breakdown\":{\"catalyst\":20,\"valuation\":-16,\"漲\":7,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":10,\"total\":31},\"match\":true},{\"code\":\"2330\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":10,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":4,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":15,\"total\":14},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":4,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":15,\"total\":14},\"match\":true},{\"code\":\"3037\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":11,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":-20,\"漲\":7,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":19,\"total\":7},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":-20,\"漲\":7,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":19,\"total\":7},\"match\":true},{\"code\":\"1519\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":12,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":-12,\"漲\":0,\"缺\":8,\"財\":10,\"轉\":0},\"rank\":20,\"total\":6},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":-12,\"漲\":0,\"缺\":8,\"財\":10,\"轉\":0},\"rank\":20,\"total\":6},\"match\":true},{\"code\":\"2404\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":13,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":16,\"total\":10},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":16,\"total\":10},\"match\":true},{\"code\":\"2327\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":14,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":7,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":14,\"total\":17},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":7,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":14,\"total\":17},\"match\":true},{\"code\":\"6446\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":15,\"early\":{\"breakdown\":{\"catalyst\":14,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":9,\"total\":34},\"full\":{\"breakdown\":{\"catalyst\":14,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":10},\"rank\":9,\"total\":34},\"match\":true},{\"code\":\"2883\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":16,\"early\":{\"breakdown\":{\"catalyst\":14,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":11,\"total\":24},\"full\":{\"breakdown\":{\"catalyst\":14,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":11,\"total\":24},\"match\":true},{\"code\":\"3029\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":17,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":16,\"total\":10},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":16,\"total\":10},\"match\":true},{\"code\":\"6782\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":18,\"early\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":16,\"total\":10},\"full\":{\"breakdown\":{\"catalyst\":0,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":10,\"轉\":0},\"rank\":16,\"total\":10},\"match\":true},{\"code\":\"1303\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":19,\"early\":{\"breakdown\":{\"catalyst\":14,\"valuation\":-8,\"漲\":7,\"缺\":8,\"財\":10,\"轉\":20},\"rank\":3,\"total\":51},\"full\":{\"breakdown\":{\"catalyst\":14,\"valuation\":-8,\"漲\":7,\"缺\":8,\"財\":10,\"轉\":20},\"rank\":3,\"total\":51},\"match\":true},{\"code\":\"3491\",\"dateLabel\":\"2026-10-27(Tue)\",\"directionId\":20,\"early\":{\"breakdown\":{\"catalyst\":14,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":0,\"轉\":10},\"rank\":11,\"total\":24},\"full\":{\"breakdown\":{\"catalyst\":14,\"valuation\":0,\"漲\":0,\"缺\":0,\"財\":0,\"轉\":10},\"rank\":11,\"total\":24},\"match\":true}],\"state\":\"earlyConfirmed\"},\"earlyConfirmed\":true,\"earlyMismatch\":false,\"lastAttemptAt\":\"2026-10-28T04:38:03.223Z\",\"lastFailure\":{\"attemptedAt\":\"2026-10-27T12:00:14.134Z\",\"reasonCode\":\"G-CAL-01\"},\"lastSuccessAt\":\"2026-10-28T04:38:03.223Z\",\"nextExpectedAt\":\"2026-10-28T19:30:00+08:00\",\"notificationPending\":false,\"previousReleaseId\":\"20261027-2240-d5a9638f\",\"reasonCode\":\"OK\",\"schema\":\"imap.status/v1\",\"scope\":\"full\",\"status\":\"normal\",\"waitingReason\":null}"
+      },
+      {
+        "at": "2026-10-28(Wed) 13:05:01.822162 +0800",
+        "invocationId": null,
+        "message": "jcv-imap-watchdog.service: Deactivated successfully."
+      },
+      {
+        "at": "2026-10-28(Wed) 13:05:01.822863 +0800",
+        "invocationId": null,
+        "message": "Finished JCV IMAP production watchdog."
+      },
+      {
+        "at": "2026-10-28(Wed) 13:05:01.825122 +0800",
+        "invocationId": null,
+        "message": "jcv-imap-watchdog.service: Consumed 1.348s CPU time."
+      }
+    ]
+  },
+  "accessClosed": {
+    "at": "2026-10-28(Wed) 13:05:38 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "metadataOriginalExactRestored": true,
+    "beforeSha256": {},
+    "afterSha256": {},
+    "beforeFingerprint": "GuP6b2Bon9U=",
+    "afterFingerprint": "GuP6b2Bon9U=",
+    "newSshRejected": true,
+    "probeExit": 255,
+    "probeError": "chenkuichen@34.80.207.76: Permission denied (publickey).\r\n",
+    "localKeyPairDeleted": true
+  },
+  "sharedContextRefresh": {
+    "status": "PASS",
+    "revision": 107,
+    "stateSha256": "3f6e7579e472592fb326880bca5e1d0f81016cf24097a2fd27c36bdaef520224",
+    "productionCliAutosync": "PASS"
+  },
+  "observation": "Ten actual trading-day natural observation not accepted by one manual full.",
+  "httpBoundaryAfter": {
+    "at": "2026-10-28(Wed) 12:47:59 +0800",
+    "http": {
+      "imap": {
+        "exitCode": 0,
+        "httpStatus": "401"
+      },
+      "imapCurrent": {
+        "exitCode": 0,
+        "httpStatus": "401"
+      },
+      "packet": {
+        "exitCode": 0,
+        "httpStatus": "401"
+      },
+      "course": {
+        "exitCode": 0,
+        "httpStatus": "200"
+      },
+      "p2": {
+        "exitCode": 0,
+        "httpStatus": "200"
+      },
+      "p1": {
+        "exitCode": 0,
+        "httpStatus": "200"
+      },
+      "root": {
+        "exitCode": 0,
+        "httpStatus": "401"
+      }
+    }
+  },
+  "selectorReadback": {
+    "at": "2026-10-28(Wed) 12:42:42 +0800",
+    "selector": "2026-10-09-c",
+    "inputManifestSelector": "2026-10-09-c",
+    "publishedPacketSelector": "2026-10-09-c",
+    "inputTradeDateLabel": "2026-10-27(Tue)",
+    "nativeFull": "bound"
+  },
+  "safeClosedAt": "2026-10-28(Wed) 13:07:08 +0800"
+}

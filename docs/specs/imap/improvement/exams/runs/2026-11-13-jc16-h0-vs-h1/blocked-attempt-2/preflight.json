@@ -1,0 +1,68 @@
+{
+  "schema": "jc34-preflight/v1",
+  "commands": [
+    {
+      "name": "disk-before",
+      "argv": [
+        "df",
+        "-h",
+        "/"
+      ],
+      "startedAt": "2026-11-13T09:09:23.271464+00:00",
+      "elapsedSeconds": 0.002161509000870865,
+      "exitCode": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  193G   49G  80% /\n",
+      "stderr": ""
+    },
+    {
+      "name": "codex-version",
+      "argv": [
+        "codex",
+        "--version"
+      ],
+      "startedAt": "2026-11-13T09:09:23.274160+00:00",
+      "elapsedSeconds": 0.04699803800031077,
+      "exitCode": 0,
+      "stdout": "codex-cli 0.167.2\n",
+      "stderr": ""
+    },
+    {
+      "name": "check-runner",
+      "argv": [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/check-runner.py"
+      ],
+      "startedAt": "2026-11-13T09:09:23.321554+00:00",
+      "elapsedSeconds": 19.19016939800349,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "test_brief_git_commands_rejected_before_prepare (__main__.RunnerChecks.test_brief_git_commands_rejected_before_prepare) ... ok\ntest_environment_file_is_rejected_without_reading (__main__.RunnerChecks.test_environment_file_is_rejected_without_reading) ... ok\ntest_exited_parent_orphan_pipe_is_bounded_and_cannot_pass (__main__.RunnerChecks.test_exited_parent_orphan_pipe_is_bounded_and_cannot_pass) ... ok\ntest_external_symlink_is_rejected (__main__.RunnerChecks.test_external_symlink_is_rejected) ... ok\ntest_mixed_reports_rejected_before_writing (__main__.RunnerChecks.test_mixed_reports_rejected_before_writing) ... ok\ntest_model_gate_never_starts_a_process (__main__.RunnerChecks.test_model_gate_never_starts_a_process) ... ok\ntest_nested_git_and_author_section_are_rejected (__main__.RunnerChecks.test_nested_git_and_author_section_are_rejected) ... ok\ntest_noop_reference_uses_complete_start_baseline (__main__.RunnerChecks.test_noop_reference_uses_complete_start_baseline) ... ok\ntest_normal_exit_cleans_orphan_without_inherited_pipe (__main__.RunnerChecks.test_normal_exit_cleans_orphan_without_inherited_pipe) ... ok\ntest_only_new_empty_root_git_can_be_cleared (__main__.RunnerChecks.test_only_new_empty_root_git_can_be_cleared) ... ok\ntest_path_and_example_arm_rejected_before_prepare (__main__.RunnerChecks.test_path_and_example_arm_rejected_before_prepare) ... ok\ntest_rebuilt_start_tree_is_verified_and_conflicts_rejected (__main__.RunnerChecks.test_rebuilt_start_tree_is_verified_and_conflicts_rejected) ... HEAD is now at d4424a4 base\nWarning: you are leaving 2 commits behind, not connected to\nany of your branches:\n\n  abe10f3 right conflict\n  6669386 right\n\nIf you want to keep them by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> abe10f3\n\nHEAD is now at 76dbf53 left\nok\ntest_start_snapshot_has_fingerprint_and_reuse (__main__.RunnerChecks.test_start_snapshot_has_fingerprint_and_reuse) ... ok\ntest_timeout_stops_child_in_another_session (__main__.RunnerChecks.test_timeout_stops_child_in_another_session) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 19.045s\n\nOK\n"
+    },
+    {
+      "name": "check-exec-acceptance",
+      "argv": [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/check-exec-acceptance.py"
+      ],
+      "startedAt": "2026-11-13T09:09:42.512583+00:00",
+      "elapsedSeconds": 3.119504914000572,
+      "exitCode": 0,
+      "stdout": "{\n  \"schema\": \"p4-exec-binding-checks/v1\",\n  \"modelSessionsStarted\": 0,\n  \"receiptUnchanged\": true,\n  \"acceptanceSha256\": \"52353145ea9b906caa9fd3f85e99ba8e5aa4d63ce578472de11919a8b2085a73\",\n  \"cases\": [\n    {\n      \"case\": \"unaltered bindings\",\n      \"result\": \"PASS\"\n    },\n    {\n      \"case\": \"codexVersion changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: codexVersion\"\n    },\n    {\n      \"case\": \"configSha256 changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: configSha256\"\n    },\n    {\n      \"case\": \"route changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: route/scope/conditions\"\n    },\n    {\n      \"case\": \"binarySha256 changed in temporary copy\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: binarySha256\"\n    },\n    {\n      \"case\": \"actual catalog hash mismatch\",\n      \"result\": \"REFUSED\",\n      \"error\": \"ACCEPTANCE_MISMATCH: actual toolNamesSha256\"\n    },\n    {\n      \"case\": \"reused home with sqlite\",\n      \"result\": \"REFUSED\",\n      \"error\": \"HOME_NOT_EMPTY: thread/rollout/sqlite must all be zero\"\n    },\n    {\n      \"case\": \"candidate project .codex\",\n      \"result\": \"REFUSED\",\n      \"error\": \"PREFLIGHT_REJECTED_PROJECT_CONFIG: .codex\"\n    },\n    {\n      \"case\": \"ancestor project .codex\",\n      \"result\": \"REFUSED\",\n      \"error\": \"PROJECT_CONFIG_REJECTED: <TEMP>/ancestor/.codex\"\n    },\n    {\n      \"case\": \"child stdin explicitly closed\",\n      \"result\": \"PASS\",\n      \"command\": {\n        \"command\": [\n          \"/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin/node\",\n          \"-e\",\n          \"process.stdin.resume();let s=\\\"\\\";process.stdin.on(\\\"data\\\",d=>s+=d);process.stdin.on(\\\"end\\\",()=>console.log(s.length));\"\n        ],\n        \"startedAt\": \"2026-11-13T09:09:45.413015+00:00\",\n        \"finishedAt\": \"2026-11-13T09:09:45.607112+00:00\",\n        \"exitCode\": 0,\n        \"stdout\": \"0\\n\",\n        \"stderr\": \"\",\n        \"timedOut\": false,\n        \"cleanupIncomplete\": false\n      }\n    }\n  ],\n  \"timeoutSeconds\": 2400\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "check-arm-leak",
+      "argv": [
+        "python3",
+        "docs/specs/imap/improvement/exams/runner/arms/check-arm-leak.py",
+        "--output",
+        "docs/specs/imap/improvement/exams/runs/2026-11-13-jc16-h0-vs-h1/arm-leak-check.json"
+      ],
+      "startedAt": "2026-11-13T09:09:45.633073+00:00",
+      "elapsedSeconds": 1.306048224992992,
+      "exitCode": 0,
+      "stdout": "{\"status\": \"PASS\", \"hitCount\": 0, \"hits\": []}\n",
+      "stderr": ""
+    }
+  ]
+}

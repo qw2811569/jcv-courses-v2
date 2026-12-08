@@ -1,0 +1,14 @@
+{
+  "schema": "imap.monitor-deployment/v1",
+  "baseCommit": "6d09874ca91a5fb326236d14dd1997f5e2ae9dfe",
+  "baseTarSha256": "f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+  "programRoot": "/opt/jcv-imap-monitor",
+  "monitor": {"user": "jcv-imap-monitor", "group": "jcv-imap-monitor", "supplementaryGroups": ["jcv-imap-readers", "imap-alert-callers"], "numericIdPolicy": "allocate unused system UID/GIDs at approved install; record and reject reuse by foreign accounts", "state": "/var/lib/jcv-imap-monitor", "stateMode": "0700", "fileMode": "0600"},
+  "reader": {"user": "root", "group": "jcv-imap-readers", "socket": "/run/jcv-imap-reader/reader.sock", "directoryMode": "0750", "socketMode": "0660", "producerRoot": "/var/lib/jcv-imap", "physicalSiteRoot": "/srv/jcv-imap/site", "receiptLogicalSiteRoot": "/var/lib/jcv-imap/site", "producerAclChanges": [], "producerWrites": false},
+  "sender": {"owner": "P3 existing credential-holding broker; never monitor UID", "group": "imap-alert-callers", "socket": "/run/jcv-imap-alert/sender.sock", "directoryMode": "0750", "socketMode": "0660", "requiredActions": ["check", "send"], "secretsReadableByMonitor": false, "installOrModifyP3": false},
+  "systemDependencies": ["/usr/bin/node >=22", "/usr/bin/flock", "/bin/sh", "/usr/bin/cat", "systemd", "POSIX ACL getfacl for before/after readback"],
+  "units": ["jcv-imap-reader.service", "jcv-imap-monitor.service", "jcv-imap-monitor.timer", "jcv-imap-monitor-heartbeat.service", "jcv-imap-monitor-heartbeat.timer"],
+  "health": {"stopThreshold": 3, "releaseLagTradingDaysExclusive": 2, "heartbeatMaxSeconds": 1800, "heartbeatState": "/var/lib/jcv-imap-monitor-heartbeat", "heartbeatInput": "/var/lib/jcv-imap-monitor/heartbeat.json", "independentTimer": true, "heartbeatWritesProducerOrMainMonitor": false},
+  "defaults": {"sender": "disabled", "timerEnabled": false},
+  "rollback": ["stop new monitor timer future triggers", "wait for current monitor/reader requests to finish; no forced retry", "stop only the newly installed monitor/reader services", "restore only this task unit bytes and monitor current pointer from receipt", "retain outbox namespace event IDs delivery evidence and monitor.flock inode", "remove only new empty runtime socket directory after broker exits; never unlink foreign socket", "retain new UID/GIDs and private state for custody; no recursive delete", "verify original producer ACL bytes, release, timers and P3 sender unchanged"]
+}

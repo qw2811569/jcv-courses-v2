@@ -1,0 +1,156 @@
+{
+  "status": "HOLD_UNDEPLOYED_PENDING_SUNDAY_ACCEPTANCE_AND_QUOTA",
+  "at": "2026-10-18(Sun) 01:30:03 +0800",
+  "authorization": "IMAP-R025",
+  "candidate": {
+    "candidate": "/home/chenkuichen/.local/share/jcv-imap-v34-candidate-r6-20261017/code.tar",
+    "candidateSha256": "0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+    "manifestSha256": "70536ed9e04d4747b80e8dbd8f4a60be13970924766f53d6d40eeae58ad6cec6",
+    "sourceCommit": "ee324d1aaf4924fc80aa0f3bb03f3a38c4f25e83",
+    "rollback": "/home/chenkuichen/.local/share/jcv-imap-v33-candidate-r2-20261013/code.tar",
+    "rollbackSha256": "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59"
+  },
+  "baseline": {
+    "at": "2026-10-18(Sun) 01:22:56 +0800",
+    "backupRoot": "/opt/jcv-imap/backups/v34-r025-20261018T012256",
+    "pointers": {
+      "/opt/jcv-imap/current": "/opt/jcv-imap/releases/b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+      "/opt/jcv-imap/previous": null,
+      "/srv/jcv-imap/site/current": "releases/20261015-2240-c5b4ab6d",
+      "/srv/jcv-imap/site/previous": null
+    },
+    "metadata": {
+      "project/project-id": "jcv-dev-joyce-20260605",
+      "instance/name": "jcv-dev",
+      "instance/id": "6713727124463636319"
+    },
+    "serviceShow": {
+      "rc": 0,
+      "stdout": "TimeoutStartUSec=20min\nMainPID=0\nResult=exit-code\nControlGroup=\nActiveState=failed\nFragmentPath=/etc/systemd/system/jcv-imap.service\nDropInPaths=\n",
+      "stderr": ""
+    },
+    "stateLockNamesTypes": [
+      {
+        "name": "run.lock",
+        "type": "file"
+      }
+    ],
+    "p2": {
+      "rc": 0,
+      "stdout": "MainPID=683\nNRestarts=0\nActiveState=active\nFragmentPath=/etc/systemd/system/pm2-chenkuichen.service\n",
+      "stderr": ""
+    },
+    "http": {
+      "imap": {
+        "rc": 0,
+        "httpStatus": "401",
+        "bytes": 188,
+        "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+      },
+      "imapCurrent": {
+        "rc": 0,
+        "httpStatus": "401",
+        "bytes": 188,
+        "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+      },
+      "packet": {
+        "rc": 0,
+        "httpStatus": "401",
+        "bytes": 188,
+        "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+      },
+      "font": {
+        "rc": 0,
+        "httpStatus": "401",
+        "bytes": 188,
+        "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+      },
+      "course": {
+        "rc": 0,
+        "httpStatus": "200",
+        "bytes": 45046,
+        "sha256": "99208bcb25d94bff6b785869d0a62c5940432927fe287e11a20ad521090c04f9"
+      },
+      "p2": {
+        "rc": 0,
+        "httpStatus": "200",
+        "bytes": 34,
+        "sha256": "cae6cd7dc100fad14c511f33f901371407f575a18580be3a1f657a792d96f40d"
+      },
+      "p1": {
+        "rc": 0,
+        "httpStatus": "200",
+        "bytes": 544,
+        "sha256": "9bbeb29cd666e7f77a3644859a92c2ff1a57201bc015d72b226effd03ad629e1"
+      },
+      "podcast": {
+        "rc": 0,
+        "httpStatus": "401",
+        "bytes": 188,
+        "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+      }
+    },
+    "programManifestSha256": "868980be590c7970e80674579dfa1515fc09b7c58bdc38c1c69b81144f47cf85"
+  },
+  "quota": {
+    "quotaExit": 0,
+    "quota": {
+      "used": 5896,
+      "limit": 6000,
+      "remaining": 104,
+      "checkedAt": "2026-10-17T17:23:21.078Z"
+    }
+  },
+  "accessClosed": {
+    "at": "2026-10-18(Sun) 01:27:29 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "newSshRejected": true,
+    "probeExit": 255,
+    "dedicatedDeployReaderKeysPreserved": true,
+    "localTemporaryKeyPairDeleted": true
+  },
+  "release": {
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/qw2811569/jcv-courses/releases/assets/651096392",
+        "contentType": "application/x-tar",
+        "createdAt": "2026-10-17T17:25:20Z",
+        "digest": "sha256:0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+        "downloadCount": 0,
+        "id": "RA_kwDOU_kRA84mzvFI",
+        "label": "",
+        "name": "imap-v3.4-r6-03185295-code.tar",
+        "size": 19793920,
+        "state": "uploaded",
+        "updatedAt": "2026-10-17T17:25:21Z",
+        "url": "https://github.com/qw2811569/jcv-courses/releases/download/imap-artifacts-20261018/imap-v3.4-r6-03185295-code.tar"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/qw2811569/jcv-courses/releases/assets/651096391",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-10-17T17:25:20Z",
+        "digest": "sha256:b82923a5f5184992044dfe7a0eaf86d041232ca39d9c61ccb501358453a5fe2a",
+        "downloadCount": 0,
+        "id": "RA_kwDOU_kRA84mzvFH",
+        "label": "",
+        "name": "SHA256SUMS",
+        "size": 97,
+        "state": "uploaded",
+        "updatedAt": "2026-10-17T17:25:20Z",
+        "url": "https://github.com/qw2811569/jcv-courses/releases/download/imap-artifacts-20261018/SHA256SUMS"
+      }
+    ],
+    "url": "https://github.com/qw2811569/jcv-courses/releases/tag/imap-artifacts-20261018"
+  },
+  "formalMutations": {
+    "program": false,
+    "approvedBundles": false,
+    "serviceTimeout": false,
+    "timers": false
+  },
+  "pending": "Owner ruling on NO_EARLY_SESSION acceptance; recheck quota after 2026-10-18(Sun)02:00 only if continuing deployment",
+  "nextPlannedPublication": "2026-10-19(Mon)15:10 Asia/Taipei",
+  "noFinmindDataEndpointCalls": true,
+  "noTelegram": true
+}

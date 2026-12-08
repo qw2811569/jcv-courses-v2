@@ -1,0 +1,25 @@
+[Unit]
+Description=Taipei classroom stock game (29 September)
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/stock-game-929/current
+EnvironmentFile=/etc/stock-game-929.env
+ExecStartPre=/usr/bin/test -f /opt/stock-game-929/current/server.mjs
+ExecStart=/usr/bin/node /opt/stock-game-929/current/server.mjs
+Restart=on-failure
+RestartSec=2
+StateDirectory=stock-game-929
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/stock-game-929
+
+[Install]
+WantedBy=multi-user.target

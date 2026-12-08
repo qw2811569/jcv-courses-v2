@@ -1,0 +1,84 @@
+{
+  "sources": {
+    "publish.mjs": {
+      "sha256": "bb31961e87d9e3d115a701633e20657ed9971b1f1c3f875ff66b55477365dc71",
+      "relevantLines": [
+        {
+          "line": 110,
+          "text": "export async function writeRunStatus(root, { status, reasonCode, nextExpectedAt, attemptedAt = new Date().toISOString(), success = false, previousReleaseId, scope, earlyComparison } = {}) {"
+        },
+        {
+          "line": 113,
+          "text": "  const comparison = earlyComparison === undefined ? previous?.earlyComparison ?? null : earlyComparison;"
+        },
+        {
+          "line": 115,
+          "text": "  const state = { schema: 'imap.status/v1', scope: scope ?? previous?.scope ?? 'full', earlyComparison: comparison, earlyConfirmed: comparison?.state === 'earlyConfirmed', earlyMismatch: comparison?.state === 'earlyMismatch', status, reasonCode, waitingReason: reasonCode?.startsWith('IMAP_EARLY_NOT_AVAILABLE') ? reasonCode : null, activeReleaseId, previousReleaseId: previousReleaseId ?? previous?.previousReleaseId ?? null, lastFailure: success ? previous?.lastFailure ?? null : { reasonCode, attemptedAt }, lastAttemptAt: attemptedAt, lastSuccessAt: success ? attemptedAt : previous?.lastSuccessAt ?? null, nextExpectedAt, consecutiveFailures: failures, notificationPending: failures >= 2 || comparison?.state === 'earlyMismatch' };"
+        },
+        {
+          "line": 116,
+          "text": "  requireGate(Number.isFinite(Date.parse(nextExpectedAt)), 'IMAP_STATUS_INVALID', 'expected deadline unavailable');"
+        },
+        {
+          "line": 137,
+          "text": "export async function publish({ input, root, nextExpectedAt, failedNextExpectedAt = nextExpectedAt, preview = false, canaries = [] }) {"
+        },
+        {
+          "line": 181,
+          "text": "    finally { if (!preview) await writeRunStatus(root, { status: success ? 'normal' : 'stopped', reasonCode, nextExpectedAt: success ? nextExpectedAt : failedNextExpectedAt, success, previousReleaseId: success ? previousReleaseId : undefined, scope: input.scope, earlyComparison: success ? input.earlyComparison : undefined }); }"
+        }
+      ]
+    },
+    "watchdog.mjs": {
+      "sha256": "6aebe448efc92da4ea84004c2afb75facc34b4fe00f06fd6d18bcc0f6b25c0c2",
+      "relevantLines": [
+        {
+          "line": 12,
+          "text": "    const state = await readStatus(root); const deadline = Date.parse(state?.nextExpectedAt);"
+        },
+        {
+          "line": 14,
+          "text": "    if (!state || !Number.isFinite(deadline) || active !== state.activeReleaseId || now.getTime() > deadline) {"
+        }
+      ]
+    },
+    "run-live.mjs": {
+      "sha256": "4ca77351257b042175066cdafd5d7defb8737652434fb1ae97e3f2833220f105",
+      "relevantLines": [
+        {
+          "line": 63,
+          "text": "    const deadline = date + 'T19:30:00+08:00';"
+        },
+        {
+          "line": 103,
+          "text": "        const nextExpectedAt = Number.isFinite(Date.parse(previous?.nextExpectedAt)) ? previous.nextExpectedAt : new Date().toISOString();"
+        },
+        {
+          "line": 104,
+          "text": "        await siteLock(root, () => writeRunStatus(root, { status: 'stopped', reasonCode: report.reasonCode, nextExpectedAt }));"
+        },
+        {
+          "line": 132,
+          "text": "  const pendingDeadline = validDeadline((await readStatus(root).catch(() => null))?.nextExpectedAt) ?? nextDeadline(now, calendar);"
+        },
+        {
+          "line": 133,
+          "text": "  let nextExpectedAt = pendingDeadline; let budget; let cacheComplete = false; let metrics; let publishAttempted = false; let report; let scope = 'full'; let endpoints = null;"
+        },
+        {
+          "line": 209,
+          "text": "    if (scope === 'full') nextExpectedAt = deadlineAfterTradeDate(assembled.assembled.marketTradeDate, calendar);"
+        },
+        {
+          "line": 211,
+          "text": "    const result = await publish({ input, root, nextExpectedAt, failedNextExpectedAt: pendingDeadline, preview, canaries: [token] });"
+        },
+        {
+          "line": 216,
+          "text": "    if (!preview && !publishAttempted) await siteLock(root, () => writeRunStatus(root, { status: 'stopped', reasonCode: report.reasonCode, nextExpectedAt: pendingDeadline, scope }));"
+        }
+      ]
+    }
+  },
+  "meaning": "Early preserves pending full deadline; inherited earlyConfirmed compares older releases, not current early. Watchdog compares preserved full deadline. No repair authorized."
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "imap.calendar-proposal-receipt/v1",
+  "id": "JC-54-2027-calendar",
+  "status": "open",
+  "requiredRole": "owner",
+  "source": {
+    "url": "https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json&queryYear=116",
+    "queryParameters": {
+      "response": "json",
+      "queryYear": "116"
+    },
+    "path": "twse-2027.raw.json",
+    "bytes": 3463,
+    "sha256": "5e534be7086049d6cfaa8ea949f32265cc8c58d4745571569d734059c7d038c8",
+    "acquiredAt": "2026-11-16T01:00:36+08:00",
+    "executor": "Assistant 主機代取",
+    "http": {
+      "status": 200,
+      "contentType": "application/json;charset=UTF-8",
+      "date": "Sun, 15 Nov 2026 17:00:36 GMT"
+    }
+  },
+  "proposal": {
+    "path": "2027.json",
+    "bytes": 6990,
+    "sha256": "96e176cbfe07092069095ff845366b6264f9d617ede03733ccc4bc0522228522",
+    "intendedCanonicalPath": "lecture/新手投資講座/industry-map/research/calendar/2027.json"
+  },
+  "response": {
+    "stat": "ok",
+    "queryYear": 2027,
+    "dataRows": 29,
+    "total": 29,
+    "holidayRows": 26,
+    "tradingDayMarkers": [
+      {
+        "date": "2027-01-04",
+        "name": "國曆新年開始交易日"
+      },
+      {
+        "date": "2027-02-01",
+        "name": "農曆春節前最後交易日"
+      },
+      {
+        "date": "2027-02-11",
+        "name": "農曆春節後開始交易日"
+      }
+    ],
+    "firstTradingDay": "2027-01-04"
+  },
+  "approval": {
+    "adopted": false,
+    "requiredBefore": "2027-01-04",
+    "scope": "2027 official holiday calendar only; no rule or judgment approval renewal"
+  },
+  "acquisition": {
+    "moli": "Confirmed published content; serialized DOM was not used as raw bytes",
+    "curl": "One explicitly authorized raw fetch, performed on host by Assistant after worker execution request stalled; do not refetch",
+    "credentials": "none",
+    "headersRetainedLocally": ".tmp/jc54/twse-2027.headers"
+  },
+  "notProven": [
+    "owner approval and research adoption",
+    "2027 rubric/judgment approval renewal",
+    "formal production publishing"
+  ]
+}

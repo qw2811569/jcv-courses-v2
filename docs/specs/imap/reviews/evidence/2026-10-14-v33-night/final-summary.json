@@ -1,0 +1,195 @@
+{
+  "schema": "imap.v33-resumed-validation/v1",
+  "status": "GO",
+  "clock": "2026-10-14(Wed) 01:33:51 +0800",
+  "candidateTarSha256": "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+  "candidateManifestSha256": "868980be590c7970e80674579dfa1515fc09b7c58bdc38c1c69b81144f47cf85",
+  "matrices": {
+    "current-early": {
+      "runs": [
+        {
+          "iteration": 1,
+          "sha256": "aa9dcce28f4924365ccdbd1466311383dea86eebf7c5760591d13beb1aa3b5c0",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        },
+        {
+          "iteration": 2,
+          "sha256": "aa9dcce28f4924365ccdbd1466311383dea86eebf7c5760591d13beb1aa3b5c0",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      ],
+      "completeJsonIdentical": true,
+      "repeatability": "PASS",
+      "allCasesTelemetryValid": true
+    },
+    "current-full": {
+      "runs": [
+        {
+          "iteration": 1,
+          "sha256": "26455ad0a6a3dd0ea2a26d19425978ae37f9440a54a1fbd300099e1b19427156",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        },
+        {
+          "iteration": 2,
+          "sha256": "26455ad0a6a3dd0ea2a26d19425978ae37f9440a54a1fbd300099e1b19427156",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      ],
+      "completeJsonIdentical": true,
+      "repeatability": "PASS",
+      "allCasesTelemetryValid": true
+    },
+    "https-subset": {
+      "runs": [
+        {
+          "iteration": 1,
+          "sha256": "4d7498f83c94bc4b78994eeea105f84897f2ca4487651bf4c73da853f1d955ee",
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0
+        },
+        {
+          "iteration": 2,
+          "sha256": "4d7498f83c94bc4b78994eeea105f84897f2ca4487651bf4c73da853f1d955ee",
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0
+        }
+      ],
+      "completeJsonIdentical": true,
+      "repeatability": "PASS",
+      "allCasesTelemetryValid": true
+    }
+  },
+  "gates": {
+    "current-early": {
+      "admissions": 36,
+      "allAdmissionLoadBelow8": true,
+      "allContinuousLowAtLeast60Seconds": true,
+      "minAdmissionMemoryBytes": 24118915072,
+      "maxAdmissionLoad1": 7.63,
+      "caseLoad1Min": 2,
+      "caseLoad1Max": 14.18,
+      "casesCrossed8": 10,
+      "invalidPsiRatesNull": 0,
+      "samplingErrors": []
+    },
+    "current-full": {
+      "admissions": 36,
+      "allAdmissionLoadBelow8": true,
+      "allContinuousLowAtLeast60Seconds": true,
+      "minAdmissionMemoryBytes": 11571400704,
+      "maxAdmissionLoad1": 7.47,
+      "caseLoad1Min": 3.68,
+      "caseLoad1Max": 9.04,
+      "casesCrossed8": 8,
+      "invalidPsiRatesNull": 0,
+      "samplingErrors": []
+    },
+    "https-subset": {
+      "admissions": 54,
+      "allAdmissionLoadBelow8": true,
+      "allContinuousLowAtLeast60Seconds": true,
+      "minAdmissionMemoryBytes": 24041996288,
+      "maxAdmissionLoad1": 7.58,
+      "caseLoad1Min": 2.94,
+      "caseLoad1Max": 10.78,
+      "casesCrossed8": 4,
+      "invalidPsiRatesNull": 0,
+      "samplingErrors": []
+    }
+  },
+  "runtimeFilesVerified": 78,
+  "rollback": {
+    "status": "PASS_BASELINE_RESTORED",
+    "health": 200,
+    "p2Unchanged": true,
+    "timer": {
+      "is-enabled": "disabled",
+      "is-active": "inactive"
+    },
+    "originalFilesRestored": true,
+    "originalRawCachePreserved": true,
+    "statusBoundary": "payload bytes restored; legitimate switch timestamps and previous pointers change",
+    "rawCasInventoryIdentical": true,
+    "rawCasFiles": 27,
+    "candidateIndicesPreserved": true,
+    "programFilesVerified": 1347,
+    "programManifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+    "beforeProgram": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "afterProgram": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "beforeSiteCurrent": "releases/20261009-1808-68032391",
+    "afterSiteCurrent": "releases/20261009-1808-68032391"
+  },
+  "stagingFinalStatus": "TERMINATED",
+  "sharedCheck": {
+    "status": "PASS",
+    "revision": 25,
+    "stateSha256": "9c5bd57adb0c062adb5aa615a2fa83723577b9b93783ed74d2507cafd18e5b9b",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-13T17:33:36.765398+00:00"
+  },
+  "o1": {
+    "clock": "2026-10-13(Tue) 13:55:36 +0800",
+    "vm": {
+      "name": "jcv-dev",
+      "id": "6713727124463636319",
+      "status": "RUNNING"
+    },
+    "projectSshKeyCount": 0,
+    "instanceSshKeyCount": 1,
+    "localGeneralManagementKeyPresent": false,
+    "dedicatedDeployStatusExit": 0,
+    "dedicatedReaderStatusExit": 0,
+    "rootAdaptersSourceMatches": {
+      "imap-admin": {
+        "localSha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+        "liveSha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+        "matches": true
+      },
+      "imap-deploy-gate": {
+        "localSha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+        "liveSha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+        "matches": true
+      }
+    },
+    "currentProgramTarSha256": "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "currentProgramManifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+    "permissions": {
+      "compute.instances.get": true,
+      "compute.instances.setMetadata": true,
+      "compute.projects.get": true,
+      "compute.projects.setCommonInstanceMetadata": true
+    },
+    "privilegedSessionOpened": false,
+    "productionMutation": false,
+    "loginAssessment": "Joyce current login and metadata-management permissions verified. Dedicated forced-command status works; no existing general root session proven and local general management key absent. O1 must reopen the authorized privileged window. No user login needed now; recheck token at Thursday window and ask login only on reauthentication failure.",
+    "instanceSshKeyMetadata": [
+      {
+        "userAndAlgorithm": "chenkuichen:ssh-rsa",
+        "expireOn": null,
+        "userName": null
+      }
+    ],
+    "evidenceFreshness": "Historical 2026-10-13 readonly receipt; Thursday must refresh. No production access in this night run."
+  },
+  "productionMutation": false,
+  "finmindCalls": 0,
+  "trueTelegramSent": false,
+  "rootCauseBoundary": "Load/stress differential supports harness load sensitivity. Original three first-reveal failures not uniquely reproduced; no claim of unique root cause.",
+  "previousReport": "docs/specs/imap/reviews/2026-10-13-v33-resumed-validation.md"
+}

@@ -1,0 +1,100 @@
+{
+  "round": "course-artifact-sync-20260919-r53",
+  "as_of": "2026-09-19(Sat)",
+  "session_model": "claude-opus-5",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact_both_urls": true,
+    "private": true,
+    "sharing": "unchanged by this round; owner-only private. The publish result restated that sharing can only be changed from the page's Share menu, which was not used.",
+    "new_artifact_created": false,
+    "pre_publish_version": "Version 59",
+    "pre_publish_version_id": "1789814298-18df",
+    "published_version": "Version 60",
+    "published_version_id": "1789818401-a420",
+    "publish_label": null,
+    "icon_or_title_passed": false,
+    "contract_or_capabilities_passed": false,
+    "pre_publish_native_read": "long URL read without path before publishing; tool result said owned by you, private, version 1789814298-18df, 2.1MB, saved 2241665 raw bytes — i.e. Version 59 still held the R51 payload",
+    "publish_tool_output": "Published /Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 60)"
+  },
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2258234,
+    "sha256": "fd062ac5d8f8a88f561e190b6149bdd2d216a48a11689e9583000bceb942d9eb",
+    "bytes_expected_by_brief": 2258234,
+    "sha256_expected_by_brief": "fd062ac5d8f8a88f561e190b6149bdd2d216a48a11689e9583000bceb942d9eb",
+    "matches_brief": true,
+    "changed_during_round": false,
+    "recomputed_immediately_before_publish": true
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "source_bytes_inside_wrapper_unmodified": true,
+    "source_substring_occurs_exactly_once_in_every_lane": true,
+    "identical_to_r51_wrapper": true
+  },
+  "four_lane_readback": {
+    "lanes": [
+      "long+path=index.html",
+      "long+no-path",
+      "short+path=index.html",
+      "short+no-path"
+    ],
+    "order_executed": [
+      "long+path=index.html",
+      "short+path=index.html",
+      "long+no-path",
+      "short+no-path"
+    ],
+    "raw_bytes": 2258604,
+    "all_four_raw_sha_identical": true,
+    "raw_sha256": "0ac663f6f9eeba67ff4355f31fb275053b46cb399b4ef782a4014e7b75ded126",
+    "all_four_unwrapped_sha_identical": true,
+    "unwrapped_sha256": "fd062ac5d8f8a88f561e190b6149bdd2d216a48a11689e9583000bceb942d9eb",
+    "unwrapped_equals_source": true,
+    "raw_minus_source_bytes": 370,
+    "version_reported_by_every_lane": "1789818401-a420",
+    "no_path_cache_reuse_ruled_out": {
+      "method": "the two no-path reads write the SAME local file, because its name is derived from artifact id + version only (artifact-145917dc-1789818401-a420.html). Before the long-lane no-path read that name was asserted ABSENT (PRESENT_BEFORE=no). After the long-lane read the file existed; its bytes were copied to lane-long-nopath/ and the file was then DELETED and its absence asserted (SHARED_DELETED_AND_ABSENT=yes, directory listing showed only the old Version 59 file). The short-lane no-path read was then issued and the file REAPPEARED, so the short-lane bytes were re-fetched and re-written rather than read from a cached copy.",
+      "shared_file_path": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/ea48a325-97b6-455a-9810-f18c62603e77/tool-results/artifact-145917dc-1789818401-a420.html",
+      "absent_before_first_no_path_read": true,
+      "long_lane_file_mtime": 1789818422,
+      "long_lane_file_mtime_human": "2026-09-19T19:47:02+0800",
+      "shared_file_deleted_between_lanes": true,
+      "deleted_absence_asserted": true,
+      "short_lane_file_recreated": true,
+      "short_lane_file_mtime": 1789818433,
+      "short_lane_file_mtime_human": "2026-09-19T19:47:13+0800",
+      "mtime_strictly_increasing": true,
+      "mtime_delta_seconds": 11
+    },
+    "honest_limitation": "the two path reads used separate out_dir and are two independent files on disk. The two no-path bodies are independent FETCHES but were written to the same path one after the other, so they are two independent fetches, not two files coexisting on disk; the delete-and-recreate evidence above is what rules out cache reuse. Nobody has opened Version 60 in a browser this round — cross-account viewer, projector and human eyes remain external verification. The published bytes were verified byte-for-byte; the RENDERED page was not looked at."
+  },
+  "content_scope": {
+    "round": "R53 materials go-live only",
+    "not_reopened": "no new market research; frozen research dates carried over",
+    "blockers_closed_before_publish": [
+      "#24 valuation share-count / two-step retention wording — closed in .tmp/course-content-r53/closure-review.md with the arithmetic recomputed",
+      "#29 bridge sentence for the -3.02% step — closed in the same review",
+      "#6 coverage-rail font floor — Codex fixed deck-selection-layout.mjs to p clamp(20px,1.2vw,24px) / b inherit / span clamp(18px,1vw,20px); .tmp/course-content-r53/visual.json measures a 18px minimum, deck-fits.log PASS over 32 slides x 5 desktop viewports"
+    ],
+    "withdrawn_by_me": "#6 funnel objection — four columns in different units are not a quantified funnel; I withdrew it",
+    "not_claimed": [
+      "not a 10/10 for the whole course",
+      "no live rehearsal with real people and real timing",
+      "no projector, no cross-account viewer"
+    ]
+  },
+  "not_done_in_this_round": [
+    "no commit, no push",
+    "no source file edited (the HTML, the manifest and the entry page are untouched by this lane)",
+    "no subagent dispatched",
+    "no VM write — the VM publish is Codex's to run",
+    "no Podcast or other application touched",
+    "no browser, projector, cross-account viewer or human rehearsal"
+  ]
+}

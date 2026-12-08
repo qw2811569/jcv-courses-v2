@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-10-13(Tue) 05:50:20 +0800",
+  "args": [
+    "gcloud",
+    "compute",
+    "instances",
+    "describe",
+    "jcv-staging",
+    "--zone=asia-east1-b",
+    "--account=joyce.lee@cctech-support.com",
+    "--project=jcv-code-dev-20261005",
+    "--format=json(name,id,status,networkInterfaces,lastStartTimestamp,lastStopTimestamp,machineType)"
+  ],
+  "metadata": {
+    "id": "3948745368206475401",
+    "lastStartTimestamp": "2026-10-12T14:35:06.889-07:00",
+    "lastStopTimestamp": "2026-10-12T14:24:35.065-07:00",
+    "machineType": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/zones/asia-east1-b/machineTypes/e2-standard-4",
+    "name": "jcv-staging",
+    "networkInterfaces": [
+      {
+        "accessConfigs": [
+          {
+            "kind": "compute#accessConfig",
+            "name": "external-nat",
+            "natIP": "35.206.209.228",
+            "networkTier": "STANDARD",
+            "type": "ONE_TO_ONE_NAT"
+          }
+        ],
+        "fingerprint": "5pft2Sq_mEA=",
+        "kind": "compute#networkInterface",
+        "name": "nic0",
+        "network": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/global/networks/jcv-staging-net",
+        "networkIP": "10.43.0.2",
+        "stackType": "IPV4_ONLY",
+        "subnetwork": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/regions/asia-east1/subnetworks/jcv-staging-subnet"
+      }
+    ],
+    "status": "RUNNING"
+  },
+  "authorizationSource": "/home/chenkuichen/app/test/.tmp/codex-handoffs/2026-10-staging-static-ip-on-demand.md",
+  "sharedRevisionAtStart": 16,
+  "startExit": 0
+}

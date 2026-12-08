@@ -1,0 +1,31 @@
+test_admin_hash_rejected_before_exec (__main__.OperatorTests.test_admin_hash_rejected_before_exec) ... ok
+test_admin_owner_rejected_before_read_or_exec (__main__.OperatorTests.test_admin_owner_rejected_before_read_or_exec) ... ok
+test_approval_cas_refuses_foreign_replacement (__main__.OperatorTests.test_approval_cas_refuses_foreign_replacement) ... ok
+test_approval_success (__main__.OperatorTests.test_approval_success) ... ok
+test_approval_temp_foreign_not_deleted (__main__.OperatorTests.test_approval_temp_foreign_not_deleted) ... ok
+test_bounded_subprocess_timeout (__main__.OperatorTests.test_bounded_subprocess_timeout) ... ok
+test_busy_lock_no_mutation (__main__.OperatorTests.test_busy_lock_no_mutation) ... ok
+test_counter_rejects_bool_negative_and_wrong_limit (__main__.OperatorTests.test_counter_rejects_bool_negative_and_wrong_limit) ... ok
+test_counter_valid (__main__.OperatorTests.test_counter_valid) ... ok
+test_counter_wrong_year_weekday (__main__.OperatorTests.test_counter_wrong_year_weekday) ... ok
+test_foreign_task_temp_dangling_symlink_unchanged (__main__.OperatorTests.test_foreign_task_temp_dangling_symlink_unchanged) ... ok
+test_foreign_task_temp_regular_unchanged (__main__.OperatorTests.test_foreign_task_temp_regular_unchanged) ... ok
+test_lock_inode_replacement_detected (__main__.OperatorTests.test_lock_inode_replacement_detected) ... ok
+test_pointer_success_preserves_legacy_foreign_artifact (__main__.OperatorTests.test_pointer_success_preserves_legacy_foreign_artifact) ... ok
+test_read_rejects_symlink (__main__.OperatorTests.test_read_rejects_symlink) ... ok
+test_receipt_strict_flags (__main__.OperatorTests.test_receipt_strict_flags) ... ok
+test_rename_new_rejects_dangling_destination (__main__.OperatorTests.test_rename_new_rejects_dangling_destination) ... ok
+test_same_target_pointer_replacement_is_drift (__main__.OperatorTests.test_same_target_pointer_replacement_is_drift) ... ok
+test_transaction_holds_locks_through_exception_handler (__main__.OperatorTests.test_transaction_holds_locks_through_exception_handler) ... ok
+test_trust_rejects_unsafe_owner_mode_acl_symlink (__main__.OperatorTests.test_trust_rejects_unsafe_owner_mode_acl_symlink) ... ok
+test_window_and_blackout (__main__.OperatorTests.test_window_and_blackout) ... ok
+test_remote_alarm_terminates_child_process_group (__main__.ProcessLifetimeTests.test_remote_alarm_terminates_child_process_group) ... ok
+test_alarm_during_spawn_is_registered_before_delivery (__main__.ResistantProcessTests.test_alarm_during_spawn_is_registered_before_delivery) ... ok
+test_leader_exits_first_grandchild_holds_pipe (__main__.ResistantProcessTests.test_leader_exits_first_grandchild_holds_pipe) ... ok
+test_leader_exits_first_independent_stdio_group_still_cleaned (__main__.ResistantProcessTests.test_leader_exits_first_independent_stdio_group_still_cleaned) ... ok
+test_term_resistant_grandchild_with_independent_stdio (__main__.ResistantProcessTests.test_term_resistant_grandchild_with_independent_stdio) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.627s
+
+OK

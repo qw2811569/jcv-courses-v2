@@ -1,0 +1,24 @@
+{
+  "status": "STOP_RESOURCE_ADMISSION_SECOND_ROUND_INCOMPLETE",
+  "exit": 2,
+  "firstRound": {
+    "cases": 63,
+    "matrixCases": 60,
+    "checks": 6639,
+    "fail": 0
+  },
+  "firstRoundFingerprint": "7e34df6d1f6c20e5c3a063a0ae1461ad2ee7b862f58d1799110ea140768d42d2",
+  "completedMatrixCasesFromLog": 80,
+  "completedByIteration": {
+    "1": 60,
+    "2": 20
+  },
+  "caseFailuresFromCompletedLog": 0,
+  "repeatability": "NOT_CHECKED_SECOND_ROUND_INCOMPLETE",
+  "secondRoundResultExists": false,
+  "error": "TOOL_DEADLINE_EXCEEDED: resource admission",
+  "evidenceKind": "LOCAL_FIXTURE / LOCAL_FAULT_PROBE",
+  "stagingCurrentMatrix": "NOT_EXECUTED",
+  "policy": "single engine, max2 pages with memory/load admission, df>=20GiB; 600s resource wait, no lowering gates",
+  "checkedAt": "2026-10-12T19:04:07.181930+00:00"
+}

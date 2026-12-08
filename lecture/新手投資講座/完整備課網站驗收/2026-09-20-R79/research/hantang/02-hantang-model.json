@@ -1,0 +1,624 @@
+{
+ "model_version": "R79",
+ "as_of": "2026-09-20",
+ "window": "2026H2–2027H1",
+ "supersedes": "R78（保留於 2026-09-20-R78/research/hantang，未覆寫）",
+ "stock": {
+  "code": "2404",
+  "name": "漢唐集成",
+  "market": "TWSE 上市",
+  "framing": "半導體廠務／無塵室系統工程，**半導體資本支出的受惠者**；終端需求與 AI 資本支出同源。"
+ },
+ "ratio_definition": {
+  "name": "**歷史營收 ÷ 期初「已簽約未認列」餘額**",
+  "formerly_called": "R78 稱它「消耗率」，並說「不用猜成長率」「全為實績、不外推」。**本版撤回那個說法。**",
+  "why_retracted": "總營收可能包含**當期新簽約合約的當期認列**。我無法從任何官方揭露把分子追溯到期初那批合約，所以這個比率是「期初合約真實消耗速度」的**上界**，不是它本身。",
+  "observation_consistent_with_the_challenge": {
+   "observation": "比率與當期契約總額淨增加**同向**：淨增加 +870 億的 2025H1 比率最高 29.18%；淨增加 **−145 億**的 2025H2 比率最低 23.62%；淨增加 +690 億的 2026H1 居中 28.32%。",
+   "what_it_can_support": "三個觀測點與「當期新約也貢獻當期營收」**相容**。",
+   "what_it_cannot_support": "R79 最終審 #1 成立，**本版撤回「有資料支持質疑」的講法**，理由有二：(a) n=3，三個點的同向不足以建立相關性，更不足以量化污染程度；(b) 我拿來當相關變數的「契約總額淨增加」，**我自己在 #3 已經承認它不等於新簽約**（它含完工移出、變更、取消、匯率與合併範圍重編）。用一個我已聲明不等於 X 的量去證明「X 造成多少污染」，前後矛盾。",
+   "status": "**降級為觀察，不作為證據。**質疑成立的真正理由是下面那條結構性的：財報沒有把營收分子追溯到期初合約的揭露，所以比率是上界，這**不需要**這三個觀測點就成立。"
+  },
+  "consequence": "**R79 最終審 #2 部分成立，我部分反駁，條件講清楚：**\n(1) **反駁的部分（算術上仍然成立）**：令 R ＝ 當期總營收、O ＝ 期初已簽約未認列、R ＝ R_舊（來自期初那批）＋ R_新（當期簽當期認）。則 R_舊/O ＝ R/O − R_新/O ≤ R/O。所以 **R/O 確實是期初那批合約消耗速度的上界**，這句我維持，它是恆等式不是推測。\n(2) **接受的部分**：「前推必然高估」是**過度宣稱**。前推 r × O₂ 估的是「未來總營收」，而未來總營收同樣含未來新約的認列；歷史 r 也是在有新約的世界量出來的，這是同口徑。未來簽約步調若與歷史相當，方向**不確定**；只有在「未來完全沒有新約」的世界，前推才必然高估。\n(3) **因此 R78「情境 A 是保守的」仍然不成立**，但理由要換成更窄的一句：情境 A 假設未來無新約，卻用一個**內含新約認列**的比率去推，兩個假設不同口徑。在情境 A 自己的世界裡，正確的比率是 R_舊/O，它 ≤ r，所以情境 A 內部確實高估。換句話說：**「高估」這個結論只在情境 A 裡站得住，不能推廣成無條件命題。**",
+  "forward_use_is_extrapolation": true,
+  "observations": [
+   {
+    "period": "2025H1",
+    "opening_date": "2024-12-31",
+    "opening_unrecognised_k": "90133535",
+    "revenue_k": "26302707",
+    "ratio": "0.291819",
+    "contract_total_net_change_k": "86996579"
+   },
+   {
+    "period": "2025H2",
+    "opening_date": "2025-06-30",
+    "opening_unrecognised_k": "168434803",
+    "revenue_k": "39790486",
+    "ratio": "0.236237",
+    "contract_total_net_change_k": "-14497880"
+   },
+   {
+    "period": "2026H1",
+    "opening_date": "2025-12-31",
+    "opening_unrecognised_k": "163717410",
+    "revenue_k": "46368948",
+    "ratio": "0.283226",
+    "contract_total_net_change_k": "68961272"
+   }
+  ],
+  "range": [
+   "0.236237",
+   "0.291819"
+  ]
+ },
+ "contract_note": {
+  "unrecognised_formula": "已簽約未認列 ＝（承包契約總價 − 已收取或計價款）＋ 合約負債-建造工程 − 合約資產-建造工程",
+  "net_change_naming": "#3 已採納：兩期「承包之契約總價」差額改稱 **契約總額淨增加**，**不得稱新簽約**。財報沒有揭露 gross 新增；淨額可能含完工移出、變更設計、取消、匯率與合併範圍重編。**2025H2 該淨額為 −14,497,880 仟元（負值），本身就是「不等於新簽約」的直接證據。**",
+  "observations": {
+   "2024-12-31": {
+    "total_k": "304414702",
+    "billed_k": "229605274",
+    "contract_asset_k": "4885744",
+    "contract_liability_k": "20209851",
+    "unbilled_k": "74809428",
+    "unrecognised_k": "90133535"
+   },
+   "2025-06-30": {
+    "total_k": "391411281",
+    "billed_k": "252761473",
+    "contract_asset_k": "7449759",
+    "contract_liability_k": "37234754",
+    "unbilled_k": "138649808",
+    "unrecognised_k": "168434803"
+   },
+   "2025-12-31": {
+    "total_k": "376913401",
+    "billed_k": "249557558",
+    "contract_asset_k": "9071755",
+    "contract_liability_k": "45433322",
+    "unbilled_k": "127355843",
+    "unrecognised_k": "163717410"
+   },
+   "2026-06-30": {
+    "total_k": "445874673",
+    "billed_k": "301664047",
+    "contract_asset_k": "8582003",
+    "contract_liability_k": "57472753",
+    "unbilled_k": "144210626",
+    "unrecognised_k": "193101376"
+   }
+  },
+  "source": "2026Q2 合併財報 p38（附註九(四)）＋ p27（附註六）；2025 年報 p61 ＋ p48。2025-12-31 的數字在兩份報告一致。"
+ },
+ "presentation_compatibility_check": {
+  "status": "**相容性檢查（compatibility check），不是獨立交叉驗證**",
+  "retracted": "R78 稱它「兩個完全獨立的揭露……真正的交叉驗證」。**撤回。**",
+  "why": "#4 成立：(a) 兩者**同一家公司**編製，不是獨立來源；(b) 截止日不同（5/31 vs 6/30）；(c) 相近只能說「我的推導口徑與公司自述不衝突」，**不能證明推導口徑完全正確**。",
+  "derived_2026_06_30_k": "193101376",
+  "presentation_2026_05_31_k": "193937271",
+  "delta_pct": "-0.43",
+  "presentation_source": "公司法說會簡報 p.19「截至○年○月已簽約未認列之金額」（MOPS 240420260611M001.pdf 等三份）",
+  "presentation_english_label_is_wrong": "同列英文印 \"Accumulated Account Receivable\"（累計應收帳款），與中文不符；同期財報應收帳款僅 20,297,545 仟元。三份簡報同樣錯譯，**以中文為準**。"
+ },
+ "margins": {
+  "2026H1_op_margin": "0.19787689",
+  "sixQ_low_op_margin": "0.13879521",
+  "sixQ_high_op_margin": "0.19957683",
+  "2026H1_parent_over_op": "0.74589113"
+ },
+ "margin_honesty": {
+  "six_quarter_range": "13.880% - 19.958%（低點 2025Q4，高點 2026Q2）",
+  "note": "2026H1 的 19.788% 位於六季區間**上緣**，不是中位——「已實現」不等於「保守」。",
+  "parent_over_op": "六季 51.02%-94.89% 劇烈波動，未拆解原因；模型採 2026H1 的 74.59%（區間偏低）。"
+ },
+ "share_count": {
+  "forward_denominator": "190586698",
+  "source": "TWSE t187ap03_L 出表 1150919：實收資本額 1,905,866,980 ÷ 面額 10；私募 0、特別股 0",
+  "derived_not_read": "**190,586,698 股是我推導的，不是讀到的**：t187ap03_L 這筆沒有「已發行普通股數」欄位，我用 實收資本額 1,905,866,980 ÷ 面額 10 算出來。",
+  "rule": "前推用最新已發行股數，不用加權平均",
+  "validity_at_price_date": {
+   "challenge": "R79 最終審 #5 成立：出表日 **1150919（9/19）**，但計分價格日是 **9/16**，我原本只靠 9/19 快照就用它，等於假設中間沒變。",
+   "what_i_checked_after_the_challenge": [
+    "(a) **前夾點**：2026Q2 合併財報（2026-08-12 出具）資產負債表「普通股股本／股本合計」，2026-06-30 與 2025-12-31 **兩欄都是 1,905,867 仟元**，與 9/19 快照的 1,905,866,980 元（四捨五入至仟元即 1,905,867）**相同**。",
+    "(b) **期間掃描**：MOPS t05st01 重大訊息 115/01–115/09 共 14 筆，逐筆檢查無「增資／減資／註銷／轉換／庫藏／發行新股／變更登記」字樣；**115/09 整月為「資料庫中查無需求資料」（零筆）**，9/16 前後無任何重訊。",
+    "(c) **後夾點**：2026Q2 財報附註「重大之期後事項」載明「無」。"
+   ],
+   "conclusion": "2025-12-31、2026-06-30、2026-09-19 三個時點股本數值相同，且區間內查無資本額變動公告，**9/16 落在這個夾區內**。",
+   "residual_gap_i_am_not_hiding": "這是**夾擠 + negative evidence**，不是 9/16 當日的直接快照。我沒有取得 9/16 當日的 t187ap03_L；而且並非所有股數變動都必然走重訊（例如可轉債轉換、限制員工權利新股既得／註銷，可能只反映在月報或變更登記）。若要把這條升級成直接證據，需要 9/16 或更早的 t187ap03_L 歷史快照，或 115 年 9 月的「股權分散表／庫藏股月報」。**目前狀態：高度可信但未直證。**",
+   "sensitivity": "即使股數有 ±1% 誤差，EPS 與目標價同比例反向變動 ∓1%，base 上檔 11.31% 會落在約 10.2%–12.4%，**不跨越 10% 的估值級距邊界**；但若股數被低估超過 **1.2%**，上檔會掉到 10% 以下，估值分由 4 掉到 0，並觸發重大缺口「估值空間不足10%」。**所以這條不是無關緊要的細節。**"
+  }
+ },
+ "scenarios": [
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "低 23.62%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_rev_k": "80458793",
+   "eps_full": "43.70497397901813495187477658",
+   "eps": "43.70",
+   "implied_pe_0916": "23.68"
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "低 23.62%",
+   "margin_basis": "2026H1_op_margin",
+   "window_rev_k": "80458793",
+   "eps_full": "62.30909451474612358826921809",
+   "eps": "62.31",
+   "implied_pe_0916": "16.61"
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "低 23.62%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_rev_k": "80458793",
+   "eps_full": "62.84438804769429802659044374",
+   "eps": "62.84",
+   "implied_pe_0916": "16.47"
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "中 27.04%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_rev_k": "90318095",
+   "eps_full": "49.06051675094885282431403501",
+   "eps": "49.06",
+   "implied_pe_0916": "21.10"
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "中 27.04%",
+   "margin_basis": "2026H1_op_margin",
+   "window_rev_k": "90318095",
+   "eps_full": "69.94435865914759662995161278",
+   "eps": "69.94",
+   "implied_pe_0916": "14.80"
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "中 27.04%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_rev_k": "90318095",
+   "eps_full": "70.54524626870174592258157676",
+   "eps": "70.55",
+   "implied_pe_0916": "14.67"
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "高 29.18%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_rev_k": "96257110",
+   "eps_full": "52.28657218606909469154568740",
+   "eps": "52.29",
+   "implied_pe_0916": "19.79"
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "高 29.18%",
+   "margin_basis": "2026H1_op_margin",
+   "window_rev_k": "96257110",
+   "eps_full": "74.54366566510118947343206780",
+   "eps": "74.54",
+   "implied_pe_0916": "13.88"
+  },
+  {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "高 29.18%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_rev_k": "96257110",
+   "eps_full": "75.18406563341297622383008441",
+   "eps": "75.18",
+   "implied_pe_0916": "13.77"
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "低 23.62%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_rev_k": "91235380",
+   "eps_full": "49.55878310069792251212297408",
+   "eps": "49.56",
+   "implied_pe_0916": "20.88"
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "低 23.62%",
+   "margin_basis": "2026H1_op_margin",
+   "window_rev_k": "91235380",
+   "eps_full": "70.65472460273418093958113199",
+   "eps": "70.65",
+   "implied_pe_0916": "14.65"
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "低 23.62%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_rev_k": "91235380",
+   "eps_full": "71.26171492166951912086878309",
+   "eps": "71.26",
+   "implied_pe_0916": "14.52"
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "中 27.04%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_rev_k": "104439780",
+   "eps_full": "56.73137382021784898425472537",
+   "eps": "56.73",
+   "implied_pe_0916": "18.24"
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "中 27.04%",
+   "margin_basis": "2026H1_op_margin",
+   "window_rev_k": "104439780",
+   "eps_full": "80.88050881834117402019336507",
+   "eps": "80.88",
+   "implied_pe_0916": "12.80"
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "中 27.04%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_rev_k": "104439780",
+   "eps_full": "81.57534820975248135194270741",
+   "eps": "81.58",
+   "implied_pe_0916": "12.69"
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "高 29.18%",
+   "margin_basis": "sixQ_low_op_margin",
+   "window_rev_k": "112701301",
+   "eps_full": "61.21900686879094743653709694",
+   "eps": "61.22",
+   "implied_pe_0916": "16.91"
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "高 29.18%",
+   "margin_basis": "2026H1_op_margin",
+   "window_rev_k": "112701301",
+   "eps_full": "87.27841565396312155846724413",
+   "eps": "87.28",
+   "implied_pe_0916": "11.86"
+  },
+  {
+   "mode": "B 餘額持平（新約補足消耗）",
+   "ratio": "高 29.18%",
+   "margin_basis": "sixQ_high_op_margin",
+   "window_rev_k": "112701301",
+   "eps_full": "88.02821906274917731063638382",
+   "eps": "88.03",
+   "implied_pe_0916": "11.76"
+  }
+ ],
+ "eps_range": [
+  "43.70",
+  "88.03"
+ ],
+ "implied_pe_range_0916": [
+  "11.76",
+  "23.68"
+ ],
+ "multiple_rule": {
+  "rule_stated_before_computing": true,
+  "rule": "同業集合 ＝ TWSE／TPEx 產業別碼 31 且主業為半導體廠務／無塵室工程者，**含漢唐自身**；基準 ＝ **中位數**；基準日 ＝ **2026-09-16**（與 rubric valuation.basis 一致）。",
+  "why_include_self": "排除自身會讓「同業組成」變成可操縱的旋鈕（少收一家就能移動中位數）；含自身可把它釘住。中位數對極端值穩健。",
+  "this_rule_is_itself_a_research_setting": {
+   "challenge": "R79 最終審 #6 成立。**本版撤回「倍數我不自己挑」這句話。**",
+   "why_the_old_wording_was_wrong": "我挑了四件事：(a) 同業集合要收哪幾家；(b) 用中位數而不是平均或加權；(c) 含不含自身；(d) 基準日取 9/16。**這四個都是我的選擇。**把選擇寫在計算之前、並公開它，是讓選擇**可被檢驗、可被推翻**，不等於選擇消失了。「先定規則再算」防的是**倒填**，不是防「有主觀」。",
+   "how_much_the_choice_moves_the_answer": "這不是形式問題，選擇直接翻轉結論：規則值 18.49 → 上檔 +11.31%、估值 4 分；排除自身 19.725 → +18.75%、仍 4 分；**同業最低 14.24 → 上檔 −14.27%、估值 0 分，並觸發重大缺口「基準估值低於現價」，直接不 eligible**；同業最高 26.58 → +60.02%、估值 16 分。**同一個 EPS，換一個同業基準就能讓漢唐從「不合格」跳到「估值滿級」。**",
+   "what_this_means_for_the_verdict": "因此這個估值的品質標籤是 **research 而不是 anchored** 是正確的，而且裁決者應該把「我選的同業規則」本身當成待審項目，不是只審 EPS。**我是提漢唐的人，不該由我裁決我自己選的基準。**"
+  },
+  "peer_set_note": "已剔除家登 3680（產業別碼 24 半導體業、做 EUV pod 載具，非廠務工程）；補入洋基 6691 與銳澤 7703（皆 31）。",
+  "lookahead_fixed": "#7 成立：R78 用 9/18 的同業 PE 去套 9/16 的股價，是**前視**。本版全部改用 9/16 當日官方 PE（TWSE BWIBBU 個股、TPEx peQryDate），9/18 另列對照。",
+  "peers_0916": {
+   "6139 亞翔": "14.24",
+   "2404 漢唐": "15.61",
+   "6667 信紘科": "16.17",
+   "6691 洋基工程": "18.49",
+   "5536 聖暉*": "20.96",
+   "6196 帆宣": "23.60",
+   "7703 銳澤": "26.58"
+  },
+  "peers_0918_for_comparison": {
+   "6139 亞翔": "14.77",
+   "2404 漢唐": "16.97",
+   "6667 信紘科": "17.91",
+   "6691 洋基工程": "19.44",
+   "5536 聖暉*": "22.19",
+   "6196 帆宣": "24.46",
+   "7703 銳澤": "27.25"
+  },
+  "selected_multiple": "18.49",
+  "alt_excluding_self": "19.725",
+  "precedent": "canonical 有 12 個方向用 tier「內部凍結研究情境倍數」（完全自選），凱基金 2883 用「研究選用同日國泰金 PB 作比較」（同業法）。**所以「沒有券商目標價」不是不給估值的理由——那正是 research 品質的定義。**"
+ },
+ "scoring": {
+  "base_scenario": {
+   "mode": "A 僅消耗期初餘額（不加新約）",
+   "ratio": "低 23.62%",
+   "margin": "2026H1_op_margin",
+   "why": "取三期觀測中**數值最低**的那一期（2025H2，23.62%），搭配 2026H1 實績營益率與情境 A。\n**R79 最終審 #3 成立：本版撤回「受新約污染最少」的講法。**我沒有任何揭露能把某一期的污染程度量出來，比率最低也可能來自其他原因（工程進度、驗收時點、專案組合、當期完工移出）。\n**改後的誠實理由只有一個**：三個觀測值裡它是最低的，選最低值讓 EPS 落在自選區間的下緣，這是**一個選擇**，不是一個被證明過的性質。三期全列在 observations，換成中位或最高會怎樣列在 scenarios 與敏感度表。**這仍是上界比率，不宣稱保守。**",
+   "eps_full": "62.30909451474612358826921809",
+   "eps": "62.31"
+  },
+  "multiple": "18.49",
+  "multiple_quality": "research",
+  "target_price": "1152.10",
+  "price_0916": "1035",
+  "upside_pct": "11.31",
+  "valuation_score": 4,
+  "factor_score_canonical": 10,
+  "catalyst_score_canonical": 0,
+  "total_with_canonical_catalyst": 14,
+  "total_if_catalyst_14": 28,
+  "note": "催化分不由我調整（見 08 一致性提案）。這裡兩種都列，供裁決者看差異。"
+ },
+ "eligibility_facts": {
+  "retracted_claim": "R78／R79 前版寫「兩種 catalyst 情況都不足以進 eligible（合格比較名單最低 42、優先方向 cutoff 54）」。**本版撤回，那句話兩處都錯。**",
+  "why_it_was_wrong": "R79 最終審 #4 成立，而且比措辭問題更嚴重——是事實錯誤。eligible 在 score-engine.mjs 是**布林條件**不是分數線：`!majorGaps.length && breakdown.valuation > 0`。**分數完全不參與 eligible 的判定。**42 只是目前 eligible 名單中分數最低的那一家（奇鋐 3017），是結果不是條件；54 是 topWithTies 取前三含並列後的實際切點，管的是**優先方向席次**，也不是 eligible。",
+  "engine_run": {
+   "method": "node 載入 pipeline/score-engine.mjs，對 canonical direction-score-inputs.json 的 2404 那筆注入本研究估值（comparable:true, baseUpsidePct:11.31, multipleQuality:\"research\"），逐一開關 catalyst 三個欄位後重跑。**未寫回 canonical。**",
+   "baseline_eligible": "6213 聯茂 66｜2345 智邦 56｜3231 緯創 54｜6442 光聖 54｜3017 奇鋐 42（5 家）",
+   "baseline_priority": "6213｜2345｜3231｜6442（4 席，切點 54）",
+   "hantang_rows": [
+    {
+     "catalyst": "event=F dated=F profitLink=F（canonical 現況）",
+     "catalyst_score": 0,
+     "total": 14,
+     "majorGaps": [
+      "缺Q4事件"
+     ],
+     "eligible": false
+    },
+    {
+     "catalyst": "event=T dated=F profitLink=F",
+     "catalyst_score": 8,
+     "total": 22,
+     "majorGaps": [],
+     "eligible": true
+    },
+    {
+     "catalyst": "event=T dated=T profitLink=F",
+     "catalyst_score": 14,
+     "total": 28,
+     "majorGaps": [],
+     "eligible": true
+    },
+    {
+     "catalyst": "event=T dated=T profitLink=T",
+     "catalyst_score": 20,
+     "total": 34,
+     "majorGaps": [],
+     "eligible": true
+    }
+   ]
+  },
+  "the_decisive_counterexample": "**漢唐在 22 分就已經 eligible，而 22 < 42。**這直接反證「42 是門檻」——若 42 是門檻，22 分不可能入選。真正的分界是 `catalyst.event`：它一為 true，重大缺口「缺Q4事件」消失，估值 4 分又 > 0，兩個條件同時成立就 eligible，與總分無關。",
+  "what_is_still_true": "漢唐在上述**任何**一種 catalyst 組合下都**進不了優先方向**：最高 34 分，低於目前第四席的 54。這句原本就對，本版保留。",
+  "what_i_must_not_do": "上表**不是**我在主張 catalyst 該給幾分。catalyst 的級別裁決見 03-catalyst-consistency.md，我列選項但不選——因為選 T1 會讓聯茂掉出 eligible，而我是提漢唐的人。**我們不為評分好看填滿待驗因子**：canonical 現況 event=false，本研究不要求改它。"
+ },
+ "sensitivity": [
+  {
+   "multiple_label": "規則值（含自身中位數）",
+   "multiple": "18.49",
+   "eps_label": "base",
+   "eps": "62.31",
+   "target": "1152.10",
+   "upside_pct": "11.31",
+   "valuation_score": 4
+  },
+  {
+   "multiple_label": "規則值（含自身中位數）",
+   "multiple": "18.49",
+   "eps_label": "全域下緣",
+   "eps": "43.70",
+   "target": "808.01",
+   "upside_pct": "-21.93",
+   "valuation_score": 0
+  },
+  {
+   "multiple_label": "規則值（含自身中位數）",
+   "multiple": "18.49",
+   "eps_label": "全域上緣",
+   "eps": "88.03",
+   "target": "1627.67",
+   "upside_pct": "57.26",
+   "valuation_score": 16
+  },
+  {
+   "multiple_label": "排除自身中位數",
+   "multiple": "19.725",
+   "eps_label": "base",
+   "eps": "62.31",
+   "target": "1229.05",
+   "upside_pct": "18.75",
+   "valuation_score": 4
+  },
+  {
+   "multiple_label": "排除自身中位數",
+   "multiple": "19.725",
+   "eps_label": "全域下緣",
+   "eps": "43.70",
+   "target": "861.98",
+   "upside_pct": "-16.72",
+   "valuation_score": 0
+  },
+  {
+   "multiple_label": "排除自身中位數",
+   "multiple": "19.725",
+   "eps_label": "全域上緣",
+   "eps": "88.03",
+   "target": "1736.39",
+   "upside_pct": "67.77",
+   "valuation_score": 16
+  },
+  {
+   "multiple_label": "同業最低",
+   "multiple": "14.24",
+   "eps_label": "base",
+   "eps": "62.31",
+   "target": "887.28",
+   "upside_pct": "-14.27",
+   "valuation_score": 0
+  },
+  {
+   "multiple_label": "同業最低",
+   "multiple": "14.24",
+   "eps_label": "全域下緣",
+   "eps": "43.70",
+   "target": "622.29",
+   "upside_pct": "-39.88",
+   "valuation_score": 0
+  },
+  {
+   "multiple_label": "同業最低",
+   "multiple": "14.24",
+   "eps_label": "全域上緣",
+   "eps": "88.03",
+   "target": "1253.55",
+   "upside_pct": "21.12",
+   "valuation_score": 8
+  },
+  {
+   "multiple_label": "同業最高",
+   "multiple": "26.58",
+   "eps_label": "base",
+   "eps": "62.31",
+   "target": "1656.18",
+   "upside_pct": "60.02",
+   "valuation_score": 16
+  },
+  {
+   "multiple_label": "同業最高",
+   "multiple": "26.58",
+   "eps_label": "全域下緣",
+   "eps": "43.70",
+   "target": "1161.55",
+   "upside_pct": "12.23",
+   "valuation_score": 4
+  },
+  {
+   "multiple_label": "同業最高",
+   "multiple": "26.58",
+   "eps_label": "全域上緣",
+   "eps": "88.03",
+   "target": "2339.84",
+   "upside_pct": "126.07",
+   "valuation_score": 16
+  }
+ ],
+ "source_manifest": {
+  "_tpex_pe.json": {
+   "sha256": "9104dc16de4b684b230b5ac2d4c454172401e0a6268c0d54da991f09927862e3",
+   "bytes": 472
+  },
+  "_twse_pe.json": {
+   "sha256": "0ad228b68c93df6f10e7bbaa408b1d760d4d684681bcc807868ca0b50b2b88e1",
+   "bytes": 360
+  },
+  "backlog-mops法說會簡報2024-20240820.pdf": {
+   "sha256": "c2c5a634c80d7efe6a7c278f1f9078c2da13f370320af6fe537354e7d362e66b",
+   "bytes": 2405362
+  },
+  "backlog-mops法說會簡報2025-20250619.pdf": {
+   "sha256": "cd5d7b57a791a6fb47fdfa681ac551f89e6f302cb0048630b240583dec1dbfec",
+   "bytes": 2410073
+  },
+  "backlog-mops法說會簡報2026-20260611.pdf": {
+   "sha256": "33c4eb73bfe487046b57d79dd992c1a21b35dcb2fe4047ef767db9684d19f069",
+   "bytes": 2081473
+  },
+  "backlog-合併財報2025年度-20260312.pdf": {
+   "sha256": "d7ccf804eeb03bec6398c4901573637965b0de4b3e7bbf5c11e7951cdd41d414",
+   "bytes": 1740208
+  },
+  "backlog-合併財報2026Q2-20260812.pdf": {
+   "sha256": "f77113362733d2d7bf975b9e7d69b219c110a4966e1028dc69436843a374b045",
+   "bytes": 1158622
+  },
+  "backlog-官網法說會簡報2025-20250619.pdf": {
+   "sha256": "cd5d7b57a791a6fb47fdfa681ac551f89e6f302cb0048630b240583dec1dbfec",
+   "bytes": 2410073
+  },
+  "backlog-官網法說會簡報2026-20260611.pdf": {
+   "sha256": "fe74218b17179af619ec743f3ccb91ed636f1d1af8bb8e7579bd0ba174987435",
+   "bytes": 2051681
+  },
+  "backlog-年報2025-20260529.pdf": {
+   "sha256": "c343f01bf0bfca86808f8eaf92fa667098932a3b1063c1bcff6b6c9c4dfc1e99",
+   "bytes": 2565795
+  },
+  "catalyst-uisco-ir-deck-2026.pdf": {
+   "sha256": "fe74218b17179af619ec743f3ccb91ed636f1d1af8bb8e7579bd0ba174987435",
+   "bytes": 2051681
+  },
+  "hantang-2404-2025Q3-official.pdf": {
+   "sha256": "abe852dfa99fe5d54abd7b2f09cd684f57c1098dee9659e2f1becd0762e055e9",
+   "bytes": 1202762
+  },
+  "hantang-2404-2025Q4-official.pdf": {
+   "sha256": "d7ccf804eeb03bec6398c4901573637965b0de4b3e7bbf5c11e7951cdd41d414",
+   "bytes": 1740208
+  },
+  "hantang-2404-2026Q2-official.pdf": {
+   "sha256": "f77113362733d2d7bf975b9e7d69b219c110a4966e1028dc69436843a374b045",
+   "bytes": 1158622
+  },
+  "mops-2404-2025Q3.big5.html": {
+   "sha256": "e77e0999697a3171ffc80bc4976bb6a0443183d4b4888e10ee496a46115a40aa",
+   "bytes": 656077
+  },
+  "mops-2404-2025Q4.big5.html": {
+   "sha256": "b6224bc465b02779dc424bc290d5d7a89ad311eda70da38bd6c7ee94b7069f79",
+   "bytes": 650565
+  },
+  "mops-2404-2026Q1.big5.html": {
+   "sha256": "d455936efc46de9af8277c98b6c9a8bb87e9f67e67b0faa751ccc379a208c702",
+   "bytes": 498816
+  },
+  "mops-2404-2026Q2.big5.html": {
+   "sha256": "e6be3358e075a24eed7a3793f4b3927ed2a7a385958fc8ba13aea6cc388362b8",
+   "bytes": 556925
+  },
+  "tpex-pe-20260916.json": {
+   "sha256": "4fe3f653e22a32afead49456ecfba8833abb84fa3df05aabfd89e29d259c03a7",
+   "bytes": 69762
+  },
+  "tpex-pe-20260918.json": {
+   "sha256": "b9089f997b808e907ee3f47fe5accc4340f71040dae1b3038dd33539b4f0f7fa",
+   "bytes": 69769
+  },
+  "twse-bwibbu-2404-202609.json": {
+   "sha256": "36a2c810d6d5c4e4b1fa5b0c52abfeb0e0045fb31ff1877b5e91b286029df4db",
+   "bytes": 1041
+  },
+  "twse-bwibbu-6139-202609.json": {
+   "sha256": "da12ddf94c28942bbdb07c2c340e25d7d9cb22b381f15930b157f86af2677b06",
+   "bytes": 1027
+  },
+  "twse-bwibbu-6196-202609.json": {
+   "sha256": "08aa65bd53e12cd74ff328344a167346c0b44a2abb989200055fb135551d6f87",
+   "bytes": 1027
+  },
+  "twse-bwibbu-6691-202609.json": {
+   "sha256": "d5cd2ecb00c1c25353474a3db4f581466a5124018f042e5d0e2b9700bfad6df0",
+   "bytes": 1037
+  },
+  "twse-company-basics-listed-20260920.json": {
+   "sha256": "bfa7949fece2942248568ffe1b174fd93fed6de3ec48e5698eab8a1cb606a22f",
+   "bytes": 1326320
+  },
+  "twse-monthly-revenue-20260920.json": {
+   "sha256": "83480ff80b337e936821b45e2cef1c2a48ba92f112fb3e31027501810e8bccf5",
+   "bytes": 606355
+  },
+  "twse-stockday-2404-202609.json": {
+   "sha256": "6cadc1614a51d2832f340ec2bf0ee4090a967f19b57e34aa62e323458022e1fc",
+   "bytes": 2320
+  }
+ },
+ "generated_at": "2026-09-19T23:43:23.325716+00:00"
+}

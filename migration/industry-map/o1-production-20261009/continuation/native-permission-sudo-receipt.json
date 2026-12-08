@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "at": "2026-10-09(Fri) 12:00:29+0800",
+  "tests": [
+    {
+      "test": "no-general-root-command",
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "test": "no-root-helper-argv",
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "test": "runtime-cannot-modify-adapter",
+      "exit": 1,
+      "pass": true
+    },
+    {
+      "test": "deploy-cannot-modify-authorized-keys",
+      "exit": 1,
+      "pass": true
+    }
+  ]
+}

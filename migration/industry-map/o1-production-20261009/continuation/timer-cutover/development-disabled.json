@@ -1,0 +1,52 @@
+{
+  "verifiedAt": "2026-10-09(Fri) 16:55:02+0800",
+  "host": "jcv-code-dev",
+  "productionActiveReceipt": "production-status-active.json",
+  "commandsExecuted": [
+    "systemctl --user disable --now jcv-imap.timer jcv-imap-watchdog.timer",
+    "systemctl --user stop jcv-imap.service jcv-imap-watchdog.service"
+  ],
+  "units": {
+    "jcv-imap.timer": {
+      "Id": "jcv-imap.timer",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "UnitFileState": "disabled"
+    },
+    "jcv-imap-watchdog.timer": {
+      "Id": "jcv-imap-watchdog.timer",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "UnitFileState": "disabled"
+    },
+    "jcv-imap.service": {
+      "MainPID": "0",
+      "ControlPID": "0",
+      "Id": "jcv-imap.service",
+      "ActiveState": "failed",
+      "SubState": "failed",
+      "UnitFileState": "static"
+    },
+    "jcv-imap-watchdog.service": {
+      "MainPID": "0",
+      "ControlPID": "0",
+      "Id": "jcv-imap-watchdog.service",
+      "ActiveState": "failed",
+      "SubState": "failed",
+      "UnitFileState": "static"
+    }
+  },
+  "stopJournal": [
+    {
+      "at": "2026-10-09(Fri) 16:53:39.656791+0800",
+      "message": "Stopped jcv-imap.timer - Managed IMAP P3b2 development trial."
+    },
+    {
+      "at": "2026-10-09(Fri) 16:53:39.657576+0800",
+      "message": "Stopped jcv-imap-watchdog.timer - Managed IMAP P3b2 development trial watchdog."
+    }
+  ],
+  "timersDisabledAt": "2026-10-09(Fri) 16:53:39.657576+0800",
+  "note": "Both services stopped; pre-existing failed state retained, MainPID=ControlPID=0. ExecMainPID records last failed process, not a running process. No reset-failed or unit removal.",
+  "status": "PASS_DISABLED_TIMERS_SERVICES_NOT_RUNNING"
+}

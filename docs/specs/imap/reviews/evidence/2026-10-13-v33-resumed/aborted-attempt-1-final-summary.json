@@ -1,0 +1,179 @@
+{
+  "schema": "imap.v33-resumed-validation/v1",
+  "status": "NO_GO",
+  "clock": "2026-10-13(Tue) 14:08:20 +0800",
+  "blockingFailure": "RESOURCE_ADMISSION_TIMEOUT_600_SECONDS",
+  "candidateTarSha256": "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+  "candidateManifestSha256": "868980be590c7970e80674579dfa1515fc09b7c58bdc38c1c69b81144f47cf85",
+  "matrices": {
+    "current-early": {
+      "status": "INCOMPLETE",
+      "runs": [
+        {
+          "iteration": 1,
+          "expectedCases": 30,
+          "completedCaseLogCount": 10,
+          "completedCasesFailCount": 0,
+          "completeResultsJsonPresent": false,
+          "checks": null
+        },
+        {
+          "iteration": 2,
+          "expectedCases": 30,
+          "completedCaseLogCount": 0,
+          "completedCasesFailCount": 0,
+          "completeResultsJsonPresent": false,
+          "checks": null
+        }
+      ],
+      "completeJsonIdentical": false,
+      "repeatability": "NOT_PROVEN",
+      "receiptPresent": false
+    },
+    "current-full": {
+      "status": "NOT_STARTED",
+      "runs": [
+        {
+          "iteration": 1,
+          "expectedCases": 30,
+          "completedCaseLogCount": 0,
+          "completedCasesFailCount": 0,
+          "completeResultsJsonPresent": false,
+          "checks": null
+        },
+        {
+          "iteration": 2,
+          "expectedCases": 30,
+          "completedCaseLogCount": 0,
+          "completedCasesFailCount": 0,
+          "completeResultsJsonPresent": false,
+          "checks": null
+        }
+      ],
+      "completeJsonIdentical": false,
+      "repeatability": "NOT_PROVEN",
+      "receiptPresent": false
+    },
+    "https-subset": {
+      "status": "NOT_STARTED",
+      "runs": [
+        {
+          "iteration": 1,
+          "expectedCases": 36,
+          "completedCaseLogCount": 0,
+          "completedCasesFailCount": 0,
+          "completeResultsJsonPresent": false,
+          "checks": null
+        },
+        {
+          "iteration": 2,
+          "expectedCases": 36,
+          "completedCaseLogCount": 0,
+          "completedCasesFailCount": 0,
+          "completeResultsJsonPresent": false,
+          "checks": null
+        }
+      ],
+      "completeJsonIdentical": false,
+      "repeatability": "NOT_PROVEN",
+      "receiptPresent": false
+    }
+  },
+  "gates": {
+    "current-early": {
+      "completedCaseObservations": 10,
+      "caseLoadMin": 2.92,
+      "caseLoadMax": 9.31,
+      "samplingErrors": []
+    },
+    "current-full": {
+      "completedCaseObservations": 0,
+      "caseLoadMin": null,
+      "caseLoadMax": null,
+      "samplingErrors": []
+    },
+    "https-subset": {
+      "completedCaseObservations": 0,
+      "caseLoadMin": null,
+      "caseLoadMax": null,
+      "samplingErrors": []
+    }
+  },
+  "runtimeFilesVerified": 78,
+  "rollback": {
+    "status": "PASS_BASELINE_RESTORED",
+    "health": 200,
+    "p2Unchanged": true,
+    "timer": {
+      "is-enabled": "disabled",
+      "is-active": "inactive"
+    },
+    "originalFilesRestored": true,
+    "originalRawCachePreserved": true,
+    "statusBoundary": "payload bytes restored; legitimate switch timestamps and previous pointers change",
+    "rawCasInventoryIdentical": true,
+    "rawCasFiles": 27,
+    "candidateIndicesPreserved": true,
+    "programFilesVerified": 1347,
+    "programManifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+    "beforeProgram": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "afterProgram": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "beforeSiteCurrent": "releases/20261009-1808-68032391",
+    "afterSiteCurrent": "releases/20261009-1808-68032391"
+  },
+  "stagingFinalStatus": "TERMINATED",
+  "sharedCheck": {
+    "status": "PASS",
+    "revision": 20,
+    "stateSha256": "08f2812ad3906bd8b9caf24c22a0fd20041bf690f7a6fb73d9287391ab3f93b8",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-13T06:08:20.537477+00:00"
+  },
+  "o1": {
+    "clock": "2026-10-13(Tue) 13:55:36 +0800",
+    "vm": {
+      "name": "jcv-dev",
+      "id": "6713727124463636319",
+      "status": "RUNNING"
+    },
+    "projectSshKeyCount": 0,
+    "instanceSshKeyCount": 1,
+    "localGeneralManagementKeyPresent": false,
+    "dedicatedDeployStatusExit": 0,
+    "dedicatedReaderStatusExit": 0,
+    "rootAdaptersSourceMatches": {
+      "imap-admin": {
+        "localSha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+        "liveSha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+        "matches": true
+      },
+      "imap-deploy-gate": {
+        "localSha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+        "liveSha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+        "matches": true
+      }
+    },
+    "currentProgramTarSha256": "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "currentProgramManifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+    "permissions": {
+      "compute.instances.get": true,
+      "compute.instances.setMetadata": true,
+      "compute.projects.get": true,
+      "compute.projects.setCommonInstanceMetadata": true
+    },
+    "privilegedSessionOpened": false,
+    "productionMutation": false,
+    "loginAssessment": "Joyce current login and metadata-management permissions verified. Dedicated forced-command status works; no existing general root session proven and local general management key absent. O1 must reopen the authorized privileged window. No user login needed now; recheck token at Thursday window and ask login only on reauthentication failure.",
+    "instanceSshKeyMetadata": [
+      {
+        "userAndAlgorithm": "chenkuichen:ssh-rsa",
+        "expireOn": null,
+        "userName": null
+      }
+    ]
+  },
+  "productionMutation": false,
+  "finmindCalls": 0,
+  "trueTelegramSent": false,
+  "rootCauseBoundary": "The original three failures remain not uniquely reproduced. This run is incomplete due to load admission; no new page failures proven."
+}

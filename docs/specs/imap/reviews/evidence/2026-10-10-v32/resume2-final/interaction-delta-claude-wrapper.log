@@ -1,0 +1,20 @@
+結論：這次 fixture 改動判 **STATIC PASS**。範圍只到這個 test fixture，不代表整體 runtime PASS，也沒有重開 N63/N64。報告寫在 `.tmp/imap-v32-review/interaction-delta/claude-report.md`。
+
+**改動有沒有守住原契約**
+- diff 只動 `interaction.test.mjs` 的 L39–L40，`checks.mjs` 跟 HEAD 一樣。斷言、regex、timeout 都沒改，也沒有 mock DOM getter 或 consumer。原本的 RAF 和 paint 兩個測試都還在。
+- 新 fixture 的拒絕是結構上穩定的。原因是移動跟 `centerClick` 的兩次取樣（每次先等 16ms）現在排在同一條原始 timer 佇列。取樣 a 的時候一定有一個 move 已經排著，大約 4ms 內會跑，比取樣 b 的 16ms 早，所以兩次取樣之間至少會移動一次。
+- 位移是一路往右加，不會繞回原位。0.125px 的變化 layout 讀得到，trace 裡 0.25px 的差值都有保留。3 秒內最多大約移 94px，按鈕不會跑出 390px 的畫面。所以觸發拒絕的只有「不穩定」這一條，並且一定發生在送出點擊之前，點擊數維持 0。
+
+**trace 證據**
+- 舊 RAF 跑 12 次，iteration 6 的兩次取樣都是 `x:24 / moves:2`，工具依規則合法點了一下（clicks 1）。那一頁的 RAF 幾乎停住，按鈕在取樣期間真的沒動，這就是 `Missing expected rejection` 那類失敗的機制。
+- 新 task 版跑 12 次，12 次都拒絕、clicks 都是 0，每次兩個取樣之間都差 2 次移動、0.25px。
+- 所有 trace 數值都對得上 fixture 公式加 body 預設邊距 8px。`nativeNow` 是頁面計時的毫秒數，不是 epoch，沒有年份問題。
+- 保存檔的 hash 我逐一重算過，6 份都跟 `failed-regression-preserved.json` 記錄的一致。
+
+**殘餘風險（都不擋 PASS）**
+- **R1：斷言分不出拒絕原因。** 工具把四個條件併成同一句錯誤訊息，所以測試名寫「fails stability」，斷言本身證明不到這麼多。這是本來就有的問題，要修得改工具訊息，超出這次範圍。
+- **R2：RAF 動畫的負向測試沒了。** 但 iteration 6 說明了：RAF 剛好停住時，工具照規則就會點，舊 fixture 要求的是工具給不了的保證，換掉是對的。
+- **R3：瀏覽器若把 timer 節流到超過 16ms，新測試會變紅。** 失敗方向是假紅燈，不會蓋掉工具真的壞掉。
+- **R4：12/12 不等於零 flake。** trace 是另外寫的 script 跑出來的，不是新版測試在 535 回歸裡的紀錄。舊 535 的 log 不在這次清單裡，我只核了 hash、沒讀內容。
+
+我沒有跑任何測試或瀏覽器，除了報告以外沒改任何檔案。下一步請主責用新版 fixture 重跑指定的 535 回歸，0 FAIL 才能採認這個 job。

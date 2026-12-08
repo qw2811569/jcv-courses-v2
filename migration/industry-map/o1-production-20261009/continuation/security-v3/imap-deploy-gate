@@ -1,0 +1,20 @@
+#!/usr/bin/python3 -I
+"""Forced SSH command. No shell expansion; root helper validates again."""
+import os,re,sys,json,subprocess,syslog
+cmd=os.environ.get('SSH_ORIGINAL_COMMAND','')
+pattern=r'(status|rollback|deploy-bundle [a-f0-9]{64}|sync-judgment [0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]{1,32} [a-f0-9]{64})'
+if not re.fullmatch(pattern,cmd):
+ syslog.syslog(syslog.LOG_AUTHPRIV|syslog.LOG_WARNING,'IMAP_DEPLOY_REJECT invalid command')
+ print('{"status":"DENIED","reasonCode":"IMAP_COMMAND_INVALID"}')
+ sys.exit(126)
+p=subprocess.Popen(['/usr/bin/sudo','-n','/opt/jcv-imap/bin/imap-admin'],stdin=subprocess.PIPE)
+try:
+ p.stdin.write((json.dumps({'command':cmd})+'\n').encode());p.stdin.flush()
+ if cmd.startswith(('sync-judgment ','deploy-bundle ')):
+  while True:
+   block=sys.stdin.buffer.read(65536)
+   if not block:break
+   p.stdin.write(block)
+ p.stdin.close()
+except BrokenPipeError:pass
+sys.exit(p.wait())

@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcv.local/imap/reconciliation-v1.schema.json",
+  "$ref": "#/$defs/reconciliation",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nullableSha": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshotSchema",
+        "snapshotSha256",
+        "rawSha256",
+        "dataDate",
+        "availableAt",
+        "metric",
+        "value",
+        "basis"
+      ],
+      "properties": {
+        "snapshotSchema": {
+          "enum": [
+            "imap.market/v1",
+            "imap.filings/v1",
+            "imap.assembled/v1"
+          ]
+        },
+        "snapshotSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "rawSha256": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sha256"
+          },
+          "uniqueItems": true
+        },
+        "dataDate": {
+          "$ref": "#/$defs/date"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "id",
+        "predictionId",
+        "predictionSha256",
+        "createdAt",
+        "asOfDate",
+        "phase",
+        "result",
+        "observations",
+        "ruleSha256",
+        "reasonCodes",
+        "supersedes",
+        "runReceiptSha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "imap.reconciliation/v1"
+        },
+        "id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "predictionId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "predictionSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "asOfDate": {
+          "$ref": "#/$defs/date"
+        },
+        "phase": {
+          "enum": [
+            "pending",
+            "final",
+            "amended"
+          ]
+        },
+        "result": {
+          "enum": [
+            null,
+            "hit",
+            "miss",
+            "undetermined"
+          ]
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          }
+        },
+        "ruleSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "missing_snapshot",
+              "missing_metric",
+              "stale_snapshot",
+              "ambiguous_period",
+              "missing_baseline",
+              "identity_change",
+              "unsupported_rule",
+              "incomplete_window",
+              "calendar_unavailable",
+              "source_revision",
+              "awaiting_data"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "supersedes": {
+          "$ref": "#/$defs/nullableSha"
+        },
+        "runReceiptSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "const": null
+              },
+              "supersedes": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "result": {
+                "enum": [
+                  "hit",
+                  "miss",
+                  "undetermined"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "amended"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "supersedes": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "supersedes": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "enum": [
+                  "hit",
+                  "miss"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observations": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

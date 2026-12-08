@@ -1,0 +1,97 @@
+{
+  "round": "course-artifact-sync-20260919-r56",
+  "as_of": "2026-09-19",
+  "session_model": {
+    "model_id": "claude-opus-5",
+    "display_name": "Claude Opus 5",
+    "normalization": "recorded from the running session, not copied from the brief"
+  },
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact_both_urls": true,
+    "same_artifact_evidence": "every lane's tool output header printed the identical artifact id 145917dc-6c65-412d-a76b-b6b77d9a988a and the identical version id 1789825947-096d",
+    "private": true,
+    "sharing": "unchanged by this round; this lane cannot and did not change sharing",
+    "new_artifact_created": false,
+    "version_before": "1789823195-1c1d (Version 62)",
+    "version_after": "1789825947-096d (Version 63)"
+  },
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2296479,
+    "sha256": "b9b5bc90eba9773dfd8c368506843bd55bbf39a06543c7d5e3f65371568dc92d",
+    "frozen_declaration_matches": true,
+    "also_equals": "the exact bytes verified in renderer-review.md (renderer-probe/private.pristine.html) and in the VM replay comparison"
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "total": 370,
+    "derived_not_assumed": "prefix/suffix derived per lane by locating the source bytes inside each raw file (raw.find(source)), not by assuming a constant",
+    "independently_calibrated_on_version_62": "prefix 355 / suffix 15 measured on the pre-publish Version 62 read before any republish"
+  },
+  "lanes": [
+    {
+      "lane": "long_path_index",
+      "how": "長網址 + path=index.html",
+      "raw_bytes": 2296849,
+      "raw_sha256": "5d0a856171849b771b93628220c3edddbdd2b743d97232f8970a6956ee34a2a9",
+      "source_embedded_verbatim": true,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "unwrapped_sha256": "b9b5bc90eba9773dfd8c368506843bd55bbf39a06543c7d5e3f65371568dc92d",
+      "unwrapped_equals_source": true
+    },
+    {
+      "lane": "short_path_index",
+      "how": "短網址 + path=index.html",
+      "raw_bytes": 2296849,
+      "raw_sha256": "5d0a856171849b771b93628220c3edddbdd2b743d97232f8970a6956ee34a2a9",
+      "source_embedded_verbatim": true,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "unwrapped_sha256": "b9b5bc90eba9773dfd8c368506843bd55bbf39a06543c7d5e3f65371568dc92d",
+      "unwrapped_equals_source": true
+    },
+    {
+      "lane": "long_nopath",
+      "how": "長網址 + 無 path",
+      "raw_bytes": 2296849,
+      "raw_sha256": "5d0a856171849b771b93628220c3edddbdd2b743d97232f8970a6956ee34a2a9",
+      "source_embedded_verbatim": true,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "unwrapped_sha256": "b9b5bc90eba9773dfd8c368506843bd55bbf39a06543c7d5e3f65371568dc92d",
+      "unwrapped_equals_source": true
+    },
+    {
+      "lane": "short_nopath",
+      "how": "短網址 + 無 path（刪快取後重建）",
+      "raw_bytes": 2296849,
+      "raw_sha256": "5d0a856171849b771b93628220c3edddbdd2b743d97232f8970a6956ee34a2a9",
+      "source_embedded_verbatim": true,
+      "wrapper_prefix_bytes": 355,
+      "wrapper_suffix_bytes": 15,
+      "unwrapped_sha256": "b9b5bc90eba9773dfd8c368506843bd55bbf39a06543c7d5e3f65371568dc92d",
+      "unwrapped_equals_source": true
+    }
+  ],
+  "cache_rebuild_evidence": {
+    "shared_cache_path": "~/.claude/.../tool-results/artifact-145917dc-1789825947-096d.html",
+    "note": "a no-path read's local filename is determined by artifact id + version, so both no-path lanes write the same file",
+    "long_nopath_mtime_epoch": 1789825970,
+    "cache_deleted_between_lanes": true,
+    "short_nopath_mtime_epoch": 1789825981,
+    "rebuilt_after_delete": true,
+    "delta_seconds": 11
+  },
+  "body_copies": {
+    "written": false,
+    "reason": "user instruction this round: keep the four raw files only, no duplicate body copies; unwrapped comparison computed in memory"
+  },
+  "incident": {
+    "first_attempt_lane_D_file": "truncated at 1048576 bytes by local ENOSPC during cp; deleted and redone after space was freed, never recorded as a lane"
+  }
+}

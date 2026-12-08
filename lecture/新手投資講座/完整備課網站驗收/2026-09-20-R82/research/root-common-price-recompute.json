@@ -1,0 +1,95 @@
+{
+  "status": "ARITHMETIC_AND_FROZEN_SOURCE_INTEGRITY_VERIFIED",
+  "scope": "Independent formula replay, common frozen price day and issued-share sensitivity; not independent validation of forward assumptions or multiple selection.",
+  "source_hashes": {
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099",
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff",
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-mops-xbrl.big5.html": "fea50a6c9637e387c11d1c20ef492a34ae1f003fb1e09cad7a2423507ef6278c",
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-official.pdf": "cf0bc1a51edb3fc3fc0160310c7c903b36e3766ce80fb3eaa8d949bc0c4d9561",
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-twse-company-basics-listed-20260918.json": "1055ea955680058ff68c913882124e7fddd2815182f8b62503deb10c6c090439",
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-tpex-company-basics-otc-20260919.json": "0c246821c9b1cad92c04c7c75e02448b4451d72bb16cb0c0500b2ca3d5c40269",
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-mops-xbrl.big5.html": "1db9c29646695714b283be170b945d5f1f384e995f0ba267640110d7271349f4",
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-official.pdf": "580c42df36d5458c32b9fbdaa847fe0fb48b18e2e93a7dacf5d74cfdcc0840d3",
+    "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2025Q4-mops-xbrl.big5.html": "c0d7afdebef967e51ea89a14673ad148eac8345793908abe1f1ce81c53a2d021"
+  },
+  "results": [
+    {
+      "code": "2327",
+      "name": "國巨",
+      "operating_scenarios_recomputed": 9,
+      "earnings_window": "2026H2–2027H1",
+      "price_date": "2026-09-16(Wed)",
+      "cases": [
+        {
+          "case": "low",
+          "eps": "16.52762891626393",
+          "research_multiple": "22.0",
+          "target": "363.607836157806460",
+          "price_20260916": "536.00",
+          "upside_pct": "-32.16271713473760074626865672",
+          "issued_share_sensitivity_eps": "16.48676855747397955391531036",
+          "issued_share_sensitivity_upside_pct": "-32.33042756260680033840730823"
+        },
+        {
+          "case": "base",
+          "eps": "18.480267295653555",
+          "research_multiple": "26.0",
+          "target": "480.4869496869924300",
+          "price_20260916": "536.00",
+          "upside_pct": "-10.35691237182977052238805970",
+          "issued_share_sensitivity_eps": "18.43457953511268703823537700",
+          "issued_share_sensitivity_upside_pct": "-10.57853210579666735184332052"
+        },
+        {
+          "case": "high",
+          "eps": "20.438071938545562",
+          "research_multiple": "30.0",
+          "target": "613.1421581563668600",
+          "price_20260916": "536.00",
+          "upside_pct": "14.39219368588933955223880600",
+          "issued_share_sensitivity_eps": "20.38754400398127571469998897",
+          "issued_share_sensitivity_upside_pct": "14.10938808198475213451486360"
+        }
+      ]
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "operating_scenarios_recomputed": 6,
+      "earnings_window": "2026H2–2027H1",
+      "price_date": "2026-09-16(Wed)",
+      "cases": [
+        {
+          "case": "low",
+          "eps": "5.661399100847574",
+          "research_multiple": "14.86",
+          "target": "84.12839063859494964",
+          "price_20260916": "119.50",
+          "upside_pct": "-29.59967310577828482008368201",
+          "issued_share_sensitivity_eps": "5.633458696953426189441321149",
+          "issued_share_sensitivity_upside_pct": "-29.94711611989295968611043325"
+        },
+        {
+          "case": "base",
+          "eps": "7.352766487278464",
+          "research_multiple": "16.9",
+          "target": "124.2617536350060416",
+          "price_20260916": "119.50",
+          "upside_pct": "3.984731075318863263598326400",
+          "issued_share_sensitivity_eps": "7.316478767275972356982487469",
+          "issued_share_sensitivity_upside_pct": "3.471540725492830822597521500"
+        },
+        {
+          "case": "high",
+          "eps": "8.07392905042744",
+          "research_multiple": "19.0",
+          "target": "153.404651958121360",
+          "price_20260916": "119.50",
+          "upside_pct": "28.37209368880448535564853560",
+          "issued_share_sensitivity_eps": "8.034082214925618049812720815",
+          "issued_share_sensitivity_upside_pct": "27.73854567664162589660392930"
+        }
+      ]
+    }
+  ]
+}

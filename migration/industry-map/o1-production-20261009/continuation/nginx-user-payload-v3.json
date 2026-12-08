@@ -1,0 +1,26 @@
+{
+  "status": "PASS_NATIVE_NOT_AUTHENTICATED_HTTP",
+  "files": [
+    {
+      "file": "index.html",
+      "readableBy": "www-data",
+      "manifestMatches": true
+    },
+    {
+      "file": "data/stocks.json",
+      "readableBy": "www-data",
+      "manifestMatches": true
+    },
+    {
+      "file": "packet.json",
+      "readableBy": "www-data",
+      "manifestMatches": true
+    }
+  ],
+  "dateLabelPresent": true,
+  "releaseId": "20261008-0000-c23222d1",
+  "watchdogUnit": {
+    "Result": "success",
+    "ExecMainStatus": "0"
+  }
+}

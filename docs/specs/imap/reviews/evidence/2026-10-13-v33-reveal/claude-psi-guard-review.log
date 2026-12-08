@@ -1,0 +1,43 @@
+**結論：guard PASS，沒有 blocker。0d576fc 那輪照你寫的方式交付，但要補一條：low 組 80 個 case 裡有 26 個 `lowLoadInvalid`。整體仍 NO_GO。**
+
+## Guard（5ca35dc 對 0d576fc）
+
+我讀了程式和原件，沒有改檔，也沒有重跑任何測試。
+
+- 數值範圍：比率算出來不在 [0,100] 時，`psiSomeStallPct` 給 null、`psiRateValid` 給 false。範圍內就保留原值，沒有被裁成 100。
+- 沒有時間間距（`elapsedUs<=0`）時，兩欄都是 null。第一筆樣本也是兩欄都 null。
+- 原始數據還在：每筆 sample 原本就帶 `cpu:current`，裡面有累計計數器和 `monotonicMs`；這次另外存了 `psiDeltaUs`、`psiIntervalUs`。
+- 不會改變任何 case 的判定。我 grep 過，`psiSomeStallPct` 在整個 `scripts/` 裡只有 observation 自己會產生，沒有任何 gate 讀它。`lowLoadValid` 只看 `load1<8`（`reveal-diagnostic.mjs:78`），`observationValid` 只看 `samplingErrors`。所以這個 guard 不可能把任何 FAIL 變成 PASS。
+- 範圍：diff 只動 2 個檔。`reveal-diagnostic.mjs`、`run.mjs`、`lecture/` 用 `git diff --quiet` 確認沒變。
+- `observation-tests-psi-guard.log` 原件寫的是 22 pass、0 fail。
+
+非 blocker，不需要為了這些改 code：
+1. `psiRateValid=true` 只代表「落在物理上可能的範圍」，不代表準。分子是 kernel 讀檔當下的計數，分母是讀完之後在使用者端拿的時間，兩個時間點本來就對不齊。所以範圍內的值一樣可能偏掉，只是沒偏到超過 100。交付文字不要寫成「有效 PSI」，寫成「通過範圍檢查」。
+2. 測試最後一行 `cpuDelta(c,p)` 的 interval 是負的，走的是「沒有時間間距」那條路（`psiRateValid` 是 null），沒有測到「間距正常但計數器倒退」的情況。我讀 code 確認 `psiRate>=0` 會擋下，只是沒有測試覆蓋。
+3. 第一筆 sample 沒有 `psiDeltaUs`、`psiIntervalUs` 這兩個 key（是不存在，不是 null）。分析腳本用 `.get()` 讀，不影響。
+
+## 0d576fc 那輪怎麼交付
+
+**可以保留：**
+- 160 個 case 的狀態：low 0 FAIL、stress 26 FAIL、harnessErrors 0
+- reveal 和 phase 紀錄、`load1`、runnable
+- `cpuBusyPct`、`cpuStealPct`：分子和分母來自同一次 `/proc/stat` 讀取，不會有時間對不齊的問題，所以兩組超出範圍的都是 0
+- PSI 原始累計計數器
+
+**不採用：**
+- `psiSomeStallPct` 整欄，兩組都不用，包括落在範圍內的值，理由同上面第 1 點
+- `paired-analysis.log` 裡的 `psiMaxPct` 137.85（low）和 15916.6（stress），要標明不採用
+
+**你的 brief 漏了，要補上：**
+- low 組 `lowLoadInvalid` 是 26/80。意思是有 26 個 case 跑到一半 load1 到了 8 以上（low 組 loadMax 9.38）。「low80 全 PASS」講頁面結果是對的，但照 harness 自己的標準，真正算低負載對照組的只有 54 個。`finalize-report.py` 有印這個數字，最後交付要保留。
+- stress 的 `sampleGapMaxMs` 是 1069.8ms，目標是 100ms；low 是 222.7ms。壓力下取樣間距不平均。這和你列的「時間對不齊」假設吻合，但不能拿來當作已證實的原因。
+
+**不能說的：**
+- 不能說原 harness 的定因數據全部 PASS，也不能 GO
+- old3 第一段還沒唯一定位
+- stress-6 early1280 的 B1 不能算成重現了前輪的準備失敗
+- 遠端沒跑、VM 沒開
+
+**下一輪：** 用 ≥5ca35dc 的新 source，重新產生觀測資料。交付要寫明「這次 160 case 沒有在新 guard 下重跑」。不要把舊 JSON 補算成新欄位來換 PASS。
+
+只看 PSI 時間假設、不用來交付的話，可以從舊 JSON 每筆 `cpu.monotonicMs` 唯讀算出間距，看超出範圍的樣本是不是集中在很短的間距。這是診斷，不是清洗資料，我沒有做。

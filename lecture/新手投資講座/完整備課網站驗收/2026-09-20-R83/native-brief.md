@@ -1,0 +1,4 @@
+# R83 visual final review and same Artifact update
+Read screenshots/slide-5.png, slide-7.png, slide-14.png through slide-19.png, slide-39.png and screenshots/*memory.png. Review 7 final source PNGs and actual consumer legibility. Update .tmp/course-visual-refresh/claude-review.md final decisions.
+If a substantive error remains, report first without publishing. If accepted, update SAME private Claude Artifact 145917dc-6c65-412d-a76b-b6b77d9a988a, same permissions. Expected next Version 89, verify actual. Source is native/frozen-source.html, exact bytes identified in native/freeze.json. Content remains R81, visual revision R83. Do not edit HTML or source.
+Preserve native/native-receipt.json, readback.html, byte-verification.json with R81 schema and relative saved_as paths. Measure wrapper and compare full source bytes. Write native/content-review.md with actual review findings. Complete native publication/readback and return full result. No VM mutations.

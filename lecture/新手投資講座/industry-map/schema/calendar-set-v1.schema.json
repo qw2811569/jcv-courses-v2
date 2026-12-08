@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "imap.calendar-set/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "calendars"],
+  "properties": {
+    "schema": { "const": "imap.calendar-set/v1" },
+    "calendars": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": { "type": "object" }
+    }
+  }
+}

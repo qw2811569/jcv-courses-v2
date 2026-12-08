@@ -1,0 +1,159 @@
+{
+ "round": "R77",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "R77 凍結私人教材發布到既有同一個 Artifact。只涵蓋發布與原文回讀；未改 source、未改 master、未重做已完成的研究。",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 83",
+  "version_id": "1789858011-c9b8",
+  "prev_version_label": "Version 82",
+  "prev_version_id": "1789856774-4d73",
+  "prev_matches_brief": "brief 宣稱「R76 目前 Version82」；發布前回讀確認現行為 1789856774-4d73，且 sha 與 R76 收據記錄的回讀值 a2779579… 完全相同 → 期間未被他處覆蓋",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定",
+  "publish_call": "Artifact action=publish 帶 url（不帶 favicon/title），file_path 指向 R77/native/frozen-source.html",
+  "version_id_provenance": "1789858011-c9b8 取自帶 path 的回讀結果所回報的版本；未用第二條獨立管道交叉驗證"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R77/native/frozen-source.html",
+  "bytes": 3472271,
+  "sha256": "b63497a48388f587a1cc7c5b534dc590ab7a103b75819f79f0f4a3e48881fd98",
+  "brief_declared": {
+   "bytes": 3472271,
+   "sha256": "b63497a48388f587a1cc7c5b534dc590ab7a103b75819f79f0f4a3e48881fd98"
+  },
+  "matches_brief": true,
+  "freeze_json": "native/freeze.json（同一組 bytes/sha）",
+  "rebuild_policy": "**直接用凍結檔發布，未從主稿重新 build、未改內容**（brief 明令）",
+  "unchanged_across_publish": "發布前後各重算一次，bytes 與 sha 相同",
+  "size_note": "R76 3,466,669 → R77 3,472,271 bytes（+5,602）"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "read with path=index.html + out_dir（獨立本機檔）",
+   "executed": true,
+   "bytes": 3472641,
+   "sha256": "0aeb8ae3cdfaf1bdb271e1cc4c0e915859ddf147204dc042c30fe63cf7fa8c77",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "raw_full_copy": true,
+   "served_version": "1789858011-c9b8",
+   "served_version_matches_published": true
+  }
+ ],
+ "pre_publish_readback": [
+  {
+   "lane": "pre-publish",
+   "mode": "發布前回讀，存於 native/pre-publish/index.html",
+   "bytes": 3467039,
+   "sha256": "a2779579e1e38f4ee97645b3903f99128f41eaa9924dc611b69ac7b986b8441f",
+   "version": "1789856774-4d73",
+   "purpose": "確認覆蓋的是預期的 R76 版本"
+  }
+ ],
+ "byte_verification": {
+  "method": "**在回讀檔中搜尋凍結來源的完整 bytes 取得實際偏移，再由偏移反推 wrapper 長度。**未預設 355/15；355/15 是本次量測結果。",
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "delta_bytes": 370,
+  "core_bytes": 3472271,
+  "core_sha256": "b63497a48388f587a1cc7c5b534dc590ab7a103b75819f79f0f4a3e48881fd98",
+  "core_equals_source_bytewise": true,
+  "verdict": "PASS",
+  "second_independent_check": {
+   "tool": "verify-native.py（R72–R76 同一支，用固定偏移）",
+   "verdict": "PASS"
+  },
+  "artifacts": [
+   "byte-verification.json"
+  ]
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "直接對 readback.html（＝線上那份）計算",
+  "brief_declared_contents": {
+   "藥華故事": {
+    "藥華藥": 22,
+    "BESREMi": 4,
+    "1,143.84": 3,
+    "28.60": 5,
+    "42.175": 1,
+    "17.06": 1,
+    "研究選用倍數": 1
+   },
+   "canonical_44分": {
+    "44分": 4,
+    "合計44": 1
+   },
+   "歷史方向角色修正": {
+    "角色": 1
+   },
+   "模型統計11家": {
+    "11家": 1,
+    "11 家": 1
+   }
+  },
+  "my_09_recommendations_adopted": {
+   "三個日期分開標": "✅ 正文作『公司美國官網在2026-08-31(Mon)發布核准新聞稿；台灣重訊於2026-08-29(Sat)披露，美國時間2026-08-28(Fri)收到FDA通知』——三個日期各自歸屬正確",
+   "名單措辭": "✅ 出現「合格比較名單」1 處、「四個優先方向」3 處",
+   "轉的理由補『已開賣』": "未採納（我原本就標為非阻擋）"
+  },
+  "observation_not_blocking": {
+   "what": "來源列有一行寫「FDA：2026-08-31 BESREMi成人ET核准」，把 8/31 掛在 FDA 標籤下；而正文（正確地）說 FDA 通知是美國時間 8/28、8/31 是公司官網新聞稿。",
+   "assessment": "正文正確、來源列的標籤稍鬆。不影響任何數字或結論，且已在凍結檔內，本輪不改。建議下一輪把該行改成「藥華藥官方新聞稿：2026-08-31」。",
+   "note": "同一份來源列另有一行已寫成「藥華藥官方：2026-08-31(Mon)美國ET新適應症核准」，措辭較準。"
+  }
+ },
+ "embedded_image_audit": {
+  "note": "自線上回讀檔抽出 data:image、逐一 SHA-256 比對本機資產",
+  "embedded_count": 24,
+  "unique_count": 23,
+  "r76_industry_illustrations_embedded": [
+   "cooling-r76.jpg",
+   "human-ai-r76.jpg",
+   "materials-r76.jpg",
+   "memory-r76.jpg",
+   "network-r76.jpg",
+   "power-r76.jpg",
+   "server-r76.jpg"
+  ],
+  "r76_count": 7,
+  "stale_r74_r75_industry_images": [],
+  "unmatched_in_display_dir": 2,
+  "unmatched_resolved": "R76 已查明為 assets/industry-ink/ 根目錄的 iphone-original-apple.jpg 與 iphone15.jpg",
+  "format": "24 個內嵌全為 JPEG；<img> 24 個，唯一影像 23 個"
+ },
+ "press_release_cross_check": {
+  "why": "我在 09 曾因抓不到公司官網（HTTP 403）而誤判 8/31 為錯誤日期，並建議封存快照。",
+  "archive": "完整備課網站驗收/2026-09-20-R77/pharmaessentia-web-readback.json（14,883 bytes）",
+  "verified_now": "該封存檔內含『August 31, 2026』與『2026-08-31』，URL 為 us.pharmaessentia.com 的 FDA 核准新聞稿 → **8/31 現在可覆查，我先前的誤判已有實體可對照**",
+  "my_own_fetch": "我本輪未再嘗試直連該網域；先前兩次實測皆為 HTTP 403"
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "未在 viewer 開啟頁面、未點擊任何按鈕、未翻頁、未檢查投影模式或 details 展開、未在任何行動裝置寬度下檢視。",
+  "what_is_verified": "只驗到 Artifact 服務回讀的 bytes 與凍結來源逐 byte 相同，以及內嵌影像 SHA 與本機資產相符。**bytes 相同不等於瀏覽器渲染正確。**"
+ },
+ "known_limits": [
+  "未用 viewer 目視開頁，互動與渲染一律標 UNVERIFIED。",
+  "版本號取自帶 path 的回讀結果，未用第二條獨立管道交叉驗證。",
+  "未 build、未從主稿重建；凍結檔由整合者產出，我只核對 bytes/sha 與 brief 宣稱相符後原樣上傳。",
+  "七張插畫我在先前輪次逐張審過原圖並看過一張 1440×900 投影片截圖，本次**未在線上頁面重新目視**。",
+  "8/31 的日期我採信 R77 封存的 web 讀取，**我自己直連該網域兩次都被 403**。",
+  "VM 部署與其回讀不在本收據內。"
+ ],
+ "not_touched": [
+  "native/frozen-source.html（未改）",
+  "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+  "docs/self-media/stock-reports/.../pipeline/（評分輸入與 rubric）",
+  ".tmp/course-r77/pec-story.html"
+ ],
+ "verified_at": "2026-09-19T22:47:43.726979+00:00"
+}

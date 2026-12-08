@@ -1,0 +1,57 @@
+{
+  "accuracy": {
+    "aEnabled": true,
+    "n": 0,
+    "reason": "missing_contract_or_data",
+    "status": "尚無樣本",
+    "value": null
+  },
+  "asOfDate": "2026-11-16",
+  "conclusion": "尚無樣本",
+  "coverage": {
+    "claims": 0,
+    "missingContract": 0,
+    "missingMetric": 0,
+    "registered": 0
+  },
+  "diagnostics": {
+    "firstResults": {
+      "hit": 0,
+      "miss": 0,
+      "pending": 0,
+      "undetermined": 0
+    },
+    "hit": 0,
+    "miss": 0,
+    "pending": 0,
+    "registered": 0,
+    "undetermined": 0,
+    "undeterminedRatio": null
+  },
+  "externalCalls": {
+    "ai": 0,
+    "finmind": 0,
+    "other": 0
+  },
+  "generatedAt": "2026-11-16T19:15:45.987Z",
+  "historicalShadow": {
+    "rows": 0,
+    "status": "影子，不計入準確度"
+  },
+  "independentSamples": 0,
+  "inputHashes": {
+    "runReceipt": "dc4ca89eeb59831b1c9d8105c3197cbfc2286dc2006018e9f9eca945fceefd6a"
+  },
+  "issues": [
+    {
+      "code": "missing_snapshot"
+    },
+    {
+      "code": "pipeline_stopped",
+      "reason": "G-DATA-03"
+    }
+  ],
+  "lastSuccessfulFullRunAt": null,
+  "reportStatus": "interrupted",
+  "schema": "imap.daily-blindspot/v1"
+}

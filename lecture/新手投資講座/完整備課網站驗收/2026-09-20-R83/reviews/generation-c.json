@@ -1,0 +1,42 @@
+{
+  "date": "2026-09-20(Sun)",
+  "tool": "built-in image_gen",
+  "scope": "兩張獨立候選圖；未改主稿、image-manifest 或 published HTML",
+  "assets": [
+    {
+      "file": "docs/self-media/lecture/新手投資講座/assets/industry-ink/cooling-r83.png",
+      "source_reference": "cooling-r78.png",
+      "generated_source": "/Users/chenkuichen/.codex/generated_images/01a0bab3-0401-75b0-b41e-8e7211b11809/exec-c0df438f-271f-4d7f-9363-aecf02c1bd31.png",
+      "sha256": "2b495a1397914211783a412182aca49e57cad591aae8f1368aec29832c5ef236",
+      "dimensions": "1672x941",
+      "review": "final edit verified: closed loop and all labels retained; pump/pipe/chip areas are mostly blank with only sparse short pen strokes; muted vermilion callouts."
+    },
+    {
+      "file": "docs/self-media/lecture/新手投資講座/assets/industry-ink/network-r83.png",
+      "source_reference": "network-r76.png",
+      "generated_source": "/Users/chenkuichen/.codex/generated_images/01a0bab3-0401-75b0-b41e-8e7211b11809/exec-d68c8188-723f-4c08-a6a8-ba4435cb7c50.png",
+      "sha256": "44e26044bc5bbcc33e85d87b71a898f06cb39f0aad6bc52545a6edd898a30916",
+      "dimensions": "1672x941",
+      "review": "final edit verified: 800G交換器, four plain rack rails, four ports/fibers, inset-to-main thin black dashed link, optical module callout lands on transceiver body, no green LEDs."
+    }
+  ],
+  "technical_invariants": {
+    "cooling": [
+      "閉合循環",
+      "箭頭同向",
+      "冷板貼晶片",
+      "泵浦",
+      "換熱器",
+      "外部散熱端文字"
+    ],
+    "network": [
+      "800G光交換器具名",
+      "四個光埠",
+      "四條光纖",
+      "光模組電光互轉局部放大",
+      "無RJ45銅埠密陣列"
+    ]
+  },
+  "integration_status": "候選資產已寫入 workspace；尚未接入主稿或 manifest。",
+  "revision": "final-r83-review-2"
+}

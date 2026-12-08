@@ -1,0 +1,65 @@
+{
+ "round": "R69",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "scope": "R69 凍結版私人備課頁同步到既有 Artifact。只涵蓋 Artifact 的發布與回讀；VM 部署由 root 負責，不在本收據內。",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 74",
+  "version_id": "1789844600-41e8",
+  "prev_version_label": "Version 73",
+  "prev_version_id": "1789841242-4ea8",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL；本輪未動 Share 設定"
+ },
+ "source": {
+  "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 4048054,
+  "sha256": "f3954d187709ecb4e2ab2e5b86168fa71cd943915cfa09d3409041d37a7f4738",
+  "matches_freeze": true,
+  "freeze_path": ".tmp/course-r69-phone/freeze.json",
+  "freeze_declared": {
+   "sha256": "f3954d187709ecb4e2ab2e5b86168fa71cd943915cfa09d3409041d37a7f4738",
+   "bytes": 4048054
+  },
+  "freeze_note": "發布前後皆未改 source；我自己重算過，非引用 freeze 的數字",
+  "master_sha256": "6b0ba2a8755af34db9d1116b75aec97b3fb1581cec143b4f8045fb5477ef4221",
+  "master_bytes": 368281,
+  "deck_editorial_r69_sha256": "201cefc0d157f9c9bfa22f9972038feeeef3032e1cc65ccf9a0ddfe717094e27"
+ },
+ "published_sources_this_round": [
+  "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html"
+ ],
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "read with path=index.html + out_dir（獨立本機檔，非無 path 的共用檔名）",
+   "executed": true,
+   "bytes": 4048424,
+   "sha256": "b4cf70dee0bdd512d6ab2a1c5bb16eb7848fae30001dc706acc782a5ad6dd8d9",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "served_version": "1789844600-41e8"
+  }
+ ],
+ "byte_verification": {
+  "method": "raw[355:-15] 與 source 逐 byte 比對，非僅比長度或 sha 其一",
+  "wrapper_prefix_bytes": 355,
+  "wrapper_suffix_bytes": 15,
+  "delta_bytes": 370,
+  "delta_expected": 370,
+  "core_bytes": 4048054,
+  "core_sha256": "f3954d187709ecb4e2ab2e5b86168fa71cd943915cfa09d3409041d37a7f4738",
+  "core_equals_source": true,
+  "verdict": "PASS",
+  "tool": "verify-native.py（不符會印第一個 diff offset 與前後文）"
+ },
+ "known_limits": [
+  "只驗到 Artifact 服務回讀的 bytes 與 source 相同；**未用 viewer 開頁目視**，所以不宣稱瀏覽器渲染正確。",
+  "R69 的 30 頁敘事版式我在 Playwright 1280x720 看過截圖，但那是 build 前的獨立預覽；本輪出貨的 HTML 我沒有再逐頁目視。",
+  "VM 部署與其回讀不在本收據內，由 root 負責。"
+ ],
+ "verified_at": "2026-09-19T19:03:37.202881+00:00"
+}

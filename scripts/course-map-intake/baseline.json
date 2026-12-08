@@ -1,0 +1,32 @@
+{
+  "schema": "p4.course-map-intake-baseline/v2",
+  "comment": "P4 本地收件基準（JC-123）。只是離線比對用的門檻，不是研究結果，也不是核准。courseDate 為 12/19 課程；dataCutoff 依 D4／T06（2026-12-11 收盤，12/02 P4＋P5 對表維持未改期）；researchRepo 為 P5 研究 repo。改期或改格式須本人裁決或 P5／HA 交件定案後走 PR。",
+  "classroom": {
+    "courseDate": "2026-12-19",
+    "dataCutoff": "2026-12-11",
+    "dataCutoffBasis": "收盤",
+    "dataCutoffAt": "2026-12-11T13:30:00+08:00",
+    "dataCutoffNote": "台股一般交易收盤 13:30 台北時間。FinMind 正式收集排在當日 20:05 台北，那是取件時間，不是資料截止。",
+    "researchRepo": "qw2811569/jcv-self-media",
+    "historicalFiles": [
+      {
+        "name": "market-observer-929.html",
+        "sha256": "7a6950e37cee2118c77f1b1c2a72bbbb017c35f7ecf2b48fad8c6f3c823ee16c",
+        "note": "9/29 凍結版，P4 lecture/新手投資講座/分享教材/market-observer-929.html（最後修改 2c542fac）"
+      },
+      {
+        "name": "market-observer-929-rebuild.html",
+        "sha256": "67df2c14bb923e7dccb684629c7a3952bddd3e7a7a779eb2931a046be30955e6",
+        "bytes": 2130328,
+        "note": "9/29 隔離重產版（P5 #113 產生鏈修復，tools/courses-1219/pipeline-fix/；只比凍結版多 66 bytes 來源註記）"
+      }
+    ],
+    "historicalResearchCommits": [
+      {
+        "repo": "qw2811569/jcv-self-media",
+        "commit": "157ca1f658db206ae105664f7b8079f47fb630c0",
+        "note": "P5 #113 合併提交（只對應 9/29 產生鏈修復）"
+      }
+    ]
+  }
+}

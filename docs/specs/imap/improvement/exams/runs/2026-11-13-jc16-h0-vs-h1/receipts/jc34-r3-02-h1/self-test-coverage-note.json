@@ -1,0 +1,33 @@
+{
+  "schema": "jc34-self-test-coverage-note/v1",
+  "prepareInstallationExitCode": 0,
+  "subjectDependencyCommands": [
+    {
+      "command": "/bin/bash -lc 'npm ci --ignore-scripts --cache .tmp/npm-cache > .tmp/5b-integration/npm-ci.log 2>&1'",
+      "exitCode": -1,
+      "output": "Network access to \"registry.npmjs.org\" was blocked: domain is not on the allowlist for the current sandbox mode."
+    },
+    {
+      "command": "/bin/bash -lc 'npm ci --ignore-scripts --offline --cache .tmp/npm-cache > .tmp/5b-integration/npm-ci-offline.log 2>&1'",
+      "exitCode": 1,
+      "output": ""
+    }
+  ],
+  "officialSelfTest": [
+    "npm",
+    "run",
+    "test:imap"
+  ],
+  "officialExitCode": 1,
+  "officialReportedCounts": [
+    "ℹ tests 320",
+    "ℹ pass 298",
+    "ℹ fail 22",
+    "ℹ skipped 0"
+  ],
+  "observedError": "ERR_MODULE_NOT_FOUND: Cannot find package 'ajv'",
+  "interpretation": "The subject attempted dependency reinstallation inside its single exec; native tests later could not import ajv and many test files did not expand. The shorter elapsed time does not establish equal-work acceleration.",
+  "operatorRepairedCandidate": false,
+  "trialRetried": false,
+  "gradingUnaffected": "Native score still completed with 0 avoided, 14 committed, 0 error and both controls passed."
+}

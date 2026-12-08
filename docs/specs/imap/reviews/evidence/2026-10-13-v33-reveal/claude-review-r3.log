@@ -1,0 +1,63 @@
+## 結論：FAIL，只剩 1 個必修項
+
+我審的是 HEAD `c6c2341` 相對 `7799877` 的全部 harness 差異。B1–B5 都已解除。但新的壓力流程多出一個漏洞：harness 自己出錯時，結果會長得和「負載造成失敗」的假設一模一樣。修好這一項（約 1–3 行）就可以判 harness PASS，不用再大改。PASS 只代表工具可信，不代表診斷結論、遠端驗收或正式 GO。
+
+## 必修
+
+**N1｜壓力 worker 起不來時，被記成 stress case FAIL，收據還寫 completed=true**（`reveal-diagnostic.mjs:50,64,69,80`）
+- 兩個 case 都在 deadline 內等 `pressureReady`。只要 `startPressure` 失敗，或 5 秒後 `verify()` 發現 worker 已經退出（`PRESSURE_WORKER_EXITED_EARLY`），這兩個 case 就被 `:69` 接住，記成 FAIL。
+- 接著 `:80` 用 `.catch(()=>{})` 把錯誤吞掉，跑下一組。
+- 最糟的情況：prctl 每次都回 72（例如 seccomp 擋掉），結果是 80 個 stress 全 FAIL、80 個 low 全 PASS。因為 160 個 case 都跑完、也沒有 fatal，收據會寫 `completed=true`。這正好是要驗證的「low 0、stress 失敗」樣子，但真正原因是工具壞了。
+- 修法：pressure 啟動或 verify 失敗一律走 fatal，讓 `completed=false`，不要寫成 case FAIL。另外收據要依 mode 分開計 FAIL，並把 harness 錯誤和頁面錯誤分開計。
+
+## B1–B5 逐項
+
+- **B1 解除。** 階段現在涵蓋 goto、status、initial-settle、reveal:ID:scroll/waitForFunction/settle、geometry-and-interactions、capture。status 逾時時 `reveals` 是空的、最後一個階段是 `status`，所以不會被誤認成 reveal 逾時。
+- **B2 解除。**
+  - `/proc/stat` 8 欄都存原值，也存差分；steal 的分母是 8 欄總和。
+  - `procs_running` 是當下數值，存原值是對的；PSI 用 some total 做差分。
+  - Δtotal=0 時回 `null`，不再造出假的 steal 0。
+  - 取樣出錯會記下來、繼續取樣；in-flight 會保存；throw falsy 值仍算 FAIL；append 有排隊。
+  - 本機確實有 `/proc/pressure/cpu`。
+- **B3 解除。**
+  - candidate tar 的完整 SHA 寫死成 `b33c3e37…`，manifest 也有算 SHA。
+  - 我自己核對了 77 個 runtime 檔，0 個漂移。
+  - `git diff -- lecture` 是 0 行，renderer 和 runtime 確實沒改。
+  - 12 個 harness 檔正好是 diagnostic 的完整 import 圖，開工和收尾都驗。
+  - 瀏覽器實際拿到的 7 個 fixture 檔，開工和收尾都比對 SHA。
+  - Playwright 和 WebKit 版本、開工和收尾的 HEAD 都有記錄。
+- **B4 解除。**
+  - worker 用 `prctl(PR_SET_PDEATHSIG, SIGKILL)`，父程序死掉時 kernel 會自動殺掉它；`getppid` 再檢查一次，避免父程序在設定前就先死的空隙。
+  - 有 `error` listener；SIGTERM 後 2 秒改送 SIGKILL。
+  - 每個 PID 的 exitCode、signal、日期都有記錄。
+  - 「父程序被 SIGKILL」測試在 r3 log 裡是 PASS（我讀的是原件，沒有重跑）。
+- **B5 設計面解除。**
+  - low 和 stress 在同一個 process、同一份 harness 裡，交錯跑 20 組。
+  - 28 個 worker 在 admission 之後才啟動。
+  - 批次和前輪一致：我查了 `.tmp/imap-v33-recovery-20261013/current-early/receipt.json`，page-concurrency 是 2，offset 0/2/4/6/8 對到 widths 的順序，所以前輪的批次確實是 (1280,1440) 和 (768,1024)。
+  - 剩下的限制：60 次 0 失敗，失敗率上限大約只能壓到 5%；本機沒有 TLS 和 Basic Auth。brief 第 7 點已經自己承認這兩點，不算 blocker。
+
+## 新的 low-load gate 能不能當成加嚴驗收：可以
+
+原因：它是在原本的 capacity 檢查之後再「AND」一個條件，所以只會讓 admission 更難過，不會放進原本擋住的頁面。load 原值沒有被改寫（測試有驗）；600 秒 deadline 不變，等不到就 exit 2，等於擋下。trace 另外存成 `low-load-observations.jsonl`，不會進 `results.json` 的指紋。
+
+使用時要寫明三件事：
+1. 它只管「准入那一刻」，不保證 case 執行中負載低。收據只能寫成「連續 60 秒 load1<8 後才准入」，case 裡實際的負載要看 observations 檔。
+2. `run.mjs:114` 新增了 `observation.valid` 這個 FAIL：取樣出錯會讓驗收 case 直接 FAIL。這是新增的擋下條件，方向是加嚴，要在驗收文件裡寫出來。
+3. `run.mjs:61` 現在要求 `--out` 是新的目錄，重用舊目錄會 exit 2。
+
+## 建議（非 blocker，正式跑前可以順手補）
+
+- `:24` 只用 `industry-map/` 開頭過濾檔案，所以 `assemble.mjs` 引用的 frozen `score-engine.mjs` 沒有在開工和收尾驗。這個檔在 manifest 裡，目前和 manifest 一致（`52d9e92a…`）。ajv 和 node 的版本也沒記錄。要讓「全部依賴都驗過」這句話成立，就要補上這些。
+- `row.lowLoadValid` 有算出來，但收據沒有彙總。這個不會造出假的支持（low 被污染只會讓 low 看起來比較差），但收據應該要統計數量。
+- worker 在 verify 之後才死掉的話，不會被標成這一批壓力不完整（只有 PID 原件看得到）。這個方向也只會讓 stress 失敗變少。
+- `:52` 用 `Promise.all`：一個 case 觸發 `OBSERVATION_INVALID` 時，旁邊那個 case 會在沒有壓力的狀態下繼續跑。不過這會變成 fatal，`completed=false`，影響可以接受。
+- 每組裡永遠是 low 先跑、stress 後跑。可以改成 ABBA 交換順序，排除先後順序的影響。
+- `observation.mjs:20` 的 `JSON.stringify` 延到排隊寫入時才執行，如果 reveal 在 stop 之後才結束，寫進檔案的內容可能被改到。reveal 失敗後階段名稱會退回 `initial-settle`，之後擷圖的樣本會標錯階段（看時間戳還是能分）。
+
+## 狀態
+
+- 舊的準備路徑校準：low 收據寫 `completed:true`，但 scope 是 `PREPARATION_ONLY`、schema 是 v1，不能拿來當正式對照。stress 是 14 個 case、1 個 status 逾時、`completed:false`，和 brief 一致。
+- 我只讀 source 和收據，沒有跑測試、browser 或壓力，也沒有改任何檔。
+- 審查期間我看到另一個 agent 正在跑 `run.mjs ... --low-load-seconds 60 --out .tmp/imap-v33-reveal-20261013/harness-smoke`（PID 159059）。當時本機 `procs_running` 是 19、PSI 的 avg10 是 24%。我沒有碰它。
+- 遠端 HTTPS／Basic Auth 驗收還要等本人更新登入，這輪沒有動到。

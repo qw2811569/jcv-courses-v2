@@ -1,0 +1,816 @@
+{
+  "schema": "p4-v35-stability-integration/v4",
+  "base": "3b8e259a5d03faaef5c5eeb070b5ccc3a74424f0",
+  "sources": {
+    "S1": "f399f82cf4a3b7dd4f089ab2ea565aa7fa14d6e8",
+    "S2": "c1e669f140448c0870c705a575538be428aec5dc",
+    "S3": "237bc7d39d8d63be7cd51e034166cf06279d4817",
+    "S5Plan": "002363344820d92942c38815f3b18808aa0405f5",
+    "S5Prior": "166079366c141ae0001342e8ae668a33eef54263",
+    "PR20": "c0cf2211b806c2332cd08ba188b6558902c4c884",
+    "PR24": "54ecc9a67c74fa2592e2eeb192d62752eb8cf847",
+    "Ruling5Input": "08eb2330bd6120b5342b30c241eb9e7fd23cc872",
+    "PR27": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+    "PR28": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+    "PriorCandidate": "2e5c0d9041d7e8d5a80b1158a1eff775ddf9ca17"
+  },
+  "runtimeEditedByIntegrator": false,
+  "files": [
+    {
+      "path": ".codex-review/s1-free-gates-repair-r3.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "9906d4f38cfe980095d4752395ea9c481d39ae9711dfaf8ee14a2fea39764ebb"
+    },
+    {
+      "path": ".codex-review/s1-free-gates-repair-r4.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "9690f803747099becd159bc56cf07b99017c50e5247e4c3683e007ee530dcd23"
+    },
+    {
+      "path": ".codex-review/s1-free-gates-repair-r5.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "ff99276dcaddb856215c749e1c033349744f0395bc9d68fd63ec5ffe98a9cf59"
+    },
+    {
+      "path": ".codex-review/s1-free-gates-repair.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "dbe36438ae58c40c84b5d778f565ff00029a59fdd440a5db96d288d8554f4dfd"
+    },
+    {
+      "path": ".codex-review/s1-free-gates.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "366704ba6d46d2f11ba0878d380952f517a225ebbeea38343cbadf68872b4f05"
+    },
+    {
+      "path": ".codex-review/s2-aligned-fix-r1.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "11d28e7d026585831c70bc9ef213bf596390e43ee9753c1be30838041949af82"
+    },
+    {
+      "path": ".codex-review/s2-ruling-r1.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "abd5dc450f3ab061b9295a9414c195a92b44998fea7dd75b8d291f89a9df0156"
+    },
+    {
+      "path": ".codex-review/s2-ruling-r2.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "e88cabe5ecb68e9d533d531e6f70432047839fa218fd37f107b9e242e7b0e1e0"
+    },
+    {
+      "path": ".codex-review/s2-ruling-r3.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "6936fd138dd937cdfe9b549daea4d1eccefadac39f7ecfcc1b53a6d5925d2f32"
+    },
+    {
+      "path": ".codex-review/s2-ruling-r4.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "f211814b73fcd8bc138760751966c1cee6d78811578ebd7d628f1b39c557312a"
+    },
+    {
+      "path": ".codex-review/s2-ruling-r5.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "a57e51fb92e1d64d47109eaf27477502bb70aa2111343aaeae5872807ab55734"
+    },
+    {
+      "path": ".codex-review/s2-ruling-r6.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "470497cbb8efdb735687bb7eee65611f1ecd310afdfe3886fd20ce72f4dfe405"
+    },
+    {
+      "path": ".codex-review/s2-ruling-r7.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "80a4bd0f33a2d83f8cd73feb660b59b282e5c8a537cffd473e3923b180dd7a89"
+    },
+    {
+      "path": ".codex-review/s5-ruling11-profile-guards-coordinator.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "44fe4d217dd6c6d531a5a7a3779075a5a9eac2f8fe446fb5b9fe855996c1572a"
+    },
+    {
+      "path": ".codex-review/s5-ruling5-publish-build.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "7562a98b80f425bf55e024ed0613156e600fa2e65b4e58bca4363406e9e79001"
+    },
+    {
+      "path": ".codex-review/s5-ruling8-coordinator-intake.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "da1f4800d6e99a37cbe7b51825f551b95418c9df1b3752b2c7fa0e75fcd226ce"
+    },
+    {
+      "path": ".codex-review/s5-ruling8-listing-persistence-r2.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "b5fbd65d4d7d124aaa6f7214c7ac4f170255a6c947c8fad122f09258a0d456ed"
+    },
+    {
+      "path": ".codex-review/s5-ruling8-listing-persistence-r3.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "cd7548cd75ef43cc3d69eb9b85fe805af0c6e358611cc0720cd3fca7fc44bf66"
+    },
+    {
+      "path": ".codex-review/s5-ruling8-listing-persistence.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "8241b524a615512a852817b46cb35e6cba81ecabb7ccf1c0a21d4fb3e134f4b2"
+    },
+    {
+      "path": ".codex-review/s5-ruling8-r2-coordinator-intake.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "b0393645b3d91f7f7fd5aaaefcddcfbdf98cbf18f45473ec4fd88ef364f7e36d"
+    },
+    {
+      "path": ".codex-review/s5-ruling8-r2-pi-build.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "57ce5b3b181dcd6ade0abb5c9549ec22f73e2a3c6afa948a2a798dade0363fd6"
+    },
+    {
+      "path": ".codex-review/s5-ruling8-r3-coordinator-intake.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "91fcc2e64549fd41b310cc2045bfd99cf3c074ec7154c821057e08b226407ef8"
+    },
+    {
+      "path": ".codex-review/s5-ruling8-r3-pi-build.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "3ceb1b47b83c15d0d321c04637c53760a6dd04fdcc31387aac26c7758a2e3e42"
+    },
+    {
+      "path": ".codex-review/s5-ruling9-admission-opening-r1.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "6499826f85f648a525ec41c339066cc166d88f226cfac6e87cf4888023fe3dc8"
+    },
+    {
+      "path": ".codex-review/s5-ruling9-free-profile-diagnostic-r2.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "b9a56fdaeecb1d901f97e9d32e888ff20045c3adf936bbc7a2f88608b167f3e4"
+    },
+    {
+      "path": ".codex-review/s5-ruling9-profile-contract-workorder.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "8fc1254d1b221af10c1ece6101af89a18fe0741e6ce6e868e530804c0ad88a03"
+    },
+    {
+      "path": ".codex-review/s5-ruling9-r1-coordinator-intake.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "9af980ca0e3cf1a8ff378358a5977ec8120ea4bc158785b56ab9a86f1ee56f38"
+    },
+    {
+      "path": ".codex-review/s5-ruling9-r1-local-tests.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "b966015d1793af4857c9e0220dcc71abe8dc50eed49afd56cf81ae99e8966cd8"
+    },
+    {
+      "path": ".codex-review/s5-ruling9-r1-pi-build.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "fb2066a5b0aed878fd79dbcedd4233fa211b3f351fc0d10940e5d5a4b4ab9016"
+    },
+    {
+      "path": ".codex-review/s5-ruling9-r2-coordinator-intake.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "1f2fdae2b96bfda52942b5e9a8bd2514dc44a266a2bd1b87afacafc237b0ca46"
+    },
+    {
+      "path": ".codex-review/s5-ruling9-sampled-null-fix-r2.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "28403bfddf5d2134a4704272f05ffd4c61ed70d390e317bd227e6ee7243ba566"
+    },
+    {
+      "path": ".github/workflows/imap-market-migration.yml",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "436c3bcb98444ecf4c67c1fcd4f68dc82d51fbaee0deb7a6d54dbb3ea0cfe8fe"
+    },
+    {
+      "path": "docs/specs/imap/2026-10-22-alert-acceptance.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "f35e1631c5356c8e31e3bfdbed11722656297a46ea3279faaa569be2396625c6"
+    },
+    {
+      "path": "docs/specs/imap/market-migrations.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "e5584d7a0b14c1e0bec1b5a5133d32326ac88fe742064f5b5564ba9347b8b3a5"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-22-stability-s3-pi.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "ebfd197ebe77601dc98324e1e4e1149773da3a63670e5c799315cc25efb0ff18"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-23-finmind-invalid-diagnosis.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "6c240b96f3d081b189d9ceef7d79c28c4f7bcaaabc40cb99c25b854870f4cd37"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-24-gdata05-diagnosis.md",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "666ba44e4fac0ef2ca09791ae93f27419b2bb3d6460faec4ccc6de34d54c350a"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/02f775fe-04d9-49ac-8f0d-f4fdc8be902f-finish.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "a57c9a3bf9a5f54d0fe8f23ab220c33524bc1c155ae4b188d171cb159c46e42e"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/02f775fe-04d9-49ac-8f0d-f4fdc8be902f-start.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "437b7f46a922bcfa1f041f321df66448cba2946f0ad72fa834d761bb0824e870"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/205beb3c-2872-466f-8334-29205ff05657-finish.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "a03a90e6ec1ca7bf668fb818c86d0b4fa624852f548cdb998c4d2d57692e9d19"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/205beb3c-2872-466f-8334-29205ff05657-start.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "9a65ce94bf970c687c9b02822c94c0375b40db328b9cc7ae01814dd6eec62c38"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/36d29a8f-f42b-447c-82e8-32f2cfcc21f3-finish.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "589ef8921963e23be0120397d5c3c2b33ca7534c9fca9ad622ca957b5ce6a50c"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/36d29a8f-f42b-447c-82e8-32f2cfcc21f3-start.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "ad1dd1e863750f946ff572819e1366ed314e39265493cecfe4aa08e5d81dc56f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/984255fd-f9ab-428a-b103-41125c85f2de-finish.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "b8351a5a9668a36ff14b2d4ae6a0f9e62350d13494ca4d3ca6dcd335c33806c6"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/984255fd-f9ab-428a-b103-41125c85f2de-start.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "65dda1cdbd7494d23cf0cbf9b91d029dcbd0f2a23ce892e91bc3d07a4f660316"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/access-closed.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "599aaa0d1e28ff605b9dc135a7c2049ada978a610395a93d5f1028b7abc1efd6"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/attempt-summary.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "2ac6ae309abde3a9f323ae241ed3d5c25ea104eb94c2b0233c7bf8469b9ecd19"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/ci-acceptance.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "8170cc6351808994c50d1fc2dd0c48f878d47bc702d618fd317dcab11ff07843"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/ci-complete.log.gz",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "17bf81d40d49c194761ca27a999b9cc5032b56a3e81589ed18094f16957bd376"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/ci-jobs-final.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "24210250095ab8c5d2e7d6a605309f44237d6f467875c6e6c5f552d0bda44852"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/ci-run-final.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "0ebb42b6da0c19f4f7d4d4a2bfadfc3fab13d8120bf038be70179eef330025e6"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/ci-source-equality.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "388bdef2bd49db552119158b0a970a897e54324d4a2bf5b5d18b20f2f5752434"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/closure-source-receipt.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "f0950976b13282beb519899d1a8cfbab4f519103b7cfa59bc32e319af6c4f014"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/d0285ab5-f479-4831-a333-f1351a420880-finish.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "aaeeb563fd2cc486450bbcafad71753d07422bbbf5a8013b1c964c870e68db99"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/d0285ab5-f479-4831-a333-f1351a420880-start.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "e01414c68e5d6fb73307cbecaa617046ce39d02bb7090646016f5f26f52eae06"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/de942842-b61f-4ef8-a74b-5a055a803766-finish.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "a43af114a8572db6f6e28c451b1a9ad8bdee1138dd30d12516af656a66a72c3a"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/de942842-b61f-4ef8-a74b-5a055a803766-start.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "d60023e5651edba4cef6a4365c77e0fae16ebb654d46cd2460d821ef5a7c8144"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/delivery-manifest.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "b81f28259cdf89511c2ef03e870e2e3595b4f98c1fb16e9664d2a83a3207c009"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/ef4a4197-19c3-46ea-916d-be32b0ec357a-finish.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "a1ec037d8d9a396e3b88d66b8a0f2c7481d2c2ca7b45f9e8002a60e30d21340a"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/ef4a4197-19c3-46ea-916d-be32b0ec357a-start.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "31a290d40ba0507279a60afd539fa02e125b5996166bcb0dee394f92b5a83396"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/evidence-normalization.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "ca5019f7f0825b9387fb2fafff151777732edff961dafb3a4420aae8ee077867"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/focused-final.tap",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "ff1acef401b112b674b78c951d63c7a9929ce7eb52c8327248d754e5b9810463"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/historical-red.tap",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "f19f473a58d2c268e78f7dd1c66d8b378257dbe730e741ba2821b41ceea3b2d8"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/local-test-receipt.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "3bb86da6af03070cb831d3ef718a971d27b82eedd1ad73e9a2e6a7fd8948cea7"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/native-preservation.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "a94b197e0b5308bc6fc1111d5ecb16c4843c81cd76ac1d2b2f5f3c155868559a"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/official-raw-summary.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "d3d783b66ebe21ec6ad64ae3321adddec71e78c7daf6eb15f703671dc3131cb6"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/pi-review-receipt.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "14e8b59be92dbc0d928fcc1f65cb1f097838856825957b3ee87f37d71d88a47f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/pi-review.md",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "2cb0e6ba50233e7cf5c1f037c7124bb2ac1342eca70684739a79190ced65c7e6"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/publisher-journal.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "8bb9693017b3367365c4ea58606a653574ddac7322faec0dacf0ad4ea653c918"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/raw-indices-today.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "9cfb91c9e06e4ee41ca2f16786d524a62859ab575f5f2ad482b7426188e41488"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/reader-summary.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "19a0cfd105cdeeffda16ee99ff7f257e82c9346215cf9aab0da5f7424783731e"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/refresh-state-today.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "4be199ef0ce2958282027d1a521959080c4de70042d0519648424aab2c562f29"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/regression-red.tap",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "8cbf00e4b95b5dc7ebb8b190af70e4bea76b35e62a1765528d4ae3324ed0904c"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/research-calls.jsonl",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "fc2e271075407e4c0d57d93e7e1794fa3d5f8aa3a979b544876150b594d87c2b"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/research-gate-status.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "a73ca9f93b70c77f923878ca0da8004850ed07d2884573439907f2238a7e9302"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/research-ledger-export.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "51c613b7b4a436f1ed276afc24c25f9394a45c4555d7b6d30637f6723c277992"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-23-invalid/research-probe-result.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "9e526dc5ac9964aa9a4543fbf10a3095232dc4ac09cc775786bd92a1249f307b"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/SHA256SUMS.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "fcd6baf97486223392d9c13b8bc632a5b858d2ba243d3281372f57e30ee4eb6e"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/access-closed.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "85f93bfee8950eefe894c9a65aa2747e07d6b5652b669beae5ea6f152f681808"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/attempts.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "d27cc9c76fdb992ff2f1aa8fa44020d793c70677e8316192fd32b951f8cbcdc5"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/ci-acceptance.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "ed2a7107070c12c541755ea32e981c45b0f87dc6f3e6a8c7a1afeb6e5456e56e"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/ci-imap-final.log",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "c1815c412ac44aaed8f7ce58dcb3d08c5216c10f6af2845396fa47d6eb4f3b61"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/ci-jobs-final.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "f59816f8b4156146fd9d3e3f055c5737cfadb3f81188f9eb0afa0d3130c0a39e"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/ci-quick-final.log",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "91dd1d27e78772672a28cd575b806d6f5e9114cf1931a489b57293bb4c4380f9"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/ci-r1-superseded.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "08581022fe5cdc26172fb1b38b305a0c9e0805c8aedae8be25f1c6faf21d67b3"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/ci-r2-superseded.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "f2850ed386cf99ef0d1bef15d59ad9c8dc73a52c87a027f4d51145d6a4c372b7"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/ci-run-final.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "34e8bb92df0f00a9b7803bd0c0af90398395a52fb669d9405ba9d6f551198b2c"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/ci-source-equality.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "7a5cb7fb495c29f970cbf6c38799f14ba588cd50ae5736c2615432fc4d35a9b9"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/cross-checks.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "9398b58dde079de33bda8581556fb6a1c34c38778b84c581013f9b4bbe0adf1d"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/delivery-scan.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "644caa5bd2611df6c96998cc408425469266515a5f96623e81a6c3e46082d059"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/development-suite-deviation.tap",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "18ff5116c7d26eb70fdf91a5b0a6fabef69ae0ebf2f73b265828a44fc5bf0aa0"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/execution-deviation.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "cfd48487c45130bbfd59d5d9b2e63d9937a79f62585fa6217c5dcb37c20d37bc"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/export-manifest.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "5721f39c8c58d32be020e5db2da91bace59ad3f858475075b2a0773f2a6dcf79"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/focused-final.tap",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "95ddd0cfa0f36d4529512a85025e9ae7104266f23bd289c36c0bc6fe30e3b97f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/focused-r2.tap",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "869b78918852fe10a3428252cdf22c095deb01ae1fabe7b25c410c053624229c"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/focused-r3.tap",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "48ae5cd7b9beae2018e654d31b96a0b0a531025c5e3789b8b56340986627523c"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/focused-red.tap",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "166088bc811181465187f064fd0bce99804964ef75de0355567588d80804b18f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/journal-scope.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "f961d971365c77b43b67c85978d9a6da031cdcb55fabf3e2cc2a2d8be1cf5967"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-brief-final.md",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "ff661a22fb6a9d1f321fcc5095aaa33f2c854db7ead15e65bab2cc99b0768ddc"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-brief.md",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "ca5636d9ba5912a280526d68dcccdd027d89f0ac2ef32f85a2c6f8a998f42a9b"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-manifest-final.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "a7f3b180d13f7aace49517cdf13a64fce55f9f88718518cfac87d81863c10353"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-manifest.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "344b9d5ca3453240d5cd0dcd6f6d53ccb969c73e508c062e644c077344d43f5a"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-r2-receipt.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "4e1abcda5ee936b43b6524a8ad1e7aa5cec1acf59e41eb0b3bf2e3ce41801f34"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-r2-review.md",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "5ff69f5703fa8e7e0795efc272b1dcfe4fce786ab53608b23ab494a2907daa3f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-receipt-final.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "c01bf56cc62d7c9080f0f06adf884de7215e17fe1dd2ac3f445f6e1c5b709007"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-receipt.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "8314804f2e29b361d3ff6db4087ad5d20b4ee86ee905bcc15e6a99d4fea92bc6"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-review-final.md",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "c4985f72dab795a460045562b73d83d3d638ff0c68f06322befe2c2199155c22"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-review.md",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "7644df9e74dfa05c0c98606f4903cc2ff99049384df5b334f7c952f524fc4136"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-verification-final.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "0eabb693f22d787ed89498ffaa4c32e0f1c113588e2006d8412e5816535b0a08"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/pi-verification.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "e353471ed3985f4f0202e79f090bd7a0acd528c115d4586d136cecbcf47a6122"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/replay-result.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "aa85c4a6bc91cc913dfe457a12c65be832dbff535dace50c3fba5fdd70e39b47"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/replay.mjs",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "a865d99da2e4b7f3e81ba2477b1dbad8e6385bd68f139da5cef76b22c21112ca"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/scope-check.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "3f83b9915ff8e5e58e8a7fd7bfa4bc21a2692e42de2752dd52a4511b55f4ad3a"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/summary.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "13733a9ea49b003750b4e196735f843a9f8d88eff53279d5c6b1ad710eca6c9c"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-24-gdata05/trigger-records.json",
+      "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+      "sha256": "3d58e254e593e865b2ca21ae709099208e13c612888b4bec91b23d3cde534ec5"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "6627663397809821ce86cef7627592227256d1054d319a07882731a858cdad5b"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/baseline-admission.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "95cc0372c3dc7182662563e94332f17adbea9d62a2f561977a29b542dc8d9337"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/calendar-closures.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "df683b19f67fec44b54d5842bf575d71ba6e41400c43ba441ef7956bb0851a1d"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/calendar.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "1d72b8c12f4e0fbf98217fbbb4ab1821b3202fd303f20325399bc7c102f73e5a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/data-tiers.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "fad6d691ba6368ab52db0bba9ed05eebaf95e78afd65ac0ba0ca3437fcb58b5f"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/filings.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "98e1fcb2ec69ae09b86358d38852cca9faba30d94692082fa0d1b6a587337d9a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "d553d8c7d738449411f3c0844b98f2c3f25df266bcddf526618d37f4c8eb6750"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/live.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "c18f6c0fb912d34557c55cd9c5ed99d9295de88e9f661f4e81ee3e5c82d40994"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "edc2470e59519a293b020825083b22b32755bbe3b114ed2166b1ae85c6a520a7"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "b76df90dc7b9bfd4d36adcc8e8cad32b271004e4bf10948558aafa7632d3cb97"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "3bd28ee02665159d4dcf1f2691c02c500fdd30574fafaf5c31b4b3f893043e1a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/manifest.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "90eabafef15b4659566e42ef94c945dd75e626fe2624325bc4545bec4b1a7131"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/tpex-2025-page0.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "5a9fa7ded68777ea68e0bf6ac09142374325c8c56dd9079f85ee296370127ebf"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/tpex-2026-page0.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "1baa7b38a0a0803ea485b51e671d3c80fe4d46f0552f3082d0ea68b12eebeacb"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/tpex-all-last.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "3687c39a872c212d745d6e5e341d1c1e85ed8cb552332d4e90b2d59712050abb"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/tpex-all-page0.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "f5404067482fc9b699b281ce071a821eb335dc928bceca4818436f6e2d4384de"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/tpex-all-page1.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "a81aca3f5a9cfb7af4007ddfa99482378c1469b05d4d608acd6252041d4b60d5"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/tpex-delisted.html",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "1b2d900b7727597d0e65c472546b2b896670622dd18cd1314c1e1da8638809a1"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/tpex-profile.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "88903c26922eee2847aa399698ba6713ffa40a0a8631ca84af4a4b6fe8fc3d5a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/tpex-tables.js",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "085fd65b4e15e2af4f3adb3f256f0058d0176dd2d98ce53217ede16667a04a90"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/twse-delisted.html",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "bfcbd0d99af8d4a67e2013215503233c8a681634caae4792dcb774f123764f8a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/official-20261023/twse-delisted.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "b5e2c7a94e40503482d9d74e8be9c0e7ed9df58fd14805b90d63e7c3f47bcd50"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/official-actions.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "2a4414a5a04c74b27f6f9ce8152925b6c80c7765c7e19ad8fc989bceac42d819"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/official-universe.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "81a0f0817300ceffbe08a15561c80fada73b4278fb51dc59930be07ac5d77138"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/publish-calendar-compat.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "9d7637e6517c50ed2c88ab6a5b1e53ad7bd0b05cbbe9b23d29770a7c15fb6d4f"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/publish.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "bb31961e87d9e3d115a701633e20657ed9971b1f1c3f875ff66b55477365dc71"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/raw-store.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "503204db820b89ba90cb97ebb7ba44a186a7b09b9c202282a31df6c0d665548d"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "4ca77351257b042175066cdafd5d7defb8737652434fb1ae97e3f2833220f105"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates-compat.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "9e2d1874cecbe75409fa7cf4706c52e47da0b98bc4339de448b064a5b4d77fbb"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/s1-free-gates.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "eb3b2d2894ccb164b9a54c8bbd2f47b934af056836bb69199d6b547c5cebe3a5"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/s2-regressions.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "e8a6b4cc166116806c25d62af50a0770a2b9a31f5c1b6cce4c56e64269d13294"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/s2-stability.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "c256a7a22929389dcec79ef10a5ae46a64282dfa62f7447040dd79c9c5b2f4c4"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/calendar/2026.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "a3bfd9f91eab39979fbc2f252a7248229813189e314e39f9b1ef07d7bf93ee73"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/calendar-v1.schema.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "829775fec22349f685328c542732f5874de276db0b18f0c2193488325e9c81a3"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "26d61f564037fe1d6c4493961e0da52184a7971a719325ace09083fbf943b3fe"
+    },
+    {
+      "path": "scripts/imap/production-monitor.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "7789552400b8f3a0b6aa84ac57c97ed6645a8240ce2c145b931396ae03b0a3f7"
+    },
+    {
+      "path": "scripts/imap/production-monitor.test.mjs",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "6d5dfaa9819bcccf0df8abf764806ab5132bf58170930f28581e3ee71de42329"
+    },
+    {
+      "path": "scripts/imap/units/jcv-imap-monitor.service",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "d082cbab69d4b04807d32465fc7f39e4f75f5e72c00bd30768b168bc9e9215d1"
+    },
+    {
+      "path": "scripts/imap/units/jcv-imap-monitor.timer",
+      "sourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "sha256": "e04efdb3f27ad4df92119acc88da80005ce32e3b21a7e8f15ea65485a4f50e72"
+    }
+  ],
+  "previousInventorySha256": "88a4e5d882911523ecbf33bf6fd4cfd696ba01658abadb758a326979ad92a2e7",
+  "previousInventorySourceHead": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+  "coordinatorDocuments": [
+    "docs/specs/imap/v35-stability-source-inventory.json",
+    "docs/specs/imap/2026-10-22-v35-staging-acceptance-plan.md",
+    "docs/specs/imap/2026-10-23-v35-stability-integration.md",
+    ".codex-review/s5-ruling12-integration-coordinator.md"
+  ],
+  "ruling12": {
+    "parents": [
+      "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+      "9138b82c3ed81d5614b67a419f920c18438b4c31"
+    ],
+    "runtimeAndTestsExact": "f40b2df14e9feac9df23741d5a6cbb9d8f14b160",
+    "incomingExactDocs": 39,
+    "overrides": [
+      "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+      "lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs"
+    ],
+    "recipeTask": "task_e_6add288cd47c8323811cb9a866f2f5d2",
+    "newCandidateReview": "PENDING",
+    "noCount": 1,
+    "historicalNoCount": 2,
+    "deploymentStopsRetained": true
+  }
+}

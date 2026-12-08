@@ -1,0 +1,17 @@
+✔ public state does not leak options, future prices, or unchosen news (33.100084ms)
+✔ teacher control and actions work without a login or bearer token (15.364959ms)
+✔ opening price can be set only while ready and reset restores the rounds initial price (21.629125ms)
+✔ invalid opening prices are rejected without advancing revision (63.935583ms)
+✔ five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides (62.851625ms)
+✔ settlement price is required and must be a positive number without advancing revision on rejection (76.608958ms)
+✔ state survives restart and reset advances revision (23.824667ms)
+✔ same-origin CORS and body limit are enforced (7.241834ms)
+✔ direct entry through a symlink starts the real HTTP server (49.890084ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 400.585125

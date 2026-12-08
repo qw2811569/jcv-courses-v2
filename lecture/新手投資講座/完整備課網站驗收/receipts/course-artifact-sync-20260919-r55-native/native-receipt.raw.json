@@ -1,0 +1,95 @@
+{
+ "round": "course-artifact-sync-20260919-r55",
+ "as_of": "2026-09-19",
+ "session_model": "Claude Opus 5",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "same_artifact_both_urls": true,
+  "same_artifact_evidence": "every lane's tool-output header printed the identical artifact id 145917dc-6c65-412d-a76b-b6b77d9a988a and the identical version id 1789823195-1c1d",
+  "private": true,
+  "sharing": "unchanged by this round; this lane cannot and did not change sharing",
+  "new_artifact_created": false,
+  "pre_publish_version": "61",
+  "pre_publish_version_id": "1789820736-6983",
+  "published_version": "62",
+  "published_version_id": "1789823195-1c1d",
+  "publish_label": null,
+  "icon_or_title_passed": false,
+  "capabilities_passed": false,
+  "contract_passed": false,
+  "pre_publish_native_read": "read without path before publishing; header reported owned by you, private, version 1789820736-6983",
+  "pre_publish_live_body": {
+   "version": "61",
+   "version_id": "1789820736-6983",
+   "raw_bytes": 2260510,
+   "dewrapped_bytes": 2260140,
+   "dewrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+   "note": "V61 is exactly the R54 body. The delta this round is measured against it, not against any intermediate build.",
+   "delta_bytes_vs_new_source": 11900,
+   "local_copy": "prepublish-v61-raw.html / prepublish-v61-dewrap.html"
+  }
+ },
+ "source": {
+  "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 2272040,
+  "sha256": "263d790a2a797a8d3c2db583dcbe3786e9483ae3a0e211229b4d2bc7c4533e45",
+  "frozen_source_json": ".tmp/course-r55-design/frozen-source.json",
+  "sha256_expected_by_frozen_source": "263d790a2a797a8d3c2db583dcbe3786e9483ae3a0e211229b4d2bc7c4533e45",
+  "bytes_expected_by_frozen_source": 2272040,
+  "matches_frozen_source": true,
+  "verified_before_publish": true,
+  "rehashed_after_all_four_lanes": true,
+  "changed_during_round": false,
+  "version_control": "docs/self-media is its own git repository (git -C docs/self-media rev-parse --show-toplevel = /Users/chenkuichen/app/test/docs/self-media). The earlier round's claim that this tree is unversioned was wrong and is retracted here."
+ },
+ "wrapper": {
+  "prefix_bytes": 355,
+  "suffix_bytes": 15,
+  "total_bytes": 370,
+  "source_bytes_inside_wrapper_unmodified": true,
+  "source_substring_occurs_exactly_once_in_every_lane": true,
+  "arithmetic": "2272040 source + 355 prefix + 15 suffix = 2272410 raw, measured on all four lanes",
+  "no_other_transformation": "the source appears verbatim at byte offset 355 in every lane; nothing inside it was rewritten"
+ },
+ "four_lane_readback": {
+  "lanes": ["long_path_index", "short_path_index", "long_nopath", "short_nopath"],
+  "raw_bytes": 2272410,
+  "all_four_raw_sha_identical": true,
+  "raw_sha256": "b8cc511b3d2ba0d6aa6b582ab2e18ea838fc51adbe12c9d49cb4574267ea1ea7",
+  "all_four_unwrapped_sha_identical": true,
+  "unwrapped_sha256": "263d790a2a797a8d3c2db583dcbe3786e9483ae3a0e211229b4d2bc7c4533e45",
+  "unwrapped_equals_source": true,
+  "per_lane_detail": "lane-bytes.json",
+  "independent_local_files": {
+   "long_path_index": "lane-long-path/index.html (own out_dir)",
+   "short_path_index": "lane-short-path/index.html (own out_dir)",
+   "note": "the two path lanes were given separate out_dir values, so they are genuinely two files on disk, not one file read twice"
+  },
+  "no_path_cache_reuse_ruled_out": {
+   "method": "both no-path lanes resolve to one local file whose name is fixed by artifact id + version id, so the second read can only be proved live by deleting that file between them",
+   "shared_local_file": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/e3453826-7e28-43ef-8177-6aff378ebf52/tool-results/artifact-145917dc-1789823195-1c1d.html",
+   "long_lane_file_mtime": 1789823215,
+   "shared_file_deleted_between_lanes": true,
+   "deleted_confirmed_absent": true,
+   "short_lane_file_mtime": 1789823224,
+   "short_lane_file_recreated": true,
+   "mtime_delta_seconds": 9,
+   "mtime_strictly_increased": true
+  },
+  "honest_limitation": "this proves the local file was re-fetched and re-written after deletion; it does not prove the service had no upstream cache of its own, which this lane cannot observe"
+ },
+ "content_state_published": {
+  "measured_on": "long_nopath-dewrap.html (the de-wrapped published body, not the local source)",
+  "new_this_round_present": {"profit-walk CSS": 20, "price-ruler CSS": 7},
+  "boundary": "the private prep page embeds the deck stylesheet but renders no class=\"profit-walk\" / class=\"price-ruler\" markup (0 occurrences of each). The new diagrams live in the shipped deck (分享教材/classroom.html), not in this page; the CSS carried here is inert. This is not a defect, but the page cannot be used as evidence that the diagrams render."
+ },
+ "not_done_in_this_round": [
+  "no VM publish — Codex executes it; this lane wrote nothing to the VM and only read over ssh",
+  "no commit, no push, no subagents, no edits to any source file",
+  "no human rehearsal, no timing, no projector, no Windows font stack",
+  "the full 42-step runner was not executed; the user's standing instruction is that it runs after the real sync",
+  "check-user-requirements-consistency / check-content-seams / check-final-checklist read this receipt directory, so they can only close after Codex finishes the VM lane and metadata"
+ ]
+}

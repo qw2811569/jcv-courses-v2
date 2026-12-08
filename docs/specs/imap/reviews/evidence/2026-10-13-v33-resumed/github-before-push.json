@@ -1,0 +1,32 @@
+{
+  "status": "PASS_PRIVATE_WEBHOOK_ZERO",
+  "commands": {
+    "private": {
+      "args": [
+        "gh",
+        "api",
+        "repos/qw2811569/jcv-courses",
+        "--jq",
+        "{private: .private, full_name: .full_name}"
+      ],
+      "exit": 0,
+      "stdout": "{\"full_name\":\"qw2811569/jcv-courses\",\"private\":true}\n",
+      "stderr": "",
+      "clock": "2026-10-13(Tue) 13:54:24 +0800"
+    },
+    "webhooks": {
+      "args": [
+        "gh",
+        "api",
+        "repos/qw2811569/jcv-courses/hooks",
+        "--paginate",
+        "--jq",
+        "map({id,active})"
+      ],
+      "exit": 0,
+      "stdout": "[]\n",
+      "stderr": "",
+      "clock": "2026-10-13(Tue) 13:54:24 +0800"
+    }
+  }
+}

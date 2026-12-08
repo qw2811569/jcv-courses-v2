@@ -1,0 +1,46 @@
+✖ every malformed fingerprint refuses both baseline and smoke, including falsy JSON (76.462526ms)
+✖ CLI decide and receipt reject invalid imported JSON and invalid stored fingerprints (339.952143ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 959.626052
+
+✖ failing tests:
+
+test at scripts/imap/e2e/reuse.test.mjs:133:1
+✖ every malformed fingerprint refuses both baseline and smoke, including falsy JSON (76.462526ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(decision.reasons.includes('baseline: FINGERPRINT_SEAL_INVALID'))
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:148:1
+✖ CLI decide and receipt reject invalid imported JSON and invalid stored fingerprints (339.952143ms)
+  AssertionError [ERR_ASSERTION]: decide import null: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

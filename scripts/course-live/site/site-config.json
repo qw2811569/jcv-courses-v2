@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "comment": "P4 受信公開站清單。只在 repo 審查後修改；正式內容根（可由連接器改寫）不能授權任何路徑。 內容根來的頁面一律加 CSP sandbox（不給 allow-same-origin），讀不到講者 sessionStorage；一支筆頁從受信程式取。",
+  "publicOrigin": "https://mac-mini.taila0e378.ts.net",
+  "legacyHosts": [
+    "34-80-207-76.sslip.io"
+  ],
+  "gateway": {
+    "port": 18201
+  },
+  "forbiddenPorts": [
+    3000,
+    8088,
+    8443,
+    18080,
+    18081,
+    18200
+  ],
+  "services": {
+    "game-929": {
+      "port": 8794
+    },
+    "game-929-v2": {
+      "port": 8797
+    },
+    "pen-game": {
+      "port": 8793
+    },
+    "presenter-sync": {
+      "port": 8798
+    }
+  },
+  "realms": {
+    "presenter": "講者頁（deck／notes）",
+    "host": "一支筆遊戲主持台",
+    "industry-map": "產業地圖"
+  },
+  "publish": {
+    "course-public": [
+      {
+        "path": "/invest-class/materials/course-hub.html",
+        "build": {
+          "target": "student-pages",
+          "file": "course-hub.html"
+        },
+        "access": "public"
+      },
+      {
+        "path": "/invest-class/materials/classroom.html",
+        "build": {
+          "target": "materials-920",
+          "file": "classroom.html"
+        },
+        "access": "public"
+      },
+      {
+        "path": "/invest-class/materials/after-class.html",
+        "build": {
+          "target": "materials-920",
+          "file": "after-class.html"
+        },
+        "access": "public"
+      },
+      {
+        "path": "/invest-class/materials/market-observer.html",
+        "source": "lecture/新手投資講座/分享教材/market-observer.html",
+        "access": "public"
+      },
+      {
+        "path": "/invest-class/materials/arrival.html",
+        "source": "lecture/新手投資講座/分享教材/arrival.html",
+        "access": "public"
+      },
+      {
+        "path": "/invest-class/materials/valuation-ai-ccl.html",
+        "build": {
+          "target": "student-pages",
+          "file": "valuation-ai-ccl.html"
+        },
+        "access": "public"
+      },
+      {
+        "path": "/invest-class/materials/brochure-2026-09-20.pdf",
+        "source": "lecture/新手投資講座/新手投資講座-招生簡章-2026-09-20.pdf",
+        "legacyPaths": [
+          "/invest-class/materials/招生簡章-2026-09-20.pdf"
+        ],
+        "access": "public"
+      },
+      {
+        "path": "/invest-class/materials/pen-market-game.html",
+        "trusted": "lecture/新手投資講座/game-live/projection.html",
+        "replace": [
+          [
+            "'/api/pen-game/state'",
+            "'/invest-class/api/pen-game/state'"
+          ]
+        ],
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'",
+        "access": "public",
+        "note": "公開唯讀投影，無任何操作；被 sandbox 教材（opaque origin）內嵌，所以不設 frame-ancestors。"
+      },
+      {
+        "path": "/invest-class/materials/pen-game-control.html",
+        "trusted": "lecture/新手投資講座/game-live/controller.html",
+        "access": "login",
+        "realm": "host",
+        "replace": [
+          [
+            "'/api/pen-game/control'",
+            "'/invest-class/api/pen-game/control'"
+          ],
+          [
+            "'/api/pen-game/action'",
+            "'/invest-class/api/pen-game/action'"
+          ]
+        ],
+        "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"
+      }
+    ]
+  },
+  "redirects": [
+    {
+      "path": "/invest-class/game-929",
+      "location": "/invest-class/game-929/player.html"
+    },
+    {
+      "path": "/invest-class/game-929/real-v2",
+      "location": "/invest-class/game-929/real-v2/player.html"
+    },
+    {
+      "path": "/invest-class/presenter-sync",
+      "location": "/invest-class/presenter-sync/deck.html"
+    },
+    {
+      "path": "/industry-map",
+      "location": "/industry-map/"
+    }
+  ],
+  "proxy": [
+    {
+      "service": "game-929",
+      "base": "/invest-class/game-929",
+      "access": "public",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "paths": [
+        "/",
+        "/player.html",
+        "/projection.html",
+        "/host.html",
+        "/game.css",
+        "/game.js",
+        "/join-qr.svg"
+      ]
+    },
+    {
+      "service": "game-929",
+      "base": "/invest-class/game-929",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "paths": [
+        "/api/state",
+        "/api/me",
+        "/api/host"
+      ]
+    },
+    {
+      "service": "game-929",
+      "base": "/invest-class/game-929",
+      "access": "public",
+      "methods": [
+        "POST"
+      ],
+      "paths": [
+        "/api/join",
+        "/api/order",
+        "/api/judgment",
+        "/api/host/action"
+      ]
+    },
+    {
+      "service": "game-929-v2",
+      "base": "/invest-class/game-929/real-v2",
+      "access": "public",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "paths": [
+        "/",
+        "/player.html",
+        "/projection.html",
+        "/host.html",
+        "/game.css",
+        "/game.js",
+        "/join-qr.svg"
+      ]
+    },
+    {
+      "service": "game-929-v2",
+      "base": "/invest-class/game-929/real-v2",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "paths": [
+        "/api/state",
+        "/api/me",
+        "/api/host"
+      ]
+    },
+    {
+      "service": "game-929-v2",
+      "base": "/invest-class/game-929/real-v2",
+      "access": "public",
+      "methods": [
+        "POST"
+      ],
+      "paths": [
+        "/api/join",
+        "/api/main/choice",
+        "/api/order",
+        "/api/guess",
+        "/api/host/action"
+      ]
+    },
+    {
+      "service": "pen-game",
+      "base": "/invest-class/api/pen-game",
+      "upstreamBase": "/api/pen-game",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "paths": [
+        "/state"
+      ],
+      "corsPublic": true
+    },
+    {
+      "service": "pen-game",
+      "base": "/invest-class/api/pen-game",
+      "upstreamBase": "/api/pen-game",
+      "access": "login",
+      "realm": "host",
+      "methods": [
+        "GET"
+      ],
+      "paths": [
+        "/control"
+      ]
+    },
+    {
+      "service": "pen-game",
+      "base": "/invest-class/api/pen-game",
+      "upstreamBase": "/api/pen-game",
+      "access": "login",
+      "realm": "host",
+      "methods": [
+        "POST"
+      ],
+      "paths": [
+        "/action"
+      ]
+    },
+    {
+      "service": "presenter-sync",
+      "base": "/invest-class/presenter-sync",
+      "access": "login",
+      "realm": "presenter",
+      "methods": [
+        "GET"
+      ],
+      "paths": [
+        "/deck.html",
+        "/notes.html"
+      ]
+    },
+    {
+      "service": "presenter-sync",
+      "base": "/invest-class/presenter-sync",
+      "access": "public",
+      "methods": [
+        "GET"
+      ],
+      "paths": [
+        "/api/state",
+        "/api/notes"
+      ]
+    },
+    {
+      "service": "presenter-sync",
+      "base": "/invest-class/presenter-sync",
+      "access": "public",
+      "methods": [
+        "PUT"
+      ],
+      "paths": [
+        "/api/state"
+      ]
+    }
+  ],
+  "map": {
+    "realm": "industry-map",
+    "files": {
+      "/industry-map/": "index.html",
+      "/industry-map/index.html": "index.html",
+      "/industry-map/status.json": "status.json",
+      "/industry-map/assets/fonts/InterVariable.woff2": "assets/fonts/InterVariable.woff2",
+      "/industry-map/assets/fonts/OFL.txt": "assets/fonts/OFL.txt"
+    }
+  },
+  "qr": {
+    "game-929-v2-player": "/invest-class/game-929/real-v2/player.html",
+    "game-929-player": "/invest-class/game-929/player.html",
+    "after-class": "/invest-class/materials/after-class.html",
+    "course-hub": "/invest-class/materials/course-hub.html"
+  },
+  "limits": {
+    "maxPublishFileBytes": 16777216,
+    "maxProxyBodyBytes": 16384,
+    "keepReleases": 5
+  },
+  "contentSandboxCsp": "sandbox allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads",
+  "deckQr": {
+    "game": "game-929-v2-player",
+    "afterClass": null
+  }
+}

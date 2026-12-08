@@ -1,0 +1,777 @@
+PASS  build-course-materials.mjs        rebuild the public after-class handout while the classroom deck and private script stay frozen
+PASS  build-course-hub.mjs              course hub is generated from the current local content round and all required links are current
+PASS  check-929-consistency.mjs         9/29 deck ranking, dated examples, private prep and public links agree
+PASS  check-pen-market-game.mjs         two-rule gesture story, exact seven-page parity, five-pen conservation and schedule contract
+PASS  rehearse-pen-market-game.mjs      floating-attendance gesture simulation and negative controls; no fills, points, tables or timer
+PASS  check-runbook-slide-map.mjs       the run-sheet slide numbers and titles resolve against the built deck, and every timing row has a line
+PASS  check-runbook-slide-map.test.mjs  wrong printed page, title, missing section, missing slide and empty cue are rejected using isolated fixtures
+PASS  build-runsheet-print.mjs          the printed A4 run-sheet fallback is still generated from the current master
+FAIL  check-shipped-materials.mjs       string contract on the built artefacts
+----- check-shipped-materials.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 
+  - 私人備課 缺少必要內容「/優先看.*聯茂[ ]*66[ ]*分.*智邦[ ]*56[ ]*分.*(?:光聖|緯創).*54[ ]*分/」
+  - 私人備課 缺少必要內容「順位判準」
+  - 私人備課 缺少必要內容「研究支持度」
+  - 私人備課 缺少必要內容「Q4可核對催化」
+  - 私人備課 缺少必要內容「/這就是研究順位/」
+  - 私人備課 缺少必要內容「40–50%估值門檻案例」
+  - 私人備課 缺少必要內容「研究深度還沒到同一刻度」
+  - 私人備課 缺少必要內容「不是五個獨立風險」
+  - 私人備課 缺少必要內容「/五輪後回到真實K線.*吸籌.*測試.*上漲.*派籌/」
+  - 私人備課 缺少必要內容「/老師甲選消息並依手勢定價.*現場填入成交價/」
+  - 私人備課 缺少必要內容「/本輪全部沒有資料可以代替分點/」
+  - 私人備課 缺少必要內容「宏捷科」
+  - 私人備課 缺少必要內容「波若威」
+  - 私人備課 缺少必要內容「聯亞」
+  - 私人備課 缺少必要內容「/20個人工方向.*早期16個.*後續新增/」
+----- check-shipped-materials.mjs stdout tail -----
+
+PASS  check-stock-reasoning.mjs         seven named stocks have a long-form explanation plus explicit failure conditions
+PASS  check-candidate-board.mjs         original A/B challengers are all on the same comparison table with current candidates
+PASS  check-candidate-board-mutation.mjscandidate price and derived-space mutations must fail before publication
+FAIL  check-conditional-appendix.mjs    private and after-class conditional appendix rows retain canonical qualifiers
+----- check-conditional-appendix.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix.mjs:82
+      throw new Error(`${label}: conditional appendix has no row for ${code} carrying ${head}`);
+            ^
+
+Error: 奎叔完整備課-2026-09-15.html: conditional appendix has no row for 2344 carrying +39.30%
+    at verifyHtml (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix.mjs:82:13)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix.mjs:121:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-conditional-appendix.mjs stdout tail -----
+
+FAIL  check-conditional-appendix-mutation.mjsbare conditional appendix rows must fail before publication
+----- check-conditional-appendix-mutation.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix-mutation.mjs:47
+      if (hits !== 1) throw new Error(`${name}: mutation anchor hit ${hits} times in ${relative}, expected 1`);
+                            ^
+
+Error: bare-row-private-coach: mutation anchor hit 0 times in 奎叔完整備課-2026-09-15.html, expected 1
+    at runShippedMutation (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix-mutation.mjs:47:29)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix-mutation.mjs:153:16
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-conditional-appendix-mutation.mjs stdout tail -----
+
+FAIL  check-conditional-surface.mjs     every conditional headline in private, after-class and projector semantic blocks retains its canonical anchor
+----- check-conditional-surface.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface.mjs:107
+      throw new Error(`${label}: ${row.code} conditional headline ${renderPct(row.space_pct)} does not appear on this shipped surface at all; the row-level rule would pass vacuously`);
+            ^
+
+Error: 奎叔完整備課-2026-09-15.html: 2344 conditional headline +39.30% does not appear on this shipped surface at all; the row-level rule would pass vacuously
+    at verifySurface (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface.mjs:107:13)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface.mjs:117:62
+    at Array.map (<anonymous>)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface.mjs:117:41
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-conditional-surface.mjs stdout tail -----
+
+FAIL  check-conditional-surface-mutation.mjsbare conditional prose mutations must fail on all three shipped surfaces
+----- check-conditional-surface-mutation.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface-mutation.mjs:25
+if (baseline.status !== 0) throw new Error(`surface baseline is red: ${baseline.stderr || baseline.stdout}`);
+                                 ^
+
+Error: surface baseline is red: file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface.mjs:107
+      throw new Error(`${label}: ${row.code} conditional headline ${renderPct(row.space_pct)} does not appear on this shipped surface at all; the row-level rule would pass vacuously`);
+            ^
+
+Error: 奎叔完整備課-2026-09-15.html: 2344 conditional headline +39.30% does not appear on this shipped surface at all; the row-level rule would pass vacuously
+    at verifySurface (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface.mjs:107:13)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface.mjs:117:62
+    at Array.map (<anonymous>)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface.mjs:117:41
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-surface-mutation.mjs:25:34
+----- check-conditional-surface-mutation.mjs stdout tail -----
+
+PASS  check-temp-mutation-mutation.mjs  restore verification rejects a truncated write-back
+PASS  check-rendered-tag-leak.mjs       no shipped surface prints an escaped HTML tag as visible text
+FAIL  check-content-seams.mjs           owner language, stale research source, interaction parity and PS multiple bridge
+----- check-content-seams.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: private: corrected TSMC bridge absent
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-content-seams.mjs:48:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.1
+----- check-content-seams.mjs stdout tail -----
+
+FAIL  check-final-checklist.mjs         final checklist rows, current VM/Artifact receipts and Podcast handoff point to the same release
+----- check-final-checklist.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-final-checklist.mjs:72
+if(artifactSource.sha256 && artifactSource.sha256!==expectedReceiptHash)throw new Error(`Artifact source receipt does not match the published bytes: ${artifactSource.sha256}/${artifactSource.bytes} vs ${expectedReceiptHash}/${expectedReceiptBytes}`);
+                                                                              ^
+
+Error: Artifact source receipt does not match the published bytes: f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e/2539854 vs b9699b58506f3c5360da3c3ab22b9131f0764ee720f51bb53647efb704489230/944541
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-final-checklist.mjs:72:79
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-final-checklist.mjs stdout tail -----
+
+FAIL  check-flow-layout.mjs             flow diagrams at 1440/1280/1024 and projector sizes
+----- check-flow-layout.mjs stderr -----
+奎叔完整備課-2026-09-15.html @1440x900: #sectors .flow 應有1張，實際0張
+奎叔完整備課-2026-09-15.html @1440x900: #lecturer-self-check .flow 應有1張，實際0張
+奎叔完整備課-2026-09-15.html @1440x900: 實際5張，教學位置清單為7張
+奎叔完整備課-2026-09-15.html @1280x800: #sectors .flow 應有1張，實際0張
+奎叔完整備課-2026-09-15.html @1280x800: #lecturer-self-check .flow 應有1張，實際0張
+奎叔完整備課-2026-09-15.html @1280x800: 實際5張，教學位置清單為7張
+奎叔完整備課-2026-09-15.html @1024x768: #sectors .flow 應有1張，實際0張
+奎叔完整備課-2026-09-15.html @1024x768: #lecturer-self-check .flow 應有1張，實際0張
+奎叔完整備課-2026-09-15.html @1024x768: 實際5張，教學位置清單為7張
+----- check-flow-layout.mjs stdout tail -----
+
+FAIL  check-flow-locations.test.mjs     missing chains, duplicate substitutions and wrong teaching locations fail in isolated DOM fixtures
+----- check-flow-locations.test.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: actual builder output: 奎叔完整備課-2026-09-15.html
++ actual - expected
+
++ [
++   '#sectors .flow 應有1張，實際0張',
++   '#lecturer-self-check .flow 應有1張，實際0張',
++   '實際5張，教學位置清單為7張'
++ ]
+- []
+
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-flow-locations.test.mjs:16:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [
+    '#sectors .flow 應有1張，實際0張',
+    '#lecturer-self-check .flow 應有1張，實際0張',
+----- check-flow-locations.test.mjs stdout tail -----
+
+PASS  check-deck-fits.mjs               every classroom slide fits the frame at 5 viewports
+PASS  verify-local-surface-emulation.mjspublic course surfaces render without horizontal overflow or broken images at a local 390x844 Chrome mobile emulation viewport
+PASS  check-deck-diagram-scale.mjs      valuation diagrams conserve amounts and render faithful proportions and readable labels
+FAIL  check-figures-render.mjs          the shipped illustrations are the reviewed bytes and actually decode
+----- check-figures-render.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 
+  - 私人備課：檔案裡有 8 個內嵌影像，主稿推導應為 24 個（推導＝每段的 figure ＋ figures 畫廊 ＋ 依 audience 篩選後的 extensions）
+  - 私人備課 第1張內嵌影像（section gallery game）應該是 game-four-stages-r74.png 的 display 版 display/game-four-stages-r74.jpg（68479c5a6673…），實際位元組是 b1412e9ac3d8…
+  - 私人備課 第2張內嵌影像（section ai）應該是 human-ai-r83.png 的 display 版 display/human-ai-r83.jpg（b1412e9ac3d8…），實際位元組是 5c647c520266…
+  - 私人備課 第3張內嵌影像（section gallery ai original）應該是 iphone-original-apple.jpg 的 original 版 iphone-original-apple.jpg（5c647c520266…），實際位元組是 93fea259b387…
+  - 私人備課 第4張內嵌影像（section gallery ai fifteen）應該是 iphone15.jpg 的 original 版 iphone15.jpg（93fea259b387…），實際位元組是 ad04ff6cf529…
+  - 私人備課 第5張內嵌影像（section gallery ai sixteen）：src 宣告 image/png，但 builder 該挑的是 display/iphone-16-pro-support.jpg（image/jpeg）
+  - 私人備課 第5張內嵌影像（section gallery ai sixteen）應該是 iphone-16-pro-support.png 的 display 版 display/iphone-16-pro-support.jpg（ad04ff6cf529…），實際位元組是 a0c8bb1e2ba2…
+  - 私人備課 第6張內嵌影像（section sectors）：src 宣告 image/png，但 builder 該挑的是 display/server-r83.jpg（image/jpeg）
+  - 私人備課 第6張內嵌影像（section sectors）應該是 server-r83.png 的 display 版 display/server-r83.jpg（8abb89edefc3…），實際位元組是 94e86d186e6e…
+  - 私人備課 第7張內嵌影像（section gallery factor-history）：src 宣告 image/png，但 builder 該挑的是 display/events-candles-e01.jpg（image/jpeg）
+  - 私人備課 第7張內嵌影像（section gallery factor-history）應該是 events-candles-e01.png 的 display 版 display/events-candles-e01.jpg（26ee202870f2…），實際位元組是 728027475a0a…
+  - 私人備課 第8張內嵌影像（section gallery factor-history）：src 宣告 image/png，但 builder 該挑的是 display/events-candles-e05.jpg（image/jpeg）
+  - 私人備課 第8張內嵌影像（section gallery factor-history）應該是 events-candles-e05.png 的 display 版 display/events-candles-e05.jpg（4621834ae986…），實際位元組是 f1ae692d41d8…
+  - 私人備課：渲染出 8 張圖，主稿推導應為 24 張
+  - 私人備課 第2張「初代 iPhone，Apple 官方」 只有 571×586px，低於 800px 下限
+----- check-figures-render.mjs stdout tail -----
+
+PASS  check-figures-render.test.mjs     isolated fixtures reject wrong images, truncation, missing sources and incorrect tier identities
+PASS  check-outreach-facts.mjs          current outreach, registration, traffic, HTML and PDF facts agree
+FAIL  check-doc-counts.mjs              the navigation docs state the counts the master actually has
+----- check-doc-counts.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 私人備課 必須宣稱目前模型覆蓋數
+    at checkModelCoverage (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-doc-counts.mjs:73:10)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-doc-counts.mjs:102:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.1
+----- check-doc-counts.mjs stdout tail -----
+
+FAIL  check-valuation-units.mjs         %/張/倍 arithmetic holds inside every sentence that states it
+----- check-valuation-units.mjs stderr -----
+check-valuation-units FAIL：12 條
+  - V10: only 10 sensitivity rows found; expected at least four rows on master/private/after-class
+  - V12: 奎叔完整備課-2026-09-15.html 少了 緯創 的條件價 269.11 或空間 47.05%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 華邦電 的條件價 241.41 或空間 42.84%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 世芯-KY 的條件價 4,784.00 或空間 43.02%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 技嘉 的條件價 490.00 或空間 40.00%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 勤誠 的條件價 1,246.21 或空間 41.13%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 智邦 的條件價 2,564.77 或空間 39.39%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 奇鋐 的條件價 4,071.49 或空間 28.24%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 AES-KY 的條件價 1,363.15 或空間 35.64%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 光聖 的條件價 1,843.99 或空間 17.08%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 台燿 的條件價 1,372.32 或空間 -3.02%；五檔候選的數字沒有全部印到學員讀得到的頁面
+  - V12: 奎叔完整備課-2026-09-15.html 少了 中砂 的條件價 538.01 或空間 -27.39%；五檔候選的數字沒有全部印到學員讀得到的頁面
+----- check-valuation-units.mjs stdout tail -----
+  "V12: 奎叔完整備課-2026-09-15.html 少了 光聖 的條件價 1,843.99 或空間 17.08%；五檔候選的數字沒有全部印到學員讀得到的頁面",
+  "V12: 奎叔完整備課-2026-09-15.html 少了 台燿 的條件價 1,372.32 或空間 -3.02%；五檔候選的數字沒有全部印到學員讀得到的頁面",
+  "V12: 奎叔完整備課-2026-09-15.html 少了 中砂 的條件價 538.01 或空間 -27.39%；五檔候選的數字沒有全部印到學員讀得到的頁面"
+ ],
+ "notes": [
+  "V4：本輪教材沒有 PS→PE 換算句（若之後補回來，這條會自動生效）",
+  "V5：本輪教材沒有帶自帶例子的「差 N 倍」句"
+ ],
+ "claim": "只驗「同一句話裡的數字彼此成立」與「敘述對得上主稿決選表」；不驗數字對不對得上外部來源、不驗版面、不驗發布"
+}
+PASS  recompute-candidate-space.mjs     the twelve-row core/conditional/watch authority is self-consistent and matches the after-class decision table row by row
+PASS  check-recompute-surface-mutation.mjsthe recompute CLI must not print a conditional seat as an unconditional 40% pass
+PASS  check-episode-checkpoint-settlement.mjspublic checkpoint blocks match the podcast settlement receipt
+PASS  check-research-support-claims.mjs every 已建模型 row is backed by its model contract and comparison arithmetic
+PASS  check-direction-evidence-matrix.mjsall 20 directions expose the same evidence questions and explicit pending states
+PASS  verify-pen-market-projection.cjs  game projection at three viewports
+PASS  sync-current-prep-game.mjs        private coach page parity
+PASS  sync-pen-projection.mjs           game projection public copy
+PASS  check-prep-sync.mjs               historical 90-minute coach untouched
+PASS  check-interaction-time.mjs        sector interaction seconds match coach budget
+PASS  check-source-provenance.mjs       research and candidate sources point to current proof anchors
+FAIL  check-cross-doc-facts.mjs         current numbers and release facts agree across entry, handouts and podcast
+----- check-cross-doc-facts.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: private 缺藥華藥目前+36.89%
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-cross-doc-facts.mjs:27:12
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '<!doctype html>\n' +
+    '<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9/29 臺北場｜奎叔完整備課</title><style>/* R68 score view: cream / ink / brick-red; cards collapse cleanly on mobile. */\n' +
+    '.score-rules{margin-top:12px}.score-rules p{font-size:14px;max-width:900px}.score-priority{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;color:#804f43}.score-priority span{background:#f6deda;border-radius:999px;padding:3px 9px;font-size:14px}.score-verification{display:grid;gap:3px;margin:12px 0;padding:9px 11px;background:#f8f3e7;border-left:3px solid #9e7851;font-size:13px}.score-factor__short{font-size:12px;line-height:1.35;overflow-wrap:anywhere}\n' +
+    '.score-overview{background:#fffefa;border:1px solid #d5dbd0;border-radius:18px;padding:24px;margin:24px 0;color:#283d39;min-width:0}.score-overview__header h2{font-size:28px;line-height:1.35;margin:6px 0}.score-lead{font-size:18px;max-width:760px}.score-table-wrap{max-width:100%;overflow:auto;border:1px solid #d5dbd0;border-radius:10px;margin:18px 0}.score-table{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}.score-table th,.score-table td{padding:10px 9px;border-bottom:1px solid #d5dbd0;text-align:left;vertical-align:top}.score-table th{background:#edf1e8;white-space:nowrap}.score-table__total{font-size:18px;color:#804f43;white-space:nowrap}.score-table .has-major-gap{background:#fff8f5}.score-gap-tag,.score-gaps span{display:inline-block;background:#f6deda;color:#852d25;border-radius:999px;padding:2px 7px;font-size:12px;margin:2px}.score-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.score-card{border:1px solid #d5dbd0;border-top:3px solid #804f43;border-radius:10px;padding:17px;min-width:0}.score-card--gap{border-top-color:#852d25}.score-card__top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.score-rank{color:#63716a;font-weight:700}.score-total{font-size:40px;line-height:1;color:#804f43}.score-total small{font-size:14px;color:#63716a}.score-eyebrow{color:#63716a;font-size:13px;margin:12px 0 2px}.score-card h3{font-size:23px;line-height:1.3;margin:0}.score-headline{font-size:16px;margin:8px 0 12px}.score-factors,.score-factor-detail,.score-deductions ul{list-style:none;padding:0;margin:0}.score-factors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.score-factor{background:#edf1e8;border-radius:7px;padding:6px;display:grid;gap:1px;min-width:0}.score-factor__label{font-size:12px;color:#63716a}.score-factor b{font-size:17px;color:#804f43}.score-factor-detail{display:grid;gap:8px;margin-top:10px}.score-factor-detail .score-factor{grid-template-columns:34px 34px 1fr;align-items:baseline;background:transparent;border-bottom:1px solid #d5dbd0;border-radius:0}.score-factor-detail .score-factor span:last-child{font-size:14px}.score-deductions{margin-top:12px;font-size:14px}.score-deductions ul{margin-top:4px;color:#852d25}.score-gaps{margin-top:10px;color:#852d25;font-size:14px}.score-detail{margin-top:12px;border-top:1px solid #d5dbd0;padding-top:8px}.score-detail summary,.score-sources summary{cursor:pointer;font-weight:650}.score-sources{font-size:13px;color:#63716a;margin-top:10px}.score-sources ul{margin:4px 0;padding-left:18px;overflow-wrap:anywhere}@media(max-width:760px){.score-overview{padding:16px}.score-card-grid{grid-template-columns:1fr}.score-card{padding:14px}.score-total{font-size:36px}.score-factors{grid-template-columns:repeat(4,minmax(0,1fr))}.score-factor{padding:5px 3px}.score-table{min-width:0}.score-table thead{display:none}.score-table,.score-table tbody,.score-table tr,.score-table td{display:block}.score-table tr{padding:10px;border-bottom:2px solid #d5dbd0}.score-table td{border:0;display:grid;grid-template-columns:42% minmax(0,1fr);gap:8px;padding:4px 0;text-align:right;overflow-wrap:anywhere;min-width:0}.score-table td:before{content:attr(data-label);text-align:left;color:#63716a}.score-table td:first-child{display:block;text-align:left;font-size:16px;border-bottom:1px solid #d5dbd0;padding-bottom:8px;margin-bottom:4px}.score-table td:first-child:before{display:none}}\n' +
+    '@media(max-width:380px){.score-factor__label{font-size:11px}.score-factor b{font-size:15px}.score-card{padding:12px}}\n' +
+    'body.deck .score-two-col td,body.deck .score-two-col th{padding:4px 6px!important;font-size:21px!important;line-height:1.3!important}body.deck .score-two-col table{min-width:0!important}.score-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.score-two-col table{font-size:15px}.phone-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0 20px}.phone-spec{text-align:center;min-width:0}.phone-outline{border:2px solid currentColor;border-radius:15px;width:165px;height:138px;max-width:100%;margin:0 auto 10px;padding:25px 5px 5px;position:relative;display:flex;flex-direction:column;justify-content:center;font-size:21px}.phone-outline:before{content:"";position:absolute;width:36px;height:6px;border-radius:8px;background:currentColor;top:9px;left:calc(50% - 18px)}.phone-outline.first-phone{border-radius:20px;padding-bottom:24px}.first-phone i{position:absolute;bottom:7px;left:calc(50% - 7px);width:14px;height:14px;border:1px solid currentColor;border-radius:50%}.phone-spec p{font-size:22px!important;margin:5px 0!important}.phone-reading{margin:24px 0}.phone-reading>.note{font-size:14px}@media(max-width:600px){.score-two-col{grid-template-columns:1fr}.phone-specs{gap:7px}.phone-outline{font-size:14px;height:110px}.phone-spec p{font-size:14px!important}}\n' +
+    'table.historical-returns td:not(:last-child){white-space:nowrap;overflow-wrap:normal}table.historical-returns th{min-width:70px}:root{--ink:#243d36;--green:#274b41;--wine:#813e46;--paper:#f7f5ef;--soft:#eceee5;--line:#d8d9ce;--muted:#616b62;--choc:#274b41;--sub:#616b62;--clay:#813e46}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.85 -apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}a{color:var(--wine);text-underline-offset:4px;overflow-wrap:anywhere}button,input,textarea,select{font:inherit}button{border:1px solid var(--green);border-radius:6px;background:var(--green);color:white;padding:9px 16px;cursor:pointer}button.secondary{background:white;color:var(--green)}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b87930;outline-offset:3px}main{max-width:1020px;margin:auto;padding:28px 36px 80px}header{border-bottom:2px solid var(--green);padding:0 0 24px;margin-bottom:24px}.eyebrow,.meta{font-size:14px;color:var(--muted);letter-spacing:.03em}h1{font-size:clamp(28px,4.3vw,44px);line-height:1.35;margin:8px 0 12px}h2{font-size:29px;line-height:1.45;margin:8px 0 18px}h3{font-size:23px;line-height:1.55;margin:28px 0 12px}h4,h5{font-size:20px;line-height:1.6;margin:22px 0 10px}p{margin:0 0 17px}strong{font-weight:750}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav a{display:block;padding:6px 12px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-size:15px;background:white}article.lesson{border-top:1px solid var(--line);padding:28px 0 22px;scroll-margin-top:18px}.lead{font-size:21px;line-height:1.8;color:var(--green);margin-bottom:22px}.bodycopy{max-width:860px}.bodycopy p,.bodycopy li{overflow-wrap:anywhere}.bodycopy h2{font-size:25px}blockquote,.question,.bridge{border-left:4px solid var(--wine);background:#f0eae6;margin:22px 0;padding:16px 20px}blockquote p:last-child,.question p:last-child{margin-bottom:0}.question summary{font-weight:700}ul,ol{padding-left:1.4em}li{margin-bottom:8px}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:var(--soft)}.table-wrap,.tblscroll{overflow-x:auto;max-width:100%;margin:16px 0}.table-wrap table{min-width:560px}.sources{font-size:14px;color:var(--muted);margin:20px 0}.sources summary{cursor:pointer}.sources ul{margin:10px 0}.sources li{overflow-wrap:anywhere}.operation{margin:22px 0;border:1px solid var(--line);padding:14px 18px;background:#fffdf7}.operation>summary{cursor:pointer;font-weight:650}.operation .card-head{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.operation .dur,.note{font-size:14px;color:var(--muted)}.qa{border-top:1px solid var(--line);padding:14px 0}.qa summary{cursor:pointer;font-weight:650}.qa-body{padding-top:14px}.blk{padding:12px 15px;background:var(--soft);margin:18px 0}.lab{border:1px solid var(--line)}.pen-handout-line:empty{display:none}.tools{padding:24px;background:var(--soft);border-radius:8px}.calculator{background:white;border:1px solid var(--line);border-radius:6px;padding:20px;margin:16px 0}.calculator h3{margin:0 0 8px}.tag{font-size:13px;background:#ede6dc;padding:3px 8px;border-radius:3px;margin-left:8px;display:inline-block}.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.inputs label{font-size:14px;min-width:0}.inputs input{display:block;width:100%;min-width:0;margin-top:4px;padding:7px 8px;border:1px solid #9ba59b;border-radius:4px;color:var(--ink)}output{display:block;font-size:21px;line-height:1.65;margin:14px 0;min-height:2em}.notes textarea{display:block;width:100%;min-height:110px;padding:12px;border:1px solid #9ba59b;border-radius:6px;margin:12px 0}.notes select{max-width:100%;padding:8px}.saved-note{border-top:1px solid var(--line);padding:14px 0}.saved-note p{white-space:pre-wrap;overflow-wrap:anywhere}.saved-note small{color:var(--muted)}.status{font-size:14px;color:var(--muted)}footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--muted)}[hidden]{display:none!important}.slide{min-hei'... 881152 more characters,
+  expected: /\+36\.89%/,
+  operator: 'match',
+----- check-cross-doc-facts.mjs stdout tail -----
+
+FAIL  check-current-course-sync.mjs     current local/published/VM labels, exact shipped hashes and U01-U70 matrix stay closed
+----- check-current-course-sync.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: seven course-material routes have anonymous R125 HTTPS readback and byte parity
+    at check (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-current-course-sync.mjs:62:63)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-current-course-sync.mjs:75:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.1
+----- check-current-course-sync.mjs stdout tail -----
+
+FAIL  check-native-receipt-evidence.mjs verify exact current Artifact version against retained raw bytes; distinguish recorded reads from independently reverified lanes
+----- check-native-receipt-evidence.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/lib/native-receipt-evidence.mjs:6
+const requireEvidence = (ok, message) => { if (!ok) throw new Error(`Native receipt evidence: ${message}`); };
+                                                          ^
+
+Error: Native receipt evidence: receipt source SHA mismatch
+    at requireEvidence (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/lib/native-receipt-evidence.mjs:6:59)
+    at verifyNativeReceiptEvidence (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/lib/native-receipt-evidence.mjs:36:3)
+    at readNativeReceiptEvidence (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/lib/native-receipt-evidence.mjs:127:14)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-native-receipt-evidence.mjs:148:18
+    at pass (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-native-receipt-evidence.mjs:37:27)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-native-receipt-evidence.mjs:120:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-native-receipt-evidence.mjs stdout tail -----
+
+FAIL  check-owner-status-behavior.mjs   owner status branches flip OPEN when their closing evidence is removed
+----- check-owner-status-behavior.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-owner-status-behavior.mjs:37
+    throw new Error(`${label}: ${id} is not CLOSED before the probe; a baseline that is already open makes every mutant look killed`);
+          ^
+
+Error: native archive baseline: U04/U28 is not CLOSED before the probe; a baseline that is already open makes every mutant look killed
+    at assertClosed (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-owner-status-behavior.mjs:37:11)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-owner-status-behavior.mjs:110:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-owner-status-behavior.mjs stdout tail -----
+
+FAIL  check-manifest-provenance.mjs     the materials manifest agrees with the files on disk, with the publish receipt it pins, and with itself
+----- check-manifest-provenance.mjs stderr -----
+
+----- check-manifest-provenance.mjs stdout tail -----
+{
+  "result": "FAIL",
+  "checks_passed": 13,
+  "failures": [
+    "A/course_hub: canonical_sha256.course_hub 宣告 98194a5a3163da18…，`分享教材/course-hub.html` 實際是 4daf19d63d2da04a…",
+    "A/speaker_notes: canonical_sha256.speaker_notes 宣告 f8e8cf43733a4dd0…，`奎叔完整備課-2026-09-15.html` 實際是 b9699b58506f3c53…"
+  ],
+  "claim": "manifest 宣告的 asset 雜湊等於磁碟實體檔，release／rollback 等於它自己釘住的 publish 收據，且同一概念的多個欄位彼此相等；不證明 VM 現在真的在服務這些 bytes（那要 HTTP 回讀收據），也不證明內容正確。"
+}
+FAIL  check-tracked-validation-assets.mjsvalidation gates and the canonical basket survive a clean checkout
+----- check-tracked-validation-assets.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-tracked-validation-assets.mjs:110
+  throw new Error(
+        ^
+
+Error: validation assets are reachable from the runner but a clean checkout of /Users/chenkuichen/app/test/docs/self-media would not reproduce them:
+not tracked at all:
+lecture/新手投資講座/check-929-consistency.mjs
+lecture/新手投資講座/分享教材/classroom-929.html
+lecture/新手投資講座/分享教材/course-hub-929.html
+tracked, but the staged blob is not the file this round ran:
+lecture/新手投資講座/9月20日-奎叔備課新版入口.md
+lecture/新手投資講座/build-course-hub.mjs
+lecture/新手投資講座/run-all-checks.mjs
+lecture/新手投資講座/分享教材/course-hub.html
+lecture/新手投資講座/奎叔完整備課-2026-09-15.html
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-tracked-validation-assets.mjs:110:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+----- check-tracked-validation-assets.mjs stdout tail -----
+
+FAIL  check-run-all-wiring-mutation.mjs a gate that exists but is not wired into STEPS must fail the consistency gate
+----- check-run-all-wiring-mutation.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-run-all-wiring-mutation.mjs:62
+if (baseline.status !== 0) throw new Error(`baseline is already red, so every mutant would look killed: ${decisive(baseline.output)}`);
+                                 ^
+
+Error: baseline is already red, so every mutant would look killed: Error: 完整備課原生網站-驗收紀錄.md does not state the current run-all step count: expected to find "本輪檢查項數：**49**" (run-all-checks.mjs STEPS has 49 entries)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-run-all-wiring-mutation.mjs:62:34
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-run-all-wiring-mutation.mjs stdout tail -----
+
+FAIL  check-user-requirements-consistency.mjsU01-U70 statuses, current release, Artifact receipt and conditional-candidate boundary agree
+----- check-user-requirements-consistency.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:36
+const fail = (message) => { throw new Error(message); };
+                                  ^
+
+Error: 完整備課原生網站-驗收紀錄.md does not state the current run-all step count: expected to find "本輪檢查項數：**49**" (run-all-checks.mjs STEPS has 49 entries)
+    at fail (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:36:35)
+    at check (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:37:57)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:183:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-user-requirements-consistency.mjs stdout tail -----
+
+{
+ "result": "FAIL",
+ "ran": 49,
+ "failed": 20,
+ "steps": [
+  {
+   "script": "build-course-materials.mjs",
+   "why": "rebuild the public after-class handout while the classroom deck and private script stay frozen",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.4
+  },
+  {
+   "script": "build-course-hub.mjs",
+   "why": "course hub is generated from the current local content round and all required links are current",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-929-consistency.mjs",
+   "why": "9/29 deck ranking, dated examples, private prep and public links agree",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-pen-market-game.mjs",
+   "why": "two-rule gesture story, exact seven-page parity, five-pen conservation and schedule contract",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "rehearse-pen-market-game.mjs",
+   "why": "floating-attendance gesture simulation and negative controls; no fills, points, tables or timer",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-runbook-slide-map.mjs",
+   "why": "the run-sheet slide numbers and titles resolve against the built deck, and every timing row has a line",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-runbook-slide-map.test.mjs",
+   "why": "wrong printed page, title, missing section, missing slide and empty cue are rejected using isolated fixtures",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "build-runsheet-print.mjs",
+   "why": "the printed A4 run-sheet fallback is still generated from the current master",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-shipped-materials.mjs",
+   "why": "string contract on the built artefacts",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-stock-reasoning.mjs",
+   "why": "seven named stocks have a long-form explanation plus explicit failure conditions",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-candidate-board.mjs",
+   "why": "original A/B challengers are all on the same comparison table with current candidates",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-candidate-board-mutation.mjs",
+   "why": "candidate price and derived-space mutations must fail before publication",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.2
+  },
+  {
+   "script": "check-conditional-appendix.mjs",
+   "why": "private and after-class conditional appendix rows retain canonical qualifiers",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-conditional-appendix-mutation.mjs",
+   "why": "bare conditional appendix rows must fail before publication",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-conditional-surface.mjs",
+   "why": "every conditional headline in private, after-class and projector semantic blocks retains its canonical anchor",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-conditional-surface-mutation.mjs",
+   "why": "bare conditional prose mutations must fail on all three shipped surfaces",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-temp-mutation-mutation.mjs",
+   "why": "restore verification rejects a truncated write-back",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.3
+  },
+  {
+   "script": "check-rendered-tag-leak.mjs",
+   "why": "no shipped surface prints an escaped HTML tag as visible text",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-content-seams.mjs",
+   "why": "owner language, stale research source, interaction parity and PS multiple bridge",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.2
+  },
+  {
+   "script": "check-final-checklist.mjs",
+   "why": "final checklist rows, current VM/Artifact receipts and Podcast handoff point to the same release",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-flow-layout.mjs",
+   "why": "flow diagrams at 1440/1280/1024 and projector sizes",
+   "ok": false,
+   "status": 1,
+   "seconds": 4.3
+  },
+  {
+   "script": "check-flow-locations.test.mjs",
+   "why": "missing chains, duplicate substitutions and wrong teaching locations fail in isolated DOM fixtures",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.7
+  },
+  {
+   "script": "check-deck-fits.mjs",
+   "why": "every classroom slide fits the frame at 5 viewports",
+   "ok": true,
+   "status": 0,
+   "seconds": 1.7
+  },
+  {
+   "script": "verify-local-surface-emulation.mjs",
+   "why": "public course surfaces render without horizontal overflow or broken images at a local 390x844 Chrome mobile emulation viewport",
+   "ok": true,
+   "status": 0,
+   "seconds": 3.3
+  },
+  {
+   "script": "check-deck-diagram-scale.mjs",
+   "why": "valuation diagrams conserve amounts and render faithful proportions and readable labels",
+   "ok": true,
+   "status": 0,
+   "seconds": 2.2
+  },
+  {
+   "script": "check-figures-render.mjs",
+   "why": "the shipped illustrations are the reviewed bytes and actually decode",
+   "ok": false,
+   "status": 1,
+   "seconds": 1.4
+  },
+  {
+   "script": "check-figures-render.test.mjs",
+   "why": "isolated fixtures reject wrong images, truncation, missing sources and incorrect tier identities",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-outreach-facts.mjs",
+   "why": "current outreach, registration, traffic, HTML and PDF facts agree",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.9
+  },
+  {
+   "script": "check-doc-counts.mjs",
+   "why": "the navigation docs state the counts the master actually has",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-valuation-units.mjs",
+   "why": "%/張/倍 arithmetic holds inside every sentence that states it",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "recompute-candidate-space.mjs",
+   "why": "the twelve-row core/conditional/watch authority is self-consistent and matches the after-class decision table row by row",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-recompute-surface-mutation.mjs",
+   "why": "the recompute CLI must not print a conditional seat as an unconditional 40% pass",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.3
+  },
+  {
+   "script": "check-episode-checkpoint-settlement.mjs",
+   "why": "public checkpoint blocks match the podcast settlement receipt",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-research-support-claims.mjs",
+   "why": "every 已建模型 row is backed by its model contract and comparison arithmetic",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-direction-evidence-matrix.mjs",
+   "why": "all 20 directions expose the same evidence questions and explicit pending states",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "verify-pen-market-projection.cjs",
+   "why": "game projection at three viewports",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.9
+  },
+  {
+   "script": "sync-current-prep-game.mjs",
+   "why": "private coach page parity",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "sync-pen-projection.mjs",
+   "why": "game projection public copy",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-prep-sync.mjs",
+   "why": "historical 90-minute coach untouched",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-interaction-time.mjs",
+   "why": "sector interaction seconds match coach budget",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-source-provenance.mjs",
+   "why": "research and candidate sources point to current proof anchors",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-cross-doc-facts.mjs",
+   "why": "current numbers and release facts agree across entry, handouts and podcast",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-current-course-sync.mjs",
+   "why": "current local/published/VM labels, exact shipped hashes and U01-U70 matrix stay closed",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-native-receipt-evidence.mjs",
+   "why": "verify exact current Artifact version against retained raw bytes; distinguish recorded reads from independently reverified lanes",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-owner-status-behavior.mjs",
+   "why": "owner status branches flip OPEN when their closing evidence is removed",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.5
+  },
+  {
+   "script": "check-manifest-provenance.mjs",
+   "why": "the materials manifest agrees with the files on disk, with the publish receipt it pins, and with itself",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-tracked-validation-assets.mjs",
+   "why": "validation gates and the canonical basket survive a clean checkout",
+   "ok": false,
+   "status": 1,
+   "seconds": 5.1
+  },
+  {
+   "script": "check-run-all-wiring-mutation.mjs",
+   "why": "a gate that exists but is not wired into STEPS must fail the consistency gate",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-user-requirements-consistency.mjs",
+   "why": "U01-U70 statuses, current release, Artifact receipt and conditional-candidate boundary agree",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  }
+ ],
+ "claim": "arithmetic, string contracts and local Chromium layout only; not a rehearsal, not a projector, not a publication receipt"
+}

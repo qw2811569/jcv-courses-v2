@@ -1,0 +1,1319 @@
+
+> portfolio-dashboard@1.0.0 verify:local:static
+> npm run check:facade-alias && npm run check:decisions-indexed && npm run check:owner-decision-refs && npm run check:no-cross-portfolio-today-verdict && npm run check:backlog-triage-anchors && npm run check:doc-freshness-stamp && npm run check:dead-invocations && npm run check:doc-link-targets && npm run check:workflow-readme && npm run check:ci-step-budgets && npm run check:structure-guards && npm run test:merge-queue && npm run check:hooks-wired && npm run check:systemd-inventory && npm run check:chips-lock-anchor && npm run check:roster-policy-parity && npm run check:primary-account-store && npm run check:fidelity-skips && npm run check:no-gitlink-entries && npm run check:content-boundary && npm run theme:check && npm run check:runtime-entry && npm run check:fast-refresh && npm run check:locale && npm run check:weekly-pdf-glyph-coverage && npm run check:freshness-copy && npm run check:reference-surface && npm run check:log-audit-honesty && npm run check:no-deprecated-tokens && npm run check:no-raw-error-ui && npm run check:finmind-number-coercion && npm run check:raw-number-ratchet && npm run check:finite-flow-ratchet && npm run check:claude-md-size && npm run check:self-hosted-checkout-depth && npm run check:podcast-context-contract && npm run check:append-only-prettier-stable && npm run check:agent-skill-adapters && npm run check:mdd-cash-flow-contract && npm run check:performance-basis-contract && npm run check:report-valuation-asof-contract && npm run check:weekly-export-model-contract && npm run check:weekly-export-cumulative-labels && npm run check:weekly-export-ranking && npm run check:weekly-export-event-table && npm run check:weekly-export-return-scope && npm run check:weekly-export-time && npm run check:generated-date-contract && npm run check:news-empty-reason-copy && npm run check:t86-shape-contract && npm run check:hpi-source-error-classification && npm run check:e2e-evidence-output && npm run check:parseable && npm run test:launcher-smoke && npm run test:turn-contract && npm run test:spec-preflight-smoke && npm run lint && npm run typecheck && npm run typecheck:js-critical && npm run typecheck:b2-ledger && npm run typecheck:backlog && npm run backlog:check && npm run check:chips-navigation-copy && npm run check:global-tap-target-inventory && npm run check:unreachable-src-modules && npm run check:contracts-cjs-twin && npm run check:mutation-attestation && npm run check:singleton-store-read-contract && npm run check:corporate-action-fixture-provenance
+
+
+> portfolio-dashboard@1.0.0 check:facade-alias
+> node scripts/check-facade-alias.mjs
+
+[check-facade-alias] OK: no matching source changes to inspect.
+
+> portfolio-dashboard@1.0.0 check:decisions-indexed
+> node scripts/check-decisions-indexed.mjs
+
+[check-decisions-indexed] OK — all 138 decision files have a primary index entry (8 by-topic sub-indexes); 合計與各 topic 數量宣告一致.
+
+> portfolio-dashboard@1.0.0 check:owner-decision-refs
+> node scripts/check-owner-decision-refs.mjs
+
+[check-owner-decision-refs] OK — 掃過 1465 個檔案，15 處「決議主題 + 編號」同行的引用都對得上。
+[check-owner-decision-refs] 這個 gate 不驗沒有主題字在旁邊的裸 D<n>——那種引用文字本身就釘不住。
+
+> portfolio-dashboard@1.0.0 check:no-cross-portfolio-today-verdict
+> node scripts/check-no-cross-portfolio-today-verdict.mjs
+
+[check-no-cross-portfolio-today-verdict] OK — 掃過 src/ 440 檔、tests/e2e/ 72 檔：沒有退役的 compare strip symbol 或 test id，已知字面只剩 ALLOWED 的 4 行（大盤 proxy）。
+[check-no-cross-portfolio-today-verdict] 只擋已知字面與 symbol；換說法（例如「今天領先」）、alias 相減、新 renderer 擋不住，靠 review 對照 decision 的 INVARIANT。
+
+> portfolio-dashboard@1.0.0 check:backlog-triage-anchors
+> node scripts/check-backlog-triage-anchors.mjs
+
+[check-backlog-triage-anchors] OK — 249 筆 disposition 與 249 條 finding 對齊；86 筆 already-fixed 的 anchor 都指向版控裡真的存在、行號也在檔內的位置。
+[check-backlog-triage-anchors] 這個 gate 不證明 anchor 處的程式真的實作了那個修法——那是語意宣稱，需要人讀。
+  ⚠️ docs/audits/2026-07-project-backlog/outside-worklist-triage.json 的 `sha256` 綁不到任何可重現的來源（宣告 f76148406bcc…，all-findings-249.json 實際是 5c4b4eb5e978…）。這個 gate 不會因此變紅——改寫或刪掉別人的收據是破壞性裁決，要跨模型複審。
+
+> portfolio-dashboard@1.0.0 check:doc-freshness-stamp
+> node scripts/check-doc-freshness-stamp.mjs
+
+[check-doc-freshness-stamp] OK — 16 份有戳記的文件，自稱更新日與 git 實際改動日一致（容許 7 天）。
+
+> portfolio-dashboard@1.0.0 check:dead-invocations
+> node scripts/check-dead-invocations.mjs
+
+[check-dead-invocations] OK — shell script 與 VSCode task 呼叫的腳本都在版控裡（或有存在性 guard）。
+
+> portfolio-dashboard@1.0.0 check:doc-link-targets
+> node scripts/check-doc-link-targets.mjs
+
+[check-doc-link-targets] OK — 437 份文件的 doc→doc 連結都指向版控裡真的有的檔案。
+
+> portfolio-dashboard@1.0.0 check:workflow-readme
+> node scripts/check-workflow-readme-matches-ci.mjs
+
+[check-workflow-readme-matches-ci] OK — README 契約表與 ci.yml 的 command / run / if 逐欄一致。
+
+> portfolio-dashboard@1.0.0 check:ci-step-budgets
+> node scripts/check-ci-step-budgets.mjs
+
+[check-ci-step-budgets] OK · verify-local 20 步，各有原生 timeout · 預算總和 103 分＋reserve ＝ job 上限 106 分 · 步驟內容與 config/ci-verify-local-steps.json 一致
+
+> portfolio-dashboard@1.0.0 check:structure-guards
+> vitest run tests/scripts/verify-chain-wiring.test.js tests/scripts/check-workflow-readme-matches-ci.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  2 passed (2)
+      Tests  353 passed (353)
+   Start at  16:10:21
+   Duration  17.92s (transform 775ms, setup 669ms, import 4.05s, tests 12.68s, environment 2.81s)
+
+
+> portfolio-dashboard@1.0.0 test:merge-queue
+> npx vitest run tests/scripts/merge-queue.test.mjs
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+warning: You appear to have cloned an empty repository.
+
+ Test Files  1 passed (1)
+      Tests  51 passed (51)
+   Start at  16:10:40
+   Duration  2.93s (transform 446ms, setup 178ms, import 89ms, tests 1.53s, environment 969ms)
+
+
+> portfolio-dashboard@1.0.0 check:hooks-wired
+> node scripts/check-hooks-wired.mjs
+
+[check-hooks-wired] OK — .claude/hooks-template.json 掛的 12 支腳本都存在、可執行；61 支 check:* 都在 verify:local 的可達 graph 或 workflow 裡；52 支 scripts/check-* 都宣告了 runner 且宣告的目標存在（其中 1 支標為 debt·尚未接線）。
+  ⚠️ 本 gate **不**證明那些 runner 真的會執行它們——那要跑一次 CI 從外部觀察。
+
+> portfolio-dashboard@1.0.0 check:systemd-inventory
+> node scripts/check-systemd-inventory.mjs
+
+[check-systemd-inventory] OK — 23 timers / 20 services / 43 unit files; sets, runner restart contract, and alert template verified
+
+> portfolio-dashboard@1.0.0 check:chips-lock-anchor
+> node scripts/check-chips-lock-anchor.mjs
+
+[check-chips-lock-anchor] OK: no chips UI surface or lock-file change; gate not applicable.
+[check-chips-lock-anchor] SUMMARY: detector saw no direct chips path, chips CSS hunk, or statically reachable repo-source dependency change.
+[check-chips-lock-anchor] KNOWN GAP D1: Computed module specifiers and unconfigured custom import aliases are not yet resolved or rejected fail-closed by the static chips dependency closure.
+[check-chips-lock-anchor] KNOWN GAP L1: A whole-document digest update can intentionally approve changed lock semantics; this gate forces an explicit code-review event but cannot judge that approval.
+
+> portfolio-dashboard@1.0.0 check:roster-policy-parity
+> node scripts/check-roster-policy-parity.mjs
+
+[roster-policy-parity] roster: ABF第3層 3037/8046/3189 · 真重疊 3231/6669/2356
+[roster-policy-parity] OK — 兩份 group policy 與 roster 一致
+
+> portfolio-dashboard@1.0.0 check:primary-account-store
+> node scripts/check-primary-account-store.mjs
+
+check:primary-account-store OK (4 reviewed singleton-store routes; 2 carry the primary-owner boundary)
+
+> portfolio-dashboard@1.0.0 check:fidelity-skips
+> node scripts/check-fidelity-skips.mjs
+
+[check-fidelity-skips] OK: all 13 B13b contract IDs exist exactly once, are collected by the Vitest config, the verify:local:tests script is sealed to include them, and they retain sealed token digests; 0 inactive call(s) carry registered predicates, <=90-day deadlines, and <=180-day cumulative lifetimes.
+[check-fidelity-skips] SUMMARY: contracts 13/13; Vitest-collected 13/13 across 1 project(s) and 841 test file(s); 0 registered inactive call(s), oldest 0/180 cumulative days; scanned 9 fidelity candidate(s) discovered across 927 tests/** source files (today 2026-10-08, Asia/Taipei).
+[check-fidelity-skips] KNOWN GAP D1: Computed module specifiers and unconfigured custom import aliases are not yet resolved or rejected fail-closed by the static chips dependency closure.
+[check-fidelity-skips] KNOWN GAP F1a: Literal const propagation, transitive first-party helper digests, and reporter confirmation of exact contract names/statuses remain mechanically enforceable but are not implemented.
+[check-fidelity-skips] KNOWN GAP F1b: Arbitrary runtime helper and environment semantics cannot be proven equivalent by source token/digest checks; this is a residual trust boundary.
+[check-fidelity-skips] KNOWN GAP F2: Updating a reviewed contract or skip-registry digest can intentionally bless new semantics; the gate forces that review event but cannot judge reviewer intent.
+[check-fidelity-skips] KNOWN GAP F3: Fidelity tests cover named tier behaviors, but implementation paths outside their exercised assertions can still drift from the prose lock.
+[check-fidelity-skips] KNOWN GAP F4b: Package definitions and required static-chain invocations are checked, but this in-process gate cannot force a hostile CI workflow or ruleset to invoke verify:local:static and tests.
+[check-fidelity-skips] KNOWN GAP F5a: Resolved Vitest pool and environment values are not yet restricted to an approved allowlist; this is mechanically enforceable.
+[check-fidelity-skips] KNOWN GAP F5b: The high-churn setup-file runtime graph is not semantically sealed; approving every transitive digest change would remain a human review boundary.
+
+> portfolio-dashboard@1.0.0 check:no-gitlink-entries
+> node scripts/check-no-gitlink-entries.mjs
+
+[no-gitlink-entries] OK — index 無 gitlink（mode 160000）
+
+> portfolio-dashboard@1.0.0 check:content-boundary
+> node scripts/check-content-boundary.mjs
+
+[content-boundary] OK — HEAD 全樹：2904 項改動，legacy 凍結 0 檔，受保護 root 3 個
+
+> portfolio-dashboard@1.0.0 theme:check
+> node scripts/sync-theme-from-canonical.mjs --check
+
+theme artifacts are in sync
+
+> portfolio-dashboard@1.0.0 check:runtime-entry
+> node scripts/check-runtime-entry.mjs
+
+[check-runtime-entry] OK: src/main.jsx -> src/App.jsx remains canonical; retired route shell is absent and documented.
+
+> portfolio-dashboard@1.0.0 check:fast-refresh
+> node scripts/check-fast-refresh-boundaries.mjs
+
+✅ Fast Refresh boundary check passed: App.jsx keeps a default-only export shape.
+
+> portfolio-dashboard@1.0.0 check:locale
+> node scripts/check-user-facing-locale.mjs
+
+user-facing locale lint passed (0 finding(s), 0 known baseline)
+
+> portfolio-dashboard@1.0.0 check:weekly-pdf-glyph-coverage
+> node scripts/gen-weekly-pdf-glyph-coverage.mjs --check
+
+[gen-weekly-pdf-glyph-coverage] OK：src/lib/weeklyPdfGlyphCoverage.js 與四個字型重算一致
+
+> portfolio-dashboard@1.0.0 check:freshness-copy
+> node scripts/check-freshness-banned-copy.mjs
+
+[freshness-gate] OK · 27 banned-copy occurrence(s) all covered by the reviewed allowlist.
+
+> portfolio-dashboard@1.0.0 check:reference-surface
+> node scripts/check-reference-surface.mjs
+
+[reference-surface-gate] OK · 6/6 contracted canonical consumer(s), 875 explicitly scoped production candidate file(s), 1 exact count-bounded allowance(s).
+[reference-surface-gate] CHECKED · contracted named exports exist; each consumer directly imports required exports and calls required functions; at least one canonical label reaches a recognized same-file sink; recognized static competing labels are absent within the printed scope/context.
+[reference-surface-gate] SCOPE · 844 included code candidate file(s) across the repo (*.{js,jsx,mjs,cjs,ts,tsx}) + 31 JSON file(s) only under [src, api, agent-bridge-standalone, scripts, config, schemas]; top-level counts=[(repo-root):5, agent-bridge-standalone:36, api:163, config:6, deploy:1, eslint-rules:13, schemas:5, scripts:211, src:435].
+[reference-surface-gate] EXCLUDED · tests/fixtures/docs/generated/vendor directories; top-level [blob-backup, checkpoints, data]; agent-bridge runtime/package JSON; dynamic/remote resources.
+[reference-surface-gate] KNOWN-GAP G1 · Runtime-generated labels and remote or excluded-resource i18n are not evaluated; String.fromCharCode/decoder-style construction can evade static vocabulary detection.
+[reference-surface-gate] KNOWN-GAP G2 · Canonical-to-sink provenance is bounded and existential within one file, not a universal interprocedural proof for every render path or prop.
+[reference-surface-gate] KNOWN-GAP G3 · A new consumer outside reviewed paths that uses only dynamic or synonymous copy, with no canonical import or protected static vocabulary, can remain undiscovered.
+
+> portfolio-dashboard@1.0.0 check:log-audit-honesty
+> node scripts/check-log-audit-honesty.mjs
+
+Log audit honesty gate passed: 34/34 bounded AST contracts verify the direct N+1 → hasMore → degraded wiring, yearless-date rejection, and named LogPanel coverage consumers.
+[check-log-audit-honesty] KNOWN GAP G1: This bounded same-file AST check proves direct wiring and reviewed branches, not arbitrary interprocedural or runtime semantics; behavioral Vitest owns those guarantees.
+[check-log-audit-honesty] KNOWN GAP G2: The gate inventories the named aggregate consumers in LogPanel.jsx; a brand-new consumer in another file requires a consumer-scan and an explicit contract addition.
+[check-log-audit-honesty] KNOWN GAP G3: A backend cap below the requested N+1 limit, or incorrect backend hasMore/summary metadata, is not observable from this frontend static gate.
+
+> portfolio-dashboard@1.0.0 check:no-deprecated-tokens
+> ! grep -rn 'C.lavender\|C.choco' src/components --include='*.jsx' --include='*.js'
+
+
+> portfolio-dashboard@1.0.0 check:no-raw-error-ui
+> node scripts/check-no-raw-error-ui.mjs src/components src/hooks src/lib src/pages
+
+[check-no-raw-error-ui] OK: 404 file(s) scanned.
+
+> portfolio-dashboard@1.0.0 check:finmind-number-coercion
+> node scripts/check-finmind-number-coercion.mjs
+
+[check-finmind-number-coercion] OK: 11 file(s) scanned.
+
+> portfolio-dashboard@1.0.0 check:raw-number-ratchet
+> node scripts/check-raw-number-ratchet.mjs
+
+[raw-number-ratchet] PASS · general=757/148 reviewed=686/133 named=5
+
+> portfolio-dashboard@1.0.0 check:finite-flow-ratchet
+> node scripts/check-finite-flow-ratchet.mjs
+
+[finite-flow-ratchet] PASS · flows=255/105 files · base=96b7ddecef006e700ed45da3534782f277695368
+
+> portfolio-dashboard@1.0.0 check:claude-md-size
+> node scripts/check-claude-md-size.mjs
+
+check:claude-md-size — CLAUDE.md 133 行 (≤ 200) OK
+
+> portfolio-dashboard@1.0.0 check:self-hosted-checkout-depth
+> node scripts/check-self-hosted-checkout-depth.mjs
+
+check-self-hosted-checkout-depth: PASS
+
+> portfolio-dashboard@1.0.0 check:podcast-context-contract
+> node scripts/check-podcast-context-contract.mjs && vitest run tests/lib/podcast-context-enricher.test.mjs tests/scripts/podcast-context-routing.test.mjs tests/scripts/podcast-context-clock.test.mjs
+
+[check-podcast-context-contract] OK: 51 項不變式全過（行為 / 決策影響 / 接線 / 呈現）
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  3 passed (3)
+      Tests  113 passed (113)
+   Start at  16:11:44
+   Duration  4.96s (transform 2.14s, setup 605ms, import 2.54s, tests 3.37s, environment 3.97s)
+
+
+> portfolio-dashboard@1.0.0 check:append-only-prettier-stable
+> node scripts/check-append-only-prettier-stable.mjs
+
+[check:append-only-prettier-stable] OK — 7 份帶 append-only 標記的 markdown 全部在 .prettierignore 內。（宣告制：沒放標記的檔案本 gate 一律看不見，已知邊界見本檔檔頭。）
+
+> portfolio-dashboard@1.0.0 check:agent-skill-adapters
+> node scripts/check-agent-skill-adapters.mjs
+
+[agent-skill-adapters] OK · 5 adapter(s) thin and in sync with their canonical
+
+> portfolio-dashboard@1.0.0 check:mdd-cash-flow-contract
+> vitest run tests/api/portfolio-snapshots.test.js tests/components/kpiCards.test.jsx tests/design-fidelity/overview.test.jsx tests/scripts/backfill-portfolio-snapshots.test.js tests/api/metric-storage-policy.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+(node:4034506) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4034481) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4034471) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4034500) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  5 passed (5)
+      Tests  157 passed (157)
+   Start at  16:11:58
+   Duration  6.36s (transform 6.48s, setup 1.30s, import 7.89s, tests 8.06s, environment 6.48s)
+
+
+> portfolio-dashboard@1.0.0 check:performance-basis-contract
+> vitest run tests/api/portfolio-benchmark-zscore.test.js tests/api/portfolioBenchmarkZscoreHonesty.test.js tests/lib/x1ZScore.test.js tests/lib/dashboardHeadlineEngine.test.js tests/api/metric-storage-policy.test.js tests/design-fidelity/dashboard.test.jsx
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+(node:4035048) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4035069) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4035055) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  6 passed (6)
+      Tests  520 passed (520)
+   Start at  16:12:05
+   Duration  6.37s (transform 5.93s, setup 1.21s, import 4.87s, tests 7.67s, environment 6.49s)
+
+
+> portfolio-dashboard@1.0.0 check:report-valuation-asof-contract
+> vitest run tests/api/report-data-asof.test.js tests/api/report.remote-gcs.test.js tests/api/report-primary-account-auth.test.js tests/api/report-close-snapshot-valuation.test.js tests/lib/closeSnapshotValuation.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+(node:4035390) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4035377) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4035384) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4035378) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  5 passed (5)
+      Tests  40 passed (40)
+   Start at  16:12:12
+   Duration  2.88s (transform 3.38s, setup 1.06s, import 5.09s, tests 2.56s, environment 2.48s)
+
+
+> portfolio-dashboard@1.0.0 check:weekly-export-model-contract
+> vitest run tests/lib/weeklyExportViewModel.test.js tests/lib/weeklyCloseFetchState.test.js tests/hooks/useWeeklyReportClipboard.test.jsx
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+   Start at  16:12:16
+   Duration  2.69s (transform 2.19s, setup 575ms, import 2.01s, tests 1.31s, environment 3.07s)
+
+
+> portfolio-dashboard@1.0.0 check:weekly-export-cumulative-labels
+> node scripts/check-weekly-export-cumulative-labels.mjs
+
+[check-weekly-export-cumulative-labels] OK — 4 支週報匯出檔的字串與模板字面沒有已知的「本週」累計標籤、舊排名標題與本週計數句型。只擋已知字面與句型（換說法擋不住，靠輸出測試）；註解不掃。
+
+> portfolio-dashboard@1.0.0 check:weekly-export-ranking
+> vitest run tests/lib/weeklyExportRanking.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:12:21
+   Duration  2.43s (transform 664ms, setup 187ms, import 456ms, tests 363ms, environment 1.20s)
+
+
+> portfolio-dashboard@1.0.0 check:weekly-export-event-table
+> vitest run tests/lib/weeklyExportEventTable.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:12:24
+   Duration  2.63s (transform 830ms, setup 193ms, import 712ms, tests 332ms, environment 1.14s)
+
+
+> portfolio-dashboard@1.0.0 check:weekly-export-return-scope
+> vitest run tests/lib/weeklyExportReturnScope.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  16:12:28
+   Duration  3.04s (transform 1.01s, setup 250ms, import 872ms, tests 396ms, environment 1.27s)
+
+
+> portfolio-dashboard@1.0.0 check:weekly-export-time
+> vitest run tests/lib/weeklyExportTime.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  16:12:32
+   Duration  2.55s (transform 736ms, setup 236ms, import 534ms, tests 361ms, environment 1.19s)
+
+
+> portfolio-dashboard@1.0.0 check:generated-date-contract
+> eslint api/ && node scripts/check-generated-date-sinks.mjs && vitest run tests/api/research-date-contract.test.js tests/lib/holdingDetailDossier.researchDate.test.js tests/lib/knowledgeEvolutionRuntime.test.js tests/api/analyst-reports.handler.test.js
+
+[check-generated-date-sinks] OK: 2 file(s) scanned for 4 ISO-slice form(s), 0 found.
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+(node:4037743) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4037744) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  4 passed (4)
+      Tests  59 passed (59)
+   Start at  16:12:40
+   Duration  3.97s (transform 3.59s, setup 721ms, import 4.09s, tests 2.42s, environment 5.03s)
+
+
+> portfolio-dashboard@1.0.0 check:news-empty-reason-copy
+> node scripts/check-news-empty-reason-copy.mjs
+
+[news-empty-reason-copy] PASS · 0 finding(s) (AST over src/: no module outside src/lib/newsEmptyReasonCopy.js names a news reason or inlines its sentences; authority exports = the pinned names. Name-based only: the raw coverage payload still passes through NewsPanel, other roads out of the authority and reflection are the stated residuals)
+
+> portfolio-dashboard@1.0.0 check:t86-shape-contract
+> vitest run tests/api/twse-market-data.test.js tests/api/twse-market-data-singleflight.test.js tests/lib/dataAdapters/twseInstitutionalAdapter.test.js tests/api/_lib/chips/sector-flow-builder.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+(node:4038431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  4 passed (4)
+      Tests  54 passed (54)
+   Start at  16:12:48
+   Duration  4.54s (transform 2.24s, setup 801ms, import 2.11s, tests 3.21s, environment 4.56s)
+
+
+> portfolio-dashboard@1.0.0 check:hpi-source-error-classification
+> vitest run tests/api/_lib/hpi-runner/source-error-classification.test.js tests/api/_lib/hpi-runner/source-error-sentinel-first.test.js tests/api/finmind-contract-errors.test.js tests/api/_lib/hpi-runner/sources.test.js tests/api/_lib/adapters/security-master.test.js tests/api/_lib/instrument-identity-certificates.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+(node:4038881) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4038844) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:4038861) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  6 passed (6)
+      Tests  175 passed (175)
+   Start at  16:12:53
+   Duration  6.74s (transform 6.39s, setup 1.21s, import 5.72s, tests 11.54s, environment 7.86s)
+
+
+> portfolio-dashboard@1.0.0 check:e2e-evidence-output
+> node scripts/check-e2e-evidence-output.mjs && vitest run tests/scripts/check-e2e-evidence-output.test.js tests/scripts/e2e-evidence-output-guard.test.js tests/scripts/full-smoke-summary.test.js tests/scripts/full-smoke-witness.test.js tests/scripts/evidence-consumers.test.js tests/scripts/e2e-evidence-witness.test.js tests/scripts/ux-measurements-report.test.js tests/scripts/hero-poster-evidence.test.js tests/scripts/screenshot-chokepoint.test.js
+
+[check-e2e-evidence-output] OK · 927 tracked test sources · 22 path-writing .screenshot calls, all through guardScreenshotOptions(…) · 2 consumer wirings intact · 2 Playwright configs load the screenshot chokepoint first · 216 repo modules imported by browser code checked under rule 3 (27 npm packages / Node built-ins not followed)
+[check-e2e-evidence-output] declared, counted not judged: scripts/capture-canonical-baselines.mjs captureViewport() .screenshot ×1, src/lib/dataAdapters/finmindMethods.js finmindStateMethodRegistry[…](…) ×1
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  9 passed (9)
+      Tests  246 passed (246)
+   Start at  16:13:07
+   Duration  9.40s (transform 5.62s, setup 2.92s, import 2.11s, tests 13.21s, environment 17.05s)
+
+
+> portfolio-dashboard@1.0.0 check:parseable
+> node scripts/check-parseable.mjs
+
+check-parseable: 426 個 .mjs/.cjs 全部 parse OK
+
+> portfolio-dashboard@1.0.0 test:launcher-smoke
+> bash scripts/redact-secrets-stream.test.sh && bash scripts/dispatch-supervise.test.sh && bash scripts/launch-claude-vm-redaction.test.sh && bash scripts/launch-claude-vm-cwd.test.sh && bash scripts/bridge-dispatch-exit-code.test.sh && bash scripts/launch-preflight-env-local.test.sh && bash scripts/launch-gemini-args.test.sh && bash scripts/launch-codex-args.test.sh && bash scripts/compose-agent-brief.test.sh && bash scripts/launch-claude-interactive.test.sh
+
+redact-secrets-stream.sh regression tests
+----------------------------------------
+  ✓ bearer-plain
+  ✓ bearer-backslash-tail
+  ✓ bearer-quote-tail
+  ✓ vercel-blob
+  ✓ sk-ant
+  ✓ gh-pat
+  ✓ aws-akia
+  ✓ bridge-auth-token-singlequote
+  ✓ bridge-dashboard-pin
+  ✓ jwt
+  ✓ generic-token-suffix
+  ✓ generic-secret-suffix
+  ✓ multiple-secrets-one-line
+  ✓ plain-log (unchanged)
+  ✓ short-token-below-threshold (unchanged)
+  ✓ bearer-in-curl
+  ✓ openai-project-key-bare
+  ✓ qwen-service-key-bare
+  ✓ camelcase-api-key
+  ✓ lowercase-bearer
+  ✓ google-api-key-bare
+  ✓ suffixed-secret-name
+  ✓ json-secret-suffix
+  ✓ json-camelcase-api-key
+  ✓ json-prefixed-api-key
+  ✓ http-x-api-key
+  ✓ bearer-multiple-spaces
+  ✓ token-count-is-not-secret (unchanged)
+  ✓ json-bridge-token
+  ✓ json-cron-secret
+  ✓ api-key-count-is-not-secret (unchanged)
+  ✓ api-key-rotation-count-is-not-secret (unchanged)
+  ✓ camelcase-api-key-v2
+  ✓ camelcase-api-key-next
+  ✓ bridge-preview-token
+  ✓ json-bridge-preview-token
+  ✓ shioaji-secret-key
+  ✓ json-shioaji-secret-key
+  ✓ notion-ntn-bare
+  ✓ notion-secret-bare
+  ✓ notion-ntn-in-json-header-blob
+  ✓ notion-ntn-in-curl-header
+  ✓ secret-underscore-identifier (unchanged)
+  ✓ secret-short-value (unchanged)
+  ✓ ntn-lookalike-identifier (unchanged)
+  ✓ google-oauth-client-secret-bare
+  ✓ google-oauth-client-secret-json
+  ✓ google-access-token-rclone-conf
+  ✓ google-refresh-token-rclone-conf
+  ✓ google-ya29-word-without-token (unchanged)
+  ✓ url-with-double-slash (unchanged)
+----------------------------------------
+PASS=51 FAIL=0
+dispatch-supervise.sh regression tests
+--------------------------------------
+  ✓ happy-path-exit-0
+  ✓ happy-path-status-ok
+  ✓ happy-path-delivery-written
+  ✓ no-delivery-exit-3
+  ✓ no-delivery-status
+  ✓ launcher-failed-exit-1
+  ✓ launcher-failed-status
+  ✓ launcher-failed-records-child-exit
+  ✓ deadline-exit-124
+  ✓ deadline-status
+  ✓ deadline-timedOut-flag
+  ✓ deadline-kills-grandchild
+  ✓ stale-delivery-not-inherited-exit
+  ✓ stale-delivery-removed
+  ✓ network-error-flagged
+  ✓ qwen-brief-carries-delivery-path
+  ✓ qwen-brief-keeps-original-content
+  ✓ qwen-injection-is-appended-not-prepended
+  ✓ codex-brief-not-injected
+  ✓ codex-gets-original-brief-unchanged
+  ✓ quota-error-flagged
+  ✓ quota-not-mislabelled-network
+  ✓ network-not-mislabelled-quota
+  ✓ quota-word-in-analysis-does-not-flag
+  ✓ successful-run-quoting-quota-not-flagged
+  ✓ duration-separation-fixture-yes
+  ✓ duration-separation-fixture-no
+  ✓ duration-separation-fixture-started-without-range
+  ✓ duration-separation-fixture-duplicate
+  ✓ duration-separation-fixture-non-integer
+  ✓ duration-separation-fixture-hi-below-lo
+  ✓ duration-separation-fixture-no-late-case
+  ✓ duration-separation-fixture-midpoint
+  ✓ signal-TERM-group-launcher-leader
+  ✓ signal-TERM-launcher-alive-before
+  ✓ signal-TERM-grandchild-alive-before
+  ✓ signal-TERM-supervisor-exit-143
+  ✓ signal-TERM-receipt
+  ✓ signal-TERM-receipt-keys-match-normal-receipt
+  ✓ signal-TERM-launcher-reaped
+  ✓ signal-TERM-child-tree-reaped
+  ✓ signal-TERM-launcher-got-term
+  ✓ signal-HUP-launcher-alive-before
+  ✓ signal-HUP-grandchild-alive-before
+  ✓ signal-HUP-supervisor-exit-143
+  ✓ signal-HUP-receipt
+  ✓ signal-HUP-receipt-keys-match-normal-receipt
+  ✓ signal-HUP-launcher-reaped
+  ✓ signal-HUP-child-tree-reaped
+  ✓ signal-HUP-launcher-got-term
+  ✓ signal-INT-launcher-alive-before
+  ✓ signal-INT-grandchild-alive-before
+  ✓ signal-INT-supervisor-exit-143
+  ✓ signal-INT-receipt
+  ✓ signal-INT-receipt-keys-match-normal-receipt
+  ✓ signal-INT-launcher-reaped
+  ✓ signal-INT-child-tree-reaped
+  ✓ signal-INT-launcher-got-term
+  ✓ signal-INT-then-TERM-launcher-alive-before
+  ✓ signal-INT-then-TERM-grandchild-alive-before
+  ✓ signal-INT-then-TERM-handler-running-before-second
+  ✓ signal-INT-then-TERM-no-receipt-before-second
+  ✓ signal-INT-then-TERM-second-signal-sent-through-grace
+  ✓ signal-INT-then-TERM-kill-sent-before-sends-stop
+  ✓ signal-INT-then-TERM-receipt-written-before-sends-stop
+  ✓ signal-INT-then-TERM-supervisor-exit-143
+  ✓ signal-INT-then-TERM-receipt
+  ✓ signal-INT-then-TERM-receipt-keys-match-normal-receipt
+  ✓ signal-INT-then-TERM-launcher-reaped
+  ✓ signal-INT-then-TERM-child-tree-reaped
+  ✓ signal-INT-then-TERM-launcher-got-term
+  ✓ signal-TERM-then-INT-launcher-alive-before
+  ✓ signal-TERM-then-INT-grandchild-alive-before
+  ✓ signal-TERM-then-INT-handler-running-before-second
+  ✓ signal-TERM-then-INT-no-receipt-before-second
+  ✓ signal-TERM-then-INT-second-signal-sent-through-grace
+  ✓ signal-TERM-then-INT-kill-sent-before-sends-stop
+  ✓ signal-TERM-then-INT-receipt-written-before-sends-stop
+  ✓ signal-TERM-then-INT-supervisor-exit-143
+  ✓ signal-TERM-then-INT-receipt
+  ✓ signal-TERM-then-INT-receipt-keys-match-normal-receipt
+  ✓ signal-TERM-then-INT-launcher-reaped
+  ✓ signal-TERM-then-INT-child-tree-reaped
+  ✓ signal-TERM-then-INT-launcher-got-term
+  ✓ signal-TERM-then-HUP-launcher-alive-before
+  ✓ signal-TERM-then-HUP-grandchild-alive-before
+  ✓ signal-TERM-then-HUP-handler-running-before-second
+  ✓ signal-TERM-then-HUP-no-receipt-before-second
+  ✓ signal-TERM-then-HUP-second-signal-sent-through-grace
+  ✓ signal-TERM-then-HUP-kill-sent-before-sends-stop
+  ✓ signal-TERM-then-HUP-receipt-written-before-sends-stop
+  ✓ signal-TERM-then-HUP-supervisor-exit-143
+  ✓ signal-TERM-then-HUP-receipt
+  ✓ signal-TERM-then-HUP-receipt-keys-match-normal-receipt
+  ✓ signal-TERM-then-HUP-launcher-reaped
+  ✓ signal-TERM-then-HUP-child-tree-reaped
+  ✓ signal-TERM-then-HUP-launcher-got-term
+  ✓ signal-INT-then-HUP-launcher-alive-before
+  ✓ signal-INT-then-HUP-grandchild-alive-before
+  ✓ signal-INT-then-HUP-handler-running-before-second
+  ✓ signal-INT-then-HUP-no-receipt-before-second
+  ✓ signal-INT-then-HUP-second-signal-sent-through-grace
+  ✓ signal-INT-then-HUP-kill-sent-before-sends-stop
+  ✓ signal-INT-then-HUP-receipt-written-before-sends-stop
+  ✓ signal-INT-then-HUP-supervisor-exit-143
+  ✓ signal-INT-then-HUP-receipt
+  ✓ signal-INT-then-HUP-receipt-keys-match-normal-receipt
+  ✓ signal-INT-then-HUP-launcher-reaped
+  ✓ signal-INT-then-HUP-child-tree-reaped
+  ✓ signal-INT-then-HUP-launcher-got-term
+  ✓ signal-HUP-then-TERM-launcher-alive-before
+  ✓ signal-HUP-then-TERM-grandchild-alive-before
+  ✓ signal-HUP-then-TERM-handler-running-before-second
+  ✓ signal-HUP-then-TERM-no-receipt-before-second
+  ✓ signal-HUP-then-TERM-second-signal-sent-through-grace
+  ✓ signal-HUP-then-TERM-kill-sent-before-sends-stop
+  ✓ signal-HUP-then-TERM-receipt-written-before-sends-stop
+  ✓ signal-HUP-then-TERM-supervisor-exit-143
+  ✓ signal-HUP-then-TERM-receipt
+  ✓ signal-HUP-then-TERM-receipt-keys-match-normal-receipt
+  ✓ signal-HUP-then-TERM-launcher-reaped
+  ✓ signal-HUP-then-TERM-child-tree-reaped
+  ✓ signal-HUP-then-TERM-launcher-got-term
+  ✓ signal-HUP-then-INT-launcher-alive-before
+  ✓ signal-HUP-then-INT-grandchild-alive-before
+  ✓ signal-HUP-then-INT-handler-running-before-second
+  ✓ signal-HUP-then-INT-no-receipt-before-second
+  ✓ signal-HUP-then-INT-second-signal-sent-through-grace
+  ✓ signal-HUP-then-INT-kill-sent-before-sends-stop
+  ✓ signal-HUP-then-INT-receipt-written-before-sends-stop
+  ✓ signal-HUP-then-INT-supervisor-exit-143
+  ✓ signal-HUP-then-INT-receipt
+  ✓ signal-HUP-then-INT-receipt-keys-match-normal-receipt
+  ✓ signal-HUP-then-INT-launcher-reaped
+  ✓ signal-HUP-then-INT-child-tree-reaped
+  ✓ signal-HUP-then-INT-launcher-got-term
+  ✓ signal-TERM-late-launcher-alive-before
+  ✓ signal-TERM-late-grandchild-alive-before
+  ✓ signal-TERM-late-supervisor-exit-143
+  ✓ signal-TERM-late-receipt
+  ✓ signal-TERM-late-receipt-keys-match-normal-receipt
+  ✓ signal-TERM-late-launcher-reaped
+  ✓ signal-TERM-late-child-tree-reaped
+  ✓ signal-TERM-late-launcher-got-term
+  ✓ signal-TERM-paused-launcher-alive-before
+  ✓ signal-TERM-paused-grandchild-alive-before
+  ✓ signal-TERM-paused-first-signal-sent-by-waiting-child
+  ✓ signal-TERM-paused-paused-at-kill
+  ✓ signal-TERM-paused-others-sent-at-kill
+  ✓ signal-TERM-paused-survives-others-at-kill
+  ✓ signal-TERM-paused-paused-at-exit
+  ✓ signal-TERM-paused-others-sent-at-exit
+  ✓ signal-TERM-paused-survives-others-at-exit
+  ✓ signal-TERM-paused-paused-at-cleanup
+  ✓ signal-TERM-paused-others-sent-at-cleanup
+  ✓ signal-TERM-paused-survives-others-at-cleanup
+  ✓ signal-TERM-paused-supervisor-exit-143
+  ✓ signal-TERM-paused-receipt
+  ✓ signal-TERM-paused-disposition-trace
+  ✓ signal-TERM-paused-observer-untouched
+  ✓ signal-TERM-paused-snapshot-removed
+  ✓ signal-TERM-paused-launcher-reaped
+  ✓ signal-TERM-paused-child-tree-reaped
+  ✓ signal-TERM-paused-launcher-got-term
+  ✓ signal-HUP-paused-launcher-alive-before
+  ✓ signal-HUP-paused-grandchild-alive-before
+  ✓ signal-HUP-paused-first-signal-sent-by-waiting-child
+  ✓ signal-HUP-paused-paused-at-kill
+  ✓ signal-HUP-paused-others-sent-at-kill
+  ✓ signal-HUP-paused-survives-others-at-kill
+  ✓ signal-HUP-paused-paused-at-exit
+  ✓ signal-HUP-paused-others-sent-at-exit
+  ✓ signal-HUP-paused-survives-others-at-exit
+  ✓ signal-HUP-paused-paused-at-cleanup
+  ✓ signal-HUP-paused-others-sent-at-cleanup
+  ✓ signal-HUP-paused-survives-others-at-cleanup
+  ✓ signal-HUP-paused-supervisor-exit-143
+  ✓ signal-HUP-paused-receipt
+  ✓ signal-HUP-paused-disposition-trace
+  ✓ signal-HUP-paused-observer-untouched
+  ✓ signal-HUP-paused-snapshot-removed
+  ✓ signal-HUP-paused-launcher-reaped
+  ✓ signal-HUP-paused-child-tree-reaped
+  ✓ signal-HUP-paused-launcher-got-term
+  ✓ signal-INT-paused-launcher-alive-before
+  ✓ signal-INT-paused-grandchild-alive-before
+  ✓ signal-INT-paused-first-signal-sent-by-waiting-child
+  ✓ signal-INT-paused-paused-at-kill
+  ✓ signal-INT-paused-others-sent-at-kill
+  ✓ signal-INT-paused-survives-others-at-kill
+  ✓ signal-INT-paused-paused-at-exit
+  ✓ signal-INT-paused-others-sent-at-exit
+  ✓ signal-INT-paused-survives-others-at-exit
+  ✓ signal-INT-paused-paused-at-cleanup
+  ✓ signal-INT-paused-others-sent-at-cleanup
+  ✓ signal-INT-paused-survives-others-at-cleanup
+  ✓ signal-INT-paused-supervisor-exit-143
+  ✓ signal-INT-paused-receipt
+  ✓ signal-INT-paused-disposition-trace
+  ✓ signal-INT-paused-observer-untouched
+  ✓ signal-INT-paused-snapshot-removed
+  ✓ signal-INT-paused-launcher-reaped
+  ✓ signal-INT-paused-child-tree-reaped
+  ✓ signal-INT-paused-launcher-got-term
+  ✓ signal-roster-complete
+  duration-separation: separated=yes reason=late-above-short late-lo=14 min-short-hi=6 min-short-case=INT
+  duration-range (name wait lo hi): TERM 3 5 7
+  duration-range (name wait lo hi): HUP 3 5 7
+  duration-range (name wait lo hi): INT 3 5 6
+  duration-range (name wait lo hi): INT-then-TERM 3 5 9
+  duration-range (name wait lo hi): TERM-then-INT 3 5 9
+  duration-range (name wait lo hi): TERM-then-HUP 3 5 10
+  duration-range (name wait lo hi): INT-then-HUP 3 5 8
+  duration-range (name wait lo hi): HUP-then-TERM 3 5 9
+  duration-range (name wait lo hi): HUP-then-INT 3 5 9
+  duration-range (name wait lo hi): TERM-late 12 14 17
+  duration-range (name wait lo hi): TERM-paused 3 5 11
+  duration-range (name wait lo hi): HUP-paused 3 5 12
+  duration-range (name wait lo hi): INT-paused 3 5 11
+  ✓ nogroup-group-ok-pgid-falls-back
+  ✓ nogroup-group-ok-pgid-no-group-kill
+  ✓ nogroup-group-ok-pgid-watchdog-marker
+  ✓ nogroup-group-ok-lstart-falls-back
+  ✓ nogroup-group-ok-lstart-no-group-kill
+  ✓ nogroup-group-ok-lstart-watchdog-marker
+  ✓ nogroup-group-ok-helper-falls-back
+  ✓ nogroup-group-ok-helper-no-group-kill
+  ✓ nogroup-group-ok-helper-watchdog-marker
+  ✓ nogroup-group-ok-shell-pgid-falls-back
+  ✓ nogroup-group-ok-shell-pgid-no-group-kill
+  ✓ nogroup-group-ok-shell-pgid-watchdog-marker
+  ✓ nogroup-deadline-launcher-member
+  ✓ nogroup-deadline-launcher-alive-before
+  ✓ nogroup-deadline-grandchild-alive-before
+  ✓ nogroup-deadline-watchdog-not-fired
+  ✓ nogroup-deadline-exit
+  ✓ nogroup-deadline-status
+  ✓ nogroup-deadline-launcher-reaped
+  ✓ nogroup-deadline-grandchild-reaped
+  nogroup-duration deadline 10 seconds
+  ✓ nogroup-TERM-launcher-member
+  ✓ nogroup-TERM-launcher-alive-before
+  ✓ nogroup-TERM-grandchild-alive-before
+  ✓ nogroup-TERM-watchdog-not-fired
+  ✓ nogroup-TERM-exit
+  ✓ nogroup-TERM-receipt
+  ✓ nogroup-TERM-launcher-got-term
+  ✓ nogroup-TERM-launcher-reaped
+  ✓ nogroup-TERM-grandchild-reaped
+  nogroup-duration TERM 7 seconds
+  ✓ nogroup-INT-then-TERM-launcher-member
+  ✓ nogroup-INT-then-TERM-launcher-alive-before
+  ✓ nogroup-INT-then-TERM-grandchild-alive-before
+  ✓ nogroup-INT-then-TERM-handler-running-before-second
+  ✓ nogroup-INT-then-TERM-watchdog-not-fired
+  ✓ nogroup-INT-then-TERM-exit
+  ✓ nogroup-INT-then-TERM-receipt
+  ✓ nogroup-INT-then-TERM-launcher-got-term
+  ✓ nogroup-INT-then-TERM-launcher-reaped
+  ✓ nogroup-INT-then-TERM-grandchild-reaped
+  nogroup-duration INT-then-TERM 6 seconds
+  ✓ signal-abort-launcher-alive-at-abort
+  ✓ signal-abort-launcher-exits-with-test
+  ✓ heartbeat-measures-silence
+  ✓ heartbeat-active-run-not-stalled
+  ✓ missing-brief-arg-exit-2
+  ✓ bad-agent-exit-2
+  ✓ missing-brief-file-exit-2
+  ✓ bad-deadline-exit-2
+  ✓ json-utf8-locale-available
+  ✓ json-utf8-ok-strings
+  ✓ json-utf8-ok-status
+  ✓ json-utf8-ok-launcher-env
+  ✓ json-c-no-delivery-strings
+  ✓ json-c-no-delivery-status
+  ✓ json-c-no-delivery-launcher-env
+  ✓ json-unset-ok-strings
+  ✓ json-unset-ok-status
+  ✓ json-unset-ok-launcher-env
+  ✓ json-long-ok-strings
+  ✓ json-long-ok-status
+  ✓ json-long-ok-launcher-env
+  ✓ json-each-control-byte-alone
+  ✓ json-edges-strings
+  ✓ json-each-byte-at-both-ends
+  ✓ json-edges-signal-launchers-running
+  ✓ json-edges-signal-exit-143
+  ✓ json-edges-signal-status
+  ✓ json-edges-signal-strings
+  ✓ json-invalid-utf8-bytes-kept
+  ✓ json-deadline-0-value
+  ✓ json-deadline-00-value
+  ✓ json-deadline-007-value
+  ✓ json-deadline-999999999-value
+  ✓ json-deadline-10-digits-exit-2
+  ✓ json-deadline-10-digits-says-policy
+  ✓ stale-target-head-exit-2
+  ✓ stale-target-never-launches-child
+  ✓ matching-target-head-exit-0
+  ✓ matching-target-launches-child
+  ✓ target-worktree-without-expect-head-exit-2
+  ✓ short-expect-head-exit-2
+  ✓ unsafe-self-freeze-marker-exit-1
+  ✓ unsafe-self-freeze-marker-does-not-delete-source
+  ✓ self-freeze-child-started
+  ✓ self-freeze-snapshot-exists-while-running
+  ✓ self-freeze-snapshot-matches-start-source
+  ✓ self-freeze-active-run-exit-0
+  ✓ self-freeze-active-run-status-ok
+  ✓ self-freeze-active-run-delivery-written
+  ✓ self-freeze-snapshot-cleaned
+  ✓ self-freeze-original-really-mutated
+--------------------------------------
+PASS=295 FAIL=0
+launch-claude-vm.sh redaction-parity smoke
+------------------------------------------
+  ✓ REDACT points at redact-secrets-stream.sh
+  ✓ remote ssh stdout+stderr piped through $REDACT
+  ✓ raw sk-ant key not present in local stdout
+  ✓ raw Bearer token not present in local stdout
+  ✓ redaction markers present in script stdout
+------------------------------------------
+PASS=5 FAIL=0
+launch-claude-vm.sh remote-cwd smoke
+------------------------------------
+  ✓ ssh invocation passes REPO_DIR_B64 as 4th arg
+  ✓ valid dir: claude runs with cwd=$CLAUDE_VM_REPO_DIR
+  ✓ space path: Base64 keeps it one argv, cwd correct
+  ✓ missing dir: exit non-zero with clear message
+  ✓ -P path: rejected (no silent cd to HOME)
+------------------------------------
+pass=5 fail=0
+bridge dispatch --wait 退出碼
+-----------------------------
+  ✓ worker 失敗要帶出非零（exit=1）
+  ✓ 失敗但 exitCode 是 0 也不得回 0（exit=1）
+  ✓ 失敗且完全沒有 exitCode 欄位（exit=1）
+  ✓ verdict=failed 同樣算失敗（exit=1）
+  ✓ worker 成功要維持 0（exit=0）
+  ✓ 沒有 exitCode 的成功也回 0（exit=0）
+-----------------------------
+pass=6 fail=0
+launch_preflight_load_env_local
+-------------------------------
+  ✓ 未設定時從 .env.local 載入（含引號內空白）
+  ✓ 已 export 的值優先於檔案，其餘照常載入
+  ✓ 檔案不存在時安靜返回 0
+  ✓ 空 root 安靜返回 0
+  ✓ codex / qwen / gemini 三支都接上了
+-------------------------------
+pass=5 fail=0
+launch-gemini.sh argv round-trip regression
+-------------------------------------------
+  ✓ 多行 brief：三行全部進了 -p
+  ✓ argv 個數與 brief 行數無關（多行 6 個 == 單行 6 個）
+  ✓ 含連續空白與換行的內文原樣保留
+  ✓ 中間夾空行：頭尾標記都在（分隔符沒把空行當結束）
+-------------------------------------------
+pass=4 fail=0
+launch-codex.sh dispatch model／effort pin
+-------------------------------------------
+  ✓ brief 檔派工：-m gpt-6.1-sol、-c model_reasoning_effort="high"
+  ✓ brief 檔派工：brief 內容從 stdin 送到 stub
+  ✓ 環境變數覆寫：-m model-x、-c model_reasoning_effort="medium"
+  ✓ 空字串環境變數：-m gpt-6.1-sol、-c model_reasoning_effort="high"
+  ✓ 直接參數路徑：-m gpt-6.1-sol、-c model_reasoning_effort="high"
+  ✓ 父程序 export 了覆寫變數：-m gpt-6.1-sol、-c model_reasoning_effort="high"
+  ✓ 父程序的 BASH_ENV 不影響：-m gpt-6.1-sol、-c model_reasoning_effort="high"
+-------------------------------------------
+pass=7 fail=0
+compose-agent-brief 注入 smoke
+-------------------------------
+  ✓ stub 生效：跑的是測試替身不是真 codex
+  ✓ codex：preamble 進了 stdin，且在 brief 內文之前（第 8 行 vs 第 21 行）
+  ✓ brief 原文哨兵字串保留（注入沒吃掉正文）
+  ✓ claude：local wrapper stdin 同時含 preamble 與 brief，且不留 session
+  ✓ qwen：-p 同時含 preamble 與 brief 內文
+  ✓ gemini：-p 同時含 preamble 與 brief 內文
+  ✓ preamble 缺檔：非 0 離開 + 明確訊息（exit=3）
+  ✓ preamble 缺檔：codex 沒收到任何 brief（沒靜默派出無 gate 的 brief）
+  ✓ brief 自帶 preamble：只出現 1 次，沒疊第二份
+-------------------------------
+pass=9 fail=0
+PASS interactive readable brief rejects non-TTY before dispatch
+PASS missing brief in non-TTY invocation fails closed
+PASS interactive remote combination rejects before dispatch
+PASS default file path retains print, no-session-persistence, permission, and model
+PASS default file stdin preserves preamble before original brief
+PASS default inline brief still uses print with preamble
+SKIP PTY success path: needs macOS /usr/bin/script
+pass=6 fail=0
+
+> portfolio-dashboard@1.0.0 test:turn-contract
+> vitest run tests/scripts/turn-contract.test.mjs tests/scripts/turn-contract-producer.test.js tests/scripts/turn-contract-autostart.test.mjs tests/scripts/turn-contract-cli-init.test.mjs tests/scripts/turn-contract-lost-update.test.mjs tests/scripts/turn-contract-lock-rescue.test.mjs
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  6 passed (6)
+      Tests  226 passed (226)
+   Start at  16:19:43
+   Duration  9.57s (transform 2.93s, setup 1.18s, import 2.06s, tests 21.26s, environment 8.33s)
+
+
+> portfolio-dashboard@1.0.0 test:spec-preflight-smoke
+> bash scripts/spec-preflight-smoke.test.sh
+
+spec-preflight discovery-snippet smoke
+--------------------------------------
+  ✓ discovery snippet extracted from SKILL.md
+  ✓ specs-only tree: exit 0 and grep (not ls) found the match path
+  ✓ no-dirs tree (fresh-clone-like): exit 0
+  ✓ zero-match keyword: exit 0 (grep no-match is legal)
+  ✓ 必跑 probe fence extracted from SKILL.md
+  ✓ probe shell = /usr/bin/zsh
+  ✓ probe 1 跑得動且有輸出（41 行）
+  ✓ probe 2 跑得動且有輸出（9 行）
+  ✓ probe 3 跑得動且有輸出（8 行）
+--------------------------------------
+pass=9 fail=0
+
+> portfolio-dashboard@1.0.0 lint
+> eslint src/ api/
+
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/Header.jsx
+   517:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   547:11  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   563:15  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   580:15  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   600:15  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   616:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   633:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   729:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   773:15  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   888:21  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   907:21  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   987:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1183:11  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1199:11  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1214:11  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1247:11  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1269:31  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1350:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1367:23  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1385:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1399:33  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1578:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1621:21  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1657:15  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1663:31  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1710:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1716:29  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1788:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1826:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1864:19  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  2079:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/Md.jsx
+  363:23  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  428:39  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  428:53  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/AccuracyGateBlock.jsx
+  88:22  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/AnimatedNumber.jsx
+  105:11  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/AppOverlay.jsx
+  162:11  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/Base.jsx
+  157:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  158:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  172:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  267:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  268:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  269:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  373:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  374:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  375:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  405:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  411:36  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  449:9   warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/CmdKPalette.jsx
+  159:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/DataError.jsx
+  96:9  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/DataSourceBadge.jsx
+  77:9  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/MarkdownText.jsx
+  20:9  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/OperatingContextCard.jsx
+  174:33  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  346:29  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/SoftMessage.jsx
+  52:9  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/common/StaleBadge.jsx
+  174:9  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/holdings/HoldingDrillPane.jsx
+  402:19  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  704:23  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  832:19  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/holdings/HoldingsIntegrityWarning.jsx
+  33:9  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/holdings/HoldingsPanelChunk.jsx
+  567:9  warning  'handleIntentChange' is assigned a value but never used    no-unused-vars
+  574:9  warning  'handleGroupToggle' is assigned a value but never used     no-unused-vars
+  591:9  warning  'handleIndustryToggle' is assigned a value but never used  no-unused-vars
+  693:9  warning  'industryFilterGroup' is assigned a value but never used   no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/holdings/HoldingsTable.jsx
+   458:31  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   484:31  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   937:19  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1454:13  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1612:15  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/holdings/HoldingsTopWinLoss.jsx
+  106:20  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  135:27  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/news/CanonicalNewsSurface.jsx
+  38:3  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+  47:3  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/news/InformationContextBand.jsx
+  183:29  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  251:31  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/news/InformationEventDrawer.jsx
+  183:31  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  236:24  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  332:31  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  358:31  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/news/NewsChip.jsx
+  35:9  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/news/NewsFeedSection.jsx
+   590:37  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   689:31  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   753:33  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+   998:34  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1099:35  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/news/NewsPanel.jsx
+  44:3  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+  53:3  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/news/ViewModeNotice.jsx
+  37:18  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/overview/DashboardPanel.jsx
+   506:3   warning  'totalCost' is assigned a value but never used. Allowed unused args must match /^_/u                                 no-unused-vars
+  1004:19  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1591:11  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  1703:29  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/overview/OverviewPanel.jsx
+  247:19  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  276:29  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  317:29  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  451:21  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  666:19  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/AIInsightSection.jsx
+  92:15  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/AggregateDailySummary.jsx
+  85:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/AnalysisStageCard.jsx
+  57:27  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/AutoConfirmCard.jsx
+  72:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/ComplianceNoteCard.jsx
+  30:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/DailyEventReviewSections.jsx
+   32:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  281:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/DailyPartialState.jsx
+    6:3  warning  'ACCOUNTABILITY_FALLBACKS' is defined but never used  no-unused-vars
+  351:7  warning  'resolveHit' is assigned a value but never used       no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/DailyReportPanel.jsx
+   964:5  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+  1049:5  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+  1075:7  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/DailyReportSections.jsx
+  367:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  427:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/DailyReportSummary.jsx
+  115:29  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/DailyWaitingState.jsx
+  209:7  warning  'resolveAssessmentHit' is assigned a value but never used  no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/ReviewGateCard.jsx
+  45:18  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/RitualModeCard.jsx
+  73:27  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/SameDayDiffCard.jsx
+   65:22  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  197:61  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  237:38  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  268:38  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/StockBreakdownSection.jsx
+   139:10  warning  'formatSignedMoney' is defined but never used                           no-unused-vars
+  1123:53  warning  'name' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/reports/WeeklyExportNarrativeCard.jsx
+  29:25  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/trade/TradePanel.jsx
+   57:27  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  112:15  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  154:21  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/components/watchlist/WatchlistEditor.jsx
+  292:20  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+  305:20  warning  Spread in style prop bypasses no-style-typography enforcement; consider explicit listing or extracting to className  codebase-rules/no-style-spread-in-components
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/hooks/useAppRuntimeCoreLifecycle.js
+  34:5  warning  'analysisHistoryStatus' is assigned a value but never used  no-unused-vars
+  40:5  warning  'researchHistoryStatus' is assigned a value but never used  no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/hooks/useAppShellUiState.js
+  210:5  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/hooks/useHoldingsThesisFormState.js
+  164:7  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/hooks/usePortfolioDerivedData.js
+  489:3  warning  try/catch is not allowed in this scope (component / page / non-api hook).
+Per docs/decisions/2026-05-03-error-handling.md:
+  - Throw a typed error from src/lib/errorTypes.js
+  - Let ErrorBoundary catch it (boundary mounted at page wrapper)
+Escape: // eslint-disable-next-line codebase-rules/no-component-trycatch -- reason: <ticket>  codebase-rules/no-component-trycatch
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/lib/backtestRuntime.js
+  207:10  warning  'sum' is defined but never used  no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/lib/dailyAnalysisRuntime.js
+   944:9  warning  'rawTextTag' is assigned a value but never used  no-unused-vars
+  1447:9  warning  'todayDate' is assigned a value but never used   no-unused-vars
+  3004:7  warning  'lastBucket' is assigned a value but never used  no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/lib/dailyReportSurfaceSelection.js
+  308:9  warning  'reportKey' is assigned a value but never used  no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/lib/dataAdapters/finmindDatasetRegistry.js
+  53:7  warning  'ONE_WEEK_MS' is assigned a value but never used  no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/lib/dataAdapters/twseInstitutionalAdapter.js
+  90:3  warning  'promise' is never reassigned. Use 'const' instead  prefer-const
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/lib/dataAdapters/twseMarginAdapter.js
+  3:3  warning  'fetchMarginTradingBalances' is defined but never used  no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/lib/eventReviewThesisUpdate.js
+  134:10  warning  'dedupeReplaceLog' is defined but never used  no-unused-vars
+  502:10  warning  'firstMapValue' is defined but never used     no-unused-vars
+
+/home/chenkuichen/app/test.worktrees/industry-map-p0/src/lib/navigationTabs.js
+  26:3  warning  'researching' is assigned a value but never used. Allowed unused args must match /^_/u  no-unused-vars
+
+✖ 144 problems (0 errors, 144 warnings)
+
+
+> portfolio-dashboard@1.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> portfolio-dashboard@1.0.0 typecheck:js-critical
+> tsc --noEmit -p tsconfig.checkjs.json
+
+
+> portfolio-dashboard@1.0.0 typecheck:b2-ledger
+> node scripts/check-b2-checkjs.mjs
+
+B2 ledger checkJS clean (5 B2 modules + scripts/lib closure, no baseline)
+
+> portfolio-dashboard@1.0.0 typecheck:backlog
+> tsc -p tsconfig.backlog.json
+
+
+> portfolio-dashboard@1.0.0 backlog:check
+> node scripts/backlog-tracker.mjs check
+
+backlog-tracker check OK · 185 findings (0 open) · 14 batches · all roadmap ids resolve · 0 orphans · triage covers 249 sweep findings (0 unreviewed)
+
+> portfolio-dashboard@1.0.0 check:chips-navigation-copy
+> node scripts/check-stale-chips-navigation-copy.mjs
+
+[chips-navigation-copy] OK · 4 navigation surfaces consume CHIPS_NAV_LABEL; no stale routing copy found.
+
+> portfolio-dashboard@1.0.0 check:global-tap-target-inventory
+> node scripts/check-global-tap-target-inventory.mjs
+
+[global-tap-target inventory] PASS 233 candidates (66 JSX, 167 createElement) across 395 reachable files
+
+> portfolio-dashboard@1.0.0 check:unreachable-src-modules
+> node scripts/check-unreachable-src-modules.mjs
+
+[unreachable-src] PASS · 22 module(s) Vite does not resolve, all declared with verified evidence (tracked: checked)
+
+> portfolio-dashboard@1.0.0 check:contracts-cjs-twin
+> node scripts/check-contracts-cjs-twin.mjs
+
+[contracts-cjs-twin] PASS · src/lib/contracts/index.js is the transform of src/lib/contracts/index.mjs
+
+> portfolio-dashboard@1.0.0 check:mutation-attestation
+> vitest run tests/scripts/verify-mutation-attestation.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  16:21:03
+   Duration  3.86s (transform 401ms, setup 179ms, import 35ms, tests 2.57s, environment 892ms)
+
+
+> portfolio-dashboard@1.0.0 check:singleton-store-read-contract
+> vitest run tests/api/singleton-store.test.js
+
+
+ RUN  v4.1.2 /home/chenkuichen/app/test.worktrees/industry-map-p0
+
+(node:4140565) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  50 passed (50)
+   Start at  16:21:07
+   Duration  2.20s (transform 644ms, setup 173ms, import 489ms, tests 495ms, environment 834ms)
+
+
+> portfolio-dashboard@1.0.0 check:corporate-action-fixture-provenance
+> node scripts/check-corporate-action-fixture-provenance.mjs
+
+check:corporate-action-fixture-provenance — 30 fixtures / 2 capture cohorts verified OK

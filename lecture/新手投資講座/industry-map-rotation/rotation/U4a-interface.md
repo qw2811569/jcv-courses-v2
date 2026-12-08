@@ -1,0 +1,46 @@
+# U4a synthetic admission interface
+
+The admission chain, immutable event proposals and reproducible direction baselines are implemented for TEST/SYNTHETIC input only. No runtime entry imports these modules. No policy, owner ruling, legacy approval, archive, live state or publication is created or modified.
+
+`admitRotation({ policy: null })` returns `null` before reading another option or invoking a callback. An existing policy is never silently ignored. Every enabled call requires `purpose: 'synthetic-test'`, the original pending TEST U3 policy, and an exact independently verified TEST delegation. An approved policy or runtime purpose is rejected. This is a simulation of delegated authority, not an owner approval or a production signature verifier.
+
+## Inputs and authority
+
+Pass `policy`, `root`, `engineOptions`, the original `selectRotation(engineOptions)` result, `delegation`, `verifyTestAuthority` and `previous`. `previous` contains canonical receipts for `judgment`, `rubric`, calculation `market`/`filings`, and `baseline`. Keep the original prior state and full U3 output for retries. Do not rerun U3 against its proposed next state and pass that replay as adoption.
+
+A TEST delegation is a canonical `imap.rotation-delegation/TEST-v1` receipt with `provenance: TEST/SYNTHETIC`, `mode: simulation`, exact `policyRef`, `poolRef`, `implementationRef`, `calendarRef`, `priorStateRef`, `baselineRef`, `overrideRefs`, and explicit `availableAt`/`validFrom`/`validUntil`. Its trusted verifier must come from the caller's separately selected test evidence. A role string or a model name grants nothing. The policy stays pending with `ownerRuling: null`; fixture per-candidate adoption markers are inherited TEST assumptions required by U2, never real owner evidence.
+
+The policy implementation reference opens the TEST component snapshot from `admissionImplementation()`. It binds the actual new modules and their U0–U3 rotation dependencies. This component snapshot is not the complete R9 engineering/consumer closure; U4b and later slices must assemble that manifest for the owner.
+
+Admission reopens U0 refs, rebuilds U1 through `readCandidateMarket()` and U2 through `revalidateCandidateFilings()`, reruns the exported U3 selector and validates its original automatic chain. It checks a full same-candidate research slice and independent exact review, source/field availability, validity, full direction identity/members, and recomputes the financial/valuation qualifications. A reviewed PB peer must be declared in the pool and have a same-day price in that declared market; missing inputs reject a qualified claim instead of skipping verification. Every active admitted direction must have a calculable new baseline. Full research, rather than a changed representative field, is used for the new judgment. Missing/stale non-winners remain excluded; unavailable directions retain their prior judgment and their selection remains pending. The baseline's numerical calculation is historical input for diffing, not authority to mark a pending direction active.
+
+The synthetic slice is `imap.rotation-research-slice/TEST-v1`, with identity, `author`, `rubricVersion`, `periodEnd`, a complete v2 `direction`, and its matching factors/valuation/catalyst/headline fields. A `imap.rotation-research-review/TEST-v1` receipt binds that exact slice, all four fields, independent reviewer, availability and a `pass` result. All are synthetic artifacts, never transcripts of owner words.
+
+For `imap.rotation-research-slice/TEST-v2`, keep the full v1 slice fields and use a TEST-v2 qualification. Place the JC-103 package under the input root, and point `intakeManifestRef` at its exact `manifest.json`. The intake pool binds the same slice SHA. The runtime pool binds the same per-field original and review hashes. U4 reruns the intake checker, matches the reviewed values and source pointers to the slice, intersects intake and runtime candidate validity, checks that the reviewers are independent of the author, and recomputes valuation against the current unadjusted close. This can simulate a checked individual candidate with a PASS_PENDING research package, provided that candidate's own bindings and review are complete. The active assembled direction carries its selected candidate's verified `researchScoring`. V1 slices and decimal receipts still use the original format.
+
+## Outputs, events and commit boundary
+
+The returned v2 judgment has a new content-derived `test-synthetic-rotation` bundleId and the exact old judgment in `basedOn`. It is not adopted by legacy `checkApproval()` and cannot be passed off as a legacy approved bundle. The adoption sidecar uses a separate TEST contract and `status: proposed`.
+
+`baseline.mjs` uses the unchanged legacy calculator and preserves all direction ids. Its baseline binds the old/new judgment, rubric, input snapshots, state and prior baseline. It replays the previous baseline before constructing a new one. `diff.mjs` recalculates the old representative with same-day price, expiry and filing inputs before recording `representative-rotation`. Rule bytes have a separate counterfactual; rotationEffect compares old/new stocks under the same new rubric, so a pure rule change cannot become a stock effect. The admission path itself keeps the prior rubric and does not perform rule migration. Missing old-stock/peer price or filing produces `uncomputable`, an explicit message and null delta; no price cause is invented.
+
+`transition.mjs` wraps the original U0 automatic transition or a separately admitted override in `imap.rotation-admission-event/TEST-v1`. Hold/defer/reject are decisions; cancellation and handover have their own event types. A future defer's `toCode` is a proposed destination, not a handover. Event receipts have canonical content-addressed paths. `appendTransitions(existing, proposed)` returns a new array, skips exact retries, and rejects conflicting events or duplicates already stored. It never overwrites anything.
+
+`nextState` is a proposal. `effectiveState` remains the exact original state. All validation and calculation finishes before a result is returned; exceptions return no next state and perform no writes. U5/U8 still own publication, durable append, intent recovery, pointer switching, contention and crash atomicity. An in-memory successful result is not proof of any of those operations.
+
+An override consumes the original request and U3 reservation, exact TEST delegation, daily input, original prior state and successful full evidence. Supply `overrideCommit` as `imap.rotation-override-full/TEST-v1` with provenance, `inputRef`, `priorStateRef`, original `selectionRef`, `overrideRefs`, `intentRef`, `commitId` and `effectiveAt`. Its date/cutoff and refs must agree. It cannot bypass candidate eligibility, a pin or the combined automatic/override capacity. Its event retains both original request and commit refs. Future reservations stay unapplied until the target full. The original automatic selection and state remain available through the adoption's source refs; the override's effective selection/state are separately proposed and never disguised as a U0 five-win handover.
+
+## U4b connection and unproven gates
+
+`verifiedCarry` accepts `null` or the original object from U4b's synthetic `readCarryBinding()`. Admission reopens its independent Q7-B/R9 evidence, finite exact target, source/raw, engineering closure and validity before returning a separate `carryView`. See [U4b-interface.md](U4b-interface.md) for inputs and the two-phase selection/target binding. Candidate carry metadata and arbitrary/copied objects remain refused. Neither U2 diagnostics nor old JC-60 approval is authority. The pure U3 selection and state remain unchanged; U5 must consume the verified view without counting prior values as active scores.
+
+Real pool/seed/research/R9 authority, the signed Q7-B and R9 manifests, real data, a true shadow run, publication, ledger/OPS-11 acceptance and deployment remain unproven and disabled. The original 2027 adoption steps and O1–O6 gates are unchanged.
+
+## Verification and rollback
+
+Run each new test file separately with `node --test --test-isolation=none <path>`:
+
+- `test/rotation-admission.test.mjs`: complete chain; deterministic retries; hold/defer/handover and override; no-policy early return and U0 legacy bytes; unsigned/fake/future authority; wrong refs/SHA; corrupted state; out-of-pool selection; representative-only edit; absent/nonreproducible baseline; missing/expired review/research; carry denial; append conflict/retry; early/failed/replayed full; raw reconstruction and implementation drift.
+- `test/rotation-diff.test.mjs`: U0 legacy bytes; direction-id identity; same-day old-stock price/expiry/filing counterfactuals; distinct rule change; explicitly uncomputable old stock; baseline replay and identity corruption.
+
+Both new test files independently replay U0 full, critical-early, valid carry, STOP, approval/carry fingerprints, old A/F/G rules and old code closure against the untouched golden. Host full checks and CI remain the outer Herdr gates. Remove these unconnected U4a modules/tests to roll back preparation; no old root or effective state needs restoration.

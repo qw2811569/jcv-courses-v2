@@ -1,0 +1,10 @@
+Updating project ssh metadata...
+............................................Updated [https://www.googleapis.com/compute/v1/projects/jcv-dev-joyce-20260605].
+..done.
+Waiting for SSH key to propagate.
+Traceback (most recent call last):
+  File "<string>", line 24, in <module>
+  File "<string>", line 3, in run
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['systemd-analyze', 'calendar', '--base-time=2026-10-12 00:00:00 Asia/Taipei', 'Mon..Fri *-*-* 18:30:00 Asia/Taipei']' returned non-zero exit status 1.

@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>產業地圖｜圖表候選稿</title><script src="https://cdn.jsdelivr.net/npm/echarts@6/dist/echarts.min.js"></script><style>
+  :root{--bg:#F7F2EB;--dark:#081F5C;--ink:#081F5C;--muted:#7096D1;--faint:#7096D1;--grid:rgba(8,31,92,.16)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--ink);padding:40px;-webkit-font-smoothing:antialiased}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1400px;margin:0 auto}
+  .card{background:var(--bg);border-radius:24px;padding:28px 28px 20px}
+  .card.dark{background:var(--dark);color:#F7F2EB}
+  .card.dark .sub{color:#7096D1}
+  .card.dark .src{color:#334EAC}
+  .card.wide{grid-column:1/-1}
+  .split{display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:start}
+  h2{font-weight:700;font-size:16.5px;letter-spacing:-.02em;margin-bottom:3px}
+  .sub{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+  .src{font-size:9.5px;color:var(--faint);margin-top:10px;letter-spacing:.08em;font-weight:500}
+  .note{font-size:11px;color:#334EAC;line-height:1.65;margin-bottom:16px}
+  .legend{font-size:9px;letter-spacing:.1em;font-weight:600;color:var(--muted);line-height:2}
+  svg{width:100%;max-height:330px;display:block;margin:0 auto}
+  svg text{font-family:'Inter',sans-serif}
+  .pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.7,.3,1.3) both}
+  @keyframes pop{from{transform:scale(0)}to{transform:none}}
+  .fade{animation:fade .9s ease both}
+  @keyframes fade{from{opacity:0}}
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.4,0,.2,1) both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){
+    .pop,.fade{animation:none}
+    .draw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+  }
+
+  .pagehead{max-width:1400px;margin:0 auto 26px;padding:0 4px}
+  .pagehead h1{font-size:22px;letter-spacing:-.02em;font-weight:800}
+  .pagehead p{font-size:12px;color:#7096D1;margin-top:5px;line-height:1.7}
+  .pagehead .badge{margin:0 2px}
+  .badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;
+    padding:3px 10px;border-radius:99px;margin-bottom:10px}
+  .badge.del{background:#081F5C;color:#F7F2EB}
+  .badge.pick{border:1.5px solid #081F5C;color:#081F5C}
+  .badge.pair{border:1px dashed #BAD6EB;color:#7096D1}
+  .card.dark .badge.del{background:#F7F2EB;color:#081F5C}
+  .card.dark .badge.pick{border-color:#F7F2EB;color:#F7F2EB}
+  .card.dark .badge.pair{border-color:#334EAC;color:#7096D1}
+
+@font-face{font-family:Inter;src:url('../v2-release/full/assets/fonts/InterVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#F7F2EB;--ink:#081F5C;--dark:#081F5C;--muted:rgba(8,31,92,.72);--faint:rgba(8,31,92,.60);--grid:rgba(8,31,92,.16)}
+body{padding:40px 28px;font-family:Inter,'Noto Sans CJK TC','Microsoft JhengHei',sans-serif;font-variant-numeric:tabular-nums}
+.sheet{max-width:1180px;margin:auto}.topbar{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:12px;font-size:11px;font-weight:700;letter-spacing:.12em}
+.hero{padding:38px 0 32px;display:grid;grid-template-columns:1fr 320px;gap:40px}.hero h1{font-size:44px;line-height:1.25;letter-spacing:-.02em}.hero .dek{font-size:14px;line-height:1.8;color:var(--muted);margin-top:14px}.rail{display:grid;grid-template-columns:1fr 1fr;gap:20px}.kpi{border-top:1px solid var(--ink);padding-top:10px}.kpi b{font-size:30px;display:block}.kpi span{font-size:12px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:12px;padding:16px 0;border-top:1px dotted var(--muted)}a{color:var(--ink);text-underline-offset:4px}
+.group{padding-top:32px;margin-top:24px;border-top:1px solid var(--ink)}.group>h2{font-size:26px;margin-bottom:8px}.group>p{font-size:13px;line-height:1.8;color:var(--muted);margin-bottom:20px}.grid2{max-width:none;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card{min-width:0;background:rgba(8,31,92,.045)}.candidate-label{font-size:10px;line-height:1.7;letter-spacing:.02em;margin-bottom:12px;color:var(--muted)}.sub{line-height:1.8}.src{color:var(--muted);line-height:1.7;overflow-wrap:anywhere}.aside{font-size:12px;line-height:1.8;margin-top:16px;color:var(--muted)}
+.card.dark{color:#F7F2EB}.card.dark .candidate-label,.card.dark .sub,.card.dark .src,.card.dark .aside{color:#BAD6EB}svg{max-height:none;width:100%;height:auto}svg text{font-family:Inter,'Noto Sans CJK TC',sans-serif}.ch{height:400px}.refusal{padding:24px 0;line-height:1.9}.refusal b{font-size:24px}.refusal p{font-size:14px;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:10px 12px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}.table-scroll{overflow-x:auto}.foot{margin:30px 0;font-size:12px;line-height:1.9;color:var(--muted)}.live-tip{position:fixed;z-index:10;max-width:320px;background:#081F5C;color:#F7F2EB;padding:12px 16px;border-radius:12px;font-size:12px;line-height:1.8;pointer-events:none;display:none}
+@media(max-width:700px){body{padding:22px 12px}.hero{grid-template-columns:1fr;gap:24px}.hero h1{font-size:32px}.topbar{flex-direction:column;gap:6px}.grid2{grid-template-columns:minmax(0,1fr)}.card{padding:22px 16px}.group>h2{font-size:23px}.ch{height:440px}}
+</style></head><body><main class="sheet"><header class="topbar"><span>產業地圖 · 圖表候選稿 / PORCELAIN</span><span>固定資料 2026-10-08(Thu) · 私人挑選稿</span></header><section class="hero"><div><h1>先選讀得懂的圖，<br>再決定頁面的樣子。</h1><p class="dek">13 個候選位置，使用同一份已定案的發布資料。<br>以候選代號挑選；研究優先序，不是買點。</p></div><aside class="rail"><div class="kpi"><b>20</b><span>研究方向</span></div><div class="kpi"><b>54</b><span>緯創總分</span></div><div class="kpi"><b>1 / 2 / 17</b><span>優先／追蹤／暫不列入</span></div><div class="kpi"><b>12 × 3</b><span>既選產業群 × 報酬視窗</span></div></aside></section><nav><a href="#group-A">A 先確認股價门檻的編碼</a><a href="#group-B">B 總分與價格放在一起看</a><a href="#group-C">C 前八名，同一份資料三種讀法</a><a href="#group-D">D 54 分是怎麼加出來的</a><a href="#group-E">E 把二十個方向的六項分数攤開</a><a href="#group-F">F 產業相對大盤的表現</a><a href="#group-G">G 二十個研究方向的席位</a></nav><section class="group" id="group-A"><h2>A｜先確認股價門檻的編碼</h2><p>兩個指定模板的契約不合，保留位置與原始門檻清單。</p><div class="grid2"><div id="A1" data-candidate="A1" class="card"><p class="candidate-label">候選 A1 · L7 Brand Spectrum · 模板 lupi-gallery.html／Where the brand sits</p>
+    <h2>股價門檻不能冒充雙極量表</h2>
+    <div class="sub">原模板：位置介於兩個合法的相反特質之間 · 2026-10-08(Thu)</div>
+    <div class="refusal"><b>不硬畫</b><p>資料是股價（元）跨八條評分門檻，不是雙極特質與競品位置。沒有兩個合法端點與競品量表；把門檻壓成 0–1 會改變原編碼。</p></div>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">收盤 188.5 元；目前估值 20 分。超過 192.22 元 → 16 分；超過 207.01 元 → 12 分；超過 224.26 元 → 8 分；超過 244.64 元 → 0 分；超過 299.01 元 → -8 分；超過 336.39 元 → -12 分；超過 384.44 元 → -16 分；超過 448.52 元 → -20 分。門檻以 packet exact 值判斷，這裡只列顯示值。</p></div><div id="A2" data-candidate="A2" class="card"><p class="candidate-label">候選 A2 · F11 Tick Gauge · 模板 basics-gallery.html／How far to the quarter&#x27;s goal</p>
+    <h2>股價不是完成目標的百分比</h2>
+    <div class="sub">原模板：一刻＝目標完成度 1% · 2026-10-08(Thu)</div>
+    <div class="refusal"><b>不硬畫</b><p>資料沒有 100% 完成目標，股價可超過最後門檻，估值分也可為負。把股價／合理價當進度會捏造目標與範圍。</p></div>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">收盤 188.5 元；目前估值 20 分。超過 192.22 元 → 16 分；超過 207.01 元 → 12 分；超過 224.26 元 → 8 分；超過 244.64 元 → 0 分；超過 299.01 元 → -8 分；超過 336.39 元 → -12 分；超過 384.44 元 → -16 分；超過 448.52 元 → -20 分。門檻以 packet exact 值判斷，這裡只列顯示值。</p></div></div></section><section class="group" id="group-B"><h2>B｜總分與價格放在一起看</h2><p>總分高，未必有估值空間；缺值保留為缺值。</p><div class="grid2"><div id="B1" data-candidate="B1" class="card"><p class="candidate-label">候選 B1 · F8 Plumb Scatter · 模板 basics-gallery.html／Price against satisfaction, twelve products</p>
+    <h2>緯創總分與估值空間都居前</h2>
+    <div class="sub">一點＝一方向 · 橫軸總分（分） · 縱軸估值空間（%） · 2026-10-08(Thu)</div>
+    <svg id="B1-chart" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">20 個方向：19 點有估值；低軌衛星／昇達科缺估值空間，留在圖外。總分是研究評分，不等同生意已被證實。深藍標上下極值；正估值實心，負估值空心。</p></div></div></section><section class="group" id="group-C"><h2>C｜前八名，同一份資料三種讀法</h2><p>請用 C1、C2、C3 選擇排名圖。</p><div class="grid2"><div id="C1" data-candidate="C1" class="card dark"><p class="candidate-label">候選 C1 · L2 Dot Cascade · 模板 lupi-gallery.html／What breaks, stacked and ranked</p>
+    <h2>緯創以 54 分領先前八名</h2>
+    <div class="sub">一點＝1 分 · 前八名由左至右遞增 · 暗卡越亮越突出 · 2026-10-08(Thu)</div>
+    <svg id="C1-chart" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">總分已含負估值扣分：南亞 47（估值 −12）、聯茂 39（估值 −8）。點／刻／檔皆代表淨總分，不能把它當未扣分的正項合計。完整方向與六分項見下方資料表。</p></div><div id="C2" data-candidate="C2" class="card"><p class="candidate-label">候選 C2 · F5 Tick Rows · 模板 basics-gallery.html／Six teams, shipped and counted</p>
+    <h2>前三名分別是緯創、南亞、奇鋐</h2>
+    <div class="sub">一刻＝1 分 · 每五刻一點 · 由高到低 · 2026-10-08(Thu)</div>
+    <svg id="C2-chart" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">總分已含負估值扣分：南亞 47（估值 −12）、聯茂 39（估值 −8）。點／刻／檔皆代表淨總分，不能把它當未扣分的正項合計。完整方向與六分項見下方資料表。</p></div><div id="C3" data-candidate="C3" class="card"><p class="candidate-label">候選 C3 · F1 Rung Bars · 模板 basics-gallery.html／Revenue by plan, rung by rung</p>
+    <h2>前八名總分仍有明顯落差</h2>
+    <div class="sub">一檔＝1 分 · 每五檔一點 · 各柱從零起算 · 2026-10-08(Thu)</div>
+    <svg id="C3-chart" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">總分已含負估值扣分：南亞 47（估值 −12）、聯茂 39（估值 −8）。點／刻／檔皆代表淨總分，不能把它當未扣分的正項合計。完整方向與六分項見下方資料表。</p></div></div></section><section class="group" id="group-D"><h2>D｜54 分是怎麼加出來的</h2><p>每一檔都能對回 packet 的分項。</p><div class="grid2"><div id="D1" data-candidate="D1" class="card"><p class="candidate-label">候選 D1 · F9 Rung Waterfall · 模板 basics-gallery.html／From gross to net, step by step</p>
+    <h2>緯創的 54 分由四個有效分項累加</h2>
+    <div class="sub">一檔＝1 分 · 六分項由左至右累加 · 缺與漲都為 0 · 2026-10-08(Thu)</div>
+    <svg id="D1-chart" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">轉 10＋缺 0＋漲 0＋財 10＋估值 20＋催化 14＝54。零分保留步驟與連接線，不捏造橫檔。</p></div></div></section><section class="group" id="group-E"><h2>E｜把二十個方向的六項分數攤開</h2><p>六軸保留完整原始分數，不重新評分。</p><div class="grid2"><div id="E1" data-candidate="E1" class="card"><p class="candidate-label">候選 E1 · L20 Parallel Coordinates · 模板 lupi-gallery.html／Twelve products, four dimensions</p>
+    <h2>20 個方向的強項不同，估值還會扣分</h2>
+    <div class="sub">一線＝一方向 · 六軸各自標上下限（分） · 深藍＝總分第一的 ODM／伺服器 · 2026-10-08(Thu)</div>
+    <svg id="E1-chart" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">估值軸 −20 至 20；其餘軸 0 至 20。各軸獨立範圍，線的斜率不能當作加分幅度。空心軸點標負估值；hover／點線看完整六項。</p></div></div></section><section class="group" id="group-F"><h2>F｜產業相對大盤的表現</h2><p>固定摘要中的前六與後六；5／20／60 個交易日不是單日漲跌。</p><div class="grid2"><div id="F1" data-candidate="F1" class="card"><p class="candidate-label">候選 F1 · F10 Dot Heat · 模板 basics-gallery.html／When support gets loud</p>
+    <h2>正負超額報酬不能直接當工單量</h2>
+    <div class="sub">原模板：點面積＝非負數量（工單） · 2026-10-08(Thu)</div>
+    <div class="refusal"><b>不硬畫</b><p>36 格超額報酬含負值；原程式用 Math.sqrt(t)，沒有負值符號通道。取絕對值再添空心語法會改動所選核心編碼；本候選不硬套。</p></div>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">等權產業群；上市個股對加權、上櫃個股對櫃買，各用自身市場基準。供應商調整後總報酬差（百分點）。12 群為發布包既選的 20 日前六與後六，並非所有產業。</p></div><div id="F2" data-candidate="F2" class="card"><p class="candidate-label">候選 F2 · L4 Arc Matrix · 模板 lupi-gallery.html／Eight products land in twelve cities</p>
+    <h2>產業報酬不能冒充非負帳戶量</h2>
+    <div class="sub">原模板：圓面積＝非負數量（帳戶） · 2026-10-08(Thu)</div>
+    <div class="refusal"><b>不硬畫</b><p>原模板是分類×分類的非負量，圓面積不能為負；資料是有正負的百分點。硬刪負數、移動零點或只取絕對值都會失真；保留候選位置供辨識。</p></div>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">等權產業群；上市個股對加權、上櫃個股對櫃買，各用自身市場基準。供應商調整後總報酬差（百分點）。12 群為發布包既選的 20 日前六與後六，並非所有產業。</p></div><div id="F3" data-candidate="F3" class="card"><p class="candidate-label">候選 F3 · G10 Diverging Bar · 模板 glance-gallery.html／Where we gained, where we bled</p>
+    <h2>20 日電器電纜領先，塑膠相對落後</h2>
+    <div class="sub">條長＝20 日超額報酬（百分點） · 零線向右為正、向左為負 · 2026-10-08(Thu)</div>
+    <div class="ch" id="F3-chart"></div>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">本人指定的 Glance 對照；F10／L4 的原量契約不適配帶負號的報酬，G10 本來就支援正負分類。等權產業群；上市個股對加權、上櫃個股對櫃買，各用自身市場基準。供應商調整後總報酬差（百分點）。12 群為發布包既選的 20 日前六與後六，並非所有產業。</p></div></div></section><section class="group" id="group-G"><h2>G｜二十個研究方向的席位</h2><p>研究優先序，不是買點、投資比例或勝率。</p><div class="grid2"><div id="G1" data-candidate="G1" class="card"><p class="candidate-label">候選 G1 · L14 Hundred Field · 模板 lupi-gallery.html／A hundred of us, four minds</p>
+    <h2>20 個方向中，只有 1 個進優先研究</h2>
+    <div class="sub">一點＝1 個百分點（0.2 個方向的占比單位） · 5%／10%／85% · 2026-10-08(Thu)</div>
+    <svg id="G1-chart" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">這是百分比單位分解，不是 100 個方向、100 人或 100 筆個體。優先 1、追蹤 2、暫不列入 17；群色沿席位優先序由深至淺。</p></div><div id="G2" data-candidate="G2" class="card"><p class="candidate-label">候選 G2 · F4 Tick Donut · 模板 basics-gallery.html／Where the traffic comes from</p>
+    <h2>85% 的方向暫不列入研究席</h2>
+    <div class="sub">一刻＝1 個百分點 · 由十二點鐘順時針讀 5%／10%／85% · 2026-10-08(Thu)</div>
+    <svg id="G2-chart" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="src">固定發布包 20261008-1830-8a3e4ffe · 2026-10-08(Thu)</div>
+  <p class="aside">100 刻＝20 個方向的 100% 占比；優先 1、追蹤 2、暫不列入 17。深至淺為席位優先序，沒有湊出不存在的個體。</p></div></div></section><section class="group"><h2>資料對照｜每列可回查 2026-10-08(Thu)</h2><div class="table-scroll"><table><thead><tr><th>日期 · 方向／代表股</th><th>總分</th><th>轉</th><th>缺</th><th>漲</th><th>財</th><th>估值</th><th>催化</th><th>估值空間</th></tr></thead><tbody><tr><td>2026-10-08(Thu) · ODM／伺服器／緯創</td><td>54</td><td>10</td><td>0</td><td>0</td><td>10</td><td>20</td><td>14</td><td>42.76</td></tr><tr><td>2026-10-08(Thu) · 塑化／南亞</td><td>47</td><td>20</td><td>8</td><td>7</td><td>10</td><td>-12</td><td>14</td><td>-22.50</td></tr><tr><td>2026-10-08(Thu) · 散熱／奇鋐</td><td>44</td><td>10</td><td>0</td><td>0</td><td>10</td><td>4</td><td>20</td><td>18.36</td></tr><tr><td>2026-10-08(Thu) · CCL／聯茂</td><td>39</td><td>10</td><td>0</td><td>7</td><td>10</td><td>-8</td><td>20</td><td>-14.49</td></tr><tr><td>2026-10-08(Thu) · NOR／一般DRAM／華邦電</td><td>37</td><td>0</td><td>8</td><td>7</td><td>10</td><td>12</td><td>0</td><td>33.01</td></tr><tr><td>2026-10-08(Thu) · 藥品／CDMO／藥華藥</td><td>34</td><td>10</td><td>0</td><td>0</td><td>10</td><td>0</td><td>14</td><td>-4.28</td></tr><tr><td>2026-10-08(Thu) · BBU備援電源／AES-KY</td><td>32</td><td>10</td><td>0</td><td>0</td><td>10</td><td>12</td><td>0</td><td>33.64</td></tr><tr><td>2026-10-08(Thu) · 光通訊／矽光子／光聖</td><td>30</td><td>0</td><td>0</td><td>0</td><td>10</td><td>0</td><td>20</td><td>3.30</td></tr><tr><td>2026-10-08(Thu) · 高速交換器／智邦</td><td>28</td><td>10</td><td>0</td><td>0</td><td>10</td><td>8</td><td>0</td><td>23.90</td></tr><tr><td>2026-10-08(Thu) · 半導體製程耗材／中砂</td><td>27</td><td>10</td><td>0</td><td>7</td><td>10</td><td>-20</td><td>20</td><td>-46.73</td></tr><tr><td>2026-10-08(Thu) · 金融／凱基金</td><td>24</td><td>0</td><td>0</td><td>0</td><td>10</td><td>0</td><td>14</td><td>6.75</td></tr><tr><td>2026-10-08(Thu) · 低軌衛星／昇達科</td><td>24</td><td>10</td><td>0</td><td>0</td><td>0</td><td>0</td><td>14</td><td>—</td></tr><tr><td>2026-10-08(Thu) · 醫材／隱形眼鏡／視陽</td><td>14</td><td>0</td><td>0</td><td>0</td><td>10</td><td>4</td><td>0</td><td>14.05</td></tr><tr><td>2026-10-08(Thu) · ASIC／世芯-KY</td><td>12</td><td>10</td><td>0</td><td>0</td><td>10</td><td>-8</td><td>0</td><td>-11.92</td></tr><tr><td>2026-10-08(Thu) · 先進封裝／台積電</td><td>10</td><td>0</td><td>0</td><td>0</td><td>10</td><td>0</td><td>0</td><td>8.95</td></tr><tr><td>2026-10-08(Thu) · 資訊服務／零壹</td><td>10</td><td>0</td><td>0</td><td>0</td><td>10</td><td>0</td><td>0</td><td>8.53</td></tr><tr><td>2026-10-08(Thu) · ABF載板／欣興</td><td>7</td><td>10</td><td>0</td><td>7</td><td>10</td><td>-20</td><td>0</td><td>-56.67</td></tr><tr><td>2026-10-08(Thu) · 被動元件／國巨</td><td>5</td><td>0</td><td>0</td><td>7</td><td>10</td><td>-12</td><td>0</td><td>-24.33</td></tr><tr><td>2026-10-08(Thu) · 重電／電網／華城</td><td>2</td><td>0</td><td>8</td><td>0</td><td>10</td><td>-16</td><td>0</td><td>-38.14</td></tr><tr><td>2026-10-08(Thu) · 先進製程廠務／漢唐</td><td>2</td><td>0</td><td>0</td><td>0</td><td>10</td><td>-8</td><td>0</td><td>-11.72</td></tr></tbody></table></div><h2 style="margin-top:28px">產業摘要原值（百分點）</h2><div class="table-scroll"><table><thead><tr><th>日期 · 產業群</th><th>5 日</th><th>20 日</th><th>60 日</th></tr></thead><tbody><tr><td>2026-10-08(Thu) · 電器電纜 · 上櫃</td><td>7.2</td><td>37.7</td><td>-5.9</td></tr><tr><td>2026-10-08(Thu) · 化學工業 · 上市</td><td>4.7</td><td>6.7</td><td>-2.0</td></tr><tr><td>2026-10-08(Thu) · 光電業 · 上市</td><td>-0.1</td><td>6.7</td><td>3.7</td></tr><tr><td>2026-10-08(Thu) · 化學工業 · 上櫃</td><td>3.7</td><td>4.9</td><td>-1.4</td></tr><tr><td>2026-10-08(Thu) · 電子零組件業 · 上市</td><td>1.3</td><td>4.8</td><td>-2.4</td></tr><tr><td>2026-10-08(Thu) · 電子零組件業 · 上櫃</td><td>2.2</td><td>3.9</td><td>-2.3</td></tr><tr><td>2026-10-08(Thu) · 居家生活 · 上市</td><td>-0.8</td><td>-6.9</td><td>-12.8</td></tr><tr><td>2026-10-08(Thu) · 電子通路業 · 上櫃</td><td>-4.7</td><td>-7.6</td><td>-16.3</td></tr><tr><td>2026-10-08(Thu) · 食品工業 · 上市</td><td>-2.1</td><td>-7.7</td><td>-13.7</td></tr><tr><td>2026-10-08(Thu) · 文化創意業 · 上櫃</td><td>-3.2</td><td>-7.7</td><td>-10.1</td></tr><tr><td>2026-10-08(Thu) · 運動休閒 · 上市</td><td>-2.0</td><td>-8.6</td><td>-13.6</td></tr><tr><td>2026-10-08(Thu) · 塑膠工業 · 上櫃</td><td>-4.5</td><td>-9.3</td><td>-10.0</td></tr></tbody></table></div></section><footer class="foot">資料：v2-release/full/packet.json 與同目錄 index.html 的全市場摘要。<br>截至 2026-10-08(Thu)；判斷包 2026-10-09-c。數字沿用既有發布包，本候選稿未另取行情或重新驗證研究判斷。<br>只有 F3 需要模板原 CDN 的 ECharts；這份頁面供本機私人預覽，正式版須自站提供依賴。</footer></main><div class="live-tip" role="status"></div><script>/* ═══════════════════════════════════════════════════════════════
+   MONO TOKENS — 风格的唯一正本
+   所有 mono 图表（Chart.js / ECharts / 手写 SVG）共享这一份。
+   任何文件里出现与本文件冲突的颜色、字体、动画参数，以本文件为准。
+   用法：<script src="mono-tokens.js"><\/script>，全部挂在 window.MONO 上；
+   也可以直接把本文件内容内联进单文件 HTML（开源分发时推荐内联）。
+   ═══════════════════════════════════════════════════════════════ */
+(function (global) {
+  'use strict';
+
+  /* ── 1 · 色板 ──────────────────────────────────────────────
+     纸灰底 + 炭黑墨。没有彩色。明度即数据：最重要 = 最黑。   */
+  const INK   = '#1C1C1A';   // 墨：主数据、标题、强调
+  const PAPER = '#F0EFEB';   // 纸：页面底色 = 浅卡底色（卡片无边框，靠留白分卡）
+  const MUTED = '#8F8E88';   // 次级文字、副标题
+  const FAINT = '#C6C5BF';   // 来源行、辅助刻度
+  const GRID  = '#DEDDD6';   // 网格线、发丝线
+
+  // 7 级灰阶 ladder：多系列时按重要性从黑到浅分配
+  const L   = ['#1C1C1A', '#4A4944', '#6A6963', '#8F8E88', '#B0AFA9', '#C6C5BF', '#D8D7D1'];
+  // 5 级简版（waffle 等少系列场景）
+  const LAD = ['#1C1C1A', '#4A4944', '#8F8E88', '#B0AFA9', '#D8D7D1'];
+
+  // 暗卡（dark card）专用：底 #1C1C1A，其上的"墨"反转为纸色
+  const DARK = {
+    bg: '#1C1C1A',
+    ink: '#F0EFEB',          // 暗卡上的主数据色
+    muted: '#8F8E88',
+    faint: '#55554F',        // 暗卡来源行
+    grid: '#2E2D29',         // 暗卡网格 / 发丝线
+    gridSoft: '#2A2925',
+    ladder: ['#F0EFEB', '#DCDAD2', '#C9C7BD', '#B3B0A4', '#8F8E88', '#6A6963', '#4A4944'],
+  };
+
+  /* ── 2 · 字体 ────────────────────────────────────────────── */
+  const FONT = {
+    family: 'Inter',
+    // Google Fonts 引入行（放 <head>）：
+    link: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+    title:    { size: 16.5, weight: 700, spacing: '-.02em' },  // 卡内 h2
+    titleBig: { size: 19,   weight: 700, spacing: '-.02em' },  // 独立大图 h2
+    sub:      { size: 11.5, weight: 400 },                     // 副标题（图例说明写在这里）
+    src:      { size: 9.5,  weight: 500, spacing: '.08em' },   // 来源行，全大写
+    value:    { weight: 800 },                                 // 图内数值一律 800
+    axis:     { size: 9.5,  weight: 600 },                     // 轴标签
+    // SVG 内最小字号下限：半宽卡 6.5px，通栏/大图 5.5px。低于下限改 hover 出。
+    minHalf: 6.5, minWide: 5.5,
+  };
+
+  /* ── 3 · 形状 ────────────────────────────────────────────── */
+  const SHAPE = {
+    cardRadius: 24,          // 卡片圆角
+    cardPad: '28px 28px 20px',
+    barRadius: 99,           // 柱端胶囊圆角（竖柱只圆上端，横柱只圆外端）
+    tooltipRadius: 12,
+  };
+
+  /* ── 4 · 动画性格 ────────────────────────────────────────
+     快进快停，quarticOut / cubicOut，不弹跳（elasticOut 只给波浪入场）。 */
+  const MOTION = {
+    enter: 900,              // 常规入场 ms
+    enterSlow: 1200,         // 大元素 / 关系图
+    easing: 'quarticOut',
+    staggerDot: 12,          // 点阵逐个延迟 ms（8–15 区间）
+    staggerBar: 100,         // 条形逐根延迟 ms（80–130 区间）
+    // CSS 动画类（手写 SVG 用）：pop 缩放入场 / fade 淡入 / draw 描线
+    css: `
+  .pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.7,.3,1.3) both}
+  @keyframes pop{from{transform:scale(0)}to{transform:none}}
+  .fade{animation:fade .9s ease both}
+  @keyframes fade{from{opacity:0}}
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.4,0,.2,1) both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){
+    .pop,.fade{animation:none}
+    .draw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+  }`,
+  };
+
+  /* ── 5 · Tooltip ─────────────────────────────────────────
+     浅卡用黑底纸字，暗卡用纸底黑字。ECharts 直接展开这两个对象。 */
+  const tipLight = { backgroundColor: INK, borderWidth: 0, padding: [10, 14],
+    textStyle: { color: PAPER, fontFamily: 'Inter', fontSize: 12 } };
+  const tipDark  = { backgroundColor: PAPER, borderWidth: 0, padding: [10, 14],
+    textStyle: { color: INK, fontFamily: 'Inter', fontSize: 12 } };
+
+  /* ── 6 · 确定性伪随机 ────────────────────────────────────
+     演示数据一律用它，不用 Math.random()——刷新必须长一样，
+     否则截图 / 录屏 / 回归对比全部失效。                       */
+  const rnd = (i, k) => Math.abs(((i * 73856093) ^ (k * 19349663)) % 1000) / 1000;
+
+  /* ── 7 · 几何 ────────────────────────────────────────────── */
+  const D2R = Math.PI / 180;
+  const pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * D2R), cy + r * Math.sin(deg * D2R)];
+  // 环形扇区 path（cornerRadius 自己在调用处用 ECharts sector 或手动倒角）
+  const sect = (cx, cy, r0, r1, a0, a1) => {
+    const big = a1 - a0 > 180 ? 1 : 0;
+    const [xa, ya] = pol(cx, cy, r1, a0), [xb, yb] = pol(cx, cy, r1, a1);
+    const [xc, yc] = pol(cx, cy, r0, a1), [xd, yd] = pol(cx, cy, r0, a0);
+    return `M${xa} ${ya} A${r1} ${r1} 0 ${big} 1 ${xb} ${yb} L${xc} ${yc} A${r0} ${r0} 0 ${big} 0 ${xd} ${yd} Z`;
+  };
+  // 手绘感圆（editorial 系气泡用）：圆周叠两个慢波 + 噪声，seed 定形
+  const blob = (x, y, r, seed) => {
+    const n = Math.max(14, Math.round(r * 1.6)), pts = [];
+    for (let t = 0; t < n; t++) {
+      const a = t / n * Math.PI * 2;
+      const w = 1 + .055 * Math.sin(a * 2 + seed * 7) + .04 * Math.sin(a * 3 + seed * 13)
+              + (rnd(seed + t, 3) - .5) * .03;
+      pts.push([x + Math.cos(a) * r * w, y + Math.sin(a) * r * w]);
+    }
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let t = 0; t < n; t++) {
+      const p = pts[t], q = pts[(t + 1) % n];
+      d += ` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0]+q[0])/2).toFixed(1)} ${((p[1]+q[1])/2).toFixed(1)}`;
+    }
+    return d + ' Z';
+  };
+
+  /* ── 8 · SVG 快捷 ────────────────────────────────────────── */
+  const NS = 'http://www.w3.org/2000/svg';
+  const el  = (p, t, a) => { const n = document.createElementNS(NS, t);
+    for (const k in a) n.setAttribute(k, a[k]); p.appendChild(n); return n; };
+  const txt = (p, a, s) => { const n = el(p, 'text', a); n.textContent = s; return n; };
+  const tip = (n, s) => { const t = document.createElementNS(NS, 'title');
+    t.textContent = s; n.appendChild(t); };
+
+  /* ── 9 · 统一 reveal：滚入视野才播，点击重播 ──────────────
+     带 timer 登记（keep），重播前清干净，防动画叠加。          */
+  const timers = {};
+  const keep = (id, t) => { (timers[id] = timers[id] || []).push(t); };
+  const obsReveal = (id, fn) => {
+    const n = document.getElementById(id);
+    const go = () => {
+      (timers[id] || []).forEach(clearInterval); timers[id] = [];
+      if (n.tagName === 'svg' || n.tagName === 'SVG') n.innerHTML = '';
+      fn(n);
+    };
+    const io = new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { go(); io.disconnect(); }
+    }, { threshold: .3 });
+    io.observe(n);
+    n.style.cursor = 'pointer';
+    n.addEventListener('click', go);
+  };
+  // ECharts 版 reveal
+  const eReveal = (id, opt) => obsReveal(id, elDom => {
+    const g = echarts.getInstanceByDom(elDom) || echarts.init(elDom);
+    g.clear(); g.setOption(opt);
+  });
+
+  /* ── 10 · 卡片骨架（生成新图时照抄这个结构） ──────────────
+     <div class="card [dark] [wide]">
+       <h2>结论式标题</h2>
+       <div class="sub">副标题 · 图例说明 · 时间范围</div>
+       <div class="ch" id="xx"></div>  或  <svg id="xx" viewBox="0 0 400 320">
+       <div class="src">图型名 · 系列名 · 数据来源（全大写）</div>
+     </div>                                                        */
+  const CARD_CSS = `
+  :root{--bg:${PAPER};--dark:${DARK.bg};--ink:${INK};--muted:${MUTED};--faint:${FAINT};--grid:${GRID}}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--ink);padding:40px;-webkit-font-smoothing:antialiased}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1400px;margin:0 auto}
+  .card{background:var(--bg);border-radius:${SHAPE.cardRadius}px;padding:${SHAPE.cardPad}}
+  .card.dark{background:var(--dark);color:${PAPER}}
+  .card.dark .sub{color:${MUTED}}
+  .card.dark .src{color:${DARK.faint}}
+  .card.wide{grid-column:1/-1}
+  h2{font-weight:${FONT.title.weight};font-size:${FONT.title.size}px;letter-spacing:${FONT.title.spacing};margin-bottom:3px}
+  .sub{font-size:${FONT.sub.size}px;color:var(--muted);margin-bottom:14px}
+  .src{font-size:${FONT.src.size}px;color:var(--faint);margin-top:10px;letter-spacing:${FONT.src.spacing};font-weight:${FONT.src.weight}}
+  .ch{height:320px}
+  svg text{font-family:'Inter',sans-serif}` + MOTION.css;
+
+  global.MONO = { INK, PAPER, MUTED, FAINT, GRID, L, LAD, DARK,
+    FONT, SHAPE, MOTION, tipLight, tipDark,
+    rnd, pol, sect, blob, el, txt, tip, obsReveal, eReveal, keep, CARD_CSS };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+const DATA={"date":"2026-10-08","dateLabel":"2026-10-08(Thu)","releaseId":"20261008-1830-8a3e4ffe","directions":[{"close":{"date":"2026-10-08","value":"188.5"},"diff":{"before":{"rank":1,"seat":"priority","total":54},"reasons":[]},"direction":"ODM／伺服器","directionId":1,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"展望待驗：轉","reason":"整櫃新平台交付有展望，新業務利潤尚未拆分","status":"outlook"},{"factor":"缺","label":"待驗：缺","reason":"缺成品供不應求數據","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"缺同規格調價數據","status":"pending"}],"headline":"新平台整櫃出貨接棒，基準估值空間42.76%。","internalSourceCount":14,"majorGaps":[],"rankingSensitivity":[],"representative":{"code":"3231","name":"緯創"},"scenarios":[],"scores":{"breakdown":{"catalyst":14,"valuation":20,"漲":0,"缺":0,"財":10,"轉":10},"rank":1,"total":54},"seat":"priority","seatExclusions":[],"sources":[{"label":"www.moneydj.com","scope":"轉","url":"https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=11213422-bb4c-48bf-82dd-b8c9731639cc"}],"status":"provisional","valuation":{"bandPct":40,"comparable":true,"fairValue":{"display":"269.11","exact":"336386638332933/1250000000000"},"method":"pe","quality":"anchored","thresholds":[{"bandPct":-40,"price":{"display":"448.52","exact":"112128879444311/250000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"384.44","exact":"336386638332933/875000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"336.39","exact":"336386638332933/1000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"299.01","exact":"112128879444311/375000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"244.64","exact":"336386638332933/1375000000000"},"scoreAbove":0,"scoreAtOrBelow":8},{"bandPct":20,"price":{"display":"224.26","exact":"112128879444311/500000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":30,"price":{"display":"207.01","exact":"336386638332933/1625000000000"},"scoreAbove":12,"scoreAtOrBelow":16},{"bandPct":40,"price":{"display":"192.22","exact":"336386638332933/1750000000000"},"scoreAbove":16,"scoreAtOrBelow":20}],"upsidePct":{"display":"42.76","exact":"100761638332933/2356250000000"},"valuationScore":20,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"310"},"diff":{"before":{"rank":2,"seat":"watch","total":47},"reasons":[]},"direction":"塑化","directionId":19,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"缺","label":"展望待驗：缺","reason":"公司描述材料市場供應緊，並揭露自身高利用率；未列南亞未交訂單與交期。","status":"outlook"},{"factor":"漲","label":"待驗：漲","reason":"公司2026上半年簡報稱電子材料調漲售價，但同時產品升級、銅價、利用率與化工報價變動，未拆同規格成交價及成本轉嫁","status":"pending"}],"headline":"電子材料升級、Q2獲利改善；10月離型膜與軟質膠布計畫投產。","internalSourceCount":4,"majorGaps":["基準估值低於現價"],"rankingSensitivity":[{"after":43,"before":47,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 343.23 元（精確門檻 1201288221066177/3500000000000）","versusCode":"3017","versusTotal":44}],"representative":{"code":"1303","name":"南亞"},"scenarios":[],"scores":{"breakdown":{"catalyst":14,"valuation":-12,"漲":7,"缺":8,"財":10,"轉":20},"rank":2,"total":47},"seat":"watch","seatExclusions":[],"sources":[{"label":"www.npc.com.tw","scope":"漲","url":"https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=7"},{"label":"www.npc.com.tw","scope":"財","url":"https://www.npc.com.tw/npcfile/public/report/finreport/20260814172944001.pdf#page=6"},{"label":"www.npc.com.tw","scope":"轉","url":"https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=11"},{"label":"www.npc.com.tw","scope":"轉","url":"https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=12"},{"label":"tw.stock.yahoo.com","scope":"估值","url":"https://tw.stock.yahoo.com/news/%E5%8D%97%E4%BA%9E-ai-etf-%E8%A8%98%E6%86%B6%E9%AB%94-%E8%BC%89%E6%9D%BF-020650069.html"},{"label":"www.npc.com.tw","scope":"Q4催化","url":"https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=14"},{"label":"www.npc.com.tw","scope":"Q4催化","url":"https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf"}],"status":"scored","valuation":{"bandPct":-20,"comparable":true,"fairValue":{"display":"240.26","exact":"1201288221066177/5000000000000"},"method":"conditional","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"400.43","exact":"400429407022059/1000000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"343.23","exact":"1201288221066177/3500000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"300.32","exact":"1201288221066177/4000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"266.95","exact":"133476469007353/500000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"218.42","exact":"1201288221066177/5500000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"200.21","exact":"400429407022059/2000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"184.81","exact":"1201288221066177/6500000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"171.61","exact":"1201288221066177/7000000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"-22.50","exact":"-348711778933823/15500000000000"},"valuationScore":-12,"window":"2026H2-2027H1-scenario"}},{"close":{"date":"2026-10-08","value":"3440"},"diff":{"before":{"rank":3,"seat":"watch","total":44},"reasons":[]},"direction":"散熱","directionId":3,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"展望待驗：轉","reason":"液冷新需求有具體展望，液冷獲利占比未拆","status":"outlook"},{"factor":"缺","label":"待驗：缺","reason":"缺產品缺貨數據","status":"pending"},{"factor":"漲","label":"反向：漲","reason":"採購壓價，漲價項0分","status":"opposing"}],"headline":"ASIC水冷接續放量，毛利與營益率已改善。","internalSourceCount":19,"majorGaps":[],"rankingSensitivity":[],"representative":{"code":"3017","name":"奇鋐"},"scenarios":[],"scores":{"breakdown":{"catalyst":20,"valuation":4,"漲":0,"缺":0,"財":10,"轉":10},"rank":3,"total":44},"seat":"watch","seatExclusions":[],"sources":[{"label":"gfemobile.cnyes.com","scope":"Q4催化","url":"https://gfemobile.cnyes.com/news/id/6573281"},{"label":"finance.technews.tw","scope":"Q4催化","url":"https://finance.technews.tw/2026/09/10/avc-gb300-asic-cold-plate/"}],"status":"initial","valuation":{"bandPct":10,"comparable":true,"fairValue":{"display":"4071.49","exact":"20357461263513099/5000000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"6785.82","exact":"6785820421171033/1000000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"5816.42","exact":"20357461263513099/3500000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"5089.37","exact":"20357461263513099/4000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"4523.88","exact":"6785820421171033/1500000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"3701.36","exact":"1850678296683009/500000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"3392.91","exact":"6785820421171033/2000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"3131.92","exact":"20357461263513099/6500000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"2908.21","exact":"20357461263513099/7000000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"18.36","exact":"3157461263513099/172000000000000"},"valuationScore":4,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"806"},"diff":{"before":{"rank":4,"seat":"none","total":39},"reasons":[]},"direction":"CCL","directionId":5,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"低損耗材料升級已見，量產與獲利占比未拆","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"原料到料風險不是CCL缺貨","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"公司8月營收申報稱受惠漲價效應與AI需求，未拆同規格CCL成交價、產品組合與原料成本後的利潤","status":"pending"}],"headline":"AI板材需求加上調價，Q4擴產接力。","internalSourceCount":15,"majorGaps":["基準估值低於現價"],"rankingSensitivity":[{"after":35,"before":39,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 861.47 元（精確門檻 1722932431392971/2000000000000）","versusCode":"2344","versusTotal":37}],"representative":{"code":"6213","name":"聯茂"},"scenarios":[],"scores":{"breakdown":{"catalyst":20,"valuation":-8,"漲":7,"缺":0,"財":10,"轉":10},"rank":4,"total":39},"seat":"none","seatExclusions":[],"sources":[{"label":"www.iteqcorp.com","scope":"漲","url":"https://www.iteqcorp.com/investor-relations/monthly-revenues/"},{"label":"www.iteqcorp.com","scope":"漲","url":"https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf"},{"label":"money.udn.com","scope":"Q4催化","url":"https://money.udn.com/money/story/5607/9681787"},{"label":"money.udn.com","scope":"Q4催化","url":"https://money.udn.com/money/story/5607/9681787?from=edn_newestlist_cate_side"}],"status":"scored","valuation":{"bandPct":-10,"comparable":true,"fairValue":{"display":"689.17","exact":"1722932431392971/2500000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"1148.62","exact":"1722932431392971/1500000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"984.53","exact":"1722932431392971/1750000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"861.47","exact":"1722932431392971/2000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"765.75","exact":"1722932431392971/2250000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"626.52","exact":"1722932431392971/2750000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"574.31","exact":"1722932431392971/3000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"530.13","exact":"1722932431392971/3250000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"492.27","exact":"1722932431392971/3500000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"-14.49","exact":"-292067568607029/20150000000000"},"valuationScore":-8,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"177"},"diff":{"before":{"rank":5,"seat":"none","total":37},"reasons":[]},"direction":"NOR／一般DRAM","directionId":4,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"不適用：轉","reason":"現有證據主要是既有記憶體產品供需與報價變動","status":"not_applicable"},{"factor":"缺","label":"展望待驗：缺","reason":"TrendForce：製程轉換、良率與客戶認證延後供給，中高容量NOR短期仍吃緊","status":"outlook"},{"factor":"漲","label":"展望待驗：漲","reason":"TrendForce預估256Mb以上NOR於2026H2再漲90–110%；屬報價展望","status":"outlook"}],"headline":"高容量NOR供給吃緊，報價回升接上獲利改善。","internalSourceCount":15,"majorGaps":["缺Q4事件"],"rankingSensitivity":[{"after":33,"before":37,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 181.09 元（精確門檻 5885562466978871/32500000000000）","versusCode":"6446","versusTotal":34}],"representative":{"code":"2344","name":"華邦電"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":12,"漲":7,"缺":8,"財":10,"轉":0},"rank":5,"total":37},"seat":"none","seatExclusions":[],"sources":[{"label":"www.trendforce.com","scope":"漲","url":"https://www.trendforce.com/presscenter/news/20260914-13235.html"}],"status":"initial","valuation":{"bandPct":30,"comparable":true,"fairValue":{"display":"235.42","exact":"5885562466978871/25000000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"392.37","exact":"5885562466978871/15000000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"336.32","exact":"5885562466978871/17500000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"294.28","exact":"5885562466978871/20000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"261.58","exact":"5885562466978871/22500000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"214.02","exact":"5885562466978871/27500000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"196.19","exact":"5885562466978871/30000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"181.09","exact":"5885562466978871/32500000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"168.16","exact":"5885562466978871/35000000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"33.01","exact":"1460562466978871/44250000000000"},"valuationScore":12,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"1195"},"diff":{"before":{"rank":6,"seat":"none","total":34},"reasons":[]},"direction":"藥品／CDMO","directionId":15,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"ET新適應症核准已見，新增銷售及獲利尚未驗收","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"未證供給缺口","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"缺同品調價數據","status":"pending"}],"headline":"藥華藥已有同窗研究模型，base估值空間-4.28%；Q4事件為公司預計11月中國ET取證。","internalSourceCount":12,"majorGaps":["基準估值低於現價"],"rankingSensitivity":[{"after":26,"before":34,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 1270.93 元（精確門檻 2859592811379899/2250000000000）","versusCode":"6781","versusTotal":32}],"representative":{"code":"6446","name":"藥華藥"},"scenarios":[],"scores":{"breakdown":{"catalyst":14,"valuation":0,"漲":0,"缺":0,"財":10,"轉":10},"rank":6,"total":34},"seat":"none","seatExclusions":[],"sources":[{"label":"us.pharmaessentia.com","scope":"轉","url":"https://us.pharmaessentia.com/fda-approves-pharmaessentias-besremi-ropeginterferon-alfa-2b-njft-for-adults-with-essential-thrombocythemia-a-rare-blood-cancer/"},{"label":"mopsov.twse.com.tw","scope":"Q4催化","url":"https://mopsov.twse.com.tw/nas/STR/644620260825M001.pdf"}],"status":"initial","valuation":{"bandPct":null,"comparable":true,"fairValue":{"display":"1143.84","exact":"2859592811379899/2500000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"1906.40","exact":"2859592811379899/1500000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"1634.05","exact":"408513258768557/250000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"1429.80","exact":"2859592811379899/2000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"1270.93","exact":"2859592811379899/2250000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"1039.85","exact":"2859592811379899/2750000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"953.20","exact":"2859592811379899/3000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"879.87","exact":"2859592811379899/3250000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"817.03","exact":"408513258768557/500000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"-4.28","exact":"-127907188620101/29875000000000"},"valuationScore":0,"window":"2026H2-2027H1-scenario"}},{"close":{"date":"2026-10-08","value":"1020"},"diff":{"before":{"rank":7,"seat":"none","total":32},"reasons":[]},"direction":"BBU備援電源","directionId":8,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"BBU已有出貨，新業務占比與單組獲利未量化","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"認證障礙不是產品缺貨","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"容量增加不等於單位漲價","status":"pending"}],"headline":"BBU產品升級、Q2獲利改善；下一個Q4事件尚缺。","internalSourceCount":16,"majorGaps":["缺Q4事件"],"rankingSensitivity":[{"after":28,"before":32,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 1048.57 元（精確門檻 6815733568214373/6500000000000）","versusCode":"6442","versusTotal":30}],"representative":{"code":"6781","name":"AES-KY"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":12,"漲":0,"缺":0,"財":10,"轉":10},"rank":7,"total":32},"seat":"none","seatExclusions":[],"sources":[{"label":"gfe-desktop.cnyes.com","scope":"轉","url":"https://gfe-desktop.cnyes.com/news/id/6597559"}],"status":"initial","valuation":{"bandPct":30,"comparable":true,"fairValue":{"display":"1363.15","exact":"6815733568214373/5000000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"2271.91","exact":"2271911189404791/1000000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"1947.35","exact":"6815733568214373/3500000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"1703.93","exact":"6815733568214373/4000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"1514.61","exact":"757303729801597/500000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"1239.22","exact":"619612142564943/500000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"1135.96","exact":"2271911189404791/2000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"1048.57","exact":"6815733568214373/6500000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"973.68","exact":"6815733568214373/7000000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"33.64","exact":"571911189404791/17000000000000"},"valuationScore":12,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"1785"},"diff":{"before":{"rank":8,"seat":"none","total":30},"reasons":[]},"direction":"光通訊／矽光子","directionId":6,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"不適用：轉","reason":"光被動產品交貨屬既有業務，未證利潤引擎轉移","status":"not_applicable"},{"factor":"缺","label":"反向：缺","reason":"原料短缺卡出貨，屬反作用","status":"opposing"},{"factor":"漲","label":"待驗：漲","reason":"頻寬升級未證同品漲價","status":"pending"}],"headline":"光連接訂單增加，Q2淨利與利潤率同步走高。","internalSourceCount":18,"majorGaps":["估值空間不足10%"],"rankingSensitivity":[{"after":22,"before":30,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 2048.88 元（精確門檻 46099841445876799/22500000000000）","versusCode":"2345","versusTotal":28}],"representative":{"code":"6442","name":"光聖"},"scenarios":[],"scores":{"breakdown":{"catalyst":20,"valuation":0,"漲":0,"缺":0,"財":10,"轉":0},"rank":8,"total":30},"seat":"none","seatExclusions":[],"sources":[{"label":"tweb.money-link.com.tw","scope":"缺","url":"https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001"},{"label":"www.ezconn.com","scope":"轉","url":"https://www.ezconn.com/en/application/Data_Communication"},{"label":"www.moneydj.com","scope":"轉","url":"https://www.moneydj.com/KMDJ/News/NewsViewer.aspx?a=dac9ee94-2973-48b5-adef-8c9840b01745"}],"status":"initial","valuation":{"bandPct":null,"comparable":true,"fairValue":{"display":"1843.99","exact":"46099841445876799/25000000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"3073.32","exact":"46099841445876799/15000000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"2634.28","exact":"6585691635125257/2500000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"2304.99","exact":"46099841445876799/20000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"2048.88","exact":"46099841445876799/22500000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"1676.36","exact":"46099841445876799/27500000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"1536.66","exact":"46099841445876799/30000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"1418.46","exact":"46099841445876799/32500000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"1317.14","exact":"6585691635125257/5000000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"3.30","exact":"210691635125257/63750000000000"},"valuationScore":0,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"2070"},"diff":{"before":{"rank":9,"seat":"none","total":28},"reasons":[]},"direction":"高速交換器","directionId":2,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"800G新品交貨已見，系統整合占比與利潤橋未拆","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"缺成品供不應求數據","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"缺同規格調價數據","status":"pending"}],"headline":"800G新品已出貨、獲利走高，龜山產能接續放量。","internalSourceCount":18,"majorGaps":["缺Q4事件"],"rankingSensitivity":[{"after":24,"before":28,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 2137.31 元（精確門檻 10259080609809223/4800000000000）","versusCode":"1560","versusTotal":27}],"representative":{"code":"2345","name":"智邦"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":8,"漲":0,"缺":0,"財":10,"轉":10},"rank":9,"total":28},"seat":"none","seatExclusions":[],"sources":[{"label":"ec.ltn.com.tw","scope":"財","url":"https://ec.ltn.com.tw/article/breakingnews/5531148"},{"label":"news.cnyes.com","scope":"財","url":"https://news.cnyes.com/news/id/6604896"},{"label":"www.cna.com.tw","scope":"轉","url":"https://www.cna.com.tw/news/afe/202606110180.aspx"}],"status":"initial","valuation":{"bandPct":20,"comparable":true,"fairValue":{"display":"2564.77","exact":"10259080609809223/4000000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"4274.62","exact":"10259080609809223/2400000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"3663.96","exact":"10259080609809223/2800000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"3205.96","exact":"10259080609809223/3200000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"2849.74","exact":"10259080609809223/3600000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"2331.61","exact":"10259080609809223/4400000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"2137.31","exact":"10259080609809223/4800000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"1972.90","exact":"10259080609809223/5200000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"1831.98","exact":"10259080609809223/5600000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"23.90","exact":"1979080609809223/82800000000000"},"valuationScore":8,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"1010"},"diff":{"before":{"rank":10,"seat":"none","total":27},"reasons":[]},"direction":"半導體製程耗材","directionId":9,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"展望待驗：轉","reason":"產品線升級與擴產已見，產品別獲利橋未拆","status":"outlook"},{"factor":"缺","label":"待驗：缺","reason":"滿載目標不等於客戶買不到","status":"pending"},{"factor":"漲","label":"展望待驗：漲","reason":"ABU調價僅投顧報導","status":"outlook"}],"headline":"中砂獲利改善與滿載展望成立，基準估值空間-46.73%。","internalSourceCount":20,"majorGaps":["基準估值低於現價"],"rankingSensitivity":[],"representative":{"code":"1560","name":"中砂"},"scenarios":[],"scores":{"breakdown":{"catalyst":20,"valuation":-20,"漲":7,"缺":0,"財":10,"轉":10},"rank":10,"total":27},"seat":"none","seatExclusions":[],"sources":[{"label":"mopsov.twse.com.tw","scope":"財","url":"https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf"}],"status":"initial","valuation":{"bandPct":-40,"comparable":true,"fairValue":{"display":"538.01","exact":"53800982968320009/100000000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"896.68","exact":"17933660989440003/20000000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"768.59","exact":"53800982968320009/70000000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"672.51","exact":"53800982968320009/80000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"597.79","exact":"5977886996480001/10000000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"489.10","exact":"53800982968320009/110000000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"448.34","exact":"17933660989440003/40000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"413.85","exact":"53800982968320009/130000000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"384.29","exact":"53800982968320009/140000000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"-46.73","exact":"-47199017031679991/1010000000000000"},"valuationScore":-20,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"37.55"},"diff":{"before":{"rank":11,"seat":"none","total":24},"reasons":[]},"direction":"金融","directionId":16,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"未見新的獲利結構已成形","status":"pending"},{"factor":"缺","label":"不適用：缺","reason":"金融業不直接適用缺貨","status":"not_applicable"},{"factor":"漲","label":"待驗：漲","reason":"未見具名價格改善","status":"pending"}],"headline":"兩項基金籌資計畫落在Q4窗口；先看募資進度，再看管理費與收益貢獻。","internalSourceCount":13,"majorGaps":["估值空間不足10%"],"rankingSensitivity":[],"representative":{"code":"2883","name":"凱基金"},"scenarios":[],"scores":{"breakdown":{"catalyst":14,"valuation":0,"漲":0,"缺":0,"財":10,"轉":0},"rank":11,"total":24},"seat":"none","seatExclusions":[],"sources":[{"label":"www.irpro.co","scope":"Q4催化","url":"https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf#page=35"},{"label":"www.irpro.co","scope":"Q4催化","url":"https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf"}],"status":"initial","valuation":{"bandPct":null,"comparable":true,"fairValue":{"display":"40.09","exact":"278080/6937"},"method":"pb","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"66.81","exact":"1390400/20811"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"57.27","exact":"2780800/48559"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"50.11","exact":"347600/6937"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"44.54","exact":"2780800/62433"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"36.44","exact":"252800/6937"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"33.41","exact":"695200/20811"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"30.84","exact":"2780800/90181"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"28.63","exact":"1390400/48559"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"6.75","exact":"35191300/5209687"},"valuationScore":0,"window":"2026-06-30"}},{"close":{"date":"2026-10-08","value":"1685"},"diff":{"before":{"rank":11,"seat":"none","total":24},"reasons":[]},"direction":"低軌衛星","directionId":20,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"展望待驗：轉","reason":"併購切入AI RF有方向，併表與一次性項目干擾獲利","status":"outlook"},{"factor":"缺","label":"待驗：缺","reason":"缺產品缺貨數據","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"缺同品調價數據","status":"pending"},{"factor":"財","label":"反向：財","reason":"營益3.14→2.41億元；營益率30.74%→26.77%","status":"opposing"}],"headline":"低軌衛星新單重啟；同窗估值重估中，歸母估值待補。","internalSourceCount":17,"majorGaps":["缺同窗估值"],"rankingSensitivity":[],"representative":{"code":"3491","name":"昇達科"},"scenarios":[],"scores":{"breakdown":{"catalyst":14,"valuation":0,"漲":0,"缺":0,"財":0,"轉":10},"rank":11,"total":24},"seat":"none","seatExclusions":[],"sources":[{"label":"news.cnyes.com","scope":"轉","url":"https://news.cnyes.com/news/id/6562930"},{"label":"www.cna.com.tw","scope":"Q4催化","url":"https://www.cna.com.tw/news/afe/202608060341.aspx"}],"status":"initial","valuation":{"bandPct":null,"comparable":false,"fairValue":null,"method":"none","quality":null,"thresholds":[],"upsidePct":null,"valuationScore":0,"window":null}},{"close":{"date":"2026-10-08","value":"230"},"diff":{"before":{"rank":13,"seat":"none","total":14},"reasons":[]},"direction":"醫材／隱形眼鏡","directionId":18,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"新產品與新客戶的獲利引擎證據未見","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"缺產品供給缺口數據","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"缺同品調價數據","status":"pending"}],"headline":"營益率由28.11%升至29.92%；條件比較空間14.05%。","internalSourceCount":13,"majorGaps":["缺Q4事件"],"rankingSensitivity":[{"after":10,"before":14,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 238.46 元（精確門檻 4196947816826411/17600000000000）","versusCode":"3661","versusTotal":12}],"representative":{"code":"6782","name":"視陽"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":4,"漲":0,"缺":0,"財":10,"轉":0},"rank":13,"total":14},"seat":"none","seatExclusions":[],"sources":[{"label":"www.viscovision.com.tw","scope":"財","url":"https://www.viscovision.com.tw/tw/pdf/report/%E8%A6%96%E9%99%BD115Q2%E8%B2%A1%E5%A0%B1.pdf"},{"label":"finance.ftvnews.com.tw","scope":"估值","url":"https://finance.ftvnews.com.tw/news/detail/2026824W0499"}],"status":"initial","valuation":{"bandPct":10,"comparable":true,"fairValue":{"display":"262.31","exact":"4196947816826411/16000000000000"},"method":"conditional","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"437.18","exact":"4196947816826411/9600000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"374.73","exact":"4196947816826411/11200000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"327.89","exact":"4196947816826411/12800000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"291.45","exact":"4196947816826411/14400000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"238.46","exact":"4196947816826411/17600000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"218.59","exact":"4196947816826411/19200000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"201.78","exact":"4196947816826411/20800000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"187.36","exact":"4196947816826411/22400000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"14.05","exact":"516947816826411/36800000000000"},"valuationScore":4,"window":"2026H2-2027H1-scenario"}},{"close":{"date":"2026-10-08","value":"4345"},"diff":{"before":{"rank":14,"seat":"none","total":12},"reasons":[]},"direction":"ASIC","directionId":7,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"先進製程收入占比升高，量產統包持續利潤未證","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"投片風險未證服務缺貨","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"組合轉換不是同服務漲價","status":"pending"}],"headline":"量產ASIC有轉機，Q2獲利提高；基準估值空間-11.92%。","internalSourceCount":17,"majorGaps":["缺Q4事件","基準估值低於現價"],"rankingSensitivity":[{"after":8,"before":12,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 4784.00 元（精確門檻 4784/1）","versusCode":"2330","versusTotal":10}],"representative":{"code":"3661","name":"世芯-KY"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":-8,"漲":0,"缺":0,"財":10,"轉":10},"rank":14,"total":12},"seat":"none","seatExclusions":[],"sources":[],"status":"initial","valuation":{"bandPct":-10,"comparable":true,"fairValue":{"display":"3827.20","exact":"19136/5"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"6378.67","exact":"19136/3"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"5467.43","exact":"38272/7"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"4784.00","exact":"4784/1"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"4252.44","exact":"38272/9"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"3479.27","exact":"38272/11"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"3189.33","exact":"9568/3"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"2944.00","exact":"2944/1"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"2733.71","exact":"19136/7"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"-11.92","exact":"-10356/869"},"valuationScore":-8,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"2550"},"diff":{"before":{"rank":15,"seat":"none","total":10},"reasons":[]},"direction":"先進封裝","directionId":10,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"先進封裝原有業務需求，未見新獲利引擎證據","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"未提供當期缺口量或交期","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"高階占比不等於同品漲價","status":"pending"}],"headline":"公司正常化獲利改善，基準估值空間8.95%。","internalSourceCount":13,"majorGaps":["缺Q4事件","估值空間不足10%"],"rankingSensitivity":[{"after":2,"before":10,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 3086.94 元（精確門檻 55565/18）","versusCode":"3037","versusTotal":7}],"representative":{"code":"2330","name":"台積電"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":0,"漲":0,"缺":0,"財":10,"轉":0},"rank":15,"total":10},"seat":"none","seatExclusions":[],"sources":[{"label":"investor.tsmc.com","scope":"轉","url":"https://investor.tsmc.com/english/quarterly-results/2026/q2"}],"status":"initial","valuation":{"bandPct":null,"comparable":true,"fairValue":{"display":"2778.25","exact":"11113/4"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"4630.42","exact":"55565/12"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"3968.93","exact":"55565/14"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"3472.81","exact":"55565/16"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"3086.94","exact":"55565/18"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"2525.68","exact":"55565/22"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"2315.21","exact":"55565/24"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"2137.12","exact":"55565/26"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"1984.46","exact":"55565/28"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"8.95","exact":"913/102"},"valuationScore":0,"window":"normalized"}},{"close":{"date":"2026-10-08","value":"114.5"},"diff":{"before":{"rank":15,"seat":"none","total":10},"reasons":[]},"direction":"資訊服務","directionId":17,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"新產品與新客戶的獲利引擎證據未見","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"缺服務供給缺口數據","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"缺同服務調價數據","status":"pending"}],"headline":"零壹同窗情境估值空間8.53%，仍缺具名Q4事件。","internalSourceCount":11,"majorGaps":["缺Q4事件","估值空間不足10%"],"rankingSensitivity":[{"after":2,"before":10,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 138.07 元（精確門檻 9707949502734847/70312500000000）","versusCode":"3037","versusTotal":7}],"representative":{"code":"3029","name":"零壹"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":0,"漲":0,"缺":0,"財":10,"轉":0},"rank":15,"total":10},"seat":"none","seatExclusions":[],"sources":[],"status":"initial","valuation":{"bandPct":null,"comparable":true,"fairValue":{"display":"124.26","exact":"9707949502734847/78125000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"207.10","exact":"9707949502734847/46875000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"177.52","exact":"1386849928962121/7812500000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"155.33","exact":"9707949502734847/62500000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"138.07","exact":"9707949502734847/70312500000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"112.97","exact":"9707949502734847/85937500000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"103.55","exact":"9707949502734847/93750000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"95.59","exact":"746765346364219/7812500000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"88.76","exact":"1386849928962121/15625000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"8.53","exact":"762637002734847/89453125000000"},"valuationScore":0,"window":"2026H2-2027H1-scenario"}},{"close":{"date":"2026-10-08","value":"1270"},"diff":{"before":{"rank":17,"seat":"none","total":7},"reasons":[]},"direction":"ABF載板","directionId":11,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"展望待驗：轉","reason":"高階AI產品組合有線索，Q2獲利含大量業外，缺本業橋","status":"outlook"},{"factor":"缺","label":"反向：缺","reason":"原料壓力是反作用","status":"opposing"},{"factor":"漲","label":"展望待驗：漲","reason":"ABF報價上行屬外部研究","status":"outlook"}],"headline":"ABF有調價線索，基準估值空間-56.67%。","internalSourceCount":12,"majorGaps":["缺Q4事件","基準估值低於現價"],"rankingSensitivity":[],"representative":{"code":"3037","name":"欣興"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":-20,"漲":7,"缺":0,"財":10,"轉":10},"rank":17,"total":7},"seat":"none","seatExclusions":[],"sources":[{"label":"cmnews.com.tw","scope":"漲","url":"https://cmnews.com.tw/article/cmoney-ad0e49b7-8b4f-11f1-896e-0247e0b10160"}],"status":"initial","valuation":{"bandPct":-40,"comparable":true,"fairValue":{"display":"550.25","exact":"2201/4"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"917.08","exact":"11005/12"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"786.07","exact":"11005/14"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"687.81","exact":"11005/16"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"611.39","exact":"11005/18"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"500.23","exact":"11005/22"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"458.54","exact":"11005/24"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"423.27","exact":"11005/26"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"393.04","exact":"11005/28"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"-56.67","exact":"-14395/254"},"valuationScore":-20,"window":"core-same-window"}},{"close":{"date":"2026-10-08","value":"635"},"diff":{"before":{"rank":18,"seat":"none","total":5},"reasons":[]},"direction":"被動元件","directionId":14,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"品項升級未落到新引擎收入與利潤實績","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"產能題材未證產品缺貨","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"公司2026Q2法說稱毛利率增加受價格調整與AI產品組合優化共同影響，且投入成本上升；未拆同規格成交價與成本轉嫁","status":"pending"}],"headline":"國巨同窗情境估值空間-24.33%，仍缺具名Q4事件。","internalSourceCount":16,"majorGaps":["缺Q4事件","基準估值低於現價"],"rankingSensitivity":[{"after":1,"before":5,"hypothetical":false,"result":"behind","trigger":"股價嚴格高於 686.41 元（精確門檻 6864099281242749/10000000000000）","versusCode":"1519","versusTotal":2}],"representative":{"code":"2327","name":"國巨"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":-12,"漲":7,"缺":0,"財":10,"轉":0},"rank":18,"total":5},"seat":"none","seatExclusions":[],"sources":[{"label":"yageogroup.com","scope":"漲","url":"https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%202Q26_Earnings%20Conference%20Presentation_CH.pdf#page=4"}],"status":"initial","valuation":{"bandPct":-20,"comparable":true,"fairValue":{"display":"480.49","exact":"48048694968699243/100000000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"800.81","exact":"16016231656233081/20000000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"686.41","exact":"6864099281242749/10000000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"600.61","exact":"48048694968699243/80000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"533.87","exact":"5338743885411027/10000000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"436.81","exact":"48048694968699243/110000000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"400.41","exact":"16016231656233081/40000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"369.61","exact":"3696053459130711/10000000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"343.20","exact":"6864099281242749/20000000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"-24.33","exact":"-15451305031300757/635000000000000"},"valuationScore":-12,"window":"2026H2-2027H1-scenario"}},{"close":{"date":"2026-10-08","value":"692"},"diff":{"before":{"rank":19,"seat":"none","total":2},"reasons":[]},"direction":"重電／電網","directionId":12,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"不適用：轉","reason":"電網訂單交付屬既有重電業務","status":"not_applicable"},{"factor":"缺","label":"展望待驗：缺","reason":"長交期屬外部供需線索","status":"outlook"},{"factor":"漲","label":"待驗：漲","reason":"未證同規格設備調價","status":"pending"}],"headline":"華城訂單與本業獲利改善；以增資後股數重算，基準估值空間-38.14%。","internalSourceCount":13,"majorGaps":["缺Q4事件","基準估值低於現價"],"rankingSensitivity":[],"representative":{"code":"1519","name":"華城"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":-16,"漲":0,"缺":8,"財":10,"轉":0},"rank":19,"total":2},"seat":"none","seatExclusions":[],"sources":[{"label":"www.cna.com.tw","scope":"缺","url":"https://www.cna.com.tw/news/afe/202606120113.aspx"},{"label":"www.moneydj.com","scope":"估值","url":"https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a36754f2-929a-45a8-9b33-2b692384a6b2"}],"status":"initial","valuation":{"bandPct":-30,"comparable":true,"fairValue":{"display":"428.10","exact":"4281/10"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"713.50","exact":"1427/2"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"611.57","exact":"4281/7"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"535.13","exact":"4281/8"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"475.67","exact":"1427/3"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"389.18","exact":"4281/11"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"356.75","exact":"1427/4"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"329.31","exact":"4281/13"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"305.79","exact":"4281/14"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"-38.14","exact":"-13195/346"},"valuationScore":-16,"window":"four-quarter"}},{"close":{"date":"2026-10-08","value":"1305"},"diff":{"before":{"rank":19,"seat":"none","total":2},"reasons":[]},"direction":"先進製程廠務","directionId":13,"expiry":{"epsWindowStale":false,"expired":[]},"factorGaps":[{"factor":"轉","label":"待驗：轉","reason":"在手廠務訂單未形成新業務結構證據","status":"pending"},{"factor":"缺","label":"待驗：缺","reason":"未證廠務供給缺口","status":"pending"},{"factor":"漲","label":"待驗：漲","reason":"缺同服務調價數據","status":"pending"}],"headline":"漢唐本業改善、同窗情境空間-11.72%，仍缺Q4具名事件。","internalSourceCount":23,"majorGaps":["缺Q4事件","基準估值低於現價"],"rankingSensitivity":[],"representative":{"code":"2404","name":"漢唐"},"scenarios":[],"scores":{"breakdown":{"catalyst":0,"valuation":-8,"漲":0,"缺":0,"財":10,"轉":0},"rank":19,"total":2},"seat":"none","seatExclusions":[],"sources":[],"status":"initial","valuation":{"bandPct":-10,"comparable":true,"fairValue":{"display":"1152.10","exact":"2880237893944139397/2500000000000000"},"method":"pe","quality":"research","thresholds":[{"bandPct":-40,"price":{"display":"1920.16","exact":"960079297981379799/500000000000000"},"scoreAbove":-20,"scoreAtOrBelow":-16},{"bandPct":-30,"price":{"display":"1645.85","exact":"2880237893944139397/1750000000000000"},"scoreAbove":-16,"scoreAtOrBelow":-12},{"bandPct":-20,"price":{"display":"1440.12","exact":"2880237893944139397/2000000000000000"},"scoreAbove":-12,"scoreAtOrBelow":-8},{"bandPct":-10,"price":{"display":"1280.11","exact":"320026432660459933/250000000000000"},"scoreAbove":-8,"scoreAtOrBelow":0},{"bandPct":10,"price":{"display":"1047.36","exact":"2880237893944139397/2750000000000000"},"scoreAbove":0,"scoreAtOrBelow":4},{"bandPct":20,"price":{"display":"960.08","exact":"960079297981379799/1000000000000000"},"scoreAbove":4,"scoreAtOrBelow":8},{"bandPct":30,"price":{"display":"886.23","exact":"2880237893944139397/3250000000000000"},"scoreAbove":8,"scoreAtOrBelow":12},{"bandPct":40,"price":{"display":"822.93","exact":"2880237893944139397/3500000000000000"},"scoreAbove":12,"scoreAtOrBelow":16}],"upsidePct":{"display":"-11.72","exact":"-42473567339540067/3625000000000000"},"valuationScore":-8,"window":"2026H2-2027H1-scenario"}}],"heat":[{"name":"電器電纜 · 上櫃","cells":{"5":7.2,"20":37.7,"60":-5.9}},{"name":"化學工業 · 上市","cells":{"5":4.7,"20":6.7,"60":-2.0}},{"name":"光電業 · 上市","cells":{"5":-0.1,"20":6.7,"60":3.7}},{"name":"化學工業 · 上櫃","cells":{"5":3.7,"20":4.9,"60":-1.4}},{"name":"電子零組件業 · 上市","cells":{"5":1.3,"20":4.8,"60":-2.4}},{"name":"電子零組件業 · 上櫃","cells":{"5":2.2,"20":3.9,"60":-2.3}},{"name":"居家生活 · 上市","cells":{"5":-0.8,"20":-6.9,"60":-12.8}},{"name":"電子通路業 · 上櫃","cells":{"5":-4.7,"20":-7.6,"60":-16.3}},{"name":"食品工業 · 上市","cells":{"5":-2.1,"20":-7.7,"60":-13.7}},{"name":"文化創意業 · 上櫃","cells":{"5":-3.2,"20":-7.7,"60":-10.1}},{"name":"運動休閒 · 上市","cells":{"5":-2.0,"20":-8.6,"60":-13.6}},{"name":"塑膠工業 · 上櫃","cells":{"5":-4.5,"20":-9.3,"60":-10.0}}],"seats":{"priority":1,"watch":2,"none":17}};
+
+const DATE_LABEL=DATA.dateLabel;
+const INK='#081F5C',PAPER='#F7F2EB',MUTED='rgba(8,31,92,.72)',GRID='rgba(8,31,92,.16)';
+const {tip,rnd,pol,sect,keep}=MONO;const D2R=Math.PI/180;
+const txt=(p,a,s)=>MONO.txt(p,{...a,fill:!p.closest('.dark')&&['#BAD6EB','#7096D1'].includes(a.fill)?'#334EAC':a.fill},s);
+const el=(p,t,a)=>{a={...a};if(a['stroke-width'])a['stroke-width']*=1.8;if(a.opacity!==undefined)a.opacity=Math.max(.85,a.opacity);return MONO.el(p,t,a)};
+const obsReveal=MONO.obsReveal;
+const tipLight={...MONO.tipLight,backgroundColor:INK,textStyle:{...MONO.tipLight.textStyle,color:PAPER}};
+const eReveal=(id,opt)=>{if(typeof echarts==='undefined'){document.getElementById(id).textContent='ECharts CDN 載入失敗：此卡尚未渲染';return}if(matchMedia('(prefers-reduced-motion:reduce)').matches)opt.animation=false;MONO.eReveal(id,opt)};
+
+// ════ C4 · plumb scatter ════
+// 散点：每个点垂一根发丝铅垂线到地板，x 读线脚、y 读高度。
+// 地板是 barcode 刻度。最好/最差两个点标名。
+(()=>{
+const P=[["緯創",54,42.76],["南亞",47,-22.5],["奇鋐",44,18.36],["聯茂",39,-14.49],["華邦電",37,33.01],["藥華藥",34,-4.28],["AES-KY",32,33.64],["光聖",30,3.3],["智邦",28,23.9],["中砂",27,-46.73],["凱基金",24,6.75],["視陽",14,14.05],["世芯-KY",12,-11.92],["台積電",10,8.95],["零壹",10,8.53],["欣興",7,-56.67],["國巨",5,-24.33],["華城",2,-38.14],["漢唐",2,-11.72]];
+obsReveal('B1-chart',s=>{
+  const X0=48,X1=368,base=258,mapX=p=>X0+p/60*(X1-X0),mapY=v=>base-(v+60)/110*216;
+  // barcode floor
+  for(let g=0;g<=20;g++){
+    const x=X0+g/20*(X1-X0);
+    el(s,'line',{x1:x,y1:base,x2:x,y2:base-(g%5===0?7:4),stroke:'rgba(8,31,92,.24)','stroke-width':.6,
+      class:'fade',style:`animation-delay:${g*.01}s`});
+  }
+  el(s,'line',{x1:X0-6,y1:base,x2:X1+6,y2:base,stroke:GRID,'stroke-width':.8,class:'fade'});
+  txt(s,{x:X0,y:base+16,'font-size':7,'font-weight':600,fill:'#7096D1',class:'fade'},'0 分');
+  txt(s,{x:X1,y:base+16,'font-size':7,'font-weight':600,fill:'#7096D1','text-anchor':'end',
+    class:'fade'},'60 分');
+  [-60,-40,-20,0,20,40].forEach(v=>{el(s,'line',{x1:X0,y1:mapY(v),x2:X1,y2:mapY(v),stroke:GRID,'stroke-width':.6,'stroke-dasharray':v===0?'3 3':'1 5'});txt(s,{x:X0-6,y:mapY(v)+3,'font-size':7,fill:INK,'text-anchor':'end'},v+'%')});
+  const best=P.reduce((a,b)=>b[2]>a[2]?b:a),worst=P.reduce((a,b)=>b[2]<a[2]?b:a);
+  P.forEach(([name,px,sat],i)=>{
+    const x=mapX(px),y=mapY(sat),hero=name===best[0]||name===worst[0];
+    el(s,'line',{x1:x,y1:base,x2:x,y2:y,stroke:'#BAD6EB','stroke-width':.55,
+      opacity:.6,class:'fade',style:`animation-delay:${.2+i*.05}s`});
+    const dot=el(s,'circle',{cx:x,cy:y,r:hero?4.6:2.6,fill:sat<0?PAPER:(hero?INK:'#334EAC'),stroke:INK,'stroke-width':sat<0?1.2:0,
+      class:'pop',style:`animation-delay:${.25+i*.05}s`});
+    tip(dot,`${name} · ${DATE_LABEL} · 總分 ${px} 分 · 估值空間 ${sat}%`);
+    if(hero)txt(s,{x,y:y-10,'font-size':8.5,'font-weight':800,fill:INK,'text-anchor':'middle',
+      style:`paint-order:stroke;stroke:${PAPER};stroke-width:3px;animation-delay:${.8}s`,
+      class:'fade'},`${name} · ${sat}%`);
+  });
+  txt(s,{x:26,y:mapY(85),'font-size':7,'font-weight':600,fill:'#7096D1',
+    transform:`rotate(-90 26 ${mapY(85)})`,'text-anchor':'end','letter-spacing':'.08em',class:'fade'},'估值空間 % ↑');
+  txt(s,{x:200,y:306,'font-size':7,'font-weight':600,fill:'#BAD6EB','text-anchor':'middle',
+    'letter-spacing':'.12em',class:'fade',style:'animation-delay:1s'},
+    '每點一方向 · 垂線讀總分 · 空心表示估值空間為負');
+});
+})();
+// ════ 4 · dot cascade on dark ════
+(()=>{
+const CAUSE=["光聖","AES-KY","藥華藥","華邦電","聯茂","奇鋐","南亞","緯創"];
+const COUNT=[30,32,34,37,39,44,47,54];
+obsReveal('C1-chart',s=>{
+  const x=i=>42+i*44, base=i=>272-i*7.5;
+  // dotted diagonal baseline
+  el(s,'line',{x1:x(0)-8,y1:base(0)+4,x2:x(7)+8,y2:base(15)+4,
+    stroke:'#334EAC','stroke-width':1,'stroke-dasharray':'2 4',class:'fade'});
+  CAUSE.forEach((name,i)=>{
+    const n=COUNT[i],bx=x(i),by=base(i);
+    for(let k=0;k<n-1;k++)
+      el(s,'circle',{cx:bx,cy:by-12-k*3.2,r:.8,fill:'#7096D1',opacity:.9,
+        class:'pop',style:`animation-delay:${i*.05+k*.03}s`});
+    const topY=by-12-(n-1)*3.2;
+    const top=el(s,'circle',{cx:bx,cy:topY,r:4.6,fill:PAPER,
+      class:'pop',style:`animation-delay:${i*.05+n*.03}s`});
+    tip(top,`${name} · ${DATE_LABEL} · 淨總分 ${COUNT[i]}（含估值扣分）`);
+    txt(s,{x:bx,y:topY-10,'font-size':9,'font-weight':700,fill:PAPER,'text-anchor':'middle',
+      class:'fade',style:`animation-delay:${.2+i*.05}s`},COUNT[i]);
+    txt(s,{x:bx,y:by+12,'font-size':6.5,'font-weight':600,fill:'#BAD6EB','text-anchor':'end',
+      transform:`rotate(-90 ${bx} ${by+12})`,
+      class:'fade',style:`animation-delay:${.1+i*.05}s`},name);
+  });
+});
+})();
+// ════ C1 · tick rows ════
+// 横向条形：一行 = 一支队伍的发布队列，1 tick = 1 次发布。
+// tick 高度/透明度抖动，每 5 根一个点标，行尾大数。
+(()=>{
+const D=[["緯創",54],["南亞",47],["奇鋐",44],["聯茂",39],["華邦電",37],["藥華藥",34],["AES-KY",32],["光聖",30]];
+obsReveal('C2-chart',s=>{
+  const y0=i=>48+i*44,X0=104,PX=4.25;
+  D.forEach(([name,v],i)=>{
+    const y=y0(i);
+    txt(s,{x:94,y:y+3,'font-size':8,'font-weight':700,fill:'#334EAC','text-anchor':'end',
+      'letter-spacing':'.08em',class:'fade',style:`animation-delay:${i*.08}s`},name);
+    el(s,'line',{x1:X0,y1:y+9,x2:X0+54*PX,y2:y+9,stroke:GRID,'stroke-width':.6,
+      class:'fade',style:`animation-delay:${i*.08}s`});
+    for(let k=0;k<v;k++){
+      const x=X0+k*PX+PX/2,h=9+rnd(k+1,i+2)*6;
+      el(s,'line',{x1:x,y1:y+9,x2:x,y2:y+9-h,stroke:INK,'stroke-width':.9,
+        opacity:.55+rnd(k+3,i+5)*.45,class:'fade',style:`animation-delay:${i*.08+k*.012}s`});
+      if(k%5===4)el(s,'circle',{cx:x,cy:y+13,r:.8,fill:'#7096D1',
+        class:'fade',style:`animation-delay:${i*.08+k*.012}s`});
+    }
+    const lab=txt(s,{x:X0+v*PX+10,y:y+4,'font-size':11,'font-weight':800,fill:INK,
+      class:'fade',style:`animation-delay:${.4+i*.08}s`},v);
+    tip(lab,`${name} · ${DATE_LABEL} · 淨總分 ${v}（含估值扣分）`);
+  });
+  txt(s,{x:200,y:402,'font-size':7,'font-weight':600,fill:'#BAD6EB','text-anchor':'middle',
+    'letter-spacing':'.12em',class:'fade',style:'animation-delay:.9s'},
+    '一刻＝1 分 · 每五刻一點 · 淨總分已含估值扣分');
+});
+})();
+// ════ B1 · rung bars ════
+// 柱状图的 Lupi 化：柱身 = 一格格横档，1 档 = 1 个诚实单位。
+// 远看是柱状图剪影，近看每一档都数得出来。档长、透明度 rnd 抖动。
+(()=>{
+const D=[["緯創",54],["南亞",47],["奇鋐",44],["聯茂",39],["華邦電",37],["藥華藥",34],["AES-KY",32],["光聖",30]];
+obsReveal('C3-chart',s=>{
+  const x0=i=>40+i*45,base=266,step=4.1,HW=11;
+  D.forEach(([name,v],i)=>{
+    const x=x0(i);
+    for(let k=0;k<v;k++){
+      const y=base-k*step,w=HW-1.5+rnd(k+1,i+2)*3;
+      el(s,'line',{x1:x-w,y1:y,x2:x+w,y2:y,stroke:INK,'stroke-width':1,
+        opacity:.5+rnd(k+2,i+4)*.5,class:'fade',style:`animation-delay:${i*.08+k*.012}s`});
+      if(k%5===4)el(s,'circle',{cx:x+HW+4.5,cy:y,r:.8,fill:'#7096D1',
+        class:'fade',style:`animation-delay:${i*.08+k*.012}s`});
+    }
+    const topY=base-(v-1)*step;
+    const num=txt(s,{x,y:topY-10,'font-size':11,'font-weight':800,fill:INK,'text-anchor':'middle',
+      class:'fade',style:`animation-delay:${.4+i*.08}s`},v);
+    tip(num,`${name} · ${DATE_LABEL} · 淨總分 ${v}（含估值扣分）`);
+    txt(s,{x,y:base+18,'font-size':7.5,'font-weight':700,fill:MUTED,'text-anchor':'middle',
+      'letter-spacing':'.08em',class:'fade',style:`animation-delay:${i*.08}s`},name);
+  });
+  el(s,'line',{x1:28,y1:base+4,x2:372,y2:base+4,stroke:GRID,'stroke-width':.8,class:'fade'});
+  txt(s,{x:200,y:306,'font-size':7,'font-weight':600,fill:'#BAD6EB','text-anchor':'middle',
+    'letter-spacing':'.12em',class:'fade',style:'animation-delay:.9s'},
+    '一檔＝1 分 · 每五檔一點 · 各柱從零起算');
+});
+})();
+// ════ C5 · rung waterfall ════
+// 瀑布：从毛收入走到净利，每级一把小梯子。加项实档、减项空心档（stroke 描边格）。
+// 层与层之间虚线台阶承接。
+(()=>{
+const D=[["轉",10,null],["缺",0,null],["漲",0,null],["財",10,null],["估值",20,null],["催化",14,null]];
+obsReveal('D1-chart',s=>{
+  const x0=i=>44+i*62,step=3.7,HW=11;
+  let lv=0;const rows=[];
+  D.forEach(([name,v])=>{rows.push([name,v,Math.min(lv,lv+v),Math.max(lv,lv+v)]);lv+=v});
+  const base=252,yOf=k=>base-k*step;
+  rows.forEach(([name,v,lo,hi],i)=>{
+    const x=x0(i),isTotal=false,neg=v<0&&!isTotal;
+    const from=isTotal?0:lo,to=isTotal?v:hi,n=Math.abs(to-from);
+    for(let k=0;k<n;k++){
+      const y=yOf(from+k),w=HW-1.2+rnd(k+1,i+2)*2.4;
+      if(neg)el(s,'line',{x1:x-w,y1:y,x2:x+w,y2:y,stroke:'#7096D1','stroke-width':1,
+        'stroke-dasharray':'2.5 2.5',opacity:.7,class:'fade',
+        style:`animation-delay:${i*.12+k*.014}s`});
+      else el(s,'line',{x1:x-w,y1:y,x2:x+w,y2:y,stroke:INK,'stroke-width':1,
+        opacity:.6+rnd(k+2,i+4)*.4,class:'fade',style:`animation-delay:${i*.12+k*.014}s`});
+    }
+    // step hand-off: dashed hairline to the next column's start level
+    if(i<rows.length-1){
+      const nx=x0(i+1),yl=yOf(isTotal?v:hi- (neg?0:0));
+      const lvl=neg?lo:hi;
+      el(s,'line',{x1:x+HW+2,y1:yOf(lvl),x2:nx-HW-2,y2:yOf(lvl),stroke:'#7096D1',
+        'stroke-width':.7,'stroke-dasharray':'2 3',class:'fade',
+        style:`animation-delay:${.3+i*.12}s`});
+    }
+    const topY=yOf(Math.max(from,to));
+    const num=txt(s,{x,y:topY-8,'font-size':10,'font-weight':800,
+      fill:neg?'#7096D1':INK,'text-anchor':'middle',
+      class:'fade',style:`animation-delay:${.4+i*.12}s`},(neg?'−':'')+Math.abs(v));
+    tip(num,`${name} · ${DATE_LABEL} · ${v} 分 · 累計 ${neg?lo:hi} 分`);
+    txt(s,{x,y:base+18,'font-size':7.5,'font-weight':700,fill:MUTED,'text-anchor':'middle',
+      'letter-spacing':'.08em',class:'fade',style:`animation-delay:${i*.12}s`},name);
+  });
+  el(s,'line',{x1:30,y1:base+4,x2:370,y2:base+4,stroke:GRID,'stroke-width':.8,class:'fade'});
+  txt(s,{x:200,y:302,'font-size':7,'font-weight':600,fill:'#BAD6EB','text-anchor':'middle',
+    'letter-spacing':'.12em',class:'fade',style:'animation-delay:1.2s'},
+    '一檔＝1 分 · 實檔加分、虛檔扣分 · 最終 54 分');
+});
+})();
+// ════ L20 · parallel coordinates ════
+// 多维记录对比的 Lupi 皮：一条发丝线 = 一个产品走过四根轴。
+// 线束的形状就是数据结构（哪两维相关、谁全线领先）。
+// 全线最优的上墨标名，其余发丝退后。轴顶名、轴脚 min/max。
+(()=>{
+const DIMS=[["轉",0,20],["缺",0,20],["漲",0,20],["財",0,20],["估值",-20,20],["催化",0,20]];
+const P=[["ODM／伺服器",10,0,0,10,20,14],["塑化",20,8,7,10,-12,14],["散熱",10,0,0,10,4,20],["CCL",10,0,7,10,-8,20],["NOR／一般DRAM",0,8,7,10,12,0],["藥品／CDMO",10,0,0,10,0,14],["BBU備援電源",10,0,0,10,12,0],["光通訊／矽光子",0,0,0,10,0,20],["高速交換器",10,0,0,10,8,0],["半導體製程耗材",10,0,7,10,-20,20],["金融",0,0,0,10,0,14],["低軌衛星",10,0,0,0,0,14],["醫材／隱形眼鏡",0,0,0,10,4,0],["ASIC",10,0,0,10,-8,0],["先進封裝",0,0,0,10,0,0],["資訊服務",0,0,0,10,0,0],["ABF載板",10,0,7,10,-20,0],["被動元件",0,0,7,10,-12,0],["重電／電網",0,8,0,10,-16,0],["先進製程廠務",0,0,0,10,-8,0]];
+obsReveal('E1-chart',s=>{
+  const AX=[42,102,162,222,282,342],TOP=64,BOT=252;
+  const mapY=(di,v)=>{const [,lo,hi]=DIMS[di];return BOT-(v-lo)/(hi-lo)*(BOT-TOP)};
+  // hero: judged on csat+retention+growth (price is a fact, not a virtue)
+  const score=p=>p.slice(1).reduce((a,b)=>a+b,0);
+  const hero=P.reduce((a,b)=>score(b)>score(a)?b:a);
+  DIMS.forEach(([name,lo,hi],di)=>{
+    el(s,'line',{x1:AX[di],y1:TOP-8,x2:AX[di],y2:BOT+8,stroke:'#BAD6EB','stroke-width':1,
+      class:'fade',style:`animation-delay:${di*.06}s`});
+    [[TOP-8],[BOT+8]].forEach(([yy])=>
+      el(s,'line',{x1:AX[di]-4,y1:yy,x2:AX[di]+4,y2:yy,stroke:'#BAD6EB','stroke-width':1,
+        class:'fade',style:`animation-delay:${di*.06}s`}));
+    txt(s,{x:AX[di],y:TOP-22,'font-size':7,'font-weight':800,fill:'#334EAC','text-anchor':'middle',
+      'letter-spacing':'.08em',class:'fade',style:`animation-delay:${di*.06}s`},name);
+    txt(s,{x:AX[di]+8,y:TOP-5,'font-size':6.5,'font-weight':600,fill:'#7096D1',
+      class:'fade',style:`animation-delay:${.1+di*.06}s`},hi);
+    txt(s,{x:AX[di]+8,y:BOT+11,'font-size':6.5,'font-weight':600,fill:'#7096D1',
+      class:'fade',style:`animation-delay:${.1+di*.06}s`},lo);
+  });
+  P.forEach((p,i)=>{
+    const isHero=p===hero;
+    const ys=DIMS.map((_,di)=>mapY(di,p[di+1]));
+    let d=`M${AX[0]} ${ys[0].toFixed(1)}`;
+    for(let k=0;k<DIMS.length-1;k++){
+      const mx=(AX[k]+AX[k+1])/2;
+      d+=` C${mx} ${ys[k].toFixed(1)} ${mx} ${ys[k+1].toFixed(1)} ${AX[k+1]} ${ys[k+1].toFixed(1)}`;
+    }
+    const ln=el(s,'path',{d,fill:'none',
+      stroke:isHero?INK:'#7096D1','stroke-width':isHero?2:.65,
+      opacity:isHero?1:.5+rnd(i+1,5)*.3,pathLength:1,
+      class:'draw',style:`animation-delay:${.2+i*.05}s;animation-duration:.8s`});
+    tip(ln,`${p[0]} · ${DATE_LABEL} · `+DIMS.map(([n],j)=>n+' '+p[j+1]).join(' · '));
+    ys.forEach((y,di)=>el(s,'circle',{cx:AX[di],cy:y,r:isHero?3:1.4,
+      fill:p[di+1]<0?PAPER:(isHero?INK:'#7096D1'),stroke:INK,'stroke-width':p[di+1]<0?1:0,opacity:isHero?1:.7,
+      class:'pop',style:`animation-delay:${.3+i*.05+di*.04}s`}));
+    if(isHero)
+      txt(s,{x:AX[5]-10,y:ys[5]-12,'font-size':9,'font-weight':800,fill:INK,'text-anchor':'end',
+        style:`paint-order:stroke;stroke:${PAPER};stroke-width:3px;animation-delay:1s`,
+        class:'fade'},p[0]);
+  });
+  txt(s,{x:200,y:302,'font-size':7,'font-weight':600,fill:'#BAD6EB','text-anchor':'middle',
+    'letter-spacing':'.12em',class:'fade',style:'animation-delay:1.2s'},
+    '一線一方向 · 深藍＝總分第一 · 六軸保留原始分數');
+});
+})();
+// ════ mono-fancy2 · 2: diverging bar ════
+(()=>{
+const D=[["電器電纜 · 上櫃",37.7],["化學工業 · 上市",6.7],["光電業 · 上市",6.7],["化學工業 · 上櫃",4.9],["電子零組件業 · 上市",4.8],["電子零組件業 · 上櫃",3.9],["居家生活 · 上市",-6.9],["電子通路業 · 上櫃",-7.6],["食品工業 · 上市",-7.7],["文化創意業 · 上櫃",-7.7],["運動休閒 · 上市",-8.6],["塑膠工業 · 上櫃",-9.3]];
+eReveal('F3-chart',{
+  animationDuration:900,animationEasing:'quarticOut',animationDelay:i=>i*80,
+  tooltip:{...tipLight,formatter:p=>p.name+' — '+(p.value>0?'+':'')+p.value+' 個百分點 · '+DATE_LABEL},
+  grid:{left:150,right:58,top:8,bottom:8},
+  xAxis:{type:'value',
+    splitLine:{lineStyle:{color:'rgba(8,31,92,.16)'}},
+    axisLine:{show:false},axisTick:{show:false},axisLabel:{show:false}},
+  yAxis:{type:'category',data:D.map(d=>d[0]),inverse:true,
+    axisLine:{show:false},axisTick:{show:false},
+    axisLabel:{color:'#334EAC',fontFamily:'Inter',fontSize:9.5,fontWeight:600}},
+  series:[{
+    type:'bar',barWidth:16,
+    data:D.map(([n,v])=>({name:n,value:v,
+      itemStyle:{color:v>20?INK:v>0?'#334EAC':'#BAD6EB',
+        borderRadius:v>0?[0,9,9,0]:[9,0,0,9]}})),
+    label:{show:true,fontFamily:'Inter',fontSize:11,fontWeight:700,
+      position:'right',
+      formatter:p=>(p.value>0?'+':'')+p.value,color:INK},
+    markLine:{symbol:'none',silent:true,label:{show:false},
+      lineStyle:{color:'#7096D1',width:1.5},
+      data:[{xAxis:0}]},
+  }],
+});
+})();
+// ════ 14 · hundred field ════
+// small data, unit-decomposed: four shares of 100% become 100 people.
+// phyllotaxis discs (golden angle) so每簇自带肌理; share is countable, not just readable.
+(()=>{
+const SEG=[["優先研究",5,"#081F5C"],["條件追蹤",10,"#334EAC"],["暫不列入",85,"#7096D1"]];
+const POS=[[82,95],[280,95],[205,220]];
+obsReveal('G1-chart',s=>{
+  // dashed constellation hairlines tying the cluster cores
+  [[0,1],[0,2],[1,2]].forEach(([a,b],k)=>{
+    el(s,'line',{x1:POS[a][0],y1:POS[a][1],x2:POS[b][0],y2:POS[b][1],
+      stroke:GRID,'stroke-width':.7,'stroke-dasharray':'2 5',
+      class:'fade',style:`animation-delay:${.9+k*.1}s`});
+  });
+  SEG.forEach(([name,v,shade],ci)=>{
+    const [cx,cy]=POS[ci];
+    let edge=0;
+    for(let k=0;k<v;k++){
+      const a=k*137.508+ci*55;
+      const rr=4+Math.sqrt(k)*5.9+rnd(k+1,ci+2)*3;
+      edge=Math.max(edge,rr);
+      const [x,y]=pol(cx,cy,rr,a);
+      // hairline spoke for every 5th person, core to dot
+      if(k%5===0)el(s,'line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'rgba(8,31,92,.16)','stroke-width':.6,
+        class:'fade',style:`animation-delay:${ci*.14+k*.012}s`});
+      const dot=el(s,'circle',{cx:x,cy:y,r:1.5+rnd(k+2,ci+3)*1.7,fill:shade,opacity:.9,
+        class:'pop',style:`animation-delay:${ci*.14+k*.012}s`});
+      tip(dot,`${name} · ${DATE_LABEL} · ${v}%（${v/5} 個方向）· 一點＝1 個百分點`);
+    }
+    el(s,'circle',{cx,cy,r:2.4,fill:INK,class:'pop',style:`animation-delay:${ci*.14}s`});
+    txt(s,{x:cx,y:cy+edge+13,'font-size':8,'font-weight':800,fill:INK,'text-anchor':'middle',
+      'letter-spacing':'.1em',style:`paint-order:stroke;stroke:${PAPER};stroke-width:3px;animation-delay:${.5+ci*.12}s`,
+      class:'fade'},`${name} · ${v}`);
+  });
+  txt(s,{x:200,y:314,'font-size':7,'font-weight':600,fill:'#BAD6EB','text-anchor':'middle',
+    'letter-spacing':'.12em',class:'fade',style:'animation-delay:1.3s'},'一點＝1 個百分點 · 5%＋10%＋85%＝100%');
+});
+})();
+// ════ B4 · tick donut ════
+// 环形图的 Lupi 化：ballot tally 的百人队列绕成整圈表盘，1 tick = 1%，
+// 四段来源用灰阶 ladder 分段，段间留一格呼吸。中心只放总数和单位说明。
+(()=>{
+const D=[["優先研究",5,"#081F5C"],["條件追蹤",10,"#334EAC"],["暫不列入",85,"#7096D1"]];
+obsReveal('G2-chart',s=>{
+  const cx=200,cy=148,R0=64;
+  let k0=0;
+  D.forEach(([name,v,shade],si)=>{
+    for(let k=0;k<v;k++){
+      const idx=k0+k,a=idx*3.6-90;
+      const len=10+rnd(idx+1,si+2)*6;
+      const [x1,y1]=pol(cx,cy,R0,a),[x2,y2]=pol(cx,cy,R0+len,a);
+      el(s,'line',{x1,y1,x2,y2,stroke:shade,'stroke-width':1,
+        class:'fade',style:`animation-delay:${idx*.012}s`});
+      if(idx%10===0){
+        const [dx,dy]=pol(cx,cy,R0-5,a);
+        el(s,'circle',{cx:dx,cy:dy,r:.8,fill:'#7096D1',
+          class:'fade',style:`animation-delay:${idx*.012}s`});
+      }
+    }
+    // segment label at mid-angle, outside, tied by a dotted hairline
+    const mid=(k0+v/2)*3.6-90,[lx,ly]=pol(cx,cy,R0+38,mid),[gx,gy]=pol(cx,cy,R0+20,mid);
+    el(s,'line',{x1:gx,y1:gy,x2:lx,y2:ly,stroke:'#7096D1','stroke-width':.7,
+      'stroke-dasharray':'1 3',class:'fade',style:`animation-delay:${.6+si*.1}s`});
+    const anchor=Math.cos(mid*D2R)>0.3?'start':Math.cos(mid*D2R)<-0.3?'end':'middle';
+    const lab=txt(s,{x:lx,y:ly+3,'font-size':8,'font-weight':800,fill:shade,'text-anchor':anchor,
+      'letter-spacing':'.06em',style:`paint-order:stroke;stroke:${PAPER};stroke-width:3px;animation-delay:${.65+si*.1}s`,
+      class:'fade'},`${name} · ${v}`);
+    tip(lab,`${name} · ${DATE_LABEL} · ${v}%（${v/5} 個方向）`);
+    k0+=v;
+  });
+  txt(s,{x:cx,y:cy-2,'font-size':22,'font-weight':800,fill:INK,'text-anchor':'middle',
+    class:'fade',style:'animation-delay:.9s'},'100');
+  txt(s,{x:cx,y:cy+14,'font-size':7,'font-weight':600,fill:MUTED,'text-anchor':'middle',
+    'letter-spacing':'.1em',class:'fade',style:'animation-delay:.9s'},'刻 · 一刻＝1 個百分點');
+  txt(s,{x:200,y:296,'font-size':7,'font-weight':600,fill:'#BAD6EB','text-anchor':'middle',
+    'letter-spacing':'.12em',class:'fade',style:'animation-delay:1.1s'},
+    '十二點鐘起順時針 · 每十刻一點 · 共 20 個方向');
+});
+})();
+// Native SVG title preserves source hover; expose the same actual record in a readable tooltip.
+const bubble=document.querySelector('.live-tip');
+function showRecord(event){const title=event.target.querySelector?.('title');if(!title)return;bubble.textContent=title.textContent;bubble.style.display='block';bubble.style.left=Math.min(event.clientX+12,Math.max(8,innerWidth-330))+'px';bubble.style.top=Math.min(event.clientY+12,innerHeight-120)+'px'}
+document.querySelectorAll('.card svg').forEach(svg=>{svg.addEventListener('pointermove',showRecord);svg.addEventListener('pointerleave',()=>bubble.style.display='none');svg.addEventListener('click',showRecord)});
+addEventListener('resize',()=>{document.querySelectorAll('.ch').forEach(n=>{if(typeof echarts!=='undefined')echarts.getInstanceByDom(n)?.resize()})});
+</script></body></html>

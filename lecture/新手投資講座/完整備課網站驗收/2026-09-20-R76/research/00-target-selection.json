@@ -1,0 +1,79 @@
+{
+ "rubric_version": "2026-09-20-R68",
+ "note": "估值滿分20需 upside>=40% 且 multipleQuality=anchored；research 品質扣4，故 research 天花板16。",
+ "unmodelled": [
+  {
+   "code": "2327",
+   "name": "國巨",
+   "direction": "被動元件",
+   "factorScore": 24,
+   "catalystNow": 0,
+   "ceiling_research_mult_keep_catalyst": 40,
+   "ceiling_research_mult_full_catalyst": 60,
+   "ceiling_anchored_full_catalyst": 64,
+   "already_modelled_R73": true
+  },
+  {
+   "code": "6446",
+   "name": "藥華藥",
+   "direction": "藥品／CDMO",
+   "factorScore": 20,
+   "catalystNow": 0,
+   "ceiling_research_mult_keep_catalyst": 36,
+   "ceiling_research_mult_full_catalyst": 56,
+   "ceiling_anchored_full_catalyst": 60,
+   "already_modelled_R73": false
+  },
+  {
+   "code": "2404",
+   "name": "漢唐",
+   "direction": "先進製程廠務",
+   "factorScore": 10,
+   "catalystNow": 0,
+   "ceiling_research_mult_keep_catalyst": 26,
+   "ceiling_research_mult_full_catalyst": 46,
+   "ceiling_anchored_full_catalyst": 50,
+   "already_modelled_R73": false
+  },
+  {
+   "code": "3029",
+   "name": "零壹",
+   "direction": "資訊服務",
+   "factorScore": 10,
+   "catalystNow": 0,
+   "ceiling_research_mult_keep_catalyst": 26,
+   "ceiling_research_mult_full_catalyst": 46,
+   "ceiling_anchored_full_catalyst": 50,
+   "already_modelled_R73": true
+  },
+  {
+   "code": "6782",
+   "name": "視陽",
+   "direction": "醫材／隱形眼鏡",
+   "factorScore": 10,
+   "catalystNow": 0,
+   "ceiling_research_mult_keep_catalyst": 26,
+   "ceiling_research_mult_full_catalyst": 46,
+   "ceiling_anchored_full_catalyst": 50,
+   "already_modelled_R73": true
+  },
+  {
+   "code": "1303",
+   "name": "南亞",
+   "direction": "塑化",
+   "factorScore": 10,
+   "catalystNow": 0,
+   "ceiling_research_mult_keep_catalyst": 26,
+   "ceiling_research_mult_full_catalyst": 46,
+   "ceiling_anchored_full_catalyst": 50,
+   "already_modelled_R73": false
+  }
+ ],
+ "incumbent_top4": {
+  "聯茂6213": 66.0,
+  "華邦電2344": 57.0,
+  "智邦2345": 56.0,
+  "光聖6442": 54.0
+ },
+ "verdict": "扣掉 R73 已建模的 2327/3029/6782 後，只有藥華藥 6446 的天花板（research 倍數 56、anchored 60）能追平或超過智邦 56 並超過光聖 54。漢唐2404／南亞1303 的天花板都是 50，補到滿也進不了前三——所以本輪唯一「可能改變研究順位」的未建模方向是藥品／CDMO。"
+}

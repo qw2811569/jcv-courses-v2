@@ -1,0 +1,66 @@
+[
+  {
+    "phase": "switch-full-matrix",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "switch",
+      "20261009-1811-132cda33"
+    ],
+    "exit": 0,
+    "finishedAt": "2026-10-13(Tue) 06:01:01 +0800"
+  },
+  {
+    "phase": "full-http-matrix-start",
+    "args": [
+      "python3",
+      "scripts/imap/verify-staging.py",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-recovery-20261013/full-http-matrix-start.json"
+    ],
+    "exit": 0,
+    "finishedAt": "2026-10-13(Tue) 06:01:02 +0800"
+  },
+  {
+    "phase": "current-full",
+    "args": [
+      "node",
+      "scripts/imap/e2e/run.mjs",
+      "--url",
+      "https://35-206-209-228.sslip.io:8443/industry-map/",
+      "--auth-file",
+      "/home/chenkuichen/.config/jcv-imap-staging/playwright-auth.json",
+      "--repeat",
+      "2",
+      "--page-concurrency",
+      "2",
+      "--out",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-recovery-20261013/current-full"
+    ],
+    "exit": 1,
+    "finishedAt": "2026-10-13(Tue) 06:21:29 +0800"
+  },
+  {
+    "phase": "https-subset",
+    "args": [
+      "node",
+      "scripts/imap/e2e/run.mjs",
+      "--fixture-base",
+      "https://35-206-209-228.sslip.io:8443/industry-map-fixtures/b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59/",
+      "--fixtures",
+      "null-value,tie,all-negative,heat-8",
+      "--widths",
+      "390,1280",
+      "--auth-file",
+      "/home/chenkuichen/.config/jcv-imap-staging/playwright-auth.json",
+      "--repeat",
+      "2",
+      "--page-concurrency",
+      "2",
+      "--out",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-recovery-20261013/https-subset"
+    ],
+    "exit": 0,
+    "finishedAt": "2026-10-13(Tue) 06:47:56 +0800"
+  }
+]

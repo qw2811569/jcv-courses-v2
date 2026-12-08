@@ -1,0 +1,5130 @@
+{
+  "scope": "development-only 2 fixtures x 2 widths WebKit subset; no fault suites/reduced-motion; not release acceptance",
+  "runs": {
+    "A1": {
+      "label": "A1",
+      "started": "2026-10-15T10:21:50.722Z(Thu)",
+      "before": {
+        "at": "2026-10-15T10:21:50.725Z(Thu)",
+        "load": [
+          11.76,
+          12.52,
+          16.77
+        ],
+        "cpuCount": 12,
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1001.slice/session-66.scope",
+        "files": {
+          "cpu.weight": "100",
+          "cpu.stat": "usage_usec 1054928941222\nuser_usec 887156116881\nsystem_usec 167772824340\nnice_usec 12888290704\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+          "cpu.pressure": "some avg10=13.72 avg60=16.35 avg300=17.18 total=33854579165\nfull avg10=0.18 avg60=0.46 avg300=0.61 total=2655805783",
+          "cpu.max": "max 100000"
+        }
+      },
+      "launchMs": 1498.9272270000001,
+      "error": "browserContext.close: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /home/chenkuichen/.cache/ms-playwright/webkit-2272/pw_run.sh --inspector-pipe --headless --no-startup-window\n<launched> pid=1039881\n[pid=1039881][err] \n[pid=1039881][err] ** (MiniBrowser:1039888): CRITICAL **: 18:21:52.891: WebKitWebView is-controlled-by-automation set but automation is not allowed in the context, falling back to default session.\n[pid=1039881][err] libEGL warning: failed to get driver name for fd -1\n[pid=1039881][err] \n[pid=1039881][err] libEGL warning: MESA-LOADER: failed to retrieve device information\n[pid=1039881][err] \n[pid=1039881][err] libEGL warning: failed to get driver name for fd -1\n[pid=1039881][err] \n[pid=1039881][err] MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)\n[pid=1039881][err] libEGL warning: egl: failed to create dri2 screen\n[pid=1039881][err] \n[pid=1039881][err] ** (MiniBrowser:1039888): CRITICAL **: 18:22:27.720: WebKitWebView is-controlled-by-automation set but automation is not allowed in the context, falling back to default session.\n[pid=1039881][err] libEGL warning: failed to get driver name for fd -1\n[pid=1039881][err] \n[pid=1039881][err] libEGL warning: MESA-LOADER: failed to retrieve device information\n[pid=1039881][err] \n[pid=1039881][err] libEGL warning: failed to get driver name for fd -1\n[pid=1039881][err] \n[pid=1039881][err] MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)\n[pid=1039881][err] libEGL warning: egl: failed to create dri2 screen\n[pid=1039881][err] \n[pid=1039881][err] ** (MiniBrowser:1039888): CRITICAL **: 18:23:08.927: WebKitWebView is-controlled-by-automation set but automation is not allowed in the context, falling back to default session.\n[pid=1039881][err] libEGL warning: failed to get driver name for fd -1\n[pid=1039881][err] \n[pid=1039881][err] libEGL warning: MESA-LOADER: failed to retrieve device information\n[pid=1039881][err] \n[pid=1039881][err] libEGL warning: failed to get driver name for fd -1\n[pid=1039881][err] \n[pid=1039881][err] MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)\n[pid=1039881][err] libEGL warning: egl: failed to create dri2 screen\n[pid=1039881][err] \n[pid=1039881][err] ** (MiniBrowser:1039888): CRITICAL **: 18:24:20.196: WebKitWebView is-controlled-by-automation set but automation is not allowed in the context, falling back to default session.\n[pid=1039881][err] libEGL warning: failed to get driver name for fd -1\n[pid=1039881][err] \n[pid=1039881][err] libEGL warning: MESA-LOADER: failed to retrieve device information\n[pid=1039881][err] \n[pid=1039881][err] libEGL warning: failed to get driver name for fd -1\n[pid=1039881][err] \n[pid=1039881][err] MESA: error: ZINK: vkCreateInstance failed (VK_ERROR_INCOMPATIBLE_DRIVER)\n[pid=1039881][err] libEGL warning: egl: failed to create dri2 screen\n[pid=1039881] <gracefully close start>\n[pid=1039881] <process did exit: exitCode=0, signal=null>\n[pid=1039881] starting temporary directories cleanup\n    at async file:///home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/experiment.mjs:36:72",
+      "after": {
+        "at": "2026-10-15T10:24:53.471Z(Thu)",
+        "load": [
+          26.24,
+          18.95,
+          18.48
+        ],
+        "cpuCount": 12,
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1001.slice/session-66.scope",
+        "files": {
+          "cpu.weight": "100",
+          "cpu.stat": "usage_usec 1056792771617\nuser_usec 888738704120\nsystem_usec 168054067496\nnice_usec 13119539742\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+          "cpu.pressure": "some avg10=45.73 avg60=44.00 avg300=29.80 total=33934612257\nfull avg10=0.00 avg60=0.55 avg300=0.67 total=2658251777",
+          "cpu.max": "max 100000"
+        }
+      },
+      "wallMs": 182745.594263,
+      "finished": "2026-10-15T10:24:53.471Z(Thu)",
+      "completeRun": false,
+      "cases": [
+        {
+          "id": "A1-full-375",
+          "name": "full",
+          "width": 375,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 133.40260000000035
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 2297.2091709999995
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.03277200000047742
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.004693999999290099
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.00397999999950116
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.003515000000334112
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.022041000000172062
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.006090000000767759
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.0033939999993890524
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.010177000000112457
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.0077949999995325925
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.008397000001423294
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.0032589999991614604
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0009069999996427214
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0008760000000620494
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0008510000006936025
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.0036789999994653044
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.0023930000006657792
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.0010309999997843988
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0008219999999710126
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.0007000000005064066
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.0031529999996564584
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.002301999998962856
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0011860000013257377
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0008109999998850981
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0006769999999960419
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.0031429999999090796
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.0022030000000086147
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0007219999988592463
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.0006760000014764955
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0006539999994856771
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.0031429999999090796
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.002173999999286025
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.00079600000026403
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.00105000000075961
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0006560000001627486
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.0030779999997321283
+            },
+            {
+              "id": "status.normal",
+              "ms": 23.876247999998668
+            },
+            {
+              "id": "font.loaded",
+              "ms": 7.034648000000743
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 26.524547000000894
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 5.887492999998358
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 155.41708000000108
+            },
+            {
+              "id": "data.market-date",
+              "ms": 22.91881999999896
+            },
+            {
+              "id": "query.load",
+              "ms": 440.3672690000003
+            },
+            {
+              "id": "query.code",
+              "ms": 118.91612499999974
+            },
+            {
+              "id": "query.name",
+              "ms": 48.97684400000071
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 63.59939900000063
+            },
+            {
+              "id": "query.no-result",
+              "ms": 77.6093949999995
+            },
+            {
+              "id": "query.industry",
+              "ms": 230.75121000000036
+            },
+            {
+              "id": "query.direction",
+              "ms": 159.42670199999884
+            },
+            {
+              "id": "query.more",
+              "ms": 773.9390840000015
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 234.11438599999929
+            },
+            {
+              "id": "query.date",
+              "ms": 7.142646000000241
+            },
+            {
+              "id": "parallel.select",
+              "ms": 322.45024699999885
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 3484.2185480000007
+            },
+            {
+              "id": "parallel.click",
+              "ms": 1966.2630600000011
+            },
+            {
+              "id": "details.expand",
+              "ms": 769.5542219999988
+            },
+            {
+              "id": "B1.replay",
+              "ms": 631.4681170000003
+            },
+            {
+              "id": "C1.replay",
+              "ms": 629.9960480000009
+            },
+            {
+              "id": "D1.replay",
+              "ms": 886.5026969999999
+            },
+            {
+              "id": "E1.replay",
+              "ms": 1408.461138999999
+            },
+            {
+              "id": "F3.replay",
+              "ms": 932.622413000001
+            },
+            {
+              "id": "G2.replay",
+              "ms": 505.22600500000044
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 26.364302999998472
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 34.823561000001064
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 38.62167899999986
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 41.079816999998
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 448.5298839999996
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 134.48625900000116
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 6.1717160000007425
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 616.3017809999983
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 14.736332000000402
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 5.074585000002116
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 28.32886299999882
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 47.06664200000159
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 24.272854999999254
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 2240.0683869999993
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 82.7268350000013
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 41.44507899999735
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 719.0953480000026
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 403.9738899999975
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 349.8280130000021
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 231.52945199999886
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 631.733099000001
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 15.128776999998081
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 17.913322000000335
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 660.6197900000006
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 7.768781999999192
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 17.665471000000252
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 27.93550200000027
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 7.562625999999
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 5.667305000002671
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 159.99407399999836
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 758.2850629999994
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 615.6122130000003
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 5683.0731920000035
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 4.879923000000417
+            }
+          ],
+          "navigationMs": 1502.0917020000006,
+          "checkPageMs": 30512.399680000002,
+          "captureMs": 887.4366749999972,
+          "wallMs": 35038.120367,
+          "failed": [],
+          "failures": [],
+          "checkCount": 97
+        },
+        {
+          "id": "A1-full-1280",
+          "name": "full",
+          "width": 1280,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 125.03250999999727
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 2178.7637069999982
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.02088900000671856
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.0011629999935394153
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.0008150000066962093
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.0007939999995869584
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.007345999998506159
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.003338999995321501
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.0008320000051753595
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.0008229999948525801
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.0007729999997536652
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.0038580000036745332
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.002396999996562954
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0006760000032954849
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0006070000017643906
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0005879999953322113
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.0031589999998686835
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.0021730000007664785
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.0010890000048675574
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0011049999957322143
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.0008190000007743947
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.0050289999999222346
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.0034060000034514815
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0006890000004204921
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0007689999983995222
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0006910000010975637
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.0030520000000251457
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.0021379999961936846
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0008860000016284175
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.0006910000010975637
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0006050000010873191
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.0029999999969732016
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.002103999999235384
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.0006980000034673139
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0006099999955040403
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0005950000049779192
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.003011999993759673
+            },
+            {
+              "id": "status.normal",
+              "ms": 12.025943000000552
+            },
+            {
+              "id": "font.loaded",
+              "ms": 3.5312420000045677
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 9.909892999996373
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 5.037278000003425
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 71.3813169999994
+            },
+            {
+              "id": "data.market-date",
+              "ms": 14.644501000002492
+            },
+            {
+              "id": "query.load",
+              "ms": 391.2582409999959
+            },
+            {
+              "id": "query.code",
+              "ms": 132.32568600000377
+            },
+            {
+              "id": "query.name",
+              "ms": 74.8475929999986
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 75.00997800000187
+            },
+            {
+              "id": "query.no-result",
+              "ms": 60.96640899999329
+            },
+            {
+              "id": "query.industry",
+              "ms": 151.72471900000528
+            },
+            {
+              "id": "query.direction",
+              "ms": 118.57414499999868
+            },
+            {
+              "id": "query.more",
+              "ms": 510.04783899999893
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 150.15523799999937
+            },
+            {
+              "id": "query.date",
+              "ms": 9.637092000004486
+            },
+            {
+              "id": "parallel.select",
+              "ms": 210.63985999999568
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 516.1269430000029
+            },
+            {
+              "id": "parallel.click",
+              "ms": 224.0692229999986
+            },
+            {
+              "id": "details.expand",
+              "ms": 627.202863999999
+            },
+            {
+              "id": "details.anchor",
+              "ms": 371.36787500000355
+            },
+            {
+              "id": "B1.replay",
+              "ms": 531.8850549999988
+            },
+            {
+              "id": "C1.replay",
+              "ms": 577.9836189999987
+            },
+            {
+              "id": "D1.replay",
+              "ms": 534.4664209999974
+            },
+            {
+              "id": "E1.replay",
+              "ms": 561.7774260000006
+            },
+            {
+              "id": "F3.replay",
+              "ms": 479.28563900000154
+            },
+            {
+              "id": "G2.replay",
+              "ms": 622.8887620000023
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 27.587107999999716
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 168.5819960000008
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 278.8790669999944
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 149.54045100000076
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 3196.539991000005
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 73.02132599999459
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 7.374734000004537
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 578.4463469999973
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 9.73679699999775
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 3.580842000003031
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 26.58604899999773
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 21.45324200000323
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 19.096897999996145
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 8345.430016999999
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 62.25646400000551
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 17.13091899999563
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 1565.787473000004
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 576.9562129999977
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 411.5964029999959
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 303.67385300000024
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 2896.6849920000095
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 20.199947999994038
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 37.502387000000454
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 973.0178580000065
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 9.388823000001139
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 30.400342999986606
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 55.95070900001156
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 25.162333000000217
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 27.164538999990327
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 368.26500900000974
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 1055.8560029999935
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 1938.1899209999974
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 3450.4172490000055
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 66.75397000000521
+            }
+          ],
+          "navigationMs": 1089.3781190000009,
+          "checkPageMs": 36150.884504,
+          "captureMs": 3065.6943509999983,
+          "wallMs": 40717.757424,
+          "failed": [
+            "keyboard.tab-focus"
+          ],
+          "failures": [
+            {
+              "id": "keyboard.tab-focus",
+              "pass": false,
+              "evidence": {
+                "error": "page.waitForFunction: Timeout 3000ms exceeded."
+              }
+            }
+          ],
+          "checkCount": 98
+        },
+        {
+          "id": "A1-long-name-375",
+          "name": "long-name",
+          "width": 375,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 136.55807800000184
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 4102.518511999995
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.029792000001179986
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.0019230000034440309
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.0016170000017154962
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.0012999999889871106
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.011022999999113381
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.006716000003507361
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.001524000006611459
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.001396999999997206
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.0011839999933727086
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.0070980000018607825
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.005743999994592741
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0014310000115074217
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0012759999954141676
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0011030000023311004
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.006699999998090789
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.005397000000812113
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.0037690000026486814
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0015699999930802733
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.0012070000084349886
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.006562999988091178
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.005388000005041249
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0014740000042365864
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0011559999984456226
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.001025000005029142
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.006655999997747131
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.005435999992187135
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0013279999984661117
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.0013870000111637637
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0011489999887999147
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.006799000009777956
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.00529899999673944
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.001300999996601604
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0010630000033415854
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0011510000040289015
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.006613999998080544
+            },
+            {
+              "id": "status.normal",
+              "ms": 83.06497399999353
+            },
+            {
+              "id": "font.loaded",
+              "ms": 4.100598999997601
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 35.56004300000495
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 4.184817000001203
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 114.97420599999896
+            },
+            {
+              "id": "data.market-date",
+              "ms": 19.200830000001588
+            },
+            {
+              "id": "query.load",
+              "ms": 738.7382329999964
+            },
+            {
+              "id": "query.code",
+              "ms": 1741.3616610000026
+            },
+            {
+              "id": "query.name",
+              "ms": 2346.756116000004
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 2575.2932690000016
+            },
+            {
+              "id": "query.no-result",
+              "ms": 775.5475650000008
+            },
+            {
+              "id": "query.industry",
+              "ms": 1242.7382729999954
+            },
+            {
+              "id": "query.direction",
+              "ms": 674.3278920000012
+            },
+            {
+              "id": "query.more",
+              "ms": 1034.925854999994
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 246.13954899999953
+            },
+            {
+              "id": "query.date",
+              "ms": 23.35858400000143
+            },
+            {
+              "id": "parallel.select",
+              "ms": 186.21773600000597
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 545.0753689999983
+            },
+            {
+              "id": "parallel.click",
+              "ms": 238.39933299999393
+            },
+            {
+              "id": "details.expand",
+              "ms": 1133.5248810000048
+            },
+            {
+              "id": "B1.replay",
+              "ms": 1952.6268569999957
+            },
+            {
+              "id": "C1.replay",
+              "ms": 1320.5356500000053
+            },
+            {
+              "id": "D1.replay",
+              "ms": 745.917122999992
+            },
+            {
+              "id": "E1.replay",
+              "ms": 612.5512070000113
+            },
+            {
+              "id": "F3.replay",
+              "ms": 648.3830069999967
+            },
+            {
+              "id": "G2.replay",
+              "ms": 600.289712999991
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 26.642001000000164
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 46.947827000010875
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 40.51941399999487
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 50.735648000001675
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 573.2659870000061
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 68.11027299999841
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 10.328859000001103
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 576.4482139999891
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 14.239495000001625
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 4.187724000003072
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 28.059594000005745
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 21.649958999987575
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 26.615096000008634
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 2784.0325599999924
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 61.686842000010074
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 38.89698399999179
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 1510.0684420000034
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 3052.619854999997
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 1850.3637690000032
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 1406.2945089999994
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 4336.047571000003
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 1213.1364880000037
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 497.8540059999941
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 2945.003177000006
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 112.56702599998971
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 25.527756000010413
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 41.081918999989284
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 17.17625200000475
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 7.566284000000451
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 1602.8485409999994
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 9400.643647000004
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 6313.333435000008
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 5719.954135999986
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 2.41026299999794
+            }
+          ],
+          "navigationMs": 1643.0626290000073,
+          "checkPageMs": 68309.904915,
+          "captureMs": 808.3489609999815,
+          "wallMs": 71269.43327200001,
+          "failed": [
+            "B1.near-points-readout"
+          ],
+          "failures": [
+            {
+              "id": "B1.near-points-readout",
+              "pass": false,
+              "evidence": {
+                "error": "TOOL_DEADLINE_EXCEEDED: near-point input and readout; cleanup: TOOL_DEADLINE_EXCEEDED: near-point listener cleanup"
+              }
+            }
+          ],
+          "checkCount": 97
+        },
+        {
+          "id": "A1-long-name-1280",
+          "name": "long-name",
+          "width": 1280,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 124.62734800000908
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 2027.6564029999718
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.032968000014079735
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.0023280000023078173
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.001959999994141981
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.0016370000084862113
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.009889999986626208
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.0054539999982807785
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.0013590000162366778
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.0011859999794978648
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.001213000010466203
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.01376400000299327
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.0037730000040028244
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0008059999963734299
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0013219999964348972
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0010970000002998859
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.0034589999995660037
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.0024170000106096268
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.004664999985834584
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0007570000016130507
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.000662000005831942
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.003591999993659556
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.002674999996088445
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0007710000209044665
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0006120000034570694
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0006209999846760184
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.0033509999921079725
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.0023000000219326466
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0006460000004153699
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.000614999997196719
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0006139999895822257
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.003333000000566244
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.002383999992161989
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.0009330000029876828
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0006130000110715628
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0006329999887384474
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.003312999993795529
+            },
+            {
+              "id": "status.normal",
+              "ms": 15.154552000021795
+            },
+            {
+              "id": "font.loaded",
+              "ms": 19.249800999998115
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 9.449110999994446
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 4.386173999984749
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 76.64023000001907
+            },
+            {
+              "id": "data.market-date",
+              "ms": 15.3923669999931
+            },
+            {
+              "id": "query.load",
+              "ms": 365.40526900000987
+            },
+            {
+              "id": "query.code",
+              "ms": 122.76559899997665
+            },
+            {
+              "id": "query.name",
+              "ms": 60.79333700001007
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 66.3440690000134
+            },
+            {
+              "id": "query.no-result",
+              "ms": 75.74349599998095
+            },
+            {
+              "id": "query.industry",
+              "ms": 177.3101580000075
+            },
+            {
+              "id": "query.direction",
+              "ms": 208.11397599999327
+            },
+            {
+              "id": "query.more",
+              "ms": 624.359569000022
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 416.5395459999854
+            },
+            {
+              "id": "query.date",
+              "ms": 8.370854000007967
+            },
+            {
+              "id": "parallel.select",
+              "ms": 86.11209399998188
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 561.7141270000138
+            },
+            {
+              "id": "parallel.click",
+              "ms": 270.0336869999883
+            },
+            {
+              "id": "details.expand",
+              "ms": 578.972998000012
+            },
+            {
+              "id": "details.anchor",
+              "ms": 397.56528999999864
+            },
+            {
+              "id": "B1.replay",
+              "ms": 563.5197160000098
+            },
+            {
+              "id": "C1.replay",
+              "ms": 595.1665189999912
+            },
+            {
+              "id": "D1.replay",
+              "ms": 734.6911479999835
+            },
+            {
+              "id": "E1.replay",
+              "ms": 676.3839410000073
+            },
+            {
+              "id": "F3.replay",
+              "ms": 640.6226820000156
+            },
+            {
+              "id": "G2.replay",
+              "ms": 561.4814309999929
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 25.701846000010846
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 39.69702099999995
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 81.07906199997524
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 47.072314999997616
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 848.2691160000104
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 62.46052100000088
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 4.626447000016924
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 660.1348299999954
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 12.71550799999386
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 4.747200999991037
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 25.71902499999851
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 16.417077999998583
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 13.1986109999998
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 1731.9271730000037
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 53.40273500001058
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 18.59870000000228
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 586.1489249999868
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 336.83921000000555
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 303.7329650000029
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 310.23474200000055
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 678.5999449999945
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 9.922168999997666
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 23.91966000001412
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 749.6091190000006
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 13.010224999976344
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 31.949896000005538
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 36.6973060000164
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 7.690398999984609
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 4.894559000007575
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 141.8456839999999
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 671.8748030000133
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 694.0892979999771
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 6909.035311000014
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 7.9864959999977145
+            }
+          ],
+          "navigationMs": 1146.924509000004,
+          "checkPageMs": 25249.11643199998,
+          "error": "CaptureError: CAPTURE_TOOL_FAILED: page.screenshot: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\n    at capture (file:///home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/scripts/imap/e2e/capture.mjs:17:72)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:472:9)\n    at async file:///home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/experiment.mjs:34:25\n    at async boundedTask (file:///home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/scripts/imap/e2e/workers.mjs:37:13)\n    at async file:///home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/experiment.mjs:26:8",
+          "failures": [],
+          "checkCount": 98
+        }
+      ]
+    },
+    "B1": {
+      "label": "B1",
+      "nice": 19,
+      "started": "2026-10-15T10:25:46.826Z(Thu)",
+      "before": {
+        "at": "2026-10-15T10:25:46.829Z(Thu)",
+        "load": [
+          16.8,
+          17.66,
+          18.07
+        ],
+        "cpuCount": 12,
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1001.slice/user@1001.service/app.slice/jcv-p4-browser-r1-b1.scope",
+        "files": {
+          "cpu.weight": "1000",
+          "cpu.stat": "usage_usec 1241002\nuser_usec 1087519\nsystem_usec 153483\nnice_usec 1069328\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+          "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=610\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=610",
+          "cpu.max": "max 100000"
+        }
+      },
+      "launchMs": 134.19133999999997,
+      "after": {
+        "at": "2026-10-15T10:27:16.588Z(Thu)",
+        "load": [
+          9.46,
+          14.88,
+          17.04
+        ],
+        "cpuCount": 12,
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1001.slice/user@1001.service/app.slice/jcv-p4-browser-r1-b1.scope",
+        "files": {
+          "cpu.weight": "1000",
+          "cpu.stat": "usage_usec 289749769\nuser_usec 251919110\nsystem_usec 37830659\nnice_usec 240546413\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+          "cpu.pressure": "some avg10=12.91 avg60=7.34 avg300=2.30 total=8052222\nfull avg10=1.84 avg60=1.20 avg300=0.38 total=1684834",
+          "cpu.max": "max 100000"
+        }
+      },
+      "wallMs": 89758.758347,
+      "finished": "2026-10-15T10:27:16.588Z(Thu)",
+      "completeRun": true,
+      "cases": [
+        {
+          "id": "B1-full-375",
+          "name": "full",
+          "width": 375,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 132.62806799999998
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 1797.6058300000004
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.03722299999935785
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.005384000000049127
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.004221000000143249
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.003703999999743246
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.03355900000042311
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.00715200000013283
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.003734999999323918
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.012254000000211818
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.008942999999817403
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.009238999999979569
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.0038330000006681075
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.001224999999976717
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0007719999994151294
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0008160000006682822
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.004207999999380263
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.002793999999994412
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.0010879999999815482
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0008010000001377193
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.00074399999994057
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.0036630000004151952
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.002569999999650463
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0007700000005570473
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0007699999996475526
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0008569999999963329
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.003829000000223459
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.0027249999993728125
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0007980000000316068
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.0007380000006378395
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0007399999994959217
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.003501000000142085
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.04586699999981647
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.003983999999945809
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0028710000005958136
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0028589999992618687
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.0092690000001312
+            },
+            {
+              "id": "status.normal",
+              "ms": 20.120990000000347
+            },
+            {
+              "id": "font.loaded",
+              "ms": 3.7804210000003877
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 16.11029999999937
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 4.308469000000514
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 59.97630499999923
+            },
+            {
+              "id": "data.market-date",
+              "ms": 15.968494000000646
+            },
+            {
+              "id": "query.load",
+              "ms": 337.6189169999998
+            },
+            {
+              "id": "query.code",
+              "ms": 116.12019799999962
+            },
+            {
+              "id": "query.name",
+              "ms": 48.50313200000073
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 44.79921699999977
+            },
+            {
+              "id": "query.no-result",
+              "ms": 45.48434600000019
+            },
+            {
+              "id": "query.industry",
+              "ms": 185.13153499999953
+            },
+            {
+              "id": "query.direction",
+              "ms": 155.09290899999996
+            },
+            {
+              "id": "query.more",
+              "ms": 572.7282140000007
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 159.95946699999968
+            },
+            {
+              "id": "query.date",
+              "ms": 7.975879999999961
+            },
+            {
+              "id": "parallel.select",
+              "ms": 84.20445399999971
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 448.2646370000002
+            },
+            {
+              "id": "parallel.click",
+              "ms": 217.8980819999997
+            },
+            {
+              "id": "details.expand",
+              "ms": 549.2963790000003
+            },
+            {
+              "id": "B1.replay",
+              "ms": 600.5622039999998
+            },
+            {
+              "id": "C1.replay",
+              "ms": 548.1948190000003
+            },
+            {
+              "id": "D1.replay",
+              "ms": 553.7934129999994
+            },
+            {
+              "id": "E1.replay",
+              "ms": 543.0110290000011
+            },
+            {
+              "id": "F3.replay",
+              "ms": 469.57889799999975
+            },
+            {
+              "id": "G2.replay",
+              "ms": 491.8278169999994
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 21.222599000000628
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 35.464342999999644
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 37.54034999999931
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 35.03385100000014
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 320.0096229999999
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 48.76271799999995
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 4.019663000000946
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 468.90729499999907
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 10.189978000000337
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 4.089073999999528
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 18.966491000001042
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 15.21685400000024
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 15.566301999999268
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 1647.8965869999993
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 43.44417000000067
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 16.20832900000096
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 492.9129329999996
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 309.66318899999897
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 285.0071939999998
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 160.1490190000004
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 576.0610180000003
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 11.532543999999689
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 15.875353999999788
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 551.3960820000011
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 6.939919000000373
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 17.435700999998517
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 41.23404400000072
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 8.37598799999978
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 5.880505999999514
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 176.95258000000103
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 612.1312209999996
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 561.7454399999988
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 4100.096615000002
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 3.2024529999980587
+            }
+          ],
+          "navigationMs": 922.6368649999997,
+          "checkPageMs": 18909.917783,
+          "captureMs": 645.131605999999,
+          "wallMs": 20817.272689,
+          "failed": [],
+          "failures": [],
+          "checkCount": 97
+        },
+        {
+          "id": "B1-full-1280",
+          "name": "full",
+          "width": 1280,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 119.48087800000212
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 1791.8380959999995
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.026995000000169966
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.001583000001119217
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.0015189999976428226
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.024273000002722256
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.010883999999350635
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.0066960000003746245
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.001985999999305932
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.001733999997668434
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.0017170000028272625
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.006466999999247491
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.004271999998309184
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0016859999996086117
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0018190000009781215
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0017780000016500708
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.0062849999994796235
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.003723999998328509
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.001441000000340864
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0030130000013741665
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.001012000000628177
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.009224999997968553
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.0039419999993697274
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0010419999998703133
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0006760000032954849
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0005479999999806751
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.0030539999970642384
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.002383999999437947
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0005940000010014046
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.0005510000009962823
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0005510000009962823
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.0029389999981503934
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.002094999999826541
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.000937000000703847
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0008469999993394595
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0005540000020118896
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.0029729999987466726
+            },
+            {
+              "id": "status.normal",
+              "ms": 12.837213999999221
+            },
+            {
+              "id": "font.loaded",
+              "ms": 3.434823999999935
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 6.412974000002578
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 3.3758559999987483
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 73.8368960000007
+            },
+            {
+              "id": "data.market-date",
+              "ms": 15.936348999999609
+            },
+            {
+              "id": "query.load",
+              "ms": 398.94961799999874
+            },
+            {
+              "id": "query.code",
+              "ms": 109.16978799999924
+            },
+            {
+              "id": "query.name",
+              "ms": 58.32850099999996
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 65.60181100000045
+            },
+            {
+              "id": "query.no-result",
+              "ms": 69.1716379999998
+            },
+            {
+              "id": "query.industry",
+              "ms": 155.95947300000262
+            },
+            {
+              "id": "query.direction",
+              "ms": 107.07383699999991
+            },
+            {
+              "id": "query.more",
+              "ms": 503.9426379999968
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 274.9288590000033
+            },
+            {
+              "id": "query.date",
+              "ms": 7.917993999999453
+            },
+            {
+              "id": "parallel.select",
+              "ms": 322.7833869999995
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 496.3372159999999
+            },
+            {
+              "id": "parallel.click",
+              "ms": 225.7820470000006
+            },
+            {
+              "id": "details.expand",
+              "ms": 563.2856119999997
+            },
+            {
+              "id": "details.anchor",
+              "ms": 383.8144609999981
+            },
+            {
+              "id": "B1.replay",
+              "ms": 513.5005870000023
+            },
+            {
+              "id": "C1.replay",
+              "ms": 508.27958299999955
+            },
+            {
+              "id": "D1.replay",
+              "ms": 497.75242499999877
+            },
+            {
+              "id": "E1.replay",
+              "ms": 515.4076940000014
+            },
+            {
+              "id": "F3.replay",
+              "ms": 520.3052279999974
+            },
+            {
+              "id": "G2.replay",
+              "ms": 529.9279260000003
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 19.670836000001145
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 32.867019000001164
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 47.05101300000024
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 40.98522999999841
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 1054.993088000003
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 62.44378799999686
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 6.991204999998445
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 526.0163600000014
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 8.245237000002817
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 2.8630249999987427
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 16.652758999996877
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 13.25351000000228
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 12.751005999998597
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 1561.6381430000038
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 45.59979899999598
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 15.320942999998806
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 547.2828210000007
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 315.1839069999987
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 288.9772110000049
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 151.78230500000063
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 559.7890439999974
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 10.984119000000646
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 21.045092000000295
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 616.9537550000023
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 6.266639999994368
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 14.93971700000111
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 17.442603000003146
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 6.531092999997782
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 5.307458000002953
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 137.42507099999784
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 547.5708149999991
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 492.8038529999976
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 5283.085790000005
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 6.95723100000032
+            }
+          ],
+          "navigationMs": 867.8855980000008,
+          "checkPageMs": 21353.204510000003,
+          "captureMs": 915.7155279999934,
+          "wallMs": 23466.752641000003,
+          "failed": [],
+          "failures": [],
+          "checkCount": 98
+        },
+        {
+          "id": "B1-long-name-375",
+          "name": "long-name",
+          "width": 375,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 119.98348899999837
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 1824.1857180000006
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.04610600000160048
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.002440000003844034
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.002003999994485639
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.0013600000020232983
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.010303000002750196
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.005764999994426034
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.0012960000021848828
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.0016350000005331822
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.0011470000026747584
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.006445999999414198
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.005283999998937361
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0016780000005383044
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.001480999999330379
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0011470000026747584
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.0059809999947901815
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.017845000002125744
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.002989000000525266
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.002024000001256354
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.0021110000016051345
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.008669999995618127
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.005564999999478459
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0012239999996381812
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0010790000014821999
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0011610000001383014
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.0066609999994398095
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.00428000000101747
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0011749999976018444
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.0011379999996279366
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0011060000033467077
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.0058910000007017516
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.00405999999929918
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.0011539999977685511
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0011789999989559874
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0011700000031851232
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.005859999997483101
+            },
+            {
+              "id": "status.normal",
+              "ms": 12.750402000005124
+            },
+            {
+              "id": "font.loaded",
+              "ms": 2.6821519999939483
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 5.5603400000036345
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 3.029843999996956
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 49.70545600000332
+            },
+            {
+              "id": "data.market-date",
+              "ms": 15.327345999998215
+            },
+            {
+              "id": "query.load",
+              "ms": 434.99521999999706
+            },
+            {
+              "id": "query.code",
+              "ms": 117.62438600000314
+            },
+            {
+              "id": "query.name",
+              "ms": 58.894984999999
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 50.31452900000295
+            },
+            {
+              "id": "query.no-result",
+              "ms": 50.99055899999803
+            },
+            {
+              "id": "query.industry",
+              "ms": 199.3256160000019
+            },
+            {
+              "id": "query.direction",
+              "ms": 166.13640899999882
+            },
+            {
+              "id": "query.more",
+              "ms": 699.3792459999968
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 166.03850200000306
+            },
+            {
+              "id": "query.date",
+              "ms": 7.456025999999838
+            },
+            {
+              "id": "parallel.select",
+              "ms": 91.78390300000319
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 487.394131999994
+            },
+            {
+              "id": "parallel.click",
+              "ms": 227.52120300000388
+            },
+            {
+              "id": "details.expand",
+              "ms": 563.2911239999958
+            },
+            {
+              "id": "B1.replay",
+              "ms": 525.1674830000047
+            },
+            {
+              "id": "C1.replay",
+              "ms": 588.648626000002
+            },
+            {
+              "id": "D1.replay",
+              "ms": 593.2834469999943
+            },
+            {
+              "id": "E1.replay",
+              "ms": 556.9342140000008
+            },
+            {
+              "id": "F3.replay",
+              "ms": 506.92619900000136
+            },
+            {
+              "id": "G2.replay",
+              "ms": 452.33446600000025
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 18.6334480000005
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 30.572933999996167
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 34.51378800000384
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 33.76624599999923
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 317.4073040000003
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 40.14496599999984
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 4.503110999998171
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 466.4164030000029
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 7.7419949999966775
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 3.0941139999995357
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 15.762412000003678
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 13.087623999999778
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 12.957289999998466
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 1539.5909600000014
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 40.1101920000001
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 16.26235799999995
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 495.3865089999963
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 280.90607500000624
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 288.94048699999985
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 190.40784899999562
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 597.4523150000023
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 11.648309999996854
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 17.270786000000953
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 614.1190189999979
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 7.882523000000219
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 27.4671970000054
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 18.484820999998192
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 8.044729000001098
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 5.68771900000138
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 154.70805099999416
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 601.9327040000062
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 475.1575399999929
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 3760.182830000005
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 2.678673999995226
+            }
+          ],
+          "navigationMs": 993.5578740000055,
+          "checkPageMs": 18730.786231000006,
+          "captureMs": 642.7666230000032,
+          "wallMs": 20702.206680999996,
+          "failed": [],
+          "failures": [],
+          "checkCount": 97
+        },
+        {
+          "id": "B1-long-name-1280",
+          "name": "long-name",
+          "width": 1280,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 123.55769899999723
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 1742.0371100000048
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.02391699999861885
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.0010729999921750277
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.000877000013133511
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.0008009999874047935
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.0072650000074645504
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.0032809999975143
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.0008150000066962093
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.0007889999978942797
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.0006409999914467335
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.003465000001597218
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.002246000003651716
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0006370000046445057
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0005959999980404973
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0005839999939780682
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.0030620000034105033
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.00205199999618344
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.0012640000059036538
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0006140000041341409
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.0005879999953322113
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.0029760000034002587
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.0022249999892665073
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.000630000009550713
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0005549999914364889
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0005400000081863254
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.0029879999929107726
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.0025030000106198713
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.000606999994488433
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.0005649999948218465
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0005369999998947605
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.003036000009160489
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.001980000000912696
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.0005600000004051253
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0005459999956656247
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0005399999936344102
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.002929000009316951
+            },
+            {
+              "id": "status.normal",
+              "ms": 13.590660999994725
+            },
+            {
+              "id": "font.loaded",
+              "ms": 3.135078000006615
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 6.995012999992468
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 3.842015000001993
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 51.537513000002946
+            },
+            {
+              "id": "data.market-date",
+              "ms": 12.610621999992873
+            },
+            {
+              "id": "query.load",
+              "ms": 383.15903999999864
+            },
+            {
+              "id": "query.code",
+              "ms": 103.60091100000136
+            },
+            {
+              "id": "query.name",
+              "ms": 53.496618999997736
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 58.59713900000497
+            },
+            {
+              "id": "query.no-result",
+              "ms": 52.58000600000378
+            },
+            {
+              "id": "query.industry",
+              "ms": 156.2757089999941
+            },
+            {
+              "id": "query.direction",
+              "ms": 110.51778999999806
+            },
+            {
+              "id": "query.more",
+              "ms": 483.6473340000084
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 284.5887739999889
+            },
+            {
+              "id": "query.date",
+              "ms": 8.819539000003715
+            },
+            {
+              "id": "parallel.select",
+              "ms": 175.90419100000872
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 491.161534999992
+            },
+            {
+              "id": "parallel.click",
+              "ms": 209.00539600000775
+            },
+            {
+              "id": "details.expand",
+              "ms": 582.8991099999985
+            },
+            {
+              "id": "details.anchor",
+              "ms": 390.8002839999972
+            },
+            {
+              "id": "B1.replay",
+              "ms": 501.2669290000049
+            },
+            {
+              "id": "C1.replay",
+              "ms": 601.114281999995
+            },
+            {
+              "id": "D1.replay",
+              "ms": 523.5514479999983
+            },
+            {
+              "id": "E1.replay",
+              "ms": 516.3541260000056
+            },
+            {
+              "id": "F3.replay",
+              "ms": 532.0379309999989
+            },
+            {
+              "id": "G2.replay",
+              "ms": 531.3110559999914
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 30.28959900001064
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 39.68344499998784
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 56.45935800000734
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 47.06301499999245
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 1139.5339310000127
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 89.33322699999553
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 6.92660999999498
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 714.9093040000007
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 12.853646999996272
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 4.2264260000083596
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 23.166542999999365
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 16.561862999995355
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 14.802703000008478
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 1708.0973289999965
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 45.48038700000325
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 13.633218999995734
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 585.8983690000023
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 454.596875999996
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 480.7328930000076
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 268.6194289999985
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 704.6118060000008
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 10.137424999993527
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 18.30859899999632
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 535.4372370000056
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 6.471600999997463
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 18.22538400000485
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 17.158198999997694
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 6.6007729999982985
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 4.898222000003443
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 123.64190999999119
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 519.4999430000025
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 553.175316000008
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 4970.8245749999915
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 23.83174500000314
+            }
+          ],
+          "navigationMs": 944.7627030000003,
+          "checkPageMs": 21973.839026,
+          "captureMs": 835.434586000003,
+          "wallMs": 24070.481134999995,
+          "failed": [],
+          "failures": [],
+          "checkCount": 98
+        }
+      ]
+    },
+    "A2": {
+      "label": "A2",
+      "nice": 19,
+      "started": "2026-10-15T10:27:17.554Z(Thu)",
+      "before": {
+        "at": "2026-10-15T10:27:17.556Z(Thu)",
+        "load": [
+          9.46,
+          14.88,
+          17.04
+        ],
+        "cpuCount": 12,
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1001.slice/session-66.scope",
+        "files": {
+          "cpu.weight": "100",
+          "cpu.stat": "usage_usec 1057423942542\nuser_usec 889242178896\nsystem_usec 168181763645\nnice_usec 13120639295\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+          "cpu.pressure": "some avg10=3.89 avg60=9.34 avg300=21.45 total=33948651546\nfull avg10=1.86 avg60=1.45 avg300=0.94 total=2660798392",
+          "cpu.max": "max 100000"
+        }
+      },
+      "launchMs": 152.92481900000007,
+      "after": {
+        "at": "2026-10-15T10:28:45.976Z(Thu)",
+        "load": [
+          7.76,
+          12.9,
+          16.14
+        ],
+        "cpuCount": 12,
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1001.slice/session-66.scope",
+        "files": {
+          "cpu.weight": "100",
+          "cpu.stat": "usage_usec 1057888921868\nuser_usec 889608587630\nsystem_usec 168280334237\nnice_usec 13367129877\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+          "cpu.pressure": "some avg10=14.35 avg60=9.77 avg300=18.21 total=33956915060\nfull avg10=0.84 avg60=0.77 avg300=0.84 total=2661741555",
+          "cpu.max": "max 100000"
+        }
+      },
+      "wallMs": 88420.344664,
+      "finished": "2026-10-15T10:28:45.977Z(Thu)",
+      "completeRun": true,
+      "cases": [
+        {
+          "id": "A2-full-375",
+          "name": "full",
+          "width": 375,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 123.21433899999965
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 1727.6124190000005
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.03406399999948917
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.004640000000108557
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.0036769999996977276
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.0033680000005915645
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.03164999999989959
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.006754000000000815
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.0035269999998490675
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.010623000000123284
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.008541000000150234
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.008931999999731488
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.003289000000222586
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0009559999998600688
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0007089999999152496
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.00069199999961711
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.0034670000004553003
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.002357000000301923
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.0010359999996580882
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0007340000001931912
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.0007679999998799758
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.037172000000282424
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.0027460000001156004
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0007959999993545352
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0006659999999101274
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0006800000001021544
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.003590000000258442
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.002327000000150292
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0008159999997587875
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.0006709999997838167
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0006800000001021544
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.003176000000166823
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.0021889999998165877
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.0007080000004862086
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0006789999997636187
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0007020000002739835
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.0030929999993531965
+            },
+            {
+              "id": "status.normal",
+              "ms": 13.634634000000005
+            },
+            {
+              "id": "font.loaded",
+              "ms": 4.344828000000234
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 17.828859000000193
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 5.270774999999958
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 108.25142599999981
+            },
+            {
+              "id": "data.market-date",
+              "ms": 13.988425000000461
+            },
+            {
+              "id": "query.load",
+              "ms": 341.69582999999966
+            },
+            {
+              "id": "query.code",
+              "ms": 131.49435300000005
+            },
+            {
+              "id": "query.name",
+              "ms": 49.01323400000001
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 48.92860099999962
+            },
+            {
+              "id": "query.no-result",
+              "ms": 45.068452000000434
+            },
+            {
+              "id": "query.industry",
+              "ms": 181.4925459999995
+            },
+            {
+              "id": "query.direction",
+              "ms": 206.46806300000026
+            },
+            {
+              "id": "query.more",
+              "ms": 575.9714810000005
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 173.65326000000005
+            },
+            {
+              "id": "query.date",
+              "ms": 9.587648999999146
+            },
+            {
+              "id": "parallel.select",
+              "ms": 89.88560600000073
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 462.99823899999956
+            },
+            {
+              "id": "parallel.click",
+              "ms": 214.1615780000002
+            },
+            {
+              "id": "details.expand",
+              "ms": 543.4335350000001
+            },
+            {
+              "id": "B1.replay",
+              "ms": 506.24716199999966
+            },
+            {
+              "id": "C1.replay",
+              "ms": 548.245594
+            },
+            {
+              "id": "D1.replay",
+              "ms": 487.38347000000067
+            },
+            {
+              "id": "E1.replay",
+              "ms": 534.5274069999996
+            },
+            {
+              "id": "F3.replay",
+              "ms": 505.9647420000001
+            },
+            {
+              "id": "G2.replay",
+              "ms": 469.98768999999993
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 19.683231999999407
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 30.419096999999965
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 38.90432300000066
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 38.619243999999526
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 290.60153399999945
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 40.26702500000101
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 5.032225999999355
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 461.47293100000024
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 9.09708800000044
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 3.6770099999994272
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 19.130607000000964
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 15.755110000000059
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 12.826994999999442
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 2275.4477810000008
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 38.40442199999961
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 14.916058999999223
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 475.59106900000006
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 287.7318090000008
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 281.42511600000034
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 154.4123299999992
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 552.1795419999999
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 11.749739000000773
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 18.39932299999964
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 537.5665420000005
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 7.070262999999613
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 16.996226999999635
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 16.284026999999696
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 6.707371000000421
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 4.908363000000463
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 132.12065900000016
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 562.5067080000008
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 462.63302699999986
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 3988.5670789999967
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 2.5872480000034557
+            }
+          ],
+          "navigationMs": 905.4760489999999,
+          "checkPageMs": 18974.250459,
+          "captureMs": 669.1776819999977,
+          "wallMs": 20881.910242,
+          "failed": [],
+          "failures": [],
+          "checkCount": 97
+        },
+        {
+          "id": "A2-full-1280",
+          "name": "full",
+          "width": 1280,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 126.03072099999918
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 1667.571267000003
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.028584999996382976
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.001180000002932502
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.000990999997156905
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.001012000000628177
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.006825000000389991
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.0034999999988940544
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.0007620000033057295
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.0006599999978789128
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.0006429999993997626
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.003651000002719229
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.0023289999990083743
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0006609999982174486
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0005660000024363399
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0006909999974595848
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.0033350000012433156
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.0021540000016102567
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.0008689999995112885
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0006250000005820766
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.000959999997576233
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.0031139999991864897
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.0020760000006703194
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0009360000003653113
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0007450000011886004
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0006169999978737906
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.002966000000014901
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.0021230000020295847
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0005799999998998828
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.000556999999389518
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0005559999990509823
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.002992000001540873
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.002113999998982763
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.0006529999991471414
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0006830000020272564
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0006460000004153699
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.0029560000002675224
+            },
+            {
+              "id": "status.normal",
+              "ms": 11.99126299999989
+            },
+            {
+              "id": "font.loaded",
+              "ms": 3.590359999998327
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 7.505004999999073
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 3.7753130000019155
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 52.57929299999887
+            },
+            {
+              "id": "data.market-date",
+              "ms": 12.423241000000417
+            },
+            {
+              "id": "query.load",
+              "ms": 341.91375100000005
+            },
+            {
+              "id": "query.code",
+              "ms": 110.57066699999996
+            },
+            {
+              "id": "query.name",
+              "ms": 54.00999700000102
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 55.21085099999982
+            },
+            {
+              "id": "query.no-result",
+              "ms": 60.55960100000084
+            },
+            {
+              "id": "query.industry",
+              "ms": 151.05424800000037
+            },
+            {
+              "id": "query.direction",
+              "ms": 103.43559899999673
+            },
+            {
+              "id": "query.more",
+              "ms": 457.4549610000031
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 133.57458899999983
+            },
+            {
+              "id": "query.date",
+              "ms": 6.53984599999967
+            },
+            {
+              "id": "parallel.select",
+              "ms": 89.13347299999805
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 449.51000000000204
+            },
+            {
+              "id": "parallel.click",
+              "ms": 231.8899820000006
+            },
+            {
+              "id": "details.expand",
+              "ms": 542.6211019999973
+            },
+            {
+              "id": "details.anchor",
+              "ms": 370.58685200000036
+            },
+            {
+              "id": "B1.replay",
+              "ms": 490.7266230000023
+            },
+            {
+              "id": "C1.replay",
+              "ms": 600.1885989999973
+            },
+            {
+              "id": "D1.replay",
+              "ms": 497.1494050000001
+            },
+            {
+              "id": "E1.replay",
+              "ms": 526.9375309999996
+            },
+            {
+              "id": "F3.replay",
+              "ms": 519.1921440000006
+            },
+            {
+              "id": "G2.replay",
+              "ms": 441.3765999999996
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 17.738526000001002
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 27.721475999998802
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 40.48292200000287
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 40.98627099999794
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 767.9325419999986
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 41.20636200000081
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 4.0303230000026815
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 463.8824939999977
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 8.235587000002852
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 3.261168999997608
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 19.864534000000276
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 14.669908000003488
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 14.602241999993566
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 1542.4952080000003
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 40.88087000000087
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 13.96886600000289
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 533.3205620000008
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 299.8351799999946
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 297.251360000002
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 153.74281999999948
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 584.4672940000019
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 11.255556000003708
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 17.744873999996344
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 704.7489629999982
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 6.956644000005326
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 17.938296999993327
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 29.64885900000081
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 8.001918000001751
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 5.359796999997343
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 144.41546700000617
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 560.9981049999988
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 605.1536999999953
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 5275.304208000001
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 2.7374049999998533
+            }
+          ],
+          "navigationMs": 865.4780649999993,
+          "checkPageMs": 20440.042922,
+          "captureMs": 947.3595330000026,
+          "wallMs": 22628.617681,
+          "failed": [],
+          "failures": [],
+          "checkCount": 98
+        },
+        {
+          "id": "A2-long-name-375",
+          "name": "long-name",
+          "width": 375,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 121.28595700000005
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 1795.2767509999976
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.03355500000179745
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.0013800000015180558
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.0007990000012796372
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.001065999997081235
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.006637999998929445
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.003408000004128553
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.0007139999943319708
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.0006710000016028062
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.006768999999621883
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.003802999999606982
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.0023750000036670826
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0007219999970402569
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.0005860000019310974
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0009569999965606257
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.003285999999206979
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.002131000001099892
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.001180999999633059
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0005880000026081689
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.0005969999983790331
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.0029730000023846515
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.0020939999958500266
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.0010630000033415854
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0007059999988996424
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0005590000000665896
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.011838999998872168
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.0026760000037029386
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0006439999997382984
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.0007079999995767139
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0006030000004102476
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.0030889999979990534
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.0021059999999124557
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.0007340000011026859
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0006979999961913563
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0005640000017592683
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.002953000002889894
+            },
+            {
+              "id": "status.normal",
+              "ms": 12.516109999996843
+            },
+            {
+              "id": "font.loaded",
+              "ms": 2.9275720000005094
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 6.424957000002905
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 3.942689999996219
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 52.89142500000162
+            },
+            {
+              "id": "data.market-date",
+              "ms": 12.8227659999975
+            },
+            {
+              "id": "query.load",
+              "ms": 354.77553000000626
+            },
+            {
+              "id": "query.code",
+              "ms": 108.38795099999697
+            },
+            {
+              "id": "query.name",
+              "ms": 62.0598370000007
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 54.77287500000239
+            },
+            {
+              "id": "query.no-result",
+              "ms": 55.05421099999512
+            },
+            {
+              "id": "query.industry",
+              "ms": 181.52608100000361
+            },
+            {
+              "id": "query.direction",
+              "ms": 146.79675999999745
+            },
+            {
+              "id": "query.more",
+              "ms": 707.6124080000009
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 181.14794000000256
+            },
+            {
+              "id": "query.date",
+              "ms": 7.3548420000006445
+            },
+            {
+              "id": "parallel.select",
+              "ms": 112.71794199999567
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 454.74224200000026
+            },
+            {
+              "id": "parallel.click",
+              "ms": 222.75578300000052
+            },
+            {
+              "id": "details.expand",
+              "ms": 628.7832380000036
+            },
+            {
+              "id": "B1.replay",
+              "ms": 548.8533369999932
+            },
+            {
+              "id": "C1.replay",
+              "ms": 552.8776380000054
+            },
+            {
+              "id": "D1.replay",
+              "ms": 510.9601249999978
+            },
+            {
+              "id": "E1.replay",
+              "ms": 559.5411759999988
+            },
+            {
+              "id": "F3.replay",
+              "ms": 578.1777199999997
+            },
+            {
+              "id": "G2.replay",
+              "ms": 531.8831980000032
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 21.425210000001243
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 34.26500999999553
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 36.247151000003214
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 34.64041500000167
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 297.08353299999726
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 46.19802999999956
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 4.647558999997273
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 496.4736580000026
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 8.573608999999124
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 2.9633900000044378
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 20.08821299999545
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 18.18747699999949
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 17.27800600000046
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 1582.7070230000027
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 36.81281699999818
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 13.044098999998823
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 486.96930900000007
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 284.99308700000256
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 270.3232779999962
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 136.16582900000503
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 555.9819869999992
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 12.20956699999806
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 17.18396699999721
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 536.9097739999997
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 6.482811000001675
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 14.27364800000214
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 17.449376999997185
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 6.688750000001164
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 5.2814350000044215
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 136.30350099999487
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 596.3821070000049
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 486.8293809999959
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 4111.559893999998
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 2.066684000004898
+            }
+          ],
+          "navigationMs": 1005.1660499999998,
+          "checkPageMs": 18923.680253,
+          "captureMs": 679.9242950000043,
+          "wallMs": 20981.11398699999,
+          "failed": [],
+          "failures": [],
+          "checkCount": 97
+        },
+        {
+          "id": "A2-long-name-1280",
+          "name": "long-name",
+          "width": 1280,
+          "intervals": [
+            {
+              "id": "clock.native-layout-source",
+              "ms": 121.71133600000758
+            },
+            {
+              "id": "layout.horizontal-overflow",
+              "ms": 1712.0667680000042
+            },
+            {
+              "id": "A3.content",
+              "ms": 0.02828899999440182
+            },
+            {
+              "id": "A3.font-min-10px",
+              "ms": 0.001145000001997687
+            },
+            {
+              "id": "A3.text-overlap",
+              "ms": 0.0010719999991124496
+            },
+            {
+              "id": "A3.card-bounds",
+              "ms": 0.0008530000050086528
+            },
+            {
+              "id": "A3.proportion",
+              "ms": 0.011479999986477196
+            },
+            {
+              "id": "B1.content",
+              "ms": 0.003866000013658777
+            },
+            {
+              "id": "B1.font-min-10px",
+              "ms": 0.0007809999951859936
+            },
+            {
+              "id": "B1.text-overlap",
+              "ms": 0.0006199999916134402
+            },
+            {
+              "id": "B1.card-bounds",
+              "ms": 0.0006450000073527917
+            },
+            {
+              "id": "B1.proportion",
+              "ms": 0.003639000002294779
+            },
+            {
+              "id": "C1.content",
+              "ms": 0.0024120000016409904
+            },
+            {
+              "id": "C1.font-min-10px",
+              "ms": 0.0006309999880613759
+            },
+            {
+              "id": "C1.text-overlap",
+              "ms": 0.000598000013269484
+            },
+            {
+              "id": "C1.card-bounds",
+              "ms": 0.0006079999875510111
+            },
+            {
+              "id": "C1.proportion",
+              "ms": 0.003216000011889264
+            },
+            {
+              "id": "D1.content",
+              "ms": 0.0024139999877661467
+            },
+            {
+              "id": "D1.font-min-10px",
+              "ms": 0.0009390000050188974
+            },
+            {
+              "id": "D1.text-overlap",
+              "ms": 0.0006569999968633056
+            },
+            {
+              "id": "D1.card-bounds",
+              "ms": 0.0005840000085299835
+            },
+            {
+              "id": "D1.proportion",
+              "ms": 0.0030079999996814877
+            },
+            {
+              "id": "E1.content",
+              "ms": 0.0021059999999124557
+            },
+            {
+              "id": "E1.font-min-10px",
+              "ms": 0.000638999990769662
+            },
+            {
+              "id": "E1.text-overlap",
+              "ms": 0.0005760000058216974
+            },
+            {
+              "id": "E1.card-bounds",
+              "ms": 0.0006410000059986487
+            },
+            {
+              "id": "E1.proportion",
+              "ms": 0.003156999999191612
+            },
+            {
+              "id": "F3.content",
+              "ms": 0.002175999994506128
+            },
+            {
+              "id": "F3.font-min-10px",
+              "ms": 0.0005890000029467046
+            },
+            {
+              "id": "F3.text-overlap",
+              "ms": 0.000566999995498918
+            },
+            {
+              "id": "F3.card-bounds",
+              "ms": 0.0005890000029467046
+            },
+            {
+              "id": "F3.proportion",
+              "ms": 0.002957000004244037
+            },
+            {
+              "id": "G2.content",
+              "ms": 0.0020739999890793115
+            },
+            {
+              "id": "G2.font-min-10px",
+              "ms": 0.0005920000112382695
+            },
+            {
+              "id": "G2.text-overlap",
+              "ms": 0.0005539999983739108
+            },
+            {
+              "id": "G2.card-bounds",
+              "ms": 0.0005519999976968393
+            },
+            {
+              "id": "G2.proportion",
+              "ms": 0.0031679999956395477
+            },
+            {
+              "id": "status.normal",
+              "ms": 11.44106599999941
+            },
+            {
+              "id": "font.loaded",
+              "ms": 3.3898239999980433
+            },
+            {
+              "id": "data.packet-charts",
+              "ms": 6.307883000001311
+            },
+            {
+              "id": "data.direction-counts",
+              "ms": 3.750679000004311
+            },
+            {
+              "id": "data.packet-table",
+              "ms": 46.42449200000556
+            },
+            {
+              "id": "data.market-date",
+              "ms": 12.25939500000095
+            },
+            {
+              "id": "query.load",
+              "ms": 361.6532249999873
+            },
+            {
+              "id": "query.code",
+              "ms": 111.95545300000231
+            },
+            {
+              "id": "query.name",
+              "ms": 52.724205000005895
+            },
+            {
+              "id": "query.numeric-format",
+              "ms": 59.532190999991144
+            },
+            {
+              "id": "query.no-result",
+              "ms": 71.76574500001152
+            },
+            {
+              "id": "query.industry",
+              "ms": 147.10202099999879
+            },
+            {
+              "id": "query.direction",
+              "ms": 121.1953530000028
+            },
+            {
+              "id": "query.more",
+              "ms": 460.6028249999945
+            },
+            {
+              "id": "query.filter-reset",
+              "ms": 236.23171199999342
+            },
+            {
+              "id": "query.date",
+              "ms": 6.305323000007775
+            },
+            {
+              "id": "parallel.select",
+              "ms": 145.2694210000045
+            },
+            {
+              "id": "parallel.replay-selection",
+              "ms": 613.3740179999877
+            },
+            {
+              "id": "parallel.click",
+              "ms": 223.18024100000912
+            },
+            {
+              "id": "details.expand",
+              "ms": 573.475609000001
+            },
+            {
+              "id": "details.anchor",
+              "ms": 353.68961099999433
+            },
+            {
+              "id": "B1.replay",
+              "ms": 525.3167580000008
+            },
+            {
+              "id": "C1.replay",
+              "ms": 591.6986529999995
+            },
+            {
+              "id": "D1.replay",
+              "ms": 471.3523540000024
+            },
+            {
+              "id": "E1.replay",
+              "ms": 505.4796329999954
+            },
+            {
+              "id": "F3.replay",
+              "ms": 494.8113400000002
+            },
+            {
+              "id": "G2.replay",
+              "ms": 438.3792859999958
+            },
+            {
+              "id": "copy.technical-rule-hidden",
+              "ms": 19.28002100001322
+            },
+            {
+              "id": "B1.readout-keyboard",
+              "ms": 44.56760399999621
+            },
+            {
+              "id": "C1.readout-keyboard",
+              "ms": 37.081076999995275
+            },
+            {
+              "id": "D1.readout-keyboard",
+              "ms": 38.34360700000252
+            },
+            {
+              "id": "parallel.group-selection",
+              "ms": 766.8334659999964
+            },
+            {
+              "id": "parallel.line-keyboard",
+              "ms": 42.99744800000917
+            },
+            {
+              "id": "E1.first-accessible-name",
+              "ms": 4.890794999999343
+            },
+            {
+              "id": "A3.replay-effect",
+              "ms": 490.66432299998996
+            },
+            {
+              "id": "F3.group-annotation",
+              "ms": 8.141446000008727
+            },
+            {
+              "id": "charts.text-tables",
+              "ms": 3.0969899999909103
+            },
+            {
+              "id": "C1.signed-glyphs",
+              "ms": 18.587108000006992
+            },
+            {
+              "id": "D1.total-column",
+              "ms": 14.702632999993511
+            },
+            {
+              "id": "B1.labels-reference-collision",
+              "ms": 12.965749000009964
+            },
+            {
+              "id": "charts.replay-buttons-keyboard",
+              "ms": 1659.1262329999881
+            },
+            {
+              "id": "B1.numbered-key-association",
+              "ms": 54.53218100000231
+            },
+            {
+              "id": "B1.grouped-point-copy",
+              "ms": 22.879232000006596
+            },
+            {
+              "id": "B1.touch-targets",
+              "ms": 607.7002619999985
+            },
+            {
+              "id": "C1.touch-targets",
+              "ms": 304.95191999999224
+            },
+            {
+              "id": "D1.touch-targets",
+              "ms": 323.03792500001146
+            },
+            {
+              "id": "D1.zero-markers-click",
+              "ms": 142.74753899998905
+            },
+            {
+              "id": "B1.near-points-readout",
+              "ms": 550.3694050000049
+            },
+            {
+              "id": "C1.full-short-names",
+              "ms": 13.14210599999933
+            },
+            {
+              "id": "G2.zero-seat-legends",
+              "ms": 18.989560000001802
+            },
+            {
+              "id": "E1.selected-text-overlap",
+              "ms": 570.6978930000041
+            },
+            {
+              "id": "E1.scale-copy",
+              "ms": 6.440472000002046
+            },
+            {
+              "id": "G2.text-contrast",
+              "ms": 15.71628399999463
+            },
+            {
+              "id": "charts.numeric-label-glyph-collision",
+              "ms": 17.30642799999623
+            },
+            {
+              "id": "C1.annotation-members",
+              "ms": 7.325030000007246
+            },
+            {
+              "id": "copy.empty-states-and-public-method",
+              "ms": 5.174142999996548
+            },
+            {
+              "id": "query.code-name-spacing",
+              "ms": 119.57990500000597
+            },
+            {
+              "id": "details.direct-anchor-entry",
+              "ms": 524.6866249999875
+            },
+            {
+              "id": "details.direct-anchor-reload",
+              "ms": 611.3260840000003
+            },
+            {
+              "id": "keyboard.tab-focus",
+              "ms": 5123.000192000007
+            },
+            {
+              "id": "layout.after-interaction",
+              "ms": 3.5791080000053626
+            }
+          ],
+          "navigationMs": 957.6981830000004,
+          "checkPageMs": 20687.055878,
+          "captureMs": 1175.3668120000075,
+          "wallMs": 23120.678662000006,
+          "failed": [],
+          "failures": [],
+          "checkCount": 98
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/A1/result.json",
+      "bytes": 191552,
+      "sha256": "e9a1f67716cc6b975849543be5c53e44f1c3654b4aadf30981594df5ce29500f"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/A1/observations.jsonl",
+      "bytes": 957614,
+      "sha256": "fa5fec7ed308a978a0e140a53972b88a8f83fe0a3f0c250465e7e4bdd6d24716"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/A1.log",
+      "bytes": 346,
+      "sha256": "8c2a6a7e2e14733ab3de19b81f198ad07964add9dbb261d88902a078d5e589c1"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/B1/result.json",
+      "bytes": 187818,
+      "sha256": "763e2ebff6fc2e50e3acd949050da40361098d30f47d95fc73147afc6ae2ab99"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/B1/observations.jsonl",
+      "bytes": 567716,
+      "sha256": "664b57ae677c15ad9e0b9dcc7193b1ed50a50c9bd6102a8b0a92cb3dd3aff4e0"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/B1.log",
+      "bytes": 422,
+      "sha256": "87b644acea31da917d739dfa0402f0f9fb88b3479d39684fc1beabefe86466a1"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/A2/result.json",
+      "bytes": 187819,
+      "sha256": "d92381c21e6f704954404a8b39232b2d3d4eead78857e833410a3adb82c1f788"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/A2/observations.jsonl",
+      "bytes": 555839,
+      "sha256": "37726abfce29c6bc6119b4087853976fcdf642e4aac011541fdb089fa0dd13f6"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/A2.log",
+      "bytes": 403,
+      "sha256": "a96a884c6d720f5a118a6662a8cef3f97ffb25d6d7cc49b63320692b3763a61d"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/driver.json",
+      "bytes": 224,
+      "sha256": "1743e9b74d47bb7273f3b213653a0ed8eeadb3fe82ae80d3af9844d40e793277"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/driver2.json",
+      "bytes": 335,
+      "sha256": "feffcf4276bf0340dd66911aaf4435d8c877bf22f5fae1e2a342ed45fccdff69"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/experiment.mjs",
+      "bytes": 4169,
+      "sha256": "1b76f8dc9e36c4a1a45be5bc96e9e8195536962c2b6cfb4331d33f2980f3b06c"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/driver.py",
+      "bytes": 1377,
+      "sha256": "77f831a53ed36e5d1570d040e0e801720813903ade33d68e6ae2833d704f6271"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/driver2.py",
+      "bytes": 1352,
+      "sha256": "2eaea6a9b18d46e44a4b90d00ab812f60df84e99a3dd4b6e17ed1fc14280db08"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/fingerprint.mjs",
+      "bytes": 1096,
+      "sha256": "98a7a0e492f8786a1ca4d0384517c54889a343c06075195a2aee323d7441ec1a"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/fixtures-v32.mjs",
+      "bytes": 8091,
+      "sha256": "69eb92105d0db3123cf106d65228cd3b9fd2c4c4103ad4e44a2062e6f77ba858"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/fixtures-v33.mjs",
+      "bytes": 8078,
+      "sha256": "35574385585742ea1665698c2fb8c28149ac6b1a7fda7449d4a9a4870514aea2"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/fixtures-v34.mjs",
+      "bytes": 8055,
+      "sha256": "5be277b71af03a0b0803ee078cab70f00fcee189d14e0cb0f715077ac6304671"
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/.tmp/browser-validation-r1/summarize-history.py",
+      "bytes": 2854,
+      "sha256": "046759076db190cf4e8a57a29f4075d64e0f4f9f9f10c9dcdd21e3ec8e4c0bb2"
+    }
+  ],
+  "drivers": [
+    {
+      "started": "2026-10-15(Thu) 18:24:53 +0800",
+      "elapsedSeconds": 185.10675059602363,
+      "runs": [
+        {
+          "label": "A1",
+          "weighted": false,
+          "exit": 124,
+          "wallSeconds": 185.10642287798692
+        }
+      ]
+    },
+    {
+      "started": "2026-10-15(Thu) 18:28:46 +0800",
+      "elapsedSeconds": 180.22468340600608,
+      "runs": [
+        {
+          "label": "B1",
+          "weighted": true,
+          "exit": 0,
+          "wallSeconds": 90.83021483797347
+        },
+        {
+          "label": "A2",
+          "weighted": false,
+          "exit": 0,
+          "wallSeconds": 89.39320862101158
+        }
+      ]
+    }
+  ],
+  "sourceSnapshotNote": "Script source hashes were captured after experiment; only instrumentation change between A1 and B1/A2 was recording os.getPriority. A1 nice=19 was observed live, B1/A2 also record it in result. Natural load and different parent cgroup boundaries preclude causal attribution."
+}

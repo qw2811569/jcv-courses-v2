@@ -1,0 +1,62 @@
+{
+  "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-local-checkpoint/receipt.json",
+  "sha256": "ac7b5af849707a90ad75b1d49c89b6aabd485ecd41f435a36dc19a3bc57aeaac",
+  "elapsedSeconds": 10960,
+  "runs": [
+    {
+      "iteration": 1,
+      "fingerprint": "cf2d4d22f17c0c6d3cccc3b29df1caacf0ebfb8289ca469d1f6146e11caa5895",
+      "cases": 543,
+      "matrixCases": 540,
+      "checks": 58797,
+      "fail": 0
+    },
+    {
+      "iteration": 2,
+      "fingerprint": "cf2d4d22f17c0c6d3cccc3b29df1caacf0ebfb8289ca469d1f6146e11caa5895",
+      "cases": 543,
+      "matrixCases": 540,
+      "checks": 58797,
+      "fail": 0
+    }
+  ],
+  "scheduler": {
+    "engineConcurrency": 1,
+    "pageConcurrency": 2,
+    "memoryAdaptive": true,
+    "resourceAdmission": true,
+    "resourcePolicy": {
+      "maxPages": 4,
+      "minAvailableBytes": 3221225472,
+      "twoPageAvailableBytes": 5368709120,
+      "fourPageAvailableBytes": 8589934592,
+      "loadLimitPerCPU": 2,
+      "resourcePollIntervalMs": 10000,
+      "resourceWaitTimeoutMs": 600000,
+      "caseTimeoutMs": 120000
+    },
+    "caseDeadlineMs": 120000,
+    "resourceWaitDeadlineMs": 600000
+  },
+  "perFixtureCounts": {
+    "all-negative": 30,
+    "all-zero": 30,
+    "cross-zero": 30,
+    "early-mismatch": 30,
+    "early-previous-day": 30,
+    "early-snapshot": 30,
+    "full": 30,
+    "heat-0": 30,
+    "heat-1": 30,
+    "heat-11": 30,
+    "heat-5": 30,
+    "heat-8": 30,
+    "long-name": 30,
+    "multiple-priority": 30,
+    "null-value": 30,
+    "signed-top": 30,
+    "tie": 30,
+    "zero-priority": 30
+  },
+  "timingAvailable": false
+}

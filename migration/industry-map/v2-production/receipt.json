@@ -1,0 +1,77 @@
+{
+  "schema": "imap.o1-v2-attempt/v1",
+  "status": "ACCEPTANCE_INCOMPLETE_RESTORED",
+  "dateLabel": "2026-10-09(Fri)",
+  "sourceCommit": "965434d",
+  "bundleSha256": "e43083cdcbad56532574431b00403639928b7e4b00954d10f3713dcb1046944a",
+  "manifestSha256": "051e48aeeeb5db655b0a75d20c735ffbd6a857282e6d7df647a054f60b79921a",
+  "attemptedReleaseIds": [
+    "20261009-2023-c916a39a",
+    "20261009-2026-7b987e17"
+  ],
+  "restoredReleaseId": "20261008-0000-a5eea5b3",
+  "rollbackSeconds": [
+    {
+      "action": "rollback-to-previous",
+      "elapsedSeconds": 1.658,
+      "activeReleaseId": "20261008-0000-a5eea5b3",
+      "reasonCode": "IMAP_ROLLED_BACK"
+    },
+    {
+      "action": "rollback-back-to-v2",
+      "elapsedSeconds": 1.296,
+      "activeReleaseId": "20261009-2023-c916a39a",
+      "reasonCode": "IMAP_ROLLED_BACK"
+    }
+  ],
+  "finmindActualCallsTotal": 0,
+  "finmindRuns": {
+    "candidateDeploy": {
+      "actualCalls": 0,
+      "cacheHits": 23
+    },
+    "postDrillRepublish": {
+      "actualCalls": 0,
+      "cacheHits": 23
+    },
+    "originalProgramRestore": {
+      "actualCalls": 0,
+      "cacheHits": 23
+    }
+  },
+  "nextTimer": "2026-10-09(Fri) 22:40 Asia/Taipei",
+  "nextEarlyIfApprovedEightSlotTimerIsInstalled": "2026-10-12(Mon) 15:10 Asia/Taipei",
+  "earlyTimerInstalledAtFinalState": false,
+  "webhooksBeforePush": 0,
+  "gatesNotMet": [
+    "authenticated font HTTP 200 and MIME and browser native proof unavailable without reading credentials",
+    "strict packet metadata-only wording not satisfied: historical diff/baselineRef changes included",
+    "raw NextElapse Monday 15:10 conflicts with retaining full Friday 22:40 and Saturday 10:00 schedules"
+  ],
+  "restoration": "program restored via existing imap-admin exact original accepted SHA; original verified payload pointer/status bytes restored under run/publish locks as runtime user; original root configuration bytes restored atomically; no raw/calculations/release evidence removed",
+  "evidenceFiles": {
+    "before-packet.json": "97a47e97ac192a50018ee7cf338bd5c9fa1c95af0536f45eb2bccb6649eadb90",
+    "before-status.json": "869784f2def2db7731a8d405fbe52547375891a4d02ea676791ab0eb4c4aa6f0",
+    "bootstrap-revocation.json": "402dfa42195a542a9f22bff70987117173f62a0bca28629a0fadffe8426ec0c7",
+    "candidate-final-comparison.json": "a1411df9f81f39145fadcfb1776953b9757bfcf9175c95af1436e6f5dcda13e8",
+    "candidate-final-packet.json": "65f6aa30b2a58dadc73bbdfdb7c611edd7f9c0efd82f35e86d808dc8cb65dee5",
+    "candidate-final-release.json": "58c1ddd13f9cf6ae5db923b86673efb280b5add26dacd825f7876f655f81fd29",
+    "claude-review.md": "51750c1f10b794422afc12ea3691c7ee5428c4f5e4f63e413ebbcdace6bd729b",
+    "deploy.json": "8e5246788222c44c8fc4267ab467fabdd4af2e80f0949b471586f83a577fa0d3",
+    "native-final.json": "fd0872712faa649c5f8e9e128bec815187ea369edcc9213d40789ee2e9b79d0f",
+    "reader-status.json": "94de1d47690e2e0a4a083f5696c54cbe816942f633004e9c8cc9c2aaa431c907",
+    "reference-packet.json": "6be166798e40a95300cb2120da29e4d7ce2c932f5988349fb78e2e0b0a4db2bb",
+    "report.md": "9730e77d4511c830b252b97f73b92dffe0b73985b702bd920eb4c37e2929cdf8",
+    "restored-health.json": "affe654582908564db46014bef2968f8e52bd01898fb986ce6fcbb9e0a28de60",
+    "restored-latest.json": "fb9ad3ec0161378533c0099a5deb0d4c6707214e6eed409965a0d3ee702d03ca",
+    "restored-native.json": "439337af7a37f41a38a330eb3101402f2018e3b0fb9b1b8012408f4b2a714aeb",
+    "restored-packet.json": "97a47e97ac192a50018ee7cf338bd5c9fa1c95af0536f45eb2bccb6649eadb90",
+    "restored-reader-status.json": "56be56e100e6908c4099fe6fb619afdbc053050fff88f2442e7a1d8be8129708",
+    "restored-release.json": "66c008690d7c09f54ccf2a29436d70eedf471ee7249e49c154d1b7fe055697cf",
+    "restored-status.json": "869784f2def2db7731a8d405fbe52547375891a4d02ea676791ab0eb4c4aa6f0",
+    "rollback-back-to-v2.json": "c8e0d7cb351a5b62251743c1d1af611728241bc67280fd233d09dd3bb04be86a",
+    "rollback-timing.json": "147a6ce41e5dcbe48e299f79e381c9ae28d0f022cf5842c306376ddc53208f0b",
+    "rollback-to-previous.json": "89430f9bb226d46c8ee7e55395574e09be6a44cba669855592b960cae3602992",
+    "vm-metadata.json": "2c7487d35a69b66c91896526ba9a6b6e6b247e6fcc5089ccb21709571e351ae3"
+  }
+}

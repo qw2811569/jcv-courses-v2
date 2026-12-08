@@ -1,0 +1,89 @@
+{
+  "at": "2026-10-30(Fri) 15:27:29 +0800",
+  "release": {
+    "coverage": {
+      "directions": 20,
+      "notRepriced": [],
+      "repriced": 20
+    },
+    "earlyComparison": null,
+    "files": {
+      "assets/fonts/InterVariable.woff2": {
+        "bytes": 352240,
+        "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+      },
+      "assets/fonts/OFL.txt": {
+        "bytes": 4380,
+        "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+      },
+      "data/stocks.json": {
+        "bytes": 2814477,
+        "sha256": "79d1bc3a03bde5f1fc16aa49e1d19875341ce1ee9d9a4755f342a7b62ff770a6"
+      },
+      "index.html": {
+        "bytes": 298001,
+        "sha256": "61e415beef5229cd2c9be25cba06bd692d2a1de34a1d30c8ba396308f0341a95"
+      },
+      "packet.json": {
+        "bytes": 89871,
+        "sha256": "1235caa5caa5ea84f396b62bb86f68c225cf4124ca3ee15a6d1e03396f257a22"
+      }
+    },
+    "fullMarketTradeDate": "2026-10-27",
+    "judgment": {
+      "approvedAt": "2026-10-09",
+      "bundleId": "2026-10-09-c",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+    },
+    "marketTradeDate": "2026-10-30",
+    "releaseId": "20261030-1510-ce52b4a9",
+    "rubric": {
+      "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+      "version": "2026-10-09-negval"
+    },
+    "schema": "imap.public-release/v1",
+    "scope": "critical-early"
+  },
+  "readerLatest": {
+    "releaseId": "20261030-1510-ce52b4a9",
+    "packetSha256": "1235caa5caa5ea84f396b62bb86f68c225cf4124ca3ee15a6d1e03396f257a22",
+    "marketTradeDate": "2026-10-30",
+    "status": "normal",
+    "statusReleaseId": "20261030-1510-ce52b4a9"
+  },
+  "packet": {
+    "sha256": "1235caa5caa5ea84f396b62bb86f68c225cf4124ca3ee15a6d1e03396f257a22",
+    "bytes": 89871,
+    "readerSha256": "1235caa5caa5ea84f396b62bb86f68c225cf4124ca3ee15a6d1e03396f257a22",
+    "readerBytes": 89871,
+    "equal": true
+  },
+  "allNativePayloadFilesExact": true,
+  "status": {
+    "schema": "imap.status/v1",
+    "scope": "critical-early",
+    "status": "normal",
+    "reasonCode": "OK",
+    "activeReleaseId": "20261030-1510-ce52b4a9",
+    "previousReleaseId": "20261029-1510-0026ef6d",
+    "lastAttemptAt": "2026-10-30T07:10:21.117Z",
+    "lastSuccessAt": "2026-10-30T07:10:21.117Z",
+    "nextExpectedAt": "2026-10-28T19:30:00+08:00",
+    "consecutiveFailures": 0,
+    "notificationPending": false,
+    "earlyConfirmed": true,
+    "earlyMismatch": false,
+    "lastFailure": {
+      "attemptedAt": "2026-10-29T14:40:06.575Z",
+      "reasonCode": "G-DATA-03"
+    },
+    "historicalEarlyComparison": {
+      "state": "earlyConfirmed",
+      "earlyReleaseId": "20261027-1510-6ca1bf81",
+      "fullReleaseId": "20261028-1237-a7d126c3"
+    },
+    "lastAttemptAtLabel": "2026-10-30(Fri) 15:10:21.117000 +0800",
+    "lastSuccessAtLabel": "2026-10-30(Fri) 15:10:21.117000 +0800",
+    "nextExpectedAtLabel": "2026-10-28(Wed) 19:30:00.000000 +0800"
+  }
+}

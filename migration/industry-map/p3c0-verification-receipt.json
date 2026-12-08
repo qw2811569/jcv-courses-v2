@@ -1,0 +1,136 @@
+{
+  "sharedContext": {
+    "status": "PASS",
+    "revision": 2,
+    "stateSha256": "be863d76b3f9a5463a470cfd2ee9ad57e596dd6e21ef38a9d30b24bd6836226a"
+  },
+  "host": {
+    "instance": "jcv-code-dev",
+    "project": "serious-courage-498515-g0",
+    "evidence": "native metadata read this turn"
+  },
+  "baseCommit": "cd09ac20790d39fa7753aca097fa96035ac34105",
+  "branch": "feat/imap-p3c0-approval-dates",
+  "imports": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-p3b2-claude-review.md",
+      "sha256": "21fc27eac380f2753292947bc8bbf46f0696da96827699f4ca90d242866099cb",
+      "byteIdentical": true
+    }
+  ],
+  "approvals": [
+    {
+      "original": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a.json",
+      "originalSha256": "3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae",
+      "originalUnchanged": true,
+      "replacement": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a-dates-v2.json",
+      "replacementSha256": "f17a409aad1cd2076594c61a0acc912ccdf7c0a8c940c42cccc6e3a0a0bfae14",
+      "role": "codex-review",
+      "decidedAtLabel": "2026-10-09(Fri)",
+      "validFromLabel": "2026-10-08(Thu)",
+      "validUntilLabel": "2026-12-31(Thu)"
+    },
+    {
+      "original": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b.json",
+      "originalSha256": "23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0",
+      "originalUnchanged": true,
+      "replacement": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b-dates-v2.json",
+      "replacementSha256": "459eed2a941c0fc6bc0782a36053fba4ce932baaa67c71ebca5f94b4d922ee48",
+      "role": "claude",
+      "decidedAtLabel": "2026-10-09(Fri)",
+      "validFromLabel": "2026-10-08(Thu)",
+      "validUntilLabel": "2026-12-31(Thu)"
+    }
+  ],
+  "otherApprovalRecordsRequiringReplacement": [],
+  "live": {
+    "date": "2026-10-08",
+    "dateLabel": "2026-10-08(Thu)",
+    "finmind": {
+      "actualCalls": 17,
+      "cacheHits": 0,
+      "quota": {
+        "checkedAt": "2026-10-08T19:04:14.474Z",
+        "limit": 6000,
+        "remaining": 5857,
+        "reserve": 100,
+        "used": 143
+      }
+    },
+    "reasonCode": "G-DATA-02",
+    "runDate": "2026-10-09",
+    "runDateLabel": "2026-10-09(Fri)",
+    "status": "STOP",
+    "quotaInterpretation": "remaining is preflight snapshot; 16 data calls followed; no post-run quota query because persisted daily budget reached 20/20"
+  },
+  "inputManifest": {
+    "evaluationDate": "2026-10-08",
+    "evaluationDateLabel": "2026-10-08(Thu)",
+    "judgmentBundleId": "2026-10-09-b",
+    "marketTradeDate": "2026-10-08",
+    "runDate": "2026-10-09",
+    "runDateLabel": "2026-10-09(Fri)",
+    "schema": "imap.run-input/v1"
+  },
+  "counter": {
+    "calls": 20,
+    "date": "2026-10-09",
+    "dateLabel": "2026-10-09(Fri)",
+    "limit": 20
+  },
+  "siteStatus": {
+    "activeReleaseId": null,
+    "consecutiveFailures": 4,
+    "lastAttemptAt": "2026-10-08T19:04:38.628Z",
+    "lastSuccessAt": null,
+    "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+    "notificationPending": true,
+    "previousReleaseId": null,
+    "reasonCode": "G-DATA-02",
+    "schema": "imap.status/v1",
+    "status": "stopped"
+  },
+  "currentExists": false,
+  "candidatePage": null,
+  "packet": null,
+  "packetSha256": null,
+  "stoppedAt": "market snapshot construction, daily return endpoint nonpositive",
+  "notReached": [
+    "validated market snapshot",
+    "filings",
+    "assembler",
+    "packet",
+    "candidate page",
+    "publish current"
+  ],
+  "firstNonpositiveEndpoint": {
+    "code": "1341",
+    "name": "富林-KY",
+    "dates": [
+      "2026-10-07(Wed)"
+    ]
+  },
+  "service": {
+    "workingDirectory": "/home/chenkuichen/app/jcv-courses.worktrees/imap-p3c0",
+    "ExecStart": "/bin/bash /home/chenkuichen/app/jcv-courses.worktrees/imap-p3c0/scripts/imap/run-development.sh live",
+    "runDateInjection": "TZ=Asia/Taipei date +%F -> --run-date",
+    "systemdVerify": "PASS",
+    "daemonReload": "PASS",
+    "previousUnitBackup": "/home/chenkuichen/.local/share/jcv-imap/evidence/p3c0/jcv-imap.service.before",
+    "timersUnchanged": true,
+    "liveServiceRestarted": false
+  },
+  "graph": {
+    "generation": "2026-10-08T07:36:22Z",
+    "coverage": "IMAP paths missing; scripts excluded",
+    "fallback": "direct source reads; no structural absence inferred"
+  },
+  "tests": {
+    "command": "npm run test:imap",
+    "total": 310,
+    "pass": 310,
+    "fail": 0,
+    "log": "migration/industry-map/p3c0-test-imap.log",
+    "logSha256": "06c65a69e0cca24315e31a6f5f5b586980332766be36100db67de62331fb6db1"
+  }
+}

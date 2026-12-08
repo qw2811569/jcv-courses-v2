@@ -1,0 +1,14 @@
+✔ redaction handles escaped credentials while preserving numeric data and object keys (2.32647ms)
+✔ offline clock is fixed, URL audit clock uses invocation time, explicit ISO clock is validated (1.12793ms)
+✔ offline server keeps exact redirect/status/current/font allowlist and cache/MIME contracts (43.817097ms)
+✔ offline Basic Auth challenges anonymous requests and accepts supplied credentials (9.82978ms)
+✔ all seven frozen inputs regenerate identically; dates have year/weekday; synthetic metadata hashes match (454.826797ms)
+✔ rejects permissive auth files without leaking their contents, and rejects URL credentials (1085.438802ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1942.094011

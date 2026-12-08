@@ -1,0 +1,35 @@
+{
+  "nginxBeforeSha256": "41b51005f221847ba9c73bd149d36020e5bd643448b951be79ec9bdbfed66f9e",
+  "nginxAfterSha256": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e",
+  "onlyImapSnippetChanged": true,
+  "nginxTest": "PASS",
+  "nginxTImapSnippet": "# Replace both placeholders ONLY from the live /podcast-cron/ auth configuration.\n# Include within its existing TLS server; do not change any existing locations.\n# Check original URI before nginx normalization sends traversal to another route.\nif ($request_uri ~* \"^/industry-map/.*(\\.\\.|%2e|%2f|%5c)\") { return 404; }\nlocation ^~ /industry-map/ {\n    auth_basic \"podcast cron\";\n    auth_basic_user_file /etc/nginx/auth/podcast-cron.htpasswd;\n    autoindex off;\n    location = /industry-map/ {\n        # try_files executes after auth. Redirect preserves the renderer's\n        # approved relative status URL without changing any published bytes.\n        root /srv/jcv-imap/site;\n        try_files /__imap_entry_must_not_exist__ =404;\n        error_page 404 = @industry_map_entry_redirect;\n    }\n    location = /industry-map/status.json {\n        alias /srv/jcv-imap/site/status.json;\n        add_header Cache-Control \"no-store\" always;\n    }\n    location = /industry-map/current/ {\n        alias /srv/jcv-imap/site/current/;\n        index index.html;\n    }\n    location ~ \"^/industry-map/current/(index\\.html|data/stocks\\.json|packet\\.json|release\\.json|assets/fonts/(InterVariable\\.woff2|OFL\\.txt))$\" {\n        alias /srv/jcv-imap/site/current/$1;\n        types { text/html html; application/json json; font/woff2 woff2; text/plain txt; }\n    }\n    location ~ \"^/industry-map/releases/([0-9]{8}-[0-9]{4}-[a-f0-9]{8})/$\" {\n        alias /srv/jcv-imap/site/releases/$1/;\n        index index.html;\n    }\n    location ~ \"^/industry-map/releases/([0-9]{8}-[0-9]{4}-[a-f0-9]{8})/(index\\.html|data/stocks\\.json|packet\\.json|release\\.json|assets/fonts/(InterVariable\\.woff2|OFL\\.txt))$\" {\n        alias /srv/jcv-imap/site/releases/$1/$2;\n        types { text/html html; application/json json; font/woff2 woff2; text/plain txt; }\n    }\n    location ~ \"^/industry-map/\" { deny all; }\n}\n\n# Named redirect runs only after the entry location passes Basic Auth.\nlocation @industry_map_entry_redirect {\n    return 302 /industry-map/current/;\n}\n",
+  "fontPathsExact": true,
+  "authInherited": true,
+  "mimeMappings": {
+    "woff2": "font/woff2",
+    "txt": "text/plain"
+  },
+  "timerSha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+  "timerUid": 0,
+  "timerGid": 0,
+  "timerMode": "0o644",
+  "timerVerify": "PASS",
+  "calendarChecks": {
+    "Mon..Fri *-*-* 15:10:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 15:10:00 Asia/Taipei\n    Next elapse: Mon 2026-10-12 07:10:00 UTC\n       From now: 2 days left",
+    "Mon..Fri *-*-* 15:40:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 15:40:00 Asia/Taipei\n    Next elapse: Mon 2026-10-12 07:40:00 UTC\n       From now: 2 days left",
+    "Mon..Fri *-*-* 16:10:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 16:10:00 Asia/Taipei\n    Next elapse: Mon 2026-10-12 08:10:00 UTC\n       From now: 2 days left",
+    "Mon..Fri *-*-* 16:40:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 16:40:00 Asia/Taipei\n    Next elapse: Mon 2026-10-12 08:40:00 UTC\n       From now: 2 days left",
+    "Mon..Fri *-*-* 18:30:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 18:30:00 Asia/Taipei\n    Next elapse: Mon 2026-10-12 10:30:00 UTC\n       From now: 2 days left",
+    "Mon..Fri *-*-* 20:00:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 20:00:00 Asia/Taipei\n    Next elapse: Mon 2026-10-12 12:00:00 UTC\n       From now: 2 days left",
+    "Mon..Fri *-*-* 22:40:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 22:40:00 Asia/Taipei\n    Next elapse: Fri 2026-10-09 14:40:00 UTC\n       From now: 1h 23min left",
+    "Sat *-*-* 10:00:00 Asia/Taipei": "Normalized form: Sat *-*-* 10:00:00 Asia/Taipei\n    Next elapse: Sat 2026-10-10 02:00:00 UTC\n       From now: 12h left"
+  },
+  "nextEarly": "2026-10-12(Mon) 15:10 Asia/Taipei",
+  "nextEarlyTradingDay": {
+    "dateLabel": "2026-10-12(Mon)",
+    "isTradeDate": true
+  },
+  "timerBackupAtomicRestoreProbe": true,
+  "timerProperties": "NextElapseUSecRealtime=Fri 2026-10-09 14:40:00 UTC\nActiveState=active\nUnitFileState=enabled"
+}

@@ -1,0 +1,40 @@
+:root{color-scheme:light;--ink:#182d27;--muted:#5f6d64;--paper:#f4f4eb;--card:#fffefa;--line:#c9d3c9;--red:#ad4937;--green:#225544;--gold:#8a6a2c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:900px;margin:auto;padding:24px 18px 60px}
+header{margin-bottom:18px}h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.2;margin:6px 0 10px}h2{font-size:1.3rem;margin:0 0 12px}h3{font-size:1.05rem;margin:16px 0 8px}p{line-height:1.55}
+.eyebrow{letter-spacing:.12em;color:var(--red);font-weight:800;margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 5px 16px #182d2708}
+.topline{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-weight:700;flex-wrap:wrap}
+.price-label{margin:16px 0 2px;color:var(--muted)}.price{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:800;margin:0;font-variant-numeric:tabular-nums}
+.change{color:var(--muted);font-size:.95rem;margin:4px 0 0}
+.truth{border-left:4px solid var(--gold);padding:8px 12px;background:#fbf6e8;color:#4d4128;font-weight:600}
+.news-item{border-top:1px solid var(--line);padding:12px 0}.news-item:first-child{border-top:0}
+.news-item h3{font-size:clamp(1.2rem,3vw,1.7rem);margin:4px 0 6px;line-height:1.4}.news-item p{margin:0}
+.news-flag{display:inline-block;font-size:.85rem;font-weight:800;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:1px 7px;margin-right:6px}
+.tags{display:inline-flex;gap:6px}.tag{border:1px solid var(--green);border-radius:6px;padding:0 7px;color:var(--green);font-weight:800;font-size:.85rem}
+.empty-news{color:var(--muted);font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics>div{border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--muted)}.metrics strong{display:block;color:var(--ink);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:.92rem}
+.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button,input{font:inherit;border-radius:9px;padding:12px 14px;min-height:48px}
+button{border:1px solid var(--green);background:var(--green);color:white;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}button:focus-visible,input:focus-visible{outline:3px solid #db9a60;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}button.quiet{background:transparent;color:var(--green)}button.selected{background:var(--red);border-color:var(--red);color:white}
+button.full{grid-column:1/-1}
+label{display:block;font-weight:700;margin:12px 0 6px}input{border:1px solid var(--line);background:white;color:var(--ink);width:100%;margin-bottom:12px}
+.status{min-height:1.5em;color:var(--red);font-weight:700}
+.badge{display:inline-block;background:var(--gold);color:white;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:800}
+.main-card{border:2px solid var(--red)}
+.release-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.history{padding-left:1.3em}.history li{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.lesson{color:var(--muted);font-size:.92rem}
+.join-box{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center}
+.join-box img{width:100%;height:auto;background:white;padding:8px;border-radius:8px}
+.url{font-family:ui-monospace,Menlo,monospace;word-break:break-all;font-size:1.05rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{color:var(--muted)}
+.table-wrap{overflow-x:auto;max-width:100%}
+.chart{overflow-x:auto;max-width:100%}.chart svg{display:block;width:100%;min-width:720px;height:auto}
+.chart-events{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chart-events span{font-size:.9rem;color:var(--muted)}
+.projection{max-width:1320px}.projection .join-box{grid-template-columns:minmax(0,340px) minmax(0,1fr)}.projection .news-item h3{font-size:clamp(1.8rem,3.4vw,2.8rem)}.projection .price{font-size:clamp(3rem,7vw,5.6rem)}.prompt{font-size:1.35rem;font-weight:700}
+@media(max-width:620px){main{padding:14px 12px 50px}.panel{padding:14px}.buttons{grid-template-columns:1fr}.join-box{grid-template-columns:1fr}.release-row{grid-template-columns:repeat(4,minmax(0,1fr))}}

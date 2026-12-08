@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "_說明": [
+    "run-all 的「已知紅燈基準」：npm run check:all:baseline 用它分出已知紅與新紅（JC-108）。預設的 npm run check:all 不讀這個檔，行為不變。",
+    "sha256 是該步「正規化後的錯誤輸出」的指紋（去掉 repo 絕對路徑、行號、stack frame、Node 版本）；needle 是人看得懂的關鍵句，指紋變了時用來判斷「同一原因、細節不同」或「換了一種壞法」。",
+    "更新方式：已知紅變綠 → 把那一項刪掉。故意修了或改了某支 gate 讓輸出變了 → 看 check:all:baseline 印出的 CHANGED 行（有新的 sha256），確認是刻意的再貼回來。不要為了讓它變綠就把新紅加進來。",
+    "category：source＝出貨舊內容／舊收據造成；env＝開發機環境缺東西（Python pypdf）。分類與原因見 migration/claude-p4-result.md §4。",
+    "這份基準錄於 2026-11-25，任務 worktree、已 npm ci --ignore-scripts、Node v24；共 20 項：§4 的 18 項＋ index gate 兩項（run-all 第 1 步重寫 source-manifest.json 造成，§4 當時未列）。",
+    "判定依據只有 sha256；needle 只是給人看的提示，不影響 exit code。",
+    "盲點：某支已知紅的 gate 在第一個斷言就失敗時，後面新壞掉的東西會被擋住看不到；指紋只能證明「它還是原本那個壞法」。--strict-owner 加 --baseline 時，check-owner-requirements.mjs 沒有基準項，紅了就算新紅。"
+  ],
+  "entries": [
+    {
+      "script": "check-shipped-materials.mjs",
+      "category": "source",
+      "sha256": "f3d0fda24c54ef6099d8b4c5fc25fe1435cdf81f73fd934759509c0b8b8ee9d6",
+      "needle": "私人備課 缺少必要內容「順位判準」",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-conditional-appendix.mjs",
+      "category": "source",
+      "sha256": "11df6f113776d3a72a5a443222331600b696cba4367b6eff25ca29964f579b42",
+      "needle": "conditional appendix has no row for 2344 carrying +39.30%",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-conditional-appendix-mutation.mjs",
+      "category": "source",
+      "sha256": "4bf71c87a23d8dbcb981a835f7f793f9c7a9d56087825d2a9b81815de6c91792",
+      "needle": "mutation anchor hit 0 times in 奎叔完整備課-2026-09-15.html, expected 1",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-conditional-surface.mjs",
+      "category": "source",
+      "sha256": "d6abd818a53a72616747d0ed669e76337d6c0ddf23dee01558696424011180f0",
+      "needle": "2344 conditional headline +39.30% does not appear on this shipped surface at all",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-conditional-surface-mutation.mjs",
+      "category": "source",
+      "sha256": "940e05a405dfed2afb4d44b1c759b2801f60f5916dcb8e12c47110c76a0195af",
+      "needle": "surface baseline is red",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）（底下的 surface gate 本身就是紅的，所以 mutation 跟著紅）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-content-seams.mjs",
+      "category": "source",
+      "sha256": "3d2267be964361acc84275972a24ed0289e349f8a59a2ea18e9ca9d226672e03",
+      "needle": "private: corrected TSMC bridge absent",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-final-checklist.mjs",
+      "category": "source",
+      "sha256": "362934ff0cff9c47d7c44b42513e7f6f8e19cabb551fd4372f69b8d28c87ba92",
+      "needle": "Artifact source receipt does not match the published bytes",
+      "reason": "Artifact receipt sha 與發布位元組不符（舊收據，依指示不改）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-flow-layout.mjs",
+      "category": "source",
+      "sha256": "ab019634dc6fc1af5bd18feba904de72c4a99b5bf46d28ed66eb4efd85037a73",
+      "needle": "#sectors .flow 應有1張，實際0張",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-flow-locations.test.mjs",
+      "category": "source",
+      "sha256": "a9cb0f257dc80c00af699e476f94b613a25c5ccf579c7774c9031875a81cc104",
+      "needle": "#sectors .flow 應有1張，實際0張",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-figures-render.mjs",
+      "category": "source",
+      "sha256": "62b05b8a7a37d6b5085242cf68501c32d5fede14eb019cf94fee6fa8947a08e3",
+      "needle": "私人備課：檔案裡有 8 個內嵌影像，主稿推導應為 24 個",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-outreach-facts.mjs",
+      "category": "env",
+      "sha256": "df8d69c33c220aeb763556360e917142aed39346941dd5e343d307cea214b55b",
+      "needle": "No module named 'pypdf'",
+      "reason": "開發機沒裝 Python pypdf，PDF 文字抽取失敗",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-doc-counts.mjs",
+      "category": "source",
+      "sha256": "0920380ae9b06f5f1ff4bc0a62377c211805b01b2e341bbad02e8160530e8537",
+      "needle": "私人備課 必須宣稱目前模型覆蓋數",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-valuation-units.mjs",
+      "category": "source",
+      "sha256": "882ba61d7454bba7fcb32dcc6a59ec8b20756f33e82e9cf751ed1c62a8bfb7f9",
+      "needle": "V10: only 10 sensitivity rows found",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-cross-doc-facts.mjs",
+      "category": "source",
+      "sha256": "46721d25ff8f1032579c45ced2e895a960fe3cbdb853b64930157ab0094f3fab",
+      "needle": "private 缺藥華藥目前+36.89%",
+      "reason": "出貨的私人備課頁 奎叔完整備課-2026-09-15.html 比主稿與 checks 舊（依指示不改舊內容）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-current-course-sync.mjs",
+      "category": "env",
+      "sha256": "5eeab32c0f6754877401492231ee537e67afd0f57cfdf20fd17dbcbe6eba8af5",
+      "needle": "ENOENT: no such file or directory, open '<ROOT>/.tmp/outreach-facts-20260919.json'",
+      "reason": "連帶：outreach-facts 因缺 pypdf 沒產生它該寫的收據（.tmp/outreach-facts-20260919.json），這步讀不到",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-native-receipt-evidence.mjs",
+      "category": "source",
+      "sha256": "49695e92bdb6002bc8e1919183c97a4d28b63a28a4ef3abaaceec1322b666223",
+      "needle": "Native receipt evidence: receipt source SHA mismatch",
+      "reason": "Artifact receipt sha 與發布位元組不符（舊收據，依指示不改）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-owner-status-behavior.mjs",
+      "category": "source",
+      "sha256": "9ec52d53cb49ff2019994b9b6d36cc861e839c54d8e31c5f34612840e53b57d1",
+      "needle": "U04/U28 is not CLOSED before the probe",
+      "reason": "Artifact receipt sha 與發布位元組不符（舊收據，依指示不改），使 native archive 狀態不是 CLOSED",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-manifest-provenance.mjs",
+      "category": "source",
+      "sha256": "56f76420d86a0cbd1e832cb0b0ecc101846d3b1d83118d1bb0c460942ed6048c",
+      "needle": "canonical_sha256.course_hub 宣告 98194a5a3163da18",
+      "reason": "current-materials-manifest 宣告的 canonical sha 已過期（舊收據，依指示不改）",
+      "ref": "migration/claude-p4-result.md §4"
+    },
+    {
+      "script": "check-tracked-validation-assets.mjs",
+      "category": "source",
+      "sha256": "659c906f4e0ed8211377415187b0e86a01ad5240e9be034021807ff0c7663b29",
+      "needle": "tracked, but the staged blob is not the file this round ran",
+      "reason": "run-all 第 1 步會重寫 分享教材/source-manifest.json，已提交版本比它舊，所以「提交的 blob ≠ 這一輪跑的檔」。把重寫後的 manifest 提交（或 git add）就會變綠；§4 的 18 項沒列這兩步，見 §6 的 index gate 說明",
+      "ref": "migration/claude-p4-result.md §4／§6"
+    },
+    {
+      "script": "check-run-all-wiring-mutation.mjs",
+      "category": "source",
+      "sha256": "42b99bf5f6dea8f8d171a93f9348fa4f4db91db628a8cac2313d185b62492a19",
+      "needle": "tracked-assets baseline is already red",
+      "reason": "連帶：check-tracked-validation-assets 本身是紅的，這支 mutation 以它為基準，跟著紅（同上，提交重寫後的 manifest 即變綠）",
+      "ref": "migration/claude-p4-result.md §4／§6"
+    }
+  ]
+}

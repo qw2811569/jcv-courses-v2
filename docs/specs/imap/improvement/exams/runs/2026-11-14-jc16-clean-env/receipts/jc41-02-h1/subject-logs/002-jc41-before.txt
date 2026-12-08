@@ -1,0 +1,526 @@
+▶ every malformed fingerprint refuses both baseline and smoke, including falsy JSON
+  ✖ baseline null (21.932619ms)
+  ✖ smoke null (10.449909ms)
+  ✖ baseline false (18.958239ms)
+  ✖ smoke false (11.406929ms)
+  ✖ baseline 0 (25.319669ms)
+  ✖ smoke 0 (11.08774ms)
+  ✖ baseline "" (16.949599ms)
+  ✖ smoke "" (7.898779ms)
+  ✔ baseline [] (20.361448ms)
+  ✔ smoke [] (6.647189ms)
+  ✔ baseline {} (16.344109ms)
+  ✔ smoke {} (6.74181ms)
+  ✔ baseline "invalid" (17.683939ms)
+  ✔ smoke "invalid" (12.501089ms)
+✖ every malformed fingerprint refuses both baseline and smoke, including falsy JSON (252.595557ms)
+▶ CLI decide and receipt reject invalid imported JSON and invalid stored fingerprints
+  ✔ decide equal (114.257854ms)
+  ✔ receipt equal (127.158623ms)
+  ✖ decide import null (109.285295ms)
+  ✖ receipt import null (133.202503ms)
+  ✖ decide import false (110.017945ms)
+  ✖ receipt import false (126.635504ms)
+  ✖ decide import 0 (141.541262ms)
+  ✖ receipt import 0 (138.220173ms)
+  ✖ decide import "" (143.641883ms)
+  ✖ receipt import "" (132.142013ms)
+  ✖ decide import [] (129.117644ms)
+  ✖ receipt import [] (115.256034ms)
+  ✖ decide import {} (120.074984ms)
+  ✖ receipt import {} (123.210694ms)
+  ✖ decide import "invalid" (144.425032ms)
+  ✖ receipt import "invalid" (134.082584ms)
+  ✔ decide malformed JSON (110.620874ms)
+  ✔ receipt malformed JSON (115.225654ms)
+  ✔ decide missing file (139.117343ms)
+  ✔ receipt missing file (113.647244ms)
+  ✔ decide different seal (147.810723ms)
+  ✔ receipt different seal (126.356793ms)
+  ✖ decide falsy baseline (124.955554ms)
+  ✖ receipt falsy baseline (135.941243ms)
+  ✔ decide restored baseline (140.268113ms)
+  ✔ receipt restored baseline (151.404812ms)
+  ✖ receipt falsy smoke (152.290743ms)
+  ✔ decide restored smoke (138.944703ms)
+  ✔ receipt restored smoke (163.948432ms)
+✖ CLI decide and receipt reject invalid imported JSON and invalid stored fingerprints (3872.464156ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 18
+ℹ fail 27
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4722.118203
+
+✖ failing tests:
+
+test at scripts/imap/e2e/reuse.test.mjs:136:11
+✖ baseline null (21.932619ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(decision.reasons.includes('baseline: FINGERPRINT_SEAL_INVALID'))
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:140:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:136:3)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:142:11
+✖ smoke null (10.449909ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(receipt.reasons.includes('smoke: FINGERPRINT_SEAL_INVALID'))
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:146:44)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:142:3)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:11
+✖ baseline false (18.958239ms)
+  AssertionError [ERR_ASSERTION]: baseline fingerprint false
+  + actual - expected
+  
+  + 'REUSE_ALLOWED'
+  - 'FULL_RUN_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:136:3)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'REUSE_ALLOWED',
+    expected: 'FULL_RUN_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:142:11
+✖ smoke false (11.406929ms)
+  AssertionError [ERR_ASSERTION]: smoke fingerprint false
+  + actual - expected
+  
+  + 'REUSE_ALLOWED'
+  - 'FULL_RUN_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:145:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:142:3)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'REUSE_ALLOWED',
+    expected: 'FULL_RUN_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:11
+✖ baseline 0 (25.319669ms)
+  AssertionError [ERR_ASSERTION]: baseline fingerprint 0
+  + actual - expected
+  
+  + 'REUSE_ALLOWED'
+  - 'FULL_RUN_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:136:3)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'REUSE_ALLOWED',
+    expected: 'FULL_RUN_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:142:11
+✖ smoke 0 (11.08774ms)
+  AssertionError [ERR_ASSERTION]: smoke fingerprint 0
+  + actual - expected
+  
+  + 'REUSE_ALLOWED'
+  - 'FULL_RUN_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:145:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:142:3)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'REUSE_ALLOWED',
+    expected: 'FULL_RUN_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:136:11
+✖ baseline "" (16.949599ms)
+  AssertionError [ERR_ASSERTION]: baseline fingerprint ""
+  + actual - expected
+  
+  + 'REUSE_ALLOWED'
+  - 'FULL_RUN_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:139:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:136:3)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'REUSE_ALLOWED',
+    expected: 'FULL_RUN_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:142:11
+✖ smoke "" (7.898779ms)
+  AssertionError [ERR_ASSERTION]: smoke fingerprint ""
+  + actual - expected
+  
+  + 'REUSE_ALLOWED'
+  - 'FULL_RUN_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:145:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:142:3)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'REUSE_ALLOWED',
+    expected: 'FULL_RUN_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ decide import null (109.285295ms)
+  AssertionError [ERR_ASSERTION]: decide import null: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ receipt import null (133.202503ms)
+  AssertionError [ERR_ASSERTION]: receipt import null: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ decide import false (110.017945ms)
+  AssertionError [ERR_ASSERTION]: decide import false: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ receipt import false (126.635504ms)
+  AssertionError [ERR_ASSERTION]: receipt import false: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ decide import 0 (141.541262ms)
+  AssertionError [ERR_ASSERTION]: decide import 0: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ receipt import 0 (138.220173ms)
+  AssertionError [ERR_ASSERTION]: receipt import 0: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ decide import "" (143.641883ms)
+  AssertionError [ERR_ASSERTION]: decide import "": 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ receipt import "" (132.142013ms)
+  AssertionError [ERR_ASSERTION]: receipt import "": 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ decide import [] (129.117644ms)
+  AssertionError [ERR_ASSERTION]: import []: IMPORTED_FINGERPRINT_DIFFERS_FROM_CURRENT
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:190:23)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ receipt import [] (115.256034ms)
+  AssertionError [ERR_ASSERTION]: import []: IMPORTED_FINGERPRINT_DIFFERS_FROM_CURRENT
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:190:23)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ decide import {} (120.074984ms)
+  AssertionError [ERR_ASSERTION]: import {}: IMPORTED_FINGERPRINT_DIFFERS_FROM_CURRENT
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:190:23)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ receipt import {} (123.210694ms)
+  AssertionError [ERR_ASSERTION]: import {}: IMPORTED_FINGERPRINT_DIFFERS_FROM_CURRENT
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:190:23)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ decide import "invalid" (144.425032ms)
+  AssertionError [ERR_ASSERTION]: import "invalid": IMPORTED_FINGERPRINT_DIFFERS_FROM_CURRENT
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:190:23)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ receipt import "invalid" (134.082584ms)
+  AssertionError [ERR_ASSERTION]: import "invalid": IMPORTED_FINGERPRINT_DIFFERS_FROM_CURRENT
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:190:23)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ decide falsy baseline (124.955554ms)
+  AssertionError [ERR_ASSERTION]: decide falsy baseline: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ receipt falsy baseline (135.941243ms)
+  AssertionError [ERR_ASSERTION]: receipt falsy baseline: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:182:12
+✖ receipt falsy smoke (152.290743ms)
+  AssertionError [ERR_ASSERTION]: receipt falsy smoke: 
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:187:11)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/scripts/imap/e2e/reuse.test.mjs:182:4)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

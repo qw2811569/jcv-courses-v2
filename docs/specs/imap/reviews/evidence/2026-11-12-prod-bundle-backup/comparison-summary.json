@@ -1,0 +1,40 @@
+{
+  "defaultSha": "17fc4e2422dbcce5311ed47f0865c3e7f8bfd5a0",
+  "sourceCommit": "7322426749e678205681b244a00ddad599c0d286",
+  "sourceAncestorOfDefault": true,
+  "manifestSha256": "dd9852f1713cc4f44499971af98c3a7e0fd3b74e303829bb2c12cc083a033a78",
+  "manifestEntries": 1366,
+  "manifestCounts": {
+    "same": 102,
+    "newer-traceable": 7,
+    "dependency": 1255,
+    "missing-default": 2
+  },
+  "onlyDefaultScope": "all tracked blob entries in pinned default tree, minus explicitly mapped manifest destinations; includes unrelated courses, tests, evidence and archives, not a list of missing deployment files",
+  "defaultTrackedBlobs": 8372,
+  "mappedDistinctRepoPaths": 109,
+  "onlyDefaultCount": 8263,
+  "jc19DirectVerification": {
+    "entries": 95,
+    "matches": 95,
+    "counts": {
+      "same": 90,
+      "newer-traceable": 5
+    }
+  },
+  "mapping": {
+    "first-release.mjs": "migration/industry-map/o1-production-20261009/first-release.mjs",
+    "ops/jcv-imap.service": "migration/industry-map/o1-production-20261009/jcv-imap.service",
+    "ops/jcv-imap-watchdog.service": "migration/industry-map/o1-production-20261009/jcv-imap-watchdog.service",
+    "ops/jcv-imap-watchdog.timer": "migration/industry-map/o1-production-20261009/jcv-imap-watchdog.timer",
+    "ops/jcv-imap.timer": "scripts/imap/units/jcv-imap.timer",
+    "ops/nginx-location.conf.template": "migration/industry-map/o1-production-20261009/nginx-location.conf.template",
+    "ops/run-production.sh": "migration/industry-map/o1-production-20261009/run-production.sh",
+    "source-metadata/package.json": "package.json",
+    "source-metadata/package-lock.json": "package-lock.json"
+  },
+  "generatedRuntimePaths": [
+    "package.json",
+    "package-lock.json"
+  ]
+}

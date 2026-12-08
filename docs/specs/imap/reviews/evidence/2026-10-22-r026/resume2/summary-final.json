@@ -1,0 +1,162 @@
+{
+  "schema": "p4-imap-r026-budget-hold/v1",
+  "status": "HOLD_UNDEPLOYED_FINMIND_DAILY_BUDGET",
+  "at": "2026-10-22(Thu) 10:29:15 +0800",
+  "deadline": "2026-10-22(Thu) 14:30:00 +0800",
+  "r026Commit": "d3db02b18ddc3ab8f679d4d5814a64acb2ddb82f",
+  "sourceCommit": "3b8e259a5d03faaef5c5eeb070b5ccc3a74424f0",
+  "sourceDiff": "2 modified runtime files plus 2 migration additions; 28 renderer/client/assets identical; source tests already reviewed; no new tar",
+  "newTarBuilt": false,
+  "releaseUploaded": false,
+  "approvalChanged": false,
+  "dropinChanged": false,
+  "deployed": false,
+  "rebuilt": false,
+  "rolledBack": false,
+  "newAttempt": false,
+  "newFullRelease": false,
+  "dailyCounter": {
+    "calls": 17,
+    "date": "2026-10-22",
+    "dateLabel": "2026-10-22(Thu)",
+    "limit": 20
+  },
+  "remainingDailyCalls": 3,
+  "accountStatus": {
+    "quotaExit": 0,
+    "quota": {
+      "used": 191,
+      "limit": 6000,
+      "remaining": 5809,
+      "checkedAt": "2026-10-22T02:25:08.735Z"
+    }
+  },
+  "accountOnlyRequestsThisTurn": 1,
+  "manualDataEndpointRequests": 0,
+  "pipelineCallsThisTurn": 0,
+  "budgetEstimate": [
+    {
+      "scenario": "rebuild-now",
+      "evaluationDateLabel": "2026-10-21(Wed)",
+      "planFinmindEndpoints": 16,
+      "fullReplayComplete": false,
+      "estimatedCalls": 17,
+      "accountPreflightCalls": 1
+    },
+    {
+      "scenario": "tonight-full",
+      "evaluationDateLabel": "2026-10-22(Thu)",
+      "planFinmindEndpoints": 16,
+      "fullReplayComplete": false,
+      "estimatedCalls": 17,
+      "accountPreflightCalls": 1
+    }
+  ],
+  "requiredForNowAndOneEveningFull": 34,
+  "estimateBoundary": "Read-only exact URL/cache/hash/validation inspection, no fetch. Current 16 FinMind URLs are unverified G-DATA-03; tonight estimated using the current cache state, not a guaranteed future count. No counter/cache changes. Separate manual account-only query follows existing operator quota probe and is not recorded by pipeline counter.",
+  "program": "/opt/jcv-imap/releases/b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+  "manifestSha256": "868980be590c7970e80674579dfa1515fc09b7c58bdc38c1c69b81144f47cf85",
+  "effectiveTimeout": "20min",
+  "lockFiles": [
+    {
+      "name": "finmind-budget.flock",
+      "type": "file",
+      "inode": 5537
+    },
+    {
+      "name": "publish.flock",
+      "type": "file",
+      "inode": 52626
+    },
+    {
+      "name": "run.lock",
+      "type": "file",
+      "inode": 47637
+    }
+  ],
+  "reader": {
+    "releaseId": "20261020-1510-342031b8",
+    "release": {
+      "coverage": {
+        "directions": 20,
+        "notRepriced": [],
+        "repriced": 20
+      },
+      "earlyComparison": null,
+      "files": {
+        "assets/fonts/InterVariable.woff2": {
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        "assets/fonts/OFL.txt": {
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        },
+        "data/stocks.json": {
+          "bytes": 2810469,
+          "sha256": "a9931d8008835030094b378bfaf6fba761adf86b81f54baf72134cc1c7949c29"
+        },
+        "index.html": {
+          "bytes": 213652,
+          "sha256": "00188a738abf4f56bc9c44d6f2b4b523212b1a16ad46263121cecea2f9a542b3"
+        },
+        "packet.json": {
+          "bytes": 90565,
+          "sha256": "66fb08cb3e8933c14a0bad1e4389fa91f51e9fd4a0a4e9e7b48cbc0118f72f27"
+        }
+      },
+      "fullMarketTradeDate": "2026-10-15",
+      "judgment": {
+        "approvedAt": "2026-10-09",
+        "bundleId": "2026-10-09-c",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      },
+      "marketTradeDate": "2026-10-20",
+      "releaseId": "20261020-1510-342031b8",
+      "rubric": {
+        "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+        "version": "2026-10-09-negval"
+      },
+      "schema": "imap.public-release/v1",
+      "scope": "critical-early"
+    },
+    "packet": {
+      "bytes": 90565,
+      "sha256": "66fb08cb3e8933c14a0bad1e4389fa91f51e9fd4a0a4e9e7b48cbc0118f72f27"
+    },
+    "nativeAndReaderExact": true
+  },
+  "existingFailureReason": "G-DATA-03",
+  "p2": {
+    "rc": 0,
+    "stdout": "MainPID=683\nNRestarts=0\nActiveState=active\n",
+    "stderr": ""
+  },
+  "p2Health": "200",
+  "accessClosed": {
+    "at": "2026-10-22(Thu) 10:27:27 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "newSshRejected": true,
+    "probeExit": 255,
+    "dedicatedDeployReaderKeysPreserved": true
+  },
+  "ephemeralKeysDeleted": true,
+  "checksScheduled": {
+    "2026-10-22(Thu) 15:25": false,
+    "2026-10-22(Thu) 18:45": false
+  },
+  "checksNotScheduledReason": "deployment success prerequisite absent",
+  "boundary": "Safe undeployed stop only. Existing failed service/data gate retained, not repaired. No new v3.4 full release, 30min timeout or post-deployment watchdog acceptance. No browser/staging/Telegram/merge.",
+  "sharedContext": {
+    "status": "PASS",
+    "revision": 81,
+    "stateSha256": "06b425b038a7b356b1e29ae345d6f58b7b70675d450cdb35a87a51b431c77c78",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+  },
+  "nativeReceipt": {
+    "path": "/home/chenkuichen/.config/jcv-development/evidence/p4-imap-r026-budget-hold-20261022-102941-native.json",
+    "sha256": "41b801d750940ff380764ca0ca27dc91e250963eb3d8798b7132664bafea0d78"
+  }
+}

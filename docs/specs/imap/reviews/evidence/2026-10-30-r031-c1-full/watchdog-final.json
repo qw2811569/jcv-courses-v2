@@ -1,0 +1,86 @@
+{
+  "at": "2026-10-30(Fri) 18:54:08 +0800",
+  "watchdog": "MainPID=0\nResult=success\nExecMainStartTimestamp=Fri 2026-10-30 10:35:00 UTC\nExecMainExitTimestamp=Fri 2026-10-30 10:35:01 UTC\nExecMainStatus=0\nId=jcv-imap-watchdog.service\nActiveState=inactive\nSubState=dead\nInvocationID=bef83b15fa9648318521fd1c3ac010e9\n",
+  "publisher": "TimeoutStartUSec=30min\nMainPID=0\nResult=success\nExecMainStatus=0\nId=jcv-imap.service\nActiveState=inactive\nInvocationID=e37fcb237a91458f9ed65ef18f8afd1d\n",
+  "journal": [
+    {
+      "at": "2026-10-30(Fri) 18:35:00.494525 +0800",
+      "invocationId": null,
+      "message": "Starting JCV IMAP production watchdog..."
+    },
+    {
+      "at": "2026-10-30(Fri) 18:35:01.729780 +0800",
+      "invocationId": "bef83b15fa9648318521fd1c3ac010e9",
+      "message": {
+        "schema": "imap.status/v1",
+        "activeReleaseId": "20261030-1830-4c948b8d",
+        "status": "normal",
+        "reasonCode": "OK",
+        "scope": "full",
+        "lastAttemptAt": "2026-10-30T10:31:51.287Z",
+        "lastSuccessAt": "2026-10-30T10:31:51.287Z",
+        "notificationPending": false,
+        "nextExpectedAt": "2026-11-02T19:30:00+08:00"
+      }
+    },
+    {
+      "at": "2026-10-30(Fri) 18:35:01.832133 +0800",
+      "invocationId": null,
+      "message": "jcv-imap-watchdog.service: Deactivated successfully."
+    },
+    {
+      "at": "2026-10-30(Fri) 18:35:01.833048 +0800",
+      "invocationId": null,
+      "message": "Finished JCV IMAP production watchdog."
+    },
+    {
+      "at": "2026-10-30(Fri) 18:35:01.835192 +0800",
+      "invocationId": null,
+      "message": "jcv-imap-watchdog.service: Consumed 1.589s CPU time."
+    }
+  ],
+  "journalSha256": "077063cc0709ef7fb7f398392e0031a4f9f00ed5e91634d152870db04c975b17",
+  "status": {
+    "schema": "imap.status/v1",
+    "scope": "full",
+    "status": "normal",
+    "reasonCode": "OK",
+    "activeReleaseId": "20261030-1830-4c948b8d",
+    "previousReleaseId": "20261030-1510-ce52b4a9",
+    "lastAttemptAt": "2026-10-30T10:31:51.287Z",
+    "lastSuccessAt": "2026-10-30T10:31:51.287Z",
+    "nextExpectedAt": "2026-11-02T19:30:00+08:00",
+    "consecutiveFailures": 0,
+    "notificationPending": false,
+    "earlyConfirmed": true,
+    "earlyMismatch": false,
+    "lastFailure": {
+      "attemptedAt": "2026-10-29T14:40:06.575Z",
+      "reasonCode": "G-DATA-03"
+    },
+    "lastAttemptAtLabel": "2026-10-30(Fri) 18:31:51.287000 +0800",
+    "lastSuccessAtLabel": "2026-10-30(Fri) 18:31:51.287000 +0800",
+    "nextExpectedAtLabel": "2026-11-02(Mon) 19:30:00.000000 +0800",
+    "earlyComparison": {
+      "state": "earlyConfirmed",
+      "earlyReleaseId": "20261030-1510-ce52b4a9",
+      "fullReleaseId": "20261030-1830-4c948b8d"
+    }
+  },
+  "packet": {
+    "bytes": 89630,
+    "sha256": "410df09d1fdba4e1239346fe256fc81f48e4dc2a952928056bfa88ff1f0d355c"
+  },
+  "counter": {
+    "calls": 15,
+    "date": "2026-10-30",
+    "dateLabel": "2026-10-30(Fri)",
+    "limit": 40
+  },
+  "quotaSha256": "dfc4350ad3eeb6dde971de39df5690202e205e6435979fe888e345e6c337cc59",
+  "pendingNotification": {
+    "attemptedAt": "2026-10-30T10:05:01.342Z",
+    "reasonCode": "IMAP_DEADLINE_MISSED"
+  },
+  "noBusy": true
+}

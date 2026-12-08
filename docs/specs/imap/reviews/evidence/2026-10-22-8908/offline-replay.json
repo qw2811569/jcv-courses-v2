@@ -1,0 +1,42 @@
+{
+  "status": "PASS_OFFLINE_MARKET_INGEST_ONLY",
+  "tradeDate": "2026-10-21(Wed)",
+  "baselineTradeDate": "2026-10-15(Thu)",
+  "baselineSha256": "30e17add2cadf9782de847cd60e716f8addec8b96c545069ead86a3e49c9927d",
+  "baselineUnchanged": true,
+  "networkCalls": 0,
+  "replayedResponses": 20,
+  "universeSha256": "0f9d5abaa5c09a029120b1c0ce788d0fa923d5071e2bd5f2ae1346102554d8ec",
+  "stocks": 1984,
+  "transfers": [
+    {
+      "code": "8908",
+      "date": "2026-10-16",
+      "kind": "market-transfer",
+      "url": "https://www.twse.com.tw/rwd/zh/company/newlisting?response=json",
+      "rawSha256": "5bacd57581159fef5c2f4d61509b54b133db2aa12e397b33732ca3705348c67b",
+      "record": {
+        "fromMarket": "TPEx",
+        "toMarket": "TWSE",
+        "officialRow": [
+          "8908",
+          "欣雄",
+          "115.07.27",
+          "朱文煌",
+          "3,153,327",
+          "",
+          "115.09.15",
+          "115.09.24",
+          "",
+          "115.10.16",
+          "第一金",
+          "",
+          "櫃轉市"
+        ]
+      },
+      "sourceBytesLength": 97726
+    }
+  ],
+  "snapshotSha256": "93b2bffb147a3940fae67c2d6313b554fa65c9e8855ea707cd82a8dda877c4ca",
+  "boundary": "No full runLive, render, publish, production mutation or FinMind request."
+}

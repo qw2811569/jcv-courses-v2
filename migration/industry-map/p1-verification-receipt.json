@@ -1,0 +1,159 @@
+{
+  "schema": "imap.p1-verification/v1",
+  "status": "LOCAL_VERIFIED_PENDING_CLAUDE_REVIEW",
+  "implementer": "Codex",
+  "crossModelReviewer": "Claude (pending)",
+  "date": "2026-10-08(Thu)",
+  "environment": {
+    "physicalCwd": "/home/chenkuichen/app/jcv-courses.worktrees/imap-p1",
+    "host": "jcv-code-dev",
+    "project": "serious-courage-498515-g0",
+    "sharedContextRevision": 2,
+    "node": "v24.13.1"
+  },
+  "tests": {
+    "test:imap": {
+      "exitCode": 0,
+      "passed": 114,
+      "failed": 0
+    },
+    "npm test": {
+      "exitCode": 0,
+      "passed": 64,
+      "failed": 0,
+      "includesFrozen": true
+    },
+    "check:frozen": {
+      "exitCode": 0,
+      "files": 105
+    },
+    "verify:build": {
+      "exitCode": 0,
+      "outputs": 6
+    },
+    "check:all": {
+      "exitCode": 1,
+      "passed": 29,
+      "failed": 20,
+      "baselineCommit": "2c542fac390f40705ba66ceb5c8424fc90ec78fa",
+      "baselinePassed": 29,
+      "baselineFailed": 20,
+      "stepStatusDifferences": [],
+      "archiveNewFailures": 0,
+      "failures": [
+        "check-shipped-materials.mjs",
+        "check-conditional-appendix.mjs",
+        "check-conditional-appendix-mutation.mjs",
+        "check-conditional-surface.mjs",
+        "check-conditional-surface-mutation.mjs",
+        "check-content-seams.mjs",
+        "check-final-checklist.mjs",
+        "check-flow-layout.mjs",
+        "check-flow-locations.test.mjs",
+        "check-figures-render.mjs",
+        "check-outreach-facts.mjs",
+        "check-doc-counts.mjs",
+        "check-valuation-units.mjs",
+        "check-cross-doc-facts.mjs",
+        "check-current-course-sync.mjs",
+        "check-native-receipt-evidence.mjs",
+        "check-owner-status-behavior.mjs",
+        "check-manifest-provenance.mjs",
+        "check-tracked-validation-assets.mjs",
+        "check-run-all-wiring-mutation.mjs"
+      ],
+      "note": "20/20 baseline failures match. The historical report listed 18; the two index gates also fail because run-all rewrites source-manifest.json. After restoring the original bytes, both gates independently PASS."
+    }
+  },
+  "oracle": {
+    "appendixA": "20/20 rank, direction, representative, total and six-component rows match",
+    "appendixD": "20/20 rank, representative, total and six-component rows match; space compared as displayed, missing quality normalized to —",
+    "priority": [
+      "6213",
+      "3231"
+    ],
+    "watch": [
+      "1303",
+      "1560",
+      "3017"
+    ],
+    "scoreDirectionsCalls": 5,
+    "pageCallIndex": 1
+  },
+  "immutability": {
+    "archiveFiles": 1414,
+    "researchFiles": 91,
+    "imports": 17,
+    "piFiles": 2,
+    "unrestoredBaselineChanges": 0
+  },
+  "nativeTrace": {
+    "events": 16916,
+    "retiredPathEvents": 0,
+    "uncompressedSha256": "53c3a372c132f79b0f8ef23d1f690aa63c9451663c2da171781084a86a2741a8",
+    "compressedPath": "migration/industry-map/p1-native-file-events.log.gz"
+  },
+  "specConflicts": [],
+  "scopeLimitations": [
+    "Only legacy reproduction and package A integration; no v2, live data, scheduler, publication, deployment, PR or merge.",
+    "Provider row-order normalization belongs to the future assembler; legacy reproduction accepts the exact frozen input bytes.",
+    "Cross-model acceptance is pending Claude review."
+  ],
+  "logs": [
+    {
+      "path": "migration/industry-map/p1-archive-final.log",
+      "bytes": 252,
+      "sha256": "544bccd2af25861ac834b0de9f3fec366b9218e54c0c802006e8050b559bf88b"
+    },
+    {
+      "path": "migration/industry-map/p1-check-all-baseline.log",
+      "bytes": 52259,
+      "sha256": "525f849f870cbf1b37e3f2ed06f4d5b78b31f265ce7c38ae83a41d223420d166"
+    },
+    {
+      "path": "migration/industry-map/p1-check-all.log",
+      "bytes": 51437,
+      "sha256": "8d80bf88b009dfae19215abe52793ef90dd9b3d4cd56183eacfa13d5b1adb4c0"
+    },
+    {
+      "path": "migration/industry-map/p1-check-frozen.log",
+      "bytes": 187,
+      "sha256": "d593520097e02e9622db3d0975e0596fb3fd28eb35ff325378528a96b5e80b48"
+    },
+    {
+      "path": "migration/industry-map/p1-native-sandbox.log",
+      "bytes": 224,
+      "sha256": "025d7a001895c2c37cd59a9830697c6f60f95527a124b0dac3c2c2599d288293"
+    },
+    {
+      "path": "migration/industry-map/p1-npm-test.log",
+      "bytes": 8294,
+      "sha256": "281dd3801c3c27f711aab8601f83fea204665912704c415009de371dd8a41f47"
+    },
+    {
+      "path": "migration/industry-map/p1-research-final.log",
+      "bytes": 156,
+      "sha256": "01ea1d0234b8ea8118aa6f50a704d10c5e090467cdfedd175fd367e1d0bd38f8"
+    },
+    {
+      "path": "migration/industry-map/p1-test-imap.log",
+      "bytes": 8299,
+      "sha256": "fb81a85708918e796a1d325a40894331212dfe548eec237dc0fb76ce5cef4175"
+    },
+    {
+      "path": "migration/industry-map/p1-tracked-assets.log",
+      "bytes": 189,
+      "sha256": "86e7163ed0c4e086647f14319c6a0b599cc5c206d2c753855e7fcc59cfb931cf"
+    },
+    {
+      "path": "migration/industry-map/p1-verify-build.log",
+      "bytes": 1012,
+      "sha256": "219bc7a4ce6b78bc43e8b5ec105ce92d7c17b139aeb63b6a23eb6b0d263ac2e2"
+    },
+    {
+      "path": "migration/industry-map/p1-wiring-mutation.log",
+      "bytes": 4504,
+      "sha256": "6559d407b7f064116c4eb197cdb13b74d7712b616fd2f0354a9f387787a36a92"
+    }
+  ]
+}

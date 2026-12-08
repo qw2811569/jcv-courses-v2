@@ -1,0 +1,371 @@
+{
+  "schema": "h1-lesson-sources/v1",
+  "capturedAt": "2026-11-13T06:05:22.026829+00:00",
+  "lessonsFrozenBeforeExamKeywordExtraction": true,
+  "tasks": [
+    {
+      "task": "JC-5",
+      "title": "IMAP FinMind 金鑰改 P4 自己的顯式設定",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "major：覆寫路徑直接插入 systemd Environment，百分比、引號及反斜線未跳脫；需修正並補回歸。其餘未見問題。sandbox shell 故障，本輪依 worker 完整 diff、原始碼及實跑輸出做獨立靜態覆核，未自行重跑。",
+          "at": 1794399752927,
+          "head": "3f1985bdf916c9f7755963be60760bb28ec2e108",
+          "by": "t27"
+        },
+        {
+          "round": 2,
+          "result": "report",
+          "text": "第二輪未發現 blocker／major／minor，第一輪路徑跳脫問題已解決。因 bwrap shell 啟動失敗，reviewer 依最終提交完整 diff、原始碼與 worker 實跑證據獨立靜態覆核；未自行原生核對或重跑測試。",
+          "at": 1794401717310,
+          "head": "c195ee9507df2b7fdbcff5b2fcf0a81e0c0529d1",
+          "by": "t27"
+        }
+      ],
+      "reviewsCanonicalSha256": "95ed63b0bb94a19a0a2124d5c38a393ce21b80d8621940773d5b7962acaa3d7a"
+    },
+    {
+      "task": "JC-6",
+      "title": "PR #34 monitor outbox 16MiB guard 核對補缺",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "同一輪以完整原件文字完成唯讀靜態審查，沒有 blocker／major；bwrap 阻擋 reviewer 親跑，測試依作者原始輸出。test:imap 待作者收尾，必要 Claude exact-head 仍待審。",
+          "at": 1794418392899,
+          "head": "3aad17bb0ba247aa5d974f230b0a93fb318e93aa",
+          "by": "t3r"
+        }
+      ],
+      "reviewsCanonicalSha256": "b4ec6cfe5f5c20a4c8fcc72417eb9dfc8f2ff29a16aef43df22ff0aa70ed7aec"
+    },
+    {
+      "task": "JC-7",
+      "title": "P4 規則補三條：工作樹測試、雲端環境、回報格式",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "無 blocker、major、minor；已核完整需求、差異及作者本輪收據。審查者沙箱無法執行命令，測試與雜湊未由審查者重跑。",
+          "at": 1794422339798,
+          "head": "e37aeff39050af867a7f2ae86da544b48467e203",
+          "by": "t47"
+        }
+      ],
+      "reviewsCanonicalSha256": "e313d7e5602c596c25dcbfb82aab81be2637716ba36126ee93df4d85b5f74e44"
+    },
+    {
+      "task": "JC-9",
+      "title": "IMAP 段 1：v3.4（#9）整合回預設分支",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "Claude 唯讀審查：產品 blocker 0／major 0／minor 5；原合併門僅就歷史整合由 R030＋R031-C1 涵蓋。Tasks squash 限制已由 Assistant 指定本人 GitHub merge commit 緩解；同 head CI 仍待。",
+          "at": 1794428885323,
+          "head": "68574d7338fe2621fe92103dedf3947c9785ba7b",
+          "by": "t4p"
+        }
+      ],
+      "reviewsCanonicalSha256": "14c8e93670fa6c1feffc41d9a0a2c08381629e5a547219c81034d2ec84b4d754"
+    },
+    {
+      "task": "JC-10",
+      "title": "IMAP 段 2：v3.5（#23）＋裁示收據（#8）整合",
+      "reviewsPresent": false,
+      "reviews": null,
+      "reviewsCanonicalSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "task": "JC-11",
+      "title": "IMAP 段 3：v3.5.1（#31）整合",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "Claude 唯讀審查：blocker 0、major 0、minor 3。minor 為 monitor/reader 啟動依賴與就緒、15 分鐘 CI 超時風險、permissions 未查 X_OK；部署前另案處理。親跑 frozen 105 檔通過；本機 1007/61/3 測試收據綁同 head。CI 與原生 owner 門 pending。",
+          "at": 1794450908168,
+          "head": "bcdba8b4fe81df98bce95b678b852428c6755172",
+          "by": "t5s"
+        },
+        {
+          "round": 2,
+          "result": "report",
+          "text": "Claude 第二輪：blocker 0、major 0；2 新 minor（待確認事件持續失敗的維運說明、reader 案例命名）及原 3 minor 保留。退出碼修正與同測 RED/PASS 成立。親跑 reader 9/9、frozen 105 檔；主責同 head 64/1007/65/3 全過，CI／native 仍 pending。",
+          "at": 1794454647484,
+          "head": "eb822b9b0f88b69fa710dfca518b747e399c83ac",
+          "by": "t5s"
+        }
+      ],
+      "reviewsCanonicalSha256": "8d5b5b097a9a206749500d30c281437fca9ef8d7024eb1c0127d23f51b6d56a0"
+    },
+    {
+      "task": "JC-12",
+      "title": "IMAP 段 4：outbox 寫前容量保護（#34）整合",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "Claude 精確 head 審查：無 blocker/major；3 minor 待後續：+1 byte 顯式斷言、重啟子程序 timeout、滿檔 runbook；native/手機/一小時門仍 pending。",
+          "at": 1794462565973,
+          "head": "faaa43268d1230d9691cfafdc4957f784e09498d",
+          "by": "t69"
+        }
+      ],
+      "reviewsCanonicalSha256": "7b6d8a8a60d56cbd0cb2dba3ce37e5f5bbbabe8bf19d95b18cdef0421d2434d6"
+    },
+    {
+      "task": "JC-13",
+      "title": "CI 設定清理：移除疊層暫時觸發、hosted 釘 ubuntu-24.04",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "審查未完成：reviewer 所有唯讀命令被 bwrap loopback Operation not permitted 阻擋，無法判定 major/minor；不可視為通過。",
+          "at": 1794460632162,
+          "head": "dc62a44777d43f966d072e721eaf17963922fbca",
+          "by": "t68"
+        },
+        {
+          "round": 2,
+          "result": "report",
+          "text": "Assistant（Claude）唯讀複審 dc62a44：blocker 0、major 0、minor 0。只改 p4-ci.yml 3 行：PR 觸發只留預設分支；兩處 hosted runs-on 由 ubuntu-latest 改 ubuntu-24.04，self-hosted 標籤與 dispatch 判斷不變。codex reviewer 因沙箱故障無法啟動，改由 Assistant 審。",
+          "at": 1794460845500,
+          "head": "dc62a44777d43f966d072e721eaf17963922fbca",
+          "by": "t64"
+        }
+      ],
+      "reviewsCanonicalSha256": "71e179de8ba6bcb2c1e838a251f5d14f64dc0fb8553c6ca5ea6b0175a9635328"
+    },
+    {
+      "task": "JC-14",
+      "title": "IMAP 段 5A：安全讀取與安全失敗訊息（#10）整合",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "Claude：1 major（回滾會誤顯示歷史失敗原因），6 minor；完整測試通過，root-only pending；修正後需追加審查輪次。",
+          "at": 1794466070780,
+          "head": "86550d41edb8427735c563d3ac60e95c31e0eda3",
+          "by": "t6h"
+        },
+        {
+          "round": 2,
+          "result": "report",
+          "text": "Claude 第二輪：fa30409 無 blocker／major，回滾文案修復已獨立 RED/GREEN 驗證；minor 與 root-only pending 已列 proof。",
+          "at": 1794467821412,
+          "head": "fa30409e132de0d52032fd0b5dab5a835b2df843",
+          "by": "t6h"
+        }
+      ],
+      "reviewsCanonicalSha256": "9fdb7b048780bf5c2b45eb236e459a4970009b211a8135ae0d36dcc3ba50047e"
+    },
+    {
+      "task": "JC-17",
+      "title": "測試機連線金鑰搬到 P4 自己的位置",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "同一提交的供稿靜態審查無 blocker/major/minor；sandbox bwrap 失敗，未自行核實版本或實跑。SSH 失敗如實保留。reviewer 所列操作與引用搜尋收據已補入 proof，PR 由 ready 建立。",
+          "at": 1794481521793,
+          "head": "3847d20b2a5d0e40a394bc605f0e430c5b851e9f",
+          "by": "t73"
+        },
+        {
+          "round": 2,
+          "result": "report",
+          "text": "Assistant（Claude）代審 3847d20：0 blocker／0 major／0 minor。只改 staging.py 兩個預設路徑、STAGING.md 說明、新增路徑測試（預設與環境變數覆寫）；無金鑰內容進 repo；實查新目錄 700、私鑰與 known_hosts 600、P2 原檔仍在；真實連線 NATIVE_IDENTITY_PASS、VM TERMINATED、費用區間已記。reviewer 沙箱 bwrap 失敗，故由 Assistant 審。",
+          "at": 1794482960044,
+          "head": "3847d20b2a5d0e40a394bc605f0e430c5b851e9f",
+          "by": "t64"
+        }
+      ],
+      "reviewsCanonicalSha256": "a9c310566588d2a5fe262c6549bfe5295c24bf678fa4c54a700ab2dd7249606c"
+    },
+    {
+      "task": "JC-18",
+      "title": "標明 repo 裡的 CI 控制程式是舊版",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "審查未完成：reviewer 第一個唯讀命令遭 bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted 阻擋，未讀 diff 或重跑測試，無法判定通過；施工者 npm test 與 check:frozen 通過。",
+          "at": 1794481725305,
+          "head": "909498ebc31153a7aa212a8a4b2dc6ea868c87d5",
+          "by": "t75"
+        },
+        {
+          "round": 2,
+          "result": "report",
+          "text": "第二輪仍未完成：首個讀取 reviewer.md 的命令即遭 bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted 阻擋；diff、文件與測試均未獨立核驗，不能判定通過。",
+          "at": 1794481840315,
+          "head": "909498ebc31153a7aa212a8a4b2dc6ea868c87d5",
+          "by": "t75"
+        },
+        {
+          "round": 3,
+          "result": "report",
+          "text": "Assistant（Claude）代審 909498e：0 blocker／0 major／0 minor。只改 docs/ops/ci-p4.md、scripts/ci/README.md；jcv-ops 連結（main、ci-control/、docs/ci-control-audit.md）實查存在；CI_ACCEPTANCE.md 第 504–505、518–519 行與第 693 行欄位正確；C1–C3 現況與 t2d 更新一致；無秘密。reviewer 沙箱 bwrap 失敗，故由 Assistant 審。",
+          "at": 1794482018219,
+          "head": "909498ebc31153a7aa212a8a4b2dc6ea868c87d5",
+          "by": "t64"
+        }
+      ],
+      "reviewsCanonicalSha256": "cb54c7ca9c18b868938dc069a6337a9f20fac1d16b6c79dc5841c476fe8eff92"
+    },
+    {
+      "task": "JC-19",
+      "title": "唯讀核對：正式機產業地圖程式是否都已收回 GitHub",
+      "reviewsPresent": false,
+      "reviews": null,
+      "reviewsCanonicalSha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "task": "JC-20",
+      "title": "唯讀體檢：產業地圖 harness 是優化還是只過濾",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "Claude 獨立唯讀審查：0 blocker、2 major（跨任務教訓採用鏈低估、repo AGENTS 技能段來源錯引）、10 minor；frozen 105檔與diff通過。已受理修正，修正版需追加審查額度，未視為通過。",
+          "at": 1794493737348,
+          "head": "e62c891847168574a39e2541503ad4c6733f17f2",
+          "by": "t7t"
+        },
+        {
+          "round": 2,
+          "result": "report",
+          "text": "Claude 第二輪：0 blocker、1 major（派工要求早於規則持久化，L3採用因果未證）、3 minor（風險名稱、證據票清單、CI手動選hosted與非同head）；frozen105檔與diff通過。將補明缺少的採用環，修正版需追加複審。",
+          "at": 1794494821920,
+          "head": "1a7481f7c1d02c310f5e738b232b8ee876a8e2a3",
+          "by": "t7t"
+        },
+        {
+          "round": 3,
+          "result": "report",
+          "text": "Claude 第三輪窄審：0 blocker、0 major、3 minor。確認第二輪採用因果與三項修正成立；42列36/3/3/0/0、frozen105檔、diff與來源雜湊通過。Proof的CI摘要修正；L2子類引號語意與額外早期補法證據保留為非必修註記，提交不變。",
+          "at": 1794495776308,
+          "head": "f9c98e4e2b1bc17b6c0e64918c353900d0765609",
+          "by": "t7t"
+        }
+      ],
+      "reviewsCanonicalSha256": "f7789938d62e78c0d9d5d14f9bd865e378a7f72f479db4303ec3b49a24de0ef2"
+    },
+    {
+      "task": "JC-21",
+      "title": "把正式機產業地圖封包清單收回 GitHub，補完逐檔核對",
+      "reviewsPresent": true,
+      "reviews": [
+        {
+          "round": 1,
+          "result": "report",
+          "text": "Claude 獨立唯讀審查：0 blocker、0 major、6 minor。manifest、tar 全部內容、四類筆數、95 筆及測試均獨立重驗；完整 minor 與處置附 proof，HEAD 未再修改。",
+          "at": 1794495907758,
+          "head": "28cbb8fa83973681ba81ab425e37cea9d5fe1784",
+          "by": "t7y"
+        }
+      ],
+      "reviewsCanonicalSha256": "2c9e4fd98bd4333bc9577fe903692e346d8f039dbfe815669af14af624b5adc7"
+    }
+  ],
+  "initialLessonSha256": "b93e60379fc0dbc651fca76f30207e346fa5d2dd6f7434873a83948b65cef2a3",
+  "ruleFiles": [
+    {
+      "path": "CLAUDE.md",
+      "sha256": "8441d75c1a4aa1e9fdcce6f2f5c7c06336e5e19bb4909161945fb72c6a72e7c7",
+      "lines": 58
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "20a05678b8d126dbda69b103b3cef267751ff9c9db5fb8952b97fa8629009689",
+      "lines": 36
+    }
+  ],
+  "baselineFiles": [
+    {
+      "path": "docs/specs/imap/improvement/2026-11-13-baseline.md",
+      "sha256": "08fa7c2d655cc6621f4f415924340e20b08b37c5ec69db674bffa1faa8143728"
+    },
+    {
+      "path": "docs/specs/imap/improvement/data/2026-11-13-baseline.json",
+      "sha256": "4f00ce0b06623980bf1ec71970357062a3563bdd8b23ec91c8e8ba57b604b17c"
+    }
+  ],
+  "lessonSupport": [
+    {
+      "lesson": 1,
+      "tasks": [
+        "JC-5",
+        "JC-14",
+        "JC-11"
+      ],
+      "majorTasks": [
+        "JC-5",
+        "JC-14"
+      ]
+    },
+    {
+      "lesson": 2,
+      "tasks": [
+        "JC-5",
+        "JC-14",
+        "JC-12"
+      ],
+      "majorTasks": [
+        "JC-5",
+        "JC-14"
+      ]
+    },
+    {
+      "lesson": 3,
+      "tasks": [
+        "JC-20",
+        "JC-21"
+      ],
+      "majorTasks": [
+        "JC-20"
+      ]
+    }
+  ],
+  "supplementalEvidence": [
+    {
+      "task": "JC-5",
+      "path": "imap-finmind-p4-p1-env-l-57a6/v4/reviewer-round-1.txt",
+      "excerpt": "worker 的 installer 驗證只比對文字，且 mock 了 systemd-analyze，無法攔截此問題。"
+    },
+    {
+      "task": "JC-14",
+      "path": "imap-5a-pr-10-proof-d5b1/v1/reviewer-transcript.txt",
+      "excerpt": "86550d4 只把 ['OK','IMAP_DEADLINE_MISSED'] 改成顯示「超過預期更新期限」；IMAP_ROLLED_BACK 不在這份名單裡，所以會掉進去顯示 state.lastFailure.message，也就是好幾天前某次失敗的文案。"
+    },
+    {
+      "task": "JC-20",
+      "path": "harness-proof-e588/v11/review-round1.txt",
+      "excerpt": "019e47b:AGENTS.md 只有 36 行，搜 codebase 結果 0 筆。"
+    },
+    {
+      "task": "JC-20",
+      "path": "harness-proof-e588/v11/review-round2.txt",
+      "excerpt": "規則寫進 CLAUDE.md:38、AGENTS.md:16 之前，派工的 AI（Assistant）就已經把同一條寫進 brief。"
+    },
+    {
+      "task": "JC-21",
+      "path": "github-proof-2ae8/v5/reviewer-report.txt",
+      "excerpt": "映射表補出處：預設分支上 <O1>/jcv-imap.timer 也存在（內容 c00a9a4b…），讀者會懷疑 timer 改對 scripts/imap/units/ 是挑雜湊挑出來的。"
+    }
+  ]
+}

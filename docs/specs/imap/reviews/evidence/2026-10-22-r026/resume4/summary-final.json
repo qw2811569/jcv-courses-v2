@@ -1,0 +1,194 @@
+{
+  "schema": "p4-imap-r026-static-deploy/v1",
+  "status": "PASS_STATIC_PROGRAM_INSTALL_NOT_PUBLISHED",
+  "at": "2026-10-22(Thu) 11:07:23 +0800",
+  "authorization": "IMAP-R026 continuation2",
+  "r026Commit": "d3db02b18ddc3ab8f679d4d5814a64acb2ddb82f",
+  "sourceCommit": "3b8e259a5d03faaef5c5eeb070b5ccc3a74424f0",
+  "tarSha256": "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+  "manifestSha256": "79c7f8a8e020a565c4351c17aceea3077d914a5513dba0f7b819642e21d453a4",
+  "installedFiles": 1352,
+  "runtimeDiffFiles": [
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "oldSha256": "3c430c172d48678c174244bb9b02dfc3ffd1824fa0016f95d58a7c550ce78521",
+      "newSha256": "d280cf0e2857b32a4fb0cf300211881919a6bbf78d4b8707fe888f0ae7ba75e8"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+      "oldSha256": "d0a2e16672028cf9bd7a09f0ef2178a7dca5e8afca2ea4a3036503199ab18da8",
+      "newSha256": "14b6d36494868c72bc8ef438cc8111c697f65dea1d9341b9ec2b1a98998761c1"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/twse-newlisting-20261022.json",
+      "newSha256": "5bacd57581159fef5c2f4d61509b54b133db2aa12e397b33732ca3705348c67b"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.mjs",
+      "newSha256": "5e6efa1396559c4032e02694234f481b4307824b7b17883fdfc4245214910044"
+    }
+  ],
+  "renderClientAssetsSame": 28,
+  "releaseBackup": {
+    "url": "https://github.com/qw2811569/jcv-courses/releases/tag/imap-artifacts-20261022",
+    "downloadSha256": "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+    "exactDownload": true,
+    "repoPrivate": true,
+    "webhooks": 0
+  },
+  "installation": {
+    "startedAt": "2026-10-22(Thu) 10:56:26 +0800",
+    "finishedAt": "2026-10-22(Thu) 10:56:28 +0800",
+    "program": "/opt/jcv-imap/releases/9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+    "effectiveTimeout": "30min",
+    "backupRoot": "/opt/jcv-imap/backups/v34-r026-static-20261022T105343",
+    "nativeHelpersAndTimersPreserved": true,
+    "notPublished": true
+  },
+  "newPublisherAttempt": false,
+  "rebuilt": false,
+  "newFullRelease": false,
+  "full8908PublishAccepted": false,
+  "reader": {
+    "releaseId": "20261020-1510-342031b8",
+    "scope": "critical-early",
+    "marketTradeDateLabel": "2026-10-20(Tue)",
+    "fullMarketTradeDateLabel": "2026-10-15(Thu)",
+    "packet": {
+      "bytes": 90565,
+      "sha256": "66fb08cb3e8933c14a0bad1e4389fa91f51e9fd4a0a4e9e7b48cbc0118f72f27"
+    },
+    "status": "stopped",
+    "existingFailureRetained": true
+  },
+  "budget": {
+    "dailyCounter": {
+      "calls": 17,
+      "date": "2026-10-22",
+      "dateLabel": "2026-10-22(Thu)",
+      "limit": 20
+    },
+    "remainingDailyCalls": 3,
+    "accountUserInfo": {
+      "quotaExit": 0,
+      "quota": {
+        "used": 192,
+        "limit": 6000,
+        "remaining": 5808,
+        "checkedAt": "2026-10-22T02:53:45.435Z"
+      }
+    },
+    "accountOnlyQueriesThisTurn": 1,
+    "pipelineCallsThisTurn": 0,
+    "manualDataEndpointCalls": 0,
+    "tonightEstimatedFullCalls": 17,
+    "tonightQuotaFailureExpectedDoNotRollback": true,
+    "zeroNetworkEstimate": "2026-10-22(Thu) 10:59:33 +0800"
+  },
+  "watchdog": {
+    "startLabel": "2026-10-22(Thu) 11:05:00 +0800",
+    "finishLabel": "2026-10-22(Thu) 11:05:01 +0800",
+    "invocationId": "1a218b6e988a4beb9fbd2aa42b024c55",
+    "result": "success",
+    "exitCode": 0,
+    "naturalTriggerProven": true,
+    "noBusy": true,
+    "fullJournalMessagesCaptured": true
+  },
+  "lockFiles": [
+    {
+      "name": "finmind-budget.flock",
+      "type": "file",
+      "inode": 5537
+    },
+    {
+      "name": "publish.flock",
+      "type": "file",
+      "inode": 52626
+    },
+    {
+      "name": "run.lock",
+      "type": "file",
+      "inode": 47637
+    }
+  ],
+  "p2": {
+    "health": "200",
+    "pm2MainPid": 683,
+    "restarts": 0,
+    "baselinePreserved": true
+  },
+  "schedules": [
+    {
+      "unit": "p4-r026-early-20261022",
+      "calendar": "2026-10-22 15:25:00 Asia/Taipei",
+      "target": "2026-10-22(Thu) 15:10 early",
+      "timerShow": "TimersCalendar={ OnCalendar=2026-10-22 15:25:00 Asia/Taipei ; next_elapse=Thu 2026-10-22 15:25:00 CST }\nNextElapseUSecRealtime=Thu 2026-10-22 15:25:00 CST\nActiveState=active\nFragmentPath=/run/user/1001/systemd/transient/p4-r026-early-20261022.timer\n",
+      "brief": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-early-20261022/brief.md",
+      "briefSha256": "6816c9a962dd9ec1a73d4be6fce9b5fc67a588ab1e47852e7ff87fb82ec2968d",
+      "runner": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-early-20261022/run.sh"
+    },
+    {
+      "unit": "p4-r026-full-20261023",
+      "calendar": "2026-10-23 18:45:00 Asia/Taipei",
+      "target": "2026-10-23(Fri) 18:30 full",
+      "timerShow": "TimersCalendar={ OnCalendar=2026-10-23 18:45:00 Asia/Taipei ; next_elapse=Fri 2026-10-23 18:45:00 CST }\nNextElapseUSecRealtime=Fri 2026-10-23 18:45:00 CST\nActiveState=active\nFragmentPath=/run/user/1001/systemd/transient/p4-r026-full-20261023.timer\n",
+      "brief": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-full-20261023/brief.md",
+      "briefSha256": "3803a528eb4306d2cae88c096b3f88223a0f3d6d914262398007d099fe32718c",
+      "runner": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-full-20261023/run.sh"
+    },
+    {
+      "unit": "p4-r026-retry-20261023",
+      "calendar": "2026-10-23 20:15:00 Asia/Taipei",
+      "target": "2026-10-23(Fri) 20:00 full（18:30未成功才驗第二次）",
+      "timerShow": "TimersCalendar={ OnCalendar=2026-10-23 20:15:00 Asia/Taipei ; next_elapse=Fri 2026-10-23 20:15:00 CST }\nNextElapseUSecRealtime=Fri 2026-10-23 20:15:00 CST\nActiveState=active\nFragmentPath=/run/user/1001/systemd/transient/p4-r026-retry-20261023.timer\n",
+      "brief": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-retry-20261023/brief.md",
+      "briefSha256": "a0e2597ae4a669e8f90fbc6325d5fde99bb0f00d942e414a9c28b547dcc72026",
+      "runner": "/home/chenkuichen/.local/share/jcv-p4-scheduled/p4-r026-retry-20261023/run.sh"
+    }
+  ],
+  "accessClosed": {
+    "at": "2026-10-22(Thu) 11:06:40 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "newSshRejected": true,
+    "probeExit": 255,
+    "dedicatedDeployReaderKeysPreserved": true,
+    "localKeyPairDeleted": true
+  },
+  "browserRun": false,
+  "stagingOperated": false,
+  "telegramCalls": 0,
+  "merged": false,
+  "boundary": "Program static installation, native watchdog and receipt readback passed. No v3.4 publisher run or full release. Full8908 acceptance deferred to authorized scheduled checks.",
+  "sharedContext": {
+    "status": "PASS",
+    "revision": 82,
+    "stateSha256": "47fa3d8a8e2f52b1cd57e70579e357cd91f8b58931f29075fd2c5a9db623c024",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+  },
+  "formalSync": {
+    "at": "2026-10-22(Thu) 11:07:43 +0800",
+    "cliCheck": {
+      "status": "PASS",
+      "revision": 82,
+      "stateSha256": "47fa3d8a8e2f52b1cd57e70579e357cd91f8b58931f29075fd2c5a9db623c024",
+      "root": "/home/chenkuichen/.config/jcv-development",
+      "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+    },
+    "identity": {
+      "name": "jcv-dev",
+      "project": "jcv-dev-joyce-20260605",
+      "instanceId": "6713727124463636319"
+    }
+  },
+  "nativeReceipt": {
+    "receipt": "/home/chenkuichen/.config/jcv-development/evidence/p4-imap-r026-static-installed-20261022-110723-native.json",
+    "sha256": "4dc484f16ac25d922082ed5d8ccd1a32ea7cc252221292aab00d0541042ccdf0",
+    "rc": 0,
+    "stdout": "{\"status\": \"PASS\", \"revision\": 82, \"stateSha256\": \"47fa3d8a8e2f52b1cd57e70579e357cd91f8b58931f29075fd2c5a9db623c024\", \"root\": \"/home/chenkuichen/.config/jcv-development\", \"verifiedAt\": \"2026-10-15T17:02:13.931312+00:00\"}\n",
+    "stderr": ""
+  },
+  "summaryBeforeRefreshSha256": "56bf7e6ad67cf553234a8175f374be31e647f86289f975d275cd278320a0e7ac"
+}

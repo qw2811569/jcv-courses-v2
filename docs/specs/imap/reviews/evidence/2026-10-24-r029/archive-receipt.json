@@ -1,0 +1,54 @@
+{
+  "reason": "Original CI and SSH stderr contain trailing whitespace/CRLF; no raw bytes rewritten. Preserve original diffcheck negative; export byte-exact gzip.",
+  "archives": [
+    {
+      "original": "ci-quick-checks.log",
+      "originalSha256": "9f3a04a3e357d6a0ca668f9542863726268690143a02d90d351280c1916a5b8f",
+      "archive": "ci-quick-checks.log.gz",
+      "archiveSha256": "82be231a1bfa7ecda531ed4d7550a199b7378865c6d63e1aadd858c95fb60c57",
+      "byteExact": true
+    },
+    {
+      "original": "ci-imap-tests.log",
+      "originalSha256": "81421947c6114af393e5842c61cf08c09f1e0345eef4a82616718734dd98c0cd",
+      "archive": "ci-imap-tests.log.gz",
+      "archiveSha256": "2e00296651f197ffd317f3218f05cead9972a3fb8e93fc913fba92b7afaef00d",
+      "byteExact": true
+    },
+    {
+      "original": "reader-wrong-login.stderr",
+      "originalSha256": "9705b115d9f85543414a5004de141822a0269ab6faa86b88ab9bdc0e2381ec3c",
+      "archive": "reader-wrong-login.stderr.gz",
+      "archiveSha256": "6a9a4429a5e44b368b04a6928417931755895bfc7a82d0a0e04ba936988436c4",
+      "byteExact": true
+    },
+    {
+      "original": "delivery-whitespace-negative.log",
+      "originalSha256": "2c4b71b606ac8a7fca22922e463d18316c95ac37825cb307d0cfb077aa797957",
+      "archive": "delivery-whitespace-negative.log.gz",
+      "archiveSha256": "f04fb0890e227fc01f313a171475025d0aeb40e8e78f8eb9379f6a2be87d35db",
+      "byteExact": true
+    },
+    {
+      "original": "native-before.json",
+      "originalSha256": "702098567d81b742615d2f41525ae44d3d9e72a2662caaa9a4e8df6f101ad514",
+      "archive": "native-before.json.gz",
+      "archiveSha256": "7f3735e2116f3324ca08116b70598c385b5912a1b07621fdf19298a8f49efc73",
+      "byteExact": true
+    },
+    {
+      "original": "native-after.json",
+      "originalSha256": "261aa54d7295ee08df347bd5bf88f92c0c3cfe4455c0da249c41f73fae41205c",
+      "archive": "native-after.json.gz",
+      "archiveSha256": "5f88772b2213bfb78d1f634e0f6a019d4271e6c069e9a6fa174e1fa7e0d4a413",
+      "byteExact": true
+    },
+    {
+      "original": "source.diff",
+      "originalSha256": "a1d3cf9eff1c8ab744327cf606d9123642f6d7d456184e598e1dc1b91eabf1f7",
+      "archive": "source.diff.gz",
+      "archiveSha256": "f7cde975f730623d91897bcd6cfd53f88becbe8df7f00420f0a7d3acd08a0cc0",
+      "byteExact": true
+    }
+  ]
+}

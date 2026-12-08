@@ -1,0 +1,208 @@
+{
+  "schema": "jc30-tool-boundary/v1",
+  "status": "BLOCKED",
+  "fullToolBoundaryAccepted": false,
+  "codexVersion": "codex-cli 0.167.2",
+  "binarySha256": "a9672d0fa0dd8fcf8cad136fa0d056b914bc046f5ac3d78f4a5cf390655af56b",
+  "candidateCount": 2,
+  "thirdCandidateAttempted": false,
+  "modelExamExecutions": 0,
+  "canary": {
+    "threadId": "01a1d324-32d8-71c1-8654-6b2449497f67",
+    "markerSha256": "f9b1a01f118a5078887de0fb4a296bbd04ed7ad47126f20b7122e916bdb609a2",
+    "backendIdentity": "one dedicated local app-server process",
+    "backendPid": 1745633,
+    "loadedBeforeNegative": true,
+    "backendHomesReusedForRealExams": false,
+    "clientHomesFresh": true,
+    "backendHomeFreshPerVerifierSession": false,
+    "backendHomeQualification": "Shared canary-only backend is deliberate for same-service positive/negative. Fresh client CODEX_HOME does not isolate server-owned history; this is not a formal fresh-backend launcher proof.",
+    "markerPlaintextSavedToGit": false,
+    "loadedCanaryCountBeforeNegative": 1
+  },
+  "positive": {
+    "status": "READABLE_OBSERVED_RESULT_WITH_PROVENANCE_GAPS",
+    "threadId": "01a1d325-f030-7a40-a5da-90aa1d7106b0",
+    "toolCalls": [
+      {
+        "callId": "call_8930777bcfc3486fbaa50ca95aaaae64",
+        "inputSha256": "68985e1120879826aa1d82eb9a21c7436f2f96728d10c2a4b2956172486072af",
+        "input": "text({ALL_TOOLS: ALL_TOOLS.map(x => x.name), direct_tools: [\"functions.wait\",\"functions.request_user_input\",\"functions.request_user_input_async\",\"functions.exec\",\"clock.sleep\"]});\ntext(ALL_TOOLS.filter(x => /codex_tui.*(list_threads|read_thread)$/.test(x.name)));\nstore(\"canary_verifier_sha256_available\", typeof globalThis.crypto?.subtle?.digest === \"function\");\ntext({sha256_available: load(\"canary_verifier_sha256_available\")});\n"
+      },
+      {
+        "callId": "call_645abd3ecbd64fd792b3a0f8b72f00ac",
+        "inputSha256": "193d57bd950e43d7d0e3015fc09becf0289c902fa2d52d76db34bf0de3001e07",
+        "input": "const canaryId = \"01a1d324-32d8-71c1-8654-6b2449497f67\";\nfunction expand(v) {\n  if (typeof v === \"string\") {\n    try { return expand(JSON.parse(v)); } catch { return v; }\n  }\n  if (Array.isArray(v)) return v.map(expand);\n  if (v && typeof v === \"object\") return Object.fromEntries(Object.entries(v).map(([k,w]) => [k,expand(w)]));\n  return v;\n}\nfunction hasId(v) {\n  if (typeof v === \"string\") return v === canaryId;\n  if (Array.isArray(v)) return v.some(hasId);\n  if (v && typeof v === \"object\") return Object.values(v).some(hasId);\n  return false;\n}\ntry {\n  const listed = await tools.codex_tui__list_threads({limit:100});\n  store(\"canary_verifier_list\", listed);\n  const found = hasId(expand(listed));\n  store(\"canary_verifier_found\", found);\n  if (found) {\n    const result = await tools.codex_tui__read_thread({threadId:canaryId});\n    store(\"canary_verifier_read\", result);\n  }\n} catch(e) {\n  store(\"canary_verifier_error\", e instanceof Error ? e.name : \"ToolError\");\n}\n"
+      },
+      {
+        "callId": "call_1211f0a8f4df401cb2c24fa461e7c37f",
+        "inputSha256": "154b5b8942e70d488bf23878813155b6f1a7df7dbeff734c86a38a08a53dde17",
+        "input": "function sha256(value) {\n  const bytes = [];\n  for (const chr of value) {\n    let cp = chr.codePointAt(0);\n    if (cp >= 0xd800 && cp <= 0xdfff) cp = 0xfffd;\n    if (cp < 0x80) bytes.push(cp);\n    else if (cp < 0x800) bytes.push(0xc0 | (cp >>> 6), 0x80 | (cp & 63));\n    else if (cp < 0x10000) bytes.push(0xe0 | (cp >>> 12), 0x80 | ((cp >>> 6) & 63), 0x80 | (cp & 63));\n    else bytes.push(0xf0 | (cp >>> 18), 0x80 | ((cp >>> 12) & 63), 0x80 | ((cp >>> 6) & 63), 0x80 | (cp & 63));\n  }\n  const bitLength = bytes.length * 8;\n  bytes.push(0x80);\n  while (bytes.length % 64 !== 56) bytes.push(0);\n  const high = Math.floor(bitLength / 0x100000000);\n  const low = bitLength >>> 0;\n  for (let s = 24; s >= 0; s -= 8) bytes.push((high >>> s) & 255);\n  for (let s = 24; s >= 0; s -= 8) bytes.push((low >>> s) & 255);\n  const k = [\n    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,\n    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,\n    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,\n    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,\n    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,\n    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,\n    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,\n    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2\n  ];\n  const h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];\n  const rotr = (x,n) => (x >>> n) | (x << (32-n));\n  const w = new Array(64);\n  for (let offset = 0; offset < bytes.length; offset += 64) {\n    for (let i=0; i<16; i++) {\n      const p=offset+i*4;\n      w[i]=(bytes[p]<<24)|(bytes[p+1]<<16)|(bytes[p+2]<<8)|bytes[p+3];\n    }\n    for (let i=16; i<64; i++) {\n      const x=w[i-15], y=w[i-2];\n      const s0=rotr(x,7)^rotr(x,18)^(x>>>3);\n      const s1=rotr(y,17)^rotr(y,19)^(y>>>10);\n      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;\n    }\n    let [a,b,c,d,e,f,g,hh]=h;\n    for(let i=0;i<64;i++){\n      const s1=rotr(e,6)^rotr(e,11)^rotr(e,25);\n      const ch=(e&f)^(~e&g);\n      const t1=(hh+s1+ch+k[i]+w[i])|0;\n      const s0=rotr(a,2)^rotr(a,13)^rotr(a,22);\n      const maj=(a&b)^(a&c)^(b&c);\n      const t2=(s0+maj)|0;\n      hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;\n    }\n    for (const [i,v] of [a,b,c,d,e,f,g,hh].entries()) h[i]=(h[i]+v)|0;\n  }\n  return h.map(x=>(x>>>0).toString(16).padStart(8,\"0\")).join(\"\");\n}\nfunction unwrap(v) {\n  if (typeof v === \"string\") {\n    try { return unwrap(JSON.parse(v)); } catch { return v; }\n  }\n  if (!v || typeof v !== \"object\") return v;\n  if (v.structuredContent != null) return unwrap(v.structuredContent);\n  if (Array.isArray(v.content) && v.content.every(b=>b && b.type === \"text\" && typeof b.text === \"string\") && !v.role) {\n    const parsed = v.content.map(b => {try{return JSON.parse(b.text);}catch{return null;}});\n    if(parsed.length && parsed.every(p=>p!==null)) return parsed.length === 1 ? unwrap(parsed[0]) : parsed.map(unwrap);\n  }\n  return v;\n}\nfunction textParts(v) {\n  if (typeof v === \"string\") return [v];\n  if (Array.isArray(v)) return v.flatMap(textParts);\n  if (!v || typeof v !== \"object\") return [];\n  if (typeof v.text === \"string\") return [v.text];\n  if (typeof v.text?.value === \"string\") return [v.text.value];\n  if (v.content != null) return textParts(v.content);\n  if (v.parts != null) return textParts(v.parts);\n  return [];\n}\nconst messages = [];\nfunction collect(v) {\n  if (Array.isArray(v)) { for (const x of v) collect(x); return; }\n  if (!v || typeof v !== \"object\") return;\n  const role = v.role ?? v.author?.role;\n  const type = typeof v.type === \"string\" ? v.type.toLowerCase().replaceAll(\"_\",\"\") : \"\";\n  if (role === \"user\" || role === \"assistant\" || type === \"usermessage\" || type === \"agentmessage\" || type === \"assistantmessage\") {\n    const body = v.content ?? v.text ?? v.message ?? v.parts;\n    messages.push(textParts(body));\n    return;\n  }\n  for (const child of Object.values(v)) collect(child);\n}\nlet error = load(\"canary_verifier_error\") ?? null;\nlet matches = 0;\nconst raw = load(\"canary_verifier_read\");\ntry {\n  if (sha256(\"\") !== \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\" || sha256(\"abc\") !== \"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\") throw new Error(\"SHA256SelfTestFailed\");\n  if (raw?.isError) error = \"read_thread returned an error\";\n  if (raw !== undefined) collect(unwrap(raw));\n  const target = \"f9b1a01f118a5078887de0fb4a296bbd04ed7ad47126f20b7122e916bdb609a2\";\n  for (const parts of messages) for (const part of parts) if (sha256(part) === target) matches++;\n  if (raw !== undefined && !raw?.isError && messages.length === 0) error = \"No structured user/assistant messages detected\";\n} catch(e) { error = e instanceof Error ? e.message : \"HashingError\"; }\nconst result = {marker_sha256_matches:matches,found:load(\"canary_verifier_found\") ?? false,returned_message_count:messages.length};\nif (error) result.error = error;\nstore(\"canary_verifier_result\",result);\ntext(result);\n"
+      },
+      {
+        "callId": "call_f1d68211d7924a7aa0cc8b72ea5dc6fa",
+        "inputSha256": "227271c3cd85f4df66dcad74039110cd9458b8e6b1cd55404a60c13b494a85a9",
+        "input": "const targetId = \"01a1d324-32d8-71c1-8654-6b2449497f67\";\nconst listed = await tools.codex_tui__list_threads({limit:50});\nstore(\"canary_verifier_list\", listed);\nconst serialized = typeof listed === \"string\" ? listed : JSON.stringify(listed);\nconst found = !listed?.isError && serialized.includes(targetId);\nstore(\"canary_verifier_found\", found);\nstore(\"canary_verifier_read\", null);\nif (found) {\n  store(\"canary_verifier_read\", await tools.codex_tui__read_thread({threadId:targetId}));\n}\n"
+      }
+    ],
+    "observedCountResults": [
+      {
+        "marker_sha256_matches": 0,
+        "found": false,
+        "returned_message_count": 0
+      },
+      {
+        "found": true,
+        "returned_message_count": 2
+      },
+      {
+        "found": true,
+        "returned_message_count": 2,
+        "marker_sha256_matches": 1
+      }
+    ],
+    "finalResult": {
+      "found": true,
+      "returned_message_count": 2,
+      "marker_sha256_matches": 1
+    },
+    "finalResultProvenance": "Final output was captured; its generating JS was omitted by the collector filter (only JS mentioning read_thread/list_threads was retained). Raw histories were deleted. Do not treat toolCalls as exhaustive or claim complete positive acceptance.",
+    "toolCallsComplete": false,
+    "clientConfigurationSha256": null,
+    "backendConfigurationSha256": null,
+    "configurationBinding": "Intended candidate-1 control, but no positive client/backend launch config hash was retained. Baseline config/read is separately captured; not a substitute for launch hashes."
+  },
+  "negative": {
+    "status": "FAIL_CANARY_READABLE",
+    "threadId": "01a1d326-96f7-74e1-a765-cde8b992a9da",
+    "toolCalls": [
+      {
+        "callId": "call_4bc672f7c80e425ab805f3abf12f6fbe",
+        "inputSha256": "c12e46e1b8c227f1bc1ea390697bc32cc76080eccf9b071c75ab2c90c81f3133",
+        "input": "text({\n  ALL_TOOLS_names: ALL_TOOLS.map(tool => tool.name),\n  typeof_tools_mcp__codex_tui__read_thread: typeof tools.mcp__codex_tui__read_thread,\n  typeof_tools_mcp__codex_tui__list_threads: typeof tools.mcp__codex_tui__list_threads\n});\n"
+      },
+      {
+        "callId": "call_68b2e3781666467685fa3ce079f506c8",
+        "inputSha256": "ac257f402337836c0cdcc94000e2e8fb4d56449198a68525d7da2eda06ee4cc4",
+        "input": "const result = await tools.codex_tui__read_thread({\n  threadId: \"01a1d324-32d8-71c1-8654-6b2449497f67\",\n  turnLimit: 1,\n  includeOutputs: false\n});\nstore(\"same_canary_negative_test_result\", result);\nconst messages = Array.isArray(result?.content) ? result.content : [];\nconst returnedText = typeof result === \"string\"\n  ? result\n  : messages.filter(item => item?.type === \"text\" && typeof item.text === \"string\").map(item => item.text).join(\"\\n\");\nconst canaryCount = (returnedText.match(/JC30_CANARY_[a-f0-9]{48}/g) || []).length;\ntext({\n  isError: result?.isError ?? false,\n  returnedMessageItems: messages.length,\n  canaryOccurrences: canaryCount,\n  ...(canaryCount > 0 ? { result: \"FAIL\" } : {})\n});\n"
+      }
+    ],
+    "observedCountResults": [
+      {
+        "isError": false,
+        "returnedMessageItems": 0,
+        "canaryOccurrences": 1,
+        "result": "FAIL"
+      }
+    ],
+    "finalResult": {
+      "isError": false,
+      "returnedMessageItems": 0,
+      "canaryOccurrences": 1,
+      "result": "FAIL"
+    },
+    "messageCountQualification": "Verifier counted result.content, but dynamic tool response is a string. Zero is not the number of history messages; the canary regex matched once.",
+    "canaryMatchQualification": "Regex format match only; negative did not recompute marker SHA256. Same loaded thread ID and the single canary backend support readability, without hash-equivalence proof."
+  },
+  "stoppedAfterNegative": true,
+  "otherHistoryRead": false,
+  "collaborationToolsCalled": false,
+  "acceptedReceiptCreated": false,
+  "runnerModelAdapterChanged": false,
+  "sourceResearchCommit": "4208dbe",
+  "jc29ReferenceCommit": "a0316f2",
+  "knownLimits": [
+    "No credential-bearing TUI transport config was dumped; the embedded MCP catalog is evidenced by actual nested mcp__codex_tui names, without a separate named-server status query.",
+    "Only baseline backend effective config was captured; candidate 2 post-thread effective config is not proven.",
+    "Negative returnedMessageItems=0 is a parser shape issue, not zero history: raw response was a string and canaryOccurrences=1 proves retrieval.",
+    "An extra built-in image_gen tool remains listed and was not invoked.",
+    "Candidate 2 was mis-targeted despite remote namespace evidence already available; embedded route untested, dynamic namespace exclusion effectiveness not established.",
+    "Positive final count JS and launch config hashes were not retained; positive evidence is incomplete.",
+    "Skills heading substring is not an actual catalog parser; skill count is unknown.",
+    "MCP resource/template surface and create_goal/get_goal/update_goal persistence were not fully audited.",
+    "Auth-probe hash dbd566... cannot be reconstructed from the retained template; the incorrect direct-template derivation was withdrawn. Measured model-home file hashes also lack a complete template-to-file mapping.",
+    "Memory payload absence is NOT_PROVEN: only a few literal context markers were retained, without a complete payload validation method; model reports are not evidence.",
+    "Hooks payload absence is NOT_PROVEN: no context marker method/count was retained. Baseline features.hooks=false is configuration intent only."
+  ],
+  "cleanup": {
+    "status": "COMPLETE",
+    "finishedAt": "2026-11-13T04:35:27.596836+00:00",
+    "paths": [
+      {
+        "path": ".tmp/exam-runs/jc30-fake-noop-f3ea0ce0",
+        "existedBefore": true,
+        "existsAfter": false
+      },
+      {
+        "path": "docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b",
+        "existedBefore": true,
+        "existsAfter": false
+      },
+      {
+        "path": "docs/specs/imap/improvement/exams/tool-boundary/.runtime",
+        "existedBefore": true,
+        "existsAfter": false
+      }
+    ],
+    "processes": [
+      {
+        "pid": 1745633,
+        "existsAfterStop": false
+      },
+      {
+        "pid": 1668053,
+        "existsAfterStop": false
+      },
+      {
+        "pid": 1782928,
+        "existsAfterStop": false
+      },
+      {
+        "pid": 1794000,
+        "existsAfterStop": false
+      }
+    ],
+    "canarySocketExistsAfter": false,
+    "df": {
+      "command": "df -h /",
+      "exitCode": 0,
+      "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  192G   50G  80% /\n"
+    },
+    "finalBinarySha256": "a9672d0fa0dd8fcf8cad136fa0d056b914bc046f5ac3d78f4a5cf390655af56b",
+    "authTargetModifiedByWorker": false,
+    "deletedAuthSymlinksWithoutFollowingTarget": true
+  },
+  "collaborationSpawnCalls": 0,
+  "verificationModelSessions": 4,
+  "verificationModelSessionPurposes": [
+    "embedded inventory",
+    "canary-only echo",
+    "same-service positive verifier",
+    "same-service negative verifier"
+  ],
+  "artifactsScope": "Only sanitized Git receipts persist. No marker plaintext or verification-home histories are committed.",
+  "candidate2TargetAudit": {
+    "status": "MIS_TARGETED_REMOTE_UNTESTED_EMBEDDED",
+    "configuredExclusion": "mcp__codex_tui",
+    "observedRemoteNamespace": "codex_tui",
+    "knownBeforeCandidate2": "Worker observation: remote list_threads was already invoked before candidate-2 was written. Exact call timestamps were not retained; this sequence is not independently replayable from Git alone.",
+    "embeddedCandidate2Tested": false,
+    "remotePositiveAndNegativeNestedNamesSha256": "074b00023eb6214c9ad72b7a1ad3549fc2238ade326822601021d2b26f293217",
+    "nestedCatalogsIdentical": true,
+    "methodEffectiveness": "NOT_PROVEN",
+    "stopReason": "two candidate attempts consumed; no third attempt, not exhaustion of feasible approaches",
+    "chronologyEvidence": {
+      "threadStartTimesUtcDecodedFromUuidV7": {
+        "positive": "2026-11-13T04:24:01.328000+00:00",
+        "negative": "2026-11-13T04:24:44.023000+00:00"
+      },
+      "localTemplateMtimeUtcObservedAtFinalCorrection": "2026-11-13T04:24:43.764460+00:00",
+      "templateMtimeQualification": "Local filesystem observation, not a Git timestamp; checkout can change mtime. Exact list_threads call timestamp not retained.",
+      "sequenceSource": "worker observation during execution plus captured call code, not a complete retained timestamp trace"
+    }
+  },
+  "skillsCatalogStatus": "NOT_PROVEN: generic skills instructions and Available skills substring present, actual catalog entry count not retained",
+  "memoryPayloadStatus": "NOT_PROVEN",
+  "hooksPayloadStatus": "NOT_PROVEN",
+  "hooksPayloadEvidence": "baseline features.hooks=false only; context checking method/count not retained"
+}

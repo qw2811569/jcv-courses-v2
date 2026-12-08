@@ -1,0 +1,228 @@
+{
+  "privacy": "private，禁止公開；本索引與原件須供Claude逐欄閱讀並在審查檔綁hash",
+  "quarter": "2026Q3",
+  "method": "manual",
+  "author": "codex",
+  "requiredRole": "claude",
+  "sourceCutoff": "2026-10-19(Mon) 本批各URL實際capture時刻；非全天收盤後或23:59完整掃描",
+  "adoptedAt": null,
+  "reviewStatus": "待核閱",
+  "serviceAdopted": false,
+  "baseBundleSha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+  "rubricSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+  "candidateSha256": "d29e7b3b7e9560506518d0878b37a4c63e8a2537c8842d6be7795f7b200930a2",
+  "financialFactor": "整個財因子object不變；仍為2026Q1→Q2；R020候選工程不在本批啟用",
+  "validity": "所有validUntil逐值不變；不縮短、不展延，不以取得新檔全面續期",
+  "formalQ3ReviewedFilingDate": "未知；不能以公司自結／法說／財報摘要發布等同完整核閱季報申報",
+  "companyCode": "1303",
+  "companyName": "南亞",
+  "directionId": 19,
+  "direction": "塑化",
+  "firstOfficialAnnouncement": "2026-10-12(Mon) 13:30:56 +0800（本批與既有計畫相同的具體公告）",
+  "originalScope": "公司合併自結；Q3單季與前3季累計分開；本業營益與權益法投資損益分開，非完整核閱季報",
+  "sources": [
+    {
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=2&SPOKE_TIME=133056&SPOKE_DATE=20261012&COMPANY_ID=1303",
+      "capturedAt": "2026-10-19(Mon) 09:03:59 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=2&SPOKE_TIME=133056&SPOKE_DATE=20261012&COMPANY_ID=1303",
+      "contentType": "text/html; charset=UTF-8",
+      "file": "raw/1303-mops.html",
+      "bytes": 11611,
+      "sha256": "c0848b7276245c885f282d89e4bf95a773b9cf3f73a733ab2e208daaef2aef23",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/1303-mops.html",
+      "role": "official-original",
+      "scope": "Q3自結全文"
+    },
+    {
+      "url": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=1303",
+      "capturedAt": "2026-10-19(Mon) 09:03:11 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=1303",
+      "contentType": "application/json;charset=UTF-8",
+      "file": "raw/1303-events.json",
+      "bytes": 8585,
+      "sha256": "19469236c2f430a9c067b4dfcc972b881df5f6b770da8f9a0fd5e4c1ff563c54",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/1303-events.json",
+      "role": "official-discovery",
+      "scope": "官方公告與上架記錄；latest10非完整歷史"
+    },
+    {
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=c27a3ae3-ec0b-492a-b1f9-e6a5e43d7f58",
+      "capturedAt": "2026-10-19(Mon) 09:10:59 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=c27a3ae3-ec0b-492a-b1f9-e6a5e43d7f58",
+      "contentType": "text/html; charset=utf-8",
+      "file": "raw/1303-second-source.html",
+      "bytes": 79491,
+      "sha256": "911f2da113ce66b8ce56d4011fbaf164ee1e7066a8573c3d1e7ce809d4e0d654",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/1303-second-source.html",
+      "role": "same-day-republication",
+      "scope": "2026-10-12(Mon)13:48；同源公告轉載，不冒充獨立審計"
+    },
+    {
+      "url": "https://www.cna.com.tw/news/afe/202610120197.aspx",
+      "capturedAt": "2026-10-19(Mon) 09:03:10 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://www.cna.com.tw/news/afe/202610120197.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "file": "raw/nanya-cna.html",
+      "bytes": 129128,
+      "sha256": "30c7eca1d766242c696f9d6e5578ed8762daee09e58f7086545fbbf3df849b74",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/nanya-cna.html",
+      "role": "same-day-news",
+      "scope": "2026-10-12(Mon)17:17，17:43更新；獨立新聞，整體數字交叉核對"
+    },
+    {
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=1303&year=115&month=10",
+      "capturedAt": "2026-10-19(Mon) 09:04:54 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=1303&year=115&month=10",
+      "contentType": "text/html; charset=UTF-8",
+      "file": "raw/1303-mops-conference.html",
+      "bytes": 7660,
+      "sha256": "e4c346ab19621dd7cab8766797d3d6bf0fa14d2f2792d49bb157a2b12df005d5",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/1303-mops-conference.html",
+      "role": "official-event-index",
+      "scope": "公告上架2026-10-12(Mon)，會議日2026-10-13(Tue)15:00"
+    },
+    {
+      "url": "https://mopsov.twse.com.tw/nas/STR/130320261012M001.pdf",
+      "capturedAt": "2026-10-19(Mon) 09:05:33 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/nas/STR/130320261012M001.pdf",
+      "contentType": "application/pdf",
+      "file": "raw/1303-mops-deck.pdf",
+      "bytes": 823316,
+      "sha256": "ed8c44e1b807c58fcb9102c6987093f88d916919cf97713a8faa6cf5b3abdf1d",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/1303-mops-deck.pdf",
+      "role": "official-original-reused-H1",
+      "scope": "封面2026年上半年／2026年9月；重刊不等於新Q3原件或有效期延長"
+    }
+  ],
+  "checkedFacts": [
+    {
+      "metric": "單季自結EPS",
+      "value": "4.90",
+      "unit": "NTD/share",
+      "period": "2026Q3",
+      "scope": "合併歸母、自結；基本／稀釋明確分類待完整報告",
+      "crosscheck": [
+        "1303-mops.html",
+        "1303-second-source.html",
+        "nanya-cna.html"
+      ]
+    },
+    {
+      "metric": "累計自結EPS",
+      "value": "10.07",
+      "unit": "NTD/share",
+      "period": "2026Q1–Q3",
+      "crosscheck": [
+        "1303-mops.html",
+        "nanya-cna.html"
+      ]
+    },
+    {
+      "metric": "本業營業利益",
+      "value": "183.1",
+      "unit": "新台幣億元",
+      "period": "2026Q3",
+      "crosscheck": [
+        "1303-mops.html",
+        "1303-second-source.html",
+        "nanya-cna.html"
+      ],
+      "precisionNote": "中央社183.09億元與公告183.1億元為相容四捨五入口徑，不選不同值製造矛盾。"
+    },
+    {
+      "metric": "電子材料營收占比／營業利益季增",
+      "value": [
+        "58.1",
+        "96.1"
+      ],
+      "unit": "%",
+      "period": "2026Q3",
+      "crosscheck": [
+        "1303-mops.html",
+        "1303-second-source.html"
+      ],
+      "independenceLimit": "細項為原件＋當日同源公告轉載；中央社確認整體方向但未逐列此兩數，Claude須知雙來源非雙獨立查核。"
+    }
+  ],
+  "modelBranch": "原2026H2–2027H1-scenario；原Q3營收持平假設已須重驗，不能4.90×4替代",
+  "missing": [
+    "Q3完整核閱報告及稅／股數",
+    "本業、南亞科及台塑化等投資分項的新四季橋接",
+    "沿原核准方法重算情境與敏感度",
+    "同規格成交價與成本轉嫁",
+    "公司自身未交訂單／交期量化",
+    "10月各投產計畫實際完成與新增獲利"
+  ],
+  "expectedEvents": [
+    "後續Q3核閱季報",
+    "10月離型膜兩套及美國軟質膠布計畫的完工／商轉證據"
+  ],
+  "overturnConditions": [
+    "自結更正／核閱與自結有差異即重開exact diff",
+    "電子材料獲利拆分被更正時重驗轉因子",
+    "營收持平假設與實績不相容，模型重算前不恢復comparable"
+  ],
+  "proposedDecision": "維持漲0.5／缺0.5／轉1，刷新具體證據；暫停comparable供Claude審，EPS value／periodEnd未更新",
+  "originalValuation": {
+    "method": "conditional",
+    "comparable": true,
+    "quality": "research",
+    "sources": [
+      {
+        "label": "tw.stock.yahoo.com",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8D%97%E4%BA%9E-ai-etf-%E8%A8%98%E6%86%B6%E9%AB%94-%E8%BC%89%E6%9D%BF-020650069.html"
+      },
+      {
+        "label": "scenario-results.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/scenario-results.json"
+      },
+      {
+        "label": "proposal.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/proposal.json"
+      }
+    ],
+    "validUntil": "2026-11-14",
+    "legacyBasis": "條件比較：Q3營收持平情境四季EPS 16.0172 × 研究採用15倍 ≈ 240.26元，對2026-09-18(Fri)238元為+0.95%；中性比較起點，未分配機率。",
+    "eps": {
+      "value": "16.01717628088236",
+      "window": "2026H2-2027H1-scenario",
+      "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+      "periodEnd": "2026-06-30"
+    },
+    "multiple": {
+      "value": "15",
+      "sourceTier": "早期永豐2027年度15X報導；跨窗口研究採用，不代表350元方法"
+    },
+    "scenario": {
+      "name": "Q3 營收持平情境；中性比較起點，未分配機率",
+      "assumptions": [
+        "Q3 營收持平情境；中性比較起點，未分配機率"
+      ]
+    }
+  },
+  "proposalIds": [
+    "IMAP-E20261020-1303-01",
+    "IMAP-E20261020-1303-02",
+    "IMAP-E20261020-1303-03",
+    "IMAP-E20261020-1303-04",
+    "IMAP-E20261020-1303-05",
+    "IMAP-E20261020-1303-06",
+    "IMAP-E20261020-1303-07",
+    "IMAP-E20261020-1303-08",
+    "IMAP-E20261020-1303-09",
+    "IMAP-E20261020-1303-10",
+    "IMAP-E20261020-1303-11",
+    "IMAP-E20261020-1303-12",
+    "IMAP-E20261020-1303-13",
+    "IMAP-E20261020-1303-14",
+    "IMAP-E20261020-1303-15"
+  ],
+  "noChange": false,
+  "modelBridge": "docs/specs/imap/earnings/2026-10-20-batch1/model-window-status.json"
+}

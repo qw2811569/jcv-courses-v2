@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { runSandbox, canonicalJson, EXPECTED_PAGE_SHA256 } from './run-sandbox.mjs';
+import { verifyRestore } from '../../archive/verify-restore.mjs';
+
+const fixtures = new URL('../../test/fixtures/', import.meta.url);
+test('P4-only legacy build preserves archive and reproduces shipped bytes twice', t => {
+  const first = runSandbox();
+  const second = runSandbox();
+  const shipped = fs.readFileSync(new URL('../../../分享教材/market-observer-929.html', import.meta.url));
+  assert.equal(first.sha256, EXPECTED_PAGE_SHA256);
+  assert.equal(second.sha256, EXPECTED_PAGE_SHA256);
+  assert.equal(first.bytes.length, 2130262);
+  assert.deepEqual(first.bytes, shipped);
+  assert.deepEqual(first.bytes, second.bytes);
+  assert.deepEqual(first.calls, second.calls);
+  assert.equal(first.calls.length, 5);
+  assert.equal(first.pageCallIndex, 1);
+  assert.match(first.calls[0].stack[0], /build-observer-929\.mjs:78:26/);
+  assert.match(first.calls[1].stack[0], /build-observer-929\.mjs:80:33/);
+  for (const call of first.calls.slice(2)) assert.match(call.stack[0], /r103-financial-pb\/observer-policy\.mjs:31:20/);
+  assert.equal(canonicalJson(first.assembledInput), fs.readFileSync(new URL('legacy-929-assembled-input.json', fixtures), 'utf8'));
+  assert.equal(canonicalJson(first.scored), fs.readFileSync(new URL('legacy-929-scored.json', fixtures), 'utf8'));
+  assert.match(first.stdout, /PASS negative witnesses/);
+  assert.equal(first.stderr, '');
+  verifyRestore(fileURLToPath(new URL('../../archive/legacy-929/', import.meta.url)));
+  verifyRestore(fileURLToPath(new URL('../../research/legacy-929/', import.meta.url)), 'MANIFEST.json');
+  t.diagnostic(`run 1: build ${first.buildSeconds.toFixed(3)}s, total ${first.totalSeconds.toFixed(3)}s; run 2: build ${second.buildSeconds.toFixed(3)}s, total ${second.totalSeconds.toFixed(3)}s`);
+});

@@ -1,0 +1,133 @@
+{
+  "status": "PASS_LABELS_ONLY_HEAT_UNCHANGED",
+  "sources": {
+    "TWSE": {
+      "url": "https://isin.twse.com.tw/isin/class_i.jsp?kind=1",
+      "section": "產業別 industry_code 選單（含跨市場類別）",
+      "sourceSha256": "891c2f7fe8d63fb11cc61591239110965f061409380c88f06b480accca46fc69",
+      "entries": 36
+    },
+    "TPEx": {
+      "url": "https://www.tpex.org.tw/storage/regular_system/%E6%96%B0%E7%89%88%E6%94%B6%E5%B8%82%E5%BE%8C%E4%BA%A4%E6%98%93%E8%B3%87%E8%A8%8A%E6%A0%BC%E5%BC%8F%E8%AA%AA%E6%98%8E%28V1.33%E7%89%88%29.pdf",
+      "section": "附錄一：證券產業別代碼表，PDF 第153頁／印刷頁152",
+      "sourceSha256": "8063fb0ac094b1b094b52f50e5d0ae24e690a912cd6320203fd82f7335ab0123",
+      "entries": 31
+    }
+  },
+  "marketGroups": 61,
+  "unmatchedCodes": [
+    "TWSE:91"
+  ],
+  "rows": [
+    {
+      "name": "電器電纜 · 上櫃",
+      "previousLabel": "上櫃 · 產業別 06",
+      "cells": {
+        "5": 7.2,
+        "20": 37.7,
+        "60": -5.9
+      }
+    },
+    {
+      "name": "化學工業 · 上市",
+      "previousLabel": "上市 · 產業別 21",
+      "cells": {
+        "5": 4.7,
+        "20": 6.7,
+        "60": -2
+      }
+    },
+    {
+      "name": "光電業 · 上市",
+      "previousLabel": "上市 · 產業別 26",
+      "cells": {
+        "5": -0.1,
+        "20": 6.7,
+        "60": 3.7
+      }
+    },
+    {
+      "name": "化學工業 · 上櫃",
+      "previousLabel": "上櫃 · 產業別 21",
+      "cells": {
+        "5": 3.7,
+        "20": 4.9,
+        "60": -1.4
+      }
+    },
+    {
+      "name": "電子零組件業 · 上市",
+      "previousLabel": "上市 · 產業別 28",
+      "cells": {
+        "5": 1.3,
+        "20": 4.8,
+        "60": -2.4
+      }
+    },
+    {
+      "name": "電子零組件業 · 上櫃",
+      "previousLabel": "上櫃 · 產業別 28",
+      "cells": {
+        "5": 2.2,
+        "20": 3.9,
+        "60": -2.3
+      }
+    },
+    {
+      "name": "居家生活 · 上市",
+      "previousLabel": "上市 · 產業別 38",
+      "cells": {
+        "5": -0.8,
+        "20": -6.9,
+        "60": -12.8
+      }
+    },
+    {
+      "name": "電子通路業 · 上櫃",
+      "previousLabel": "上櫃 · 產業別 29",
+      "cells": {
+        "5": -4.7,
+        "20": -7.6,
+        "60": -16.3
+      }
+    },
+    {
+      "name": "食品工業 · 上市",
+      "previousLabel": "上市 · 產業別 02",
+      "cells": {
+        "5": -2.1,
+        "20": -7.7,
+        "60": -13.7
+      }
+    },
+    {
+      "name": "文化創意業 · 上櫃",
+      "previousLabel": "上櫃 · 產業別 32",
+      "cells": {
+        "5": -3.2,
+        "20": -7.7,
+        "60": -10.1
+      }
+    },
+    {
+      "name": "運動休閒 · 上市",
+      "previousLabel": "上市 · 產業別 37",
+      "cells": {
+        "5": -2,
+        "20": -8.6,
+        "60": -13.6
+      }
+    },
+    {
+      "name": "塑膠工業 · 上櫃",
+      "previousLabel": "上櫃 · 產業別 03",
+      "cells": {
+        "5": -4.5,
+        "20": -9.3,
+        "60": -10
+      }
+    }
+  ],
+  "population": 1982,
+  "valid": 1950
+}

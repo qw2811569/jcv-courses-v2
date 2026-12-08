@@ -1,0 +1,41 @@
+{
+  "status": "delivered",
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-r2-pi-anchor-final-rerun/20261009T211608Z-addfd7/receipt.json",
+  "receiptSha256": "5c0afd4564bea307ea75e093f6acfe79e220e8023f5a28ee4837871db67c808d",
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "reads": [
+    {
+      "path": "scripts/imap/e2e/v32-checks.mjs",
+      "sourceSha256": "9965a89e759563686f97ac7417ca119fad2140dfb85b518823bbd7bf36739e87"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-anchor-native-terminal.md",
+      "sourceSha256": "e579a625112287337a08c97663820dd28ca4ba544273bcb35eb49ffb83d6177f"
+    }
+  ],
+  "writes": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-anchor-final.md",
+      "required": true,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": "f38250411c966dc1f4cdd716f4473a8e2773dc4adffee3a5cce62b8a4600ef6a",
+      "bytes": 5284,
+      "writtenByTool": true,
+      "changed": true
+    },
+    {
+      "path": "PI-BLOCKED.json",
+      "required": false,
+      "sourceSha256": null,
+      "declaredBaseSha256": null,
+      "outputSha256": null,
+      "bytes": 0,
+      "writtenByTool": false,
+      "changed": false
+    }
+  ],
+  "outputVerified": true
+}

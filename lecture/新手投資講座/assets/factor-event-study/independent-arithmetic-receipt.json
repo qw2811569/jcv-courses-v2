@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "method": "Independent Decimal direct ratio × product of official ex-reference adjustments; builder uses daily chain. Reconstructed dates, prices and actions independently from raw JSON.",
+  "input_sha256": "a18793561b1507a12fe8baa5e133c2edb93603635ee430a4630a56aa8080ef8b",
+  "result_sha256": "99fbc89c36de895d964dabc1088aad147503922d1d2e00d0139e0e1cf8485701",
+  "checks": [
+    {
+      "id": "E01",
+      "symbol": "2337",
+      "base_date": "2026-04-24",
+      "end_date": "2026-07-27",
+      "dates_and_prices_verified": true,
+      "every_daily_value_verified": 63,
+      "corporate_actions_verified": 0,
+      "highest_lowest_verified": true,
+      "raw_source_hashes_verified": true
+    },
+    {
+      "id": "E02",
+      "symbol": "2408",
+      "base_date": "2026-04-10",
+      "end_date": "2026-07-13",
+      "dates_and_prices_verified": true,
+      "every_daily_value_verified": 63,
+      "corporate_actions_verified": 1,
+      "highest_lowest_verified": true,
+      "raw_source_hashes_verified": true
+    },
+    {
+      "id": "E03",
+      "symbol": "6669",
+      "base_date": "2026-05-06",
+      "end_date": "2026-08-07",
+      "dates_and_prices_verified": true,
+      "every_daily_value_verified": 65,
+      "corporate_actions_verified": 1,
+      "highest_lowest_verified": true,
+      "raw_source_hashes_verified": true
+    },
+    {
+      "id": "E04",
+      "symbol": "2408",
+      "base_date": "2026-01-16",
+      "end_date": "2026-04-17",
+      "dates_and_prices_verified": true,
+      "every_daily_value_verified": 55,
+      "corporate_actions_verified": 0,
+      "highest_lowest_verified": true,
+      "raw_source_hashes_verified": true
+    },
+    {
+      "id": "E05",
+      "symbol": "3481",
+      "base_date": "2026-02-02",
+      "end_date": "2026-04-30",
+      "dates_and_prices_verified": true,
+      "every_daily_value_verified": 53,
+      "corporate_actions_verified": 0,
+      "highest_lowest_verified": true,
+      "raw_source_hashes_verified": true
+    },
+    {
+      "id": "E06",
+      "symbol": "2344",
+      "base_date": "2026-02-09",
+      "end_date": "2026-05-08",
+      "dates_and_prices_verified": true,
+      "every_daily_value_verified": 53,
+      "corporate_actions_verified": 1,
+      "highest_lowest_verified": true,
+      "raw_source_hashes_verified": true
+    },
+    {
+      "id": "E07",
+      "symbol": "1301",
+      "base_date": "2026-04-09",
+      "end_date": "2026-07-09",
+      "dates_and_prices_verified": true,
+      "every_daily_value_verified": 63,
+      "corporate_actions_verified": 1,
+      "highest_lowest_verified": true,
+      "raw_source_hashes_verified": true
+    },
+    {
+      "id": "E08",
+      "symbol": "2449",
+      "base_date": "2026-05-12",
+      "end_date": "2026-08-13",
+      "dates_and_prices_verified": true,
+      "every_daily_value_verified": 65,
+      "corporate_actions_verified": 1,
+      "highest_lowest_verified": true,
+      "raw_source_hashes_verified": true
+    }
+  ],
+  "factor_statistics_verified": true,
+  "limitations": "Checks official-price arithmetic and source hashes, not news interpretation, first information arrival, representativeness, trade execution or causality. Independent market data source review is separate."
+}

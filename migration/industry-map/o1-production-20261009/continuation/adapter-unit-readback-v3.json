@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "/opt/jcv-imap/bin/imap-admin",
+      "sha256": "d48c1ba9d8ad8f3eea719abd2bece001ad0cb3e53418503eb8a4495524e05388",
+      "expectedSha256": "d48c1ba9d8ad8f3eea719abd2bece001ad0cb3e53418503eb8a4495524e05388",
+      "match": true,
+      "uid": 0,
+      "mode": "0o755"
+    },
+    {
+      "file": "/opt/jcv-imap/bin/imap-deploy-gate",
+      "sha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+      "expectedSha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+      "match": true,
+      "uid": 0,
+      "mode": "0o755"
+    },
+    {
+      "file": "/opt/jcv-imap/bin/run-production.sh",
+      "sha256": "468947ede9902894537b2d50e0b78031f6f4cb97282ecf4cf6ae8a9d72def17f",
+      "expectedSha256": "468947ede9902894537b2d50e0b78031f6f4cb97282ecf4cf6ae8a9d72def17f",
+      "match": true,
+      "uid": 0,
+      "mode": "0o755"
+    },
+    {
+      "file": "/opt/jcv-imap/bin/production-maintenance.mjs",
+      "sha256": "201e53f4978cbdd87645ebdb0ce5b5bfec08acf40609e422169f2b79c662e542",
+      "expectedSha256": "201e53f4978cbdd87645ebdb0ce5b5bfec08acf40609e422169f2b79c662e542",
+      "match": true,
+      "uid": 0,
+      "mode": "0o755"
+    },
+    {
+      "file": "/opt/jcv-imap/bin/site-permissions.py",
+      "sha256": "ded76dd470e27cda6b95e703dace3625cfc76220a0ac536d94c262ffb4111957",
+      "expectedSha256": "ded76dd470e27cda6b95e703dace3625cfc76220a0ac536d94c262ffb4111957",
+      "match": true,
+      "uid": 0,
+      "mode": "0o755"
+    },
+    {
+      "file": "/etc/systemd/system/jcv-imap.service",
+      "sha256": "39dcf1bf88e9dff0e4776967fe707859b9da1c0ca28356f0626de5c07fa0f19b",
+      "expectedSha256": "39dcf1bf88e9dff0e4776967fe707859b9da1c0ca28356f0626de5c07fa0f19b",
+      "match": true,
+      "uid": 0,
+      "mode": "0o644"
+    },
+    {
+      "file": "/etc/systemd/system/jcv-imap-watchdog.service",
+      "sha256": "7eb92da7f196c4aa4194d3a6841e175f202437e772019ce70935b4b314aa8d10",
+      "expectedSha256": "7eb92da7f196c4aa4194d3a6841e175f202437e772019ce70935b4b314aa8d10",
+      "match": true,
+      "uid": 0,
+      "mode": "0o644"
+    },
+    {
+      "file": "/etc/systemd/system/jcv-imap-rollback.service",
+      "sha256": "8bd8d7a985985c5e7b75444dac835d8dcba080027233ce445fa17271ab02217a",
+      "expectedSha256": "8bd8d7a985985c5e7b75444dac835d8dcba080027233ce445fa17271ab02217a",
+      "match": true,
+      "uid": 0,
+      "mode": "0o644"
+    },
+    {
+      "file": "/etc/systemd/system/jcv-imap.timer",
+      "sha256": "8ed9dbb92370c5c4871d77dc2949d63872534b1a1a564bc596280324b9a64f7c",
+      "expectedSha256": "8ed9dbb92370c5c4871d77dc2949d63872534b1a1a564bc596280324b9a64f7c",
+      "match": true,
+      "uid": 0,
+      "mode": "0o644"
+    },
+    {
+      "file": "/etc/systemd/system/jcv-imap-watchdog.timer",
+      "sha256": "24d87dc3dc38f760afa421166e81eb980dccaa3e363ca4f43aca3e296671e89e",
+      "expectedSha256": "24d87dc3dc38f760afa421166e81eb980dccaa3e363ca4f43aca3e296671e89e",
+      "match": true,
+      "uid": 0,
+      "mode": "0o644"
+    }
+  ]
+}

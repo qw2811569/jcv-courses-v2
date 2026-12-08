@@ -1,0 +1,87 @@
+{
+  "schema": "imap.p05-validation/v1",
+  "executedAt": "2026-10-08T11:36:12.290637+00:00",
+  "status": "PASS_REQUIRED_CHECKS",
+  "node": "v24.13.1",
+  "results": {
+    "npm ci": "PASS",
+    "npm test": {
+      "status": "PASS",
+      "serverTests": 64,
+      "failed": 0,
+      "frozenFiles": 105
+    },
+    "npm run check:frozen": {
+      "status": "PASS",
+      "files": 105
+    },
+    "npm run verify:build": {
+      "status": "PASS",
+      "outputs": 6
+    },
+    "node --test verify-restore.test.mjs": {
+      "status": "PASS",
+      "tests": 17
+    },
+    "check-tracked-validation-assets": {
+      "status": "PASS",
+      "tracked": 156,
+      "scripts": 80,
+      "data": 76
+    },
+    "run-all --list": {
+      "status": "LIST",
+      "steps": 49
+    },
+    "check:all": {
+      "status": "NOT_RUN",
+      "reason": "Required focused checks passed. Existing 18 failures documented in migration/claude-p4-result.md; no full-run claim."
+    },
+    "check:frozen after build": {
+      "status": "PASS",
+      "files": 105
+    }
+  },
+  "logs": {
+    "npm-ci": {
+      "log": ".tmp/p05/npm-ci.log",
+      "bytes": 140,
+      "sha256": "e2d79915ccb2cc4cbd88b5a0822b437ecfe42eff052bacb8f80bbf5554b4503a"
+    },
+    "npm-test": {
+      "log": ".tmp/p05/npm-test.log",
+      "bytes": 8292,
+      "sha256": "5612c1eced88ef40b10c8f1858f89ab16c8b6b967f56aa51b6793a67089b6a15"
+    },
+    "check-frozen": {
+      "log": ".tmp/p05/check-frozen.log",
+      "bytes": 187,
+      "sha256": "d593520097e02e9622db3d0975e0596fb3fd28eb35ff325378528a96b5e80b48"
+    },
+    "verify-build": {
+      "log": ".tmp/p05/verify-build.log",
+      "bytes": 1012,
+      "sha256": "219bc7a4ce6b78bc43e8b5ec105ce92d7c17b139aeb63b6a23eb6b0d263ac2e2"
+    },
+    "verify-restore-tests": {
+      "log": ".tmp/p05/verify-restore-tests.log",
+      "bytes": 1013,
+      "sha256": "90409dc8fcfcffe93efef1293a0188a40a9fba314d984c15724b77113101a4a7"
+    },
+    "tracked-validation-assets": {
+      "log": ".tmp/p05/tracked-validation-assets.log",
+      "bytes": 191,
+      "sha256": "8aea24faca215f7cbc0e84f5a99af168a19b724dd243ec43163b019faa1383da"
+    },
+    "run-all-list": {
+      "log": ".tmp/p05/run-all-list.log",
+      "bytes": 1765,
+      "sha256": "c77bcc1fe85917f866e5713dcfe4f3c716e6faf934bf25e9f76a489a4f3a581d"
+    },
+    "check-frozen-after-build": {
+      "log": ".tmp/p05/check-frozen-after-build.log",
+      "bytes": 187,
+      "sha256": "d593520097e02e9622db3d0975e0596fb3fd28eb35ff325378528a96b5e80b48"
+    }
+  }
+}

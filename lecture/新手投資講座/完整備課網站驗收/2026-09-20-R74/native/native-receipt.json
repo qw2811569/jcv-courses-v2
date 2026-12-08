@@ -1,0 +1,107 @@
+{
+ "round": "R74",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "scope": "R74 凍結版私人備課頁同步到既有 Artifact。只涵蓋 Artifact 的發布與回讀；VM 部署由 root 負責，不在本收據內。",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 80",
+  "version_id": "1789851705-121b",
+  "prev_version_label": "Version 79",
+  "prev_version_id": "1789849809-4235",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定"
+ },
+ "source": {
+  "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 2520353,
+  "sha256": "a8ab10135656108578b75b2875e82bcf6162eebbf7c862ac17d004ccaa00ac1c",
+  "freeze_path": "完整備課網站驗收/2026-09-20-R74/freeze.json",
+  "freeze_declared": {
+   "sha256": "a8ab10135656108578b75b2875e82bcf6162eebbf7c862ac17d004ccaa00ac1c",
+   "bytes": 2520353
+  },
+  "matches_freeze": true,
+  "unchanged_across_publish": "發布前後各重算一次，sha 與 bytes 相同；本輪未改 source",
+  "size_note": "R73 4,070,384 → R74 2,520,353（−38%），因影像改內嵌 display-tier 壓縮版"
+ },
+ "published_sources_this_round": [
+  "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html"
+ ],
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "read with path=index.html + out_dir（獨立本機檔，非無 path 的共用檔名）",
+   "executed": true,
+   "bytes": 2520723,
+   "sha256": "182c9b0be17d3f5bffe89a43cf1442b1b65d15b888fcbdc123ace59cb0cb95b0",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "raw_full_copy": true,
+   "served_version": "1789851705-121b",
+   "served_version_matches_published": true
+  }
+ ],
+ "byte_verification": {
+  "method": "raw[355:-15] 與 source 逐 byte 比對，非僅比長度或 sha 其一",
+  "wrapper_prefix_bytes": 355,
+  "wrapper_suffix_bytes": 15,
+  "delta_bytes": 370,
+  "delta_expected": 370,
+  "core_bytes": 2520353,
+  "core_sha256": "a8ab10135656108578b75b2875e82bcf6162eebbf7c862ac17d004ccaa00ac1c",
+  "core_equals_source": true,
+  "verdict": "PASS",
+  "tool": "verify-native.py（與 R72/R73 同一支）"
+ },
+ "embedded_image_audit": {
+  "note": "我自己從線上回讀檔抽出 data:image、逐一 SHA-256，再比對 assets/industry-ink 全樹；非採信他人宣稱",
+  "embedded_count": 24,
+  "unique_count": 23,
+  "byte_matched_against_assets": 23,
+  "all_latest_versions": true,
+  "versions_embedded": [
+   "cooling-r74-v3",
+   "human-ai-r74-v3",
+   "network-r74-v3",
+   "server-r74-v3",
+   "materials-r74-v2",
+   "power-r74-v2",
+   "memory-r74"
+  ],
+  "stale_filenames_in_source": {
+   "network-r74.png": 0,
+   "network-r74-v2.png": 0,
+   "server-r74.png": 0,
+   "server-r74-v2.png": 0,
+   "human-ai-r74.png": 0,
+   "human-ai-r74-v2.png": 0,
+   "cooling-r74.png": 0,
+   "cooling-r74-v2.png": 0,
+   "materials-r74.png": 0
+  }
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "直接對 readback.html（＝線上那份）計算",
+  "counts": {
+   "gap-axis": 30,
+   "demand-stack": 36,
+   "watch-rhythm": 19,
+   "price-compare": 30,
+   "不是預測": 0,
+   "沒有先後順序": 0,
+   "不保證": 1,
+   "≈": 30
+  },
+  "inline_style_violations": 0
+ },
+ "known_limits": [
+  "只驗到 Artifact 服務回讀的 bytes 與 source 相同；**未用 viewer 開頁目視**，不宣稱瀏覽器渲染正確。",
+  "本輪版面定位由 root 改成 scoped R74_POSITION_CSS；**我未在真 build 產物上重新截圖驗證版面**（我先前正是因為用自建 harness 代替真 build 而漏掉 sanitize 事故，見 claude-final-review.md §1）。",
+  "三張 v3 圖與內嵌影像我逐張看過並雜湊驗過；圖的技術細節以常識判讀，未對照廠商規格書。",
+  "VM 部署與其回讀不在本收據內，由 root 負責。"
+ ],
+ "verified_at": "2026-09-19T21:02:07.219519+00:00"
+}

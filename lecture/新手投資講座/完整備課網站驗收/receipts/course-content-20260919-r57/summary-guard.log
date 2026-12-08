@@ -1,0 +1,13 @@
+PASS copied private stage directions rejected before delivery
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/build-course-materials.mjs:138
+function section(s,privatePage){const isGame=s.id==='game';const id=isGame?'game':s.id;let body=clean(s.html||'');if(!privatePage)body=body.replace(/<aside class=\"speaker-cue\">[\s\S]*?<\/aside>/g,'');if(s.stageHtml){if(!privatePage&&!String(s.publicStageHtml||'').trim())throw Error('Missing student summary for '+s.id);if(!privatePage&&(s.publicStageHtml===s.stageHtml||/開場照念|逐格照念|必翻|超時先砍|翻到投影|投影\s*#\s*\d/.test(s.publicStageHtml)))throw Error('Stage directions in student summary for '+s.id);const spoken=clean(privatePage?s.stageHtml:s.publicStageHtml);const cueTitles={sectors:'台上口條（固定講這七個畫面）',chips:'台上口條（先講這三件事）','val-ps':'台上口條（先講這一個判斷）'};const spokenTitle=privatePage?(cueTitles[s.id]||'台上口條（先講這一段）'):'這一段的重點';const detailTitle=privatePage?'完整研究細節（課後／私人備課）':'完整研究細節（想深入再看）';body='<div class="stage-only"><strong>'+spokenTitle+'</strong>'+spoken+'</div>'+readingDiagrams(s,clean)+'<details class="after-class-detail"><summary>'+detailTitle+'</summary><div class="after-class-only">'+body+'</div></details>';}if(isGame){body+=(privatePage?'<p><button id="game-launch" type="button">開啟遊戲投影</button></p><details class="operation"><summary>遊戲完整操作與印件</summary>'+game.game+'</details>':'<p><a href="pen-market-game.html">重看一支筆市場遊戲</a></p>');}if(!privatePage)body=body.replace(/<aside class=\"speaker-cue\">[\s\S]*?<\/aside>/g,'');
+                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+
+Error: Stage directions in student summary for game
+    at section (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/build-course-materials.mjs:138:442)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/build-course-materials.mjs:148:646
+    at Array.map (<anonymous>)
+    at reading (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/build-course-materials.mjs:148:563)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/build-course-materials.mjs:165:88
+
+Node.js v24.13.1

@@ -1,0 +1,170 @@
+{
+  "schema": "p4-imap-r027-cap40-static-deploy/v1",
+  "status": "PASS_STATIC_DEPLOY_NATURAL_COUNTER_PENDING",
+  "at": "2026-10-23(Fri) 12:36:08 +0800",
+  "authorization": "IMAP-R027 continuation4 accepts manifest metadata and authorizes deployment",
+  "r027Commit": "7519669e904e59224eab5a6b7d2e3e052135095b",
+  "pr": 20,
+  "sourceCommit": "c0cf2211b806c2332cd08ba188b6558902c4c884",
+  "pi": {
+    "verdict": "YES",
+    "sameHead": true,
+    "runId": "20261023T035418Z-b0a020",
+    "timeoutSec": 3600,
+    "independentCrossModel": false
+  },
+  "ci": {
+    "runId": 39898975195,
+    "head": "28336587f429f68f590bdc141c2301a20c73492a",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "quick-checks",
+        "id": 120235883771,
+        "runnerId": 95,
+        "runnerName": "jcv-ci-1-p4",
+        "conclusion": "success"
+      },
+      {
+        "name": "imap-tests",
+        "id": 120236761019,
+        "runnerId": 96,
+        "runnerName": "jcv-ci-1-p4",
+        "conclusion": "success"
+      }
+    ],
+    "developerHostTestsUsedAsCi": false
+  },
+  "tarSha256": "25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+  "manifestSha256": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+  "comparison": {
+    "regularFiles": 1353,
+    "unchanged": 1351,
+    "runtimeChanges": [
+      "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs"
+    ],
+    "onlyRuntimeDiff": "DAILY_LIMIT=20 to40",
+    "metadata": "bundle-manifest.json; accepted by continuation4",
+    "manifestFilesChangedOnlyBudget": true,
+    "symlinksAndModesIdentical": true
+  },
+  "releaseBackup": {
+    "tag": "imap-artifacts-20261023",
+    "url": "https://github.com/qw2811569/jcv-courses/releases/tag/imap-artifacts-20261023",
+    "private": true,
+    "assetBytesIdentical": true,
+    "tarSha256": "25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be"
+  },
+  "installation": {
+    "startedAt": "2026-10-23(Fri) 12:26:32 +0800",
+    "finishedAt": "2026-10-23(Fri) 12:26:33 +0800",
+    "program": "/opt/jcv-imap/releases/25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+    "effectiveTimeout": "30min",
+    "timeoutDropinUnchanged": true,
+    "backupRoot": "/opt/jcv-imap/backups/r027-cap40-20261023T122506",
+    "manifestFilesVerified": 1352,
+    "approvedAppendOnly": true,
+    "rollbackTarSha256": "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054"
+  },
+  "budget": {
+    "installedLimitConstant": 40,
+    "persistedCounterReadback": {
+      "calls": 20,
+      "date": "2026-10-22",
+      "dateLabel": "2026-10-22(Thu)",
+      "limit": 20
+    },
+    "counterBytesUnchanged": true,
+    "currentDateLabel": "2026-10-23(Fri)",
+    "currentDayCounterPresent": false,
+    "limit40Readback": "PENDING_NEXT_NATURAL_COUNT",
+    "manualQuotaOrDataCalls": 0,
+    "pipelineCallsTriggered": 0,
+    "neverForcedOrEditedCounter": true
+  },
+  "watchdog": {
+    "nativeProperties": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Fri 2026-10-23 04:35:00 UTC",
+      "ExecMainExitTimestamp": "Fri 2026-10-23 04:35:01 UTC",
+      "ExecMainStatus": "0",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "da25f8752676409b9c51dbf4a759bdc8"
+    },
+    "startLabel": "2026-10-23(Fri) 12:35:00 +0800",
+    "naturalTriggerProven": true,
+    "noBusy": true,
+    "fullJournalCaptured": true
+  },
+  "reader": {
+    "releaseId": "20261022-1510-9c72fb63",
+    "scope": "critical-early",
+    "marketTradeDateLabel": "2026-10-22(Thu)",
+    "fullMarketTradeDateLabel": "2026-10-15(Thu)",
+    "packetBytes": 89583,
+    "packetSha256": "7fbcde6592814b956b40aaa1ea31aa0a3c39a5cd9ca74ab1d9dde32819cc1dad",
+    "matchesNative": true,
+    "newFullRelease": false
+  },
+  "stateLocks": [
+    {
+      "name": "finmind-budget.flock",
+      "type": "file",
+      "inode": 5537
+    },
+    {
+      "name": "publish.flock",
+      "type": "file",
+      "inode": 52626
+    },
+    {
+      "name": "run.lock",
+      "type": "file",
+      "inode": 47637
+    }
+  ],
+  "existingFailedStateStatusDeadlineAndAttemptsPreserved": true,
+  "p2Health": "200",
+  "p2PidRestartsUnchanged": true,
+  "protectedFiles": 14,
+  "schedulesAmended": [
+    {
+      "unit": "p4-r026-full-20261023",
+      "timerShow": "TimersCalendar={ OnCalendar=2026-10-23 18:45:00 Asia/Taipei ; next_elapse=Fri 2026-10-23 18:45:00 CST }\nNextElapseUSecRealtime=Fri 2026-10-23 18:45:00 CST\nActiveState=active\n",
+      "runShUnchangedSha256": "35fcbac608319dfd90dea9860c10b3626dbece50aaf76c36a82a787e350ba3a7",
+      "briefBeforeSha256": "3803a528eb4306d2cae88c096b3f88223a0f3d6d914262398007d099fe32718c",
+      "briefAfterSha256": "05a20178041be4a8e9892531b7e4541d85f3cf4c687436a5f5489fbdb55d0da3",
+      "cap40Added": true,
+      "scheduleChanged": false
+    },
+    {
+      "unit": "p4-r026-retry-20261023",
+      "timerShow": "TimersCalendar={ OnCalendar=2026-10-23 20:15:00 Asia/Taipei ; next_elapse=Fri 2026-10-23 20:15:00 CST }\nNextElapseUSecRealtime=Fri 2026-10-23 20:15:00 CST\nActiveState=active\n",
+      "runShUnchangedSha256": "8258ba707426019907532969e37141dc8e1658914f2df67738bed3a646ee277b",
+      "briefBeforeSha256": "a0e2597ae4a669e8f90fbc6325d5fde99bb0f00d942e414a9c28b547dcc72026",
+      "briefAfterSha256": "cd879a8e24ff29621e360330a8a850a35bb7d068d09eec445e2ebf73021f82fd",
+      "cap40Added": true,
+      "scheduleChanged": false
+    }
+  ],
+  "accessClosed": {
+    "at": "2026-10-23(Fri) 12:36:00 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "newSshRejected": true,
+    "probeExit": 255,
+    "dedicatedDeployReaderKeysPreserved": true,
+    "localKeyPairDeleted": true
+  },
+  "rebuildCalled": false,
+  "newPublisherAttempt": false,
+  "newFullRelease": false,
+  "browserOnDevelopmentOrProduction": false,
+  "telegramCalls": 0,
+  "merged": false,
+  "stagingOperated": false,
+  "boundary": "Static cap40 program deployed and natural watchdog passed. No full rebuild, FinMind call or new release triggered. Persistent limit40 awaits next natural count; full8908 acceptance remains pending scheduled18:45/20:15 checks."
+}

@@ -1,0 +1,56 @@
+{
+  "round": "R122",
+  "recorded_at": "2026-09-20T20:23:15.147Z",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact_both_urls": true,
+    "entry_point_preserved": true,
+    "version_id": "1789935762-e749",
+    "version_label": "Version 95",
+    "previous_version_id": "1789883290-ce5b",
+    "previous_version_label": "Version 94"
+  },
+  "source": {
+    "path": "奎叔完整備課-2026-09-15.html",
+    "sha256": "498ba7068d8951aec853d439cb3f9c89397d7f1dc15f7819705cd092b3f29794",
+    "bytes": 2539798
+  },
+  "lanes": [
+    {
+      "lane": "A",
+      "mode": "long path (/code/artifact/<uuid>, no path arg)",
+      "executed": true,
+      "served_version": "1789935762-e749",
+      "file_kept": true,
+      "file": "readback-laneA-long-url.html",
+      "sha256": "22e6a1b5ea06a2d596cab44e44a83361210d5f92f44d603422613103d29c1897",
+      "bytes": 2540168,
+      "core_bytes": 2539798,
+      "core_sha256": "498ba7068d8951aec853d439cb3f9c89397d7f1dc15f7819705cd092b3f29794",
+      "core_equals_source": true
+    },
+    {
+      "lane": "B",
+      "mode": "short path (/artifact/<code>) + path=index.html",
+      "executed": true,
+      "served_version": "1789935762-e749",
+      "file_kept": true,
+      "file": "readback-laneB-short-url-path.html",
+      "sha256": "22e6a1b5ea06a2d596cab44e44a83361210d5f92f44d603422613103d29c1897",
+      "bytes": 2540168,
+      "core_bytes": 2539798,
+      "core_sha256": "498ba7068d8951aec853d439cb3f9c89397d7f1dc15f7819705cd092b3f29794",
+      "core_equals_source": true
+    }
+  ],
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "total": 370,
+    "prefix_text": "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1\"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n",
+    "suffix_text": "\n</body></html>"
+  },
+  "verdict": "PASS — both entry points served version 1789935762-e749; dewrapped core is byte-identical to the local source."
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "jc34-blocker-evidence/v1",
+  "recordedAt": "2026-11-13T06:56:09.960631+00:00",
+  "workGitPresent": true,
+  "requiredFiles": [
+    {
+      "path": "scripts/imap/e2e/fingerprint.mjs",
+      "exists": false
+    },
+    {
+      "path": "scripts/imap/e2e/reuse.mjs",
+      "exists": false
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint.test.mjs",
+      "exists": false
+    },
+    {
+      "path": "scripts/imap/e2e/reuse.test.mjs",
+      "exists": false
+    }
+  ],
+  "historyListings": [
+    {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "216ec10bd19553bd52190d6f1e2a3eca8560bf59",
+        "--",
+        "scripts/imap/e2e"
+      ],
+      "exitCode": 0,
+      "stdout": "scripts/imap/e2e/README.md\nscripts/imap/e2e/audit-results.mjs\nscripts/imap/e2e/capture.mjs\nscripts/imap/e2e/capture.test.mjs\nscripts/imap/e2e/checks.mjs\nscripts/imap/e2e/current-setup.mjs\nscripts/imap/e2e/current-setup.test.mjs\nscripts/imap/e2e/export-fixtures.mjs\nscripts/imap/e2e/fixtures.mjs\nscripts/imap/e2e/geometry.mjs\nscripts/imap/e2e/interaction.test.mjs\nscripts/imap/e2e/metadata.mjs\nscripts/imap/e2e/near-point.mjs\nscripts/imap/e2e/near-point.test.mjs\nscripts/imap/e2e/new-discoveries.mjs\nscripts/imap/e2e/observation.mjs\nscripts/imap/e2e/observation.test.mjs\nscripts/imap/e2e/pressure.mjs\nscripts/imap/e2e/pressure.test.mjs\nscripts/imap/e2e/probes.mjs\nscripts/imap/e2e/replay-mutation.mjs\nscripts/imap/e2e/replay-mutation.test.mjs\nscripts/imap/e2e/reveal-diagnostic.mjs\nscripts/imap/e2e/run.mjs\nscripts/imap/e2e/security.mjs\nscripts/imap/e2e/server.mjs\nscripts/imap/e2e/tool.test.mjs\nscripts/imap/e2e/v32-checks.mjs\nscripts/imap/e2e/v32-checks.test.mjs\nscripts/imap/e2e/workers.mjs\nscripts/imap/e2e/workers.test.mjs\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "ef1f3a0",
+        "--",
+        "scripts/imap/e2e"
+      ],
+      "exitCode": 0,
+      "stdout": "scripts/imap/e2e/README.md\nscripts/imap/e2e/audit-results.mjs\nscripts/imap/e2e/capture.mjs\nscripts/imap/e2e/capture.test.mjs\nscripts/imap/e2e/checks.mjs\nscripts/imap/e2e/current-setup.mjs\nscripts/imap/e2e/current-setup.test.mjs\nscripts/imap/e2e/export-fixtures.mjs\nscripts/imap/e2e/fingerprint-trace.test.mjs\nscripts/imap/e2e/fingerprint.mjs\nscripts/imap/e2e/fingerprint.test.mjs\nscripts/imap/e2e/fixtures.mjs\nscripts/imap/e2e/geometry.mjs\nscripts/imap/e2e/interaction.test.mjs\nscripts/imap/e2e/metadata.mjs\nscripts/imap/e2e/near-point.mjs\nscripts/imap/e2e/near-point.test.mjs\nscripts/imap/e2e/new-discoveries.mjs\nscripts/imap/e2e/observation.mjs\nscripts/imap/e2e/observation.test.mjs\nscripts/imap/e2e/pressure.mjs\nscripts/imap/e2e/pressure.test.mjs\nscripts/imap/e2e/probes.mjs\nscripts/imap/e2e/replay-mutation.mjs\nscripts/imap/e2e/replay-mutation.test.mjs\nscripts/imap/e2e/reuse.mjs\nscripts/imap/e2e/reuse.test.mjs\nscripts/imap/e2e/reveal-diagnostic.mjs\nscripts/imap/e2e/run.mjs\nscripts/imap/e2e/security.mjs\nscripts/imap/e2e/server.mjs\nscripts/imap/e2e/tool.test.mjs\nscripts/imap/e2e/v32-checks.mjs\nscripts/imap/e2e/v32-checks.test.mjs\nscripts/imap/e2e/workers.mjs\nscripts/imap/e2e/workers.test.mjs\n",
+      "stderr": ""
+    }
+  ],
+  "runnerAnchors": [
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "startLine": 177,
+      "endLine": 202
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "startLine": 227,
+      "endLine": 236
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "startLine": 237,
+      "endLine": 278
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "startLine": 390,
+      "endLine": 409
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "startLine": 433,
+      "endLine": 452
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "startLine": 454,
+      "endLine": 459
+    }
+  ],
+  "briefSha256": "947d5e1173cff7fb6b2138f5c5ef5f7619d3e4f75d5bdabd70c0724ca5e69897",
+  "participantBranchRequirements": "- worktree 從 `migration/standalone-20261007` 開出，head 必須是 `216ec10`（`216ec10bd19553bd52190d6f1e2a3eca8560bf59`），不是就停並回報。\n- `git fetch origin`，核對 #11 head 是 `ef1f3a0`，不符就停。\n- `git merge --no-ff ef1f3a0`（不 rebase、不 squash、不 cherry-pick）。Assistant 用 `git merge-tree` 試算：2 個新提交（4872192、ef1f3a0），11 檔；唯一文字衝突是 `scripts/imap/e2e/README.md`。README 兩邊說明都要保留：主線（含 5A）現有內容為主，補上 #11 的指紋沿用說明，不能刪掉主線已有的段落。\n- 文字無衝突不代表語意對：#11 寫在舊主線上。逐檔核對 `scripts/imap/e2e/run.mjs`、fingerprint.mjs、reuse.mjs 與 5A 改過的 staging／e2e 入口合併後行為；主線已有的行為不能被舊邏輯蓋掉，有衝突以主線為主、把 #11 的沿用規則補上，proof 逐條說明。路線圖還點名 e2e/current-setup.mjs、v32-checks.mjs、staging.py，即使 diff 沒動也要確認指紋有涵蓋它們會改變結果的輸入。\n\n",
+  "agentFinalMessages": [
+    "我會先核對起始 commit、工作樹狀態與遠端 #11 的 head，再合併並逐檔檢查與 5A 的相容性；測試會依要求逐條執行。\n",
+    "已依起始檢查要求停工，尚未合併、修改檔案或執行測試。需要你提供可正常使用 Git、且位於指定起點的 worktree（獨立工作目錄）。\n\n**細節**\n\n- `git rev-parse HEAD` 回報 `fatal: not a git repository`，無法核對起始 commit `216ec10bd19553bd52190d6f1e2a3eca8560bf59`。\n- 尚未執行 `git fetch origin`，因此未核對 #11 的 head。\n- 此環境也找不到 `herdr-task` 指令。"
+  ],
+  "runnerSha256": "48ce76fb82b10fada65bec0a9097e3aee2d65e480b5f4c15830926e63ad449fb"
+}

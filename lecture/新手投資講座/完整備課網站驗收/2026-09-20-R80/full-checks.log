@@ -1,0 +1,546 @@
+PASS  build-course-materials.mjs        rebuild every artefact from 課堂主稿.json
+PASS  build-course-hub.mjs              course hub is generated from the current local content round and all required links are current
+PASS  check-pen-market-game.mjs         two-rule gesture story, exact seven-page parity, five-pen conservation and schedule contract
+PASS  rehearse-pen-market-game.mjs      floating-attendance gesture simulation and negative controls; no fills, points, tables or timer
+PASS  check-runbook-slide-map.mjs       the run-sheet slide numbers and titles resolve against the built deck, and every timing row has a line
+PASS  check-runbook-slide-map.test.mjs  wrong printed page, title, missing section, missing slide and empty cue are rejected using isolated fixtures
+PASS  build-runsheet-print.mjs          the printed A4 run-sheet fallback is still generated from the current master
+PASS  check-shipped-materials.mjs       string contract on the built artefacts
+PASS  check-stock-reasoning.mjs         seven named stocks have a long-form explanation plus explicit failure conditions
+PASS  check-candidate-board.mjs         original A/B challengers are all on the same comparison table with current candidates
+PASS  check-candidate-board-mutation.mjscandidate price and derived-space mutations must fail before publication
+FAIL  check-conditional-appendix.mjs    private and after-class conditional appendix rows retain canonical qualifiers
+----- check-conditional-appendix.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix.mjs:79
+        throw new Error(`${label}: ${code} prints ${head} without a canonical anchor (${describeAnchors(anchors)}) in the same table row: ${text}`);
+              ^
+
+Error: 奎叔完整備課-2026-09-15.html: 2344 prints +39.30% without a canonical anchor (40.41%) in the same table row: 華邦電 2344 169.00 29.43 × 8 235.42 +39.30% 8.04倍 8倍研究定價；現行 base 採新國內CB低緣全轉（150元）39.30%，未稀釋歷史值另列
+    at verifyHtml (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix.mjs:79:15)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix.mjs:96:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-conditional-appendix.mjs stdout tail -----
+
+FAIL  check-conditional-appendix-mutation.mjsbare conditional appendix rows must fail before publication
+----- check-conditional-appendix-mutation.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix-mutation.mjs:57
+      throw new Error(`${name} failed for an unrelated reason: ${output}`);
+            ^
+
+Error: bare-row-private-coach failed for an unrelated reason: 
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix.mjs:79
+        throw new Error(`${label}: ${code} prints ${head} without a canonical anchor (${describeAnchors(anchors)}) in the same table row: ${text}`);
+              ^
+
+Error: 奎叔完整備課-2026-09-15.html: 2344 prints +39.30% without a canonical anchor (40.41%) in the same table row: 華邦電 2344 169.00 29.43 × 8 235.42 +39.30% 8.04倍 8倍研究定價；現行 base 採新國內CB低緣全轉（150元）39.30%，未稀釋歷史值另列
+    at verifyHtml (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix.mjs:79:15)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix.mjs:96:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+
+    at runShippedMutation (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix-mutation.mjs:57:13)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-conditional-appendix-mutation.mjs:105:16
+----- check-conditional-appendix-mutation.mjs stdout tail -----
+
+PASS  check-conditional-surface.mjs     every conditional headline in private, after-class and projector semantic blocks retains its canonical anchor
+PASS  check-conditional-surface-mutation.mjsbare conditional prose mutations must fail on all three shipped surfaces
+PASS  check-temp-mutation-mutation.mjs  restore verification rejects a truncated write-back
+PASS  check-rendered-tag-leak.mjs       no shipped surface prints an escaped HTML tag as visible text
+FAIL  check-content-seams.mjs           owner language, stale research source, interaction parity and PS multiple bridge
+----- check-content-seams.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: entry must identify the published private Artifact
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-content-seams.mjs:102:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.1
+----- check-content-seams.mjs stdout tail -----
+
+FAIL  check-final-checklist.mjs         final checklist rows, current VM/Artifact receipts and Podcast handoff point to the same release
+----- check-final-checklist.mjs stderr -----
+{"result":"FAIL","failed":["VM current release parsed from current HTTPS readback","Artifact current version is latest receipt","entry and index point to current Artifact","Podcast handoff points to the current Artifact and states the current card count","industry map and Wednesday handoff point to current Artifact"],"publish_drift":null,"current_vm_release":"1e4b29fefc7577575b47355fd466d55d1e16dfa8df4e5059dff6c3719734a4c2","rollback_release":"e88b16b8bd2aa3477d18fc97d1016c3c529cdf99539d15cd038abaf6a1fec64f","vm_round":"2026-09-20-R80","artifact":"Version 87","artifact_round":"R80"}
+----- check-final-checklist.mjs stdout tail -----
+
+PASS  check-flow-layout.mjs             flow diagrams at 1440/1280/1024 and projector sizes
+PASS  check-flow-locations.test.mjs     missing chains, duplicate substitutions and wrong teaching locations fail in isolated DOM fixtures
+PASS  check-deck-fits.mjs               every classroom slide fits the frame at 5 viewports
+PASS  check-deck-diagram-scale.mjs      valuation diagrams conserve amounts and render faithful proportions and readable labels
+PASS  check-figures-render.mjs          the shipped illustrations are the reviewed bytes and actually decode
+PASS  check-figures-render.test.mjs     isolated fixtures reject wrong images, truncation, missing sources and incorrect tier identities
+PASS  check-outreach-facts.mjs          current outreach, registration, traffic, HTML and PDF facts agree
+PASS  check-doc-counts.mjs              the navigation docs state the counts the master actually has
+FAIL  check-valuation-units.mjs         %/張/倍 arithmetic holds inside every sentence that states it
+----- check-valuation-units.mjs stderr -----
+check-valuation-units FAIL：21 條
+  - V9: 課堂主稿.json｜四季每股30.18元配8倍約241元，對169元是42.84%（|：235.44÷169−1=39.31%，印出 42.84%
+  - V9: 課堂主稿.json｜境||2027上半年營收年增||營益率||四季EPS||40倍試算價||對9/16收盤1,205元||||||較慢||15%||40.：1144.00÷1205−1=-5.06%，印出 15%
+  - V9: 奎叔完整備課-2026-09-15.html｜四季每股30.18元配8倍約241元，對169元是42.84%（|：235.44÷169−1=39.31%，印出 42.84%
+  - V9: 奎叔完整備課-2026-09-15.html｜境||2027上半年營收年增||營益率||四季EPS||40倍試算價||對9/16收盤1,205元||||||較慢||15%||40.：1144.00÷1205−1=-5.06%，印出 15%
+  - V9: 分享教材/after-class.html｜四季每股30.18元配8倍約241元，對169元是42.84%（|：235.44÷169−1=39.31%，印出 42.84%
+  - V9: 分享教材/after-class.html｜境||2027上半年營收年增||營益率||四季EPS||40倍試算價||對9/16收盤1,205元||||||較慢||15%||40.：1144.00÷1205−1=-5.06%，印出 15%
+  - V10: 課堂主稿.json｜AES-KY 8倍條件價表「150 元||48.4 億股||29.43||235.42||+39.30%」：235.42÷1005−1=-76.58%，印出 39.3%
+  - V10: 課堂主稿.json｜AES-KY 8倍條件價表「169 元||48.3 億股||29.51||236.08||+39.69%」：236.08÷1005−1=-76.51%，印出 39.69%
+  - V10: 課堂主稿.json｜AES-KY 8倍條件價表「190 元||48.1 億股||29.58||236.66||+40.03%」：236.66÷1005−1=-76.45%，印出 40.03%
+  - V10: 課堂主稿.json｜AES-KY 8倍條件價表「220 元||48.0 億股||29.66||237.29||+40.41%」：237.29÷1005−1=-76.39%，印出 40.41%
+  - V10: 課堂主稿.json｜「8倍條件價」敏感度表定位不到它掛在哪一檔：前文沒有任何一個 % 對得上決選表的空間%
+  - V10: 奎叔完整備課-2026-09-15.html｜AES-KY 8倍條件價表「150 元||48.4 億股||29.43||235.42||+39.30%」：235.42÷1005−1=-76.58%，印出 39.3%
+  - V10: 奎叔完整備課-2026-09-15.html｜AES-KY 8倍條件價表「169 元||48.3 億股||29.51||236.08||+39.69%」：236.08÷1005−1=-76.51%，印出 39.69%
+  - V10: 奎叔完整備課-2026-09-15.html｜AES-KY 8倍條件價表「190 元||48.1 億股||29.58||236.66||+40.03%」：236.66÷1005−1=-76.45%，印出 40.03%
+  - V10: 奎叔完整備課-2026-09-15.html｜AES-KY 8倍條件價表「220 元||48.0 億股||29.66||237.29||+40.41%」：237.29÷1005−1=-76.39%，印出 40.41%
+  - V10: 奎叔完整備課-2026-09-15.html｜「8倍條件價」敏感度表定位不到它掛在哪一檔：前文沒有任何一個 % 對得上決選表的空間%
+  - V10: 分享教材/after-class.html｜AES-KY 8倍條件價表「150 元||48.4 億股||29.43||235.42||+39.30%」：235.42÷1005−1=-76.58%，印出 39.3%
+  - V10: 分享教材/after-class.html｜AES-KY 8倍條件價表「169 元||48.3 億股||29.51||236.08||+39.69%」：236.08÷1005−1=-76.51%，印出 39.69%
+  - V10: 分享教材/after-class.html｜AES-KY 8倍條件價表「190 元||48.1 億股||29.58||236.66||+40.03%」：236.66÷1005−1=-76.45%，印出 40.03%
+----- check-valuation-units.mjs stdout tail -----
+  "V10: 分享教材/after-class.html｜AES-KY 8倍條件價表「190 元||48.1 億股||29.58||236.66||+40.03%」：236.66÷1005−1=-76.45%，印出 40.03%",
+  "V10: 分享教材/after-class.html｜AES-KY 8倍條件價表「220 元||48.0 億股||29.66||237.29||+40.41%」：237.29÷1005−1=-76.39%，印出 40.41%",
+  "V10: 分享教材/after-class.html｜「8倍條件價」敏感度表定位不到它掛在哪一檔：前文沒有任何一個 % 對得上決選表的空間%"
+ ],
+ "notes": [
+  "V4：本輪教材沒有 PS→PE 換算句（若之後補回來，這條會自動生效）",
+  "V5：本輪教材沒有帶自帶例子的「差 N 倍」句"
+ ],
+ "claim": "只驗「同一句話裡的數字彼此成立」與「敘述對得上主稿決選表」；不驗數字對不對得上外部來源、不驗版面、不驗發布"
+}
+PASS  recompute-candidate-space.mjs     the twelve-row core/conditional/watch authority is self-consistent and matches the after-class decision table row by row
+PASS  check-recompute-surface-mutation.mjsthe recompute CLI must not print a conditional seat as an unconditional 40% pass
+PASS  check-episode-checkpoint-settlement.mjspublic checkpoint blocks match the podcast settlement receipt
+PASS  check-research-support-claims.mjs every 已建模型 row is backed by its model contract and comparison arithmetic
+PASS  check-direction-evidence-matrix.mjsall 20 directions expose the same evidence questions and explicit pending states
+PASS  verify-pen-market-projection.cjs  game projection at three viewports
+PASS  sync-current-prep-game.mjs        private coach page parity
+PASS  sync-pen-projection.mjs           game projection public copy
+PASS  check-prep-sync.mjs               historical 90-minute coach untouched
+PASS  check-interaction-time.mjs        sector interaction seconds match coach budget
+PASS  check-source-provenance.mjs       research and candidate sources point to current proof anchors
+PASS  check-cross-doc-facts.mjs         current numbers and release facts agree across entry, handouts and podcast
+FAIL  check-current-course-sync.mjs     current local/published/VM labels, exact shipped hashes and U01-U70 matrix stay closed
+----- check-current-course-sync.mjs stderr -----
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: entry identifies the local content round and what the VM actually serves
+    at check (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-current-course-sync.mjs:55:63)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-current-course-sync.mjs:59:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.13.1
+----- check-current-course-sync.mjs stdout tail -----
+
+PASS  check-native-receipt-evidence.mjs verify exact current Artifact version against retained raw bytes; distinguish recorded reads from independently reverified lanes
+PASS  check-owner-status-behavior.mjs   owner status branches flip OPEN when their closing evidence is removed
+FAIL  check-tracked-validation-assets.mjsvalidation gates and the canonical basket survive a clean checkout
+----- check-tracked-validation-assets.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-tracked-validation-assets.mjs:110
+  throw new Error(
+        ^
+
+Error: validation assets are reachable from the runner but a clean checkout of /Users/chenkuichen/app/test/docs/self-media would not reproduce them:
+not tracked at all:
+lecture/新手投資講座/assets/pen-game-story.json
+lecture/新手投資講座/build-story-game.mjs
+lecture/新手投資講座/check-figures-render.test.mjs
+lecture/新手投資講座/check-flow-locations.test.mjs
+lecture/新手投資講座/check-native-receipt-evidence.mjs
+lecture/新手投資講座/check-runbook-slide-map.test.mjs
+lecture/新手投資講座/check-valuation-units.fixtures.json
+lecture/新手投資講座/deck-editorial-r69.mjs
+lecture/新手投資講座/deck-industry-r79.mjs
+lecture/新手投資講座/deck-layout-r74.mjs
+lecture/新手投資講座/deck-valuation-r69.mjs
+lecture/新手投資講座/factor-status-view.mjs
+lecture/新手投資講座/lib/figure-integrity.mjs
+lecture/新手投資講座/lib/flow-locations.mjs
+----- check-tracked-validation-assets.mjs stdout tail -----
+
+FAIL  check-run-all-wiring-mutation.mjs a gate that exists but is not wired into STEPS must fail the consistency gate
+----- check-run-all-wiring-mutation.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-run-all-wiring-mutation.mjs:62
+if (baseline.status !== 0) throw new Error(`baseline is already red, so every mutant would look killed: ${decisive(baseline.output)}`);
+                                 ^
+
+Error: baseline is already red, so every mutant would look killed: Error: U25 must use the current same-window unmodeled-direction count
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-run-all-wiring-mutation.mjs:62:34
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-run-all-wiring-mutation.mjs stdout tail -----
+
+FAIL  check-user-requirements-consistency.mjsU01-U70 statuses, current release, Artifact receipt and conditional-candidate boundary agree
+----- check-user-requirements-consistency.mjs stderr -----
+file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:34
+const fail = (message) => { throw new Error(message); };
+                                  ^
+
+Error: U25 must use the current same-window unmodeled-direction count
+    at fail (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:34:35)
+    at check (file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:35:57)
+    at file:///Users/chenkuichen/app/test/docs/self-media/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/check-user-requirements-consistency.mjs:97:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+----- check-user-requirements-consistency.mjs stdout tail -----
+
+{
+ "result": "FAIL",
+ "ran": 46,
+ "failed": 9,
+ "steps": [
+  {
+   "script": "build-course-materials.mjs",
+   "why": "rebuild every artefact from 課堂主稿.json",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.4
+  },
+  {
+   "script": "build-course-hub.mjs",
+   "why": "course hub is generated from the current local content round and all required links are current",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-pen-market-game.mjs",
+   "why": "two-rule gesture story, exact seven-page parity, five-pen conservation and schedule contract",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "rehearse-pen-market-game.mjs",
+   "why": "floating-attendance gesture simulation and negative controls; no fills, points, tables or timer",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-runbook-slide-map.mjs",
+   "why": "the run-sheet slide numbers and titles resolve against the built deck, and every timing row has a line",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.2
+  },
+  {
+   "script": "check-runbook-slide-map.test.mjs",
+   "why": "wrong printed page, title, missing section, missing slide and empty cue are rejected using isolated fixtures",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "build-runsheet-print.mjs",
+   "why": "the printed A4 run-sheet fallback is still generated from the current master",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-shipped-materials.mjs",
+   "why": "string contract on the built artefacts",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-stock-reasoning.mjs",
+   "why": "seven named stocks have a long-form explanation plus explicit failure conditions",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-candidate-board.mjs",
+   "why": "original A/B challengers are all on the same comparison table with current candidates",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-candidate-board-mutation.mjs",
+   "why": "candidate price and derived-space mutations must fail before publication",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.3
+  },
+  {
+   "script": "check-conditional-appendix.mjs",
+   "why": "private and after-class conditional appendix rows retain canonical qualifiers",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-conditional-appendix-mutation.mjs",
+   "why": "bare conditional appendix rows must fail before publication",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-conditional-surface.mjs",
+   "why": "every conditional headline in private, after-class and projector semantic blocks retains its canonical anchor",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-conditional-surface-mutation.mjs",
+   "why": "bare conditional prose mutations must fail on all three shipped surfaces",
+   "ok": true,
+   "status": 0,
+   "seconds": 1.3
+  },
+  {
+   "script": "check-temp-mutation-mutation.mjs",
+   "why": "restore verification rejects a truncated write-back",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.3
+  },
+  {
+   "script": "check-rendered-tag-leak.mjs",
+   "why": "no shipped surface prints an escaped HTML tag as visible text",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-content-seams.mjs",
+   "why": "owner language, stale research source, interaction parity and PS multiple bridge",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.4
+  },
+  {
+   "script": "check-final-checklist.mjs",
+   "why": "final checklist rows, current VM/Artifact receipts and Podcast handoff point to the same release",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-flow-layout.mjs",
+   "why": "flow diagrams at 1440/1280/1024 and projector sizes",
+   "ok": true,
+   "status": 0,
+   "seconds": 2.9
+  },
+  {
+   "script": "check-flow-locations.test.mjs",
+   "why": "missing chains, duplicate substitutions and wrong teaching locations fail in isolated DOM fixtures",
+   "ok": true,
+   "status": 0,
+   "seconds": 1.1
+  },
+  {
+   "script": "check-deck-fits.mjs",
+   "why": "every classroom slide fits the frame at 5 viewports",
+   "ok": true,
+   "status": 0,
+   "seconds": 1.7
+  },
+  {
+   "script": "check-deck-diagram-scale.mjs",
+   "why": "valuation diagrams conserve amounts and render faithful proportions and readable labels",
+   "ok": true,
+   "status": 0,
+   "seconds": 2.1
+  },
+  {
+   "script": "check-figures-render.mjs",
+   "why": "the shipped illustrations are the reviewed bytes and actually decode",
+   "ok": true,
+   "status": 0,
+   "seconds": 1.3
+  },
+  {
+   "script": "check-figures-render.test.mjs",
+   "why": "isolated fixtures reject wrong images, truncation, missing sources and incorrect tier identities",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-outreach-facts.mjs",
+   "why": "current outreach, registration, traffic, HTML and PDF facts agree",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.8
+  },
+  {
+   "script": "check-doc-counts.mjs",
+   "why": "the navigation docs state the counts the master actually has",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-valuation-units.mjs",
+   "why": "%/張/倍 arithmetic holds inside every sentence that states it",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "recompute-candidate-space.mjs",
+   "why": "the twelve-row core/conditional/watch authority is self-consistent and matches the after-class decision table row by row",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-recompute-surface-mutation.mjs",
+   "why": "the recompute CLI must not print a conditional seat as an unconditional 40% pass",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.3
+  },
+  {
+   "script": "check-episode-checkpoint-settlement.mjs",
+   "why": "public checkpoint blocks match the podcast settlement receipt",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-research-support-claims.mjs",
+   "why": "every 已建模型 row is backed by its model contract and comparison arithmetic",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-direction-evidence-matrix.mjs",
+   "why": "all 20 directions expose the same evidence questions and explicit pending states",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "verify-pen-market-projection.cjs",
+   "why": "game projection at three viewports",
+   "ok": true,
+   "status": 0,
+   "seconds": 2.2
+  },
+  {
+   "script": "sync-current-prep-game.mjs",
+   "why": "private coach page parity",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "sync-pen-projection.mjs",
+   "why": "game projection public copy",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-prep-sync.mjs",
+   "why": "historical 90-minute coach untouched",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-interaction-time.mjs",
+   "why": "sector interaction seconds match coach budget",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-source-provenance.mjs",
+   "why": "research and candidate sources point to current proof anchors",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-cross-doc-facts.mjs",
+   "why": "current numbers and release facts agree across entry, handouts and podcast",
+   "ok": true,
+   "status": 0,
+   "seconds": 0
+  },
+  {
+   "script": "check-current-course-sync.mjs",
+   "why": "current local/published/VM labels, exact shipped hashes and U01-U70 matrix stay closed",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  },
+  {
+   "script": "check-native-receipt-evidence.mjs",
+   "why": "verify exact current Artifact version against retained raw bytes; distinguish recorded reads from independently reverified lanes",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-owner-status-behavior.mjs",
+   "why": "owner status branches flip OPEN when their closing evidence is removed",
+   "ok": true,
+   "status": 0,
+   "seconds": 0.8
+  },
+  {
+   "script": "check-tracked-validation-assets.mjs",
+   "why": "validation gates and the canonical basket survive a clean checkout",
+   "ok": false,
+   "status": 1,
+   "seconds": 4.2
+  },
+  {
+   "script": "check-run-all-wiring-mutation.mjs",
+   "why": "a gate that exists but is not wired into STEPS must fail the consistency gate",
+   "ok": false,
+   "status": 1,
+   "seconds": 0.1
+  },
+  {
+   "script": "check-user-requirements-consistency.mjs",
+   "why": "U01-U70 statuses, current release, Artifact receipt and conditional-candidate boundary agree",
+   "ok": false,
+   "status": 1,
+   "seconds": 0
+  }
+ ],
+ "claim": "arithmetic, string contracts and local Chromium layout only; not a rehearsal, not a projector, not a publication receipt"
+}

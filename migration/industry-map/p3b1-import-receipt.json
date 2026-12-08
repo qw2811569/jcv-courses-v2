@@ -1,0 +1,60 @@
+{
+  "schema": "imap.p3b1-import-receipt/v1",
+  "sourceRoot": "/home/chenkuichen/app/jcv-courses",
+  "destinationRoot": "/home/chenkuichen/app/jcv-courses.worktrees/imap-p3b1",
+  "baseCommit": "97d94c4bdb9ddcc261e0b9f87fbd5f8b7dbf63dc",
+  "recordedAt": "2026-10-08T18:18:41.589265+00:00",
+  "expectedOwnerRulingCountInBrief": 7,
+  "ownerRulingCount": 8,
+  "sourceDriftNote": "主工作樹已有 IMAP-R008 與 R007 superseded_by 更新；依 byte-identical 要求完整帶入，不刪除最新裁示。",
+  "files": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-p3a-claude-review.md",
+      "bytes": 2355,
+      "sourceSha256": "948c02779be021b9a4421d85bcd282de36a94cf6243a9b882357b3d4d3a43836",
+      "destinationSha256": "948c02779be021b9a4421d85bcd282de36a94cf6243a9b882357b3d4d3a43836",
+      "previousSha256": null,
+      "byteIdentical": true
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-pi-c-claude-review.md",
+      "bytes": 1887,
+      "sourceSha256": "9864b86b09dc881ac3f8442fe9fe1bf7812fa903afe01a5db4d22ba3813c8713",
+      "destinationSha256": "9864b86b09dc881ac3f8442fe9fe1bf7812fa903afe01a5db4d22ba3813c8713",
+      "previousSha256": null,
+      "byteIdentical": true
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/decisions/owner-rulings.jsonl",
+      "bytes": 7976,
+      "sourceSha256": "d7f39454fbe15449808f6562266ba3937c2f97da114b53f5439a02abc0074aab",
+      "destinationSha256": "d7f39454fbe15449808f6562266ba3937c2f97da114b53f5439a02abc0074aab",
+      "previousSha256": "a925a20e46826ef845ac7aea0694ac2b9580b663497ac90501a175125cec3d22",
+      "byteIdentical": true
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/import-plan-v1.contract.md",
+      "bytes": 5650,
+      "sourceSha256": "2150b5e4c14e5eaf02d6bfb40699e27bd2831bfd4d586140ffb4b6dd6d07d1ac",
+      "destinationSha256": "2150b5e4c14e5eaf02d6bfb40699e27bd2831bfd4d586140ffb4b6dd6d07d1ac",
+      "previousSha256": null,
+      "byteIdentical": true
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/oracle/import_plan_oracle.py",
+      "bytes": 9120,
+      "sourceSha256": "c2bfa42091195f008151b830b27d0364f5610d6093a5e3c612aed662c8b30c9f",
+      "destinationSha256": "c2bfa42091195f008151b830b27d0364f5610d6093a5e3c612aed662c8b30c9f",
+      "previousSha256": null,
+      "byteIdentical": true
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/test/fixtures/import-plan-cases.json",
+      "bytes": 42152,
+      "sourceSha256": "bc3933e6f3a358fef9c3ac65967bcbf2dfdddbfd6ac6a84b1cc924c9656ee3c4",
+      "destinationSha256": "bc3933e6f3a358fef9c3ac65967bcbf2dfdddbfd6ac6a84b1cc924c9656ee3c4",
+      "previousSha256": null,
+      "byteIdentical": true
+    }
+  ]
+}

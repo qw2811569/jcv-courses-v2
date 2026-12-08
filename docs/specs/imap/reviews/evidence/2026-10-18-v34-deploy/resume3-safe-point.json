@@ -1,0 +1,100 @@
+{
+  "status": "HOLD_UNDEPLOYED_SCOPE_AUTHORIZATION_MISMATCH",
+  "at": "2026-10-18(Sun) 19:53:29 +0800",
+  "checks": {
+    "programUnchanged": true,
+    "manifestUnchanged": true,
+    "rootHelpersUnitsTimersUnchanged": true,
+    "siteStatusUnchanged": true,
+    "selectorUnchanged": true,
+    "timersActive": true,
+    "shortAccessClosed": true
+  },
+  "backupRoot": "/opt/jcv-imap/backups/v34-r025-20261018T195219",
+  "programRelease": "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+  "bundleManifestSha256": "868980be590c7970e80674579dfa1515fc09b7c58bdc38c1c69b81144f47cf85",
+  "effectiveTimeout": "TimeoutStartUSec=20min\nMainPID=0\nResult=exit-code\nControlGroup=\nActiveState=failed\nFragmentPath=/etc/systemd/system/jcv-imap.service\nDropInPaths=\n",
+  "locks": [
+    {
+      "name": "run.lock",
+      "type": "file"
+    }
+  ],
+  "reader": {
+    "releaseId": "20261015-2240-c5b4ab6d",
+    "packetSha256": "1c33dd6e5fdc7db5ea7f3ce7ce7a3977cd0c19d7dc8fae6f8634c0e6d336d484",
+    "marketTradeDate": "2026-10-15",
+    "status": "stopped",
+    "statusReleaseId": "20261015-2240-c5b4ab6d"
+  },
+  "existingReleaseScope": "full",
+  "existingMarketTradeDateLabel": "2026-10-15(Thu)",
+  "existingStatus": {
+    "status": "stopped",
+    "reasonCode": "G-DATA-03",
+    "consecutiveFailures": 8,
+    "nextExpectedAt": "2026-10-19T19:30:00+08:00"
+  },
+  "quota": {
+    "quotaExit": 0,
+    "quota": {
+      "used": 164,
+      "limit": 6000,
+      "remaining": 5836,
+      "checkedAt": "2026-10-18T11:52:28.778Z"
+    }
+  },
+  "scopeProof": {
+    "candidateSha256": "0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+    "manifestSha256": "70536ed9e04d4747b80e8dbd8f4a60be13970924766f53d6d40eeae58ad6cec6",
+    "sourceFiles": [
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/run-mode.mjs",
+        "bytes": 1264,
+        "sha256": "4946885fdbed00b771ed0cdbbbaa71e8a812decd41cdeede363190da17a21392"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+        "bytes": 14449,
+        "sha256": "d59e2b5672943a1494f7f0dc9f8e20caa6a617c6b60606d54196765c3c2be4d6"
+      }
+    ],
+    "probeKind": "pure local runScope; no runtime publish or network",
+    "probes": [
+      {
+        "at": "2026-10-18(Sun) 11:30:00 +0800",
+        "marketTradeDate": "2026-10-16(Fri)",
+        "scheduled": true,
+        "scope": "skip"
+      },
+      {
+        "at": "2026-10-18(Sun) 19:55:00 +0800",
+        "marketTradeDate": "2026-10-16(Fri)",
+        "scheduled": true,
+        "scope": "full"
+      }
+    ],
+    "exactTarSourceByteComparison": "PASS",
+    "checkedAt": "2026-10-18(Sun) 19:52:57 +0800"
+  },
+  "actions": {
+    "approvedBundleAdded": false,
+    "dropinCreated": false,
+    "programDeployed": false,
+    "rollbackPerformed": false,
+    "finmindAccountStatusRequests": 1,
+    "finmindDataRequests": 0,
+    "telegram": 0,
+    "mondayCheckScheduled": false
+  },
+  "access": {
+    "at": "2026-10-18(Sun) 19:53:01 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "newSshRejected": true,
+    "probeExit": 255,
+    "dedicatedDeployReaderKeysPreserved": true
+  },
+  "sharedContextRevisionAtStart": 79,
+  "refreshBoundary": "No persistent program/service/timer change; metadata bootstrap appended then removed. Fresh receipt records this bounded window without claiming VM fleet facts refreshed."
+}

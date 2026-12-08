@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>韭菜之聲 × legendflow｜台股下半年波段實戰分享會雙海報</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+@font-face{font-family:'Gloock';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf');}
+@font-face{font-family:'PlexMono';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf');}
+@font-face{font-family:'PlexMonoB';src:url('file:///Users/chenkuichen/.claude/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf');}
+:root{
+  --cream:#F4EEE1;
+  --bone:#F8F5ED;
+  --ink:#0B120E;
+  --warm-ink:#23201B;
+  --orange:#EC662D;
+  --orange-soft:#F0501C;
+  --micro:#A99A86;
+  --gloss:#6F665B;
+  --line:#D8CDBA;
+  --sage:#7F927A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-width:1080px;background:#CFC7B8}
+body{padding:40px;display:flex;flex-wrap:wrap;gap:40px;font-family:"Noto Sans TC","PingFang TC",sans-serif}
+.poster{position:relative;width:1080px;height:1080px;overflow:hidden}
+.poster.cream{background:var(--cream);color:var(--warm-ink)}
+.poster.dark{background:var(--ink);color:var(--bone)}
+.layer{position:relative;height:100%;padding:58px 68px;display:flex;flex-direction:column}
+
+/* Shared brand lockup */
+.brands{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:34px;height:52px}
+.brand-jcv{display:flex;align-items:center;gap:14px;min-width:270px}
+.soundmark{height:34px;display:flex;align-items:center;gap:5px}
+.soundmark i{display:block;width:5px;border-radius:4px;background:var(--orange)}
+.soundmark i:nth-child(1),.soundmark i:nth-child(7){height:13px}
+.soundmark i:nth-child(2),.soundmark i:nth-child(6){height:23px}
+.soundmark i:nth-child(3),.soundmark i:nth-child(5){height:31px}
+.soundmark i:nth-child(4){height:38px}
+.brand-jcv strong{font-family:"Noto Serif TC","Songti TC",serif;font-size:29px;font-weight:900;letter-spacing:3px;white-space:nowrap}
+.legend-logo{display:block;width:240px;height:auto}
+.dark .legend-logo{filter:none}
+.brand-cross{font-family:'PlexMonoB',monospace;font-size:18px;color:var(--micro);letter-spacing:0}
+.brand-pair{display:flex;align-items:center;gap:22px}
+
+.event-tag{position:relative;z-index:3;margin-top:46px;font-family:'PlexMonoB',monospace;font-size:18px;color:var(--orange);letter-spacing:2px}
+.audience{position:relative;z-index:3;margin-top:18px;font-family:"Noto Sans TC","PingFang TC",sans-serif;font-size:27px;font-weight:900;line-height:1.35;letter-spacing:2px;color:var(--gloss)}
+.audience strong{color:var(--orange)}
+.foot{position:relative;z-index:5;margin-top:auto;padding-top:18px;border-top:1px solid rgba(169,154,134,.65);display:flex;justify-content:space-between;align-items:flex-start;gap:22px;font-family:'PlexMono',monospace;font-size:15px;line-height:1.35;color:var(--micro);letter-spacing:.35px}
+.dark .foot{border-top-color:rgba(216,205,186,.24);color:#8F8F86}
+.wm{position:absolute;z-index:0;right:-20px;bottom:25px;font-family:"Noto Serif TC","Songti TC",serif;font-size:200px;font-weight:900;letter-spacing:14px;color:rgba(35,32,27,.04);white-space:nowrap;pointer-events:none}
+.dark .wm{color:rgba(244,238,225,.035)}
+
+/* Poster 01 */
+.hero{position:relative;z-index:3;margin-top:22px}
+.hero h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:93px;font-weight:900;line-height:1.13;letter-spacing:8px;color:var(--warm-ink)}
+.hero h1 .orange{color:var(--orange-soft)}
+.question-row{position:relative;z-index:3;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px 34px;padding:21px 0;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.question{display:flex;gap:12px;align-items:baseline;font-family:"Noto Sans TC","PingFang TC",sans-serif;font-size:22px;font-weight:700;line-height:1.45;color:var(--gloss)}
+.question b{flex:none;font-family:'Gloock',serif;font-size:28px;font-weight:400;color:var(--orange)}
+.proof{position:relative;z-index:3;margin-top:30px;display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:28px;align-items:end}
+.proof-stat{padding-left:16px;border-left:4px solid var(--orange)}
+.proof-label{font-family:'PlexMonoB',monospace;font-size:13px;color:var(--gloss);letter-spacing:1px}
+.proof-value{margin-top:5px;font-family:'Gloock',serif;font-size:45px;line-height:1;color:var(--warm-ink)}
+.proof-copy{font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;font-weight:700;line-height:1.55;letter-spacing:2px;color:var(--warm-ink)}
+.proof-copy strong{color:var(--orange);font-weight:900}
+.course-route{position:relative;z-index:3;margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.route-step{position:relative;padding:15px 16px 0 0}
+.route-step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.route-step .name{font-family:"Noto Serif TC","Songti TC",serif;font-size:21px;font-weight:900;letter-spacing:2px;color:var(--warm-ink)}
+.route-step .desc{margin-top:3px;font-size:14px;font-weight:700;line-height:1.35;color:var(--gloss)}
+
+/* Poster 02 */
+.dark .event-tag{color:var(--orange)}
+.practice{position:relative;z-index:3;margin-top:52px;display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:start}
+.practice h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:76px;font-weight:900;line-height:1.18;letter-spacing:7px;color:var(--bone)}
+.practice h1 .orange{color:var(--orange)}
+.practice-sub{margin-top:20px;font-family:"Noto Serif TC","Songti TC",serif;font-size:31px;font-weight:700;line-height:1.52;letter-spacing:2px;color:#C9C2B4}
+.takeaways{margin-top:28px;border-top:1px solid rgba(216,205,186,.28)}
+.takeaway{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid rgba(216,205,186,.22)}
+.takeaway .n{font-family:'Gloock',serif;font-size:27px;color:var(--orange)}
+.takeaway h3{font-family:"Noto Sans TC","PingFang TC",sans-serif;font-size:21px;font-weight:900;line-height:1.3;color:var(--bone)}
+.takeaway p{margin-top:3px;font-size:17px;font-weight:500;line-height:1.42;color:#AFA99D}
+
+.product-column{position:relative;padding-top:5px}
+.gift-label{font-family:'PlexMonoB',monospace;font-size:16px;color:var(--orange);letter-spacing:1.5px}
+.gift-value{margin-top:8px;display:flex;align-items:flex-end;gap:12px}
+.gift-value .currency{padding-bottom:6px;font-family:'PlexMonoB',monospace;font-size:21px;color:#C9C2B4;letter-spacing:.5px}
+.gift-value .amount{font-family:'Gloock',serif;font-size:88px;line-height:.9;color:var(--orange)}
+.product-title{margin-top:20px;font-family:"Noto Serif TC","Songti TC",serif;font-size:34px;font-weight:900;line-height:1.35;letter-spacing:3px;color:var(--bone)}
+.product-title strong{color:var(--orange)}
+.product-note{margin-top:10px;font-size:17px;font-weight:500;line-height:1.55;color:#AFA99D}
+.dashboard{margin-top:22px;border:1px solid rgba(216,205,186,.32);background:#131B16;padding:18px 20px 16px}
+.dash-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(216,205,186,.18)}
+.dash-top img{width:132px;height:auto}
+.dash-top span{font-family:'PlexMono',monospace;font-size:11px;color:#7C817C}
+.dash-row{padding:13px 0;border-bottom:1px solid rgba(216,205,186,.14)}
+.dash-row:last-child{border-bottom:0;padding-bottom:0}
+.dash-row .label{font-family:'PlexMonoB',monospace;font-size:11px;color:#7C817C;letter-spacing:.7px}
+.dash-row .value{margin-top:4px;font-family:"Noto Sans TC","PingFang TC",sans-serif;font-size:16px;font-weight:900;color:var(--bone)}
+.dash-row .bar{height:5px;margin-top:9px;background:#2B332E;overflow:hidden}
+.dash-row .bar i{display:block;height:100%;background:var(--orange)}
+.dash-row:nth-child(3) .bar i{width:68%;background:var(--sage)}
+.dash-row:nth-child(4) .bar i{width:44%}
+.gift-ribbon{position:relative;z-index:4;margin-top:28px;padding:18px 22px;border-left:5px solid var(--orange);background:rgba(236,102,45,.08);font-family:"Noto Serif TC","Songti TC",serif;font-size:23px;font-weight:700;line-height:1.45;letter-spacing:2px;color:#C9C2B4}
+.gift-ribbon strong{color:var(--bone);font-weight:900}
+.gift-ribbon .orange{color:var(--orange)}
+
+.event-block{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #a99a86;font:700 20px/1.55 "Noto Sans TC",sans-serif;position:relative;z-index:6}
+.event-block b{font-size:23px}.event-block span{font-size:18px}.signup-qr{flex:none;text-align:center;color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px}.signup-qr img{display:block;width:120px;height:120px;background:white}.signup-qr span{font-size:14px}
+.directions{font-size:15px;line-height:1.65;margin-top:10px;position:relative;z-index:6;letter-spacing:0}
+.schedule{font-size:21px;line-height:1.65;margin:24px 0}.schedule b{font-weight:900}.dark .event-block,.detail .event-block{color:#f8f5ed}.dark .directions,.detail .directions{color:#ddd4c4}
+
+.layer{padding:42px 58px}.event-tag{margin-top:28px}.hero h1{font-size:72px;letter-spacing:3px}.hero{margin-top:14px}.audience{font-size:23px}.question-row{margin-top:24px}.question{font-size:21px}.schedule{margin:20px 0}.event-block{margin-top:auto}.practice{margin-top:28px;gap:32px}.practice h1{font-size:59px;letter-spacing:3px}.practice-sub{font-size:23px}.takeaway p{font-size:18px}.product-title{font-size:28px}.gift-value .amount{font-size:74px}.gift-ribbon{margin:20px 0;font-size:20px;padding:12px 16px}
+</style>
+</head>
+<body>
+<section class="poster cream" data-role="concept"><div class="layer"><div class="brands">
+        <div class="brand-pair">
+          <div class="brand-jcv" aria-label="韭菜之聲">
+            <span class="soundmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <strong>韭菜之聲</strong>
+          </div>
+          <span class="brand-cross">×</span>
+        </div>
+        <img class="legend-logo" src="assets/legendflow-wordmark-ink.svg" alt="legendflow">
+      </div>
+<div class="event-tag">台股下半年波段實戰分享會</div><p class="audience">從產業故事，走到<strong>能追蹤的公司證據。</strong></p>
+<div class="hero"><h1>看懂產業，<br><span class="orange">再做投資決定。</span></h1></div>
+<div class="question-row"><div class="question"><b>01</b><span>AI 需求，誰收到錢？</span></div><div class="question"><b>02</b><span>訂單何時成為營收？</span></div><div class="question"><b>03</b><span>獲利成長，價格合理嗎？</span></div><div class="question"><b>04</b><span>什麼條件會改變決定？</span></div></div>
+<div class="growth-story" style="font-size:20px;line-height:1.65;margin:15px 0"><small>奎叔個人投資歷程</small><br><b>投資規模曾達起點約 11 倍</b><br></div><div class="schedule"><b>14:00–15:35｜奎叔講座 95 分鐘（含兩次休息）</b><br>市場遊戲、漲缺轉財、籌碼、三把尺估值<br><b>15:35–16:30｜理財好望角分桌 55 分鐘</b><br>老師帶領使用持倉看板選股</div><div class="event-block"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" class="signup-qr"><img src="assets/course-signup-qr.png" alt="線上報名 QR code"><span>掃碼報名</span></a></div><p class="directions">輕軌駁二蓬萊站步行約 1 分鐘 · 捷運鹽埕埔站約 5 分鐘<br>Google 地圖：maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9</p></div></section>
+<section class="poster dark" data-role="practice"><div class="layer"><div class="brands">
+        <div class="brand-pair">
+          <div class="brand-jcv" aria-label="韭菜之聲">
+            <span class="soundmark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <strong>韭菜之聲</strong>
+          </div>
+          <span class="brand-cross">×</span>
+        </div>
+        <img class="legend-logo" src="assets/legendflow-wordmark-bone.svg" alt="legendflow">
+      </div>
+<div class="event-tag">台股下半年波段實戰分享會</div>
+<div class="practice"><div><h1>把理由，<br><span class="orange">寫進看板。</span></h1><p class="practice-sub">上半場建立判斷框架，<br>下半場跟著老師實作。</p>
+<div class="takeaways"><article class="takeaway"><div class="n">01</div><div><h3>奎叔講座 95 分鐘（含兩次休息）</h3><p>AI 需求與台灣分工，觀察九月底至十二月的產業變化。</p></div></article><article class="takeaway"><div class="n">02</div><div><h3>理財好望角分桌 55 分鐘</h3><p>老師帶領使用持倉看板選股。</p></div></article><article class="takeaway"><div class="n">03</div><div><h3>留下自己的判斷</h3><p>用漲缺轉財、籌碼與三把尺估值，留下觀察條件。</p></div></article></div></div>
+<aside class="product-column"><div class="gift-label">報名附贈</div><div class="gift-value"><span class="amount">1</span><span class="currency">個月</span></div><h2 class="product-title">legendflow 持倉看板<br><strong>免費使用資格</strong></h2><p class="product-note">課後繼續整理與追蹤。教學案例不構成個別投資建議。</p><div class="dashboard"><div class="dash-top"><img src="assets/legendflow-wordmark-bone.svg" alt="legendflow"><span>研究紀錄示意</span></div><div class="dash-row"><div class="value">為什麼選這間公司？</div></div><div class="dash-row"><div class="value">接下來看什麼證據？</div></div><div class="dash-row"><div class="value">什麼情況代表想錯了？</div></div></div></aside></div>
+<div class="gift-ribbon">14:00–15:35 奎叔講座 · 15:35–16:30 理財好望角分桌實作</div><div class="event-block"><div><b>2026/9/20（日）14:00–16:30</b><br>駁二２號共創基地 Ｄ教室<br>高雄市鹽埕區必信街 105 號<br><span>全程 150 分鐘 · NT$500</span></div><a href="https://docs.google.com/forms/d/e/1FAIpQLScFgAnpEEtazxjWVBpV85ykm35i9_ByEfmRcokYYgbqyLoeAQ/viewform?usp=dialog" class="signup-qr"><img src="assets/course-signup-qr.png" alt="線上報名 QR code"><span>掃碼報名</span></a></div><p class="directions">輕軌駁二蓬萊站步行約 1 分鐘 · 捷運鹽埕埔站約 5 分鐘<br>Google 地圖：maps.app.goo.gl/Bwo4sAcTm2YFM8HJ9</p></div></section>
+</body></html>

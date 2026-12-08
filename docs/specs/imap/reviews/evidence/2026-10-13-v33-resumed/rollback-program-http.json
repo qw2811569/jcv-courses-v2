@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "url": "https://35-206-209-228.sslip.io:8443/industry-map/",
+  "releaseId": "20261009-1819-b8d55979",
+  "scope": "full",
+  "marketDateLabel": "2026-10-08(Thu)",
+  "stocks": 1982,
+  "certificate": "STAGING_SELF_SIGNED_TRUSTED_BY_PINNED_LOCAL_CERT",
+  "checks": [
+    {
+      "path": "/industry-map/",
+      "authenticated": false,
+      "wrongCredentials": false,
+      "httpStatus": 401,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "location": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map/current/",
+      "authenticated": false,
+      "wrongCredentials": false,
+      "httpStatus": 401,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map/status.json",
+      "authenticated": false,
+      "wrongCredentials": false,
+      "httpStatus": 401,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map/current/data/stocks.json",
+      "authenticated": false,
+      "wrongCredentials": false,
+      "httpStatus": 401,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map/current/assets/fonts/InterVariable.woff2",
+      "authenticated": false,
+      "wrongCredentials": false,
+      "httpStatus": 401,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map/current/",
+      "authenticated": true,
+      "wrongCredentials": true,
+      "httpStatus": 401,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 188
+    },
+    {
+      "path": "/industry-map/",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 302,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "location": "https://35-206-209-228.sslip.io:8443/industry-map/current/",
+      "bytes": 154
+    },
+    {
+      "path": "/industry-map/current/",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 210080
+    },
+    {
+      "path": "/industry-map/current/release.json",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 17477
+    },
+    {
+      "path": "/industry-map/current/assets/fonts/InterVariable.woff2",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "font/woff2",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 352240
+    },
+    {
+      "path": "/industry-map/current/assets/fonts/OFL.txt",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "text/plain",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 4380
+    },
+    {
+      "path": "/industry-map/current/data/stocks.json",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map/current/index.html",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 210080
+    },
+    {
+      "path": "/industry-map/current/packet.json",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 88891
+    },
+    {
+      "path": "/industry-map/status.json",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 16668
+    },
+    {
+      "path": "/industry-map/current/data/stocks.json",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "cacheControl": "no-store",
+      "location": null,
+      "bytes": 2807537
+    },
+    {
+      "path": "/industry-map/releases/",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 403,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "location": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map/raw/",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 403,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "location": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map/current/assets/fonts/",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 403,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "location": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map/current/assets/fonts/nope.woff2",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 403,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "location": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map/%2e%2e/raw/",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 404,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "location": null,
+      "bytes": 162
+    },
+    {
+      "path": "/industry-map/releases/20261009-1819-b8d55979/",
+      "authenticated": true,
+      "wrongCredentials": false,
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "cacheControl": null,
+      "location": null,
+      "bytes": 210080
+    }
+  ]
+}

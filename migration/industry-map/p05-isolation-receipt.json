@@ -1,0 +1,71 @@
+{
+  "schema": "imap.p05-isolation/v1",
+  "status": "PASS_SCOPED_CONSUMERS",
+  "checkedAt": "2026-10-08T11:36:12.327013+00:00",
+  "evidenceFiles": [
+    {
+      "path": "package.json",
+      "sha256": "9021487cb0c3436e8b7a051545c2000cc4b1183886daca18066da31f64c31ee7",
+      "identicalToBase": true
+    },
+    {
+      "path": "scripts/check-frozen-inputs.mjs",
+      "sha256": "9eda1704a9d7193b4fcb645f00622dc3d2720903e07ceb31945536c9df725191",
+      "identicalToBase": true
+    },
+    {
+      "path": "scripts/verify-isolated-build.mjs",
+      "sha256": "fe896fe34b4c38d67223c227832b1ee7caeb497281f0cdbf7806c0d66b78e735",
+      "identicalToBase": true
+    },
+    {
+      "path": "lecture/新手投資講座/build-course-materials.mjs",
+      "sha256": "28ee2edaeb4f0203186c1066dbc900c915f2f33d8e5540028560b01d3c5f6890",
+      "identicalToBase": true
+    },
+    {
+      "path": "lecture/新手投資講座/run-all-checks.mjs",
+      "sha256": "e43cd8689a8a56fb0184ac891c7391df131280500e2536d8d58b6923d1ba7f94",
+      "identicalToBase": true
+    },
+    {
+      "path": "lecture/新手投資講座/check-tracked-validation-assets.mjs",
+      "sha256": "63261446141918880b9b62037a814b5672ac4406ad97a68fbe80ff46e91799f3",
+      "identicalToBase": true
+    },
+    {
+      "path": "lecture/新手投資講座/check-user-requirements-consistency.mjs",
+      "sha256": "ab6dd8b1f0eb267b71831249c192838fe9cefb237cb20489302fee16e48966e6",
+      "identicalToBase": true
+    },
+    {
+      "path": "migration/p4-release-readiness.md",
+      "sha256": "3996a7dcf53c984f44d511b4992b1e9da2505b74bd171afb19b7c6c5395dd598",
+      "identicalToBase": true
+    }
+  ],
+  "consumerBoundaries": {
+    "build": "Explicit lesson and frozen imports; six material outputs; only assets/industry-ink copied",
+    "npm test": "Six explicit game/presenter server test entrypoints; frozen check",
+    "check:frozen": "Only migration/frozen-inputs.json inventory and frozenRoot traversal",
+    "verify:build": "Isolated six material outputs under .tmp/build/materials",
+    "check:all": "Same 49 explicit runner steps, top-level check/verify discovery and 156 tracked dependency closure; industry-map subdirectory absent",
+    "publish": "Explicit /invest-class/ page allowlist; no industry-map/archive route",
+    "deploy": "Game tar roots are stock-game-929 and its v2-mode subtree; archive is outside them"
+  },
+  "activeCommitHooks": [],
+  "changes": {
+    "existingScripts": [],
+    "existingIgnoreFiles": [],
+    "newIgnoreFiles": [
+      ".prettierignore"
+    ],
+    "newAttributes": [
+      "lecture/新手投資講座/industry-map/.gitattributes"
+    ]
+  },
+  "limitations": [
+    "Full check:all not executed; historical validation and one-off scripts are not re-certified",
+    "Claude engineering review pending; secret triage authorization already supplied"
+  ]
+}

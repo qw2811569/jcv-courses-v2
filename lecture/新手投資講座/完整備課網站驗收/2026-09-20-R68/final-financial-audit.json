@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "evidence_freeze": "2026-09-18",
+  "valuationAudit": [
+    {
+      "id": 5,
+      "representative": {
+        "code": "6213",
+        "name": "聯茂"
+      },
+      "verdict": "retain_25_30",
+      "baseUpsidePct": 25.3,
+      "reason": "32.79%使用9/15收盤519元；全榜最新共同價格日為9/16，聯茂550元，故應回到25.30%。",
+      "evidence": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json",
+          "lines": "2-3,39-47",
+          "supports": "共同價格日9/16、550元、同窗目標689.17與25.3042%"
+        },
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-evidence.json",
+          "lines": "1233-1234",
+          "supports": "整體明示統一9/16後聯茂為25.30%"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "representative": {
+        "code": "2883",
+        "name": "凱基金"
+      },
+      "verdict": "replace_with_same_day_pb_4_72",
+      "baseUpsidePct": 4.72,
+      "basis": "9/16國泰金112.50÷Q2每股淨值69.37＝1.62174倍；凱基金25.28×1.62174＝40.99元，對9/16收39.15為+4.72%",
+      "comparable": true,
+      "multipleQuality": "anchored",
+      "reason": "原+5.36%混用9/15價格；已改用9/16兩檔收盤與同一Q2淨值口徑。",
+      "evidence": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "lines": "1",
+          "supports": "9/16國泰金收112.50、凱基金收39.15"
+        },
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-financial-holding-balance.json",
+          "lines": "4-5",
+          "supports": "同一Q2官方每股參考淨值：國泰69.37、凱基25.28"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "representative": {
+        "code": "2344",
+        "name": "華邦電"
+      },
+      "verdict": "retain_39_30_as_conditional_base",
+      "baseUpsidePct": 39.3,
+      "reason": "39.30%不是未稀釋8倍headline；它是9/16共同價下納入新CB低緣的conditional_base，僅條件基準，不能寫核心基準。",
+      "evidence": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json",
+          "lines": "2-3,17-25",
+          "supports": "9/16價169、未計CB headline 42.84%"
+        },
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/conditional-candidate-basket-20260918.json",
+          "lines": "27-42",
+          "supports": "CB低緣39.30、tier conditional_base、headline 42.84分列"
+        }
+      ]
+    }
+  ],
+  "financialFactorAudit": [
+    {
+      "id": 2,
+      "code": "2345",
+      "name": "智邦",
+      "oldLevel": 0.5,
+      "newLevel": 1,
+      "reason": "Q1→Q2 EPS 14.92→19.78，營益率亦提高。",
+      "sources": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-frozen-inputs.json",
+          "lines": "116-131"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "code": "6442",
+      "name": "光聖",
+      "oldLevel": 0.5,
+      "newLevel": 1,
+      "reason": "Q1→Q2歸母淨利0.607→0.890十億元。",
+      "sources": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json",
+          "lines": "10-33"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "3661",
+      "name": "世芯-KY",
+      "oldLevel": 0.5,
+      "newLevel": 1,
+      "reason": "Q1→Q2 EPS 17.55→20.01。",
+      "sources": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "lines": "434-435"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "6781",
+      "name": "AES-KY",
+      "oldLevel": 0.5,
+      "newLevel": 1,
+      "reason": "Q1→Q2 EPS 10.64→12.81，營益率亦提高。",
+      "sources": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-frozen-inputs.json",
+          "lines": "320-335"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "code": "2330",
+      "name": "台積電",
+      "oldLevel": 0.5,
+      "newLevel": 1,
+      "reason": "Q2 EPS 27.25扣一次性2.24後25.01，仍高於Q1 22.08。",
+      "sources": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "lines": "831-832",
+          "note": "Q1/Q2 EPS"
+        },
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.md",
+          "lines": "221-245",
+          "note": "Q2一次性利益正常化2.24元"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "code": "3037",
+      "name": "欣興",
+      "oldLevel": 0.5,
+      "newLevel": 0,
+      "reason": "Q2 EPS含大額業外；本業改善缺可比數字。",
+      "sources": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "lines": "926-941",
+          "note": "僅有Q2本業數字，沒有Q1本業可比"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "code": "3029",
+      "name": "零壹",
+      "oldLevel": 0.5,
+      "newLevel": 1,
+      "reason": "Q1→Q2營益率5.61%→7.00%，營業利益亦增加。",
+      "sources": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/derived/stocks.json",
+          "lines": "1",
+          "jsonPointer": "/stocks/code=3029/quarterly_financials",
+          "note": "凍結官方季度數字：營益385472000→507284000；營益率5.6053%→7.0044%"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "code": "6782",
+      "name": "視陽",
+      "oldLevel": 0.5,
+      "newLevel": 1,
+      "reason": "Q1→Q2 EPS 3.82→4.63。",
+      "sources": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/independent-financial-anchors.json",
+          "lines": "35-61"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "code": "3491",
+      "name": "昇達科",
+      "oldLevel": 0.5,
+      "newLevel": 0,
+      "reason": "Q2 EPS含補償與業外；本業改善缺可比數字。",
+      "sources": [
+        {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "lines": "1167-1182",
+          "note": "Q2含備料補償與業外，未列Q1/Q2本業可比"
+        }
+      ]
+    }
+  ],
+  "downgradedSingleValueCases": [
+    {
+      "id": 11,
+      "code": "3037",
+      "name": "欣興",
+      "newLevel": 0,
+      "reason": "本業改善缺可比數字"
+    },
+    {
+      "id": 20,
+      "code": "3491",
+      "name": "昇達科",
+      "newLevel": 0,
+      "reason": "本業改善缺可比數字"
+    }
+  ],
+  "catalystBoundary": {
+    "rule": "催化僅採凍結公司說法或具名外部報導；不得把模型Q4量價假設當事件。",
+    "id4": "TrendForce 2026-09-14高容量NOR報價展望，可作外部催化；CB只屬估值風險。",
+    "id5": "經濟日報2026-08-10引述法人Q4月產能與稼動率預期，可作外部催化；iteq模型自行設定的Q4量增8%與ASP增8%不得作催化。",
+    "id16": "只有月獲利、OCI與淨值追蹤，沒有具名Q4發動事件。"
+  }
+}

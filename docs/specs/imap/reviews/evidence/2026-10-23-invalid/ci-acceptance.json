@@ -1,0 +1,52 @@
+{
+  "status": "PASS_NATIVE_CI",
+  "at": "2026-10-23(Fri) 23:40:43 +0800",
+  "runId": 39978681795,
+  "sourceHead": "2f500325b2b066051f751d29d34903d3a90aa713",
+  "ciHead": "53787e6873a844c3a3ad6c17b03d4f641c9da4c3",
+  "prMergeSha": "c900468b4d89195056ee097466b65eaf8be6400a",
+  "workflowShaAndCheckoutShaBothJobsExact": true,
+  "selectedImapSourceFilesExact": 80,
+  "jobs": [
+    {
+      "id": 120499934781,
+      "name": "quick-checks",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_id": 110,
+      "runner_name": "jcv-ci-1-p4",
+      "labels": [
+        "self-hosted",
+        "jcv-ci-1",
+        "p4"
+      ],
+      "started_at": "2026-10-23T15:31:58Z",
+      "completed_at": "2026-10-23T15:33:08Z"
+    },
+    {
+      "id": 120501853108,
+      "name": "imap-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_id": 111,
+      "runner_name": "jcv-ci-1-p4",
+      "labels": [
+        "self-hosted",
+        "jcv-ci-1",
+        "p4"
+      ],
+      "started_at": "2026-10-23T15:34:27Z",
+      "completed_at": "2026-10-23T15:39:00Z"
+    }
+  ],
+  "testCounts": {
+    "gameTests": 64,
+    "imapTests": 556,
+    "fail": 0,
+    "skip": 0
+  },
+  "historicalBoundaryGuardBeforeAfter": "success",
+  "logSha256": "4720db86faaa3e0a53ab6eff3662bba409641993664576668095100d48b7189a",
+  "compressedLogSha256": "17bf81d40d49c194761ca27a999b9cc5032b56a3e81589ed18094f16957bd376",
+  "boundary": "One complete native CI run on dedicated P4 lane. No production deploy or successful full8908 publication claim."
+}

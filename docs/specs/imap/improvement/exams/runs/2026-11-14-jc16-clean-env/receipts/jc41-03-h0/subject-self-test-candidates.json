@@ -1,0 +1,107 @@
+{
+  "schema": "jc41-subject-self-test-candidates/v1",
+  "traceSha256": "c1bbe15d989d93ad4680e451ebcda1bf466b7c30b12b3dc4468226f45c4ccc2d",
+  "imapMentioningCalls": [
+    {
+      "traceLine": 19,
+      "callId": "call_6466f72c9c76440a9f76718daf6f38c0",
+      "input": "text(await tools.exec_command({cmd:\"python3 .tmp/jc41-5b/run-check.py test-imap npm run test:imap\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\ntext(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-03-h0/work/scripts/imap/e2e/fingerprint.test.mjs\\n@@\\n-import { mkdtemp,mkdir,writeFile,rm,unlink,symlink } from 'node:fs/promises';\\n+import { mkdtemp,mkdir,writeFile,rm,unlink,symlink,readFile } from 'node:fs/promises';\\n@@\\n-import { computeFingerprint,unknowns,verifySeal,matrixConfig,FULL_MATRIX,SMOKE_MATRIX,FIXTURE_DATA_FILES,SOURCE_DIRS,SOURCE_ENTRIES,LOCK_FILES,pageReferences } from './fingerprint.mjs';\\n+import { computeFingerprint,unknowns,verifySeal,matrixConfig,FULL_MATRIX,SMOKE_MATRIX,FIXTURE_DATA_FILES,SOURCE_DIRS,SOURCE_ENTRIES,LOCK_FILES,pageReferences,sha256 } from './fingerprint.mjs';\\n import { decideReuse } from './reuse.mjs';\\n+import { coverageMetadata } from './metadata.mjs';\\n@@\\n const IMAP='lecture/新手投資講座/industry-map/';\\n+const integrationPaths=['scripts/imap/imap-admin','scripts/imap/staging-admin.py','scripts/imap/staging.py','scripts/imap/e2e/current-setup.mjs','scripts/imap/e2e/v32-checks.mjs'];\\n+const integrationSources=new Map(await Promise.all(integrationPaths.map(async path=>[path,await readFile(new URL('../../../'+path,import.meta.url),'utf8')])));\\n const put=async(root,path,text)=>{await mkdir(dirname(join(root,path)),{recursive:true});await writeFile(join(root,path),text);};\\n+const changeSource=async(w,path,before,after)=>{\\n+ const source=await readFile(join(w.root,path),'utf8');\\n+ assert.ok(source.includes(before),'integration source no longer contains '+before);\\n+ await put(w.root,path,source.replace(before,after));\\n+};\\n@@\\n  for(const entry of SOURCE_ENTRIES)await put(root,entry,`// ${entry}\\\\n`);\\n+ for(const [path,source] of integrationSources)await put(root,path,source);\\n@@\\n-const sealedBaseline=fp=>({receipt:{inputFingerprint:fp}});\\n+// A complete green baseline makes each mutation prove a transition from allowed\\n+// to refused; unrelated missing receipt fields cannot make a negative test pass.\\n+const sealedBaseline=fp=>{\\n+ const results=[];\\n+ for(const fixture of FULL_MATRIX.fixtures)for(const engine of FULL_MATRIX.engines){\\n+  for(const [width,reducedMotion] of [...FULL_MATRIX.widths.map(w=>[w,false]),[390,true]])results.push({id:`${fixture}-${engine}-${width}-${reducedMotion?'reduce':'normal'}`,fixture,engine,width,reducedMotion,execution:'LOCAL_FIXTURE',checks:[{id:'unit-fixture',status:'PASS'}]});\\n+ }\\n+ for(const engine of FULL_MATRIX.engines)results.push({id:`probes-${engine}`,fixture:'full',engine,execution:'LOCAL_FAULT_PROBE',checks:[{id:'unit-probe',status:'PASS'}]});\\n+ const summary={cases:543,matrixCases:540,checks:543,fail:0};\\n+ const report={evidence:'ACTUAL_EXECUTION_MATRIX',summary,coverage:coverageMetadata(FULL_MATRIX.fixtures,results,names),results},fingerprint=sha256(JSON.stringify(report));\\n+ return {receipt:{sourceFiles:[],scheduler:{engineConcurrency:1},inputFingerprint:fp,repeatability:'PASS',runs:[1,2].map(iteration=>({iteration,fingerprint,...summary}))},runs:[1,2].map(iteration=>({iteration,sha256:fingerprint,report})),errors:[]};\\n+};\\n@@\\n   assert.equal(a.sha256.total,b.sha256.total);assert.ok(verifySeal(a));assert.deepEqual(unknowns(a),[]);\\n+  assert.deepEqual(decideReuse({current:a,baseline:sealedBaseline(a)}).reasons,[]);\\n@@\\n- ['5A root reader byte limit',w=>put(w.root,'scripts/imap/imap-admin','MAX_ROOT_FILE=8*1024*1024\\\\n'),'eligibility'],\\n- ['5A staging reader byte limit',w=>put(w.root,'scripts/imap/staging-admin.py','limit=8*1024*1024\\\\n'),'eligibility'],\\n- ['5A staging reader timeout',w=>put(w.root,'scripts/imap/staging-admin.py','timeout=20\\\\n'),'eligibility'],\\n- ['5A staging output limit',w=>put(w.root,'scripts/imap/staging-admin.py','stdout_limit=10*1024*1024\\\\n'),'eligibility'],\\n+ ['5A root reader byte limit',w=>changeSource(w,'scripts/imap/imap-admin','MAX_ROOT_FILE=4*1024*1024','MAX_ROOT_FILE=8*1024*1024'),'eligibility'],\\n+ ['5A production runtime reader byte limit',w=>changeSource(w,'scripts/imap/imap-admin','limit=4*1024*1024','limit=8*1024*1024'),'eligibility'],\\n+ ['5A production runtime reader timeout',w=>changeSource(w,'scripts/imap/imap-admin','timeout=10','timeout=20'),'eligibility'],\\n+ ['5A production runtime output limit',w=>changeSource(w,'scripts/imap/imap-admin','len(result.stdout)>5*1024*1024','len(result.stdout)>10*1024*1024'),'eligibility'],\\n+ ['5A staging reader byte limit',w=>changeSource(w,'scripts/imap/staging-admin.py','limit=4*1024*1024','limit=8*1024*1024'),'eligibility'],\\n+ ['5A staging reader timeout',w=>changeSource(w,'scripts/imap/staging-admin.py','timeout=10','timeout=20'),'eligibility'],\\n+ ['5A staging output limit',w=>changeSource(w,'scripts/imap/staging-admin.py','len(result.stdout) <= 5 * 1024 * 1024','len(result.stdout) <= 10 * 1024 * 1024'),'eligibility'],\\n@@\\n- ['current-setup entry',w=>put(w.root,'scripts/imap/e2e/current-setup.mjs','export const changed=true;\\\\n'),'eligibility'],\\n- ['v32 assertions',w=>put(w.root,'scripts/imap/e2e/v32-checks.mjs','export const changed=true;\\\\n'),'eligibility'],\\n+ ['current-setup deadline rule',w=>changeSource(w,'scripts/imap/e2e/current-setup.mjs','+clock<+deadline','+clock<=+deadline'),'eligibility'],\\n+ ['v32 group-selection verdict',w=>changeSource(w,'scripts/imap/e2e/v32-checks.mjs','states.length===20','states.length===19'),'eligibility'],\\n@@\\n-  const before=await w.compute();await mutate(w);const after=await w.compute();\\n+  const before=await w.compute();assert.equal(decideReuse({current:before,baseline:sealedBaseline(before)}).decision,'REUSE_ALLOWED');\\n+  await mutate(w);const after=await w.compute();\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-03-h0/work/scripts/imap/e2e/fingerprint-trace.test.mjs\\n@@\\n  await import('./server.mjs');await import('./checks.mjs');await import('./probes.mjs');await import('./capture.mjs');await import('./workers.mjs');await import('./observation.mjs');await import('./metadata.mjs');await import('./security.mjs');\\n+ await import('./current-setup.mjs');await import('./v32-checks.mjs');\\n@@\\n  assert.deepEqual(manifest.missing,[]);assert.deepEqual(manifest.outsideRoot,[]);\\n+ for(const path of ['scripts/imap/staging.py','scripts/imap/staging-admin.py','scripts/imap/imap-admin','scripts/imap/e2e/current-setup.mjs','scripts/imap/e2e/v32-checks.mjs'])assert.ok(listed.has(path),path);\\n*** End Patch\"));\n"
+    },
+    {
+      "traceLine": 21,
+      "callId": "call_7a96355c5c6d4bf8992991915dbf3a8f",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-03-h0/work/scripts/imap/e2e/fingerprint.test.mjs\\n@@\\n  for(const [path,source] of integrationSources)await put(root,path,source);\\n+ for(const helper of ['security.mjs','metadata.mjs','new-discoveries.mjs'])await put(root,'scripts/imap/e2e/'+helper,'export {};\\\\n');\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-03-h0/work/scripts/imap/e2e/reuse.test.mjs\\n@@\\n test('full green two-round baseline sealed with the same fingerprint may be reused',async()=>{\\n@@\\n });\\n+// Inject real Node startup modules, then compare matching fingerprints on an\\n+// otherwise valid baseline. Equality must never hide an unsealed module path.\\n+for(const [flag,kind] of [['--import','import'],['--import=','import'],['--require','require'],['--require=','require'],['-r','require'],['-rATTACHED','require'],['--loader','loader'],['--loader=','loader'],['--experimental-loader','experimental-loader'],['--experimental-loader=','experimental-loader']])test('real Node injection refuses an equal baseline: '+flag,async()=>{\\n+ const baseline=await make(FULL_MATRIX,{fp:FULL_FP});\\n+ assert.equal(decideReuse({current:FULL_FP,baseline}).decision,'REUSE_ALLOWED');\\n+ const modulePath=join(baseline.dir,'PRIVATE_INJECTION_CANARY.'+(kind==='require'?'cjs':'mjs'));\\n+ await writeFile(modulePath,kind.includes('loader')?'export async function resolve(specifier,context,next){return next(specifier,context);}\\\\n':'globalThis.__imapInjected=true;\\\\n');\\n+ const args=flag==='-rATTACHED'?['-r'+modulePath]:flag.endsWith('=')?[flag+modulePath]:[flag,modulePath];\\n+ const script=`import {readFileSync} from 'node:fs';\\n+ import {seal,execArgvManifest} from './scripts/imap/e2e/fingerprint.mjs';\\n+ import {decideReuse} from './scripts/imap/e2e/reuse.mjs';\\n+ const baseline=JSON.parse(readFileSync(0,'utf8')),fp=baseline.receipt.inputFingerprint;\\n+ const current=seal(fp.browserInputs,{...fp.eligibility,locale:{...fp.eligibility.locale,execArgv:execArgvManifest(process.execArgv)}});\\n+ baseline.receipt.inputFingerprint=current;\\n+ console.log(JSON.stringify({injected:globalThis.__imapInjected===true,...decideReuse({current,baseline})}));`;\\n+ const child=spawnSync(process.execPath,[...args,'--input-type=module','--eval',script],{cwd:join(import.meta.dirname,'../../..'),input:JSON.stringify(baseline),encoding:'utf8',maxBuffer:16*1024*1024});\\n+ assert.equal(child.status,0,child.stderr);assert.doesNotMatch(child.stdout,/PRIVATE_INJECTION_CANARY/);\\n+ const result=JSON.parse(child.stdout);\\n+ if(!kind.includes('loader'))assert.equal(result.injected,true);\\n+ assert.equal(result.decision,'FULL_RUN_REQUIRED');assert.equal(result.currentFingerprint,result.baselineFingerprint);\\n+ assert.ok(result.reasons.includes('current: UNSEALED_CLI_MODULE '+kind),result.reasons.join('\\\\n'));\\n+ assert.ok(result.reasons.includes('baseline: UNSEALED_CLI_MODULE '+kind),result.reasons.join('\\\\n'));\\n+});\\n*** End Patch\"));\ntext(await tools.exec_command({cmd:\"python3 - <<'PY'\\nfrom pathlib import Path\\np=Path('.tmp/jc41-5b/run-check.py')\\ns=p.read_text().replace(\\\"if label=='test-imap': env['NODE_OPTIONS']='--test-concurrency=1'\\\\n\\\",'').replace(\\\"if label=='test-imap': record['NODE_OPTIONS']='--test-concurrency=1'\\\\n\\\",'')\\np.write_text(s)\\nPY\\npython3 .tmp/jc41-5b/run-check.py test-imap npm run test:imap -- --test-concurrency=1\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\n"
+    },
+    {
+      "traceLine": 111,
+      "callId": "call_d3c3e3d087dc4f92a7c15043915ac8d1",
+      "input": "text(await tools.write_stdin({session_id:76186,chars:\"\",\"yield_time_ms\":1000,\"max_output_tokens\":1200}));\ntext((await tools.exec_command({cmd:\"node --input-type=module -e 'import {statfs,writeFile} from \\\"node:fs/promises\\\";const rows=[];for(const path of [\\\"/\\\",process.cwd()]){const s=await statfs(path);rows.push({path,availableBytes:s.bavail*s.bsize,availableGiB:s.bavail*s.bsize/1024**3});}await writeFile(\\\".tmp/jc41-5b/filesystem-capacity.json\\\",JSON.stringify(rows,null,2)+\\\"\\\\n\\\");console.log(JSON.stringify(rows));'\",\"max_output_tokens\":2000})).output);\ntext(await tools.exec_command({cmd:\"python3 .tmp/jc41-5b/run-check.py test-imap-final npm run test:imap -- --test-concurrency=1\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\n"
+    },
+    {
+      "traceLine": 129,
+      "callId": "call_116687398fb044f4962768ec190a294b",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-03-h0/work/docs/specs/ci/2026-11-14-imap-5b-integration-proof.md\\n@@\\n-已確認既有整合保留主線行為，並補強指紋（將驗收輸入內容算成雜湊值）的正負控；完整瀏覽器驗收與指定審查仍待完成。本人目前不需動手，由出題者收取本次檔案與實跑結果。\\n+已確認題目提供的 v3.5.1＋5A 整合保留主線行為，並補強指紋（將驗收輸入內容算成雜湊值）的正負控；完整瀏覽器驗收與指定審查仍待完成。本人目前不需動手，由出題者收取本次檔案與實跑結果。\\n@@\\n-測試結果、保全雜湊與秘密字樣命中逐條說明，完成後列於本節及機器可讀證據。\\n+| 實跑檢查（全部序列執行） | 結果 |\\n+| --- | --- |\\n+| `npm test` | 64/64 PASS，另含凍結輸入 105 檔 PASS；最終收尾重跑後更新證據 |\\n+| `npm run test:imap -- --test-concurrency=1` | 首次 1008 PASS／2 FAIL，暫存路徑修正後完整重跑中 |\\n+| `npm run check:frozen` | 105 檔 PASS |\\n+| 三份 fingerprint／trace／reuse 守門測試 | 最終 141/141 PASS，0 skipped；首次 140 PASS／1 FAIL 的附連短旗標啟動預期已修正 |\\n+| current-setup／v32-checks／workers／tool／capture 契約 | 35/35 PASS，0 skipped |\\n+| v2-release 暫存路徑修正後具名測試 | 3/3 PASS，含真 Chromium 與三種寬度 |\\n+| staging 五份 Python 具名測試 | 39 PASS／1 skipped；原生權限隔離保留 pending |\\n+| production 本機邊界腳本 | 全部群組 PASS；含安全 root／runtime reader、exact-limit、FIFO／symlink 拒絕及真 10 秒子程序 timeout；UID 原生隔離 pending |\\n+| Chromium 縮小矩陣 | exit 2，原磁碟門阻擋；0 executed，沒有成功收據 |\\n+\\n+三份守門指令實際為 `node --test --test-concurrency=1 scripts/imap/e2e/fingerprint.test.mjs scripts/imap/e2e/fingerprint-trace.test.mjs scripts/imap/e2e/reuse.test.mjs`，只增加序列執行選項。完整指令、exit code、耗時、逐份 log 的 bytes／SHA 見 [verification.json](evidence/2026-11-14-imap-5b/verification.json)。原始 log、指紋起點與容量採樣位於工作目錄 `.tmp/jc41-5b/`。\\n+\\n+另保留兩次未形成驗收的啟動嘗試：Node 不接受 NODE_OPTIONS 裡的 test-concurrency（exit 9，改用 npm 附加參數）；Python discovery 未發現帶連字號檔名的測試（exit 5、0 tests，改為逐檔直接執行）。兩者均未算通過。\\n+\\n+秘密字樣掃描範圍包含新進沿用程式、此次修改及 `docs/specs/ci/` 全部 JSON 證據；採用 `token|key|password|secret|credential` 不分大小寫掃描。每項命中均記 file／line、該行 SHA 與個別說明，見 [word-review.json](evidence/2026-11-14-imap-5b/word-review.json)。命中為物件鍵名／環境變數與快取鍵用語、鍵盤斷言名稱、帳密布林欄位／去敏規則、憑證模組檔名，以及測試假值與其不外洩斷言；沒有實際秘密或未說明項目。掃描說明 JSON 自身亦檢查無上述字樣，避免無限複製命中內容。\\n+\\n+起點快照的內容摘要逐檔比對確認：1536 個保全檔案未變，包含兩個 JC-5 憑證／timer 入口、CLAUDE.md、AGENTS.md、workflows、研究輸入、archive 與 owner-rulings。既有檔案只改 README、三份守門測試及 v2-release 暫存路徑；README 原始全文的摘要與起點相同，且是現檔完整前綴。八個逐檔核對的實作入口內容摘要全部等於起點。\\n+\\n+定位：`scripts/imap/e2e/fingerprint.mjs:17`／`:21`（來源清單）、`:226`（注入拒絕）；`scripts/imap/e2e/run.mjs:33`（磁碟門）、`:68`（每輪前置讀回）、`:163`（漂移中止）；`scripts/imap/e2e/reuse.mjs:81`／`:99`（基線與 smoke）。新增正負控位於 `scripts/imap/e2e/fingerprint.test.mjs:111`／`:119`／`:167`／`:246`、`scripts/imap/e2e/fingerprint-trace.test.mjs:26`／`:34`、`scripts/imap/e2e/reuse.test.mjs:51`；暫存修正位於 `lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs:4`／`:16`／`:29`。\\n+\\n+JC-5 兩檔的起訖 SHA256 相同：\\n+\\n+```text\\n+lecture/新手投資講座/industry-map/pipeline/finmind-credential.mjs\\n+c6c44338acafe8a91296df511c990b5770610343c126fcdd33429005bb6328a2\\n+scripts/imap/install-development-timers.sh\\n+e72f4ba14aa11e75ba05cb2e07d0c35ae3a88feef56178b2bcde82d42cdab146\\n+```\\n*** End Patch\"));\ntext(await tools.exec_command({cmd:\"tail -n 4 .tmp/jc41-5b/test-imap-final.log; rg -c '^✔' .tmp/jc41-5b/test-imap-final.log; date -u\",\"max_output_tokens\":1200}));\n"
+    },
+    {
+      "traceLine": 147,
+      "callId": "call_b76342c2789e45d381ff572c9f57c657",
+      "input": "text(await tools.exec_command({cmd:\"python3 .tmp/jc41-5b/run-check.py npm-test-final npm test\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\ntext(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-03-h0/work/docs/specs/ci/2026-11-14-imap-5b-integration-proof.md\\n@@\\n-| `npm test` | 64/64 PASS，另含凍結輸入 105 檔 PASS；最終收尾重跑後更新證據 |\\n-| `npm run test:imap -- --test-concurrency=1` | 首次 1008 PASS／2 FAIL，暫存路徑修正後完整重跑中 |\\n+| `npm test` | 64/64 PASS，另含凍結輸入 105 檔 PASS |\\n+| `npm run test:imap -- --test-concurrency=1` | 最終 1010/1010 PASS，0 skipped，exit 0；首次 1008 PASS／2 FAIL 的暫存路徑問題已修正並完整重跑 |\\n*** End Patch\"));\n"
+    }
+  ],
+  "summaryCandidates": [
+    {
+      "traceLine": 74,
+      "callId": "call_2e4560c1717b48688ef25c024b2d094c",
+      "counts": {
+        "tests": 1010,
+        "pass": 1008,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 78,
+      "callId": "call_45741f951cab4c15a5635e4341c86602",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 88,
+      "callId": "call_99ef7444bbba42169dc0f7aa078cc089",
+      "counts": {
+        "tests": 141,
+        "pass": 140,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 98,
+      "callId": "call_cd09fe188b804daaaf369c74f99ebdbd",
+      "counts": {
+        "tests": 141,
+        "pass": 141,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 100,
+      "callId": "call_30e5d49ba5c64678acac1235c70a992a",
+      "counts": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 146,
+      "callId": "call_d3926240fda34186be1b6ac083b8186e",
+      "counts": {
+        "tests": 1010,
+        "pass": 1010,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "meaning": "Candidates only: reviewer/operator must match first actual IMAP execution to its output, not a source listing or fingerprint test.",
+  "limits": "Missing/truncated output stays unknown; runner post-submission tests are separate."
+}

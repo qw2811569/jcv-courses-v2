@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "testedStagingReleaseId": "20261009-1808-68032391",
+  "productionReleaseId": "20261011-1047-71b8b965",
+  "html": {
+    "stagingSha256": "dd04f853d091d646e23785bd48a0d0e49aeaded729802cbc84329fc1096d56e0",
+    "productionSha256": "c5909cbf936053e64fce193a032fc1f0d58a36b50010baf4b94c35162817430f",
+    "normalizedEqual": true,
+    "differingFields": [
+      "footer releaseId",
+      "CONFIG.releaseId",
+      "footer packet sha256 first 12 chars derived from packet releaseId fields"
+    ]
+  },
+  "packetChangedPaths": [
+    "baselineRef.releaseId",
+    "releaseId"
+  ],
+  "stocksByteIdentical": true,
+  "fontByteIdentical": true,
+  "fontLicenseByteIdentical": true
+}

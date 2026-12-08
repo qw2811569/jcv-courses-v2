@@ -1,0 +1,697 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-candidate-market/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "provenance",
+    "runMode",
+    "tradeDate",
+    "availableAt",
+    "cutoffAt",
+    "poolRef",
+    "inputRef",
+    "calendarRef",
+    "obligationsRef",
+    "lineageRef",
+    "sources",
+    "precision",
+    "pendingRefs",
+    "coverage",
+    "stocks",
+    "candidates"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.rotation-candidate-market/v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "provenance": {
+      "const": "TEST/SYNTHETIC"
+    },
+    "runMode": {
+      "const": "full"
+    },
+    "tradeDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "availableAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cutoffAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "poolRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "inputRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "calendarRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "obligationsRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "lineageRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 20
+    },
+    "precision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "inputSource",
+        "arithmetic",
+        "displayDigits",
+        "legacyEightDigits",
+        "refs"
+      ],
+      "properties": {
+        "status": {
+          "const": "pending"
+        },
+        "inputSource": {
+          "const": "raw-endpoints"
+        },
+        "arithmetic": {
+          "const": "reduced-rational"
+        },
+        "displayDigits": {
+          "const": 2
+        },
+        "legacyEightDigits": {
+          "const": "display-only"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "pendingRefs": {
+      "$ref": "#/$defs/pendingRefs"
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "universe",
+        "suspended",
+        "denominator",
+        "validCloses"
+      ],
+      "properties": {
+        "universe": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "suspended": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "validCloses": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "stocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stock"
+      },
+      "minItems": 1
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      },
+      "minItems": 20
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "rawSha256",
+        "fetchedAt",
+        "rawRef"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "rawSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rawRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        }
+      }
+    },
+    "pendingRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "R1",
+        "R2",
+        "R5",
+        "R7"
+      ],
+      "properties": {
+        "R1": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+          },
+          "minItems": 1
+        },
+        "R2": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+          },
+          "minItems": 1
+        },
+        "R5": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+          },
+          "minItems": 1
+        },
+        "R7": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "version",
+        "provenance",
+        "runMode",
+        "tradeDate",
+        "calendarRef",
+        "obligationsRef",
+        "lineageRef",
+        "sources",
+        "pendingRefs"
+      ],
+      "properties": {
+        "schema": {
+          "const": "imap.rotation-market-input/v1"
+        },
+        "version": {
+          "const": 1
+        },
+        "provenance": {
+          "const": "TEST/SYNTHETIC"
+        },
+        "runMode": {
+          "const": "full"
+        },
+        "tradeDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "calendarRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "obligationsRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "lineageRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 20
+        },
+        "pendingRefs": {
+          "$ref": "#/$defs/pendingRefs"
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "provenance",
+        "tradeDate",
+        "stocks"
+      ],
+      "properties": {
+        "schema": {
+          "const": "imap.rotation-market-lineage/v1"
+        },
+        "provenance": {
+          "const": "TEST/SYNTHETIC"
+        },
+        "tradeDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "stocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "market",
+              "start",
+              "end",
+              "marketStatus",
+              "corporateActionStatus",
+              "suspended",
+              "availableAt",
+              "refs"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              "market": {
+                "enum": [
+                  "TWSE",
+                  "TPEx"
+                ]
+              },
+              "start": {
+                "type": "string",
+                "format": "date"
+              },
+              "end": {
+                "type": "string",
+                "format": "date"
+              },
+              "marketStatus": {
+                "enum": [
+                  "stable",
+                  "cross-market",
+                  "unknown"
+                ]
+              },
+              "corporateActionStatus": {
+                "enum": [
+                  "verified",
+                  "unknown"
+                ]
+              },
+              "suspended": {
+                "type": "boolean"
+              },
+              "availableAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+                },
+                "minItems": 1
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "date",
+        "market",
+        "basis",
+        "rawRef"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "market": {
+          "enum": [
+            "TWSE",
+            "TPEx"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "unadjusted",
+            "provider-adjusted",
+            "official-total-return-index"
+          ]
+        },
+        "rawRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "stockBasis",
+        "benchmarkBasis",
+        "endpoints",
+        "rawPrices",
+        "priceReturn",
+        "stockReturn",
+        "benchmarkReturn",
+        "excessReturn",
+        "momentum"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date"
+        },
+        "end": {
+          "type": "string",
+          "format": "date"
+        },
+        "stockBasis": {
+          "const": "provider-adjusted"
+        },
+        "benchmarkBasis": {
+          "const": "official-total-return-index"
+        },
+        "endpoints": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stockStart",
+            "stockEnd",
+            "indexStart",
+            "indexEnd"
+          ],
+          "properties": {
+            "stockStart": {
+              "$ref": "#/$defs/endpoint"
+            },
+            "stockEnd": {
+              "$ref": "#/$defs/endpoint"
+            },
+            "indexStart": {
+              "$ref": "#/$defs/endpoint"
+            },
+            "indexEnd": {
+              "$ref": "#/$defs/endpoint"
+            }
+          }
+        },
+        "rawPrices": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end"
+          ],
+          "properties": {
+            "start": {
+              "$ref": "#/$defs/endpoint"
+            },
+            "end": {
+              "$ref": "#/$defs/endpoint"
+            }
+          }
+        },
+        "priceReturn": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/exactValue"
+        },
+        "stockReturn": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/exactValue"
+        },
+        "benchmarkReturn": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/exactValue"
+        },
+        "excessReturn": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/exactValue"
+        },
+        "momentum": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/exactValue"
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "directionId",
+        "candidateCode",
+        "sourceRef"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "candidate",
+            "pb-peer",
+            "prediction"
+          ]
+        },
+        "directionId": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidateCode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        }
+      }
+    },
+    "stock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "market",
+        "roles",
+        "dataAvailability",
+        "reasonCodes",
+        "window20",
+        "window60",
+        "rawRefs",
+        "lineageRef",
+        "dataDate",
+        "availableAt",
+        "lineageAvailableAt",
+        "liquidity20",
+        "liquidityReason"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "market": {
+          "enum": [
+            "TWSE",
+            "TPEx"
+          ]
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/role"
+          },
+          "minItems": 1
+        },
+        "dataAvailability": {
+          "enum": [
+            "available",
+            "unavailable"
+          ]
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "window20": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/window"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "window60": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/window"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rawRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+          },
+          "minItems": 1
+        },
+        "lineageRef": {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        "dataDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "availableAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lineageAvailableAt": {
+          "anyOf": [
+            { "type": "string", "format": "date-time" },
+            { "type": "null" }
+          ]
+        },
+        "liquidity20": {
+          "type": "null"
+        },
+        "liquidityReason": {
+          "const": "five_endpoints_are_not_daily_volume"
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "directionId",
+        "code",
+        "market",
+        "peerKeys",
+        "peerStatus",
+        "dataAvailability",
+        "reasonCodes"
+      ],
+      "properties": {
+        "directionId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "market": {
+          "enum": [
+            "TWSE",
+            "TPEx"
+          ]
+        },
+        "peerKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "peerStatus": {
+          "enum": [
+            "none",
+            "pending",
+            "complete"
+          ]
+        },
+        "dataAvailability": {
+          "enum": [
+            "available",
+            "unavailable"
+          ]
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      }
+    }
+  }
+}

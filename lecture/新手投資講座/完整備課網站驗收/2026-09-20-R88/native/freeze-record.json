@@ -1,0 +1,41 @@
+{
+ "record": "R88 / Version 94 凍結確認",
+ "ordered_by": "使用者（講稿簡報五分鐘內停止改動）＋ root（立即凍結 R88/V94）",
+ "frozen_at_utc": "2026-09-20T05:50:44.625881+00:00",
+ "frozen_version": {
+  "label": "Version 94",
+  "id": "1789883290-ce5b",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a"
+ },
+ "confirmation_read": {
+  "mode": "Artifact action=read 帶 path=index.html + out_dir=freeze-confirm/（唯讀，無發布）",
+  "served_version": "1789883290-ce5b",
+  "bytes": 2539555,
+  "sha256": "c7b11e537b25caec98477e54091c2ae3d61a742ced18b420c5a2562fa16f1367",
+  "identical_to_post_readback": true,
+  "core_equals_frozen_source_bytewise": true,
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "core_bytes": 2539185,
+  "core_sha256": "751173779e3ad3425268e58f394e505bd190a7ccc2bbb36ef7476b4820bc6e7c"
+ },
+ "frozen_source": {
+  "bytes": 2539185,
+  "sha256": "751173779e3ad3425268e58f394e505bd190a7ccc2bbb36ef7476b4820bc6e7c",
+  "path": "完整備課網站驗收/2026-09-20-R88/native/frozen-source.html"
+ },
+ "state_at_freeze": {
+  "byte_verification": "PASS",
+  "regressions": "無",
+  "open_finding": "R88-F2（凱基金估值驗算列印 40.99，正確 2dp 為 41.00；同教材 9/18 重評表已印 41.00）未修，隨 V94 凍結",
+  "viewer_interaction": "UNVERIFIED（前輪自動瀏覽遭 Cloudflare 人機驗證攔下）"
+ },
+ "scope_closed": [
+  "native Artifact 發布",
+  "private／classroom 更新",
+  "講稿與簡報任何改動"
+ ],
+ "no_publish_performed_this_turn": true,
+ "next_allowed_scope": "僅獨立全市場產業地圖研究；不動講稿與簡報"
+}

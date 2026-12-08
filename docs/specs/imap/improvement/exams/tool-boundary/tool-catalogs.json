@@ -1,0 +1,200 @@
+{
+  "schema": "jc30-tool-catalogs/v1",
+  "capturedAt": "2026-11-13T04:32:03.277722+00:00",
+  "catalogs": [
+    {
+      "label": "embedded-candidate-1",
+      "threadId": "01a1d321-5869-7952-b49b-c340da878c21",
+      "rolloutSha256": "d4366e80f912b110892066a938ef5c00e4f5f6152ad4797e5d2640df226a78bd",
+      "direct": [
+        {
+          "namespace": "functions",
+          "tools": [
+            "exec",
+            "wait",
+            "request_user_input",
+            "request_user_input_async"
+          ]
+        },
+        {
+          "namespace": "clock",
+          "tools": [
+            "sleep"
+          ]
+        }
+      ],
+      "nestedOrDeferred": [
+        "apply_patch",
+        "clock__curr_time",
+        "create_goal",
+        "exec_command",
+        "get_goal",
+        "image_gen__imagegen",
+        "list_mcp_resource_templates",
+        "list_mcp_resources",
+        "mcp__codex_tui__create_thread",
+        "mcp__codex_tui__create_worktree",
+        "mcp__codex_tui__fork_thread",
+        "mcp__codex_tui__get_worktree_creation_status",
+        "mcp__codex_tui__list_archived_threads",
+        "mcp__codex_tui__list_threads",
+        "mcp__codex_tui__list_worktrees",
+        "mcp__codex_tui__read_thread",
+        "mcp__codex_tui__send_message_to_thread",
+        "mcp__codex_tui__set_thread_archived",
+        "mcp__codex_tui__set_thread_title",
+        "mcp__codex_tui__wait_threads",
+        "read_mcp_resource",
+        "update_goal",
+        "view_image",
+        "write_stdin"
+      ],
+      "nestedNamesSha256": "1c28f69a8bf8b824af1d45311d812e796dbd507e537df0e50afd900437ce95ed",
+      "directNamesSha256": "1fbdae1500fdb37c9460eb8f48658fa90738311a418845f328c3d41124cc2b5f",
+      "collaborationDeclared": false,
+      "dedicatedMemoryTools": [],
+      "appTools": [],
+      "webOrBrowserTools": [],
+      "recordedContextMarkers": {
+        "memory_summary": false,
+        "<memories>": false,
+        "<skills_instructions>": false,
+        "### Available skills": true
+      },
+      "skillsCatalogEntryCount": null,
+      "skillsCatalogStatus": "NOT_PROVEN",
+      "memoryPayloadStatus": "NOT_PROVEN",
+      "hooksPayloadStatus": "NOT_PROVEN",
+      "hooksContextMarkerCount": null
+    },
+    {
+      "label": "positive-control",
+      "threadId": "01a1d325-f030-7a40-a5da-90aa1d7106b0",
+      "rolloutSha256": "b4010e3b31565e0a5ca87f326a100e494e5af1bbe7429b602722759164634715",
+      "direct": [
+        {
+          "namespace": "functions",
+          "tools": [
+            "exec",
+            "wait",
+            "request_user_input",
+            "request_user_input_async"
+          ]
+        },
+        {
+          "namespace": "clock",
+          "tools": [
+            "sleep"
+          ]
+        }
+      ],
+      "nestedOrDeferred": [
+        "apply_patch",
+        "clock__curr_time",
+        "codex_tui__list_archived_threads",
+        "codex_tui__list_threads",
+        "codex_tui__read_thread",
+        "codex_tui__set_thread_archived",
+        "codex_tui__set_thread_title",
+        "codex_tui__wait_threads",
+        "create_goal",
+        "exec_command",
+        "get_goal",
+        "image_gen__imagegen",
+        "list_mcp_resource_templates",
+        "list_mcp_resources",
+        "read_mcp_resource",
+        "update_goal",
+        "view_image",
+        "write_stdin"
+      ],
+      "nestedNamesSha256": "074b00023eb6214c9ad72b7a1ad3549fc2238ade326822601021d2b26f293217",
+      "directNamesSha256": "1fbdae1500fdb37c9460eb8f48658fa90738311a418845f328c3d41124cc2b5f",
+      "collaborationDeclared": false,
+      "dedicatedMemoryTools": [],
+      "appTools": [],
+      "webOrBrowserTools": [],
+      "recordedContextMarkers": {
+        "memory_summary": false,
+        "<memories>": false,
+        "<skills_instructions>": false,
+        "### Available skills": true
+      },
+      "skillsCatalogEntryCount": null,
+      "skillsCatalogStatus": "NOT_PROVEN",
+      "memoryPayloadStatus": "NOT_PROVEN",
+      "hooksPayloadStatus": "NOT_PROVEN",
+      "hooksContextMarkerCount": null
+    },
+    {
+      "label": "remote-candidate-2",
+      "threadId": "01a1d326-96f7-74e1-a765-cde8b992a9da",
+      "rolloutSha256": "9b3c7b4ced62646a398b67c6225f1ce343e1f1092f0210e1dd4e4c993f44732c",
+      "direct": [
+        {
+          "namespace": "functions",
+          "tools": [
+            "exec",
+            "wait",
+            "request_user_input",
+            "request_user_input_async"
+          ]
+        },
+        {
+          "namespace": "clock",
+          "tools": [
+            "sleep"
+          ]
+        }
+      ],
+      "nestedOrDeferred": [
+        "apply_patch",
+        "clock__curr_time",
+        "codex_tui__list_archived_threads",
+        "codex_tui__list_threads",
+        "codex_tui__read_thread",
+        "codex_tui__set_thread_archived",
+        "codex_tui__set_thread_title",
+        "codex_tui__wait_threads",
+        "create_goal",
+        "exec_command",
+        "get_goal",
+        "image_gen__imagegen",
+        "list_mcp_resource_templates",
+        "list_mcp_resources",
+        "read_mcp_resource",
+        "update_goal",
+        "view_image",
+        "write_stdin"
+      ],
+      "nestedNamesSha256": "074b00023eb6214c9ad72b7a1ad3549fc2238ade326822601021d2b26f293217",
+      "directNamesSha256": "1fbdae1500fdb37c9460eb8f48658fa90738311a418845f328c3d41124cc2b5f",
+      "collaborationDeclared": false,
+      "dedicatedMemoryTools": [],
+      "appTools": [],
+      "webOrBrowserTools": [],
+      "recordedContextMarkers": {
+        "memory_summary": false,
+        "<memories>": false,
+        "<skills_instructions>": false,
+        "### Available skills": true
+      },
+      "skillsCatalogEntryCount": null,
+      "skillsCatalogStatus": "NOT_PROVEN",
+      "memoryPayloadStatus": "NOT_PROVEN",
+      "hooksPayloadStatus": "NOT_PROVEN",
+      "hooksContextMarkerCount": null
+    }
+  ],
+  "hashConvention": "SHA256 of UTF8 compact JSON: sorted nested name array; direct object array with sorted keys",
+  "namedMcpStatus": {
+    "id": 9,
+    "result": {
+      "data": [],
+      "nextCursor": null
+    }
+  },
+  "namedMcpQualification": "remote verifier uses dynamic codex_tui namespace and has no named MCP servers; embedded verifier shows mcp__codex_tui tools despite empty static MCP config. A separate embedded named-server status call was not captured.",
+  "contextMarkerQualification": "Substring occurrence only, not parsed headings or skill entries. The generic skill-use instructions may themselves mention Available skills, but that context excerpt was not retained. Actual catalog entry count was not saved, so emptiness is NOT_PROVEN.",
+  "payloadStatusQualification": "The literal recordedContextMarkers are incomplete observations, not proof that memory/hooks/skills payloads are absent. Model self-reports do not supply missing evidence."
+}

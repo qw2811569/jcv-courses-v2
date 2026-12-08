@@ -1,0 +1,269 @@
+{
+  "verdict": "FAIL",
+  "negativeBoundaryChecks": [
+    {
+      "quality": "anchored",
+      "upsidePct": "-1001/100",
+      "expectedScore": -8,
+      "actualScore": -8
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-10/1",
+      "expectedScore": 0,
+      "actualScore": 0
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-999/100",
+      "expectedScore": 0,
+      "actualScore": 0
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-2001/100",
+      "expectedScore": -12,
+      "actualScore": -12
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-20/1",
+      "expectedScore": -8,
+      "actualScore": -8
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-1999/100",
+      "expectedScore": -8,
+      "actualScore": -8
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-3001/100",
+      "expectedScore": -16,
+      "actualScore": -16
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-30/1",
+      "expectedScore": -12,
+      "actualScore": -12
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-2999/100",
+      "expectedScore": -12,
+      "actualScore": -12
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-4001/100",
+      "expectedScore": -20,
+      "actualScore": -20
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-40/1",
+      "expectedScore": -16,
+      "actualScore": -16
+    },
+    {
+      "quality": "anchored",
+      "upsidePct": "-3999/100",
+      "expectedScore": -16,
+      "actualScore": -16
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-1001/100",
+      "expectedScore": -8,
+      "actualScore": -8
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-10/1",
+      "expectedScore": 0,
+      "actualScore": 0
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-999/100",
+      "expectedScore": 0,
+      "actualScore": 0
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-2001/100",
+      "expectedScore": -12,
+      "actualScore": -12
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-20/1",
+      "expectedScore": -8,
+      "actualScore": -8
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-1999/100",
+      "expectedScore": -8,
+      "actualScore": -8
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-3001/100",
+      "expectedScore": -16,
+      "actualScore": -16
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-30/1",
+      "expectedScore": -12,
+      "actualScore": -12
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-2999/100",
+      "expectedScore": -12,
+      "actualScore": -12
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-4001/100",
+      "expectedScore": -20,
+      "actualScore": -20
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-40/1",
+      "expectedScore": -16,
+      "actualScore": -16
+    },
+    {
+      "quality": "research",
+      "upsidePct": "-3999/100",
+      "expectedScore": -16,
+      "actualScore": -16
+    }
+  ],
+  "incomparableAndNoModel": "PASS",
+  "unchangedScoringFields": "PASS",
+  "differences": [
+    {
+      "kind": "removed",
+      "path": "basedOn.path",
+      "from": "lecture/新手投資講座/industry-map/research/legacy-929/pipeline/score-rubric.json"
+    },
+    {
+      "kind": "removed",
+      "path": "basedOn.sha256",
+      "from": "66270785f1fb3064ab04a571e1e33461545995dc28875126d13039cb6803efef"
+    },
+    {
+      "kind": "removed",
+      "path": "basedOn.turnDefinitionSource",
+      "from": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/build-observer-929.mjs#L105"
+    },
+    {
+      "kind": "added",
+      "path": "basedOn.version",
+      "to": "2026-09-27-legacy929"
+    },
+    {
+      "kind": "changed",
+      "path": "effectiveFrom",
+      "from": "2026-09-27",
+      "to": "2026-10-08"
+    },
+    {
+      "kind": "changed",
+      "path": "interpretation",
+      "from": "研究優先序；四因子權重採奎叔轉缺漲財偏好，未作實證勝率校準",
+      "to": "研究優先序；四因子權重採奎叔轉缺漲財偏好，未作實證勝率校準；2026-10-09 起負估值空間扣分（IMAP-R011）"
+    },
+    {
+      "kind": "added",
+      "path": "majorGapRule",
+      "to": "可比且估值空間 u < 10 即列：u < 0「基準估值低於現價」，否則「估值空間不足10%」；不可比或無估值「缺同窗估值」"
+    },
+    {
+      "kind": "added",
+      "path": "negativeValuationBands",
+      "to": [
+        [
+          -10,
+          -8
+        ],
+        [
+          -20,
+          -12
+        ],
+        [
+          -30,
+          -16
+        ],
+        [
+          -40,
+          -20
+        ]
+      ]
+    },
+    {
+      "kind": "added",
+      "path": "ownerRuling",
+      "to": "IMAP-R011"
+    },
+    {
+      "kind": "added",
+      "path": "totalRange",
+      "to": [
+        -20,
+        100
+      ]
+    },
+    {
+      "kind": "changed",
+      "path": "valuation.basis",
+      "from": "歷史重現用 2026-09-18(Fri) 收盤；EPS 與倍數沿用已採用模型。",
+      "to": "每日行情收盤；EPS 與倍數取已採用判斷包。"
+    },
+    {
+      "kind": "added",
+      "path": "valuation.min",
+      "to": -20
+    },
+    {
+      "kind": "added",
+      "path": "valuation.negativeBands",
+      "to": [
+        [
+          -10,
+          -8
+        ],
+        [
+          -20,
+          -12
+        ],
+        [
+          -30,
+          -16
+        ],
+        [
+          -40,
+          -20
+        ]
+      ]
+    },
+    {
+      "kind": "added",
+      "path": "valuation.negativeRule",
+      "to": "u < e 時取最負的 e 對應分數；邊界值歸較好的一級；負分不分 anchored／research；不可比或無估值為 0"
+    },
+    {
+      "kind": "changed",
+      "path": "version",
+      "from": "2026-09-27-legacy929",
+      "to": "2026-10-09-negval"
+    }
+  ]
+}

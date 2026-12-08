@@ -1,0 +1,40 @@
+{
+  "imap": {
+    "command": "npm run test:imap",
+    "log": "imap-tests.log",
+    "sha256": "6d7c45289ad8c5840efd19b86df781c28465dd93fad319adf0ea760b090f4b98",
+    "exitCode": 0,
+    "tests": 480,
+    "pass": 480,
+    "fail": 0,
+    "skipped": 0
+  },
+  "repo": {
+    "command": "npm test",
+    "log": "repo-tests.log",
+    "sha256": "1743f16655a05cdb49da267f72ef9fd753b5209024b16a0c5b3d5f82df374d5c",
+    "exitCode": 0,
+    "tests": 64,
+    "pass": 64,
+    "fail": 0,
+    "skipped": 0
+  },
+  "deployScope": {
+    "command": "python3 scripts/imap/test-deploy-scope.py",
+    "log": "deployScope-tests.log",
+    "sha256": "163c923567e8e722b029dd76b77ba231a080456574f0151f1de8d0a35640da13",
+    "exitCode": 0
+  },
+  "newEarlyTests": 21,
+  "originalImapTests": 459,
+  "repoHooks": 0,
+  "at": "2026-10-09T11:51:47.275760+00:00",
+  "diskInitial": "/dev/root 242G 212G 30G 88% /",
+  "diskFinal": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  210G   32G  87% /",
+  "environment": {
+    "physicalRoot": "/home/chenkuichen/app/jcv-courses.worktrees/imap-early-run",
+    "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+    "sharedContextRevision": 5,
+    "sharedContextCheck": "PASS"
+  }
+}

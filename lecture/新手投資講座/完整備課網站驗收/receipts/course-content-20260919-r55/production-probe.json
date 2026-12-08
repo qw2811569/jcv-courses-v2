@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-09-19T13:14:45.561Z",
+  "input": {
+    "role": "course_transfer_update",
+    "path": "course-transfer-current.md",
+    "sha256": "21bdbd5e7bd7801b76905242fe5a526a8a61e702fedc39acb0487ab3e3e8efb5",
+    "bytes": 19271
+  },
+  "registry": {
+    "active_episode": "ep56",
+    "ep57_exists": false,
+    "sha256": "a5ea3252a0802068eef3c6d8c020a31ca893e2cf45558ada36a3b0198c96654f"
+  },
+  "producer": "tools/build-cowork-brief.mjs",
+  "production_files_written": false,
+  "actual_builder": {
+    "status": "blocked_before_complete_brief",
+    "error": "episode registry 裡 ep57 不存在；禁止 fallback 奇偶或目錄名"
+  },
+  "phases": {
+    "research": {
+      "status": "blocked_before_complete_brief",
+      "error": "episode registry 裡 ep57 不存在；禁止 fallback 奇偶或目錄名"
+    },
+    "writing": {
+      "status": "blocked_before_complete_brief",
+      "error": "episode registry 裡 ep57 不存在；禁止 fallback 奇偶或目錄名"
+    }
+  },
+  "scope": "actual production inputs inspected with build function; no registry or brief written; isolated fixture results stored separately"
+}

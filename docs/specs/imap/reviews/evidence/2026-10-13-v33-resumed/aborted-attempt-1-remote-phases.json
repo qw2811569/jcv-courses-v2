@@ -1,0 +1,315 @@
+[
+  {
+    "phase": "cloud-before",
+    "args": [
+      "gcloud",
+      "compute",
+      "instances",
+      "describe",
+      "jcv-staging",
+      "--zone=asia-east1-b",
+      "--account=joyce.lee@cctech-support.com",
+      "--project=jcv-code-dev-20261005",
+      "--format=json(name,id,status,networkInterfaces)"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:51:05 +0800"
+  },
+  {
+    "phase": "start-staging",
+    "args": [
+      "gcloud",
+      "compute",
+      "instances",
+      "start",
+      "jcv-staging",
+      "--zone=asia-east1-b",
+      "--account=joyce.lee@cctech-support.com",
+      "--project=jcv-code-dev-20261005"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:51:14 +0800"
+  },
+  {
+    "phase": "shared-running-refresh",
+    "args": [
+      "python3",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/refresh-native.py",
+      "RUNNING"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:51:19 +0800"
+  },
+  {
+    "phase": "boot-native-1",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "status"
+    ],
+    "exit": 255,
+    "clock": "2026-10-13(Tue) 13:51:34 +0800"
+  },
+  {
+    "phase": "boot-native-2",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "status"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:51:44 +0800"
+  },
+  {
+    "phase": "staging-before",
+    "args": [
+      "python3",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/native-witness.py",
+      "staging-before"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:51:47 +0800"
+  },
+  {
+    "phase": "baseline-full-http",
+    "args": [
+      "python3",
+      "scripts/imap/verify-staging.py",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/baseline-full-http.json"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:51:47 +0800"
+  },
+  {
+    "phase": "tools-apply",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "tools-apply",
+      "/home/chenkuichen/.local/share/jcv-imap-v33-candidate-r2-20261013/staging-tools.tar",
+      "--sha256",
+      "0498686dade573b800ae9517c045febb545383121e7768bad27439a7ebd10840"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:51:50 +0800"
+  },
+  {
+    "phase": "deploy",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "deploy",
+      "/home/chenkuichen/.local/share/jcv-imap-v33-candidate-r2-20261013/code.tar",
+      "--sha256",
+      "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:52:14 +0800"
+  },
+  {
+    "phase": "candidate-active",
+    "args": [
+      "python3",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/native-witness.py",
+      "candidate-active"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:52:15 +0800"
+  },
+  {
+    "phase": "full-http",
+    "args": [
+      "python3",
+      "scripts/imap/verify-staging.py",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/full-http.json"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:52:16 +0800"
+  },
+  {
+    "phase": "fixtures-http",
+    "args": [
+      "python3",
+      "scripts/imap/verify-staging-fixtures.py",
+      ".tmp/imap-v33-recovery-20261013/fixtures/fixtures-manifest.json",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/fixtures-http.json"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:52:19 +0800"
+  },
+  {
+    "phase": "replay-early",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "replay",
+      "early"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:52:31 +0800"
+  },
+  {
+    "phase": "early-http",
+    "args": [
+      "python3",
+      "scripts/imap/verify-staging.py",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/early-http.json"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 13:52:32 +0800"
+  },
+  {
+    "phase": "current-early",
+    "args": [
+      "node",
+      "scripts/imap/e2e/run.mjs",
+      "--url",
+      "https://35-206-209-228.sslip.io:8443/industry-map/",
+      "--auth-file",
+      "/home/chenkuichen/.config/jcv-imap-staging/playwright-auth.json",
+      "--repeat",
+      "2",
+      "--page-concurrency",
+      "2",
+      "--low-load-seconds",
+      "60",
+      "--out",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/current-early"
+    ],
+    "exit": 2,
+    "clock": "2026-10-13(Tue) 14:05:52 +0800"
+  },
+  {
+    "phase": "candidate-after",
+    "args": [
+      "python3",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/native-witness.py",
+      "candidate-after"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:05:54 +0800"
+  },
+  {
+    "phase": "rollback-program",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "rollback-program"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:06:13 +0800"
+  },
+  {
+    "phase": "rollback-program-http",
+    "args": [
+      "python3",
+      "scripts/imap/verify-staging.py",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/rollback-program-http.json"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:06:13 +0800"
+  },
+  {
+    "phase": "rollback-tools",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "tools-rollback",
+      "/opt/jcv-imap-staging/backups/v32-tools-0498686dade573b800ae9517c045febb545383121e7768bad27439a7ebd10840-d60ea811e0d246f8a442f13a5d9edf90"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:06:15 +0800"
+  },
+  {
+    "phase": "switch-original-early",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "switch",
+      "20261008-1520-123da95d"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:06:17 +0800"
+  },
+  {
+    "phase": "original-early-http",
+    "args": [
+      "python3",
+      "scripts/imap/verify-staging.py",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/original-early-http.json"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:06:18 +0800"
+  },
+  {
+    "phase": "switch-original-full",
+    "args": [
+      "python3",
+      "scripts/imap/staging.py",
+      "--native-preflight",
+      "switch",
+      "20261009-1808-68032391"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:06:20 +0800"
+  },
+  {
+    "phase": "original-full-http",
+    "args": [
+      "python3",
+      "scripts/imap/verify-staging.py",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/original-full-http.json"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:06:21 +0800"
+  },
+  {
+    "phase": "baseline-restored",
+    "args": [
+      "python3",
+      "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-resumed-20261013/native-witness.py",
+      "baseline-restored"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:06:23 +0800"
+  },
+  {
+    "phase": "stop-staging",
+    "args": [
+      "gcloud",
+      "compute",
+      "instances",
+      "stop",
+      "jcv-staging",
+      "--zone=asia-east1-b",
+      "--account=joyce.lee@cctech-support.com",
+      "--project=jcv-code-dev-20261005"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:07:18 +0800"
+  },
+  {
+    "phase": "cloud-final",
+    "args": [
+      "gcloud",
+      "compute",
+      "instances",
+      "describe",
+      "jcv-staging",
+      "--zone=asia-east1-b",
+      "--account=joyce.lee@cctech-support.com",
+      "--project=jcv-code-dev-20261005",
+      "--format=json(name,id,status,networkInterfaces,lastStartTimestamp,lastStopTimestamp)"
+    ],
+    "exit": 0,
+    "clock": "2026-10-13(Tue) 14:07:23 +0800"
+  }
+]

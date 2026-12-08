@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "nativeStop": {
+    "status": "PASS",
+    "source": "native instance lastStopTimestamp; guest shutdown; no stop operation invented",
+    "stampTaipei": "2026-10-17(Sat) 08:30:59 +0800",
+    "interval": [
+      "2026-10-17T01:58:49.626000+08:00",
+      "2026-10-17T08:30:59.791000+08:00"
+    ],
+    "native": {
+      "id": "3948745368206475401",
+      "lastStartTimestamp": "2026-10-16T10:58:57.098-07:00",
+      "lastStopTimestamp": "2026-10-16T17:30:59.791-07:00",
+      "name": "jcv-staging",
+      "status": "TERMINATED"
+    },
+    "onlyStagingRunningIntervalChanged": true
+  },
+  "sharedCheck": {
+    "status": "PASS",
+    "revision": 50,
+    "stateSha256": "3f464ba1642278cc14bdc210cfa072beac6acf77b32174d662566cb26d8a7562",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+  }
+}

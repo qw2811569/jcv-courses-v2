@@ -1,0 +1,11 @@
+jcv-staging
+{"ok":true,"uptime":126532.706540864}MainPID=9354
+NRestarts=0
+ActiveEnterTimestamp=Thu 2026-10-08 15:03:02 CST
+011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e  /etc/systemd/system/jcv-agent-bridge-test.service
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                  
+LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=17411,fd=17))             
+LISTEN 0      511        127.0.0.1:9528      0.0.0.0:*    users:(("MainThread",pid=9363,fd=22))                   
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=17407,fd=3),("systemd",pid=1,fd=130))
+LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=17411,fd=15))             
+LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=17407,fd=4),("systemd",pid=1,fd=131))

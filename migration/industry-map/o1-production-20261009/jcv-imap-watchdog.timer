@@ -1,0 +1,9 @@
+[Unit]
+Description=JCV IMAP production watchdog schedule
+[Timer]
+OnCalendar=*-*-* *:00,30:00 Asia/Taipei
+Persistent=false
+AccuracySec=1s
+Unit=jcv-imap-watchdog.service
+[Install]
+WantedBy=timers.target

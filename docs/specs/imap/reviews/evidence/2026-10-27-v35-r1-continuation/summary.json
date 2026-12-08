@@ -1,0 +1,734 @@
+{
+  "schema": "imap.v35.staging-r1-continuation/v1",
+  "status": "GO_STAGING_FUNCTIONAL",
+  "scope": "Exact candidate functional/browser/replay/rollback acceptance in the observed staging environment; OS package versions changed through unattended-upgrade during round1 and are explicitly excluded from fixed-OS acceptance. No production deployment.",
+  "sourceCommit": "6d09874ca91a5fb326236d14dd1997f5e2ae9dfe",
+  "tar": {
+    "path": "/home/chenkuichen/.local/share/jcv-imap-v35-candidate-r1-20261027/code.tar",
+    "sha256": "f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+    "bytes": 21278720
+  },
+  "manifestSha256": "538203ef9f2bffa99834bb029005704a1dde2d7fb5248f6738980bb4e13b40aa",
+  "browserBatches": [
+    {
+      "batch": "full-matrix",
+      "status": "PASS",
+      "completeJsonBytesEqual": true,
+      "rounds": [
+        {
+          "round": 1,
+          "matrixCases": 540,
+          "totalCasesIncludingFaultSuites": 543,
+          "checksIncludingFaultSuites": 58797,
+          "fail": 0,
+          "bytes": 21794781,
+          "sha256": "758d8a75a6aadb217d7b155cc1c79cdb8fa3e248961658a28a3f443d1eca7f21",
+          "faultSuitesSubset": [
+            {
+              "id": "probes-chromium",
+              "checks": 41,
+              "fail": 0
+            },
+            {
+              "id": "probes-firefox",
+              "checks": 41,
+              "fail": 0
+            },
+            {
+              "id": "probes-webkit",
+              "checks": 41,
+              "fail": 0
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "matrixCases": 540,
+          "totalCasesIncludingFaultSuites": 543,
+          "checksIncludingFaultSuites": 58797,
+          "fail": 0,
+          "bytes": 21794781,
+          "sha256": "758d8a75a6aadb217d7b155cc1c79cdb8fa3e248961658a28a3f443d1eca7f21",
+          "faultSuitesSubset": [
+            {
+              "id": "probes-chromium",
+              "checks": 41,
+              "fail": 0
+            },
+            {
+              "id": "probes-firefox",
+              "checks": 41,
+              "fail": 0
+            },
+            {
+              "id": "probes-webkit",
+              "checks": 41,
+              "fail": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "current-early",
+      "status": "PASS",
+      "completeJsonBytesEqual": true,
+      "rounds": [
+        {
+          "round": 1,
+          "matrixCases": 30,
+          "totalCasesIncludingFaultSuites": 30,
+          "checksIncludingFaultSuites": 3078,
+          "fail": 0,
+          "bytes": 1128183,
+          "sha256": "d8f8ce40f6da4cf553e2463ace0e4b8d8c921c3706cfd0fea6ed93aae45ff845",
+          "faultSuitesSubset": []
+        },
+        {
+          "round": 2,
+          "matrixCases": 30,
+          "totalCasesIncludingFaultSuites": 30,
+          "checksIncludingFaultSuites": 3078,
+          "fail": 0,
+          "bytes": 1128183,
+          "sha256": "d8f8ce40f6da4cf553e2463ace0e4b8d8c921c3706cfd0fea6ed93aae45ff845",
+          "faultSuitesSubset": []
+        }
+      ]
+    },
+    {
+      "batch": "current-full",
+      "status": "PASS",
+      "completeJsonBytesEqual": true,
+      "rounds": [
+        {
+          "round": 1,
+          "matrixCases": 30,
+          "totalCasesIncludingFaultSuites": 30,
+          "checksIncludingFaultSuites": 3078,
+          "fail": 0,
+          "bytes": 1128183,
+          "sha256": "d8f8ce40f6da4cf553e2463ace0e4b8d8c921c3706cfd0fea6ed93aae45ff845",
+          "faultSuitesSubset": []
+        },
+        {
+          "round": 2,
+          "matrixCases": 30,
+          "totalCasesIncludingFaultSuites": 30,
+          "checksIncludingFaultSuites": 3078,
+          "fail": 0,
+          "bytes": 1128183,
+          "sha256": "d8f8ce40f6da4cf553e2463ace0e4b8d8c921c3706cfd0fea6ed93aae45ff845",
+          "faultSuitesSubset": []
+        }
+      ]
+    },
+    {
+      "batch": "https-subset",
+      "status": "PASS",
+      "completeJsonBytesEqual": true,
+      "rounds": [
+        {
+          "round": 1,
+          "matrixCases": 36,
+          "totalCasesIncludingFaultSuites": 36,
+          "checksIncludingFaultSuites": 3912,
+          "fail": 0,
+          "bytes": 1462434,
+          "sha256": "4124d6239598b4b1ba3da15c8dd51bff8bcd12720e54ea1d511d0d38a2ca16aa",
+          "faultSuitesSubset": []
+        },
+        {
+          "round": 2,
+          "matrixCases": 36,
+          "totalCasesIncludingFaultSuites": 36,
+          "checksIncludingFaultSuites": 3912,
+          "fail": 0,
+          "bytes": 1462434,
+          "sha256": "4124d6239598b4b1ba3da15c8dd51bff8bcd12720e54ea1d511d0d38a2ca16aa",
+          "faultSuitesSubset": []
+        }
+      ]
+    }
+  ],
+  "currentSetups": [
+    {
+      "batch": "current-early",
+      "round": 1,
+      "status": "CURRENT_SETUP_READY",
+      "activeReleaseId": "20261008-1615-123da95d",
+      "scope": "critical-early",
+      "auditClock": "2026-10-15T17:00:00.000Z (Thu, UTC)",
+      "nextExpectedAt": "2098-12-31T16:00:00.000Z (Wed, UTC)"
+    },
+    {
+      "batch": "current-early",
+      "round": 2,
+      "status": "CURRENT_SETUP_READY",
+      "activeReleaseId": "20261008-1615-123da95d",
+      "scope": "critical-early",
+      "auditClock": "2026-10-15T17:00:00.000Z (Thu, UTC)",
+      "nextExpectedAt": "2098-12-31T16:00:00.000Z (Wed, UTC)"
+    },
+    {
+      "batch": "current-full",
+      "round": 1,
+      "status": "CURRENT_SETUP_READY",
+      "activeReleaseId": "20261009-1856-132cda33",
+      "scope": "full",
+      "auditClock": "2026-10-15T17:00:00.000Z (Thu, UTC)",
+      "nextExpectedAt": "2098-12-31T16:00:00.000Z (Wed, UTC)"
+    },
+    {
+      "batch": "current-full",
+      "round": 2,
+      "status": "CURRENT_SETUP_READY",
+      "activeReleaseId": "20261009-1856-132cda33",
+      "scope": "full",
+      "auditClock": "2026-10-15T17:00:00.000Z (Thu, UTC)",
+      "nextExpectedAt": "2098-12-31T16:00:00.000Z (Wed, UTC)"
+    }
+  ],
+  "dimensionAudit": {
+    "checks": 2165,
+    "fail": 0
+  },
+  "specialtySynthetic": {
+    "tests": 496,
+    "pass": 496,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "monitorDeploymentStopRehearsal": {
+    "status": "PASS_STOP_REHEARSAL",
+    "stops": [
+      {
+        "id": "MONITOR_CAP40",
+        "verdict": "STOP",
+        "monitorDailyLimit": 20,
+        "publisherDailyLimit": 40
+      },
+      {
+        "id": "MONITOR_STANDALONE_DEPLOYMENT",
+        "verdict": "STOP",
+        "monitorIncludedInRuntimeTar": false,
+        "independentUnitUidAclSocketRollbackAcceptance": false
+      }
+    ],
+    "fakeTransportOnly": true,
+    "trueTelegram": 0,
+    "finmind": 0,
+    "systemInstallation": false
+  },
+  "s2Visual": {
+    "status": "PASS",
+    "cases": 8,
+    "minContrast": 7.916421388967775
+  },
+  "scheduling": {
+    "status": "PASS",
+    "scope": "STAGING_EXACT_CANDIDATE_SCHEDULING_OFFLINE",
+    "program": "/opt/jcv-imap-staging/releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+    "root": "/var/lib/jcv-imap-staging/v34-scheduling/acceptance-IWmsTC",
+    "before": {
+      "program": "releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+      "current": "20261009-1856-132cda33"
+    },
+    "unchanged": true,
+    "networkFallback": false,
+    "finmindCalls": 0,
+    "checks": [
+      {
+        "name": "scheduled-default-and-manual",
+        "status": "PASS",
+        "scheduledWaitSeconds": 300,
+        "manualWaitSeconds": 0
+      },
+      {
+        "name": "watchdog-holds-two-seconds-publisher-waits-and-publishes",
+        "status": "PASS",
+        "elapsedMs": 36801.411587999995,
+        "releaseId": "20261008-1830-49fc3a4c",
+        "finmindCalls": 0,
+        "marketDateLabel": "2026-10-08(Thu)"
+      },
+      {
+        "name": "published-trade-date-deadline-and-watchdog",
+        "status": "PASS",
+        "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+        "nextDateLabel": "2026-10-12(Mon)",
+        "holidayLabel": "2026-10-09(Fri)"
+      },
+      {
+        "name": "next-session-and-weekend",
+        "status": "PASS"
+      },
+      {
+        "name": "lock-timeout-preserves-status",
+        "status": "PASS",
+        "elapsedMs": 1020.0584339999987,
+        "reasonCode": "IMAP_RUN_BUSY"
+      },
+      {
+        "name": "failed-full-preserves-pending-deadline",
+        "status": "PASS",
+        "reasonCode": "G-CAL-01",
+        "nextExpectedAt": "2026-10-12T19:30:00+08:00"
+      }
+    ],
+    "attempts": [
+      "200c65bf-ca0f-4016-a7a3-fe936a333b44-busy.json",
+      "2d974eb1-9268-430a-a90a-530433725d28-finish.json",
+      "2d974eb1-9268-430a-a90a-530433725d28-start.json",
+      "d56b3382-202e-4d44-b404-903529d99004-finish.json",
+      "d56b3382-202e-4d44-b404-903529d99004-start.json"
+    ],
+    "verificationScriptSha256": "fa3af243111006ff57981e3156388a2118623109ed13a89a43791fa4e4c65f8e"
+  },
+  "crossVersion": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "candidate-published",
+        "program": "releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+        "releaseId": "20261009-1856-132cda33",
+        "httpBytes": "PASS",
+        "noManualLockCleanup": true
+      },
+      {
+        "step": "formal-current-establish",
+        "program": "releases/14e42f490cb19f2cfeff904708b67fa6a6462148a4d62eb7578a708705b01fb7",
+        "releaseId": "20261009-1857-812b4a07",
+        "httpBytes": "PASS",
+        "noManualLockCleanup": true
+      },
+      {
+        "step": "formal-current-candidate",
+        "program": "releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+        "releaseId": "20261009-1858-c19819e0",
+        "httpBytes": "PASS",
+        "noManualLockCleanup": true
+      },
+      {
+        "step": "formal-current-rollback",
+        "program": "releases/14e42f490cb19f2cfeff904708b67fa6a6462148a4d62eb7578a708705b01fb7",
+        "releaseId": "20261009-1859-814fc95d",
+        "httpBytes": "PASS",
+        "noManualLockCleanup": true
+      },
+      {
+        "step": "formal-current-return",
+        "program": "releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+        "releaseId": "20261009-1900-5abd4cae",
+        "httpBytes": "PASS",
+        "noManualLockCleanup": true
+      },
+      {
+        "step": "v34-establish",
+        "program": "releases/0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+        "releaseId": "20261009-1901-2cdd6312",
+        "httpBytes": "PASS",
+        "noManualLockCleanup": true
+      },
+      {
+        "step": "v34-candidate",
+        "program": "releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+        "releaseId": "20261009-1902-2947638e",
+        "httpBytes": "PASS",
+        "noManualLockCleanup": true
+      },
+      {
+        "step": "v34-rollback",
+        "program": "releases/0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+        "releaseId": "20261009-1903-099f134f",
+        "httpBytes": "PASS",
+        "noManualLockCleanup": true
+      },
+      {
+        "step": "v34-return",
+        "program": "releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+        "releaseId": "20261009-1904-0d8f5c18",
+        "httpBytes": "PASS",
+        "noManualLockCleanup": true
+      }
+    ]
+  },
+  "restoration": {
+    "status": "PASS",
+    "p2": {
+      "MainPID": "667",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+    },
+    "health": 200,
+    "timer": {
+      "is-enabled": "disabled",
+      "is-active": "inactive"
+    },
+    "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "previousProgram": "releases/0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+    "siteCurrent": "releases/20261009-1808-68032391",
+    "protectedFiles": {
+      "/opt/jcv-imap-staging/bin/staging-admin.py": "9b8e4e246d7a58891d04a8ed81aa991c90edc8b664f10153fd8753e6d6264b58",
+      "/etc/nginx/sites-available/imap-staging.conf": "cd370552c86392cdf0d5880ccb846e3f708429b5fd87c1d55cae806d5fa307cd",
+      "/opt/jcv-imap-staging/bin/staging-replay.mjs": "1a8c1f904ccac5db81d577fccba354d09e2999cb23e35a90530dd6e48e438e73",
+      "/opt/jcv-imap-staging/bin/staging-fixture-admin.py": "811c459f2362f8a157f1a1577b353cad7c39d8560e283daf6aafc5a1a829ce93",
+      "/etc/nginx/snippets/imap-staging-fixtures.conf": "b1cb581b2f1b468944312d34917a255955aa55428ecb3d1be9ca8ade243273f9",
+      "/etc/nginx/snippets/industry-map-staging-location.conf": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a",
+      "/etc/nginx/auth/imap-staging.htpasswd": "df46896c30b977ec5202c1622813dd266ffb74d168861542fd29af95f03ce399"
+    },
+    "originalRawCacheFilesPreserved": 1160,
+    "originalFlockInodesPreserved": {
+      "state/run.lock": {
+        "device": 2049,
+        "inode": 1597969,
+        "mode": 416
+      },
+      "state/publish.flock": {
+        "device": 2049,
+        "inode": 1597995,
+        "mode": 416
+      }
+    },
+    "finmindCounterBefore": null,
+    "finmindCounterAfter": null,
+    "httpOriginalEarly": "20261008-1520-123da95d",
+    "httpOriginalFull": "20261009-1808-68032391",
+    "readonlyAuditPreservation": {
+      "status": "PASS",
+      "sameOriginalProgramPointersPayloadAndSevenProtectedFiles": true,
+      "readonlyAuditP2Unchanged": true,
+      "p2Health": 200,
+      "timer": {
+        "is-enabled": "disabled",
+        "is-active": "inactive"
+      },
+      "finmindCounter": null,
+      "native5PreservedAcrossReboot": true
+    }
+  },
+  "osPackageDrift": {
+    "status": "ATTRIBUTED_UNATTENDED_UPGRADE",
+    "packagesChanged": 10,
+    "changes": [
+      {
+        "package": "distro-info-data",
+        "before": "0.72-0ubuntu0.24.04.1",
+        "after": "2026.10.12-0ubuntu0.24.04.1"
+      },
+      {
+        "package": "libbrotli1:amd64",
+        "before": "1.1.0-2build2",
+        "after": "1.1.0-2ubuntu0.1"
+      },
+      {
+        "package": "libnss3:amd64",
+        "before": "2:3.98-1ubuntu0.2",
+        "after": "2:3.98-1ubuntu0.3"
+      },
+      {
+        "package": "libxtst6:amd64",
+        "before": "2:1.2.3-1.1build1",
+        "after": "2:1.2.3-1.1ubuntu0.1"
+      },
+      {
+        "package": "nginx",
+        "before": "1.24.0-2ubuntu7.18",
+        "after": "1.24.0-2ubuntu7.19"
+      },
+      {
+        "package": "nginx-common",
+        "before": "1.24.0-2ubuntu7.18",
+        "after": "1.24.0-2ubuntu7.19"
+      },
+      {
+        "package": "python3-jwt",
+        "before": "2.7.0-1ubuntu0.3",
+        "after": "2.7.0-1ubuntu0.4"
+      },
+      {
+        "package": "tzdata",
+        "before": "2026c-0ubuntu0.24.04.1",
+        "after": "2026e-0ubuntu0.24.04.1"
+      },
+      {
+        "package": "tzdata-legacy",
+        "before": "2026c-0ubuntu0.24.04.1",
+        "after": "2026e-0ubuntu0.24.04.1"
+      },
+      {
+        "package": "zlib1g:amd64",
+        "before": "1:1.3.dfsg-3.1ubuntu2.2",
+        "after": "1:1.3.dfsg-3.1ubuntu2.3"
+      }
+    ],
+    "sourceCommand": "/usr/bin/unattended-upgrade",
+    "systemdUnit": "apt-daily-upgrade.service",
+    "serviceStartTaipei": "2026-10-27(Tue) 08:25:26 +0800",
+    "serviceEndTaipei": "2026-10-27(Tue) 08:26:21 +0800",
+    "duringFirstBrowserMatrix": true,
+    "operatorPackageInstallCommands": 0,
+    "nginxConfigAndHtpasswdExact": true,
+    "noPackageDowngradeOrUpdaterChanges": true,
+    "fixedOsEnvironmentAcceptance": false,
+    "functionalAcceptanceEvidence": "Both matrix rounds and all four browser batch JSON byte comparisons remain PASS; source and thresholds unchanged",
+    "nativeLogSha256": "5f65dc89745d6f8a80c0fc83591318cb11bb4385591ec6e4a969a3d0988d56b7",
+    "historyBlocks": [
+      "Start-Date: 2026-10-27  08:25:36\nCommandline: /usr/bin/unattended-upgrade\nUpgrade: distro-info-data:amd64 (0.72-0ubuntu0.24.04.1, 2026.10.12-0ubuntu0.24.04.1)\nEnd-Date: 2026-10-27  08:25:37",
+      "Start-Date: 2026-10-27  08:25:42\nCommandline: /usr/bin/unattended-upgrade\nUpgrade: nginx:amd64 (1.24.0-2ubuntu7.18, 1.24.0-2ubuntu7.19), nginx-common:amd64 (1.24.0-2ubuntu7.18, 1.24.0-2ubuntu7.19)\nEnd-Date: 2026-10-27  08:25:47",
+      "Start-Date: 2026-10-27  08:25:51\nCommandline: /usr/bin/unattended-upgrade\nUpgrade: libxtst6:amd64 (2:1.2.3-1.1build1, 2:1.2.3-1.1ubuntu0.1)\nEnd-Date: 2026-10-27  08:25:52",
+      "Start-Date: 2026-10-27  08:25:56\nCommandline: /usr/bin/unattended-upgrade\nUpgrade: libnss3:amd64 (2:3.98-1ubuntu0.2, 2:3.98-1ubuntu0.3)\nEnd-Date: 2026-10-27  08:25:57",
+      "Start-Date: 2026-10-27  08:26:01\nCommandline: /usr/bin/unattended-upgrade\nUpgrade: zlib1g:amd64 (1:1.3.dfsg-3.1ubuntu2.2, 1:1.3.dfsg-3.1ubuntu2.3)\nEnd-Date: 2026-10-27  08:26:01",
+      "Start-Date: 2026-10-27  08:26:06\nCommandline: /usr/bin/unattended-upgrade\nUpgrade: python3-jwt:amd64 (2.7.0-1ubuntu0.3, 2.7.0-1ubuntu0.4)\nEnd-Date: 2026-10-27  08:26:07",
+      "Start-Date: 2026-10-27  08:26:11\nCommandline: /usr/bin/unattended-upgrade\nUpgrade: tzdata:amd64 (2026c-0ubuntu0.24.04.1, 2026e-0ubuntu0.24.04.1), tzdata-legacy:amd64 (2026c-0ubuntu0.24.04.1, 2026e-0ubuntu0.24.04.1)\nEnd-Date: 2026-10-27  08:26:12",
+      "Start-Date: 2026-10-27  08:26:16\nCommandline: /usr/bin/unattended-upgrade\nUpgrade: libbrotli1:amd64 (1.1.0-2build2, 1.1.0-2ubuntu0.1)\nEnd-Date: 2026-10-27  08:26:17\n"
+    ]
+  },
+  "windows": [
+    {
+      "label": "initial-helper-gate",
+      "startTaipei": "2026-10-27(Tue) 07:01:23.228000 +0800",
+      "stopTaipei": "2026-10-27(Tue) 07:05:02.056000 +0800",
+      "seconds": 218.828,
+      "nativeStopOperation": "operation-1793055850879-65ec6590dd8d3-25a63d74-e6bda773",
+      "receiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-20261027",
+      "startReceiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-20261027"
+    },
+    {
+      "label": "continuation-preflight",
+      "startTaipei": "2026-10-27(Tue) 07:12:31.165000 +0800",
+      "stopTaipei": "2026-10-27(Tue) 07:17:25.502000 +0800",
+      "seconds": 294.337,
+      "nativeStopOperation": "operation-1793056592608-65ec68543bc9c-46334c2c-7a4397b8",
+      "receiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-attempt3-20261027",
+      "startReceiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-attempt2-20261027"
+    },
+    {
+      "label": "incomplete-test-fixture",
+      "startTaipei": "2026-10-27(Tue) 07:17:41.009000 +0800",
+      "stopTaipei": "2026-10-27(Tue) 07:39:42.199000 +0800",
+      "seconds": 1321.19,
+      "nativeStopOperation": "operation-1793057930486-65ec6d502224e-3d8ee2ba-28735f4c",
+      "receiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-attempt4-20261027",
+      "startReceiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-attempt4-20261027"
+    },
+    {
+      "label": "valid-acceptance",
+      "startTaipei": "2026-10-27(Tue) 07:40:54.663000 +0800",
+      "stopTaipei": "2026-10-27(Tue) 15:08:02.657000 +0800",
+      "seconds": 26827.994,
+      "nativeStopOperation": "operation-1793084831478-65ecd186eb2f4-d822f503-b232cc64",
+      "receiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-attempt5-20261027",
+      "startReceiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-attempt5-20261027"
+    },
+    {
+      "label": "readonly-package-audit",
+      "startTaipei": "2026-10-27(Tue) 15:09:46.130000 +0800",
+      "stopTaipei": "2026-10-27(Tue) 15:14:07.562000 +0800",
+      "seconds": 261.432,
+      "nativeStopOperation": "operation-1793085195889-65ecd2e272d4c-b5ff2395-5abf9176",
+      "receiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-package-audit-20261027",
+      "startReceiptRoot": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-package-audit-20261027"
+    }
+  ],
+  "finalNative": {
+    "id": "3948745368206475401",
+    "lastStartTimestamp": "2026-10-27T00:09:54.613-07:00",
+    "lastStopTimestamp": "2026-10-27T00:14:06.522-07:00",
+    "name": "jcv-staging",
+    "networkInterfaces": [
+      {
+        "accessConfigs": [
+          {
+            "kind": "compute#accessConfig",
+            "name": "external-nat",
+            "natIP": "35.206.209.228",
+            "networkTier": "STANDARD",
+            "type": "ONE_TO_ONE_NAT"
+          }
+        ],
+        "fingerprint": "5pft2Sq_mEA=",
+        "kind": "compute#networkInterface",
+        "name": "nic0",
+        "network": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/global/networks/jcv-staging-net",
+        "networkIP": "10.43.0.2",
+        "stackType": "IPV4_ONLY",
+        "subnetwork": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/regions/asia-east1/subnetworks/jcv-staging-subnet"
+      }
+    ],
+    "status": "TERMINATED"
+  },
+  "stagingSpendOpenIntervals": 0,
+  "sharedContextFinal": {
+    "status": "PASS",
+    "revision": 106,
+    "stateSha256": "c1084829fb8354b95c56c5bff6a531c17d082c0a4800d5c1bfaf5593b84c6612",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+  },
+  "controllerSourceSealUnchanged": true,
+  "finmindExternalCalls": 0,
+  "trueTelegram": 0,
+  "developmentBrowserRun": false,
+  "productionOperated": false,
+  "formalDeploymentAllowed": false,
+  "limitations": [
+    "monitor daily20 versus publisher cap40 remains deployment STOP",
+    "independent monitor package/import/UID/ACL/socket/state/rollback acceptance remains deployment STOP",
+    "dynamic full-to-early complete transition coverage remains accepted UNRUN per Claude ruling3",
+    "real Telegram delivery, phone <=1h and ten formal trading days require a separate owner-approved window",
+    "OS packages changed by unattended-upgrade during first browser round; no fixed-OS or zero-package-change claim"
+  ],
+  "historicalNegatives": [
+    {
+      "root": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-attempt3-20261027",
+      "tests": 13,
+      "pass": 6,
+      "fail": 7,
+      "reason": "missing test-only core-fixtures import; before any browser"
+    },
+    {
+      "root": "/home/chenkuichen/app/test/.tmp/p4-v35-staging-r1-attempt4-20261027",
+      "status": "TEST_FIXTURE_CLOSURE_REJECTED_NOT_PRODUCT_ACCEPTANCE",
+      "tests": 496,
+      "pass": 445,
+      "fail": 51,
+      "skip": 0,
+      "failureCodes": {
+        "ENOENT": 7,
+        "G-ENG-02": 44
+      },
+      "rootCause": "coreFixture syntheticApproval first invocation lacks research/approvals/2026-10-09-a.json; cached partial fixture root subsequently fails adopted-approval gate",
+      "runtimeChanged": false,
+      "negativeLogSha256": "693e256e1bffd350038f39f5bfb3e85b08ed21c0365db90a5008355ae8635034",
+      "browserLaunched": false,
+      "correctedFixtureSmoke": "../p4-v35-staging-r1-attempt5-20261027/fixture-smoke.stdout"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "adapter-apply",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 07:41:57 +0800",
+      "endedAt": "2026-10-27(Tue) 07:41:58 +0800"
+    },
+    {
+      "phase": "admin-apply",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 07:41:58 +0800",
+      "endedAt": "2026-10-27(Tue) 07:41:59 +0800"
+    },
+    {
+      "phase": "deploy",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 07:41:59 +0800",
+      "endedAt": "2026-10-27(Tue) 07:42:47 +0800"
+    },
+    {
+      "phase": "candidate-native",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 07:42:47 +0800",
+      "endedAt": "2026-10-27(Tue) 07:42:49 +0800"
+    },
+    {
+      "phase": "candidate-http",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 07:42:49 +0800",
+      "endedAt": "2026-10-27(Tue) 07:42:50 +0800"
+    },
+    {
+      "phase": "install-fixtures",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 07:42:50 +0800",
+      "endedAt": "2026-10-27(Tue) 07:42:53 +0800"
+    },
+    {
+      "phase": "fixtures-http",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 07:42:53 +0800",
+      "endedAt": "2026-10-27(Tue) 07:42:56 +0800"
+    },
+    {
+      "phase": "stability-synthetic",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 07:42:56 +0800",
+      "endedAt": "2026-10-27(Tue) 08:00:11 +0800"
+    },
+    {
+      "phase": "cross-version-rollback",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 08:00:11 +0800",
+      "endedAt": "2026-10-27(Tue) 08:05:32 +0800"
+    },
+    {
+      "phase": "full-matrix",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 08:05:32 +0800",
+      "endedAt": "2026-10-27(Tue) 14:06:06 +0800"
+    },
+    {
+      "phase": "dimension-audit",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 14:06:06 +0800",
+      "endedAt": "2026-10-27(Tue) 14:06:09 +0800"
+    },
+    {
+      "phase": "replay-early",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 14:06:09 +0800",
+      "endedAt": "2026-10-27(Tue) 14:06:23 +0800"
+    },
+    {
+      "phase": "early-http",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 14:06:23 +0800",
+      "endedAt": "2026-10-27(Tue) 14:06:24 +0800"
+    },
+    {
+      "phase": "current-early",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 14:06:24 +0800",
+      "endedAt": "2026-10-27(Tue) 14:22:52 +0800"
+    },
+    {
+      "phase": "prepare-current-full",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 14:22:52 +0800",
+      "endedAt": "2026-10-27(Tue) 14:22:55 +0800"
+    },
+    {
+      "phase": "current-full-http",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 14:22:55 +0800",
+      "endedAt": "2026-10-27(Tue) 14:22:55 +0800"
+    },
+    {
+      "phase": "current-full",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 14:22:55 +0800",
+      "endedAt": "2026-10-27(Tue) 14:39:02 +0800"
+    },
+    {
+      "phase": "https-subset",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 14:39:02 +0800",
+      "endedAt": "2026-10-27(Tue) 15:03:27 +0800"
+    },
+    {
+      "phase": "s2",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 15:03:27 +0800",
+      "endedAt": "2026-10-27(Tue) 15:04:47 +0800"
+    },
+    {
+      "phase": "scheduling",
+      "exit": 0,
+      "startedAt": "2026-10-27(Tue) 15:04:47 +0800",
+      "endedAt": "2026-10-27(Tue) 15:05:35 +0800"
+    }
+  ],
+  "testSourceBodiesChanged": false,
+  "worktree": "/mnt/data/worktrees/jcv-courses-v35-r1"
+}

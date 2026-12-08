@@ -1,0 +1,427 @@
+{
+  "schema": "exam-candidate-screen/v1",
+  "capturedAt": "2026-11-14T02:12:33.431061+00:00",
+  "task": "JC-43",
+  "repositoryHead": "4f9aefe023ca39d1d63313bb1b1cfc4bc200eecf",
+  "outcome": "NO_ELIGIBLE_EXAM_IN_JC23_WINDOW",
+  "ownerActionRequired": false,
+  "scopeDecision": "依 2026-11-14 Assistant 裁示，只交負結果與重啟時的查找清單；舊式隔離考試暫停，日常評估主軸改為未來事件結算。",
+  "sources": {
+    "baseline": "docs/specs/imap/improvement/data/2026-11-13-baseline.json",
+    "baselineSha256": "4f00ce0b06623980bf1ec71970357062a3563bdd8b23ec91c8e8ba57b604b17c",
+    "lessonsV1": "docs/specs/imap/improvement/exams/runner/arms/h1-lessons-v1.sources.json",
+    "lessonsV1Sha256": "76246b9f472dc39340983e70ed4537ef01a6f7006fc7f0c24ce749cab3ae1754",
+    "lessonsSourceTasks": [
+      "JC-5",
+      "JC-6",
+      "JC-7",
+      "JC-9",
+      "JC-10",
+      "JC-11",
+      "JC-12",
+      "JC-13",
+      "JC-14",
+      "JC-17",
+      "JC-18",
+      "JC-19",
+      "JC-20",
+      "JC-21"
+    ],
+    "commands": [
+      "/home/chenkuichen/.local/bin/herdr-task list --folder /home/chenkuichen/app/jcv-courses --json",
+      "/home/chenkuichen/.local/bin/herdr-task list --folder /home/chenkuichen/app/jcv-courses --archived --json"
+    ],
+    "exports": [
+      {
+        "kind": "active",
+        "taskCount": 44,
+        "sha256": "757e625311fe2b2285255de3f4f57bda5f2da94f62141f3241013bf88446a8e7"
+      },
+      {
+        "kind": "archived",
+        "taskCount": 0,
+        "sha256": "409a6bba4fa3641f0275b295eeb8bcfa90dcd66c7e031c58991a31ed75b874bb"
+      }
+    ]
+  },
+  "oldWindow": {
+    "majorTasks": [
+      "JC-5",
+      "JC-14",
+      "JC-16",
+      "JC-20"
+    ],
+    "eligibleCount": 0,
+    "excluded": [
+      {
+        "task": "JC-14",
+        "reason": "lessons-v1 教訓 1、2 的來源",
+        "sourceLines": [
+          313,
+          318,
+          325,
+          330
+        ]
+      },
+      {
+        "task": "JC-20",
+        "reason": "lessons-v1 教訓 3 的來源",
+        "sourceLines": [
+          336,
+          340
+        ]
+      },
+      {
+        "task": "JC-5",
+        "reason": "原 brief 明令排除；亦是 lessons-v1 來源",
+        "sourceLines": [
+          312,
+          317,
+          324,
+          329
+        ]
+      },
+      {
+        "task": "JC-16",
+        "reason": "原 brief 明令排除；已開閱的同家族既有題"
+      }
+    ]
+  },
+  "futureInventory": {
+    "criteria": "本輪快照中 JC-24 起，R1 短摘要明示 major，且不在 lessons-v1.sources.json 的 tasks 清單；不判定為合格新題。",
+    "total": 21,
+    "majorReported": 12,
+    "noMajorReported": 7,
+    "unknown": 2,
+    "entries": [
+      {
+        "task": "JC-24",
+        "title": "產業地圖工程考題：封 C2 櫃買正號＋profile 晚進題",
+        "createdAt": "2026-11-12T20:47:36.554000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "6e0659615719dd233962d796f7862e1357cf316d",
+          "reviewedAt": "2026-11-12T21:18:31.861000+00:00",
+          "textSha256": "7ca5597e4a5f3690b2222f367c52f4690c7a796fd2bc7d8a68d9649dad9a51a0"
+        },
+        "family": "評分覆蓋",
+        "majorCount": 1,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "暗測試缺少必要負向對照，防錯主張未充分成立。"
+      },
+      {
+        "task": "JC-25",
+        "title": "產業地圖程式題沙箱探針：隔離環境能否跑 node 測試",
+        "createdAt": "2026-11-12T23:02:09.830000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "no_major_reported",
+        "r1": {
+          "round": 1,
+          "head": "16679c9a27413eb308e3538da84790982ec1b1ef",
+          "reviewedAt": "2026-11-12T23:35:32.170000+00:00",
+          "textSha256": "56ba3a18ac03dec1448d4423cf0d0aa3e0077c5c31b0d58d5227bd1019826a56"
+        },
+        "majorCount": 0
+      },
+      {
+        "task": "JC-26",
+        "title": "查清 jc16 考題 fingerprint 測試在沙箱 1 條失敗的原因",
+        "createdAt": "2026-11-13T00:00:46.282000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "no_major_reported",
+        "r1": {
+          "round": 1,
+          "head": "125ed60f00f53bc70801828f8afb241b6308edb7",
+          "reviewedAt": "2026-11-13T00:17:09.432000+00:00",
+          "textSha256": "b06eaf30ad3d74ecb96f0a0e0a909e993ebf5af7566bf3cd8b0728b4f6f2749d"
+        },
+        "majorCount": 0
+      },
+      {
+        "task": "JC-27",
+        "title": "沙箱禁網改法：擋外網但讓子程序管線與本機 server 能跑",
+        "createdAt": "2026-11-13T00:18:31.765000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "829bf5206e1e06cbee8b5da9bdbe164212f24431",
+          "reviewedAt": "2026-11-13T00:40:57.847000+00:00",
+          "textSha256": "68fec810625ccc73258783fdccddefb01df2134199fd69aea018f7522d4d7757"
+        },
+        "family": "網路隔離探針",
+        "majorCount": null,
+        "majorCountNote": "摘要至少明示一項，未明列總數",
+        "majorSummary": "禁網探針可能把 TLS／憑證錯誤誤判為外網已被阻擋。"
+      },
+      {
+        "task": "JC-28",
+        "title": "沙箱代理憑證可讀：完整 npm test 在考場設定下能跑",
+        "createdAt": "2026-11-13T01:09:28.754000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "3e7099af5930c3457b9b282a555fee47de5d4272",
+          "reviewedAt": "2026-11-13T01:32:38.254000+00:00",
+          "textSha256": "8d509b4d98b3127d53fe7805fc866d7815ded79fbf396ff040b8e3e8ec0d1c34"
+        },
+        "family": "環境權限取證",
+        "majorCount": 1,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "權限觀測時點可能使環境寫回未被記錄。"
+      },
+      {
+        "task": "JC-29",
+        "title": "考場執行器：備考場、假受測者交卷、主機計分（乾跑）",
+        "createdAt": "2026-11-13T01:46:19.802000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "4c6f339e1c4627818a0717dcc3fdbb29a4f10fea",
+          "reviewedAt": "2026-11-13T03:15:30.339000+00:00",
+          "textSha256": "36f20c34ed59d563961e193861cbecfe8c8bcfc2b01bdef7a0f3d7d187cacdf4"
+        },
+        "family": "程序生命週期",
+        "majorCount": 1,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "父程序離開後的子程序可能漏管，逾時可能被算成成功。"
+      },
+      {
+        "task": "JC-30",
+        "title": "程式題考場：驗收受測 AI 工具邊界（跨對話／collaboration／記憶）",
+        "createdAt": "2026-11-13T04:15:16.803000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "1eb59b8146858207b7dee06661f2919b829ea577",
+          "reviewedAt": "2026-11-13T04:44:47.122000+00:00",
+          "textSha256": "bb9a8a99f042ad8d1c6fe5404e81fe4180e950f6338c6f12006bba05f76ece58"
+        },
+        "family": "工具邊界取證",
+        "majorCount": 2,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "部分工具命名空間未對準，skills catalog 的證據不足。"
+      },
+      {
+        "task": "JC-31",
+        "title": "程式題考場：改用 codex exec 啟動受測 AI，重驗工具邊界",
+        "createdAt": "2026-11-13T05:27:19.900000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "no_major_reported",
+        "r1": {
+          "round": 1,
+          "head": "4d0850efb82cb9b74bc8387aab5b6059642eb6b5",
+          "reviewedAt": "2026-11-13T05:54:01.736000+00:00",
+          "textSha256": "f02f3a9fe379b253bd982d75c24391549bacc27faf5474210bcc687a8d742d72"
+        },
+        "majorCount": 0
+      },
+      {
+        "task": "JC-32",
+        "title": "程式題考場：用 P4 替代條件正式接受 codex exec 路線",
+        "createdAt": "2026-11-13T05:58:58.212000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "bb5770be1453e9341ecdf70d150b5975873c3714",
+          "reviewedAt": "2026-11-13T06:23:45.319000+00:00",
+          "textSha256": "28f62c453ffd9e564fd5e76d116f2c846893001e9261019b4f2b172df96a2c2a"
+        },
+        "family": "設定隔離",
+        "majorCount": 1,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "專案層設定未被完整排除，影響考場隔離主張。"
+      },
+      {
+        "task": "JC-33",
+        "title": "第一場比賽改良臂：產業地圖工程教訓包＋防洩題檢查",
+        "createdAt": "2026-11-13T06:01:04.753000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "no_major_reported",
+        "r1": {
+          "round": 1,
+          "head": "4f2afccab807e034a0cecdb4409052f644afb71f",
+          "reviewedAt": "2026-11-13T06:23:21.385000+00:00",
+          "textSha256": "71ffbdb4c7de89f733a33982d458a7bee8a870b21368dd0ed156158d918bcfc9"
+        },
+        "majorCount": 0
+      },
+      {
+        "task": "JC-34",
+        "title": "第一場比賽：jc16 現行做法對教訓包，各跑 3 次",
+        "createdAt": "2026-11-13T06:47:18.477000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "no_major_reported",
+        "r1": {
+          "round": 1,
+          "head": "d8f92b4b464db44db0264dc8848b3cad15342434",
+          "reviewedAt": "2026-11-13T15:01:36.736000+00:00",
+          "textSha256": "cdf10040745acd40c0a9069358bc9302ae926e6ac537ad2fc055a66782500f04"
+        },
+        "majorCount": 0
+      },
+      {
+        "task": "JC-35",
+        "title": "修考題前置：jc16 起點含 #11、受測說明移除 git 操作",
+        "createdAt": "2026-11-13T07:22:05.100000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "0d900bb31c8a5ce6bf24d1111551190ac216bd0a",
+          "reviewedAt": "2026-11-13T08:46:30.371000+00:00",
+          "textSha256": "7649d03646d3a1d3834ecbfd1f4cfd291e42c6ce8bd5e0a05173324d0d754715"
+        },
+        "family": "起點與收據一致性",
+        "majorCount": 2,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "起點選擇有票文解讀爭議，另有來源收據未隨版本更新。"
+      },
+      {
+        "task": "JC-36",
+        "title": "核對公開評估報告的 P4 憑證格式候選",
+        "createdAt": "2026-11-13T14:32:59.354000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "no_major_reported",
+        "r1": {
+          "round": 1,
+          "head": "379d6dfd7c0cab7c64aea563f0ba8e965b387224",
+          "reviewedAt": "2026-11-13T15:13:12.299000+00:00",
+          "textSha256": "76427a95230d8534c520878a8e018efe5104fa5fad09667a75ee81c4f3f17e2d"
+        },
+        "majorCount": 0
+      },
+      {
+        "task": "JC-37",
+        "title": "第一場比賽診斷：兩臂為何幾乎全犯、題目能否分出好壞",
+        "createdAt": "2026-11-13T15:16:26.918000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "784b4d886311ba13e6be19c355084493a1af4d46",
+          "reviewedAt": "2026-11-13T16:03:58.452000+00:00",
+          "textSha256": "cdd8838b96d933da6e56ab6dd5b7c6a92f250aaf16ef521f378c306b56cfe0b8"
+        },
+        "family": "自測環境診斷取證",
+        "majorCount": 1,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "工具層與 runner 的暫存目錄條件不同，漏列大批失敗雜訊。"
+      },
+      {
+        "task": "JC-38",
+        "title": "修考場自測雜訊：受測 AI 要有 /tmp、看得到瀏覽器、依賴不被清掉",
+        "createdAt": "2026-11-13T16:57:37.530000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "66875c1699d46ec7d59826cc729af7917f8efe33",
+          "reviewedAt": "2026-11-13T18:25:05.775000+00:00",
+          "textSha256": "17781aa2029950c17775b1d16e7f58d63bff38d20889be6afa54e95f3d50e1b4"
+        },
+        "family": "離線測試環境",
+        "majorCount": 1,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "自測因工具層的非必要連外而中止。"
+      },
+      {
+        "task": "JC-39",
+        "title": "CI 準備：每個 job 都能用變數切到 GitHub 免費機器",
+        "createdAt": "2026-11-13T17:27:00.260000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "0d9b9a383fb15d71555c5c9dc1500951bddfe93e",
+          "reviewedAt": "2026-11-13T17:41:44.921000+00:00",
+          "textSha256": "6a91cf4299bf051fbd07c0954e2bd965ead7cb01abc61b1f37032219747ed44f"
+        },
+        "family": "CI 執行預算",
+        "majorCount": 1,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "雲端工作的時限不足以支撐 IMAP 自測。"
+      },
+      {
+        "task": "JC-40",
+        "title": "公開前盤點：哪些檔案一定要先移走、移走後程式能不能跑",
+        "createdAt": "2026-11-13T18:14:48.416000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "11cb379a4c89c1f8ff3c2aeb5a2b60530d47508c",
+          "reviewedAt": "2026-11-13T18:44:43.289000+00:00",
+          "textSha256": "2a272c398260e982b95f3025d594b8bce7182b9d57f64e8c0a996ac1e9ef59f9"
+        },
+        "family": "公開邊界盤點",
+        "majorCount": 3,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "部署網址及真實資料衍生內容漏列，公開前盤點不完整。"
+      },
+      {
+        "task": "JC-41",
+        "title": "第二場比賽：修好考場後重跑 jc16，H0 對 H1 各 3 次",
+        "createdAt": "2026-11-13T20:10:05.517000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "no_major_reported",
+        "r1": {
+          "round": 1,
+          "head": "33ca6d0ed3162dcac238af1a812662b28fc1f6e7",
+          "reviewedAt": "2026-11-14T01:59:20.966000+00:00",
+          "textSha256": "1d78aef434c4fa8df3c11000c4ed06b18c02be40d4c5e928cfb3661870151400"
+        },
+        "majorCount": 0
+      },
+      {
+        "task": "JC-42",
+        "title": "產業地圖預測帳本設計草案：判斷準不準每天自動對帳",
+        "createdAt": "2026-11-13T21:01:07.207000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "major_reported",
+        "r1": {
+          "round": 1,
+          "head": "5a1e7dfd1a67510ade77cf3a1c509c573954c011",
+          "reviewedAt": "2026-11-13T21:25:44.080000+00:00",
+          "textSha256": "33d8f514e343f35da66e8dd76b63c258537925e5dd13a364ad77f9c72be750ee"
+        },
+        "family": "評估資料契約",
+        "majorCount": 3,
+        "majorCountNote": "依 R1 短摘要明示數字",
+        "majorSummary": "原始公告值、去重與樣本分母、搜尋範圍的契約有缺口。"
+      },
+      {
+        "task": "JC-43",
+        "title": "第三題出題：封一題題面足夠、不同家族的新考題（只校準，不開模型）",
+        "createdAt": "2026-11-14T02:05:15.617000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "unknown",
+        "majorCount": null,
+        "reason": "查無 reviews，R1 為 unknown；不以施工狀態推定零缺陷。"
+      },
+      {
+        "task": "JC-44",
+        "title": "預測帳本 v0 第一段：登錄＋門檻／有效期每日對帳＋盲點清單（20 日排名開關預設關）",
+        "createdAt": "2026-11-14T02:06:58.281000+00:00",
+        "inLessonsV1Sources": false,
+        "r1Status": "unknown",
+        "majorCount": null,
+        "reason": "查無 reviews，R1 為 unknown；不以施工狀態推定零缺陷。"
+      }
+    ]
+  },
+  "limitations": [
+    "只人工判讀封存的 reviews 短摘要，不重審歷史缺陷。",
+    "majorCount=null 表示總數 unknown，不作零；JC-27 仍有明示 major。",
+    "JC-35 保留 R1 的兩項 major 記錄，但起點 finding 有票文解讀爭議，不能當兩個已確認缺陷。",
+    "JC-24、JC-35、JC-37 等涉及既有題／考場；列入庫存不代表未開閱或與舊題不同源。",
+    "未檢查未來各題的修前／修後鑑別、題面足夠性或獨立留出資格。",
+    "無新題、無暗測試、無登記、無校準、無受測模型執行；日後重啟須另案授權。"
+  ]
+}

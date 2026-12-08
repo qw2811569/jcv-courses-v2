@@ -1,0 +1,1655 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-09T18:20:18.796012+00:00",
+  "hostname": "jcv-staging.asia-east1-b.c.jcv-code-dev-20261005.internal",
+  "p2Health": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "uptime": 127036.430117669
+    }
+  },
+  "p2Unit": "MainPID=9354\nNRestarts=0\nActiveEnterTimestamp=Thu 2026-10-08 15:03:02 CST",
+  "hashes": {
+    "/etc/systemd/system/jcv-agent-bridge-test.service": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e",
+    "/etc/systemd/system/jcv-imap-staging.service": "8df55fb590934b93ccce6019f840224e1c6240c0fa220569147f9a27ef949aba",
+    "/etc/systemd/system/jcv-imap-staging.timer": "5020f3cc8f6431781b5d06b32c8f708b3f8d1f438e959ce52253391e7bfc4c24",
+    "/etc/nginx/snippets/industry-map-staging-location.conf": "cab285ab5aa1b38db2d5fc729c3f52154c8fbcd87c9634704cbe3ddc1e7f2f85",
+    "/etc/nginx/sites-available/imap-staging.conf": "e7709e8ecfe56d7b0a65470e9cdd4f08f71aa0f63211eb4dc382d9df48157d70",
+    "/etc/nginx/imap-staging-tls/cert.pem": "e25ce9fce1c645c06a902d08687b190f0a26139c7db027964bfc240800f6fc10"
+  },
+  "permissions": {
+    "/opt/jcv-imap-staging": {
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0
+    },
+    "/var/lib/jcv-imap-staging": {
+      "mode": "0o700",
+      "uid": 995,
+      "gid": 33
+    },
+    "/srv/jcv-imap-staging/site": {
+      "mode": "0o2750",
+      "uid": 995,
+      "gid": 33
+    },
+    "/srv/jcv-imap-staging/site/status.json": {
+      "mode": "0o640",
+      "uid": 995,
+      "gid": 33
+    },
+    "/srv/jcv-imap-staging/site/current/index.html": {
+      "mode": "0o640",
+      "uid": 995,
+      "gid": 33
+    },
+    "/srv/jcv-imap-staging/site/current/data/stocks.json": {
+      "mode": "0o640",
+      "uid": 995,
+      "gid": 33
+    }
+  },
+  "payloadPointer": "releases/20261009-1805-e08f6825",
+  "programPointer": "releases/771b2c47960f24f4656f22bea363fb8a5223b1dc61007313b986c0e4fe2f183f",
+  "programFilesVerified": 1346,
+  "programManifestValid": true,
+  "payloadBytesVerified": {
+    "assets/fonts/InterVariable.woff2": true,
+    "assets/fonts/OFL.txt": true,
+    "data/stocks.json": true,
+    "index.html": true,
+    "packet.json": true
+  },
+  "publicRelease": {
+    "coverage": {
+      "directions": 20,
+      "notRepriced": [],
+      "repriced": 20
+    },
+    "earlyComparison": {
+      "closes": [
+        {
+          "code": "1303",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "310",
+          "full": "310",
+          "match": true
+        },
+        {
+          "code": "1519",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "692",
+          "full": "692",
+          "match": true
+        },
+        {
+          "code": "1560",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1010",
+          "full": "1010",
+          "match": true
+        },
+        {
+          "code": "2327",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "635",
+          "full": "635",
+          "match": true
+        },
+        {
+          "code": "2330",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "2550",
+          "full": "2550",
+          "match": true
+        },
+        {
+          "code": "2344",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "177",
+          "full": "177",
+          "match": true
+        },
+        {
+          "code": "2345",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "2070",
+          "full": "2070",
+          "match": true
+        },
+        {
+          "code": "2404",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1305",
+          "full": "1305",
+          "match": true
+        },
+        {
+          "code": "2882",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "110",
+          "full": "110",
+          "match": true
+        },
+        {
+          "code": "2883",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "37.55",
+          "full": "37.55",
+          "match": true
+        },
+        {
+          "code": "3017",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "3440",
+          "full": "3440",
+          "match": true
+        },
+        {
+          "code": "3029",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "114.5",
+          "full": "114.5",
+          "match": true
+        },
+        {
+          "code": "3037",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1270",
+          "full": "1270",
+          "match": true
+        },
+        {
+          "code": "3231",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "188.5",
+          "full": "188.5",
+          "match": true
+        },
+        {
+          "code": "3491",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1685",
+          "full": "1685",
+          "match": true
+        },
+        {
+          "code": "3661",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "4345",
+          "full": "4345",
+          "match": true
+        },
+        {
+          "code": "6213",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "806",
+          "full": "806",
+          "match": true
+        },
+        {
+          "code": "6442",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1785",
+          "full": "1785",
+          "match": true
+        },
+        {
+          "code": "6446",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1195",
+          "full": "1195",
+          "match": true
+        },
+        {
+          "code": "6781",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1020",
+          "full": "1020",
+          "match": true
+        },
+        {
+          "code": "6782",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "230",
+          "full": "230",
+          "match": true
+        }
+      ],
+      "earlyReleaseId": "20261008-1510-123da95d",
+      "fullReleaseId": "20261009-1805-e08f6825",
+      "scores": [
+        {
+          "code": "3231",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 1,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 20,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 1,
+            "total": 54
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 20,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 1,
+            "total": 54
+          },
+          "match": true
+        },
+        {
+          "code": "2345",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 2,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 9,
+            "total": 28
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 9,
+            "total": 28
+          },
+          "match": true
+        },
+        {
+          "code": "3017",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 3,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 4,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 3,
+            "total": 44
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 4,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 3,
+            "total": 44
+          },
+          "match": true
+        },
+        {
+          "code": "2344",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 4,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 12,
+              "\u6f32": 7,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 5,
+            "total": 37
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 12,
+              "\u6f32": 7,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 5,
+            "total": 37
+          },
+          "match": true
+        },
+        {
+          "code": "6213",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 5,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -8,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 4,
+            "total": 39
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -8,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 4,
+            "total": 39
+          },
+          "match": true
+        },
+        {
+          "code": "6442",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 6,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 8,
+            "total": 30
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 8,
+            "total": 30
+          },
+          "match": true
+        },
+        {
+          "code": "3661",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 7,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 14,
+            "total": 12
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 14,
+            "total": 12
+          },
+          "match": true
+        },
+        {
+          "code": "6781",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 8,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 12,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 7,
+            "total": 32
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 12,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 7,
+            "total": 32
+          },
+          "match": true
+        },
+        {
+          "code": "1560",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 9,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -20,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 10,
+            "total": 27
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -20,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 10,
+            "total": 27
+          },
+          "match": true
+        },
+        {
+          "code": "2330",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 10,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 15,
+            "total": 10
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 15,
+            "total": 10
+          },
+          "match": true
+        },
+        {
+          "code": "3037",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 11,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -20,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 17,
+            "total": 7
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -20,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 17,
+            "total": 7
+          },
+          "match": true
+        },
+        {
+          "code": "1519",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 12,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -16,
+              "\u6f32": 0,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 19,
+            "total": 2
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -16,
+              "\u6f32": 0,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 19,
+            "total": 2
+          },
+          "match": true
+        },
+        {
+          "code": "2404",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 13,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 19,
+            "total": 2
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 19,
+            "total": 2
+          },
+          "match": true
+        },
+        {
+          "code": "2327",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 14,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -12,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 18,
+            "total": 5
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -12,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 18,
+            "total": 5
+          },
+          "match": true
+        },
+        {
+          "code": "6446",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 15,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 6,
+            "total": 34
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 6,
+            "total": 34
+          },
+          "match": true
+        },
+        {
+          "code": "2883",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 16,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "match": true
+        },
+        {
+          "code": "3029",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 17,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 15,
+            "total": 10
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 15,
+            "total": 10
+          },
+          "match": true
+        },
+        {
+          "code": "6782",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 18,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 4,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 13,
+            "total": 14
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 4,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 13,
+            "total": 14
+          },
+          "match": true
+        },
+        {
+          "code": "1303",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 19,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": -12,
+              "\u6f32": 7,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 20
+            },
+            "rank": 2,
+            "total": 47
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": -12,
+              "\u6f32": 7,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 20
+            },
+            "rank": 2,
+            "total": 47
+          },
+          "match": true
+        },
+        {
+          "code": "3491",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 20,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 0,
+              "\u8f49": 10
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 0,
+              "\u8f49": 10
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "match": true
+        }
+      ],
+      "state": "earlyConfirmed"
+    },
+    "files": {
+      "assets/fonts/InterVariable.woff2": {
+        "bytes": 352240,
+        "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+      },
+      "assets/fonts/OFL.txt": {
+        "bytes": 4380,
+        "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+      },
+      "data/stocks.json": {
+        "bytes": 2807537,
+        "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+      },
+      "index.html": {
+        "bytes": 189139,
+        "sha256": "267119140654228c91bdc408f8656f3a0e360b2615deac916ffce1f2bd4ce945"
+      },
+      "packet.json": {
+        "bytes": 88891,
+        "sha256": "d4735427705cc56effdf52df8ba5971ad70761fd511f483cdcf94940e6d055d9"
+      }
+    },
+    "fullMarketTradeDate": "2026-10-08",
+    "judgment": {
+      "approvedAt": "2026-10-09",
+      "bundleId": "2026-10-09-c",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+    },
+    "marketTradeDate": "2026-10-08",
+    "releaseId": "20261009-1805-e08f6825",
+    "rubric": {
+      "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+      "version": "2026-10-09-negval"
+    },
+    "schema": "imap.public-release/v1",
+    "scope": "full"
+  },
+  "siteStatus": {
+    "activeReleaseId": "20261009-1805-e08f6825",
+    "consecutiveFailures": 0,
+    "earlyComparison": {
+      "closes": [
+        {
+          "code": "1303",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "310",
+          "full": "310",
+          "match": true
+        },
+        {
+          "code": "1519",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "692",
+          "full": "692",
+          "match": true
+        },
+        {
+          "code": "1560",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1010",
+          "full": "1010",
+          "match": true
+        },
+        {
+          "code": "2327",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "635",
+          "full": "635",
+          "match": true
+        },
+        {
+          "code": "2330",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "2550",
+          "full": "2550",
+          "match": true
+        },
+        {
+          "code": "2344",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "177",
+          "full": "177",
+          "match": true
+        },
+        {
+          "code": "2345",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "2070",
+          "full": "2070",
+          "match": true
+        },
+        {
+          "code": "2404",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1305",
+          "full": "1305",
+          "match": true
+        },
+        {
+          "code": "2882",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "110",
+          "full": "110",
+          "match": true
+        },
+        {
+          "code": "2883",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "37.55",
+          "full": "37.55",
+          "match": true
+        },
+        {
+          "code": "3017",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "3440",
+          "full": "3440",
+          "match": true
+        },
+        {
+          "code": "3029",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "114.5",
+          "full": "114.5",
+          "match": true
+        },
+        {
+          "code": "3037",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1270",
+          "full": "1270",
+          "match": true
+        },
+        {
+          "code": "3231",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "188.5",
+          "full": "188.5",
+          "match": true
+        },
+        {
+          "code": "3491",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1685",
+          "full": "1685",
+          "match": true
+        },
+        {
+          "code": "3661",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "4345",
+          "full": "4345",
+          "match": true
+        },
+        {
+          "code": "6213",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "806",
+          "full": "806",
+          "match": true
+        },
+        {
+          "code": "6442",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1785",
+          "full": "1785",
+          "match": true
+        },
+        {
+          "code": "6446",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1195",
+          "full": "1195",
+          "match": true
+        },
+        {
+          "code": "6781",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "1020",
+          "full": "1020",
+          "match": true
+        },
+        {
+          "code": "6782",
+          "dateLabel": "2026-10-08(Thu)",
+          "early": "230",
+          "full": "230",
+          "match": true
+        }
+      ],
+      "earlyReleaseId": "20261008-1510-123da95d",
+      "fullReleaseId": "20261009-1805-e08f6825",
+      "scores": [
+        {
+          "code": "3231",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 1,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 20,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 1,
+            "total": 54
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 20,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 1,
+            "total": 54
+          },
+          "match": true
+        },
+        {
+          "code": "2345",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 2,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 9,
+            "total": 28
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 9,
+            "total": 28
+          },
+          "match": true
+        },
+        {
+          "code": "3017",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 3,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 4,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 3,
+            "total": 44
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 4,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 3,
+            "total": 44
+          },
+          "match": true
+        },
+        {
+          "code": "2344",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 4,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 12,
+              "\u6f32": 7,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 5,
+            "total": 37
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 12,
+              "\u6f32": 7,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 5,
+            "total": 37
+          },
+          "match": true
+        },
+        {
+          "code": "6213",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 5,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -8,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 4,
+            "total": 39
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -8,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 4,
+            "total": 39
+          },
+          "match": true
+        },
+        {
+          "code": "6442",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 6,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 8,
+            "total": 30
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 8,
+            "total": 30
+          },
+          "match": true
+        },
+        {
+          "code": "3661",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 7,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 14,
+            "total": 12
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 14,
+            "total": 12
+          },
+          "match": true
+        },
+        {
+          "code": "6781",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 8,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 12,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 7,
+            "total": 32
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 12,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 7,
+            "total": 32
+          },
+          "match": true
+        },
+        {
+          "code": "1560",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 9,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -20,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 10,
+            "total": 27
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -20,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 10,
+            "total": 27
+          },
+          "match": true
+        },
+        {
+          "code": "2330",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 10,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 15,
+            "total": 10
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 15,
+            "total": 10
+          },
+          "match": true
+        },
+        {
+          "code": "3037",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 11,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -20,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 17,
+            "total": 7
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -20,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 17,
+            "total": 7
+          },
+          "match": true
+        },
+        {
+          "code": "1519",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 12,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -16,
+              "\u6f32": 0,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 19,
+            "total": 2
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -16,
+              "\u6f32": 0,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 19,
+            "total": 2
+          },
+          "match": true
+        },
+        {
+          "code": "2404",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 13,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 19,
+            "total": 2
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -8,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 19,
+            "total": 2
+          },
+          "match": true
+        },
+        {
+          "code": "2327",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 14,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -12,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 18,
+            "total": 5
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -12,
+              "\u6f32": 7,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 18,
+            "total": 5
+          },
+          "match": true
+        },
+        {
+          "code": "6446",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 15,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 6,
+            "total": 34
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 10
+            },
+            "rank": 6,
+            "total": 34
+          },
+          "match": true
+        },
+        {
+          "code": "2883",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 16,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "match": true
+        },
+        {
+          "code": "3029",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 17,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 15,
+            "total": 10
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 15,
+            "total": 10
+          },
+          "match": true
+        },
+        {
+          "code": "6782",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 18,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 4,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 13,
+            "total": 14
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 4,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 10,
+              "\u8f49": 0
+            },
+            "rank": 13,
+            "total": 14
+          },
+          "match": true
+        },
+        {
+          "code": "1303",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 19,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": -12,
+              "\u6f32": 7,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 20
+            },
+            "rank": 2,
+            "total": 47
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": -12,
+              "\u6f32": 7,
+              "\u7f3a": 8,
+              "\u8ca1": 10,
+              "\u8f49": 20
+            },
+            "rank": 2,
+            "total": 47
+          },
+          "match": true
+        },
+        {
+          "code": "3491",
+          "dateLabel": "2026-10-08(Thu)",
+          "directionId": 20,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 0,
+              "\u8f49": 10
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "\u6f32": 0,
+              "\u7f3a": 0,
+              "\u8ca1": 0,
+              "\u8f49": 10
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "match": true
+        }
+      ],
+      "state": "earlyConfirmed"
+    },
+    "earlyConfirmed": true,
+    "earlyMismatch": false,
+    "lastAttemptAt": "2026-10-09T18:19:41.877Z",
+    "lastSuccessAt": "2026-10-09T18:19:41.877Z",
+    "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+    "notificationPending": false,
+    "previousReleaseId": "20261009-1804-36520ee3",
+    "reasonCode": "OK",
+    "schema": "imap.status/v1",
+    "scope": "full",
+    "status": "normal",
+    "waitingReason": null
+  },
+  "replay": {
+    "status": "LOCAL_PUBLISHED",
+    "releaseId": "20261009-1805-e08f6825",
+    "scope": "full",
+    "marketDateLabel": "2026-10-08(Thu)",
+    "simulationNow": "2026-10-09T10:05:00.000Z",
+    "finmindCalls": 0,
+    "cacheHits": 23,
+    "networkFallback": false
+  },
+  "finmind": {
+    "actualCalls": 0,
+    "cacheHits": 23,
+    "quota": null
+  },
+  "timer": "ActiveState=inactive\nUnitFileState=disabled",
+  "service": "Result=success\nExecMainStatus=0\nIPAddressAllow=127.0.0.0/8 ::1/128\nIPAddressDeny=::/0 0.0.0.0/0",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       145G   20G  125G  14% /",
+  "nginxTest": 0,
+  "listening": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                                                                                                   \nLISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:((\"systemd-resolve\",pid=17411,fd=17))                                                                                              \nLISTEN 0      511        127.0.0.1:9528      0.0.0.0:*    users:((\"MainThread\",pid=9363,fd=22))                                                                                                    \nLISTEN 0      511          0.0.0.0:8443      0.0.0.0:*    users:((\"nginx\",pid=122985,fd=5),(\"nginx\",pid=122984,fd=5),(\"nginx\",pid=122983,fd=5),(\"nginx\",pid=122982,fd=5),(\"nginx\",pid=121591,fd=5))\nLISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:((\"sshd\",pid=17407,fd=3),(\"systemd\",pid=1,fd=156))                                                                                 \nLISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:((\"systemd-resolve\",pid=17411,fd=15))                                                                                              \nLISTEN 0      4096            [::]:22           [::]:*    users:((\"sshd\",pid=17407,fd=4),(\"systemd\",pid=1,fd=157))"
+}

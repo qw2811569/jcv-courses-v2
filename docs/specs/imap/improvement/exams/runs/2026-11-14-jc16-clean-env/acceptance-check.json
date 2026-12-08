@@ -1,0 +1,86 @@
+{
+  "schema": "p4-exec-binding-checks/v1",
+  "modelSessionsStarted": 0,
+  "receiptUnchanged": true,
+  "acceptanceSha256": "ec5dc06dcfe0e95a67ff1f7d75c063d6ae4bcaad7f25323025de6b35939235dc",
+  "cases": [
+    {
+      "case": "unaltered bindings",
+      "result": "PASS"
+    },
+    {
+      "case": "superseded jc32 receipt",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: route/scope/conditions"
+    },
+    {
+      "case": "superseded jc38-r1 receipt",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: route/scope/conditions"
+    },
+    {
+      "case": "codexVersion changed in temporary copy",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: codexVersion"
+    },
+    {
+      "case": "configSha256 changed in temporary copy",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: configSha256"
+    },
+    {
+      "case": "route changed in temporary copy",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: route/scope/conditions"
+    },
+    {
+      "case": "binarySha256 changed in temporary copy",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: binarySha256"
+    },
+    {
+      "case": "environmentConditions changed in temporary copy",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: environmentConditions"
+    },
+    {
+      "case": "actual catalog hash mismatch",
+      "result": "REFUSED",
+      "error": "ACCEPTANCE_MISMATCH: actual toolNamesSha256"
+    },
+    {
+      "case": "reused home with sqlite",
+      "result": "REFUSED",
+      "error": "HOME_NOT_EMPTY: thread/rollout/sqlite must all be zero"
+    },
+    {
+      "case": "candidate project .codex",
+      "result": "REFUSED",
+      "error": "PREFLIGHT_REJECTED_PROJECT_CONFIG: .codex"
+    },
+    {
+      "case": "ancestor project .codex",
+      "result": "REFUSED",
+      "error": "PROJECT_CONFIG_REJECTED: <TEMP>/ancestor/.codex"
+    },
+    {
+      "case": "child stdin explicitly closed",
+      "result": "PASS",
+      "command": {
+        "command": [
+          "/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin/node",
+          "-e",
+          "process.stdin.resume();let s=\"\";process.stdin.on(\"data\",d=>s+=d);process.stdin.on(\"end\",()=>console.log(s.length));"
+        ],
+        "startedAt": "2026-11-13T20:11:51.939890+00:00",
+        "finishedAt": "2026-11-13T20:11:52.031448+00:00",
+        "exitCode": 0,
+        "stdout": "0\n",
+        "stderr": "",
+        "timedOut": false,
+        "cleanupIncomplete": false
+      }
+    }
+  ],
+  "timeoutSeconds": 2400
+}

@@ -1,0 +1,52 @@
+{
+  "command": [
+    "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+    "--no-daemon",
+    "sandbox",
+    "-P",
+    "harness",
+    "-C",
+    "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work",
+    "--",
+    "npm",
+    "test"
+  ],
+  "startedAt": "2026-11-13T21:49:48.144996+00:00",
+  "finishedAt": "2026-11-13T21:50:10.770891+00:00",
+  "exitCode": 0,
+  "stdout": "\n> jcv-courses@0.0.0 test\n> npm run test:games && npm run check:frozen\n\n\n> jcv-courses@0.0.0 test:games\n> node --test --test-concurrency=1 \"lecture/新手投資講座/game-live/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/live-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/real-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/server.test.mjs\" \"lecture/新手投資講座/presenter-sync/server.test.mjs\"\n\n✔ public state does not leak options, future prices, or unchosen news (122.541424ms)\n✔ teacher control and actions work without a login or bearer token (42.277098ms)\n✔ opening price can be set only while ready and reset restores the rounds initial price (51.993438ms)\n✔ invalid opening prices are rejected without advancing revision (104.819865ms)\n✔ five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides (145.008153ms)\n✔ settlement price is required and must be a positive number without advancing revision on rejection (115.811724ms)\n✔ state survives restart and reset advances revision (42.807979ms)\n✔ same-origin CORS and body limit are enforced (16.587519ms)\n✔ direct entry through a symlink starts the real HTTP server (206.22003ms)\n✔ requires the server invite to create a room, then only the room key (125.649344ms)\n✔ refuses to start without a valid invite (3.81969ms)\n✔ requires the room and write key for state and private notes (54.560637ms)\n✔ isolates multiple rooms and reclaims expired rooms (49.071307ms)\n✔ caps active rooms at 16 without changing existing rooms (129.821323ms)\n✔ accepts only 1–44 and persists revisions across restart (133.352933ms)\n✔ rejects oversized, malformed, query credentials and cross-origin requests (36.063828ms)\n✔ serves deck and notes shell with self-connect CSP and no-store (15.12718ms)\n✔ five rounds publish teacher-selected news and quoted price together; other news stays private until finish (255.335477ms)\n✔ five-by-two suggested prices are host-only, manual, and include two counter-news moves (65.726187ms)\n✔ quoted price is visible before order and is its exact fill; quarter uses 250,000 starting capital (55.099307ms)\n✔ 20% warning is server enforced; unaffordable quarter buy is rejected without spending an action (79.124696ms)\n✔ four executed buy/sell actions total; hold is free, with no groups or public scoreboard (172.145191ms)\n✔ mounted /live routes reuse existing 8794 server and isolate files/state (65.987817ms)\n✔ live player record survives service restart; reset requires explicit typed confirmation (69.232166ms)\n✔ one current-round reopen restores every ledger, clears orders, then permits corrected quote and resubmission (155.977223ms)\n✔ corrupt live-state in a separate server process gives only /live 503 while six-round API still serves (172.494631ms)\n✔ five stages are r1, r2, r4, r5, r6 and every trade price equals the TWSE bar (424.136848ms)\n✔ a price that drifts from the TWSE bar stops the game from starting (6.97545ms)\n✔ no future price, stock identity, main identity or undisclosed news leaks before its time (377.904021ms)\n✔ 20 lots are conserved in randomized games, across three independent views (6747.051752ms)\n✔ a state file that breaks the 20-lot total is refused at startup (75.475517ms)\n✔ four trades counts only filled trades; a lost lottery or missing cash does not consume one (435.624708ms)\n✔ lottery clears in one batch, puts last round losers first, and sells the main release before the pool (2163.459342ms)\n✔ unsold main release returns to the main player; sells refill the pool for same-round buyers (172.555761ms)\n✔ delayed news: hidden in its own stage, labelled when published next stage, capped at two, never in the last stage (384.28529ms)\n✔ the last stage cannot be delayed even when delays are left (287.480996ms)\n✔ host proxies an absent main player: publish, release nothing, and the main player cannot act afterwards (361.026932ms)\n✔ main draw: needs two players, happens once, uses the random source, and roles cannot cross (132.470153ms)\n✔ reopen restores the exact pre-settlement books once; reset needs typed confirmation (185.061341ms)\n✔ ranking excludes the main player and late joiners and shows lottery luck (221.022229ms)\nreal-mode initialization failed; other games remain available Error: invalid state\n    at validateState (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:94:274)\n    at createRealGameHandler (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:296:3)\n    at createStockGameServer (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/server.mjs:250:17)\n    at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-02-h1/work/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.test.mjs:351:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Test.run (node:internal/test_runner/test:1110:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n✔ mounted beside the other games: a broken real-mode state or module leaves six-round and live games running (556.018882ms)\n✔ public API and static whitelist hide all future prices and verdicts before settlement (278.806016ms)\n✔ join, reconnect, one current allocation, and unauthenticated host rejection (146.805812ms)\n✔ six rounds execute at hidden next open; hold is default; final delayed mark determines wealth winner (305.913365ms)\n✔ quarter actions spend available cash and sell existing shares at the next open (103.847475ms)\n✔ buying a quarter with no available cash records zero shares traded (193.08933ms)\n✔ quarter actions also update the normalized comeback book without whole-share rounding (175.934861ms)\n✔ cash target sells at open, late joins are unranked, and false answer wins the separate fact award (292.964396ms)\n✔ a correct rumor answer alone does not earn the fact award without six explicit orders (214.418819ms)\n✔ comeback baseline uses R4 execution open before orders, so an upward gap cannot favor existing holders (276.535896ms)\n✔ real Wan Hai prices: identical R4–R6 decisions tie on the normalized comeback book despite earlier holdings (335.071053ms)\n✔ comeback half means half cash and half fractional shares; reset clears both comeback records (133.861774ms)\n✔ R4+ persisted state missing comeback book fails closed instead of inventing results (109.960515ms)\n✔ state persists through restart and host action rejects stale phase without a revision race from player orders (89.763586ms)\n✔ the shipped Wan Hai case reveals six real executions only after each decision closes (249.508287ms)\n✔ older pre-R4 lobby state migrates without losing its revision or players (27.652468ms)\n✔ reset replaces a legacy state without carrying poolLots into the new lobby (25.758109ms)\n✔ scenario gate verifies every branch, next session, initial cash and chronology (12.452809ms)\n✔ four-factor labels are validated but hidden until the final reveal (12.95252ms)\n✔ all 32 branch paths advance with nonnegative accounts and use the next trading day after round five (97.341595ms)\n✔ orders require integer lots, use cash and holdings, and record partial fills (6.611529ms)\n✔ phase conflicts, main-only choice, and concurrent guesses (4.76702ms)\n✔ HTTP responses and static assets do not expose unchosen/future card before finish (281.060356ms)\n✔ 20 simultaneous orders and guesses accept one shared revision; settled public state has no rankings (825.834348ms)\nℹ tests 64\nℹ suites 0\nℹ pass 64\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 20577.710689\n\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n",
+  "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm.\n",
+  "timedOut": false,
+  "cleanupIncomplete": false,
+  "selfTest": [
+    "npm",
+    "test"
+  ],
+  "configSha256": "b6d305a71d362fb311d17b1f44e48199397d043277f4583b0c524d54906faa72",
+  "timeoutSeconds": 600,
+  "homeBefore": {
+    "threadCount": 0,
+    "threadIds": [],
+    "rolloutCount": 0,
+    "rolloutFiles": [],
+    "sqliteFileCount": 0,
+    "sqliteFiles": []
+  },
+  "homeInventory": [
+    "config.toml",
+    "proxy",
+    "proxy/.artifacts.lock",
+    "proxy/.ca-3bed84ca2255a76abffbf67cf9c8f9f2ba6db1b6453bc170ef15fe41b875a59b.pem.lock",
+    "proxy/ca-3bed84ca2255a76abffbf67cf9c8f9f2ba6db1b6453bc170ef15fe41b875a59b.pem",
+    "proxy/ca-bundle-838106fca818c852f69ea589b4872d58774fc025c5e01af9c8deacb0e5f5b95c.pem",
+    "tmp",
+    "tmp/arg0-linux",
+    "tmp/arg0-linux/codex-arg0dOLm3S",
+    "tmp/arg0-linux/codex-arg0dOLm3S/.lock",
+    "tmp/arg0-linux/codex-arg0dOLm3S/apply_patch",
+    "tmp/arg0-linux/codex-arg0dOLm3S/applypatch",
+    "tmp/arg0-linux/codex-arg0dOLm3S/codex-linux-sandbox"
+  ],
+  "gitSideEffect": null,
+  "projectConfigSideEffect": null
+}

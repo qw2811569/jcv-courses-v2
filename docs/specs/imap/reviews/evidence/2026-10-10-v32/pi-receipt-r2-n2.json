@@ -1,0 +1,55 @@
+{
+  "status": "delivered",
+  "taskId": "imap-v32-r2-pi-n2",
+  "runId": "20261009T203702Z-428259",
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-r2-pi-n2/20261009T203702Z-428259/receipt.json",
+  "receiptSha256": "73c36502127720c5d045a3c1b3acfa2239ec5fed8cd32162da6c47441deb45ac",
+  "outputSha256": "f28f9abc0248186674ac063b1b81655fdbd10e83dca4e5f64fcfcf263ba2ae34",
+  "sourceFiles": [
+    {
+      "path": "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3-charts.js",
+      "sourceSha256": "167dda03a19b46fd4b60120f7d1183ae23e05c71383a466d04bddf1b2d763c4a"
+    },
+    {
+      "path": "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3-chart-data.mjs",
+      "sourceSha256": "8e201dc2a53ff2e1b5d42da07b268399b6fa1fe86cfd7119ded21d83851f94fa"
+    },
+    {
+      "path": "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3.mjs",
+      "sourceSha256": "b2a38b9f5068c87897d6a570b24ce7887ed394c5981d5e325c0ed8c4b14587cc"
+    },
+    {
+      "path": "scripts/imap/e2e/new-discoveries.mjs",
+      "sourceSha256": "868d37f2431367e7bd3e21fb1e4a52502f2b2e69e4bc7db25ddebd808385f714"
+    },
+    {
+      "path": "scripts/imap/e2e/v32-checks.mjs",
+      "sourceSha256": "c44339c03d9cddf11411b9d84a6db46996dac6c77286b35f9f90dcbb4b734f4d"
+    },
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sourceSha256": "b8b35e4ae4c446ee0c90da77b80ac8f6c1558647a2a7b332776aa727a54c6c5f"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-terminal.md",
+      "sourceSha256": "e23b0857ea29e40d3a67dc588a45fe4dff5638115a628b96a5adc45bef87dbee"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-claude-followup.md",
+      "sourceSha256": "cfbbde625aae44a51b50f24fcce8f87f8cc9a7f0f31c7430f19c5975e37e3481"
+    },
+    {
+      "path": ".tmp/imap-v32-N2-small3/receipt.json",
+      "sourceSha256": "b18c992e11d1d72b1c2c2db38d98e3b32dc0e2d772b66b4951e820f29c933dea"
+    },
+    {
+      "path": ".tmp/imap-v32-anchor-diagnostic/receipt.json",
+      "sourceSha256": "8149aa606c4a8da9045b46d137a3fd028a2f1eda4192e9b0060ae83f6199df5c"
+    }
+  ],
+  "outputVerified": true,
+  "scope": "STATIC_ONLY; same model as Codex, not independent cross-model signature"
+}

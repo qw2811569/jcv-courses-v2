@@ -1,0 +1,60 @@
+{
+  "status": "published-vm-and-native-raw-verified",
+  "assets": [
+    {
+      "asset": "cooling-r76.png",
+      "sha256": "a08ee32d5f50ace442323ca38ea9d4059c314e85290bb4208bab1f636394b5b0"
+    },
+    {
+      "asset": "human-ai-r76.png",
+      "sha256": "59b04d8e047e6e9128b0a56d29ebc86e11d07f73927b52882637b2ab999fab13"
+    },
+    {
+      "asset": "materials-r76.png",
+      "sha256": "b216420482ff446c91481f7833086ac731f37d0d5d0ac88c989cf580bd440c5f"
+    },
+    {
+      "asset": "memory-r76.png",
+      "sha256": "eb67e03df62998e55337d68b9d5725b590ac6bffbf9a4030f89858e112b29325"
+    },
+    {
+      "asset": "network-r76.png",
+      "sha256": "140763979916aaedd8af9fbae321dfe731c068669d173dcf77183d8e0786c644"
+    },
+    {
+      "asset": "power-r76.png",
+      "sha256": "77948279c6fbeab11b021323f69079780b1d75963d438262cbc712e22ae4d320"
+    },
+    {
+      "asset": "server-r76.png",
+      "sha256": "dfa9d408c70aac6dea57a06d0c7951af81afbedf87d0378ce12b6ab51b5c04e2"
+    }
+  ],
+  "claude_review": "claude-image-style-review.md",
+  "codex_review": "codex-image-style-review.md",
+  "subagent_reviews": [
+    "image-style-audit.md",
+    "other-images-audit.md",
+    "image-consumer-review.md"
+  ],
+  "render_check": "figures-final.json",
+  "layout_check": "deck-final.json",
+  "outputs": [
+    "分享教材/classroom.html",
+    "分享教材/after-class.html",
+    "奎叔完整備課-2026-09-15.html"
+  ],
+  "remaining": [
+    "minor red tint and typeface variation remains; no 10/10 claim",
+    "native viewer interaction unverified",
+    "power alt describes cable destination more specifically than drawing; caption correctly says cabinet side",
+    "broader course research and live classroom acceptance remain separate from this image release"
+  ],
+  "publication": {
+    "vm": "live-http-r76-reread.json",
+    "services": "service-http-r76-reread.json",
+    "native": "native/native-receipt.json",
+    "version": "Version 82",
+    "live_browser": "live-browser.json"
+  }
+}

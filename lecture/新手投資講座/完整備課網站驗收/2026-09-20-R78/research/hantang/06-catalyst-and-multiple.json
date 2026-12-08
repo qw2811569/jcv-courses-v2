@@ -1,0 +1,50 @@
+{
+ "price_basis_0916": "1035",
+ "base_eps": "69.94",
+ "alt_eps_B": "80.88",
+ "eps_range": [
+  "43.70",
+  "88.03"
+ ],
+ "multiple_candidates": [
+  {
+   "source": "漢唐自身 trailing PE @9/16",
+   "multiple": "15.61",
+   "target": "1091.76",
+   "upside_pct": "5.48",
+   "valuation_score": 0,
+   "total_catalyst0": 10,
+   "total_catalyst14": 24
+  },
+  {
+   "source": "漢唐自身 24 個月中位數",
+   "multiple": "18.73",
+   "target": "1309.98",
+   "upside_pct": "26.57",
+   "valuation_score": 8,
+   "total_catalyst0": 18,
+   "total_catalyst14": 32
+  },
+  {
+   "source": "同業 trailing PE 中位數（剔家登、含洋基銳澤）",
+   "multiple": "19.44",
+   "target": "1359.63",
+   "upside_pct": "31.37",
+   "valuation_score": 12,
+   "total_catalyst0": 22,
+   "total_catalyst14": 36
+  },
+  {
+   "source": "漢唐自身 CY2026 中位數",
+   "multiple": "20.95",
+   "target": "1465.24",
+   "upside_pct": "41.57",
+   "valuation_score": 16,
+   "total_catalyst0": 26,
+   "total_catalyst14": 40
+  }
+ ],
+ "no_named_institution_target": "公開端查無任何「機構名稱＋目標價＋報告日期」三者齊備的原件。流通的 1,345 元目標價原文只寫「券商」無機構名（CMoney 2026-04-17）；鉅亨 2404 外資評等表整張空白。**因此 multipleQuality 不可能是 anchored，只能是 research（自行選用同業倍數），依 rubric 扣 4 分。**",
+ "peer_set_correction": "同業表已剔除家登 3680（產業別碼 24 半導體業，做 EUV pod 載具，不是廠務工程），並補入洋基工程 6691 與銳澤 7703（皆產業別碼 31）。",
+ "twse_pe_caveat": "TWSE 的 PE 分母是近四季已公告 EPS，換財報基期當天會跳（例如 114/11/12 由 20 幾跳到 16.78）。2025Q3 的 32.62 高點是舊基期造成的，不可當「歷史最高願意給幾倍」。"
+}

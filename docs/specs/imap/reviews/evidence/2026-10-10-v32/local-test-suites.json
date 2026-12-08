@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "COMPLETED_LOCAL_TESTS_ONLY_NOT_FULL_MATRIX_OR_DEPLOYMENT",
+  "tests": [
+    {
+      "suite": "IMAP/charts/e2e tools",
+      "tests": 511,
+      "fail": 0,
+      "seconds": 134.213043677
+    },
+    {
+      "suite": "npm game",
+      "tests": 64,
+      "fail": 0
+    },
+    {
+      "suite": "frozen",
+      "files": 105,
+      "fail": 0
+    },
+    {
+      "suite": "deploy scope",
+      "cases": 17,
+      "forcedRejected": 7,
+      "fail": 0
+    },
+    {
+      "suite": "staging tools fault transactions",
+      "tests": 13,
+      "fail": 0
+    },
+    {
+      "suite": "native identity",
+      "tests": 3,
+      "fail": 0
+    },
+    {
+      "suite": "e2e tools final anchor source",
+      "tests": 19,
+      "fail": 0,
+      "seconds": 7.665227412
+    }
+  ],
+  "logs": [
+    {
+      "path": ".tmp/imap-v32-tests-N2-final.log",
+      "sha256": "905a1e2ff910a66cefe701d679615d510b4a412b306bed95242f7cb439cce561"
+    },
+    {
+      "path": ".tmp/imap-v32-npm-N2-final.log",
+      "sha256": "61c6589d6e1023e9137b79d55b940a522667e5d61fdc619d78c1eb0fac4acf14"
+    },
+    {
+      "path": ".tmp/imap-v32-scope-N2-final.log",
+      "sha256": "163c923567e8e722b029dd76b77ba231a080456574f0151f1de8d0a35640da13"
+    },
+    {
+      "path": ".tmp/imap-v32-staging-tools-terminal-tests.log",
+      "sha256": "22b936666f88faae49f57239ac8e22363a8cb37e4ddc7b78848c200a0633e806"
+    },
+    {
+      "path": ".tmp/imap-v32-native-preflight-tests.log",
+      "sha256": "f29d282465e9d8652f24edd05ea3f9c9f92979b542217aa94cc6a5551c769dcb"
+    },
+    {
+      "path": ".tmp/imap-v32-tools-entry-final.log",
+      "sha256": "6a1f71c7538282b169b2e2333a2410fda1b041d3e22c3145c78cf8de2401d80a"
+    }
+  ]
+}

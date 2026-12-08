@@ -1,0 +1,159 @@
+{
+  "scope": "LOCAL_WEBKIT_REVEAL_PREPARATION_ONLY",
+  "mode": "stress",
+  "clock": "2026-10-13 07:11:12(Tue) Asia/Taipei",
+  "pressure": {
+    "workers": 28,
+    "warmupMs": 5000,
+    "lifecycle": "after original admission, inside each case, stopped before next admission",
+    "command": "python3 -c \"while True: pass\"",
+    "cpuCount": 12,
+    "cleanup": "all child exits awaited"
+  },
+  "policy": {
+    "maxPages": 4,
+    "minAvailableBytes": 3221225472,
+    "twoPageAvailableBytes": 5368709120,
+    "fourPageAvailableBytes": 8589934592,
+    "loadLimitPerCPU": 2,
+    "resourcePollIntervalMs": 10000,
+    "resourceWaitTimeoutMs": 600000,
+    "caseTimeoutMs": 120000
+  },
+  "sourceFiles": [
+    {
+      "path": "reveal-diagnostic.mjs",
+      "sha256": "859bcb4158feff70ea95051046cf18ebc676124d8d658386d2d9742c1ee7a815"
+    },
+    {
+      "path": "checks.mjs",
+      "sha256": "06a0049bb5ca5dde9a8b4148d62e6f02c6fa3867e857787dfb5a2ac48cae4f8a"
+    },
+    {
+      "path": "observation.mjs",
+      "sha256": "b575db91c786fea7fef10aeef8eedb32ee79ec4015a955cff179b809e97a4647"
+    },
+    {
+      "path": "workers.mjs",
+      "sha256": "9ee693fcf600e9828383f69c0a81cde2c67aa7550ccad3138745f336f86cc00b"
+    },
+    {
+      "path": "fixtures.mjs",
+      "sha256": "10ac5e5ecf0ac0c1e63faf05629f506b0e60a7b505363818f40985b60fa7a1c5"
+    },
+    {
+      "path": "server.mjs",
+      "sha256": "6c277f8540f92937b0dd123b9d950122eb0d200f9f34d09f1a500d654e23e0be"
+    }
+  ],
+  "admissions": [
+    {
+      "capacity": 1,
+      "availableBytes": 24925868032,
+      "load": 3.51,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:05:46(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24908980224,
+      "load": 3.51,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:05:46(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24617766912,
+      "load": 10.46,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:06:02(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25169477632,
+      "load": 16.92,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:06:18(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25257037824,
+      "load": 20.81,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:06:34(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25235320832,
+      "load": 23.6,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:06:49(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25368973312,
+      "load": 20.89,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:07:26(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 17752760320,
+      "load": 23.47,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:07:59(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 8697270272,
+      "load": 22.97,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:08:47(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25968578560,
+      "load": 21.26,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:09:14(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25742647296,
+      "load": 23.69,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:09:28(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25265926144,
+      "load": 21.46,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:09:52(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 26004475904,
+      "load": 20.87,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:10:18(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25644212224,
+      "load": 21.08,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:10:32(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25806106624,
+      "load": 23.79,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:10:47(Tue) Asia/Taipei"
+    }
+  ],
+  "cases": 14,
+  "fail": 1,
+  "completed": false
+}

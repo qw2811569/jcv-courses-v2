@@ -1,0 +1,101 @@
+{
+  "at": "2026-10-23(Fri) 12:03:19 +0800",
+  "status": "STOPPED_BEFORE_PRODUCTION_CI_GATE_NOT_MET",
+  "baseSource": "3b8e259a5d03faaef5c5eeb070b5ccc3a74424f0",
+  "sourceCommit": "c0cf2211b806c2332cd08ba188b6558902c4c884",
+  "sourceDiffFiles": [
+    "lecture/新手投資講座/industry-map/pipeline/data-tiers.test.mjs",
+    "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs",
+    "lecture/新手投資講座/industry-map/pipeline/live.test.mjs"
+  ],
+  "oldTarSha256": "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+  "newTarSha256": "25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+  "regularFiles": 1353,
+  "unchangedRegularFiles": 1351,
+  "changedFiles": [
+    {
+      "path": "bundle-manifest.json",
+      "oldSha256": "79c7f8a8e020a565c4351c17aceea3077d914a5513dba0f7b819642e21d453a4",
+      "newSha256": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs",
+      "oldSha256": "c0e1c7863696d14e57df60e71fdcebb19b93262cfab47c198d5551999529df30",
+      "newSha256": "d553d8c7d738449411f3c0844b98f2c3f25df266bcddf526618d37f4c8eb6750"
+    }
+  ],
+  "manifestFileEntriesChanged": [
+    "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs"
+  ],
+  "manifestTopLevelFieldsChanged": [
+    "files",
+    "o1Extension",
+    "sourceCommit"
+  ],
+  "manifestOtherMetadataChanges": {
+    "o1Extension": {
+      "old": {
+        "purpose": "IMAP v3.4 plus evidence-bound 8908 TPEx to TWSE migration; R026 continuation2 authorizes static production installation without rebuild; full publish acceptance deferred; judgment/rubric unchanged; market-v1 schema includes migration provenance",
+        "baseProgramBundleSha256": "0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+        "sourceCommit": "3b8e259a5d03faaef5c5eeb070b5ccc3a74424f0",
+        "runtimeChanges": [
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+            "oldSha256": "3c430c172d48678c174244bb9b02dfc3ffd1824fa0016f95d58a7c550ce78521",
+            "newSha256": "d280cf0e2857b32a4fb0cf300211881919a6bbf78d4b8707fe888f0ae7ba75e8"
+          },
+          {
+            "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+            "oldSha256": "d0a2e16672028cf9bd7a09f0ef2178a7dca5e8afca2ea4a3036503199ab18da8",
+            "newSha256": "14b6d36494868c72bc8ef438cc8111c697f65dea1d9341b9ec2b1a98998761c1"
+          },
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/twse-newlisting-20261022.json",
+            "newSha256": "5bacd57581159fef5c2f4d61509b54b133db2aa12e397b33732ca3705348c67b"
+          },
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.mjs",
+            "newSha256": "5e6efa1396559c4032e02694234f481b4307824b7b17883fdfc4245214910044"
+          }
+        ],
+        "authorization": "IMAP-R026 continuation2, 2026-10-22(Thu), close14:30 Asia/Taipei",
+        "executionMode": "static-program-install-no-rebuild"
+      },
+      "new": {
+        "purpose": "IMAP-R027 daily FinMind cap 20 to 40; static program only, no rebuild",
+        "baseProgramBundleSha256": "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+        "sourceCommit": "c0cf2211b806c2332cd08ba188b6558902c4c884",
+        "runtimeChanges": [
+          {
+            "path": "lecture/新手投資講座/industry-map/pipeline/finmind-budget.mjs",
+            "oldSha256": "c0e1c7863696d14e57df60e71fdcebb19b93262cfab47c198d5551999529df30",
+            "newSha256": "d553d8c7d738449411f3c0844b98f2c3f25df266bcddf526618d37f4c8eb6750"
+          }
+        ],
+        "authorization": "IMAP-R027, 2026-10-23(Fri)",
+        "executionMode": "static-program-install-no-rebuild"
+      }
+    },
+    "sourceCommit": {
+      "old": "3b8e259a5d03faaef5c5eeb070b5ccc3a74424f0",
+      "new": "c0cf2211b806c2332cd08ba188b6558902c4c884"
+    }
+  },
+  "manifestNarrowExceptionSatisfied": false,
+  "piReceiptBytesAndInputHashesVerified": true,
+  "piRunId": "20261023T035418Z-b0a020",
+  "piTimeoutSec": 3600,
+  "headWorkflowPaths": [
+    ".github/workflows/imap-market-migration.yml"
+  ],
+  "headWorkflowSha256": "a56b854d779e964c7da8e0f2d823836aac01d416db2106c4067c7ab20a49df6f",
+  "headWorkflowBaseFilter": "feat/imap-v34",
+  "headWorkflowJobCount": 1,
+  "headHasP4TwoJobWorkflow": false,
+  "productionAccessOpened": false,
+  "deployed": false,
+  "finmindCalls": 0,
+  "limitReadback": "NOT_READ_BACK_NO_DEPLOYMENT",
+  "releaseUploaded": false,
+  "nextStep": "CI requires separately authorized workflow/conflict repair, Pi review and two native green jobs; bundle metadata also needs narrowing or explicit acceptance; no automatic second-window deployment."
+}

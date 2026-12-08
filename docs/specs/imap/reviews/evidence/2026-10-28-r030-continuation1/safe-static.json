@@ -1,0 +1,4433 @@
+{
+  "at": "2026-10-28(Wed) 12:37:20 +0800",
+  "pointers": {
+    "/opt/jcv-imap/current": "/opt/jcv-imap/releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+    "/opt/jcv-imap/previous": null,
+    "/srv/jcv-imap/site/current": "releases/20261027-2240-d5a9638f",
+    "/srv/jcv-imap/site/previous": null
+  },
+  "files": {
+    "/opt/jcv-imap/approved-bundles.json": {
+      "sha256": "6f79a81eb6855d468d3d1776a537a8e2e34809782571df1634d0758294ccf98e",
+      "bytes": 961
+    },
+    "/opt/jcv-imap/active-judgment-id": {
+      "sha256": "b3eedd454845dc44193c2f3e595e43fe0d0771dc1306f964a2b2338ac8c610c0",
+      "bytes": 13
+    },
+    "/opt/jcv-imap/bin/boundary-probe.py": {
+      "sha256": "96b176bde0ce69eb7591794e5443ea424b385ae4f8d0e7cb99a8fed7ff028eb5",
+      "bytes": 804
+    },
+    "/opt/jcv-imap/bin/imap-deploy-gate": {
+      "sha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+      "bytes": 912
+    },
+    "/opt/jcv-imap/bin/run-production.sh": {
+      "sha256": "468947ede9902894537b2d50e0b78031f6f4cb97282ecf4cf6ae8a9d72def17f",
+      "bytes": 1097
+    },
+    "/opt/jcv-imap/bin/imap-reader-command": {
+      "sha256": "ebd4083dbc9cb186bbe3cfa16a27f12d46d7a1f70ef4460ba4340c4b00f97929",
+      "bytes": 116
+    },
+    "/opt/jcv-imap/bin/imap-admin": {
+      "sha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+      "bytes": 12676
+    },
+    "/opt/jcv-imap/bin/imap-reader-gate.py": {
+      "sha256": "4bbd543e5818944b65a75c49644ed4111ef821bb0a0438e5b6ba568db8b3edba",
+      "bytes": 3239
+    },
+    "/opt/jcv-imap/bin/site-permissions.py": {
+      "sha256": "ded76dd470e27cda6b95e703dace3625cfc76220a0ac536d94c262ffb4111957",
+      "bytes": 412
+    },
+    "/opt/jcv-imap/bin/production-maintenance.mjs": {
+      "sha256": "201e53f4978cbdd87645ebdb0ce5b5bfec08acf40609e422169f2b79c662e542",
+      "bytes": 940
+    },
+    "/etc/systemd/system/jcv-imap.service": {
+      "sha256": "39dcf1bf88e9dff0e4776967fe707859b9da1c0ca28356f0626de5c07fa0f19b",
+      "bytes": 578
+    },
+    "/etc/systemd/system/jcv-imap-watchdog.service": {
+      "sha256": "7eb92da7f196c4aa4194d3a6841e175f202437e772019ce70935b4b314aa8d10",
+      "bytes": 502
+    },
+    "/etc/systemd/system/jcv-imap.timer": {
+      "sha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+      "bytes": 544
+    },
+    "/etc/systemd/system/jcv-imap-watchdog.timer": {
+      "sha256": "5023393846abaa6cdd759b4bcbd8167ddbda706ab339cf4c8b44426596cdaf56",
+      "bytes": 201
+    },
+    "/etc/systemd/system/pm2-chenkuichen.service": {
+      "sha256": "0f295411044f70ab72fa98b3c7b7cd640591df4ef1e1d5151a320aa2d3e1d6c3",
+      "bytes": 756
+    },
+    "/etc/nginx/snippets/industry-map-location.conf": {
+      "sha256": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e",
+      "bytes": 2030
+    }
+  },
+  "manifestSha256": "538203ef9f2bffa99834bb029005704a1dde2d7fb5248f6738980bb4e13b40aa",
+  "approved": {
+    "schema": "imap.approved-program/v1",
+    "bundleSha256": [
+      "59c1cc25d36aaaa87943e4eac892d916958c59c19d34369b2f0b20150920dedf",
+      "efe32531f98e5b1357e794932d748780e420fcdfb354844ce474fa9bc22ba996",
+      "c78bf19260b89f626003f050931b251854823b4756a4997de9f4596f166caee2",
+      "e43083cdcbad56532574431b00403639928b7e4b00954d10f3713dcb1046944a",
+      "771b2c47960f24f4656f22bea363fb8a5223b1dc61007313b986c0e4fe2f183f",
+      "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+      "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+      "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+      "25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+      "14e42f490cb19f2cfeff904708b67fa6a6462148a4d62eb7578a708705b01fb7",
+      "f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672"
+    ],
+    "basis": "R009 original closure; R010 parameterized judgment selection with Claude runtime review"
+  },
+  "counter": {
+    "calls": 11,
+    "date": "2026-10-27",
+    "dateLabel": "2026-10-27(Tue)",
+    "limit": 40
+  },
+  "selector": "2026-10-09-c",
+  "stateLockNamesTypes": [
+    {
+      "name": "finmind-budget.flock",
+      "type": "file",
+      "inode": 5537
+    },
+    {
+      "name": "publish.flock",
+      "type": "file",
+      "inode": 52626
+    },
+    {
+      "name": "run.lock",
+      "type": "file",
+      "inode": 47637
+    }
+  ],
+  "service": {
+    "rc": 0,
+    "stdout": "TimeoutStartUSec=30min\nMainPID=0\nResult=success\nActiveState=inactive\nDropInPaths=/etc/systemd/system/jcv-imap.service.d/30-imap-r026-timeout.conf\n",
+    "stderr": ""
+  },
+  "timers": {
+    "rc": 0,
+    "stdout": "NextElapseUSecRealtime=Wed 2026-10-28 07:10:00 UTC\nActiveState=active\nUnitFileState=enabled\n\nNextElapseUSecRealtime=Wed 2026-10-28 05:05:00 UTC\nActiveState=active\nUnitFileState=enabled\n",
+    "stderr": ""
+  },
+  "p2": {
+    "rc": 0,
+    "stdout": "MainPID=683\nNRestarts=0\nActiveState=active\n",
+    "stderr": ""
+  },
+  "p2Health": {
+    "rc": 0,
+    "stdout": "200",
+    "stderr": ""
+  },
+  "readerNative": {
+    "release": {
+      "coverage": {
+        "directions": 20,
+        "notRepriced": [],
+        "repriced": 20
+      },
+      "earlyComparison": {
+        "closes": [
+          {
+            "code": "1303",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "297.5",
+            "full": "297.5",
+            "match": true
+          },
+          {
+            "code": "1519",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "585",
+            "full": "585",
+            "match": true
+          },
+          {
+            "code": "1560",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "832",
+            "full": "832",
+            "match": true
+          },
+          {
+            "code": "2327",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "521",
+            "full": "521",
+            "match": true
+          },
+          {
+            "code": "2330",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "2400",
+            "full": "2400",
+            "match": true
+          },
+          {
+            "code": "2344",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "163",
+            "full": "163",
+            "match": true
+          },
+          {
+            "code": "2345",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1760",
+            "full": "1760",
+            "match": true
+          },
+          {
+            "code": "2404",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1085",
+            "full": "1085",
+            "match": true
+          },
+          {
+            "code": "2882",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "114",
+            "full": "114",
+            "match": true
+          },
+          {
+            "code": "2883",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "38.45",
+            "full": "38.45",
+            "match": true
+          },
+          {
+            "code": "3017",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "3130",
+            "full": "3130",
+            "match": true
+          },
+          {
+            "code": "3029",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "129",
+            "full": "129",
+            "match": true
+          },
+          {
+            "code": "3037",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1060",
+            "full": "1060",
+            "match": true
+          },
+          {
+            "code": "3231",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "190.5",
+            "full": "190.5",
+            "match": true
+          },
+          {
+            "code": "3491",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1275",
+            "full": "1275",
+            "match": true
+          },
+          {
+            "code": "3661",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "3495",
+            "full": "3495",
+            "match": true
+          },
+          {
+            "code": "6213",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "746",
+            "full": "746",
+            "match": true
+          },
+          {
+            "code": "6442",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1380",
+            "full": "1380",
+            "match": true
+          },
+          {
+            "code": "6446",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1190",
+            "full": "1190",
+            "match": true
+          },
+          {
+            "code": "6781",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "918",
+            "full": "918",
+            "match": true
+          },
+          {
+            "code": "6782",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "265.5",
+            "full": "265.5",
+            "match": true
+          }
+        ],
+        "earlyReleaseId": "20261027-1510-6ca1bf81",
+        "fullReleaseId": "20261027-2240-d5a9638f",
+        "scores": [
+          {
+            "code": "3231",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 1,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 20,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 1,
+              "total": 54
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 20,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 1,
+              "total": 54
+            },
+            "match": true
+          },
+          {
+            "code": "2345",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 2,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 36
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 36
+            },
+            "match": true
+          },
+          {
+            "code": "3017",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 3,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 2,
+              "total": 52
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 2,
+              "total": 52
+            },
+            "match": true
+          },
+          {
+            "code": "2344",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 4,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 6,
+              "total": 41
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 6,
+              "total": 41
+            },
+            "match": true
+          },
+          {
+            "code": "6213",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 5,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 0,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 4,
+              "total": 47
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 0,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 4,
+              "total": 47
+            },
+            "match": true
+          },
+          {
+            "code": "6442",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 6,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 5,
+              "total": 42
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 5,
+              "total": 42
+            },
+            "match": true
+          },
+          {
+            "code": "3661",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 7,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 13,
+              "total": 20
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 13,
+              "total": 20
+            },
+            "match": true
+          },
+          {
+            "code": "6781",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 8,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 36
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 36
+            },
+            "match": true
+          },
+          {
+            "code": "1560",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 9,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": -16,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 10,
+              "total": 31
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": -16,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 10,
+              "total": 31
+            },
+            "match": true
+          },
+          {
+            "code": "2330",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 10,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 4,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 14
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 4,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 14
+            },
+            "match": true
+          },
+          {
+            "code": "3037",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 11,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -20,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 19,
+              "total": 7
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -20,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 19,
+              "total": 7
+            },
+            "match": true
+          },
+          {
+            "code": "1519",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 12,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -12,
+                "漲": 0,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 20,
+              "total": 6
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -12,
+                "漲": 0,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 20,
+              "total": 6
+            },
+            "match": true
+          },
+          {
+            "code": "2404",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 13,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "match": true
+          },
+          {
+            "code": "2327",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 14,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 14,
+              "total": 17
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 14,
+              "total": 17
+            },
+            "match": true
+          },
+          {
+            "code": "6446",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 15,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 9,
+              "total": 34
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 9,
+              "total": 34
+            },
+            "match": true
+          },
+          {
+            "code": "2883",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 16,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "match": true
+          },
+          {
+            "code": "3029",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 17,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "match": true
+          },
+          {
+            "code": "6782",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 18,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "match": true
+          },
+          {
+            "code": "1303",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 19,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": -8,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 20
+              },
+              "rank": 3,
+              "total": 51
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": -8,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 20
+              },
+              "rank": 3,
+              "total": 51
+            },
+            "match": true
+          },
+          {
+            "code": "3491",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 20,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 0,
+                "轉": 10
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 0,
+                "轉": 10
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "match": true
+          }
+        ],
+        "state": "earlyConfirmed"
+      },
+      "files": {
+        "assets/fonts/InterVariable.woff2": {
+          "bytes": 352240,
+          "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+        },
+        "assets/fonts/OFL.txt": {
+          "bytes": 4380,
+          "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        },
+        "data/stocks.json": {
+          "bytes": 2814477,
+          "sha256": "79d1bc3a03bde5f1fc16aa49e1d19875341ce1ee9d9a4755f342a7b62ff770a6"
+        },
+        "index.html": {
+          "bytes": 298941,
+          "sha256": "53688cad1dedb864c884a654af023cf0efd61530fff92dd0b5245b00cbb05626"
+        },
+        "packet.json": {
+          "bytes": 89990,
+          "sha256": "82c46140465cad1278210676cddaaf08bc3bf8338647556cdcb7c6021af2bec5"
+        }
+      },
+      "fullMarketTradeDate": "2026-10-27",
+      "judgment": {
+        "approvedAt": "2026-10-09",
+        "bundleId": "2026-10-09-c",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      },
+      "marketTradeDate": "2026-10-27",
+      "releaseId": "20261027-2240-d5a9638f",
+      "rubric": {
+        "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+        "version": "2026-10-09-negval"
+      },
+      "schema": "imap.public-release/v1",
+      "scope": "full"
+    },
+    "status": {
+      "activeReleaseId": "20261027-2240-d5a9638f",
+      "consecutiveFailures": 0,
+      "earlyComparison": {
+        "closes": [
+          {
+            "code": "1303",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "297.5",
+            "full": "297.5",
+            "match": true
+          },
+          {
+            "code": "1519",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "585",
+            "full": "585",
+            "match": true
+          },
+          {
+            "code": "1560",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "832",
+            "full": "832",
+            "match": true
+          },
+          {
+            "code": "2327",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "521",
+            "full": "521",
+            "match": true
+          },
+          {
+            "code": "2330",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "2400",
+            "full": "2400",
+            "match": true
+          },
+          {
+            "code": "2344",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "163",
+            "full": "163",
+            "match": true
+          },
+          {
+            "code": "2345",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1760",
+            "full": "1760",
+            "match": true
+          },
+          {
+            "code": "2404",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1085",
+            "full": "1085",
+            "match": true
+          },
+          {
+            "code": "2882",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "114",
+            "full": "114",
+            "match": true
+          },
+          {
+            "code": "2883",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "38.45",
+            "full": "38.45",
+            "match": true
+          },
+          {
+            "code": "3017",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "3130",
+            "full": "3130",
+            "match": true
+          },
+          {
+            "code": "3029",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "129",
+            "full": "129",
+            "match": true
+          },
+          {
+            "code": "3037",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1060",
+            "full": "1060",
+            "match": true
+          },
+          {
+            "code": "3231",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "190.5",
+            "full": "190.5",
+            "match": true
+          },
+          {
+            "code": "3491",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1275",
+            "full": "1275",
+            "match": true
+          },
+          {
+            "code": "3661",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "3495",
+            "full": "3495",
+            "match": true
+          },
+          {
+            "code": "6213",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "746",
+            "full": "746",
+            "match": true
+          },
+          {
+            "code": "6442",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1380",
+            "full": "1380",
+            "match": true
+          },
+          {
+            "code": "6446",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "1190",
+            "full": "1190",
+            "match": true
+          },
+          {
+            "code": "6781",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "918",
+            "full": "918",
+            "match": true
+          },
+          {
+            "code": "6782",
+            "dateLabel": "2026-10-27(Tue)",
+            "early": "265.5",
+            "full": "265.5",
+            "match": true
+          }
+        ],
+        "earlyReleaseId": "20261027-1510-6ca1bf81",
+        "fullReleaseId": "20261027-2240-d5a9638f",
+        "scores": [
+          {
+            "code": "3231",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 1,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 20,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 1,
+              "total": 54
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 20,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 1,
+              "total": 54
+            },
+            "match": true
+          },
+          {
+            "code": "2345",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 2,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 36
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 36
+            },
+            "match": true
+          },
+          {
+            "code": "3017",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 3,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 2,
+              "total": 52
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 2,
+              "total": 52
+            },
+            "match": true
+          },
+          {
+            "code": "2344",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 4,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 6,
+              "total": 41
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 6,
+              "total": 41
+            },
+            "match": true
+          },
+          {
+            "code": "6213",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 5,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 0,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 4,
+              "total": 47
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 0,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 4,
+              "total": 47
+            },
+            "match": true
+          },
+          {
+            "code": "6442",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 6,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 5,
+              "total": 42
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": 12,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 5,
+              "total": 42
+            },
+            "match": true
+          },
+          {
+            "code": "3661",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 7,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 13,
+              "total": 20
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 13,
+              "total": 20
+            },
+            "match": true
+          },
+          {
+            "code": "6781",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 8,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 36
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 16,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 7,
+              "total": 36
+            },
+            "match": true
+          },
+          {
+            "code": "1560",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 9,
+            "early": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": -16,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 10,
+              "total": 31
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 20,
+                "valuation": -16,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 10,
+              "total": 31
+            },
+            "match": true
+          },
+          {
+            "code": "2330",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 10,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 4,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 14
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 4,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 15,
+              "total": 14
+            },
+            "match": true
+          },
+          {
+            "code": "3037",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 11,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -20,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 19,
+              "total": 7
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -20,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 19,
+              "total": 7
+            },
+            "match": true
+          },
+          {
+            "code": "1519",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 12,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -12,
+                "漲": 0,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 20,
+              "total": 6
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": -12,
+                "漲": 0,
+                "缺": 8,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 20,
+              "total": 6
+            },
+            "match": true
+          },
+          {
+            "code": "2404",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 13,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "match": true
+          },
+          {
+            "code": "2327",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 14,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 14,
+              "total": 17
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 7,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 14,
+              "total": 17
+            },
+            "match": true
+          },
+          {
+            "code": "6446",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 15,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 9,
+              "total": 34
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 10
+              },
+              "rank": 9,
+              "total": 34
+            },
+            "match": true
+          },
+          {
+            "code": "2883",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 16,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "match": true
+          },
+          {
+            "code": "3029",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 17,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "match": true
+          },
+          {
+            "code": "6782",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 18,
+            "early": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 0,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 10,
+                "轉": 0
+              },
+              "rank": 16,
+              "total": 10
+            },
+            "match": true
+          },
+          {
+            "code": "1303",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 19,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": -8,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 20
+              },
+              "rank": 3,
+              "total": 51
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": -8,
+                "漲": 7,
+                "缺": 8,
+                "財": 10,
+                "轉": 20
+              },
+              "rank": 3,
+              "total": 51
+            },
+            "match": true
+          },
+          {
+            "code": "3491",
+            "dateLabel": "2026-10-27(Tue)",
+            "directionId": 20,
+            "early": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 0,
+                "轉": 10
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "full": {
+              "breakdown": {
+                "catalyst": 14,
+                "valuation": 0,
+                "漲": 0,
+                "缺": 0,
+                "財": 0,
+                "轉": 10
+              },
+              "rank": 11,
+              "total": 24
+            },
+            "match": true
+          }
+        ],
+        "state": "earlyConfirmed"
+      },
+      "earlyConfirmed": true,
+      "earlyMismatch": false,
+      "lastAttemptAt": "2026-10-27T14:40:40.056Z",
+      "lastFailure": {
+        "attemptedAt": "2026-10-27T12:00:14.134Z",
+        "reasonCode": "G-CAL-01"
+      },
+      "lastSuccessAt": "2026-10-27T14:40:40.056Z",
+      "nextExpectedAt": "2026-10-28T19:30:00+08:00",
+      "notificationPending": false,
+      "previousReleaseId": "20261027-1830-788466e3",
+      "reasonCode": "OK",
+      "schema": "imap.status/v1",
+      "scope": "full",
+      "status": "normal",
+      "waitingReason": null
+    },
+    "packet": {
+      "bytes": 89990,
+      "sha256": "82c46140465cad1278210676cddaaf08bc3bf8338647556cdcb7c6021af2bec5"
+    }
+  },
+  "attemptLatest": {
+    "attemptId": "fb76bafb-df25-4fbd-83a9-1d27294dfb1a",
+    "cacheComplete": true,
+    "date": "2026-10-27",
+    "dateLabel": "2026-10-27(Tue)",
+    "directions": [
+      {
+        "code": "3231",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "ODM／伺服器",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 14,
+            "valuation": 20,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 10
+          },
+          "rank": 1,
+          "total": 54
+        },
+        "seat": "priority",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "448.52",
+              "exact": "112128879444311/250000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "384.44",
+              "exact": "336386638332933/875000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "336.39",
+              "exact": "336386638332933/1000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "299.01",
+              "exact": "112128879444311/375000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "244.64",
+              "exact": "336386638332933/1375000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "224.26",
+              "exact": "112128879444311/500000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "207.01",
+              "exact": "336386638332933/1625000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "192.22",
+              "exact": "336386638332933/1750000000000"
+            },
+            "scoreAbove": 16,
+            "scoreAtOrBelow": 20
+          }
+        ],
+        "upsidePct": {
+          "display": "41.26",
+          "exact": "32753879444311/793750000000"
+        }
+      },
+      {
+        "code": "2345",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "高速交換器",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": 16,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 10
+          },
+          "rank": 7,
+          "total": 36
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "4274.62",
+              "exact": "10259080609809223/2400000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "3663.96",
+              "exact": "10259080609809223/2800000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "3205.96",
+              "exact": "10259080609809223/3200000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "2849.74",
+              "exact": "10259080609809223/3600000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "2331.61",
+              "exact": "10259080609809223/4400000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "2137.31",
+              "exact": "10259080609809223/4800000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "1972.90",
+              "exact": "10259080609809223/5200000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "1831.98",
+              "exact": "10259080609809223/5600000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "45.73",
+          "exact": "3219080609809223/70400000000000"
+        }
+      },
+      {
+        "code": "3017",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "散熱",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 20,
+            "valuation": 12,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 10
+          },
+          "rank": 2,
+          "total": 52
+        },
+        "seat": "priority",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "6785.82",
+              "exact": "6785820421171033/1000000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "5816.42",
+              "exact": "20357461263513099/3500000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "5089.37",
+              "exact": "20357461263513099/4000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "4523.88",
+              "exact": "6785820421171033/1500000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "3701.36",
+              "exact": "1850678296683009/500000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "3392.91",
+              "exact": "6785820421171033/2000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "3131.92",
+              "exact": "20357461263513099/6500000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "2908.21",
+              "exact": "20357461263513099/7000000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "30.08",
+          "exact": "4707461263513099/156500000000000"
+        }
+      },
+      {
+        "code": "2344",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "NOR／一般DRAM",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": 16,
+            "漲": 7,
+            "缺": 8,
+            "財": 10,
+            "轉": 0
+          },
+          "rank": 6,
+          "total": 41
+        },
+        "seat": "watch",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "392.37",
+              "exact": "5885562466978871/15000000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "336.32",
+              "exact": "5885562466978871/17500000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "294.28",
+              "exact": "5885562466978871/20000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "261.58",
+              "exact": "5885562466978871/22500000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "214.02",
+              "exact": "5885562466978871/27500000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "196.19",
+              "exact": "5885562466978871/30000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "181.09",
+              "exact": "5885562466978871/32500000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "168.16",
+              "exact": "5885562466978871/35000000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "44.43",
+          "exact": "1810562466978871/40750000000000"
+        }
+      },
+      {
+        "code": "6213",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "CCL",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 20,
+            "valuation": 0,
+            "漲": 7,
+            "缺": 0,
+            "財": 10,
+            "轉": 10
+          },
+          "rank": 4,
+          "total": 47
+        },
+        "seat": "watch",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "1148.62",
+              "exact": "1722932431392971/1500000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "984.53",
+              "exact": "1722932431392971/1750000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "861.47",
+              "exact": "1722932431392971/2000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "765.75",
+              "exact": "1722932431392971/2250000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "626.52",
+              "exact": "1722932431392971/2750000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "574.31",
+              "exact": "1722932431392971/3000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "530.13",
+              "exact": "1722932431392971/3250000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "492.27",
+              "exact": "1722932431392971/3500000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "-7.62",
+          "exact": "-142067568607029/18650000000000"
+        }
+      },
+      {
+        "code": "6442",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "光通訊／矽光子",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 20,
+            "valuation": 12,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 0
+          },
+          "rank": 5,
+          "total": 42
+        },
+        "seat": "watch",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "3073.32",
+              "exact": "46099841445876799/15000000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "2634.28",
+              "exact": "6585691635125257/2500000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "2304.99",
+              "exact": "46099841445876799/20000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "2048.88",
+              "exact": "46099841445876799/22500000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "1676.36",
+              "exact": "46099841445876799/27500000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "1536.66",
+              "exact": "46099841445876799/30000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "1418.46",
+              "exact": "46099841445876799/32500000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "1317.14",
+              "exact": "6585691635125257/5000000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "33.62",
+          "exact": "11599841445876799/345000000000000"
+        }
+      },
+      {
+        "code": "3661",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "ASIC",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": 0,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 10
+          },
+          "rank": 13,
+          "total": 20
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "6378.67",
+              "exact": "19136/3"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "5467.43",
+              "exact": "38272/7"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "4784.00",
+              "exact": "4784/1"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "4252.44",
+              "exact": "38272/9"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "3479.27",
+              "exact": "38272/11"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "3189.33",
+              "exact": "9568/3"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "2944.00",
+              "exact": "2944/1"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "2733.71",
+              "exact": "19136/7"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "9.51",
+          "exact": "6644/699"
+        }
+      },
+      {
+        "code": "6781",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "BBU備援電源",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": 16,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 10
+          },
+          "rank": 7,
+          "total": 36
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "2271.91",
+              "exact": "2271911189404791/1000000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "1947.35",
+              "exact": "6815733568214373/3500000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "1703.93",
+              "exact": "6815733568214373/4000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "1514.61",
+              "exact": "757303729801597/500000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "1239.22",
+              "exact": "619612142564943/500000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "1135.96",
+              "exact": "2271911189404791/2000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "1048.57",
+              "exact": "6815733568214373/6500000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "973.68",
+              "exact": "6815733568214373/7000000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "48.49",
+          "exact": "247303729801597/5100000000000"
+        }
+      },
+      {
+        "code": "1560",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "半導體製程耗材",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 20,
+            "valuation": -16,
+            "漲": 7,
+            "缺": 0,
+            "財": 10,
+            "轉": 10
+          },
+          "rank": 10,
+          "total": 31
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "896.68",
+              "exact": "17933660989440003/20000000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "768.59",
+              "exact": "53800982968320009/70000000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "672.51",
+              "exact": "53800982968320009/80000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "597.79",
+              "exact": "5977886996480001/10000000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "489.10",
+              "exact": "53800982968320009/110000000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "448.34",
+              "exact": "17933660989440003/40000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "413.85",
+              "exact": "53800982968320009/130000000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "384.29",
+              "exact": "53800982968320009/140000000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "-35.34",
+          "exact": "-29399017031679991/832000000000000"
+        }
+      },
+      {
+        "code": "2330",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "先進封裝",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": 4,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 0
+          },
+          "rank": 15,
+          "total": 14
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "4630.42",
+              "exact": "55565/12"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "3968.93",
+              "exact": "55565/14"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "3472.81",
+              "exact": "55565/16"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "3086.94",
+              "exact": "55565/18"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "2525.68",
+              "exact": "55565/22"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "2315.21",
+              "exact": "55565/24"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "2137.12",
+              "exact": "55565/26"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "1984.46",
+              "exact": "55565/28"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "15.76",
+          "exact": "1513/96"
+        }
+      },
+      {
+        "code": "3037",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "ABF載板",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": -20,
+            "漲": 7,
+            "缺": 0,
+            "財": 10,
+            "轉": 10
+          },
+          "rank": 19,
+          "total": 7
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "917.08",
+              "exact": "11005/12"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "786.07",
+              "exact": "11005/14"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "687.81",
+              "exact": "11005/16"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "611.39",
+              "exact": "11005/18"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "500.23",
+              "exact": "11005/22"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "458.54",
+              "exact": "11005/24"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "423.27",
+              "exact": "11005/26"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "393.04",
+              "exact": "11005/28"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "-48.09",
+          "exact": "-10195/212"
+        }
+      },
+      {
+        "code": "1519",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "重電／電網",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": -12,
+            "漲": 0,
+            "缺": 8,
+            "財": 10,
+            "轉": 0
+          },
+          "rank": 20,
+          "total": 6
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "713.50",
+              "exact": "1427/2"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "611.57",
+              "exact": "4281/7"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "535.13",
+              "exact": "4281/8"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "475.67",
+              "exact": "1427/3"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "389.18",
+              "exact": "4281/11"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "356.75",
+              "exact": "1427/4"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "329.31",
+              "exact": "4281/13"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "305.79",
+              "exact": "4281/14"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "-26.82",
+          "exact": "-1046/39"
+        }
+      },
+      {
+        "code": "2404",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "先進製程廠務",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": 0,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 0
+          },
+          "rank": 16,
+          "total": 10
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "1920.16",
+              "exact": "960079297981379799/500000000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "1645.85",
+              "exact": "2880237893944139397/1750000000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "1440.12",
+              "exact": "2880237893944139397/2000000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "1280.11",
+              "exact": "320026432660459933/250000000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "1047.36",
+              "exact": "2880237893944139397/2750000000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "960.08",
+              "exact": "960079297981379799/1000000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "886.23",
+              "exact": "2880237893944139397/3250000000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "822.93",
+              "exact": "2880237893944139397/3500000000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "6.18",
+          "exact": "167737893944139397/27125000000000000"
+        }
+      },
+      {
+        "code": "2327",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "被動元件",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": 0,
+            "漲": 7,
+            "缺": 0,
+            "財": 10,
+            "轉": 0
+          },
+          "rank": 14,
+          "total": 17
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "800.81",
+              "exact": "16016231656233081/20000000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "686.41",
+              "exact": "6864099281242749/10000000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "600.61",
+              "exact": "48048694968699243/80000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "533.87",
+              "exact": "5338743885411027/10000000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "436.81",
+              "exact": "48048694968699243/110000000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "400.41",
+              "exact": "16016231656233081/40000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "369.61",
+              "exact": "3696053459130711/10000000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "343.20",
+              "exact": "6864099281242749/20000000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "-7.78",
+          "exact": "-4051305031300757/521000000000000"
+        }
+      },
+      {
+        "code": "6446",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "藥品／CDMO",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 14,
+            "valuation": 0,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 10
+          },
+          "rank": 9,
+          "total": 34
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "1906.40",
+              "exact": "2859592811379899/1500000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "1634.05",
+              "exact": "408513258768557/250000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "1429.80",
+              "exact": "2859592811379899/2000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "1270.93",
+              "exact": "2859592811379899/2250000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "1039.85",
+              "exact": "2859592811379899/2750000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "953.20",
+              "exact": "2859592811379899/3000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "879.87",
+              "exact": "2859592811379899/3250000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "817.03",
+              "exact": "408513258768557/500000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "-3.88",
+          "exact": "-16486741231443/4250000000000"
+        }
+      },
+      {
+        "code": "2883",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "金融",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 14,
+            "valuation": 0,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 0
+          },
+          "rank": 11,
+          "total": 24
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "69.24",
+              "exact": "480320/6937"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "59.35",
+              "exact": "2881920/48559"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "51.93",
+              "exact": "360240/6937"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "46.16",
+              "exact": "960640/20811"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "37.77",
+              "exact": "2881920/76307"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "34.62",
+              "exact": "240160/6937"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "31.96",
+              "exact": "2881920/90181"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "29.67",
+              "exact": "1440960/48559"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "8.05",
+          "exact": "42928700/5334553"
+        }
+      },
+      {
+        "code": "3029",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "資訊服務",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": 0,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 0
+          },
+          "rank": 16,
+          "total": 10
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "207.10",
+              "exact": "9707949502734847/46875000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "177.52",
+              "exact": "1386849928962121/7812500000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "155.33",
+              "exact": "9707949502734847/62500000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "138.07",
+              "exact": "9707949502734847/70312500000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "112.97",
+              "exact": "9707949502734847/85937500000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "103.55",
+              "exact": "9707949502734847/93750000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "95.59",
+              "exact": "746765346364219/7812500000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "88.76",
+              "exact": "1386849928962121/15625000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "-3.67",
+          "exact": "-370175497265153/100781250000000"
+        }
+      },
+      {
+        "code": "6782",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "醫材／隱形眼鏡",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 0,
+            "valuation": 0,
+            "漲": 0,
+            "缺": 0,
+            "財": 10,
+            "轉": 0
+          },
+          "rank": 16,
+          "total": 10
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "437.18",
+              "exact": "4196947816826411/9600000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "374.73",
+              "exact": "4196947816826411/11200000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "327.89",
+              "exact": "4196947816826411/12800000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "291.45",
+              "exact": "4196947816826411/14400000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "238.46",
+              "exact": "4196947816826411/17600000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "218.59",
+              "exact": "4196947816826411/19200000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "201.78",
+              "exact": "4196947816826411/20800000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "187.36",
+              "exact": "4196947816826411/22400000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "-1.20",
+          "exact": "-51052183173589/42480000000000"
+        }
+      },
+      {
+        "code": "1303",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "塑化",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 14,
+            "valuation": -8,
+            "漲": 7,
+            "缺": 8,
+            "財": 10,
+            "轉": 20
+          },
+          "rank": 3,
+          "total": 51
+        },
+        "seat": "watch",
+        "seatExclusions": [],
+        "thresholds": [
+          {
+            "bandPct": -40,
+            "price": {
+              "display": "400.43",
+              "exact": "400429407022059/1000000000000"
+            },
+            "scoreAbove": -20,
+            "scoreAtOrBelow": -16
+          },
+          {
+            "bandPct": -30,
+            "price": {
+              "display": "343.23",
+              "exact": "1201288221066177/3500000000000"
+            },
+            "scoreAbove": -16,
+            "scoreAtOrBelow": -12
+          },
+          {
+            "bandPct": -20,
+            "price": {
+              "display": "300.32",
+              "exact": "1201288221066177/4000000000000"
+            },
+            "scoreAbove": -12,
+            "scoreAtOrBelow": -8
+          },
+          {
+            "bandPct": -10,
+            "price": {
+              "display": "266.95",
+              "exact": "133476469007353/500000000000"
+            },
+            "scoreAbove": -8,
+            "scoreAtOrBelow": 0
+          },
+          {
+            "bandPct": 10,
+            "price": {
+              "display": "218.42",
+              "exact": "1201288221066177/5500000000000"
+            },
+            "scoreAbove": 0,
+            "scoreAtOrBelow": 4
+          },
+          {
+            "bandPct": 20,
+            "price": {
+              "display": "200.21",
+              "exact": "400429407022059/2000000000000"
+            },
+            "scoreAbove": 4,
+            "scoreAtOrBelow": 8
+          },
+          {
+            "bandPct": 30,
+            "price": {
+              "display": "184.81",
+              "exact": "1201288221066177/6500000000000"
+            },
+            "scoreAbove": 8,
+            "scoreAtOrBelow": 12
+          },
+          {
+            "bandPct": 40,
+            "price": {
+              "display": "171.61",
+              "exact": "1201288221066177/7000000000000"
+            },
+            "scoreAbove": 12,
+            "scoreAtOrBelow": 16
+          }
+        ],
+        "upsidePct": {
+          "display": "-19.24",
+          "exact": "-286211778933823/14875000000000"
+        }
+      },
+      {
+        "code": "3491",
+        "dateLabel": "2026-10-27(Tue)",
+        "direction": "低軌衛星",
+        "reasons": [],
+        "scores": {
+          "breakdown": {
+            "catalyst": 14,
+            "valuation": 0,
+            "漲": 0,
+            "缺": 0,
+            "財": 0,
+            "轉": 10
+          },
+          "rank": 11,
+          "total": 24
+        },
+        "seat": "none",
+        "seatExclusions": [],
+        "thresholds": [],
+        "upsidePct": null
+      }
+    ],
+    "earlyComparison": {
+      "closes": [
+        {
+          "code": "1303",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "297.5",
+          "full": "297.5",
+          "match": true
+        },
+        {
+          "code": "1519",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "585",
+          "full": "585",
+          "match": true
+        },
+        {
+          "code": "1560",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "832",
+          "full": "832",
+          "match": true
+        },
+        {
+          "code": "2327",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "521",
+          "full": "521",
+          "match": true
+        },
+        {
+          "code": "2330",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "2400",
+          "full": "2400",
+          "match": true
+        },
+        {
+          "code": "2344",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "163",
+          "full": "163",
+          "match": true
+        },
+        {
+          "code": "2345",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "1760",
+          "full": "1760",
+          "match": true
+        },
+        {
+          "code": "2404",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "1085",
+          "full": "1085",
+          "match": true
+        },
+        {
+          "code": "2882",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "114",
+          "full": "114",
+          "match": true
+        },
+        {
+          "code": "2883",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "38.45",
+          "full": "38.45",
+          "match": true
+        },
+        {
+          "code": "3017",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "3130",
+          "full": "3130",
+          "match": true
+        },
+        {
+          "code": "3029",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "129",
+          "full": "129",
+          "match": true
+        },
+        {
+          "code": "3037",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "1060",
+          "full": "1060",
+          "match": true
+        },
+        {
+          "code": "3231",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "190.5",
+          "full": "190.5",
+          "match": true
+        },
+        {
+          "code": "3491",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "1275",
+          "full": "1275",
+          "match": true
+        },
+        {
+          "code": "3661",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "3495",
+          "full": "3495",
+          "match": true
+        },
+        {
+          "code": "6213",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "746",
+          "full": "746",
+          "match": true
+        },
+        {
+          "code": "6442",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "1380",
+          "full": "1380",
+          "match": true
+        },
+        {
+          "code": "6446",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "1190",
+          "full": "1190",
+          "match": true
+        },
+        {
+          "code": "6781",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "918",
+          "full": "918",
+          "match": true
+        },
+        {
+          "code": "6782",
+          "dateLabel": "2026-10-27(Tue)",
+          "early": "265.5",
+          "full": "265.5",
+          "match": true
+        }
+      ],
+      "earlyReleaseId": "20261027-1510-6ca1bf81",
+      "fullReleaseId": "20261027-2240-d5a9638f",
+      "scores": [
+        {
+          "code": "3231",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 1,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 20,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 1,
+            "total": 54
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 20,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 1,
+            "total": 54
+          },
+          "match": true
+        },
+        {
+          "code": "2345",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 2,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 16,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 7,
+            "total": 36
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 16,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 7,
+            "total": 36
+          },
+          "match": true
+        },
+        {
+          "code": "3017",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 3,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 12,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 2,
+            "total": 52
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 12,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 2,
+            "total": 52
+          },
+          "match": true
+        },
+        {
+          "code": "2344",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 4,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 16,
+              "漲": 7,
+              "缺": 8,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 6,
+            "total": 41
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 16,
+              "漲": 7,
+              "缺": 8,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 6,
+            "total": 41
+          },
+          "match": true
+        },
+        {
+          "code": "6213",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 5,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 0,
+              "漲": 7,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 4,
+            "total": 47
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 0,
+              "漲": 7,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 4,
+            "total": 47
+          },
+          "match": true
+        },
+        {
+          "code": "6442",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 6,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 12,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 5,
+            "total": 42
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": 12,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 5,
+            "total": 42
+          },
+          "match": true
+        },
+        {
+          "code": "3661",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 7,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 13,
+            "total": 20
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 13,
+            "total": 20
+          },
+          "match": true
+        },
+        {
+          "code": "6781",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 8,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 16,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 7,
+            "total": 36
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 16,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 7,
+            "total": 36
+          },
+          "match": true
+        },
+        {
+          "code": "1560",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 9,
+          "early": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -16,
+              "漲": 7,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 10,
+            "total": 31
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 20,
+              "valuation": -16,
+              "漲": 7,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 10,
+            "total": 31
+          },
+          "match": true
+        },
+        {
+          "code": "2330",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 10,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 4,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 15,
+            "total": 14
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 4,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 15,
+            "total": 14
+          },
+          "match": true
+        },
+        {
+          "code": "3037",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 11,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -20,
+              "漲": 7,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 19,
+            "total": 7
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -20,
+              "漲": 7,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 19,
+            "total": 7
+          },
+          "match": true
+        },
+        {
+          "code": "1519",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 12,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -12,
+              "漲": 0,
+              "缺": 8,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 20,
+            "total": 6
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": -12,
+              "漲": 0,
+              "缺": 8,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 20,
+            "total": 6
+          },
+          "match": true
+        },
+        {
+          "code": "2404",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 13,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 16,
+            "total": 10
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 16,
+            "total": 10
+          },
+          "match": true
+        },
+        {
+          "code": "2327",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 14,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 7,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 14,
+            "total": 17
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 7,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 14,
+            "total": 17
+          },
+          "match": true
+        },
+        {
+          "code": "6446",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 15,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 9,
+            "total": 34
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 10
+            },
+            "rank": 9,
+            "total": 34
+          },
+          "match": true
+        },
+        {
+          "code": "2883",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 16,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "match": true
+        },
+        {
+          "code": "3029",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 17,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 16,
+            "total": 10
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 16,
+            "total": 10
+          },
+          "match": true
+        },
+        {
+          "code": "6782",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 18,
+          "early": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 16,
+            "total": 10
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 0,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 10,
+              "轉": 0
+            },
+            "rank": 16,
+            "total": 10
+          },
+          "match": true
+        },
+        {
+          "code": "1303",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 19,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": -8,
+              "漲": 7,
+              "缺": 8,
+              "財": 10,
+              "轉": 20
+            },
+            "rank": 3,
+            "total": 51
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": -8,
+              "漲": 7,
+              "缺": 8,
+              "財": 10,
+              "轉": 20
+            },
+            "rank": 3,
+            "total": 51
+          },
+          "match": true
+        },
+        {
+          "code": "3491",
+          "dateLabel": "2026-10-27(Tue)",
+          "directionId": 20,
+          "early": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 0,
+              "轉": 10
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "full": {
+            "breakdown": {
+              "catalyst": 14,
+              "valuation": 0,
+              "漲": 0,
+              "缺": 0,
+              "財": 0,
+              "轉": 10
+            },
+            "rank": 11,
+            "total": 24
+          },
+          "match": true
+        }
+      ],
+      "state": "earlyConfirmed"
+    },
+    "endpoints": null,
+    "filingsFetches": [
+      {
+        "fetchedAt": "2026-10-27T14:40:12.663Z",
+        "rawSha256": "e4e5ff89e47e1c68ec5786975507c098420b74c790808e6fb74baa351abd236e",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci"
+      },
+      {
+        "fetchedAt": "2026-10-27T14:40:12.707Z",
+        "rawSha256": "70e2e9057be4b07dafbbd059313101a7708536e45ed8f6719db723d21ac678eb",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_fh"
+      },
+      {
+        "fetchedAt": "2026-10-27T14:40:13.408Z",
+        "rawSha256": "33dc7e460b6259a74ee8ea36f20ee99ae2962decb566c7faa198ad8bec8ea1d9",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci"
+      }
+    ],
+    "finmind": {
+      "actualCalls": 0,
+      "cacheHits": 20,
+      "quota": null
+    },
+    "finmindCalls": 0,
+    "gates": [
+      "G-CAL-01",
+      "G-DATA-01",
+      "G-DATA-02",
+      "G-DATA-03",
+      "G-DATA-04",
+      "G-DATA-05",
+      "G-ENG-01",
+      "G-ENG-02",
+      "G-ENG-03",
+      "G-DET-01",
+      "G-DIFF-01",
+      "G-REND-02",
+      "G-REND-03",
+      "G-REND-04",
+      "G-PROV-01",
+      "G-REND-01",
+      "G-PUB-01"
+    ],
+    "historicalReplay": false,
+    "marketMetrics": {
+      "denominator": 1986,
+      "nullWindowStocks": 90,
+      "nullWindows": {
+        "20": 50,
+        "5": 56,
+        "60": 51
+      },
+      "officialSuspended": 0,
+      "universe": 1986,
+      "validCloseRatio": 0.9859013091641491,
+      "validCloses": 1958
+    },
+    "path": "/var/lib/jcv-imap/site/releases/20261027-2240-d5a9638f",
+    "releaseId": "20261027-2240-d5a9638f",
+    "runDate": "2026-10-27",
+    "runDateLabel": "2026-10-27(Tue)",
+    "scope": "full",
+    "staging": "/var/lib/jcv-imap/staging/20261027-2240-d5a9638f-e7d81bc3-7ae9-4e4c-b2e1-f69d5a7fc5dd",
+    "status": "LOCAL_PUBLISHED"
+  },
+  "dropins": [
+    "/etc/systemd/system/jcv-imap.service.d/30-imap-r026-timeout.conf"
+  ]
+}

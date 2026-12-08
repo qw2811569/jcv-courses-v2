@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "imap.filings/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "observedOn",
+    "status",
+    "stocks"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.filings/v1"
+    },
+    "observedOn": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "observedOnLabel": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\((Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\)$"
+    },
+    "status": {
+      "enum": [
+        "complete"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "rawSha256"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "rawSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "stocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "periodEnd",
+          "source"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "market": {
+            "enum": [
+              "TWSE",
+              "TPEx"
+            ]
+          },
+          "periodEnd": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "periodEndLabel": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\((Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\)$"
+          },
+          "period": {
+            "type": "string"
+          },
+          "sourceAsOf": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "sourceAsOfLabel": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\((Sun|Mon|Tue|Wed|Thu|Fri|Sat)\\)$"
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "rawSha256"
+            ],
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "rawSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "epsWindowStale": {
+            "type": "boolean"
+          },
+          "carryForward": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "targetPeriodEnd",
+              "legalDeadline",
+              "carryUntil",
+              "policySha256",
+              "priorReleaseId"
+            ],
+            "properties": {
+              "label": {
+                "const": "財報：上季（新季尚未公布）"
+              },
+              "targetPeriodEnd": {
+                "type": "string",
+                "format": "date"
+              },
+              "legalDeadline": {
+                "type": "string",
+                "format": "date"
+              },
+              "carryUntil": {
+                "type": "string",
+                "format": "date"
+              },
+              "policySha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "priorReleaseId": {
+                "type": "string",
+                "pattern": "^[0-9]{8}-[0-9]{4}-[a-f0-9]{8}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

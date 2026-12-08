@@ -1,0 +1,83 @@
+{
+  "schema": "native-lane-verify/modern",
+  "round": "R123",
+  "recorded_at": "2026-09-20T21:24:31.247Z",
+  "model": "claude-opus-5",
+  "verifier": "lib/native-receipt-evidence.mjs (official, unmodified)",
+  "verifier_sha256": "24dc2a5d98c4e4e9e95ca41fd33fc4a004ac51a7098152aa01d7e4d00d12d01f",
+  "manifest_used": "R123-scoped in-memory manifest view; shipped current-materials-manifest.json untouched",
+  "baseline": {
+    "passed": true,
+    "control_passed": true,
+    "content_equal": true,
+    "artifact_id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "version": "Version 96",
+    "version_id": "1789939414-6108",
+    "source_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+    "source_bytes": 2539854,
+    "model": "claude-opus-5",
+    "lanes": [
+      {
+        "lane": "A",
+        "mode": "long URL (/code/artifact/<uuid>), no path arg",
+        "executed": true,
+        "retained": true,
+        "reverified": true,
+        "raw_sha256": "1ac91484030fb7cb229d90cea69d4984953270ff3ab2536ea1a72d3eaed92674",
+        "raw_bytes": 2540224,
+        "core_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+        "source_occurrences": 1,
+        "prefix_bytes": 355,
+        "suffix_bytes": 15,
+        "prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+        "suffix_sha256": "75927c062dd5e067be29e56d121e356bfe76692a2ea6a640fa77db2320118b8e",
+        "evidence": "retained raw independently verified"
+      },
+      {
+        "lane": "B",
+        "mode": "short URL (/artifact/<code>) + path=index.html + dedicated out_dir",
+        "executed": true,
+        "retained": true,
+        "reverified": true,
+        "raw_sha256": "1ac91484030fb7cb229d90cea69d4984953270ff3ab2536ea1a72d3eaed92674",
+        "raw_bytes": 2540224,
+        "core_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+        "source_occurrences": 1,
+        "prefix_bytes": 355,
+        "suffix_bytes": 15,
+        "prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+        "suffix_sha256": "75927c062dd5e067be29e56d121e356bfe76692a2ea6a640fa77db2320118b8e",
+        "evidence": "retained raw independently verified"
+      }
+    ],
+    "executed_body_reads": 2,
+    "retained_raw_reverified": 2,
+    "all_recorded_body_reads_reverified": true,
+    "viewer_interactions_verified": false,
+    "scope": "Current source equals retained native raw. Hash-only lanes and unexecuted routes remain separate; viewer interaction is not verified.",
+    "receipt_path": "完整備課網站驗收/2026-09-21-R123/native/native-receipt.json"
+  },
+  "mutations": [
+    {
+      "mutation": "M1 raw single byte flip (lane A)",
+      "detail": "lane A raw byte 1270112: 0x52 -> 0x53",
+      "killed": true,
+      "error": "Native receipt evidence: A: raw SHA/bytes mismatch"
+    },
+    {
+      "mutation": "M2 wrapper offset drift",
+      "detail": "receipt wrapper_prefix_bytes 355 -> 354 (suffix and raws untouched)",
+      "killed": true,
+      "error": "Native receipt evidence: wrapper/published length mismatch"
+    },
+    {
+      "mutation": "M3 source drift",
+      "detail": "source byte 1269927: 0x46 -> 0x47",
+      "killed": true,
+      "error": "Native receipt evidence: receipt source SHA mismatch"
+    }
+  ],
+  "mutations_all_killed": true,
+  "mutation_errors_distinct": true,
+  "verdict": "PASS"
+}

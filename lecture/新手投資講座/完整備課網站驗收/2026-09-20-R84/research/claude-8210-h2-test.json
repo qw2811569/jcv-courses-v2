@@ -1,0 +1,136 @@
+{
+ "stock": "8210 勤誠",
+ "price_date": "2026-09-16(Wed)",
+ "price": 883.0,
+ "window": "2026H2–2027H1",
+ "unchanged_from_canonical": {
+  "pe": 19,
+  "h1_2027_eps": 32.845,
+  "source": "proof-extension/original-candidate-bridge-20260918.json"
+ },
+ "inputs": {
+  "monthly_revenue_file": {
+   "path": "raw/8210-TaiwanStockMonthRevenue.json",
+   "sha256": "7c13d27799546dfeb0b91f0886504c0c4c13cf65f287b71e74a410fd6143e978"
+  },
+  "financial_statements_file": {
+   "path": "raw/8210-TaiwanStockFinancialStatements.json",
+   "sha256": "303ac630179b0c1ed4d8878b386c9608cad71fd5391a1a027235470a7d8bc093"
+  },
+  "latest_month_reported": "2026-08 (公布於 2026-09-01)"
+ },
+ "h1_2026_actual": {
+  "revenue_monthly_sum": 14928332000,
+  "revenue_quarterly_sum": 14928332000.0,
+  "cross_check_equal": true,
+  "eps": 21.83,
+  "eps_in_canonical_bridge": 21.83,
+  "eps_matches_canonical": true,
+  "implied_shares_million": 124.542,
+  "gross_margin_pct": 32.7323,
+  "operating_margin_pct": 24.8201,
+  "net_attributable_margin_pct": 18.212,
+  "effective_tax_rate_pct": 25.0734
+ },
+ "h2_2026_reported_so_far": {
+  "jul": 2462300000,
+  "aug": 2456984000,
+  "two_month_avg": 2459642000.0,
+  "vs_h1_monthly_avg": 0.9886,
+  "max_month_in_data_period": 3237664000,
+  "max_month_when": [
+   "2026-06"
+  ],
+  "data_period": "2023-12 ~ 2026-08",
+  "data_period_months": 33,
+  "data_period_caveat": "本檔 FinMind 月營收僅涵蓋上列期間；不得稱為公司史上最高月"
+ },
+ "route_A_revenue_does_the_work": {
+  "required_h2_revenue": 22392498000.0,
+  "required_sep_to_dec_total": 17473214000.0,
+  "required_monthly_avg_sep_to_dec": 4368303500.0,
+  "x_vs_jul_aug_run_rate": 1.776,
+  "x_vs_max_month_in_data_period": 1.3492
+ },
+ "what_would_change_the_verdict": {
+  "_note": "7、8 月持平只證明「現有 run-rate 不足以支撐 1.5×」，不證明 Q4 不會加速。下表是可改判的量化門檻：H2 營收倍數與所需歸母淨利率的組合，任一組合成立即應重算。",
+  "required_h2_attributable_income": 4078116000.0,
+  "combinations": [
+   {
+    "h2_revenue_vs_h1": 1.0,
+    "h2_revenue": 14928332000.0,
+    "implied_sep_to_dec_monthly_avg": 2502262000.0,
+    "required_net_attributable_margin_pct": 27.32,
+    "x_vs_h1_margin": 1.5
+   },
+   {
+    "h2_revenue_vs_h1": 1.1,
+    "h2_revenue": 16421165200.000002,
+    "implied_sep_to_dec_monthly_avg": 2875470300.0000005,
+    "required_net_attributable_margin_pct": 24.83,
+    "x_vs_h1_margin": 1.364
+   },
+   {
+    "h2_revenue_vs_h1": 1.2,
+    "h2_revenue": 17913998400.0,
+    "implied_sep_to_dec_monthly_avg": 3248678600.0,
+    "required_net_attributable_margin_pct": 22.76,
+    "x_vs_h1_margin": 1.25
+   },
+   {
+    "h2_revenue_vs_h1": 1.3,
+    "h2_revenue": 19406831600.0,
+    "implied_sep_to_dec_monthly_avg": 3621886900.0,
+    "required_net_attributable_margin_pct": 21.01,
+    "x_vs_h1_margin": 1.154
+   },
+   {
+    "h2_revenue_vs_h1": 1.4,
+    "h2_revenue": 20899664800.0,
+    "implied_sep_to_dec_monthly_avg": 3995095200.0,
+    "required_net_attributable_margin_pct": 19.51,
+    "x_vs_h1_margin": 1.071
+   },
+   {
+    "h2_revenue_vs_h1": 1.5,
+    "h2_revenue": 22392498000.0,
+    "implied_sep_to_dec_monthly_avg": 4368303500.0,
+    "required_net_attributable_margin_pct": 18.21,
+    "x_vs_h1_margin": 1.0
+   }
+  ],
+  "single_trigger_to_watch": {
+   "sep_2026_revenue": "9 月營收（約 10/10 公布）",
+   "if_sep_equals_max_month_in_period": 3237664000,
+   "then_oct_to_dec_needed_total": 14235550000.0,
+   "then_oct_to_dec_monthly_avg": 4745183333.333333,
+   "x_vs_max_month_in_data_period": 1.4656
+  }
+ },
+ "route_B_margin_does_the_work": {
+  "assumed_h2_revenue_at_actual_run_rate": 14757852000.0,
+  "required_net_attributable_margin_pct": 27.6335,
+  "h1_actual_net_attributable_margin_pct": 18.212,
+  "x_vs_h1": 1.5173,
+  "exceeds_h1_operating_margin": true,
+  "implied_required_pretax_margin_pct": 36.8808,
+  "exceeds_h1_gross_margin": true
+ },
+ "what_reported_data_supports": {
+  "h2_over_h1_revenue_ratio": 0.9886,
+  "note": "定利潤率假設；H2 EPS = H1 EPS × 營收比",
+  "implied_h2_2026_eps": 21.5807,
+  "forward_eps": 54.4257,
+  "conditional_value": 1034.09,
+  "gap_pct_vs_0916": 17.1108,
+  "nearest_canonical_row": "h2_2026_vs_h1_multiplier = 1.0 → +17.65%"
+ },
+ "verdict": "NOT_SUPPORTED_AS_BASE",
+ "verdict_basis": "H2 六個月已公布兩個月且與 H1 月均持平。以目前 run-rate 外推，1.5× 需要 9-12 月月均達 資料期間（2023-12~2026-08）最高單月的 1.35 倍連四個月，或在實際營收進度下把歸母淨利率 拉到 27.63%（高於自家 H1 營益率 24.82%）。因此現有實績不支持把 1.5× 當基準。這不等於 Q4 不會加速——9 月起的實際營收若達 what_would_change_the_verdict 的任一組合，應重算。",
+ "not_changed": [
+  "base（19 倍）",
+  "外部 FY2027 EPS 與 0.5 拆分",
+  "9/16 比較價 883",
+  "canonical 任何檔案（本腳本唯讀）"
+ ]
+}

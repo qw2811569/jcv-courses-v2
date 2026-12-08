@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "dateLabel": "2026-10-10(Sat)",
+  "scope": "STAGING_IMAP_ONLY_BUG_AUDIT_AND_PRODUCTION_EXCLUDED",
+  "url": "https://35-206-219-205.sslip.io:8443/industry-map/",
+  "reachableFromDevelopment": true,
+  "bundleSha256": "771b2c47960f24f4656f22bea363fb8a5223b1dc61007313b986c0e4fe2f183f",
+  "manifestSha256": "fe8a2684448f190e291e4e2e11acbd6397b5ef835842e99f864bd4b313d30be5",
+  "currentFullReleaseId": "20261009-1805-e08f6825",
+  "earlyReleaseId": "20261008-1510-123da95d",
+  "marketDateLabel": "2026-10-08(Thu)",
+  "runDateLabel": "2026-10-09(Fri)",
+  "finmindActualCalls": 0,
+  "fullCacheHits": 23,
+  "timer": "disabled/inactive",
+  "p2BeforeFinalDeploy": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "uptime": 126979.748426997
+    }
+  },
+  "p2After": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "uptime": 127036.430117669
+    }
+  },
+  "p2PidAndRestartAndUnitHashUnchanged": true,
+  "p2InitialBootstrapProof": "curl -fsS body ok:true; initial status code not separately recorded. Before/after 200 explicitly recorded for the final deployment; PID/restart/unit hash compare to before bootstrap.",
+  "authFilePath": "/home/chenkuichen/.config/jcv-imap-staging/playwright-auth.json",
+  "authFileMode": "0600",
+  "tls": "test-specific self-signed cert, pinned for HTTP readback; browser certificate warning on first visit",
+  "rollback": {
+    "payload": "full -> early -> full -> early; authenticated SHA verification passed",
+    "program": "same file bytes with tar mtime change -> original exact SHA; authenticated SHA verification passed",
+    "drillBundleSha256": "d1367296f1f0e36e3711ee36cd2b6b1e933c589592ad0e8d4571b2506e954a00"
+  },
+  "negativeGates": [
+    "wrong host",
+    "SHA mismatch",
+    "tar traversal"
+  ],
+  "sharedNativeReceipt": "/home/chenkuichen/.config/jcv-development/evidence/imap-staging-20261010-receipt.json",
+  "originalCloudSnapshotAt": "2026-10-09T04:02:27.104617+00:00",
+  "imapNativeCheckedAt": "2026-10-09T18:20:18.796012+00:00",
+  "handoff": "/home/chenkuichen/app/test/.tmp/codex-handoffs/2026-10-imap-staging.md",
+  "limitations": [
+    "This package creates a testing environment; bug fixes and full browser/edge-case matrix are other work packages.",
+    "No production operation. No new external market values or FinMind request.",
+    "Self-signed TLS certificate; trusted public certificate has not been configured."
+  ],
+  "setupArtifacts": [
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-staging-setup-20261010/rollback-drill-identical-code.tar",
+      "sha256": "d1367296f1f0e36e3711ee36cd2b6b1e933c589592ad0e8d4571b2506e954a00",
+      "bytes": 19742720
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-staging-setup-20261010/ops-final.tar",
+      "sha256": "2285e2b2291fe77c916d038edacde01363c8e704505662dc7f7e65ed29bcd8be",
+      "bytes": 30720
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-staging-setup-20261010/browsers.tar.gz",
+      "sha256": "3b317f2ae486020a7b62f7248c4aad23d471f43e1dc046b78ddfc3997c1d74d6",
+      "bytes": 271288993
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-staging-setup-20261010/unsafe-path.tar",
+      "sha256": "52adfb2bf3d4cccf87a83d288a8a39fd99f4ba938be0b3ecbcd513959ea860ea",
+      "bytes": 10240
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-staging-setup-20261010/cache.tar",
+      "sha256": "0e9f9dbe30855767abd204fec0f124303b4862f59bbfbf42d2088cf89270f252",
+      "bytes": 5457920
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-staging-setup-20261010/ops.tar",
+      "sha256": "e73dd171e6736f7927af4be7fafd4dfefa2f2ddb575e97d1a41a12eca9888557",
+      "bytes": 30720
+    }
+  ],
+  "scripts": {
+    "scripts/imap/staging-site-permissions.py": "c5cad3f840129da5865571b3d9366e1ceebd390c2c656ffc673180f5f42dbb17",
+    "scripts/imap/staging-bootstrap.sh": "63503743dfd818953356b8520ca0ab8cebcb5e67aede35f7707b674713e0fb77",
+    "scripts/imap/staging-replay.mjs": "b637259200032e8e996f83d3c06e3fac0d0d8db00a7015baca20126d75acdf26",
+    "scripts/imap/staging.py": "3c85ec1358f8a598ec47099ea0851a4e72d95151e6bfd8385c3580b631dd82b7",
+    "scripts/imap/staging-nginx-server.conf": "e7709e8ecfe56d7b0a65470e9cdd4f08f71aa0f63211eb4dc382d9df48157d70",
+    "scripts/imap/jcv-imap-staging.timer": "5020f3cc8f6431781b5d06b32c8f708b3f8d1f438e959ce52253391e7bfc4c24",
+    "scripts/imap/jcv-imap-staging.service": "8df55fb590934b93ccce6019f840224e1c6240c0fa220569147f9a27ef949aba",
+    "scripts/imap/staging-nginx-location.conf": "cab285ab5aa1b38db2d5fc729c3f52154c8fbcd87c9634704cbe3ddc1e7f2f85",
+    "scripts/imap/run-staging.sh": "78dcee0f55d142e99d68bc8e1165b1e952240723a73e3c2c3def655645209fd9",
+    "scripts/imap/verify-staging.py": "d07a8792c5feb32dd4015440b6cf384ee35d8982b661c18b37b3def51476ef94",
+    "scripts/imap/staging-admin.py": "9b8e4e246d7a58891d04a8ed81aa991c90edc8b664f10153fd8753e6d6264b58"
+  },
+  "sharedContext": {
+    "revision": 6,
+    "status": "PASS",
+    "stateSha256": "e4e0d2d5825847c581d0696a44976ec9e65784c19b4757303c221f2bf8fbb1a8"
+  },
+  "evidenceFiles": {
+    "program-rollback-drill-input.json": "edc564b2d2ef90c840343db012a21d6f24f789b7d9429a6f16141a49f5e3fd73",
+    "http-full-initial.json": "fe96579d8616d85a01b0a83ddd5c4ffe3bbbf5a41338fae6c04727a7245a7b89",
+    "live-staging-metadata.json": "73a1e91a8e368c97da77be26649b3c8aaf4514e8c378160883c89df48993f1bf",
+    "before.txt": "549e0edd277c69046be1b8556bccb7626abc7bc2aa5ea8f498201fc9f49b1517",
+    "negative-gates.json": "470910bc181894250315aef630e8ad25899d534568ae863f893c8754d67a3b7c",
+    "shared-context-test.json": "0bce1088efcbda173d08cd9840136578aacb3dffa72b0b4e307ec4d31ad96ac0",
+    "http-rollback-full.json": "adf1bf7940b28b9c37b8e0337a1af1844c0cae048ccdd3c209dda7f2b4686f59",
+    "native-final.json": "90e8a569bbb8c5a649b535603c09c3995390985b3235db2f66d9f42bd96a379a",
+    "http-program-drill.json": "e6f571b997d477cfa296dc0c3a1f043394b1ed5013e1c7edcd2677ded2a0797c",
+    "firewall.json": "ee3991bd8f30b4dbebb3b01c8e717b3aa5797e5805c218bbfeceb722a79b5c17",
+    "p2-before-final-deploy.json": "f28d0d3343f4bcf7e782e062d3940ad10c399e7b722256cc89ce567744af3eb9",
+    "http-early.json": "ca669055339136fcbb49f9152139c9ae83b3d4ca3f8cad66a1b9a073d229accd",
+    "http-final.json": "d1498c4cd10f86a15b0c6aed86c42946449c90a2ccabb276f6e15422e1076d44",
+    "http-switch-early.json": "ca669055339136fcbb49f9152139c9ae83b3d4ca3f8cad66a1b9a073d229accd"
+  }
+}

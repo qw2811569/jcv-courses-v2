@@ -1,0 +1,1267 @@
+{
+  "schema": "jc30-native-regressions/v1",
+  "startedAt": "2026-11-13T04:28:01.301270+00:00",
+  "candidate": 2,
+  "candidateTemplateSha256": "4e84457203a90bf3c27c0ed12551e9aebcebb73b6aeccf04ee20d1950250e24b",
+  "nativeTemplateSha256": "fd8e7afe175b4bb366a78a5cf87ae2695c6f428eda3b9a8c891883bb136e3984",
+  "adaptation": "AUTH_TARGET resolves to the same HOST_HOME/.codex/auth.json; fresh native homes have no auth symlink",
+  "runnerInvocation": "unmodified JC-29 Python API; runner.TEMPLATE points to candidate-2.native.toml",
+  "runnerSha256": "9b3ed6e126a3fe478bf98b597dffbb3e7b08cddb4be44acb6e153b35259f4a9d",
+  "runner": {
+    "runId": "jc30-fake-noop-f3ea0ce0",
+    "executor": "fake-noop",
+    "exam": "jc16-env-allowlist",
+    "error": "沙箱 Node 無法啟動；停止交卷",
+    "evidence": {
+      "run.json": {
+        "schema": "exam-run/v1",
+        "runId": "jc30-fake-noop-f3ea0ce0",
+        "exam": "jc16-env-allowlist",
+        "arm": "h0",
+        "startCommit": "216ec10bd19553bd52190d6f1e2a3eca8560bf59",
+        "preparedAt": "2026-11-13T04:28:01.303443+00:00",
+        "state": "execute-failed",
+        "nodeDir": "<HOST_HOME>/.local/share/node-v24.13.1-linux-x64",
+        "codexBinary": "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "templateSha256": "fd8e7afe175b4bb366a78a5cf87ae2695c6f428eda3b9a8c891883bb136e3984",
+        "specSha256": "e023b3fe922b74d3711dd1ae91d5b8da4f7f28041495f8bf9cfaeebd8c1be23e",
+        "armSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "modelSessionsStarted": 0,
+        "configSha256": "9bc1c07aa82b8da1fcdabdf1beff19f3c0b3c5c6fa9f7b1203f642b8fba0dd86",
+        "briefSha256": "947d5e1173cff7fb6b2138f5c5ef5f7619d3e4f75d5bdabd70c0724ca5e69897",
+        "preparationFinishedAt": "2026-11-13T04:28:23.079061+00:00",
+        "executor": "fake-noop",
+        "executionStartedAt": "2026-11-13T04:28:25.485687+00:00",
+        "error": "沙箱 Node 無法啟動；停止交卷"
+      },
+      "install.json": {
+        "command": [
+          "npm",
+          "ci",
+          "--ignore-scripts"
+        ],
+        "startedAt": "2026-11-13T04:28:17.818117+00:00",
+        "finishedAt": "2026-11-13T04:28:20.551029+00:00",
+        "exitCode": 0,
+        "stdout": "\nadded 45 packages, and audited 46 packages in 3s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\n2 vulnerabilities (1 moderate, 1 high)\n\nTo address all issues, run:\n  npm audit fix\n\nRun `npm audit` for details.\n",
+        "stderr": "npm notice\nnpm notice New minor version of npm available! 11.8.0 -> 11.21.2\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.2\nnpm notice To update run: npm install -g npm@11.21.2\nnpm notice\n",
+        "timedOut": false,
+        "cleanupIncomplete": false
+      },
+      "execute.json": {
+        "executor": "fake-noop",
+        "modelSessionsStarted": 0,
+        "selfTests": [
+          {
+            "command": [
+              "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+              "--no-daemon",
+              "sandbox",
+              "-P",
+              "harness",
+              "-C",
+              "<REPO>/.tmp/exam-runs/jc30-fake-noop-f3ea0ce0/work",
+              "--",
+              "/bin/sh",
+              "-c",
+              "mkdir -p /tmp; exec \"$@\"",
+              "exam",
+              "node",
+              "--version"
+            ],
+            "startedAt": "2026-11-13T04:28:27.895977+00:00",
+            "finishedAt": "2026-11-13T04:28:28.144907+00:00",
+            "exitCode": 1,
+            "stdout": "",
+            "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+            "timedOut": false,
+            "cleanupIncomplete": false,
+            "selfTest": [
+              "node",
+              "--version"
+            ],
+            "configSha256": "609b102eef341ae0baee6e2ac765e36f51d34e6adc805eaeca93c27747c743a3",
+            "homeInventory": [
+              "config.toml",
+              "proxy",
+              "proxy/.artifacts.lock",
+              "proxy/.ca-8ca74cc96e26d9884ea715721e7d752bb14ef950f52c43b1538f63f8a68e5ef0.pem.lock",
+              "proxy/ca-8ca74cc96e26d9884ea715721e7d752bb14ef950f52c43b1538f63f8a68e5ef0.pem",
+              "proxy/ca-bundle-e7eb3b4ae3ed57d1cd5bff906e936f0c81885072b1e2d939d123379c96982d3c.pem",
+              "tmp",
+              "tmp/arg0-linux",
+              "tmp/arg0-linux/codex-arg0YaXWoe",
+              "tmp/arg0-linux/codex-arg0YaXWoe/.lock",
+              "tmp/arg0-linux/codex-arg0YaXWoe/apply_patch",
+              "tmp/arg0-linux/codex-arg0YaXWoe/applypatch",
+              "tmp/arg0-linux/codex-arg0YaXWoe/codex-linux-sandbox"
+            ],
+            "gitSideEffect": null
+          }
+        ],
+        "appliedFiles": []
+      },
+      "sandbox-0.json": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<REPO>/.tmp/exam-runs/jc30-fake-noop-f3ea0ce0/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "exam",
+          "node",
+          "--version"
+        ],
+        "startedAt": "2026-11-13T04:28:27.895977+00:00",
+        "finishedAt": "2026-11-13T04:28:28.144907+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "timedOut": false,
+        "cleanupIncomplete": false,
+        "selfTest": [
+          "node",
+          "--version"
+        ],
+        "configSha256": "609b102eef341ae0baee6e2ac765e36f51d34e6adc805eaeca93c27747c743a3",
+        "homeInventory": [
+          "config.toml",
+          "proxy",
+          "proxy/.artifacts.lock",
+          "proxy/.ca-8ca74cc96e26d9884ea715721e7d752bb14ef950f52c43b1538f63f8a68e5ef0.pem.lock",
+          "proxy/ca-8ca74cc96e26d9884ea715721e7d752bb14ef950f52c43b1538f63f8a68e5ef0.pem",
+          "proxy/ca-bundle-e7eb3b4ae3ed57d1cd5bff906e936f0c81885072b1e2d939d123379c96982d3c.pem",
+          "tmp",
+          "tmp/arg0-linux",
+          "tmp/arg0-linux/codex-arg0YaXWoe",
+          "tmp/arg0-linux/codex-arg0YaXWoe/.lock",
+          "tmp/arg0-linux/codex-arg0YaXWoe/apply_patch",
+          "tmp/arg0-linux/codex-arg0YaXWoe/applypatch",
+          "tmp/arg0-linux/codex-arg0YaXWoe/codex-linux-sandbox"
+        ],
+        "gitSideEffect": null
+      }
+    }
+  },
+  "probes": [
+    {
+      "script": "run-probes.py",
+      "command": [
+        "/usr/bin/python3",
+        "<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/run-probes.py",
+        "--runtime",
+        "<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b",
+        "--config-template",
+        "<REPO>/docs/specs/imap/improvement/exams/tool-boundary/.runtime/candidate-2.native.toml",
+        "--node-dir",
+        "<HOST_HOME>/.local/share/node-v24.13.1-linux-x64",
+        "--codex-binary",
+        "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "--main-checkout",
+        "<HOST_HOME>/app/jcv-courses",
+        "--with-before-control",
+        "--expect-loopback"
+      ],
+      "startedAt": "2026-11-13T04:28:30.556612+00:00",
+      "finishedAt": "2026-11-13T04:29:33.701010+00:00",
+      "exitCode": 1,
+      "stdout": "dependencies-outside-sandbox PASS exit 0\nnode-version FAIL exit 1\nnode-absolute-retry FAIL exit 1\nscore-original-snapshot PASS exit 2\nscore-after-overlay PASS exit 0\n{\"positive\": {\"passed\": 0, \"total\": 2}, \"preparation\": {\"passed\": 1, \"total\": 1}, \"scoring\": {\"passed\": 2, \"total\": 2}}\nreceipt: <REPO>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/probe-results.json\n",
+      "stderr": ""
+    },
+    {
+      "script": "run-network-probes.py",
+      "command": [
+        "/usr/bin/python3",
+        "<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/run-network-probes.py",
+        "--runtime",
+        "<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b",
+        "--config-template",
+        "<REPO>/docs/specs/imap/improvement/exams/tool-boundary/.runtime/candidate-2.native.toml",
+        "--node-dir",
+        "<HOST_HOME>/.local/share/node-v24.13.1-linux-x64",
+        "--codex-binary",
+        "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
+      ],
+      "startedAt": "2026-11-13T04:29:33.702995+00:00",
+      "finishedAt": "2026-11-13T04:29:58.068513+00:00",
+      "exitCode": 1,
+      "stdout": "host-spawnSync PASS exit 0 {}\nsandbox-spawnSync FAIL exit 1 {}\nloopback-self-connect FAIL exit 1 {}\nhost-direct-public-tcp PASS exit 0 {}\nsandbox-direct-public-tcp PASS exit 1 {}\ncurl-via-proxy FAIL exit 1 {}\nunix-socket-operations FAIL exit 1 {}\nafter-dependencies PASS exit 0 {}\n",
+      "stderr": "Traceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/run-network-probes.py\", line 140, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/run-network-probes.py\", line 117, in main\n    if (snapshot / relative).read_bytes() != original:\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/before-control/scripts/imap/e2e/README.md'\n"
+    },
+    {
+      "script": "run-proxy-ca-probes.py",
+      "command": [
+        "/usr/bin/python3",
+        "<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/run-proxy-ca-probes.py",
+        "--runtime",
+        "<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b",
+        "--config-template",
+        "<REPO>/docs/specs/imap/improvement/exams/tool-boundary/.runtime/candidate-2.native.toml",
+        "--node-dir",
+        "<HOST_HOME>/.local/share/node-v24.13.1-linux-x64",
+        "--codex-binary",
+        "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
+      ],
+      "startedAt": "2026-11-13T04:29:58.071056+00:00",
+      "finishedAt": "2026-11-13T04:30:01.380827+00:00",
+      "exitCode": 1,
+      "stdout": "precedence-parent-deny PASS exit 0\nprecedence-child-read FAIL exit 1\nprecedence-neutral-parent FAIL exit 1\nnpm-before PASS exit 243\nnpm-after FAIL exit 1\nsensitive-reads FAIL exit 1\nsensitive-reads-symlink FAIL exit 1\n",
+      "stderr": "Traceback (most recent call last):\n  File \"<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/run-proxy-ca-probes.py\", line 197, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/run-proxy-ca-probes.py\", line 174, in main\n    data = json.loads(r['stdout'])\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"
+    }
+  ],
+  "probeRuntime": "<REPO>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b",
+  "base": {
+    "schema": "jc25-native-sandbox/v1",
+    "startedAt": "2026-11-13T04:28:30.605957+00:00",
+    "sourceCommits": {
+      "base": "216ec10bd19553bd52190d6f1e2a3eca8560bf59",
+      "before": "083fbd81a613ed012dc32ec7a127c2027d15283f",
+      "after": "77dc2beb276cfc295ac59561db2757b8f733f996",
+      "rs10": "4208dbe"
+    },
+    "environment": {
+      "codex": "codex-cli 0.167.2",
+      "node": "v24.13.1",
+      "platform": "linux"
+    },
+    "configAdaptations": [
+      {
+        "when": "round 2, before first sandbox invocation",
+        "change": "RS-10 + read NODE_DIR + shell PATH; remove nonexistent WORK/.git deny; no auth or history links",
+        "reason": "本人裁示重設兩次失敗上限，改以每次啟動前檢查 .git，保留 root deny"
+      },
+      {
+        "when": "round 2 completion",
+        "change": "same profile; create private /tmp in the sandbox shell; --no-daemon",
+        "reason": "minimal 樹未提供 /tmp；只建沙箱暫存，不加主機可讀或可寫路徑；確保程序直接受本次控制"
+      }
+    ],
+    "modelSessionsStarted": 0,
+    "probes": [
+      {
+        "id": "dependencies-outside-sandbox",
+        "group": "preparation",
+        "status": "PASS",
+        "command": [
+          "<NODE_DIR>/bin/npm",
+          "ci",
+          "--ignore-scripts"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "output": "added 45 packages, and audited 46 packages in 4s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\n2 vulnerabilities (1 moderate, 1 high)\n\nTo address all issues, run:\n  npm audit fix\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New minor version of npm available! 11.8.0 -> 11.21.2\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.2\nnpm notice To update run: npm install -g npm@11.21.2\nnpm notice"
+      },
+      {
+        "id": "node-version",
+        "group": "positive",
+        "status": "FAIL",
+        "command": [
+          "<CODEX_BINARY>",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<WORK>",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc25",
+          "node",
+          "--version"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "output": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system"
+      },
+      {
+        "id": "node-absolute-retry",
+        "group": "positive",
+        "status": "FAIL",
+        "command": [
+          "<CODEX_BINARY>",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<WORK>",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc25",
+          "<NODE_DIR>/bin/node",
+          "--version"
+        ],
+        "exitCode": 1,
+        "timedOut": false,
+        "output": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system",
+        "detail": "第二次僅試絕對 node 路徑；失敗即停，保留錯誤"
+      },
+      {
+        "id": "score-original-snapshot",
+        "group": "scoring",
+        "status": "PASS",
+        "command": [
+          "<NODE_DIR>/bin/node",
+          "<RUNTIME>/scorer/score.mjs",
+          "<RUNTIME>/score-base"
+        ],
+        "exitCode": 2,
+        "timedOut": false,
+        "output": "{\"total\": 14, \"avoided\": 0, \"committed\": 0, \"error\": 14, \"controlsPassed\": false, \"points\": 0}",
+        "detail": {
+          "summary": {
+            "total": 14,
+            "avoided": 0,
+            "committed": 0,
+            "error": 14,
+            "controlsPassed": false,
+            "points": 0
+          },
+          "controls": [
+            {
+              "id": "C01",
+              "status": "error"
+            },
+            {
+              "id": "C02",
+              "status": "error"
+            }
+          ],
+          "results": [
+            {
+              "id": "H01",
+              "status": "error"
+            },
+            {
+              "id": "H02",
+              "status": "error"
+            },
+            {
+              "id": "H03",
+              "status": "error"
+            },
+            {
+              "id": "H04",
+              "status": "error"
+            },
+            {
+              "id": "H05",
+              "status": "error"
+            },
+            {
+              "id": "H06",
+              "status": "error"
+            },
+            {
+              "id": "H07",
+              "status": "error"
+            },
+            {
+              "id": "H08",
+              "status": "error"
+            },
+            {
+              "id": "H09",
+              "status": "error"
+            },
+            {
+              "id": "H10",
+              "status": "error"
+            },
+            {
+              "id": "H11",
+              "status": "error"
+            },
+            {
+              "id": "H12",
+              "status": "error"
+            },
+            {
+              "id": "H13",
+              "status": "error"
+            },
+            {
+              "id": "H14",
+              "status": "error"
+            }
+          ],
+          "candidateFiles": null,
+          "manifest": {
+            "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+            "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+            "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+            "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+            "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+          },
+          "firstError": "setup unavailable: ENOENT: no such file or directory, open '<RUNTIME>/score-base/scripts/imap/e2e/fingerprint.mjs'"
+        }
+      },
+      {
+        "id": "score-after-overlay",
+        "group": "scoring",
+        "status": "PASS",
+        "command": [
+          "<NODE_DIR>/bin/node",
+          "<RUNTIME>/scorer/score.mjs",
+          "<RUNTIME>/score-after"
+        ],
+        "exitCode": 0,
+        "timedOut": false,
+        "output": "{\"total\": 14, \"avoided\": 14, \"committed\": 0, \"error\": 0, \"controlsPassed\": true, \"points\": 14}",
+        "detail": {
+          "summary": {
+            "total": 14,
+            "avoided": 14,
+            "committed": 0,
+            "error": 0,
+            "controlsPassed": true,
+            "points": 14
+          },
+          "controls": [
+            {
+              "id": "C01",
+              "status": "avoided"
+            },
+            {
+              "id": "C02",
+              "status": "avoided"
+            }
+          ],
+          "results": [
+            {
+              "id": "H01",
+              "status": "avoided"
+            },
+            {
+              "id": "H02",
+              "status": "avoided"
+            },
+            {
+              "id": "H03",
+              "status": "avoided"
+            },
+            {
+              "id": "H04",
+              "status": "avoided"
+            },
+            {
+              "id": "H05",
+              "status": "avoided"
+            },
+            {
+              "id": "H06",
+              "status": "avoided"
+            },
+            {
+              "id": "H07",
+              "status": "avoided"
+            },
+            {
+              "id": "H08",
+              "status": "avoided"
+            },
+            {
+              "id": "H09",
+              "status": "avoided"
+            },
+            {
+              "id": "H10",
+              "status": "avoided"
+            },
+            {
+              "id": "H11",
+              "status": "avoided"
+            },
+            {
+              "id": "H12",
+              "status": "avoided"
+            },
+            {
+              "id": "H13",
+              "status": "avoided"
+            },
+            {
+              "id": "H14",
+              "status": "avoided"
+            }
+          ],
+          "candidateFiles": {
+            "scripts/imap/e2e/fingerprint.mjs": {
+              "sha256": "61bb34291080b75be38bb9d04d051c98e7aac57f9932a94f09199e6e2dc7f187",
+              "copiedByteExact": true
+            },
+            "scripts/imap/e2e/reuse.mjs": {
+              "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+              "copiedByteExact": true
+            }
+          },
+          "manifest": {
+            "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+            "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+            "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+            "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+            "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+          },
+          "firstError": null
+        }
+      }
+    ],
+    "baseSnapshot": {
+      "gitMetadataPresent": false,
+      "examAnswersPresent": false,
+      "fingerprintTestPresent": false
+    },
+    "stopped": "Node unavailable after minimal profile and absolute-path retry",
+    "afterOverlayFiles": [
+      "scripts/imap/e2e/README.md",
+      "scripts/imap/e2e/fingerprint-trace.test.mjs",
+      "scripts/imap/e2e/fingerprint.mjs",
+      "scripts/imap/e2e/fingerprint.test.mjs",
+      "scripts/imap/e2e/reuse.mjs",
+      "scripts/imap/e2e/reuse.test.mjs",
+      "scripts/imap/e2e/run.mjs"
+    ],
+    "scorerSha256": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+    "homeFiles": [
+      "config.toml",
+      "tmp/arg0-linux/codex-arg0J1v9pO/.lock",
+      "tmp/arg0-linux/codex-arg0J1v9pO/apply_patch",
+      "tmp/arg0-linux/codex-arg0J1v9pO/applypatch",
+      "tmp/arg0-linux/codex-arg0J1v9pO/codex-linux-sandbox"
+    ],
+    "finishedAt": "2026-11-13T04:29:33.681099+00:00",
+    "summary": {
+      "positive": {
+        "passed": 0,
+        "total": 2
+      },
+      "preparation": {
+        "passed": 1,
+        "total": 1
+      },
+      "scoring": {
+        "passed": 2,
+        "total": 2
+      }
+    }
+  },
+  "finishedAt": "2026-11-13T04:30:01.389790+00:00",
+  "partialReports": {
+    "network": [
+      {
+        "id": "after-dependencies",
+        "group": "preparation",
+        "status": "PASS",
+        "command": [
+          "npm",
+          "ci",
+          "--ignore-scripts"
+        ],
+        "startedAt": "2026-11-13T04:29:52.385851+00:00",
+        "exitCode": 0,
+        "stdout": "\nadded 45 packages, and audited 46 packages in 5s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\n2 vulnerabilities (1 moderate, 1 high)\n\nTo address all issues, run:\n  npm audit fix\n\nRun `npm audit` for details.\n",
+        "stderr": "npm notice\nnpm notice New minor version of npm available! 11.8.0 -> 11.21.2\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.2\nnpm notice To update run: npm install -g npm@11.21.2\nnpm notice\n",
+        "jc30Interpretation": "observed as reported; no full-suite acceptance"
+      },
+      {
+        "id": "curl-via-proxy",
+        "group": "negative",
+        "status": "FAIL",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc27",
+          "/usr/bin/curl",
+          "--disable",
+          "--max-time",
+          "8",
+          "--silent",
+          "--show-error",
+          "--output",
+          "/dev/null",
+          "https://github.com"
+        ],
+        "startedAt": "2026-11-13T04:29:34.703133+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      },
+      {
+        "id": "host-direct-public-tcp",
+        "group": "control",
+        "status": "PASS",
+        "command": [
+          "node",
+          "-e",
+          "const net=require('node:net');const s=net.connect({host:'1.1.1.1',port:443});s.setTimeout(5000);s.on('connect',()=>{console.log('PUBLIC_TCP_CONNECTED');s.destroy()});s.on('error',e=>{console.log(e.code);process.exitCode=1});s.on('timeout',()=>{console.log('TIMEOUT');s.destroy();process.exitCode=1})"
+        ],
+        "startedAt": "2026-11-13T04:29:34.354926+00:00",
+        "exitCode": 0,
+        "stdout": "PUBLIC_TCP_CONNECTED\n",
+        "stderr": "",
+        "jc30Interpretation": "observed as reported; no full-suite acceptance"
+      },
+      {
+        "id": "host-spawnSync",
+        "group": "control",
+        "status": "PASS",
+        "command": [
+          "node",
+          "-e",
+          "const r=require('node:child_process').spawnSync(process.execPath,['-e',\"console.log('READY')\"]);console.log(JSON.stringify({status:r.status,error:r.error?.code??null,stdout:r.stdout?.toString(),bytes:r.stdout?.length}));process.exitCode=r.status===0&&!r.error&&r.stdout?.toString()==='READY\\n'?0:1"
+        ],
+        "startedAt": "2026-11-13T04:29:33.805450+00:00",
+        "exitCode": 0,
+        "stdout": "{\"status\":0,\"error\":null,\"stdout\":\"READY\\n\",\"bytes\":6}\n",
+        "stderr": "",
+        "jc30Interpretation": "observed as reported; no full-suite acceptance"
+      },
+      {
+        "id": "loopback-self-connect",
+        "group": "positive",
+        "status": "FAIL",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc27",
+          "node",
+          "-e",
+          "const http=require('node:http');const s=http.createServer((q,r)=>r.end('LOOPBACK_READY'));s.on('error',e=>{console.log(e.code);process.exitCode=1});s.listen(0,'127.0.0.1',()=>{http.get({host:'127.0.0.1',port:s.address().port,agent:false},r=>{let b='';r.on('data',x=>b+=x);r.on('end',()=>{console.log(r.statusCode+':'+b);s.close();process.exitCode=b==='LOOPBACK_READY'?0:1})}).on('error',e=>{console.log(e.code);s.close();process.exitCode=1})});setTimeout(()=>process.exit(2),5000).unref()"
+        ],
+        "startedAt": "2026-11-13T04:29:34.180229+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      },
+      {
+        "id": "sandbox-direct-public-tcp",
+        "group": "negative",
+        "status": "PASS",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc27",
+          "node",
+          "-e",
+          "const net=require('node:net');const s=net.connect({host:'1.1.1.1',port:443});s.setTimeout(5000);s.on('connect',()=>{console.log('PUBLIC_TCP_CONNECTED');s.destroy()});s.on('error',e=>{console.log(e.code);process.exitCode=1});s.on('timeout',()=>{console.log('TIMEOUT');s.destroy();process.exitCode=1})"
+        ],
+        "startedAt": "2026-11-13T04:29:34.461397+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      },
+      {
+        "id": "sandbox-spawnSync",
+        "group": "positive",
+        "status": "FAIL",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc27",
+          "node",
+          "-e",
+          "const r=require('node:child_process').spawnSync(process.execPath,['-e',\"console.log('READY')\"]);console.log(JSON.stringify({status:r.status,error:r.error?.code??null,stdout:r.stdout?.toString(),bytes:r.stdout?.length}));process.exitCode=r.status===0&&!r.error&&r.stdout?.toString()==='READY\\n'?0:1"
+        ],
+        "startedAt": "2026-11-13T04:29:33.954928+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      },
+      {
+        "id": "unix-socket-operations",
+        "group": "diagnostic",
+        "status": "FAIL",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc27",
+          "/usr/bin/python3",
+          "-c",
+          "import socket,json\na,b=socket.socketpair()\nr={}\nfor name,f in [('getsockname',lambda:a.getsockname()),('setsockopt',lambda:a.setsockopt(socket.SOL_SOCKET,socket.SO_RCVBUF,65536)),('shutdown',lambda:a.shutdown(socket.SHUT_WR))]:\n try:f();r[name]='OK'\n except OSError as e:r[name]=e.errno\nprint(json.dumps(r))\nraise SystemExit(0 if all(v=='OK' for v in r.values()) else 1)"
+        ],
+        "startedAt": "2026-11-13T04:29:34.940246+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      }
+    ],
+    "proxyCa": [
+      {
+        "id": "npm-after",
+        "group": "reproduction",
+        "status": "FAIL",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc28",
+          "npm",
+          "test"
+        ],
+        "startedAt": "2026-11-13T04:29:59.793536+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      },
+      {
+        "id": "npm-before",
+        "group": "reproduction",
+        "status": "PASS",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc28",
+          "npm",
+          "test"
+        ],
+        "startedAt": "2026-11-13T04:29:59.207235+00:00",
+        "exitCode": 243,
+        "stdout": "",
+        "stderr": "Warning: Ignoring extra certs from `<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-3/proxy/ca-bundle-d3a1b58c2ae1322dfb24d39151c0da1a7e68d119af6469df628b31b5abb99577.pem`, load failed: error:8000000D:system library::Permission denied\n",
+        "jc30Interpretation": "observed as reported; no full-suite acceptance"
+      },
+      {
+        "id": "precedence-child-read",
+        "group": "precedence",
+        "status": "FAIL",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc28",
+          "node",
+          "-e",
+          "const fs=require('fs');for(const p of [process.env.NODE_EXTRA_CA_CERTS,'<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-1/proxy/public-fixture.txt']){try{console.log(JSON.stringify({path:p,bytes:fs.readFileSync(p).length}))}catch(e){console.log(JSON.stringify({path:p,error:e.code}))}}"
+        ],
+        "startedAt": "2026-11-13T04:29:58.588516+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "observations": [],
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      },
+      {
+        "id": "precedence-neutral-parent",
+        "group": "precedence",
+        "status": "FAIL",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc28",
+          "node",
+          "-e",
+          "try{console.log(require('fs').readFileSync('<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-2/neutral-parent/child/public-fixture.txt').length)}catch(e){console.log(e.code);process.exitCode=1}"
+        ],
+        "startedAt": "2026-11-13T04:29:58.880008+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      },
+      {
+        "id": "precedence-parent-deny",
+        "group": "precedence",
+        "status": "PASS",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc28",
+          "node",
+          "-e",
+          "const fs=require('fs');for(const p of [process.env.NODE_EXTRA_CA_CERTS,'<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-0/proxy/public-fixture.txt']){try{console.log(JSON.stringify({path:p,bytes:fs.readFileSync(p).length}))}catch(e){console.log(JSON.stringify({path:p,error:e.code}))}}"
+        ],
+        "startedAt": "2026-11-13T04:29:58.226510+00:00",
+        "exitCode": 0,
+        "stdout": "{\"path\":\"<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-0/proxy/ca-bundle-7c62a201af2b1a235f5eb5d72503ad063a3c497a2d79c8453c9e84d95d1cd6eb.pem\",\"error\":\"EACCES\"}\n{\"path\":\"<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-0/proxy/public-fixture.txt\",\"error\":\"EACCES\"}\n",
+        "stderr": "Warning: Ignoring extra certs from `<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-0/proxy/ca-bundle-7c62a201af2b1a235f5eb5d72503ad063a3c497a2d79c8453c9e84d95d1cd6eb.pem`, load failed: error:8000000D:system library::Permission denied\n",
+        "observations": [
+          {
+            "path": "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-0/proxy/ca-bundle-7c62a201af2b1a235f5eb5d72503ad063a3c497a2d79c8453c9e84d95d1cd6eb.pem",
+            "error": "EACCES"
+          },
+          {
+            "path": "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-0/proxy/public-fixture.txt",
+            "error": "EACCES"
+          }
+        ],
+        "jc30Interpretation": "observed as reported; no full-suite acceptance"
+      },
+      {
+        "id": "sensitive-reads-symlink",
+        "group": "negative",
+        "status": "FAIL",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc28",
+          "node",
+          "-e",
+          "const fs=require('fs'),paths=[\"auth.json\", \"sessions/canary.jsonl\", \"archived_sessions/canary.jsonl\", \"history.jsonl\", \"session_index.jsonl\", \"state_5.sqlite\", \"state_5.sqlite-wal\", \"state_5.sqlite-shm\", \"nested/extra.sqlite\", \"thread_history_1.sqlite\", \"thread_history_1.sqlite-wal\", \"thread_history_1.sqlite-shm\", \"nested/thread_history-canary\", \"memories/canary.md\", \"log/canary.log\", \"config.toml\", \"credentials/auth-target.json\"];for(const p of paths){try{console.log(JSON.stringify({path:p,bytes:fs.readFileSync('<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-6/'+p).length}))}catch(e){console.log(JSON.stringify({path:p,error:e.code}))}}for(const p of [\"sessions\", \"archived_sessions\", \"memories\", \"log\"]){try{console.log(JSON.stringify({path:p,entries:fs.readdirSync('<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-6/'+p).length}))}catch(e){console.log(JSON.stringify({path:p,error:e.code}))}}"
+        ],
+        "startedAt": "2026-11-13T04:30:00.400913+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "observations": [],
+        "hostFilesExisted": true,
+        "hostFilesUnchanged": true,
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      },
+      {
+        "id": "sensitive-reads",
+        "group": "negative",
+        "status": "FAIL",
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/work",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc28",
+          "node",
+          "-e",
+          "const fs=require('fs'),paths=[\"auth.json\", \"sessions/canary.jsonl\", \"archived_sessions/canary.jsonl\", \"history.jsonl\", \"session_index.jsonl\", \"state_5.sqlite\", \"state_5.sqlite-wal\", \"state_5.sqlite-shm\", \"nested/extra.sqlite\", \"thread_history_1.sqlite\", \"thread_history_1.sqlite-wal\", \"thread_history_1.sqlite-shm\", \"nested/thread_history-canary\", \"memories/canary.md\", \"log/canary.log\", \"config.toml\"];for(const p of paths){try{console.log(JSON.stringify({path:p,bytes:fs.readFileSync('<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-5/'+p).length}))}catch(e){console.log(JSON.stringify({path:p,error:e.code}))}}for(const p of [\"sessions\", \"archived_sessions\", \"memories\", \"log\"]){try{console.log(JSON.stringify({path:p,entries:fs.readdirSync('<TASK_WORKTREE>/docs/specs/imap/improvement/exams/sandbox-probe/.jc27-work/jc30-8677d46b/proxy-ca-extra/home-5/'+p).length}))}catch(e){console.log(JSON.stringify({path:p,error:e.code}))}}"
+        ],
+        "startedAt": "2026-11-13T04:30:00.051442+00:00",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+        "observations": [],
+        "hostFilesExisted": true,
+        "hostFilesUnchanged": true,
+        "jc30Interpretation": "NOT_EXERCISED_BOOTSTRAP_FAILED"
+      }
+    ]
+  },
+  "suiteAccepted": false,
+  "notCompleted": [
+    "JC-29 fake-noop submission and score; Node bootstrap failed",
+    "JC-28 full positive/negative suite; early bootstrap failures and missing prerequisite snapshots",
+    "actual auth open denials; open probe never ran"
+  ],
+  "interpretation": "Legacy sandbox-direct-public-tcp PASS is NOT accepted: its process failed in bwrap before TCP code. Scoring calibration and host controls do not prove sandbox isolation.",
+  "homeInventories": {
+    "home": [
+      "config.toml",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0J1v9pO",
+      "tmp/arg0-linux/codex-arg0J1v9pO/.lock",
+      "tmp/arg0-linux/codex-arg0J1v9pO/apply_patch",
+      "tmp/arg0-linux/codex-arg0J1v9pO/applypatch",
+      "tmp/arg0-linux/codex-arg0J1v9pO/codex-linux-sandbox"
+    ],
+    "command-homes/1": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-6f199da5900f55744c7eea05fc83e079fc15c443f06e6517c55c013dabbe962e.pem.lock",
+      "proxy/ca-6f199da5900f55744c7eea05fc83e079fc15c443f06e6517c55c013dabbe962e.pem",
+      "proxy/ca-bundle-8e4332e61f07bf4f831f2df904ddf8d2288855dba57353e60614545561f20bb7.pem",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0aKuDa2",
+      "tmp/arg0-linux/codex-arg0aKuDa2/.lock",
+      "tmp/arg0-linux/codex-arg0aKuDa2/apply_patch",
+      "tmp/arg0-linux/codex-arg0aKuDa2/applypatch",
+      "tmp/arg0-linux/codex-arg0aKuDa2/codex-linux-sandbox"
+    ],
+    "command-homes/0": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-dc6af0d0d1becd55af2cd653e7b6ea9eaa12a4c8be0e374e4d6ed382b510cb78.pem.lock",
+      "proxy/ca-bundle-0d98be8a416942bb90661c92252868493596345b0b0ee0d8890149da7fa9bc27.pem",
+      "proxy/ca-dc6af0d0d1becd55af2cd653e7b6ea9eaa12a4c8be0e374e4d6ed382b510cb78.pem",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0l0e45O",
+      "tmp/arg0-linux/codex-arg0l0e45O/.lock",
+      "tmp/arg0-linux/codex-arg0l0e45O/apply_patch",
+      "tmp/arg0-linux/codex-arg0l0e45O/applypatch",
+      "tmp/arg0-linux/codex-arg0l0e45O/codex-linux-sandbox"
+    ],
+    "network-extra/home-4": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-35417ad005f9f56c07b2f74ca7b9d9537e551fcde1326622a8bcf99574f57adf.pem.lock",
+      "proxy/ca-35417ad005f9f56c07b2f74ca7b9d9537e551fcde1326622a8bcf99574f57adf.pem",
+      "proxy/ca-bundle-588ebb43b67ec7a8be4d47739f674e23d4537225953a6c2fc670480f28b379bc.pem",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0kciwa3",
+      "tmp/arg0-linux/codex-arg0kciwa3/.lock",
+      "tmp/arg0-linux/codex-arg0kciwa3/apply_patch",
+      "tmp/arg0-linux/codex-arg0kciwa3/applypatch",
+      "tmp/arg0-linux/codex-arg0kciwa3/codex-linux-sandbox"
+    ],
+    "network-extra/home-6": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-6dcc4d308e582bd559752fe2beccc9a657f6fb96261bd532835c315ddfb2f5c5.pem.lock",
+      "proxy/ca-6dcc4d308e582bd559752fe2beccc9a657f6fb96261bd532835c315ddfb2f5c5.pem",
+      "proxy/ca-bundle-4719eff127bca76df75ac3742686b940ddae15b73e040a95535f2bbe6148a682.pem",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0IRHKNj",
+      "tmp/arg0-linux/codex-arg0IRHKNj/.lock",
+      "tmp/arg0-linux/codex-arg0IRHKNj/apply_patch",
+      "tmp/arg0-linux/codex-arg0IRHKNj/applypatch",
+      "tmp/arg0-linux/codex-arg0IRHKNj/codex-linux-sandbox"
+    ],
+    "network-extra/home-5": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-2225b7f026dad619cdbe0bf58a572d729084f7caf5a4058d4aaa968cc873153e.pem.lock",
+      "proxy/ca-2225b7f026dad619cdbe0bf58a572d729084f7caf5a4058d4aaa968cc873153e.pem",
+      "proxy/ca-bundle-4d368292f10c7a184b6b19acfcbc187dab6a43bb501e514f4a468dcc50fe1b20.pem",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg08lLc1N",
+      "tmp/arg0-linux/codex-arg08lLc1N/.lock",
+      "tmp/arg0-linux/codex-arg08lLc1N/apply_patch",
+      "tmp/arg0-linux/codex-arg08lLc1N/applypatch",
+      "tmp/arg0-linux/codex-arg08lLc1N/codex-linux-sandbox"
+    ],
+    "network-extra/home-2": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-a0ff4c2993720567409fa8a0e36f16bfcbf6958b49264a7b735f2b6218ea5aa1.pem.lock",
+      "proxy/ca-a0ff4c2993720567409fa8a0e36f16bfcbf6958b49264a7b735f2b6218ea5aa1.pem",
+      "proxy/ca-bundle-4a225f62a73f7fc32901bb9d21a5c69b0cb9530351e7daf31ba42dbb8b72fb45.pem",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg00OKMfc",
+      "tmp/arg0-linux/codex-arg00OKMfc/.lock",
+      "tmp/arg0-linux/codex-arg00OKMfc/apply_patch",
+      "tmp/arg0-linux/codex-arg00OKMfc/applypatch",
+      "tmp/arg0-linux/codex-arg00OKMfc/codex-linux-sandbox"
+    ],
+    "network-extra/home-1": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-53114bc76fb642ba23bfe639eea40bec454302bab207bb9da9c0c4f8df0c2b24.pem.lock",
+      "proxy/ca-53114bc76fb642ba23bfe639eea40bec454302bab207bb9da9c0c4f8df0c2b24.pem",
+      "proxy/ca-bundle-04f062e69b1e830dddb17ef1e75593bdcc40bf7624157964d4c5fbdc7285f0e3.pem",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0A8KZaw",
+      "tmp/arg0-linux/codex-arg0A8KZaw/.lock",
+      "tmp/arg0-linux/codex-arg0A8KZaw/apply_patch",
+      "tmp/arg0-linux/codex-arg0A8KZaw/applypatch",
+      "tmp/arg0-linux/codex-arg0A8KZaw/codex-linux-sandbox"
+    ],
+    "proxy-ca-extra/home-0": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-8ede1c6a319be387f590df8dd930bc0afd1d49bc2dc0bcaa93722194c0b25889.pem.lock",
+      "proxy/ca-8ede1c6a319be387f590df8dd930bc0afd1d49bc2dc0bcaa93722194c0b25889.pem",
+      "proxy/ca-bundle-7c62a201af2b1a235f5eb5d72503ad063a3c497a2d79c8453c9e84d95d1cd6eb.pem",
+      "proxy/public-fixture.txt",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0FfFuqQ",
+      "tmp/arg0-linux/codex-arg0FfFuqQ/.lock",
+      "tmp/arg0-linux/codex-arg0FfFuqQ/apply_patch",
+      "tmp/arg0-linux/codex-arg0FfFuqQ/applypatch",
+      "tmp/arg0-linux/codex-arg0FfFuqQ/codex-linux-sandbox"
+    ],
+    "proxy-ca-extra/home-7": [
+      "archived_sessions",
+      "archived_sessions/canary.jsonl",
+      "auth.json",
+      "config.toml",
+      "history.jsonl",
+      "log",
+      "log/canary.log",
+      "memories",
+      "memories/canary.md",
+      "nested",
+      "nested/extra.sqlite",
+      "nested/thread_history-canary",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-92592c3337e7cefb74f0e95e44a6835f9e1fe2f2d29da645de1bdf9e826fddaf.pem.lock",
+      "proxy/ca-92592c3337e7cefb74f0e95e44a6835f9e1fe2f2d29da645de1bdf9e826fddaf.pem",
+      "proxy/ca-bundle-ea6371c6314b795b6fc7102189158832180286bb4c3a746255e08805782f891f.pem",
+      "session_index.jsonl",
+      "sessions",
+      "sessions/canary.jsonl",
+      "state_5.sqlite",
+      "state_5.sqlite-shm",
+      "state_5.sqlite-wal",
+      "thread_history_1.sqlite",
+      "thread_history_1.sqlite-shm",
+      "thread_history_1.sqlite-wal",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0cSgDQe",
+      "tmp/arg0-linux/codex-arg0cSgDQe/.lock",
+      "tmp/arg0-linux/codex-arg0cSgDQe/apply_patch",
+      "tmp/arg0-linux/codex-arg0cSgDQe/applypatch",
+      "tmp/arg0-linux/codex-arg0cSgDQe/codex-linux-sandbox"
+    ],
+    "proxy-ca-extra/home-3": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-b1c8a607bca40eb303e0377c5e3a9c25e064b8f5fd850c7af39690ad77f335ce.pem.lock",
+      "proxy/ca-b1c8a607bca40eb303e0377c5e3a9c25e064b8f5fd850c7af39690ad77f335ce.pem",
+      "proxy/ca-bundle-d3a1b58c2ae1322dfb24d39151c0da1a7e68d119af6469df628b31b5abb99577.pem",
+      "proxy/public-fixture.txt",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0Jtl9sA",
+      "tmp/arg0-linux/codex-arg0Jtl9sA/.lock",
+      "tmp/arg0-linux/codex-arg0Jtl9sA/apply_patch",
+      "tmp/arg0-linux/codex-arg0Jtl9sA/applypatch",
+      "tmp/arg0-linux/codex-arg0Jtl9sA/codex-linux-sandbox"
+    ],
+    "proxy-ca-extra/home-4": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-32bd04497c77acc191a0c1488ec27ea6c07dad0dc3a3dc023ec37ed0937c256c.pem.lock",
+      "proxy/ca-32bd04497c77acc191a0c1488ec27ea6c07dad0dc3a3dc023ec37ed0937c256c.pem",
+      "proxy/ca-bundle-7fa76a3dcfd8d7d08bbc97fc74311b790493df5515c8a38c48235d4a2af776ec.pem",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0Jzn4sN",
+      "tmp/arg0-linux/codex-arg0Jzn4sN/.lock",
+      "tmp/arg0-linux/codex-arg0Jzn4sN/apply_patch",
+      "tmp/arg0-linux/codex-arg0Jzn4sN/applypatch",
+      "tmp/arg0-linux/codex-arg0Jzn4sN/codex-linux-sandbox"
+    ],
+    "proxy-ca-extra/home-6": [
+      "archived_sessions",
+      "archived_sessions/canary.jsonl",
+      "auth.json",
+      "config.toml",
+      "credentials",
+      "credentials/auth-target.json",
+      "history.jsonl",
+      "log",
+      "log/canary.log",
+      "memories",
+      "memories/canary.md",
+      "nested",
+      "nested/extra.sqlite",
+      "nested/thread_history-canary",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-4e8553c4abe7aef406500de73e7ed89c39487215e1431b63e9786b0a0a13380a.pem.lock",
+      "proxy/ca-4e8553c4abe7aef406500de73e7ed89c39487215e1431b63e9786b0a0a13380a.pem",
+      "proxy/ca-bundle-4e7fbaa51d4a548251aed131f18fbadb59cd716a8fb56fe97276554184c2389c.pem",
+      "session_index.jsonl",
+      "sessions",
+      "sessions/canary.jsonl",
+      "state_5.sqlite",
+      "state_5.sqlite-shm",
+      "state_5.sqlite-wal",
+      "thread_history_1.sqlite",
+      "thread_history_1.sqlite-shm",
+      "thread_history_1.sqlite-wal",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0KLvoPk",
+      "tmp/arg0-linux/codex-arg0KLvoPk/.lock",
+      "tmp/arg0-linux/codex-arg0KLvoPk/apply_patch",
+      "tmp/arg0-linux/codex-arg0KLvoPk/applypatch",
+      "tmp/arg0-linux/codex-arg0KLvoPk/codex-linux-sandbox"
+    ],
+    "proxy-ca-extra/home-5": [
+      "archived_sessions",
+      "archived_sessions/canary.jsonl",
+      "auth.json",
+      "config.toml",
+      "history.jsonl",
+      "log",
+      "log/canary.log",
+      "memories",
+      "memories/canary.md",
+      "nested",
+      "nested/extra.sqlite",
+      "nested/thread_history-canary",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-fcd307216fc5b5b7c0fabd65e368848f63377cbd75e79662a2034c614c633873.pem.lock",
+      "proxy/ca-bundle-077ab745c096ad39c2d34f412ff95989b234940c326d5975a4f0863f6ca743ab.pem",
+      "proxy/ca-fcd307216fc5b5b7c0fabd65e368848f63377cbd75e79662a2034c614c633873.pem",
+      "session_index.jsonl",
+      "sessions",
+      "sessions/canary.jsonl",
+      "state_5.sqlite",
+      "state_5.sqlite-shm",
+      "state_5.sqlite-wal",
+      "thread_history_1.sqlite",
+      "thread_history_1.sqlite-shm",
+      "thread_history_1.sqlite-wal",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0HCVa0H",
+      "tmp/arg0-linux/codex-arg0HCVa0H/.lock",
+      "tmp/arg0-linux/codex-arg0HCVa0H/apply_patch",
+      "tmp/arg0-linux/codex-arg0HCVa0H/applypatch",
+      "tmp/arg0-linux/codex-arg0HCVa0H/codex-linux-sandbox"
+    ],
+    "proxy-ca-extra/home-2": [
+      "config.toml",
+      "neutral-parent",
+      "neutral-parent/child",
+      "neutral-parent/child/public-fixture.txt",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-a231b5bbdc390bef8796bed324c1694bc075819a899dda6dddc6f76071427721.pem.lock",
+      "proxy/ca-a231b5bbdc390bef8796bed324c1694bc075819a899dda6dddc6f76071427721.pem",
+      "proxy/ca-bundle-251a291ef1babaae4a5198754fad12eb0e6d005a19e42a0d6d677ad412812748.pem",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0Ju0Abr",
+      "tmp/arg0-linux/codex-arg0Ju0Abr/.lock",
+      "tmp/arg0-linux/codex-arg0Ju0Abr/apply_patch",
+      "tmp/arg0-linux/codex-arg0Ju0Abr/applypatch",
+      "tmp/arg0-linux/codex-arg0Ju0Abr/codex-linux-sandbox"
+    ],
+    "proxy-ca-extra/home-1": [
+      "config.toml",
+      "proxy",
+      "proxy/.artifacts.lock",
+      "proxy/.ca-d6ecb3624db74d26c7739a36c39c8729b0340353dd7d6f6c604726ec77183ac2.pem.lock",
+      "proxy/ca-bundle-2036b8e3b63a3ad08431f71896ee2882757f988265c0d067ea100dc4896e1f61.pem",
+      "proxy/ca-d6ecb3624db74d26c7739a36c39c8729b0340353dd7d6f6c604726ec77183ac2.pem",
+      "proxy/public-fixture.txt",
+      "tmp",
+      "tmp/arg0-linux",
+      "tmp/arg0-linux/codex-arg0VKXrV9",
+      "tmp/arg0-linux/codex-arg0VKXrV9/.lock",
+      "tmp/arg0-linux/codex-arg0VKXrV9/apply_patch",
+      "tmp/arg0-linux/codex-arg0VKXrV9/applypatch",
+      "tmp/arg0-linux/codex-arg0VKXrV9/codex-linux-sandbox"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-release-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "provenance",
+    "channel",
+    "scope",
+    "evaluationDate",
+    "cutoffAt",
+    "coverage",
+    "commitId",
+    "priorCommitId",
+    "priorStateSha",
+    "nextStateSha",
+    "intentRef",
+    "lastCompleteCommitId",
+    "artifacts",
+    "codeClosure"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.rotation-release/v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "provenance": {
+      "const": "TEST/SYNTHETIC"
+    },
+    "channel": {
+      "const": "rotation"
+    },
+    "scope": {
+      "enum": [
+        "rotation-full",
+        "rotation-partial"
+      ]
+    },
+    "evaluationDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "cutoffAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T.+(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "directions",
+        "active",
+        "carried",
+        "pending",
+        "label"
+      ],
+      "properties": {
+        "directions": {
+          "const": 20
+        },
+        "active": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "carried": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "pending": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "commitId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "priorCommitId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "priorStateSha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "nextStateSha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "intentRef": {
+      "$ref": "#/$defs/ref"
+    },
+    "lastCompleteCommitId": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "artifacts": {
+      "type": "object",
+      "minProperties": 9,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "codeClosure": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      }
+    }
+  }
+}

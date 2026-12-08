@@ -1,0 +1,1 @@
+IMAP-R027 cap40 exact runtime artifact from PR20 c0cf221. Runtime delta versus9ddea217: DAILY_LIMIT20 to40 only; required provenance manifest accepted by continuation4. No rebuild/publish. SHA256SUMS included. Private O1 rollback target9ddea217.

@@ -1,0 +1,43 @@
+{
+  "schema": "imap.p05-restore/v1",
+  "status": "PASS",
+  "startedAt": "2026-10-08T11:38:52.598938+00:00",
+  "completedAt": "2026-10-08T11:39:20.776360+00:00",
+  "clonePath": "/tmp/imap-p05-github-restore-t2ne11am/repo",
+  "sourceRemote": "https://github.com/qw2811569/jcv-courses.git",
+  "branch": "feat/imap-p0.5-archive",
+  "commitSha": "be6b93bd27f4284503cd05fbec9ca4e6f022324e",
+  "freshDirectory": true,
+  "cloneWorkingTreeClean": true,
+  "archive": {
+    "status": "PASS",
+    "files": 1414,
+    "bytes": 374667012,
+    "supplementalFiles": 1,
+    "supplementalBytes": 52646,
+    "inventoryFiles": 1415,
+    "externalFiles": 2,
+    "triageSha256": "e1c56a3c7de21d4aaac92fd7740cf59c7b46facb99ead96c34f38b6ac777d14c"
+  },
+  "research": {
+    "status": "PASS",
+    "files": 91,
+    "bytes": 5629389,
+    "supplementalFiles": 0,
+    "supplementalBytes": 0,
+    "inventoryFiles": 91,
+    "externalFiles": 1
+  },
+  "triageSha256": "e1c56a3c7de21d4aaac92fd7740cf59c7b46facb99ead96c34f38b6ac777d14c",
+  "p0ProvenanceManifestHashes": {
+    "retired-market-wide-manifest.json": "d8b4dc752a75652a674276c0d4688eacde0250588c2786b57f1f01f0fc664dce",
+    "observer-929-input-graph.json": "f83dd34a5d2ce274aa509b966a9138d1d2927bcffa8209c4318b8804015757d1"
+  },
+  "researchManifestSha256": "df6619f32550e34c7eb6979f8c4f13aadc5ecea16634593ee9295c0dc807e474",
+  "verifyRestoreTests": {
+    "status": "PASS",
+    "tests": 17
+  },
+  "restoreReads": "Only clone files; no retired source paths or old Git HEAD state read",
+  "scope": "Inventory, bytes, SHA256, external dependency mapping and pinned triage; no runtime replay or deployment claim"
+}

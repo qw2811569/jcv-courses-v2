@@ -1,0 +1,46 @@
+## 結論：N1 已修，新版 harness 判 PASS，正式本機對照可以開始
+
+這只代表「工具可信」，不代表實驗結論成立，也不是遠端或正式 GO。另外有兩個非 blocker，各改 1 行。它們只影響失敗時留不留得下證據，不會造成假的 `completed=true`。正式跑會跑很久，建議開跑前順手補。
+
+## N1 逐條追過（只讀 source，沒跑測試）
+
+**主要情境：worker 起來後自己死掉（例如 prctl 回 72）**
+- `startPressure` 先正常 resolve。5 秒後 `verify()` 丟出 `PRESSURE_WORKER_EXITED_EARLY`，這時兩個 case 都已經停在 `:65` 等 `pressureReady`。
+- `boundedTask` 是 `Promise.race`，會把同一個 error 物件原樣傳回來，所以 `:70` 的 identity 比對成立。case 記成 `HARNESS_ERROR`，不會算進頁面 FAIL。
+- 兩個 case 都由 `allSettled` 收完後，`:81` 的 `await pressureReady` 再丟一次錯，走到 `:83` 變成 fatal、exit 2。收據寫 `completed=false`，`groups.stress.harnessErrors=2`，`pageFailures` 沒有被灌水。
+
+**其他路徑**
+- worker 在 case 進行中死掉：`:81` 的 `pressure?.verify()` 會抓到，變 fatal。
+- 單一 case 因 `OBSERVATION_INVALID` 失敗：`allSettled` 會等另一個 case 在壓力還在的情況下跑完，才丟 fatal。所以不會有「提前撤壓後混著測」的情況。
+- 雙保險：就算 case 被誤分類成 FAIL（例如逾時），`:81` 仍然會變 fatal。而 `completed` 要同時滿足 `!fatal && !harnessErrors` 才會是 true，所以假的完成不可能出現。
+
+**順手項目，都已確認**
+- ABBA：奇數組 low 先跑，偶數組 stress 先跑，各 10 組。stress 接 low 的次數從 19 次降到 10 次，等冷卻（連續 60 秒 load1<8）的次數也跟著變少。
+- `observation.mjs:20`：排隊之前就先 `JSON.stringify`，排隊後內容再被改也不會寫進檔案。
+- runtime 綁定：manifest 篩出 78 個檔，就是 77 個 IMAP 檔加 1 個 `frozen-inputs/.../score-engine.mjs`（`52d9e92a`），開工和收尾都會驗。
+- 版本：Node `v24.13.1`、`ajv` 8.20.0 都能被 `createRequire` 解析。如果解析不到，收尾時會在寫收據前就 crash，所以我特別查了這點。
+- diff 只動 2 個檔，`lecture/` 和 `workers.mjs` 都沒碰。3 秒、120 秒、600 秒和資源門檻都沒改。
+
+## 非 blocker（建議開跑前補）
+
+**R1｜`:51` 壓力「啟動」很快就失敗時，process 直接 crash，不會走 fatal**
+- 觸發條件：`spawn` 出錯（ENOENT、EAGAIN、ENOMEM），`pressureReady` 在幾毫秒內就 reject。這時兩個 case 都還在 `newContext`，還沒有人掛上處理函式。Node 24 預設把這種「沒人接的 reject」當成未捕捉錯誤，直接結束 process。我用一行 Node 確認過：`exit 1`，後面才掛上的 catch 根本不會執行。
+- 結果：exit 1（和「有頁面 FAIL」是同一個 exit code），finally 不會執行，沒有 `receipt.json`。不會產生假的完成，但收據和 low-load trace 都沒了。
+- 修法：在 `:51` 之後加一行 `pressureReady.catch(()=>{});`。這一行只是把這個 promise 標記成「有人處理」，`:65` 和 `:81` 的 await 照樣會拿到錯誤，和之前移除的「吞錯」寫法不一樣。
+
+**R2｜`:81` 走 fatal 時，`pressure-workers.json` 不會寫出最後失敗那一批**
+- 原因：`writeFile` 寫在內層 try/finally 後面，例外丟出來就跳過了。那一批每個 PID 的 exitCode/signal（例如 72、73 或 SIGKILL，這正是判斷 worker 為什麼死掉的證據）只留在記憶體裡。
+- 修法：把寫入搬進內層 finally，或在 `:85` 的 `stopPressure()` 之後再寫一次。
+
+## 限制，照實說
+
+- `reveal-diagnostic.mjs` 本身沒有單元測試。那 21 個測試只涵蓋 observation、pressure、workers 這三個模組。N1 的錯誤路徑是我讀 code 驗的，沒有實際跑過。
+- c6c2341 的 smoke 跑的是 `run.mjs`，所以新版 diagnostic 整條跑下來，正式對照會是第一次。
+- 檔案和其他 agent 共用：跑的期間如果有人改 `scripts/imap/e2e/` 底下的檔，收尾時會變成 `HARNESS_SOURCE_DRIFT` fatal。這是正確擋下，但整輪就白跑了。開跑前請通知其他 agent 不要動這個目錄。
+- 我沒改檔，也沒跑 browser、壓力測試或 repo 測試，只跑了一行 Node 語意確認和 tar 讀 manifest。遠端 HTTPS／Basic Auth 驗收仍然要等本人更新 JoyceOAuth，VM 沒有開。
+
+## 下一步
+
+二選一：
+1. **先補 R1 和 R2（推薦）**：共 2 行，再開跑，避免長時間的實驗失敗時沒留下證據。改完的 diff 如果就是這 2 行，自己確認就好，不需要再找我複審。
+2. **直接以 HEAD `1fc0eb0` 開跑**：結果也有效，因為這兩個漏洞都只在失敗時發生。

@@ -1,0 +1,8 @@
+- [Pi 派工時限](pi-dispatch-timeout.md) — manifest timeoutSec 用上限 3600，不自設短時限
+- [硬碟衛生](disk-hygiene.md) — 開重工作前 df -h /；複審完回收舊 IMAP worktree（每個約 2G）
+- [硬碟不足通知其他對話](disk-pressure-notify-peers.md) — <25G 量占用並 SendMessage 各 owner 回收，別人的檔不自刪
+- [只報重大事項](report-only-major.md) — 長時間三方作業不回報例行進度；需授權、正式異常、資料錯、延誤、完成才報
+- [CI 放哪](ci-placement.md) — 自動檢查全搬 CI、開發機只寫程式；不放測試機；GitHub Free 共用 2,000 分鐘先用完
+- [GCP 預算](gcp-budget.md) — 儲值 US$300 用完全停含正式；開關測試機要記區間到 P1 估算 config
+- [估值三把尺標準](valuation-rulers-standard.md) — 唯一標準 STANDARD-v1.md：過去一年 20/50/80 站牌＋同業／前瞻參考；全產品照用
+- [GitHub 當備份](github-backup.md) — 所有 repo：段落就 push、大檔放私有 Release、repo 外的復原資訊寫手冊；VM／帳號隨時可能沒了

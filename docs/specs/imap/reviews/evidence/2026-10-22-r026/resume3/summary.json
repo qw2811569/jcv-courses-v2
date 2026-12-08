@@ -1,0 +1,66 @@
+{
+  "schema": "imap.o1-hold/v1",
+  "status": "HOLD_UNDEPLOYED_JOYCE_REAUTH_REQUIRED",
+  "at": "2026-10-22(Thu) 10:43:13 +0800",
+  "authorization": {
+    "at": "2026-10-22(Thu) 10:41:31 +0800",
+    "ruling": "IMAP-R026 continuation2",
+    "deadline": "2026-10-22(Thu) 14:30:00 +0800",
+    "fullRebuildAuthorized": false,
+    "staticProgramInstallAuthorized": true,
+    "earlyIfAvailable": true,
+    "acceptanceBoundary": "未實跑發布; retain reader old release; first early 2026-10-22(Thu)15:10; first full acceptance 2026-10-23(Fri)18:30/20:00",
+    "checks": [
+      "2026-10-22(Thu)15:25",
+      "2026-10-23(Fri)18:45",
+      "2026-10-23(Fri)20:15"
+    ],
+    "expectedTonightFullQuotaFailure": true,
+    "source": "current user brief continuation2"
+  },
+  "error": "Reauthentication failed. cannot prompt during non-interactive execution.",
+  "account": "joyce.lee@cctech-support.com",
+  "project": "jcv-dev-joyce-20260605",
+  "failedAt": "2026-10-22(Thu) 10:41 +0800",
+  "attempted": [
+    "auth print-access-token for IAM preflight: failed before IAM HTTP request",
+    "compute instances describe: failed before native readback",
+    "compute project-info describe in access-open: failed before keyline/setCommonInstanceMetadata call"
+  ],
+  "metadataMutationAttempted": false,
+  "bootstrapKeyGeneratedLocally": true,
+  "bootstrapKeyInstalled": false,
+  "bootstrapLocalPairDeleted": true,
+  "formalSshAttempted": false,
+  "productionNativeReadbackObtained": false,
+  "newTarBuilt": false,
+  "releaseUploaded": false,
+  "approvedBundlesChanged": false,
+  "dropinChanged": false,
+  "programSwitched": false,
+  "rebuildAttempted": false,
+  "newAttempt": null,
+  "newRelease": null,
+  "finmindAccountQueries": 0,
+  "finmindDataQueries": 0,
+  "watchdogAfterDeploymentProven": false,
+  "checksScheduled": [],
+  "rulingCommit": "d3db02b18ddc3ab8f679d4d5814a64acb2ddb82f",
+  "candidateHead": "3b8e259a5d03faaef5c5eeb070b5ccc3a74424f0",
+  "candidateGithubFresh": {
+    "draft": true,
+    "open": true,
+    "ciRun": 39648192844,
+    "conclusion": "SUCCESS"
+  },
+  "historicalOnly": {
+    "priorAt": "2026-10-22(Thu) 10:25-10:27 +0800",
+    "pipelineDailyUsed": 17,
+    "pipelineDailyLimit": 20,
+    "accountRemaining": 5809,
+    "program": "b33",
+    "effectiveTimeout": "20min",
+    "reader": "20261020-1510-342031b8"
+  },
+  "boundary": "No production native/reader/quota refresh in this turn; prior values are historical. Shared-context check revision81 PASS, no environment change so no native refresh. No browser/staging/Telegram/merge."
+}

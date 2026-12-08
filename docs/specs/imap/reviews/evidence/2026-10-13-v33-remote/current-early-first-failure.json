@@ -1,0 +1,73 @@
+{
+  "status": "FAIL_NOT_ACCEPTED",
+  "firstRoundSummary": {
+    "cases": 30,
+    "matrixCases": 30,
+    "checks": 2981,
+    "fail": 1
+  },
+  "firstRoundSha256": "fcf3e3a4d183af078f942bf682f22db9f930f2782278ab1992e6b50e38ae756f",
+  "failedCases": [
+    {
+      "id": "target-webkit-1440-normal",
+      "execution": "REMOTE_CURRENT",
+      "path": "/industry-map/",
+      "protocol": "https",
+      "credentialsConfigured": true,
+      "clock": "2026-10-12T21:42:13.771Z (Mon, UTC)",
+      "fixture": "target",
+      "engine": "webkit",
+      "width": 1440,
+      "reducedMotion": false,
+      "isMobile": false,
+      "hasTouch": false,
+      "input": {
+        "remote": true
+      },
+      "checks": [
+        {
+          "id": "clock.native-layout-source",
+          "status": "PASS",
+          "evidence": {
+            "frameSource": "PLAYWRIGHT_CLOCK_ORIGINAL_TASKS",
+            "nativeCallbacks": 7
+          }
+        },
+        {
+          "id": "case.completed",
+          "status": "FAIL",
+          "evidence": {
+            "error": "page.waitForFunction: Timeout 3000ms exceeded."
+          },
+          "reproduce": [
+            "\u958b\u555f /industry-map/\uff1btarget\uff1bwebkit\uff1b1440px\uff1bnormal",
+            "\u6309\u6b64\u77e9\u9663\u53c3\u6578\u91cd\u65b0\u57f7\u884c\uff1b\u6aa2\u67e5\u7db2\u8def\uff0fselector\uff0fbrowser error\u3002"
+          ],
+          "screenshot": "screenshots/target-webkit-1440-normal.png"
+        },
+        {
+          "id": "runtime.page-error",
+          "status": "PASS",
+          "evidence": []
+        },
+        {
+          "id": "runtime.console",
+          "status": "PASS",
+          "evidence": []
+        },
+        {
+          "id": "network.failed",
+          "status": "PASS",
+          "evidence": []
+        },
+        {
+          "id": "network.external",
+          "status": "PASS",
+          "evidence": []
+        }
+      ],
+      "screenshot": "screenshots/target-webkit-1440-normal.png"
+    }
+  ],
+  "causeBoundary": "3s waitForFunction timeout; CPU sole cause not established; no filtering or timeout change"
+}

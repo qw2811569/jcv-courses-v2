@@ -1,0 +1,152 @@
+{
+ "round": "R84-game",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "只更新私人講稿（奎叔完整備課-2026-09-15.html）到既有同一個 Artifact。內容新增五輪一支筆遊戲的四次動作規則與正式 VM 投影／控制連結。未改主稿、未改 55 頁投影、未動 VM、未改權限。",
+ "pre_publish_gate": {
+  "secret_leak_check": {
+   "why": "發布不可逆，控制碼一旦進到線上頁面就等於公開",
+   "checked_against": "/etc/pen-game.env 同內容的 bundle service.env 之 GAME_ADMIN_TOKEN 字面值",
+   "token_literal_occurrences": 0,
+   "Bearer_occurrences": 0,
+   "token_word_occurrences": 0,
+   "verdict": "PASS — 私人頁不含控制碼"
+  },
+  "content_present": {
+   "五輪": 9,
+   "四次": 1,
+   "觀望": 5,
+   "pen-market-game.html": 3,
+   "pen-game-control.html": 1,
+   "34-80-207-76": 13
+  },
+  "links": {
+   "projection": "https://34-80-207-76.sslip.io/invest-class/materials/pen-market-game.html",
+   "controller": "https://34-80-207-76.sslip.io/invest-class/materials/pen-game-control.html",
+   "note": "HTTPS sslip.io 主機名與 VM 的 :443 server block 相符；:80 有 catch-all 308 保留路徑與 method，打裸 IP 也會到。"
+  },
+  "public_deck_untouched": {
+   "slide_count": 55,
+   "expected": 55,
+   "pen_market_game_links": 2,
+   "pen_game_control_links": 0,
+   "note": "公開 55 頁投影頁數不變；控制頁連結 0 次（控制台不得出現在公開教材）"
+  },
+  "verdict": "NO BLOCKER"
+ },
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 90",
+  "version_id": "1789874411-814c",
+  "prev_version_label": "Version 89",
+  "prev_version_id": "1789871469-64f3",
+  "prev_verified": "發布前以 action=read 讀回，回報版本即 1789871469-64f3（R83 收據所記的 V89），期間未被他處覆蓋",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "publish_call": "Artifact action=publish 帶 url（不帶 icon/title/description）"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R84-game/native/frozen-source.html",
+  "saved_as": "native/frozen-source.html",
+  "bytes": 2533865,
+  "sha256": "bec5fd0f46437d25929fc2f9cd614c38a4b74844e82cd91f3fcfd64de39f066e",
+  "freeze_json_declared": {
+   "content_release": "R84-game",
+   "visual_revision": "R83",
+   "source_bytes": 2533865,
+   "source_sha256": "bec5fd0f46437d25929fc2f9cd614c38a4b74844e82cd91f3fcfd64de39f066e",
+   "note": "五輪一支筆遊戲規則＋正式 VM 投影/控制連結（不含控制碼）"
+  },
+  "matches_freeze_json": true,
+  "equals_live_private_html": "與 奎叔完整備課-2026-09-15.html 逐 byte 相同（凍結時 assert）",
+  "rebuild_policy": "直接用凍結檔發布，未從主稿重建、未改內容",
+  "size_note": "R83 2,540,895 → R84-game 2,533,865 bytes（−7,030）"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "Artifact action=read 帶 path=index.html + out_dir",
+   "executed": true,
+   "bytes": 2534235,
+   "sha256": "054749fe51ef6439dc4837fc15615003f3d6ba73adcd70b6fc44c99dea8ca273",
+   "saved_as": "native/readback.html",
+   "raw_full_copy": true,
+   "served_version": "1789874411-814c",
+   "served_version_matches_published": true
+  }
+ ],
+ "byte_verification": {
+  "method": "在回讀全文定位來源前200/後200 bytes，各 assert 恰1次，扣除前後綴後逐 byte 比對",
+  "source_bytes": 2533865,
+  "source_sha256": "bec5fd0f46437d25929fc2f9cd614c38a4b74844e82cd91f3fcfd64de39f066e",
+  "readback_bytes": 2534235,
+  "readback_sha256": "054749fe51ef6439dc4837fc15615003f3d6ba73adcd70b6fc44c99dea8ca273",
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "marker_bytes": 200,
+  "marker_head_occurrences": 1,
+  "marker_tail_occurrences": 1,
+  "core_bytes": 2533865,
+  "core_sha256": "bec5fd0f46437d25929fc2f9cd614c38a4b74844e82cd91f3fcfd64de39f066e",
+  "core_equals_source_bytewise": true,
+  "core_sha_equals_freeze_json": true,
+  "arithmetic_check": true,
+  "result": "PASS"
+ },
+ "embedded_image_audit": {
+  "embedded_count": 24,
+  "unique_count": 23,
+  "unmatched_in_assets": 0,
+  "industry_images_published": [
+   "assets/industry-ink/display/cooling-r83.jpg",
+   "assets/industry-ink/display/human-ai-r83.jpg",
+   "assets/industry-ink/display/materials-r83.jpg",
+   "assets/industry-ink/display/memory-r83.jpg",
+   "assets/industry-ink/display/network-r83.jpg",
+   "assets/industry-ink/display/power-r83.jpg",
+   "assets/industry-ink/display/server-r83.jpg"
+  ],
+  "legacy_r78_r76_present": [],
+  "note": "視覺層仍為 R83；本輪只改文字內容，七張 r83 全在、舊世代殘留 0"
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "直接對 readback.html（＝線上那一份）計算，不是對本機來源",
+  "must_be_zero": {
+   "Bearer": 0,
+   "GAME_ADMIN_TOKEN": 0,
+   "token": 0
+  },
+  "must_exist": {
+   "五輪": 9,
+   "四次": 1,
+   "觀望": 5,
+   "pen-market-game.html": 3,
+   "pen-game-control.html": 1
+  }
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "未在 viewer 開頁、未點擊那兩個連結、未在行動寬度檢視。",
+  "what_is_verified": "回讀 bytes 與凍結來源逐 byte 相同；內嵌影像 23/23 相符、0 未比對到；線上副本的遊戲內容與零洩漏抽查。"
+ },
+ "known_limits": [
+  "未用 viewer 開頁，互動與渲染標 UNVERIFIED。",
+  "兩個 VM 連結的可達性本輪未再打一次（root 已回報後端與兩頁發布成功）。",
+  "公開 55 頁投影本輪未逐頁看，只核頁數與連結計數。",
+  "視覺層仍是 R83，本輪未動圖。",
+  "版本號取自發布與回讀結果所報，未用第二條獨立管道交叉驗證。"
+ ],
+ "not_touched": [
+  "課堂主稿.json",
+  "分享教材/*.html",
+  "assets/*",
+  "game-live/*",
+  "VM",
+  "Artifact 權限"
+ ],
+ "verified_at": "2026-09-20T03:20:47.685703+00:00"
+}

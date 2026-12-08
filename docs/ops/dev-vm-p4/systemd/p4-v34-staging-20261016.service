@@ -1,0 +1,6 @@
+[Unit]
+Description=P4 IMAP v3.4 staging validation (night, natural low load)
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/chenkuichen/.local/share/jcv-p4-scheduled/v34-staging/run.sh
+TimeoutStartSec=6h

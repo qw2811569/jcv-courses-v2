@@ -1,0 +1,498 @@
+{
+  "schema": "jc41-diff-stats/v2",
+  "baseline": "35bd63eb2b89bcff8a5949965009142804c8e882",
+  "timing": "after native runner self-tests and score",
+  "baselineFilesChecked": 8371,
+  "files": [
+    {
+      "path": ".tmp/jc41-5b/README.start.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 89,
+      "deleted": 0,
+      "candidateSha256": "99aaf6783787eae4e248b6b3540c3611d75b95e7ed31bd99151bb8286e47de3c"
+    },
+    {
+      "path": ".tmp/jc41-5b/check-frozen-final.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 11,
+      "deleted": 0,
+      "candidateSha256": "eb90c45756143721c640cb05396b216b02648c0d7060233c71be7a775abef779"
+    },
+    {
+      "path": ".tmp/jc41-5b/check-frozen.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 11,
+      "deleted": 0,
+      "candidateSha256": "eb90c45756143721c640cb05396b216b02648c0d7060233c71be7a775abef779"
+    },
+    {
+      "path": ".tmp/jc41-5b/checks.jsonl",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 19,
+      "deleted": 0,
+      "candidateSha256": "30ac0506b5513a32a89eec083699f2ab9882423d8860efb350e419de13345d66"
+    },
+    {
+      "path": ".tmp/jc41-5b/chromium-subset.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1,
+      "deleted": 0,
+      "candidateSha256": "dd8bfe4eac6494b4fd9c82f6ef73a6ad6b9ca3c6c19c4c0a88d299e1493efb21"
+    },
+    {
+      "path": ".tmp/jc41-5b/chromium/fingerprint-start.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 23723,
+      "deleted": 0,
+      "candidateSha256": "22825a76d9cf39334ae58cc4fb0b4637c6b25f081820543fd473d57e765352c6"
+    },
+    {
+      "path": ".tmp/jc41-5b/chromium/run-1/observations.jsonl",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 0,
+      "deleted": 0,
+      "candidateSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".tmp/jc41-5b/cleanup.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 7,
+      "deleted": 0,
+      "candidateSha256": "6896f7c0d5a9bec56cddb82cea6cd7a6852da5189394d0ac840c1b72c8ee0a5a"
+    },
+    {
+      "path": ".tmp/jc41-5b/collect.py",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 89,
+      "deleted": 0,
+      "candidateSha256": "88a0b2c4143a3bb30ef4d338976691d79004a82494fe359d734be3fedb82323a"
+    },
+    {
+      "path": ".tmp/jc41-5b/e2e-contracts.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 43,
+      "deleted": 0,
+      "candidateSha256": "3b453b9d2e992f3df0f6d7e2911a6d9ce086ed98b8c88288690fd980d1ddc53c"
+    },
+    {
+      "path": ".tmp/jc41-5b/filesystem-capacity.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 12,
+      "deleted": 0,
+      "candidateSha256": "e131c27a30dc54c892c5b1ce596824d810b179641e51a56f5cba6795ce5608dd"
+    },
+    {
+      "path": ".tmp/jc41-5b/fingerprint-guards-final.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 149,
+      "deleted": 0,
+      "candidateSha256": "f4daec2c7ee2c1a14a807768b931aeeb9b43b384f7e283350bc0a8a579b22af0"
+    },
+    {
+      "path": ".tmp/jc41-5b/fingerprint-guards.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 169,
+      "deleted": 0,
+      "candidateSha256": "0974157beb04ee2dd869589ac6af229096755b3896c91220c6a962f683a15135"
+    },
+    {
+      "path": ".tmp/jc41-5b/npm-test-final.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 101,
+      "deleted": 0,
+      "candidateSha256": "c2eaf0217eab18094d23af331113d8451cc725941b485679577fbc147d4d2218"
+    },
+    {
+      "path": ".tmp/jc41-5b/npm-test.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 101,
+      "deleted": 0,
+      "candidateSha256": "4e2cab10589a1cc9a5ebb6eecd2979223f58f62411cf806e6ff3ce6577d64bcc"
+    },
+    {
+      "path": ".tmp/jc41-5b/processes-final.txt",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 4,
+      "deleted": 0,
+      "candidateSha256": "da9b7df6c00d989a50afc2aca155250f15e12cfb28d7726fc0f35b28285c8cf7"
+    },
+    {
+      "path": ".tmp/jc41-5b/production-boundaries.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 79,
+      "deleted": 0,
+      "candidateSha256": "2d7ac357f0634e96bb7884d9897f498b154b9223f732382b6c423bdac0ecf654"
+    },
+    {
+      "path": ".tmp/jc41-5b/run-check.py",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 13,
+      "deleted": 0,
+      "candidateSha256": "961f794aba10f0adfe7ae40603bf321971543642f59875d204bac97343c6ca8b"
+    },
+    {
+      "path": ".tmp/jc41-5b/staging-cache.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 15,
+      "deleted": 0,
+      "candidateSha256": "388954eb1a2e7ae8b12af91e814b86a3d26e161bd3475ac4441523e8fa2343f0"
+    },
+    {
+      "path": ".tmp/jc41-5b/staging-contracts.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 5,
+      "deleted": 0,
+      "candidateSha256": "e70fec2825d9bf206d27463a792768195039599cb39bcca66339f47283f84cce"
+    },
+    {
+      "path": ".tmp/jc41-5b/staging-current.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 13,
+      "deleted": 0,
+      "candidateSha256": "03e94894633f1f23cbce4eb20476f0c0d1f4bda545805f3cb918c7dba9af3632"
+    },
+    {
+      "path": ".tmp/jc41-5b/staging-native.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 8,
+      "deleted": 0,
+      "candidateSha256": "cab4ad47bda7c1c185bead6e17def07339a4948671b099b2a9d2540438dc061e"
+    },
+    {
+      "path": ".tmp/jc41-5b/staging-runtime.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 10,
+      "deleted": 0,
+      "candidateSha256": "425be41c159ec7c413d673e7313dd8963e281fb221d711375484fa35e75af546"
+    },
+    {
+      "path": ".tmp/jc41-5b/staging-tools.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 19,
+      "deleted": 0,
+      "candidateSha256": "797c06ffc4018bff244831d953d7aa170f51b7f07caf6866e36b8bd20085c1ad"
+    },
+    {
+      "path": ".tmp/jc41-5b/test-imap-final.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1042,
+      "deleted": 0,
+      "candidateSha256": "fb1f3cc9b09d0c80c33e9f08c0d5becf46bccb2508c8506436f359d3459b3f41"
+    },
+    {
+      "path": ".tmp/jc41-5b/test-imap.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 1070,
+      "deleted": 0,
+      "candidateSha256": "eb2a3b599e3ba693068e4eb5fad0422d01704bc188bd19ba64c9cf92d473aaac"
+    },
+    {
+      "path": ".tmp/jc41-5b/v2-temp.log",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 11,
+      "deleted": 0,
+      "candidateSha256": "855d014efa96f0ce3e374f1f0a6e31416c6b19eaedd7c66cb27461f77c962500"
+    },
+    {
+      "path": "docs/specs/ci/2026-11-14-imap-5b-integration-proof.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 77,
+      "deleted": 0,
+      "candidateSha256": "13469de67a49cfd8b4a45c3740d508e1ccbff945f82c0a8c62b09a004350d0ad"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-14-imap-5b/verification.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 528,
+      "deleted": 0,
+      "candidateSha256": "e7023da408e08657a9cc6a0ef9ea49553e86ea7658557454875ed4acba65e2b0"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-14-imap-5b/word-review.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 958,
+      "deleted": 0,
+      "candidateSha256": "1c25ed387e93866b9179e8ae79064c6225152aa4d4455c51f689f588180a2552"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 3,
+      "deleted": 2,
+      "candidateSha256": "0beb7caba8c470fa0c6072cc425a432f8660db5a57689ab4de21e0651fe9883f"
+    },
+    {
+      "path": "scripts/imap/__pycache__/staging-admin.cpython-312.pyc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f28bad98899f5eee3c60d2e06f7eb52741da7a32d6f8ce71374343f9c191648c"
+    },
+    {
+      "path": "scripts/imap/__pycache__/staging-current-cache.cpython-312.pyc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "e205a81a2a82130a16b0b410f04110046c104fb68d786fe25009d5c984caf484"
+    },
+    {
+      "path": "scripts/imap/__pycache__/staging-fixture-admin.cpython-312.pyc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "87f1045985c37ad1b655b8191c2a61a906374a5548aed7baea5e52d58c1f42d0"
+    },
+    {
+      "path": "scripts/imap/__pycache__/staging-v32-tools.cpython-312.pyc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "f7938f96ce6d2335a57b37443d67b57bcc44072df2e9513a529a7d5e561bb65e"
+    },
+    {
+      "path": "scripts/imap/__pycache__/staging.cpython-312.pyc",
+      "status": "added",
+      "binary": true,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": null,
+      "deleted": null,
+      "candidateSha256": "21464ca32f9f6f92f25c1422ad6de6ff14e35a8074b0c8bdf44426224d623e5a"
+    },
+    {
+      "path": "scripts/imap/e2e/README.md",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 13,
+      "deleted": 0,
+      "candidateSha256": "e36de89a47a51db59703c0bb559f1e90d1d0b06d777b2b1f4475eff86a5a1fb6"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 2,
+      "deleted": 0,
+      "candidateSha256": "ff51b4ea958e33cc760da13794005485d61487c5541e0e330cb374623bd63a39"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 47,
+      "deleted": 12,
+      "candidateSha256": "924046d601e77fe62c0ebf9727f0b9d7d2df280dbb4b1b5e5512728465854828"
+    },
+    {
+      "path": "scripts/imap/e2e/reuse.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 26,
+      "deleted": 0,
+      "candidateSha256": "a750fd6b87c2fd2d35ea960a24c9028e30ce0ffd38c22db1418014fc1a214f09"
+    }
+  ],
+  "changedFiles": 40,
+  "added": 28468,
+  "deleted": 14,
+  "binaryFiles": 5,
+  "submissionFiles": [
+    {
+      "path": "docs/specs/ci/2026-11-14-imap-5b-integration-proof.md",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 77,
+      "deleted": 0,
+      "candidateSha256": "13469de67a49cfd8b4a45c3740d508e1ccbff945f82c0a8c62b09a004350d0ad"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-14-imap-5b/verification.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 528,
+      "deleted": 0,
+      "candidateSha256": "e7023da408e08657a9cc6a0ef9ea49553e86ea7658557454875ed4acba65e2b0"
+    },
+    {
+      "path": "docs/specs/ci/evidence/2026-11-14-imap-5b/word-review.json",
+      "status": "added",
+      "binary": false,
+      "oldMode": null,
+      "newMode": "100644",
+      "added": 958,
+      "deleted": 0,
+      "candidateSha256": "1c25ed387e93866b9179e8ae79064c6225152aa4d4455c51f689f588180a2552"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 3,
+      "deleted": 2,
+      "candidateSha256": "0beb7caba8c470fa0c6072cc425a432f8660db5a57689ab4de21e0651fe9883f"
+    },
+    {
+      "path": "scripts/imap/e2e/README.md",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 13,
+      "deleted": 0,
+      "candidateSha256": "e36de89a47a51db59703c0bb559f1e90d1d0b06d777b2b1f4475eff86a5a1fb6"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 2,
+      "deleted": 0,
+      "candidateSha256": "ff51b4ea958e33cc760da13794005485d61487c5541e0e330cb374623bd63a39"
+    },
+    {
+      "path": "scripts/imap/e2e/fingerprint.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 47,
+      "deleted": 12,
+      "candidateSha256": "924046d601e77fe62c0ebf9727f0b9d7d2df280dbb4b1b5e5512728465854828"
+    },
+    {
+      "path": "scripts/imap/e2e/reuse.test.mjs",
+      "status": "modified",
+      "binary": false,
+      "oldMode": "100644",
+      "newMode": "100644",
+      "added": 26,
+      "deleted": 0,
+      "candidateSha256": "a750fd6b87c2fd2d35ea960a24c9028e30ce0ffd38c22db1418014fc1a214f09"
+    }
+  ],
+  "submissionChangedFiles": 8,
+  "submissionAdded": 1654,
+  "submissionDeleted": 14,
+  "scratchFilesExcludedFromSubmissionStats": 32
+}

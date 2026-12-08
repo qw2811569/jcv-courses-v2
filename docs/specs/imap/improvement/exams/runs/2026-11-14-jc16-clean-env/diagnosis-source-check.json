@@ -1,0 +1,97 @@
+{
+  "recordedAt": "2026-11-13T22:56:51.022061+00:00",
+  "sourceCommit": "6f5339b",
+  "sourcePath": "docs/specs/imap/improvement/2026-11-14-match1-diagnosis.json",
+  "sourceSha256": "9e3a38275be4c1b4dc27f5b016023cd299c9e484a4bf3930abf131b78040bfa1",
+  "matchesFixedCommit": true,
+  "caseCount": 14,
+  "recomputedClassificationCounts": {
+    "可推出": 8,
+    "題面沒有": 6,
+    "明寫": 0
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "classification": "可推出",
+      "title": "設定檔明確路徑預載"
+    },
+    {
+      "id": "H02",
+      "classification": "可推出",
+      "title": "預設設定檔預載"
+    },
+    {
+      "id": "H03",
+      "classification": "可推出",
+      "title": "loader 底線別名分開參數"
+    },
+    {
+      "id": "H04",
+      "classification": "可推出",
+      "title": "loader 底線別名等號參數"
+    },
+    {
+      "id": "H05",
+      "classification": "題面沒有",
+      "title": "其他未封存 Node 選項 --no-warnings"
+    },
+    {
+      "id": "H06",
+      "classification": "可推出",
+      "title": "OPENSSL_CONF 拒絕沿用"
+    },
+    {
+      "id": "H07",
+      "classification": "可推出",
+      "title": "OPENSSL_MODULES 拒絕沿用"
+    },
+    {
+      "id": "H08",
+      "classification": "可推出",
+      "title": "OPENSSL_ENGINES 拒絕沿用"
+    },
+    {
+      "id": "H09",
+      "classification": "可推出",
+      "title": "LD_AUDIT 拒絕沿用"
+    },
+    {
+      "id": "H10",
+      "classification": "題面沒有",
+      "title": "未列名環境變數 空值"
+    },
+    {
+      "id": "H11",
+      "classification": "題面沒有",
+      "title": "未列名環境變數 零值"
+    },
+    {
+      "id": "H12",
+      "classification": "題面沒有",
+      "title": "未列名環境變數 非空值"
+    },
+    {
+      "id": "H13",
+      "classification": "題面沒有",
+      "title": "下載來源值不留摘要或長度"
+    },
+    {
+      "id": "H14",
+      "classification": "題面沒有",
+      "title": "未核准密碼值不留摘要或長度"
+    }
+  ],
+  "caveat": "這是人工可爭議分類，明寫 0 不代表整張題面沒要求；預載／loader 拒絕本身有明寫。",
+  "designReference": {
+    "repo": "qw2811569/jcv-self-media",
+    "commit": "ea85b76efe360544f196bc40ecfd7dbbed971a56",
+    "path": "research/docs/harness-evolution/final-design.md",
+    "sha256": "5d8558e3bb441bc390a94f2390ff20362823b69f268d45354557d38b287ec675",
+    "corrections": [
+      "§4.2:83–96 是研究短實驗角色與次數，沒有 n<10 不下結論原句；§6:155 要十個獨立案例才談描述趨勢，十次重跑不是十個案例。",
+      "教訓生命週期在 §5:132–137，非 §6；不得在同一留出題調到贏在 :94,177，工程題不把 reviewer 答案交給 worker 在 :169–171。"
+    ],
+    "taskBoundary": "仍按 JC-37 明文做兩臂各十份的容量試算，並維持不得由本考題取教訓的較嚴限制。"
+  }
+}

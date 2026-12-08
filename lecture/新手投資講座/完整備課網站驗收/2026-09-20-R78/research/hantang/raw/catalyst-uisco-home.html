@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
+<title>漢唐集成股份有限公司</title>
+<style type="text/css">
+<!--
+#container {
+position: relative;
+left: 50%;
+margin-left: -512px; /* 1024 除以 -2 */
+width: 1024px;
+}
+#Wrapper {	
+	float: left;
+	height: 1400px;
+	width: 1024px;
+}
+#BodyImg {
+	float: left;
+	height: 453px;
+	width: 1024px;
+}
+#headbar {
+	float: left;
+	height: 165px;
+	width: 1024px;
+	margin-bottom: 10px;
+}
+#titlebar1 {
+	float: left;
+	height: 100px;
+	width: 1024px;
+}
+#titlebar2 {
+	float: left;
+	height: 55px;
+	width: 1024px;
+	margin-bottom: 5px;
+	background-color: #3C3C3C;
+	font-family: "微軟正黑體 Light";
+	font-size: 20px;
+	color: #FFF;
+}
+#titlebar2 a:link{ color:#FFF}
+#titlebar2 a:visited{ color:#FFF}
+
+#logo {
+	float: left;
+	height: 100px;
+	width: 435px;
+}
+#titlebarword {
+	font-family: "微軟正黑體 Light";
+	font-size: 14px;
+	color: #000;
+	float: left;
+	height: 15px;
+	width: 360px;
+	margin-bottom: 10px;
+	margin-left: 220px;
+	margin-top: 75px;
+}
+#titlebarword a:link { color: #000}
+#titlebarword a:visited{ color:#000}
+
+#Bodybot {
+	float: left;
+	height: 330px;
+	width: 1024px;
+	margin-top: 10px;
+}
+.botimg {
+	float: left;
+	height: 215px;
+	width: 320px;
+	margin-left: 20px;
+}
+#botimg a:link { color: #000}
+#botimg a:visited{ color:#000}
+
+.bodyword {
+	font-family: "微軟正黑體";
+	font-size: 16px;
+	color: #000;
+	font-weight: bold;
+	margin-right: 10px;
+	margin-left: 20px;
+	float: left;
+}
+#CopyRight {
+	float: left;
+	height: 50px;
+	width: 1024px;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #FFF;
+	background-color: #3C3C3C;
+	text-align: center;
+	padding-top: 5px;
+}	
+a:link {
+	text-decoration: none;
+}
+a:visited {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: none;
+}
+a:active {
+	text-decoration: none;
+}
+-->
+</style>
+
+<script type="text/javascript">
+<!--  //隨機播放陣列中指定的圖檔
+        var jsImg = new Array("img/Slide_Show_1.jpg","img/Slide_Show_2.jpg","img/Slide_Show_3.jpg");
+        //設定每兩秒執行一次randomImg() ，此行要在 function 之外
+        setInterval("randomImg()",1500);
+        function randomImg(){
+        //陣列的長度 * 介於0~1間數字 ，然後在取 floor 當照片索引值
+        var imgIndex = Math.floor(Math.random()*jsImg.length);
+        document.getElementById("my_div").innerHTML  = "<img src='"+jsImg[imgIndex]+"' width=1024 height=362>";
+        }       
+-->
+</script>
+</head>
+
+<body onLoad="sequentialImg();">
+<div id="container"><!--整個網頁框架 -->
+ <div id="headbar"><!--Title功能列-->
+    <div id="titlebar1">
+      <div><img src="img/UIS_LOGO.jpg" width="435" height="100" style="float:left"></div>
+      <div id="titlebarword"><B><a href="mailto:supply@uisco.com.tw" target="_blank">聯絡我們</a>｜<a href="http://www.uisco.com.tw/index.asp" target="_blank">廠商專區</a>｜<a href="http://www.uisco.com.tw/Webmap.html">網站地圖</a>｜<a href="http://www.uisco.com.tw/en/index_en.html" target="_blank">ENG</a>｜繁中</B></div>
+    </div>
+    <div id="titlebar2">
+      <div style="float:left; margin-top:17px; margin-left:30px"><B><a href="http://www.uisco.com.tw/aboutus.html">關於漢唐</a></B></div>
+      <div style="float:left; margin-top:17px; margin-left:30px"><B><a href="http://www.uisco.com.tw/CompanyHistory.html">公司沿革</a></B></div>
+      <div style="float:left; margin-top:17px; margin-left:30px"><B><a href="http://www.uisco.com.tw/investor_2026.htm">投資人專區</a></B></div>
+      <div style="float:left; margin-top:17px; margin-left:30px"><B><a href="http://www.uisco.com.tw/stakeholder.html">利害關係人</a></B></div>
+      <div style="float:left; margin-top:17px; margin-left:30px"><B><a href="https://www.uisco.com.tw/governance.html">公司治理專區</a></B></div>
+      <div style="float:left; margin-top:17px; margin-left:30px"><B><a href="https://www.uisco.com.tw/wsspage.html">產品事業處</a></B></div>
+      <div style="float:left; margin-top:17px; margin-left:30px"><B><a href="https://www.uisco.com.tw/sustainable.html">企業永續</a></B></div>
+      <div style="float:left; margin-top:17px; margin-left:30px"><B><a href="https://events.104.com.tw/uisco/20250920151519/" target="_blank">人才專區</a></B></div>
+    </div>
+ </div>
+<!--Title功能列-->
+ <div id="BodyImg"><!--圖片輪播框架-->
+  <div id="my_div"><!--輪播功能CSS-->
+  </div><!--輪播功能CSS-->
+ </div><!--圖片輪播框架-->
+ <div id="Bodybot"><!--下半部三大區塊-->
+    <div class="botimg"><a href="http://www.uisco.com.tw/Awards.html"><img src="img/newbotimg6.png" width="320" height="215"></a><div></div>
+    <div class="bodyword">漢唐集成榮獲業主及各界肯定</div></div>
+    <div class="botimg"><a href="http://www.uisco.com.tw/new_Awards.html" target="_blank"><img src="img/newbotimg9.png" width="320" height="215"></a>
+   <div class="bodyword">李惠文董事長榮獲<br>2026《哈佛商業評論》<br>「台灣企業領袖100強」</div></div>
+    <div class="botimg"><img src="img/newbotimg8.png" width="320" height="215"><div class="bodyword">
+      <li><a href="http://mops.twse.com.tw/mops/web/t146sb10">重大訊息</a><br></li>
+      <li><a href="http://www.uisco.com.tw/investor_2026.htm">法說會</a></li>
+    </div> 
+ </div><!--下半部三大區塊結束-->
+</div><!--整個框架頁結束 -->
+<!--CopyRight 開始-->
+<div id="CopyRight">
+    Copyright &copy; 2018UNITED INTEGRATED SERVICES CO., LTD.All Rights Reserved.<BR>
+    HQ Address：13F., No. 13, Qiaohe Rd., Zhonghe Dist., New Taipei City , Taiwan (R.O.C.) Tel：+886 2 29174060 Fax：+886 2 29127724
+   </div><!--CopyRight 結束-->
+</body>	
+</body>
+</html>

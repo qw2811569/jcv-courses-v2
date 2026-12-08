@@ -1,0 +1,19 @@
+✔ baseline verifies tracked/untracked bytes and never follows dangling symlink (148.426657ms)
+✔ same-size content mutation is rejected (110.455749ms)
+✔ new untracked file is rejected (105.050431ms)
+✔ missing file is rejected (103.75516ms)
+✔ symlink target mutation is rejected (129.021568ms)
+✔ file changed to symlink is rejected without reading target (110.34454ms)
+✔ Git tracking mutation is rejected (119.267769ms)
+✔ HEAD mutation is rejected (124.102888ms)
+✔ path traversal manifest is rejected (108.632861ms)
+✔ wrong totals and duplicate paths are rejected (186.475374ms)
+✔ external source bytes are verified independently from SRC totals (214.41149ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1580.169347

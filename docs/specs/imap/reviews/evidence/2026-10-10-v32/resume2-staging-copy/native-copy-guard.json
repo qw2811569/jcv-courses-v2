@@ -1,0 +1,38 @@
+{
+  "status": "PASS_NATIVE_COPY_GUARDS_ONLY",
+  "guard": {
+    "status": "PASS_NATIVE_COPY_GUARDS_ONLY",
+    "oldError": {
+      "code": "EPERM",
+      "syscall": "chmod"
+    },
+    "checks": [
+      "old recursive cp denied by unchanged setgid sandbox",
+      "new private directory/file modes",
+      "seed bytes and mode preserved",
+      "symlink rejected",
+      "privileged regular-file mode rejected",
+      "existing destination rejected"
+    ],
+    "sandboxRestrictSUIDSGID": true
+  },
+  "native": {
+    "clockUTC": "2026-10-10(Sat) 14:10:20 UTC",
+    "unit": "jcv-imap-v32-copy-guard-4104f20357",
+    "lab": "/var/lib/jcv-imap-staging/candidate-early/v32-copy-guard-2h1rogs7",
+    "exit": 0,
+    "properties": [
+      "User=jcv-imap-staging",
+      "Group=www-data",
+      "RestrictSUIDSGID=yes",
+      "NoNewPrivileges=yes",
+      "ProtectSystem=strict",
+      "ReadWritePaths=/var/lib/jcv-imap-staging",
+      "MemoryMax=256M"
+    ]
+  },
+  "guardScriptSha256": "e77b5168a3f2ed38c4eed936233186181e36c945b672d7f0c8e77646cb6d5014",
+  "sourceSha256": "1a8c1f904ccac5db81d577fccba354d09e2999cb23e35a90530dd6e48e438e73",
+  "nativeLogSha256": "5dd4812a286230c68db5ecc9579cc626f469d70a3d9bbbd5ea0b29d7ca22183c",
+  "scope": "tiny owned staging helper sandbox only; full early service replay still pending"
+}

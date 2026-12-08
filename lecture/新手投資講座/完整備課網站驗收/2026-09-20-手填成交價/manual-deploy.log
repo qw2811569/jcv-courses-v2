@@ -1,0 +1,52 @@
+server.mjs: OK
+server.test.mjs: OK
+rounds.json: OK
+controller.html: OK
+projection.html: OK
+TAP version 13
+# Subtest: public state does not leak options, future prices, or unchosen news
+ok 1 - public state does not leak options, future prices, or unchosen news
+  ---
+  duration_ms: 152.071869
+  ...
+# Subtest: teacher control and actions work without a login or bearer token
+ok 2 - teacher control and actions work without a login or bearer token
+  ---
+  duration_ms: 26.152834
+  ...
+# Subtest: five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides
+ok 3 - five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides
+  ---
+  duration_ms: 146.439521
+  ...
+# Subtest: settlement price is required and must be a positive number without advancing revision on rejection
+ok 4 - settlement price is required and must be a positive number without advancing revision on rejection
+  ---
+  duration_ms: 126.037565
+  ...
+# Subtest: state survives restart and reset advances revision
+ok 5 - state survives restart and reset advances revision
+  ---
+  duration_ms: 44.966127
+  ...
+# Subtest: same-origin CORS and body limit are enforced
+ok 6 - same-origin CORS and body limit are enforced
+  ---
+  duration_ms: 15.530234
+  ...
+# Subtest: direct entry through a symlink starts the real HTTP server
+ok 7 - direct entry through a symlink starts the real HTTP server
+  ---
+  duration_ms: 152.122919
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 799.054448
+{"round":0,"phase":"ready","revision":59,"currentPrice":10,"published":[]}
+MANUAL_PRICE_RELEASE /opt/pen-game/releases/manual-ce0e0f858dc6db1ca4582cbb440fc3dc787f7aa8c5087803e5cfc56a78848737

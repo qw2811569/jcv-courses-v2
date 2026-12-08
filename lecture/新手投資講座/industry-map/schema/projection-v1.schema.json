@@ -1,0 +1,971 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcv.local/imap/projection-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "asOfDate",
+    "generatedAt",
+    "channel",
+    "reportStale",
+    "sourceRefs",
+    "predictions",
+    "reconciliations",
+    "daily",
+    "blindspots",
+    "accuracy",
+    "calibration",
+    "coverageStatus"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.projection/v1"
+    },
+    "asOfDate": {
+      "$ref": "#/$defs/date"
+    },
+    "generatedAt": {
+      "$ref": "#/$defs/instant"
+    },
+    "channel": {
+      "const": "candidate"
+    },
+    "reportStale": {
+      "type": "boolean"
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sha256"
+      },
+      "uniqueItems": true
+    },
+    "predictions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/prediction"
+      }
+    },
+    "reconciliations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reconciliation"
+      }
+    },
+    "daily": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/daily"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "blindspots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "accuracy": {
+      "$ref": "#/$defs/accuracy"
+    },
+    "calibration": {
+      "$ref": "#/$defs/calibration"
+    },
+    "coverageStatus": {
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "field": {
+      "type": "string",
+      "pattern": "^(?:scores\\.rank|valuation(?:\\.eps)?|catalyst|factors\\.(?:轉|缺|漲|財))(?:\\.sources\\[[0-9]+\\])?$"
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "missing_snapshot",
+            "missing_metric",
+            "stale_snapshot",
+            "ambiguous_period",
+            "identity_change",
+            "unsupported_rule",
+            "source_revision",
+            "incomplete_window",
+            "missing_baseline",
+            "calendar_unavailable",
+            "awaiting_data",
+            "undetermined",
+            "ledger_failed",
+            "pipeline_stopped",
+            "early_only",
+            "unregistered_claims",
+            "a_registration_unknown",
+            "expired_evidence",
+            "eps_window_stale",
+            "financial_period_stale",
+            "missing_daily",
+            "report_stale",
+            "unmapped_issue",
+            "public_reference_withheld",
+            "projection_blocked"
+          ]
+        },
+        "predictionId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "directionId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stockCode": {
+          "type": "string",
+          "pattern": "^[0-9]{4,6}$"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "missing_snapshot",
+              "missing_metric",
+              "stale_snapshot",
+              "ambiguous_period",
+              "identity_change",
+              "unsupported_rule",
+              "source_revision",
+              "incomplete_window",
+              "missing_baseline",
+              "calendar_unavailable",
+              "awaiting_data"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baselineDate",
+        "targetDate",
+        "dueAt",
+        "settleBy",
+        "periodStart",
+        "periodEnd",
+        "horizonSessions",
+        "calendarSha256"
+      ],
+      "properties": {
+        "baselineDate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "targetDate": {
+          "$ref": "#/$defs/date"
+        },
+        "dueAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "settleBy": {
+          "$ref": "#/$defs/instant"
+        },
+        "periodStart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "periodEnd": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "horizonSessions": {
+          "enum": [
+            null,
+            20
+          ]
+        },
+        "calendarSha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "relative-return-20d/v1",
+            "threshold-identity/v1",
+            "expiry-inclusive/v1"
+          ]
+        },
+        "version": {
+          "const": "v1"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bundleSha256",
+        "rubricSha256",
+        "measurementApprovalSha256"
+      ],
+      "properties": {
+        "bundleSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "rubricSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "measurementApprovalSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "predictionId",
+        "purpose",
+        "family",
+        "directionId",
+        "code",
+        "factor",
+        "field",
+        "target",
+        "registeredAt",
+        "confidence",
+        "window",
+        "rule",
+        "source",
+        "backfill",
+        "evaluationRole"
+      ],
+      "properties": {
+        "predictionId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "purpose": {
+          "enum": [
+            "forecast",
+            "fact-check",
+            "calculation-check"
+          ]
+        },
+        "family": {
+          "enum": [
+            "A",
+            "F",
+            "G"
+          ]
+        },
+        "directionId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[0-9]{4,6}$"
+        },
+        "factor": {
+          "enum": [
+            "轉",
+            "缺",
+            "漲",
+            "財",
+            null
+          ]
+        },
+        "field": {
+          "$ref": "#/$defs/field"
+        },
+        "target": {
+          "enum": [
+            "代表股二十交易日還原報酬減所屬市場含息報酬大於零",
+            "同一核准輸入的估值、門檻與排序算式一致",
+            "證據有效期與新季報窗口標記一致"
+          ]
+        },
+        "registeredAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "window": {
+          "$ref": "#/$defs/window"
+        },
+        "rule": {
+          "$ref": "#/$defs/rule"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "backfill": {
+          "enum": [
+            "none",
+            "historical-shadow"
+          ]
+        },
+        "evaluationRole": {
+          "enum": [
+            "primary",
+            "comparison",
+            "diagnostic",
+            "historical-shadow"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "A"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "purpose": {
+                "const": "forecast"
+              },
+              "field": {
+                "const": "scores.rank"
+              },
+              "window": {
+                "properties": {
+                  "horizonSessions": {
+                    "const": 20
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "purpose": {
+                "const": "calculation-check"
+              },
+              "confidence": {
+                "const": null
+              },
+              "evaluationRole": {
+                "enum": [
+                  "diagnostic",
+                  "historical-shadow"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshotSha256",
+        "rawSha256",
+        "dataDate",
+        "availableAt",
+        "metric"
+      ],
+      "properties": {
+        "snapshotSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "rawSha256": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sha256"
+          },
+          "maxItems": 64
+        },
+        "dataDate": {
+          "$ref": "#/$defs/date"
+        },
+        "availableAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "metric": {
+          "enum": [
+            "relativeTotalReturnPct",
+            "thresholdIdentity",
+            "expiryInclusive",
+            "baseline",
+            "independentRecomputation"
+          ]
+        },
+        "publicUrl": {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reconciliationId",
+        "predictionId",
+        "createdAt",
+        "asOfDate",
+        "phase",
+        "result",
+        "reasonCodes",
+        "supersedes",
+        "ruleSha256",
+        "evidence",
+        "recordSha256"
+      ],
+      "properties": {
+        "reconciliationId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "predictionId": {
+          "$ref": "#/$defs/sha256"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "asOfDate": {
+          "$ref": "#/$defs/date"
+        },
+        "phase": {
+          "enum": [
+            "pending",
+            "final",
+            "amended"
+          ]
+        },
+        "result": {
+          "enum": [
+            null,
+            "hit",
+            "miss",
+            "undetermined"
+          ]
+        },
+        "reasonCodes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "missing_snapshot",
+              "missing_metric",
+              "stale_snapshot",
+              "ambiguous_period",
+              "identity_change",
+              "unsupported_rule",
+              "source_revision",
+              "incomplete_window",
+              "missing_baseline",
+              "calendar_unavailable",
+              "awaiting_data"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ruleSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "maxItems": 2
+        },
+        "recordSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "const": null
+              },
+              "supersedes": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "result": {
+                "enum": [
+                  "hit",
+                  "miss",
+                  "undetermined"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": "amended"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "supersedes": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "supersedes": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pending",
+        "hit",
+        "miss",
+        "undetermined"
+      ],
+      "properties": {
+        "pending": {
+          "$ref": "#/$defs/count"
+        },
+        "hit": {
+          "$ref": "#/$defs/count"
+        },
+        "miss": {
+          "$ref": "#/$defs/count"
+        },
+        "undetermined": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "daily": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asOfDate",
+        "generatedAt",
+        "reportStatus",
+        "lastSuccessfulFullRunAt",
+        "coverage",
+        "diagnostics",
+        "issues"
+      ],
+      "properties": {
+        "asOfDate": {
+          "$ref": "#/$defs/date"
+        },
+        "generatedAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "reportStatus": {
+          "enum": [
+            "complete",
+            "interrupted",
+            "ledger_failed"
+          ]
+        },
+        "lastSuccessfulFullRunAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claims",
+                "registered",
+                "missingContract",
+                "missingMetric"
+              ],
+              "properties": {
+                "claims": {
+                  "$ref": "#/$defs/count"
+                },
+                "registered": {
+                  "$ref": "#/$defs/count"
+                },
+                "missingContract": {
+                  "$ref": "#/$defs/count"
+                },
+                "missingMetric": {
+                  "$ref": "#/$defs/count"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "diagnostics": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "registered",
+                "pending",
+                "hit",
+                "miss",
+                "undetermined",
+                "firstResults",
+                "undeterminedRatio"
+              ],
+              "properties": {
+                "registered": {
+                  "$ref": "#/$defs/count"
+                },
+                "pending": {
+                  "$ref": "#/$defs/count"
+                },
+                "hit": {
+                  "$ref": "#/$defs/count"
+                },
+                "miss": {
+                  "$ref": "#/$defs/count"
+                },
+                "undetermined": {
+                  "$ref": "#/$defs/count"
+                },
+                "firstResults": {
+                  "$ref": "#/$defs/counts"
+                },
+                "undeterminedRatio": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/ratio"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        }
+      }
+    },
+    "accuracy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "n",
+        "value"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "尚無樣本",
+            "樣本不足，不下結論",
+            "描述性對照",
+            "尚未提供校準",
+            "量測中斷"
+          ]
+        },
+        "n": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ratio"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "尚無樣本"
+              },
+              "value": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "樣本不足，不下結論"
+              },
+              "value": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "量測中斷"
+              },
+              "value": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "n",
+        "value"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "尚無樣本",
+            "樣本不足，不下結論",
+            "描述性對照",
+            "尚未提供校準",
+            "量測中斷"
+          ]
+        },
+        "n": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "const": null
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "尚無樣本"
+              },
+              "value": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "樣本不足，不下結論"
+              },
+              "value": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "量測中斷"
+              },
+              "value": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

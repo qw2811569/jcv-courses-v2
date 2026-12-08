@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-pool/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "provenance",
+    "poolVersion",
+    "ownerPoolRuling",
+    "directions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.rotation-pool/v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "provenance": {
+      "enum": [
+        "TEST/SYNTHETIC",
+        "RESEARCH_CANDIDATE",
+        "PRODUCTION"
+      ]
+    },
+    "poolVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ownerPoolRuling": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+    },
+    "directions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "directionId",
+          "name",
+          "businessDefinition",
+          "definitionVersion",
+          "competition",
+          "competitionReason",
+          "initialSeed",
+          "seedRef",
+          "candidates",
+          "comparisonLimit",
+          "seed",
+          "comparisonStatus"
+        ],
+        "properties": {
+          "directionId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "businessDefinition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definitionVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "competition": {
+            "enum": [
+              "pending",
+              "enabled",
+              "disabled"
+            ]
+          },
+          "competitionReason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "initialSeed": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          },
+          "seedRef": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "name",
+                "market",
+                "qualification",
+                "evidenceRefs",
+                "researchSliceRef",
+                "reviewRefs",
+                "validity",
+                "ownerPoolRuling",
+                "dependencyRefs",
+                "peerDependencies",
+                "duplicateDirectionIds",
+                "exposureRefs",
+                "research",
+                "exposureStatus"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "market": {
+                  "enum": [
+                    "TWSE",
+                    "TPEx"
+                  ]
+                },
+                "qualification": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidenceRefs": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+                  },
+                  "minItems": 1
+                },
+                "researchSliceRef": {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+                },
+                "reviewRefs": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+                  },
+                  "minItems": 1
+                },
+                "validity": {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/validity"
+                },
+                "ownerPoolRuling": {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/authorization"
+                },
+                "dependencyRefs": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+                  },
+                  "minItems": 0
+                },
+                "peerDependencies": {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/peerDependencies"
+                },
+                "duplicateDirectionIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  "minItems": 0,
+                  "uniqueItems": true
+                },
+                "exposureRefs": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+                  },
+                  "minItems": 0
+                },
+                "research": {
+                  "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/research"
+                },
+                "exposureStatus": {
+                  "enum": [
+                    "pending",
+                    "none",
+                    "declared"
+                  ]
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "comparisonLimit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "seed": {
+            "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/seed"
+          },
+          "comparisonStatus": {
+            "enum": [
+              "pending",
+              "comparable",
+              "not-comparable"
+            ]
+          }
+        }
+      },
+      "minItems": 20,
+      "maxItems": 20
+    }
+  }
+}

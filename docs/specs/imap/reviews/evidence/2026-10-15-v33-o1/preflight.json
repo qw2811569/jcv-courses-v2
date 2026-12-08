@@ -1,0 +1,162 @@
+{
+  "at": "2026-10-15(Thu) 10:45:54 +0800",
+  "metadata": {
+    "project/project-id": "jcv-dev-joyce-20260605",
+    "instance/name": "jcv-dev",
+    "instance/id": "6713727124463636319"
+  },
+  "backupRoot": "/opt/jcv-imap/backups/v33-r022-20261015T104554",
+  "pointers": {
+    "/opt/jcv-imap/current": "/opt/jcv-imap/releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "/opt/jcv-imap/previous": null,
+    "/srv/jcv-imap/site/current": "releases/20261014-2240-cc50c419",
+    "/srv/jcv-imap/site/previous": null
+  },
+  "selector": "2026-10-09-c",
+  "programManifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+  "protectedSha256": {
+    "/opt/jcv-imap/bin/boundary-probe.py": "96b176bde0ce69eb7591794e5443ea424b385ae4f8d0e7cb99a8fed7ff028eb5",
+    "/opt/jcv-imap/bin/imap-deploy-gate": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+    "/opt/jcv-imap/bin/run-production.sh": "468947ede9902894537b2d50e0b78031f6f4cb97282ecf4cf6ae8a9d72def17f",
+    "/opt/jcv-imap/bin/imap-reader-command": "ebd4083dbc9cb186bbe3cfa16a27f12d46d7a1f70ef4460ba4340c4b00f97929",
+    "/opt/jcv-imap/bin/imap-admin": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+    "/opt/jcv-imap/bin/imap-reader-gate.py": "4bbd543e5818944b65a75c49644ed4111ef821bb0a0438e5b6ba568db8b3edba",
+    "/opt/jcv-imap/bin/site-permissions.py": "ded76dd470e27cda6b95e703dace3625cfc76220a0ac536d94c262ffb4111957",
+    "/opt/jcv-imap/bin/production-maintenance.mjs": "201e53f4978cbdd87645ebdb0ce5b5bfec08acf40609e422169f2b79c662e542",
+    "/etc/systemd/system/jcv-imap.service": "39dcf1bf88e9dff0e4776967fe707859b9da1c0ca28356f0626de5c07fa0f19b",
+    "/etc/systemd/system/jcv-imap-watchdog.service": "7eb92da7f196c4aa4194d3a6841e175f202437e772019ce70935b4b314aa8d10",
+    "/etc/systemd/system/jcv-imap-rollback.service": "0c482b3aef0881edb46bd75254c9fe7fd74f3bb1e31357e628630a8fda30f25c",
+    "/etc/systemd/system/jcv-imap.timer": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+    "/etc/systemd/system/jcv-imap-watchdog.timer": "24d87dc3dc38f760afa421166e81eb980dccaa3e363ca4f43aca3e296671e89e",
+    "/etc/nginx/snippets/industry-map-location.conf": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e"
+  },
+  "http": {
+    "imap": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    },
+    "imapCurrent": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    },
+    "packet": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    },
+    "font": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    },
+    "course": {
+      "rc": 0,
+      "httpStatus": "200",
+      "bytes": 45046,
+      "sha256": "99208bcb25d94bff6b785869d0a62c5940432927fe287e11a20ad521090c04f9"
+    },
+    "p2": {
+      "rc": 0,
+      "httpStatus": "200",
+      "bytes": 35,
+      "sha256": "b5ad045619398797163d2597eba5c1545ba8c40d7e60f6d86c833cfe65616311"
+    },
+    "p1": {
+      "rc": 0,
+      "httpStatus": "200",
+      "bytes": 545,
+      "sha256": "ea2dd329d3f9f6942cf5e86c11ed8996359e9dbaf4a23d430cfa84b855e3a657"
+    },
+    "podcast": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    }
+  },
+  "timers": {
+    "rc": 0,
+    "stdout": "NEXT                        LEFT          LAST                        PASSED    UNIT                    ACTIVATES\nThu 2026-10-15 03:00:00 UTC 14min left    Thu 2026-10-15 02:30:00 UTC 15min ago jcv-imap-watchdog.timer jcv-imap-watchdog.service\nThu 2026-10-15 07:10:00 UTC 4h 24min left Wed 2026-10-14 14:40:00 UTC 12h ago   jcv-imap.timer          jcv-imap.service\n\n2 timers listed.\n",
+    "stderr": ""
+  },
+  "timerShow": {
+    "rc": 0,
+    "stdout": "TimersCalendar={ OnCalendar=Sat *-*-* 10:00:00 Asia/Taipei ; next_elapse=Sat 2026-10-17 02:00:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 22:40:00 Asia/Taipei ; next_elapse=Thu 2026-10-15 14:40:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 20:00:00 Asia/Taipei ; next_elapse=Thu 2026-10-15 12:00:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 18:30:00 Asia/Taipei ; next_elapse=Thu 2026-10-15 10:30:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 16:40:00 Asia/Taipei ; next_elapse=Thu 2026-10-15 08:40:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 16:10:00 Asia/Taipei ; next_elapse=Thu 2026-10-15 08:10:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 15:40:00 Asia/Taipei ; next_elapse=Thu 2026-10-15 07:40:00 UTC }\nTimersCalendar={ OnCalendar=Mon..Fri *-*-* 15:10:00 Asia/Taipei ; next_elapse=Thu 2026-10-15 07:10:00 UTC }\nNextElapseUSecRealtime=Thu 2026-10-15 07:10:00 UTC\nActiveState=active\nUnitFileState=enabled\n\nTimersCalendar={ OnCalendar=*-*-* *:00,30:00 Asia/Taipei ; next_elapse=Thu 2026-10-15 03:00:00 UTC }\nNextElapseUSecRealtime=Thu 2026-10-15 03:00:00 UTC\nActiveState=active\nUnitFileState=enabled\n",
+    "stderr": ""
+  },
+  "originalWatchdog": {
+    "sha256": "24d87dc3dc38f760afa421166e81eb980dccaa3e363ca4f43aca3e296671e89e",
+    "bytes": 201,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o644",
+    "text": "[Unit]\nDescription=JCV IMAP production watchdog schedule\n[Timer]\nOnCalendar=*-*-* *:00,30:00 Asia/Taipei\nPersistent=false\nAccuracySec=1s\nUnit=jcv-imap-watchdog.service\n[Install]\nWantedBy=timers.target\n"
+  },
+  "originalPublisher": {
+    "sha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+    "bytes": 544,
+    "uid": 0,
+    "gid": 0,
+    "mode": "0o644",
+    "text": "[Unit]\nDescription=JCV IMAP critical early and full production trial schedule\n[Timer]\nOnCalendar=Mon..Fri *-*-* 15:10:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 15:40:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 16:10:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 16:40:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 18:30:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 20:00:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 22:40:00 Asia/Taipei\nOnCalendar=Sat *-*-* 10:00:00 Asia/Taipei\nPersistent=false\nAccuracySec=1s\nUnit=jcv-imap.service\n[Install]\nWantedBy=timers.target\n"
+  },
+  "p2Process": "    PID                  STARTED COMMAND\n3359548 Thu Oct 15 02:22:44 2026 node /var/www/app/current/agent-bridge-standalone/server.mjs\n",
+  "pm2Unit": "MainPID=683\nNRestarts=0\nActiveState=active\nFragmentPath=/etc/systemd/system/pm2-chenkuichen.service\n",
+  "pm2UnitSha256": "0f295411044f70ab72fa98b3c7b7cd640591df4ef1e1d5151a320aa2d3e1d6c3",
+  "cachePreflight": {
+    "date": "2026-10-14",
+    "complete": true,
+    "missing": [],
+    "urls": [
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-17&end_date=2026-07-17",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-17&end_date=2026-07-17",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-11&end_date=2026-09-11",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-11&end_date=2026-09-11",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-06&end_date=2026-10-06",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-06&end_date=2026-10-06",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-13&end_date=2026-10-13",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-13&end_date=2026-10-13",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-14&end_date=2026-10-14",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-14&end_date=2026-10-14",
+      "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261014&type=ALLBUT0999",
+      "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/14&response=json",
+      "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDelisting&start_date=2026-07-17&end_date=2026-10-14",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSuspended&start_date=2026-07-17&end_date=2026-10-14",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2026-07-17&end_date=2026-10-14",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2026-07-17&end_date=2026-10-14",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2026-07-17&end_date=2026-10-14",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TPEx&start_date=2026-07-17&end_date=2026-10-14"
+    ],
+    "hashes": {
+      "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O": "65bd98fe439b335b8ea9dd13335fe99dc7d4318b613a09caaf6a2d416f2e6ded",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDelisting&start_date=2026-07-17&end_date=2026-10-14": "11fddfd31a67b262f8f5c044cbb698599842f7f4557f303d0efaf7082939e58d",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-06&end_date=2026-10-06": "e01930d3a055d23fcb15a8b454c3ede4e960ea7a8c1b97b0fd72545c8c128552",
+      "https://openapi.twse.com.tw/v1/opendata/t187ap03_L": "e13ad5d1be3d68ea8ba2ae73203bbeccca3a1a8473b71694dd8d0727db7c9aa5",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TPEx&start_date=2026-07-17&end_date=2026-10-14": "ddab2cb7f105c6d545cc949b6125bffd8b4e7ff58d67a8b03e1b9a30f6775e28",
+      "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/14&response=json": "05087f9604678fc4a42f35a31cf73091093f60ff650a37c54de443daacb5d55f",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-14&end_date=2026-10-14": "605d4cc2508ea79330f6ac14cd03b216da8122fdd4b58d20a718c5a80a90c4fc",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-17&end_date=2026-07-17": "6177e70e2520b9ffb2fbc67092d4cb55d0a8b2cc9b5a840b5f9447cc5ed6c87c",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSuspended&start_date=2026-07-17&end_date=2026-10-14": "9139063df6ba48010a541d9582d6b0273b866b9c5a09eef78beeee0d4342f6e8",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-17&end_date=2026-07-17": "1f7712f9bc1845ca4273edb22af660c960a17fd047d344308c5001f1294738b0",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-14&end_date=2026-10-14": "5403720c7938e4aff36ef432622310efb4be1ffabc7ecd2a485ab894714f4d5e",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-11&end_date=2026-09-11": "c6e06164047c7bdc46dc32d452555470c642b849c2802200b74ea85d3d002d04",
+      "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261014&type=ALLBUT0999": "f17dacca4bb23101c2b67091f2e528917350df8c6c5fa0154e1f61ba698276e1",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2026-07-17&end_date=2026-10-14": "f22db78f49d69ca7d6d63dd9f4b3599f3b9b9e90bdc50ecbcd2352c3ce9afbca",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-13&end_date=2026-10-13": "d7f458ed80b24e13aa3ccb344a5f7a5a996d4da768a409ab0dbe99bc1762cdf6",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-11&end_date=2026-09-11": "878875cdaac1c8387052808035c93c0f21274a4ddf3a332ff499701bb75f3ea8",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2026-07-17&end_date=2026-10-14": "fa0834b77e1f9229662e96fd850a7587db594c720b01ddaaa6d83b014c0c5b0e",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-06&end_date=2026-10-06": "4d19844e807a7574c9ff196af9ae93763cb52f2f03a117e5234411521f989b86",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2026-07-17&end_date=2026-10-14": "386432670ec6b6e52ea740227a3db81fd674492b54a8615fe3335b48e9403f0c",
+      "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-13&end_date=2026-10-13": "d209966a543f77a2415394edd4eb2a3f50e0961f4cb466d8a6406979e3a8c1ba"
+    }
+  },
+  "journalBootRetention": " 0 c9022b8c409f4e66b62868acdf9596e4 Wed 2026-10-14 03:38:28 UTC—Thu 2026-10-15 02:46:11 UTC\n"
+}

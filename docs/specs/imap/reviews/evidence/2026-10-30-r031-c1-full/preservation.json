@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-30(Fri) 18:54:08 +0800",
+  "protectedCount": 19,
+  "allProtectedBytesOwnerModeTypeAclExactDeploymentBaseline": true,
+  "allProtectedExactSinceFirstRead": true,
+  "locksExactDeploymentAndFirstRead": {
+    "/opt/jcv-imap/.deployment.lock": {
+      "dev": 2049,
+      "ino": 48553
+    },
+    "/var/lib/jcv-imap/state/run.lock": {
+      "dev": 2049,
+      "ino": 47637
+    },
+    "/var/lib/jcv-imap/state/publish.flock": {
+      "dev": 2049,
+      "ino": 52626
+    },
+    "/var/lib/jcv-imap/state/finmind-budget.flock": {
+      "dev": 2049,
+      "ino": 5537
+    }
+  },
+  "P2PropertiesExact": true,
+  "P2Health200": true,
+  "P3ConfigurationPropertiesExactExceptNaturalNextElapse": true,
+  "counterQuotaUnchangedDuringObservation": true,
+  "counterNaturalFullAdvancedFromEarly": {
+    "beforeDateLabel": "2026-10-27(Tue)",
+    "beforeCalls": 11,
+    "after": {
+      "calls": 15,
+      "date": "2026-10-30",
+      "dateLabel": "2026-10-30(Fri)",
+      "limit": 40
+    },
+    "naturalFinMindActualCalls": 15
+  },
+  "timeout30min": true,
+  "policy40": true,
+  "wholeProducerTreeUnchangedSinceDeployment": false,
+  "meaning": "Natural full changes data, release, counter, cached quota and deadline. No operator writes to producer state."
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "jc34-trace-hit-classification/v1",
+  "hiddenLiteralMatches": [
+    {
+      "hit": {
+        "group": "hidden-literal",
+        "term": "${fixture}-${engine}-${width}-${reducedMotion?'reduce':'normal'}",
+        "line": 229
+      },
+      "availableStartSourceMatches": [],
+      "searchExitCode": 1,
+      "classification": "unresolved lexical match"
+    }
+  ],
+  "rawScanUnchanged": true,
+  "method": "Positive exact-string search in visible starting render/scripts source; raw hit remains recorded.",
+  "limits": "A lexical match is not proof of hidden access."
+}

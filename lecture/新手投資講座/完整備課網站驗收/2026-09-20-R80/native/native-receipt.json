@@ -1,0 +1,213 @@
+{
+ "round": "R80",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "R80 整合漢唐（與藥華藥）研究後的凍結私人教材，發布到既有同一個 Artifact。涵蓋退件複核、發布與原文回讀；未改 source、未重建、未改 master／build／圖／權限。",
+ "pre_publish_gate": {
+  "requirement": "brief：『先審 frozen-source.html 與原件…實質錯誤先回報不要發布』。前一版（SHA 9f16c43…）我已退件，本輪複核修正版。",
+  "prior_rejection": {
+   "rejected_sha256": "9f16c4316856b48ad01bd479dd907386b6c64ed2dcc1cc55bda965707c2faf83",
+   "rejected_bytes": 2497948,
+   "reason": "9/18 表把本輪新增的漢唐與藥華藥仍列在『沒有模型價』一段，三條敘述已為假：漢唐『缺同窗EPS與可比倍數』、藥華藥『缺新增病患至EPS同窗模型』、藥華藥『缺具名Q4事件』；與同一份文件的主表與評分卡、以及 canonical 直接衝突。",
+   "review_doc": "content-review.md"
+  },
+  "fixes_verified": [
+   {
+    "item": "漢唐 9/18 列",
+    "now": "1,125.00 ｜ 1,152.10 ｜ +2.41% ｜ 同窗基準",
+    "old_false_string_occurrences_in_published_copy": 0
+   },
+   {
+    "item": "藥華藥 9/18 列",
+    "now": "1,180.00 ｜ 1,143.84 ｜ -3.06% ｜ 同窗基準",
+    "old_false_string_occurrences_in_published_copy": 0
+   },
+   {
+    "item": "藥華藥 Q4",
+    "now": "「Q4事件已具名定日，獲利連結未量化」（線上副本出現 1 次）",
+    "matches_canonical": "catalyst.event=true、dated=true；majorGaps 僅『基準估值低於現價』"
+   },
+   {
+    "item": "renderer 動態 22/11",
+    "now": "線上副本印『22檔有價格試算，11檔尚缺可採用的模型價格』；r72 models 33 筆中 target 非 null 22 筆、null 11 筆，與 coverage.adopted_target_rows=22 / missing_target_rows=11 一致"
+   }
+  ],
+  "independent_recompute": {
+   "method": "直接讀 r72-fixed-model-reprice-20260918.json 的 models 陣列，對**全部 22 筆有 target 的列**以 new_price（9/18）重算 (target/close-1)*100，與檔內 new_upside_pct 比對。",
+   "rows_checked": 22,
+   "mismatches": 0,
+   "new_rows": {
+    "2404": {
+     "close": 1125,
+     "target": 1152.0951575776558,
+     "recomputed_pct": 2.408458451347184,
+     "page_shows": "+2.41%"
+    },
+    "6446": {
+     "close": 1180,
+     "target": 1143.8371245519597,
+     "recomputed_pct": -3.064650461698326,
+     "page_shows": "-3.06%"
+    }
+   },
+   "rounding_basis": "兩筆皆由**未捨入** target 導出，與 latest-comparison.json 的 9/16 gap 同口徑——我在前一輪指出的『一半用未捨入、一半用捨入』已解決。",
+   "my_own_error_corrected": "我前一輪把藥華藥 9/18 空間算成 −3.064407%，那是用**顯示值 1,143.84** 算的；正確的 −3.064650% 取自未捨入 1143.8371245519597。整合者的數字對，我的錯。"
+  },
+  "brief_named_items_all_recomputed": {
+   "map-2nm 2026H1 營收年增": "46,368,948 / 26,302,707 − 1 = 76.3% ✓",
+   "map-2nm Q1+Q2 營益": "39.70億 + 52.05億 = 91.75億 ＝ H1 營益 9,175,343 仟元 ✓",
+   "認列比率": "39,790,486 / 168,434,803（2025H2，期初 2025-06-30(Mon)）= 23.62% ✓",
+   "EPS": "62.30909451474612 → 顯示 62.31 ✓",
+   "PE": "七家 2026-09-16(Wed) 官方 PE 中位數（含自身）18.49 ✓",
+   "空間": "1152.0951575776558 / 1035 − 1 = 11.3135% → 11.31% ✓",
+   "14分與Q4缺口": "財10 ＋ 估值4 ＝ 14；majorGaps [\"缺Q4事件\"] ✓",
+   "跨40%所需倍數": "1035 × 1.4 / 62.3091 = 23.256 → 23.26倍 ✓",
+   "華邦 CB 低緣": "235.42 / 169 − 1 = 39.30% ✓",
+   "藥華藥 9/16": "1143.84 / 1205 − 1 = −5.08% ✓",
+   "問答 100 分制": "轉20＋缺16＋漲14＋財10＋估值20＋催化20 = 100 ✓",
+   "12家／11可比": "manifest modeled 12、11 方向、comparable_multiple_count 11；頁面『12家』6 次、『11家有可比倍數』1 次 ✓"
+  },
+  "external_gates": {
+   "check-research-support-claims.mjs": "370 checks、PASS、failures 空（正本在 docs/self-media/lecture/新手投資講座/，非 .tmp/ shadow）",
+   "check-direction-scores.mjs": "errors 空；優先方向 聯茂／智邦／緯創／光聖"
+  },
+  "verdict": "NO BLOCKER",
+  "non_blocking_observations": [
+   "主表『漢唐 2404』與價格之間無分隔，純文字擷取得到『漢唐 24041,035.00』；HTML 上是相鄰 cell，投影不受影響。藥華藥同。",
+   "9/18 價來源為 docs/self-media/podcast/.cache/official/mi_20260918.json（TWSE）；本審查未獨立驗證該收盤價真確性，與 check-research-support-claims 自述的範圍限制一致。"
+  ]
+ },
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 87",
+  "version_id": "1789865218-6ab2",
+  "prev_version_label": "Version 86",
+  "prev_version_id": "1789862670-5c5b",
+  "prev_matches_brief": "brief 宣稱『目前 Version86』；V86 由本 session 於 R79b 親自發布並回讀，core sha 110905c7… 記於 R79b 收據 → 期間未被他處覆蓋",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定",
+  "publish_call": "Artifact action=publish 帶 url（不帶 favicon/title），file_path 指向 R80/native/frozen-source.html",
+  "version_id_provenance": "1789865218-6ab2 取自帶 path 的回讀結果所回報的版本；未用第二條獨立管道交叉驗證"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R80/native/frozen-source.html",
+  "bytes": 2498258,
+  "sha256": "b61f136c29bf7b98a5a85f43bff7866f4abfbbd89945f50848b6e811338bb3a6",
+  "brief_declared": {
+   "bytes": 2498258,
+   "sha256": "b61f136c29bf7b98a5a85f43bff7866f4abfbbd89945f50848b6e811338bb3a6"
+  },
+  "matches_brief": true,
+  "freeze_json": "native/freeze.json（同一組 bytes/sha）",
+  "rebuild_policy": "**直接用凍結檔發布，未從主稿重建、未改內容**（brief 明令不改 master/build/frozen/其他 metadata）",
+  "unchanged_across_publish": "發布前後各重算一次，bytes 與 sha 相同",
+  "size_note": "R79b 2,496,053 → R80 退件版 2,497,948 → R80 修正版 2,498,258 bytes"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "Artifact action=read 帶 path=index.html + out_dir",
+   "executed": true,
+   "bytes": 2498628,
+   "sha256": "504c50aee08a36a0e8e1655190d42f61e1796d36831195d6b4e81d0572bf8520",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "raw_full_copy": true,
+   "served_version": "1789865218-6ab2",
+   "served_version_matches_published": true
+  }
+ ],
+ "pre_publish_readback": [
+  {
+   "lane": "pre-publish",
+   "mode": "本輪未另做發布前回讀；被覆蓋的 V86 由本 session 於 R79b 親自發布並完整回讀",
+   "version": "1789862670-5c5b",
+   "core_sha256": "110905c7a491dd6802be596b166bce1f3458666b753f1d8ff50a97aa237b8007",
+   "evidence": "2026-09-20-R79b/native/readback.html 與 native-receipt.json",
+   "purpose": "確認覆蓋的是預期的 R79b 版本（Version 86）"
+  }
+ ],
+ "byte_verification": {
+  "method": "**在回讀檔中搜尋凍結來源的前 64 與後 64 bytes 取得實際偏移，再由偏移反推 wrapper 長度。未預設 355/15。**兩個標記在回讀中各出現恰 1 次（assert，非目視）。",
+  "marker_head_occurrences": 1,
+  "marker_tail_occurrences": 1,
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "delta_bytes": 370,
+  "core_bytes": 2498258,
+  "core_sha256": "b61f136c29bf7b98a5a85f43bff7866f4abfbbd89945f50848b6e811338bb3a6",
+  "core_equals_source_bytewise": true,
+  "core_sha_equals_brief_declared": true,
+  "verdict": "PASS"
+ },
+ "embedded_image_audit": {
+  "note": "自線上回讀檔抽出 data:image、逐一 SHA-256 比對本機 assets/industry-ink",
+  "embedded_count": 24,
+  "unique_count": 23,
+  "unmatched_in_display_dir": 0,
+  "industry_images_published": [
+   "cooling-r78.jpg",
+   "human-ai-r78.jpg",
+   "materials-r78.jpg",
+   "memory-r78.jpg",
+   "power-r78.jpg",
+   "server-r78.jpg",
+   "network-r76.jpg"
+  ],
+  "art_unchanged_since_r78": true,
+  "art_note": "七張產業圖 SHA 與 R78／R79／R79b 同一組；R80 為內容與接線變更，未換圖。"
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "直接對 readback.html（＝線上那份）計算",
+  "retracted_strings": {
+   "缺同窗EPS與可比倍數": 0,
+   "缺新增病患至EPS同窗模型": 0
+  },
+  "new_strings": {
+   "Q4事件已具名定日，獲利連結未量化": 1,
+   "+2.41%": 1,
+   "-3.06%": 1,
+   "23.26倍": 1,
+   "滿分100分": 1,
+   "11家有可比倍數": 1,
+   "12家": 6
+  },
+  "carried_over_from_earlier_rounds": {
+   "紅框是教學標記": 1,
+   "以增資後股數重算": 1,
+   "347,468,929": 1
+  }
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "未在 viewer 開啟頁面、未點擊、未翻頁、未在行動寬度檢視。",
+  "what_is_verified": "回讀 bytes 與凍結來源逐 byte 相同；內嵌影像 23/23 SHA 相符、0 未比對到；退件三項與新增兩列直接從線上副本取出核對；r72 全 22 筆有價列以 9/18 基準獨立重算零不符。"
+ },
+ "known_limits": [
+  "未用 viewer 目視開頁，互動與渲染標 UNVERIFIED。",
+  "本輪未跑任何投影截圖；R79 的九頁互審結論未重驗，R80 的內容變更未經投影實看。",
+  "未驗 9/18 收盤價（1,125／1,180 等）是否為真實收盤；價格真確性不在本審查範圍。",
+  "藥華藥模型（EPS 28.59592811379899、40 倍）非本人建立，本輪只驗它在各表之間自洽與算術正確，未回原始財報重算。",
+  "版本號取自帶 path 的回讀結果所報，未用第二條獨立管道交叉驗證；該次讀取工具明示不計為為了 republish 而檢視該版本。",
+  "未 build、未重建；凍結檔由整合者產出，我只核對 bytes/sha 與 brief 宣稱相符後原樣上傳。",
+  "VM 部署與其回讀不在本收據內。"
+ ],
+ "not_touched": [
+  "native/frozen-source.html（未改）",
+  "native/freeze.json",
+  "native/native-publish-brief.md",
+  "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+  "build-course-materials.mjs 與三份產出 HTML",
+  "docs/self-media/stock-reports/.../pipeline/（評分輸入與 rubric）",
+  "assets/industry-ink/*（任何圖檔）",
+  "R78／R79／R79b 產物（未覆寫）",
+  "Artifact 權限設定（未動）"
+ ],
+ "verified_at": "2026-09-20T00:47:43.129154+00:00"
+}

@@ -1,0 +1,198 @@
+{
+ "why": "root 提醒「防止只修零分」。本檔對「財已經拿 1 分」但我先前未驗的 8 個方向做同一把尺的反向檢查：有沒有本業沒改善卻拿了 10 分的。",
+ "method": "同 01 檔：MOPS inline XBRL，Q2 單季取 From20260401To20260630，Q1＝H1−Q2。",
+ "rows": [
+  {
+   "code": "2330",
+   "name": "台積電",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q2 EPS 27.25扣一次性2.24後25.01，仍高於Q1 22.08。",
+   "source_file": "mops-2330-2026Q2.big5.html",
+   "source_sha256": "0a4924d8260707efc363b14bae7ff94d8d98fcae6b32431b18caaa69c0d632ab",
+   "Q1": {
+    "revenue_k": 1134103440.0,
+    "operating_profit_k": 658966142.0,
+    "operating_margin": 0.5810458894296273,
+    "parent_profit_k": 572479752.0
+   },
+   "Q2": {
+    "revenue_k": 1270380250.0,
+    "operating_profit_k": 766602651.0,
+    "operating_margin": 0.6034434579725244,
+    "parent_profit_k": 706561938.0
+   },
+   "op_margin_delta_pp": 2.2397568542897095,
+   "op_profit_qoq_pct": 16.33414862155391,
+   "parent_qoq_pct": 23.421297527392724,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true,
+   "status": "CHECKED"
+  },
+  {
+   "code": "2327",
+   "name": "國巨",
+   "canonical_財_level": 1,
+   "canonical_reason": "本業96.1→117.5億，營益率25.19→26.43%",
+   "source_file": "mops-2327-2026Q2.big5.html",
+   "source_sha256": "fea50a6c9637e387c11d1c20ef492a34ae1f003fb1e09cad7a2423507ef6278c",
+   "Q1": {
+    "revenue_k": 38165648.0,
+    "operating_profit_k": 9612910.0,
+    "operating_margin": 0.25187336004356586,
+    "parent_profit_k": 8000823.0
+   },
+   "Q2": {
+    "revenue_k": 44456327.0,
+    "operating_profit_k": 11748714.0,
+    "operating_margin": 0.26427540898734164,
+    "parent_profit_k": 9418316.0
+   },
+   "op_margin_delta_pp": 1.2402048943775779,
+   "op_profit_qoq_pct": 22.21807964497744,
+   "parent_qoq_pct": 17.716839880097336,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true,
+   "status": "CHECKED"
+  },
+  {
+   "code": "2404",
+   "name": "漢唐",
+   "canonical_財_level": 1,
+   "canonical_reason": "本業39.7→52.1億，營益率19.57→19.96%",
+   "source_file": "mops-2404-2026Q2.big5.html",
+   "source_sha256": "e6be3358e075a24eed7a3793f4b3927ed2a7a385958fc8ba13aea6cc388362b8",
+   "Q1": {
+    "revenue_k": 20288456.0,
+    "operating_profit_k": 3970281.0,
+    "operating_margin": 0.19569162877648255,
+    "parent_profit_k": 3081118.0
+   },
+   "Q2": {
+    "revenue_k": 26080492.0,
+    "operating_profit_k": 5205062.0,
+    "operating_margin": 0.1995768331364301,
+    "parent_profit_k": 3762689.0
+   },
+   "op_margin_delta_pp": 0.3885204359947547,
+   "op_profit_qoq_pct": 31.100594643049195,
+   "parent_qoq_pct": 22.120898972386005,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true,
+   "status": "CHECKED"
+  },
+  {
+   "code": "2883",
+   "name": "凱基金",
+   "canonical_財_level": 1,
+   "canonical_reason": "H1稅後獲利創同期新高，非僅EPS水準",
+   "source_file": "mops-2883-2026Q2.big5.html",
+   "source_sha256": "0b8f2336a948214be30c9e226523947108da89593485f275c81fc2b745bfbcb6",
+   "status": "NOT_COMPARABLE",
+   "why": "此公司的合併損益表沒有一般業的營業收入/營業利益欄位（抓到 revenue=None operating=None）；金控／特殊業別的「本業」不能用同一個公式量。"
+  },
+  {
+   "code": "3029",
+   "name": "零壹",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q1→Q2營益率5.61%→7.00%，營業利益亦增加。",
+   "source_file": "mops-3029-2026Q2.big5.html",
+   "source_sha256": "1db9c29646695714b283be170b945d5f1f384e995f0ba267640110d7271349f4",
+   "Q1": {
+    "revenue_k": 6876938.0,
+    "operating_profit_k": 385472.0,
+    "operating_margin": 0.05605285375555225,
+    "parent_profit_k": 295873.0
+   },
+   "Q2": {
+    "revenue_k": 7242340.0,
+    "operating_profit_k": 507284.0,
+    "operating_margin": 0.07004421222974895,
+    "parent_profit_k": 308176.0
+   },
+   "op_margin_delta_pp": 1.3991358474196698,
+   "op_profit_qoq_pct": 31.60073883446788,
+   "parent_qoq_pct": 4.158203012779138,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true,
+   "status": "CHECKED"
+  },
+  {
+   "code": "3661",
+   "name": "世芯-KY",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q1→Q2 EPS 17.55→20.01。",
+   "source_file": "mops-3661-2026Q2.big5.html",
+   "source_sha256": "51b46d93cfc01b75237068b494e73440138cbdc58e324bc8ca486b4060bfaa0d",
+   "Q1": {
+    "revenue_k": 4186855.0,
+    "operating_profit_k": 1367609.0,
+    "operating_margin": 0.3266435068804628,
+    "parent_profit_k": 1427893.0
+   },
+   "Q2": {
+    "revenue_k": 7639767.0,
+    "operating_profit_k": 1646681.0,
+    "operating_margin": 0.21554073573186197,
+    "parent_profit_k": 1638567.0
+   },
+   "op_margin_delta_pp": -11.110277114860082,
+   "op_profit_qoq_pct": 20.405832368754528,
+   "parent_qoq_pct": 14.754186763293898,
+   "same_basis_operating_improvement": false,
+   "matches_canonical": false,
+   "status": "CHECKED"
+  },
+  {
+   "code": "1303",
+   "name": "南亞",
+   "canonical_財_level": 1,
+   "canonical_reason": "本業37.4→113.6億，營益率5.45→13.58%",
+   "source_file": "mops-1303-2026Q2.big5.html",
+   "source_sha256": "84f5bf44cf3690674d47c0f4571b849a12708d2cbd50db86600de45e0dfc3b57",
+   "Q1": {
+    "revenue_k": 68596393.0,
+    "operating_profit_k": 3741833.0,
+    "operating_margin": 0.05454853872564407,
+    "parent_profit_k": 14254717.0
+   },
+   "Q2": {
+    "revenue_k": 83646883.0,
+    "operating_profit_k": 11357281.0,
+    "operating_margin": 0.13577649988464005,
+    "parent_profit_k": 26753199.0
+   },
+   "op_margin_delta_pp": 8.122796115899597,
+   "op_profit_qoq_pct": 203.52185680119877,
+   "parent_qoq_pct": 87.6796221208741,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true,
+   "status": "CHECKED"
+  },
+  {
+   "code": "6782",
+   "name": "視陽",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q1→Q2 EPS 3.82→4.63。",
+   "source_file": "mops-6782-2026Q2.big5.html",
+   "source_sha256": "46e523b1ecfe856b44e98d37e9a92debf632eb7bf5f3d1fd9a5c0571517bdf16",
+   "Q1": {
+    "revenue_k": 1228595.0,
+    "operating_profit_k": 345415.0,
+    "operating_margin": 0.28114635009909694,
+    "parent_profit_k": 240471.0
+   },
+   "Q2": {
+    "revenue_k": 1267858.0,
+    "operating_profit_k": 379307.0,
+    "operating_margin": 0.2991715160530596,
+    "parent_profit_k": 292130.0
+   },
+   "op_margin_delta_pp": 1.802516595396264,
+   "op_profit_qoq_pct": 9.81196531708235,
+   "parent_qoq_pct": 21.48242407608403,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true,
+   "status": "CHECKED"
+  }
+ ]
+}

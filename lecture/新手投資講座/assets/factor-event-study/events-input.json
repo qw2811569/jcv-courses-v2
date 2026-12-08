@@ -1,0 +1,186 @@
+{
+  "status": "complete_8_case_inputs",
+  "sample_design": "先按可驗發布日與因子選案例，再交另一代理計算；便利歷史案例樣本，非全市場或因果檢驗。",
+  "events": [
+    {
+      "id": "E01",
+      "symbol": "2337",
+      "name": "旺宏",
+      "market": "TWSE",
+      "factor": "轉",
+      "date": "2026-04-27",
+      "date_label": "2026-04-27(Mon)",
+      "headline": "首季營業利益轉正",
+      "summary": "原本賣記憶體仍虧錢，報價與出貨改善後，本業由虧轉盈；這次看的是營運轉折。",
+      "url": "https://www.macronix.com/Lists/QuarterlyResults/Attachments/651/2026q1_release_ch.pdf",
+      "source_kind": "公司原始新聞稿",
+      "known_limit": "財報發布型轉機，轉與財重疊，指定主要因子為轉；不能說市場當天才首次知道。",
+      "key_numbers": {
+        "EPS": 0.9,
+        "operating_margin_pct": 18.5,
+        "net_income_100m_TWD": 17.79
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E01.json"
+    },
+    {
+      "id": "E02",
+      "symbol": "2408",
+      "name": "南亞科",
+      "market": "TWSE",
+      "factor": "財",
+      "date": "2026-04-13",
+      "date_label": "2026-04-13(Mon)",
+      "headline": "第一季每股賺8.41元",
+      "summary": "記憶體漲價已進入成績單：第一季毛利率67.9%，每股賺8.41元，檢查故事有沒有真的賺到。",
+      "url": "https://www.nanya.com/tw/IR/16/新聞稿?IRId=12105",
+      "source_kind": "公司原始新聞稿",
+      "known_limit": "自結未經會計師核閱；同時含漲價資訊，主要因子指定財；不能證明資訊首次反映。",
+      "key_numbers": {
+        "EPS": 8.41,
+        "gross_margin_pct": 67.9
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E02.json"
+    },
+    {
+      "id": "E03",
+      "symbol": "6669",
+      "name": "緯穎",
+      "market": "TWSE",
+      "factor": "財",
+      "date": "2026-05-07",
+      "date_label": "2026-05-07(Thu)",
+      "headline": "首季淨利年增44.1%",
+      "summary": "AI伺服器訂單反映在獲利：首季淨利年增44.1%，但毛利率7.6%低於去年，成長與利潤率要一起看。",
+      "url": "https://www.wiwynn.com/hubfs/Investors/Shareholders_Services/Investor_Conference/26Q1_CHN_20260507.pdf",
+      "source_kind": "公司原始法說財務摘要",
+      "known_limit": "EPS75.95為當時股數口徑；發布日非市場首次得知所有資訊，配息及股本事件須另處理。",
+      "key_numbers": {
+        "EPS": 75.95,
+        "net_income_yoy_pct": 44.1,
+        "gross_margin_pct": 7.6
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E03.json"
+    },
+    {
+      "id": "E04",
+      "symbol": "2408",
+      "name": "南亞科",
+      "market": "TWSE",
+      "factor": "漲",
+      "date": "2026-01-19",
+      "date_label": "2026-01-19(Mon)",
+      "headline": "DRAM第四季平均售價提高",
+      "summary": "客戶付的平均價格真的上來：公司公布DRAM季均價提高三成以上，收入與毛利也跟著改善。",
+      "url": "https://www.nanya.com/cn/IR/16/新闻稿?IRId=11068",
+      "source_kind": "公司原始新聞稿",
+      "known_limit": "是2026年發布的2025Q4業績，非2025發布；ASP包含產品組合，無法完全拆成同規格價格。",
+      "key_numbers": {
+        "DRAM_ASP_qoq_pct": "over 30",
+        "gross_margin_pct": 49.0
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E04.json"
+    },
+    {
+      "id": "E05",
+      "symbol": "3481",
+      "name": "群創",
+      "market": "TWSE",
+      "factor": "轉",
+      "date": "2026-02-03",
+      "date_label": "2026-02-03(Tue)",
+      "headline": "面板廠封裝轉型已有客戶出貨",
+      "summary": "原本靠面板景氣吃飯，現在用玻璃加工能力切進封裝；董事長說新業務已出貨，下一步挑戰高階認證。",
+      "url": "https://www.mirrormedia.mg/story/20260202fin003",
+      "source_kind": "原始記者專訪（鏡週刊，非東森轉載）",
+      "known_limit": "06:28發布；去年已量產，這是專訪更新不是首次宣布；SpaceX為媒體指認，公司不評論客戶。",
+      "key_numbers": {
+        "reported_monthly_units": 2000000,
+        "higher_end_RDL_target": "2026客戶認證"
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E05.json"
+    },
+    {
+      "id": "E06",
+      "symbol": "2344",
+      "name": "華邦電",
+      "market": "TWSE",
+      "factor": "缺",
+      "date": "2026-02-10",
+      "date_label": "2026-02-10(Tue)",
+      "headline": "管理層稱2026及2027產能售罄",
+      "summary": "客戶不只買今年，連明年的產能也先訂走；華邦電因此提高資本支出，但新機器到量產仍需時間。",
+      "url": "https://www.cna.com.tw/news/afe/202602100223.aspx",
+      "source_kind": "中央社記者當日法說現場報導",
+      "known_limit": "16:32發布；2月6日前已有預購說法，所以2月10日是法說確認事件，不能當缺貨首曝。",
+      "key_numbers": {
+        "capacity_sold_out_years": [
+          2026,
+          2027
+        ],
+        "capex_100m_TWD": 421
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E06.json"
+    },
+    {
+      "id": "E07",
+      "symbol": "1301",
+      "name": "台塑",
+      "market": "TWSE",
+      "factor": "漲",
+      "date": "2026-04-10",
+      "date_label": "2026-04-10(Fri)",
+      "headline": "公司確認3月主要產品均價月增9至24%",
+      "summary": "產品真的賣貴了，公司拆出18.8億元銷售價差；但原料也漲，股東最後賺多少仍要看價差。",
+      "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=617c0c32-8d35-4698-8985-e1591e7918ed",
+      "source_kind": "公司MOPS原始公告全文由MoneyDJ承載",
+      "known_limit": "事實發生日及發布日均4月10日；已是3月實現均價而非3月首次漲價，包含成本轉嫁，非純議價力。",
+      "key_numbers": {
+        "product_average_price_mom_pct": "9–24",
+        "sales_price_effect_100m_TWD": 18.8
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E07.json"
+    },
+    {
+      "id": "E08",
+      "symbol": "2449",
+      "name": "京元電子",
+      "market": "TWSE",
+      "factor": "缺",
+      "date": "2026-05-13",
+      "date_label": "2026-05-13(Wed)",
+      "headline": "測試產能滿載，擴產預算提高",
+      "summary": "AI晶片要測更久，測試機台被占住；研究報告指出產能滿載，擴產能不能趕上需求成為關鍵。",
+      "url": "https://www.yuantafutures.com.tw/UploadFile/Artical/202605/1778666011578_【元大期貨】股期焦點熱區 20260513_20260513_170124.pdf",
+      "source_kind": "原始券商研究報告",
+      "known_limit": "研究報告發布日，非公司公告；4月已提高資本支出，屬更新型案例不是缺貨首次曝光。",
+      "key_numbers": {
+        "capex_100m_TWD": 500,
+        "prior_capex_100m_TWD": 393,
+        "AI_revenue_share_pct": "75–77"
+      },
+      "date_verified": true,
+      "first_public_disclosure_verified": false,
+      "source_receipt": "event-source-receipts/E08.json"
+    }
+  ],
+  "sample_limits": [
+    "便利案例，依來源可驗證性與四因子各至少兩例選取；沒有查看後續報酬挑選。",
+    "同個股不同事件不是独立樣本，因素有重疊，不能推導四因子誰必定較強。",
+    "發布前收盤至三月後的變動不是可實現交易績效，也不是單一新聞造成的因果效果。",
+    "漲類ASP及產品群平均價格無法完全拆除mix；台塑為實際成交均價及成本轉嫁，南亞科明標ASP口徑。"
+  ]
+}

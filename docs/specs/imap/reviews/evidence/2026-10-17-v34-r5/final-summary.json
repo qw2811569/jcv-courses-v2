@@ -1,0 +1,1853 @@
+{
+  "status": "NO-GO",
+  "sourceCommit": "deb0911e7bd2551866ef129a5f9d07f120a5c504",
+  "bundle": {
+    "sourceCommit": "deb0911e7bd2551866ef129a5f9d07f120a5c504",
+    "templateManifestSha256": "c9aba62793a96d4e5aed1c82eacb5bd92d24667fcef3ba81f855575eaa130e9e",
+    "manifestSha256": "46eae07ae8a8ca467b8b2f2c5d8be74202d94b722ac67fe7f4d57a84083ee21d",
+    "code": {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v34-candidate-r5-20261017/code.tar",
+      "sha256": "d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0",
+      "bytes": 19793920
+    },
+    "judgment": null,
+    "timerSha256": "3e429739a3dc4fed26c43a602966145bf585c785b7aa5bf0df56cc194807da31",
+    "files": 1350
+  },
+  "exactTarGate": {
+    "status": "PASS_LOCAL_ACTUAL_TAR_GATE_NOT_DEPLOYED",
+    "bundleSha256": "d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0",
+    "manifestSha256": "46eae07ae8a8ca467b8b2f2c5d8be74202d94b722ac67fe7f4d57a84083ee21d",
+    "filesScanned": 1350,
+    "relativeImportsVerified": 118,
+    "checks": [
+      "actual receive scope/member/size/hash gate",
+      "complete manifest",
+      "no private/raw/archive/repo-test files or private key material; pinned npm dependency contents retained",
+      "runtime import closure",
+      "exact v2 regression assets plus v3 renderer/data/client/CSS and pinned ECharts engine/licenses",
+      "exact eight-trigger timer",
+      "existing c selector supported"
+    ],
+    "sourceCommit": "deb0911e7bd2551866ef129a5f9d07f120a5c504"
+  },
+  "batches": {
+    "full-matrix": {
+      "expectedMatrixCasesPerRound": 540,
+      "runs": [
+        {
+          "iteration": 1,
+          "cases": 543,
+          "matrixCases": 540,
+          "checks": 58797,
+          "fail": 1,
+          "sha256": "6b09c85cdee054d9669126db7d498adcd36c19460a447f89dcf6515514e9e1ad",
+          "bytes": 21795108
+        },
+        {
+          "iteration": 2,
+          "cases": 543,
+          "matrixCases": 540,
+          "checks": 58797,
+          "fail": 0,
+          "sha256": "f2b920b2b12b257d863b53410d8d2c682f024099492ec64e1994cdff672e058a",
+          "bytes": 21794781
+        }
+      ],
+      "status": "FAIL",
+      "scheduler": {
+        "lowLoadGate": {
+          "load1Below": 6,
+          "continuousSeconds": 60,
+          "sampleIntervalMs": 100
+        },
+        "engineConcurrency": 1,
+        "pageConcurrency": 2,
+        "memoryAdaptive": true,
+        "resourceAdmission": true,
+        "resourcePolicy": {
+          "maxPages": 4,
+          "minAvailableBytes": 3221225472,
+          "twoPageAvailableBytes": 5368709120,
+          "fourPageAvailableBytes": 8589934592,
+          "loadLimitPerCPU": 2,
+          "resourcePollIntervalMs": 10000,
+          "resourceWaitTimeoutMs": 600000,
+          "caseTimeoutMs": 120000
+        },
+        "caseDeadlineMs": 120000,
+        "resourceWaitDeadlineMs": 600000
+      },
+      "repeatability": "FAIL",
+      "elapsedSeconds": 17525,
+      "byteIdentical": false
+    },
+    "current-early": {
+      "expectedMatrixCasesPerRound": 30,
+      "runs": [
+        {
+          "iteration": 1,
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0,
+          "sha256": "00c4f267a39348e2d375fca9e4db35eafb1ff0aef2f104c5e7f74931f0bbd393",
+          "bytes": 1128183
+        },
+        {
+          "iteration": 2,
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0,
+          "sha256": "00c4f267a39348e2d375fca9e4db35eafb1ff0aef2f104c5e7f74931f0bbd393",
+          "bytes": 1128183
+        }
+      ],
+      "status": "PASS",
+      "scheduler": {
+        "lowLoadGate": {
+          "load1Below": 6,
+          "continuousSeconds": 60,
+          "sampleIntervalMs": 100
+        },
+        "engineConcurrency": 1,
+        "pageConcurrency": 2,
+        "memoryAdaptive": true,
+        "resourceAdmission": true,
+        "resourcePolicy": {
+          "maxPages": 4,
+          "minAvailableBytes": 3221225472,
+          "twoPageAvailableBytes": 5368709120,
+          "fourPageAvailableBytes": 8589934592,
+          "loadLimitPerCPU": 2,
+          "resourcePollIntervalMs": 10000,
+          "resourceWaitTimeoutMs": 600000,
+          "caseTimeoutMs": 120000
+        },
+        "caseDeadlineMs": 120000,
+        "resourceWaitDeadlineMs": 600000
+      },
+      "repeatability": "PASS",
+      "elapsedSeconds": 1067,
+      "byteIdentical": true,
+      "currentSetups": [
+        {
+          "status": "CURRENT_SETUP_READY",
+          "activeReleaseId": "20261008-1551-123da95d",
+          "scope": "critical-early",
+          "auditClock": "2026-10-15T17:00:00.000Z (Thu, UTC)",
+          "nextExpectedAt": "2098-12-31T16:00:00.000Z (Wed, UTC)"
+        },
+        {
+          "status": "CURRENT_SETUP_READY",
+          "activeReleaseId": "20261008-1551-123da95d",
+          "scope": "critical-early",
+          "auditClock": "2026-10-15T17:00:00.000Z (Thu, UTC)",
+          "nextExpectedAt": "2098-12-31T16:00:00.000Z (Wed, UTC)"
+        }
+      ]
+    },
+    "current-full": {
+      "expectedMatrixCasesPerRound": 30,
+      "runs": [
+        {
+          "iteration": 1,
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0,
+          "sha256": "00c4f267a39348e2d375fca9e4db35eafb1ff0aef2f104c5e7f74931f0bbd393",
+          "bytes": 1128183
+        },
+        {
+          "iteration": 2,
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0,
+          "sha256": "00c4f267a39348e2d375fca9e4db35eafb1ff0aef2f104c5e7f74931f0bbd393",
+          "bytes": 1128183
+        }
+      ],
+      "status": "PASS",
+      "scheduler": {
+        "lowLoadGate": {
+          "load1Below": 6,
+          "continuousSeconds": 60,
+          "sampleIntervalMs": 100
+        },
+        "engineConcurrency": 1,
+        "pageConcurrency": 2,
+        "memoryAdaptive": true,
+        "resourceAdmission": true,
+        "resourcePolicy": {
+          "maxPages": 4,
+          "minAvailableBytes": 3221225472,
+          "twoPageAvailableBytes": 5368709120,
+          "fourPageAvailableBytes": 8589934592,
+          "loadLimitPerCPU": 2,
+          "resourcePollIntervalMs": 10000,
+          "resourceWaitTimeoutMs": 600000,
+          "caseTimeoutMs": 120000
+        },
+        "caseDeadlineMs": 120000,
+        "resourceWaitDeadlineMs": 600000
+      },
+      "repeatability": "PASS",
+      "elapsedSeconds": 1062,
+      "byteIdentical": true,
+      "currentSetups": [
+        {
+          "status": "CURRENT_SETUP_READY",
+          "activeReleaseId": "20261009-1840-132cda33",
+          "scope": "full",
+          "auditClock": "2026-10-15T17:00:00.000Z (Thu, UTC)",
+          "nextExpectedAt": "2098-12-31T16:00:00.000Z (Wed, UTC)"
+        },
+        {
+          "status": "CURRENT_SETUP_READY",
+          "activeReleaseId": "20261009-1840-132cda33",
+          "scope": "full",
+          "auditClock": "2026-10-15T17:00:00.000Z (Thu, UTC)",
+          "nextExpectedAt": "2098-12-31T16:00:00.000Z (Wed, UTC)"
+        }
+      ]
+    },
+    "https-subset": {
+      "expectedMatrixCasesPerRound": 36,
+      "runs": [
+        {
+          "iteration": 1,
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0,
+          "sha256": "6aefc6c1ea0b9a1f787ded89df0456ee91f9aa4ca583932cb7f1fa008469b35c",
+          "bytes": 1462434
+        },
+        {
+          "iteration": 2,
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0,
+          "sha256": "6aefc6c1ea0b9a1f787ded89df0456ee91f9aa4ca583932cb7f1fa008469b35c",
+          "bytes": 1462434
+        }
+      ],
+      "status": "PASS",
+      "scheduler": {
+        "lowLoadGate": {
+          "load1Below": 6,
+          "continuousSeconds": 60,
+          "sampleIntervalMs": 100
+        },
+        "engineConcurrency": 1,
+        "pageConcurrency": 2,
+        "memoryAdaptive": true,
+        "resourceAdmission": true,
+        "resourcePolicy": {
+          "maxPages": 4,
+          "minAvailableBytes": 3221225472,
+          "twoPageAvailableBytes": 5368709120,
+          "fourPageAvailableBytes": 8589934592,
+          "loadLimitPerCPU": 2,
+          "resourcePollIntervalMs": 10000,
+          "resourceWaitTimeoutMs": 600000,
+          "caseTimeoutMs": 120000
+        },
+        "caseDeadlineMs": 120000,
+        "resourceWaitDeadlineMs": 600000
+      },
+      "repeatability": "PASS",
+      "elapsedSeconds": 1208,
+      "byteIdentical": true
+    }
+  },
+  "nativeCurrentScopes": {
+    "early": {
+      "status": "PASS",
+      "releaseId": "20261008-1551-123da95d",
+      "scope": "critical-early",
+      "marketDateLabel": "2026-10-08(Thu)",
+      "stocks": 1982
+    },
+    "full": {
+      "status": "PASS",
+      "releaseId": "20261009-1840-132cda33",
+      "scope": "full",
+      "marketDateLabel": "2026-10-08(Thu)",
+      "stocks": 1982
+    }
+  },
+  "failures": [
+    {
+      "batch": "full-matrix",
+      "iteration": 1,
+      "case": "cross-zero-webkit-1440-normal",
+      "check": {
+        "id": "details.direct-anchor-entry",
+        "status": "FAIL",
+        "evidence": {
+          "stage": "entry",
+          "href": "#detail-1",
+          "expectedPath": "/industry-map-fixtures/d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0/cross-zero/current/#detail-1",
+          "actualPath": "/industry-map-fixtures/d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0/cross-zero/current/#detail-1",
+          "hash": "#detail-1",
+          "readyState": "complete",
+          "statusText": "正常：早版已核對",
+          "detailCount": 1,
+          "detailOpen": "",
+          "expandedVisible": true,
+          "error": "page.waitForFunction: Timeout 3000ms exceeded."
+        },
+        "reproduce": [
+          "開啟 /industry-map/；cross-zero；webkit；1440px；normal",
+          "首次帶 #detail-N 完整入站，明細即展開。"
+        ],
+        "screenshot": "screenshots/cross-zero-webkit-1440-normal.png"
+      }
+    }
+  ],
+  "operatorSetupIssues": null,
+  "crossVersionRollback": [
+    {
+      "transition": "candidate-active",
+      "status": "PASS",
+      "programBundleSha256": "d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0",
+      "manifestSha256": "46eae07ae8a8ca467b8b2f2c5d8be74202d94b722ac67fe7f4d57a84083ee21d",
+      "releaseId": "20261009-1840-132cda33",
+      "httpBytesStatus": "PASS",
+      "programFilesVerified": 1350,
+      "manualLockCleanup": false
+    },
+    {
+      "transition": "rollback-baseline",
+      "status": "PASS",
+      "programBundleSha256": "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+      "manifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+      "releaseId": "20261009-1842-33224f12",
+      "httpBytesStatus": "PASS",
+      "programFilesVerified": 1347,
+      "manualLockCleanup": false
+    },
+    {
+      "transition": "baseline-restored",
+      "status": "PASS",
+      "programBundleSha256": "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+      "manifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+      "releaseId": "20261009-1808-68032391",
+      "httpBytesStatus": "PASS",
+      "programFilesVerified": 1347,
+      "manualLockCleanup": false
+    }
+  ],
+  "scheduling": {
+    "status": "PASS",
+    "scope": "STAGING_EXACT_CANDIDATE_SCHEDULING_OFFLINE",
+    "program": "/opt/jcv-imap-staging/releases/d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0",
+    "root": "/var/lib/jcv-imap-staging/v34-scheduling/acceptance-YdM6NR",
+    "before": {
+      "program": "releases/d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0",
+      "current": "20261009-1840-132cda33"
+    },
+    "unchanged": true,
+    "networkFallback": false,
+    "finmindCalls": 0,
+    "checks": [
+      {
+        "name": "scheduled-default-and-manual",
+        "status": "PASS",
+        "scheduledWaitSeconds": 300,
+        "manualWaitSeconds": 0
+      },
+      {
+        "name": "watchdog-holds-two-seconds-publisher-waits-and-publishes",
+        "status": "PASS",
+        "elapsedMs": 15872.325171,
+        "releaseId": "20261008-1830-49fc3a4c",
+        "finmindCalls": 0,
+        "marketDateLabel": "2026-10-08(Thu)"
+      },
+      {
+        "name": "published-trade-date-deadline-and-watchdog",
+        "status": "PASS",
+        "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+        "nextDateLabel": "2026-10-12(Mon)",
+        "holidayLabel": "2026-10-09(Fri)"
+      },
+      {
+        "name": "next-session-and-weekend",
+        "status": "PASS"
+      },
+      {
+        "name": "lock-timeout-preserves-status",
+        "status": "PASS",
+        "elapsedMs": 1017.5772080000024,
+        "reasonCode": "IMAP_RUN_BUSY"
+      },
+      {
+        "name": "failed-full-preserves-pending-deadline",
+        "status": "PASS",
+        "reasonCode": "G-CAL-01",
+        "nextExpectedAt": "2026-10-12T19:30:00+08:00"
+      }
+    ],
+    "attempts": [
+      "22a3c8b1-8612-48b5-a0de-a2ae3a8977e4-finish.json",
+      "22a3c8b1-8612-48b5-a0de-a2ae3a8977e4-start.json",
+      "94172321-0fd1-4687-b693-50456e318e3b-finish.json",
+      "94172321-0fd1-4687-b693-50456e318e3b-start.json",
+      "e1d71ccd-c07f-4fdd-a18d-d46babbed6a1-busy.json"
+    ],
+    "verificationScriptSha256": "fa3af243111006ff57981e3156388a2118623109ed13a89a43791fa4e4c65f8e"
+  },
+  "recordedDimensions": {
+    "schema": "imap.e2e-recorded-dimensions/v1",
+    "matrixDirectory": "/home/chenkuichen/.local/share/imap-v34-r5-acceptance-20261017/evidence/full-matrix",
+    "checks": 2165,
+    "fail": 1
+  },
+  "s2": {
+    "status": "PASS",
+    "scope": "AUTHENTICATED_STAGING_CHROMIUM_S2_NOTES",
+    "cases": [
+      {
+        "width": 375,
+        "colorScheme": "light",
+        "reducedMotion": "no-preference",
+        "status": "PASS",
+        "minContrast": 7.916421388967775,
+        "labels": 160,
+        "syntheticLongReason": true,
+        "screenshot": "375-light-no-preference.png"
+      },
+      {
+        "width": 375,
+        "colorScheme": "light",
+        "reducedMotion": "reduce",
+        "status": "PASS",
+        "minContrast": 7.916421388967775,
+        "labels": 160,
+        "syntheticLongReason": true,
+        "screenshot": "375-light-reduce.png"
+      },
+      {
+        "width": 375,
+        "colorScheme": "dark",
+        "reducedMotion": "no-preference",
+        "status": "PASS",
+        "minContrast": 7.916421388967775,
+        "labels": 160,
+        "syntheticLongReason": true,
+        "screenshot": "375-dark-no-preference.png"
+      },
+      {
+        "width": 375,
+        "colorScheme": "dark",
+        "reducedMotion": "reduce",
+        "status": "PASS",
+        "minContrast": 7.916421388967775,
+        "labels": 160,
+        "syntheticLongReason": true,
+        "screenshot": "375-dark-reduce.png"
+      },
+      {
+        "width": 1280,
+        "colorScheme": "light",
+        "reducedMotion": "no-preference",
+        "status": "PASS",
+        "minContrast": 7.916421388967775,
+        "labels": 160,
+        "syntheticLongReason": true,
+        "screenshot": "1280-light-no-preference.png"
+      },
+      {
+        "width": 1280,
+        "colorScheme": "light",
+        "reducedMotion": "reduce",
+        "status": "PASS",
+        "minContrast": 7.916421388967775,
+        "labels": 160,
+        "syntheticLongReason": true,
+        "screenshot": "1280-light-reduce.png"
+      },
+      {
+        "width": 1280,
+        "colorScheme": "dark",
+        "reducedMotion": "no-preference",
+        "status": "PASS",
+        "minContrast": 7.916421388967775,
+        "labels": 160,
+        "syntheticLongReason": true,
+        "screenshot": "1280-dark-no-preference.png"
+      },
+      {
+        "width": 1280,
+        "colorScheme": "dark",
+        "reducedMotion": "reduce",
+        "status": "PASS",
+        "minContrast": 7.916421388967775,
+        "labels": 160,
+        "syntheticLongReason": true,
+        "screenshot": "1280-dark-reduce.png"
+      }
+    ]
+  },
+  "static": {
+    "npm-test": {
+      "tests": 64,
+      "fail": 0,
+      "expected": 64
+    },
+    "locks-test": {
+      "tests": 24,
+      "fail": 0,
+      "expected": 24
+    }
+  },
+  "cleanup": {
+    "status": "FAIL",
+    "errors": [
+      "BASELINE_DRIFT"
+    ],
+    "guestInsurance": "2026-10-17(Sat) 18:30 +0800 scheduled; intentionally retained through cloud-stop attempt; actual stop is reported separately",
+    "clock": "2026-10-17(Sat) 16:40:47 +0800"
+  },
+  "restoration": null,
+  "spendStart": {
+    "status": "PASS",
+    "operation": {
+      "endTime": "2026-10-16T19:47:06.319-07:00",
+      "id": "5771539225321103182",
+      "insertTime": "2026-10-16T19:46:57.506-07:00",
+      "name": "operation-1792205217170-65e004b5584b7-84486de7-989db199",
+      "operationType": "start",
+      "startTime": "2026-10-16T19:46:57.532-07:00",
+      "status": "DONE",
+      "targetId": "3948745368206475401",
+      "targetLink": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/zones/asia-east1-b/instances/jcv-staging"
+    },
+    "stampTaipei": "2026-10-17(Sat) 10:46:57 +0800",
+    "interval": [
+      "2026-10-17T10:46:57.506000+08:00",
+      null
+    ],
+    "onlyRunningArrayChanged": true
+  },
+  "spendStop": {
+    "status": "PASS",
+    "operation": {
+      "endTime": "2026-10-17T01:40:41.061-07:00",
+      "id": "4985137035615308477",
+      "insertTime": "2026-10-17T01:39:46.464-07:00",
+      "name": "operation-1792226386344-65e05391d7b8a-050765bf-fb1abd48",
+      "operationType": "stop",
+      "startTime": "2026-10-17T01:39:46.470-07:00",
+      "status": "DONE",
+      "targetId": "3948745368206475401",
+      "targetLink": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/zones/asia-east1-b/instances/jcv-staging"
+    },
+    "stampTaipei": "2026-10-17(Sat) 16:40:41 +0800",
+    "interval": [
+      "2026-10-17T10:46:57.506000+08:00",
+      "2026-10-17T16:40:41.061000+08:00"
+    ],
+    "onlyRunningArrayChanged": true
+  },
+  "guestShutdownInsurance": {
+    "status": "PASS",
+    "identity": {
+      "instance/name": "jcv-staging",
+      "instance/id": "3948745368206475401",
+      "project/project-id": "jcv-code-dev-20261005"
+    },
+    "shutdownTaipei": "2026-10-17(Sat) 18:30:00 +0800",
+    "scheduled": {
+      "USEC": "1792233000000000",
+      "WARN_WALL": "1",
+      "MODE": "poweroff",
+      "UID": "0"
+    },
+    "stderr": "Shutdown scheduled for Sat 2026-10-17 18:30:00 CST, use 'shutdown -c' to cancel.\n"
+  },
+  "phases": [
+    {
+      "phase": "adapter-apply",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 10:48:26 +0800",
+      "endedAt": "2026-10-17(Sat) 10:48:27 +0800"
+    },
+    {
+      "phase": "admin-apply",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 10:48:27 +0800",
+      "endedAt": "2026-10-17(Sat) 10:48:28 +0800"
+    },
+    {
+      "phase": "deploy",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 10:48:28 +0800",
+      "endedAt": "2026-10-17(Sat) 10:48:51 +0800"
+    },
+    {
+      "phase": "candidate-native",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 10:48:51 +0800",
+      "endedAt": "2026-10-17(Sat) 10:48:53 +0800"
+    },
+    {
+      "phase": "candidate-http",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 10:48:53 +0800",
+      "endedAt": "2026-10-17(Sat) 10:48:53 +0800"
+    },
+    {
+      "phase": "scheduling",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 10:48:53 +0800",
+      "endedAt": "2026-10-17(Sat) 10:49:23 +0800"
+    },
+    {
+      "phase": "install-fixtures",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 10:49:23 +0800",
+      "endedAt": "2026-10-17(Sat) 10:49:26 +0800"
+    },
+    {
+      "phase": "fixtures-http",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 10:49:26 +0800",
+      "endedAt": "2026-10-17(Sat) 10:49:30 +0800"
+    },
+    {
+      "phase": "full-matrix",
+      "exit": 1,
+      "startedAt": "2026-10-17(Sat) 10:49:30 +0800",
+      "endedAt": "2026-10-17(Sat) 15:41:40 +0800"
+    },
+    {
+      "phase": "dimension-audit",
+      "exit": 1,
+      "startedAt": "2026-10-17(Sat) 15:41:40 +0800",
+      "endedAt": "2026-10-17(Sat) 15:41:42 +0800"
+    },
+    {
+      "phase": "replay-early",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 15:41:42 +0800",
+      "endedAt": "2026-10-17(Sat) 15:41:55 +0800"
+    },
+    {
+      "phase": "early-http",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 15:41:55 +0800",
+      "endedAt": "2026-10-17(Sat) 15:41:56 +0800"
+    },
+    {
+      "phase": "current-early",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 15:41:56 +0800",
+      "endedAt": "2026-10-17(Sat) 15:59:45 +0800"
+    },
+    {
+      "phase": "prepare-current-full",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 15:59:45 +0800",
+      "endedAt": "2026-10-17(Sat) 15:59:48 +0800"
+    },
+    {
+      "phase": "current-full-http",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 15:59:48 +0800",
+      "endedAt": "2026-10-17(Sat) 15:59:49 +0800"
+    },
+    {
+      "phase": "current-full",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 15:59:49 +0800",
+      "endedAt": "2026-10-17(Sat) 16:17:33 +0800"
+    },
+    {
+      "phase": "https-subset",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 16:17:33 +0800",
+      "endedAt": "2026-10-17(Sat) 16:37:43 +0800"
+    },
+    {
+      "phase": "s2",
+      "exit": 0,
+      "startedAt": "2026-10-17(Sat) 16:37:43 +0800",
+      "endedAt": "2026-10-17(Sat) 16:39:02 +0800"
+    }
+  ],
+  "productionDeployment": false,
+  "finmindCalls": 0,
+  "realTelegramCalls": 0,
+  "developmentBrowsers": 0,
+  "optionalFingerprint": "NOT_RUN",
+  "stagingServiceTimeout": {
+    "TimeoutStartUSec": "3min",
+    "ActiveState": "inactive"
+  },
+  "prebootClosure": {
+    "status": "PASS",
+    "browserLaunched": false,
+    "batches": [
+      "full-matrix",
+      "https-subset",
+      "current-early",
+      "current-full"
+    ],
+    "sourceFiles": 29,
+    "relativeImportClosure": [
+      {
+        "path": "scripts/imap/e2e/observation.mjs",
+        "sha256": "0b2ed9852b7f0c382c1e814157c1208451db3ca7617e29edd9b088cb7e745000"
+      },
+      {
+        "path": "scripts/imap/e2e/run.mjs",
+        "sha256": "d950ca6ca4fc62c56dff9f6da00dd4e8ca2bc6ba000a039c70f323bf3b140b5c"
+      },
+      {
+        "path": "scripts/imap/e2e/server.mjs",
+        "sha256": "6c277f8540f92937b0dd123b9d950122eb0d200f9f34d09f1a500d654e23e0be"
+      },
+      {
+        "path": "scripts/imap/e2e/fixtures.mjs",
+        "sha256": "10ac5e5ecf0ac0c1e63faf05629f506b0e60a7b505363818f40985b60fa7a1c5"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/page-v3.mjs",
+        "sha256": "0ca734dfee55e26e41f3cd0af4282a2ac54bdcf4cfab007a3132d2d8ac6d2b9f"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/lib/packet-projector.mjs",
+        "sha256": "9d2798811fa591ed0b11a59f823721593ee2cd435c1f4c3f417fb2297c4d4005"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/lib/packet-validation.mjs",
+        "sha256": "836c2fcf36f860f1563534add65a9e0b7fda98d7a0cd76845f4bb140eab5b3c8"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/lib/core-data.mjs",
+        "sha256": "53eab8aa87eab4858681e3086c6a96574fdf09d69e0c7648d58ab1856662bba5"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/charts.mjs",
+        "sha256": "e42cf1ecdca730ea53d0624a50fbf156f5ef6cc3f615d04de7fb046ef5085405"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/page-v3-chart-data.mjs",
+        "sha256": "8e201dc2a53ff2e1b5d42da07b268399b6fa1fe86cfd7119ded21d83851f94fa"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/industry-names.mjs",
+        "sha256": "0c7490db27597b8a3abeb78630673192c6d96b7af220d261551a029248a7b576"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/page-v3-notes.mjs",
+        "sha256": "16203ffbe485c310611f96d7c4addf9d9bb95afe2aa40c04030f77a3c18e2006"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/lib/valuation-math.mjs",
+        "sha256": "7ffb1dcc711369c0d68c1655c0220e6effd81ae6bd4894b98caf0cb1bf2b440e"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+        "sha256": "99e788c0340239dc1eee7581821e72432a3d3a5ae940a7379f2c5076e898ad5c"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/lib/judgment-validation.mjs",
+        "sha256": "81fea82913eb0fb01b45dc3523c837cf8705c91dc1cac04eb01d2148f4cac894"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/lib/to-legacy-score-input.mjs",
+        "sha256": "03da869691cde2c1852cf8d63296304a0ae7f75049166d2b36c96fcd0a49ef9b"
+      },
+      {
+        "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-engine.mjs",
+        "sha256": "52d9e92a8fb2f0c2aae229f8d1f55e05083ade030787e6885666412b2bedee8f"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/engine/score-engine-v2.mjs",
+        "sha256": "538852822ca17a7d7e9fd3b0225cd4452853523ee177cc79899fb5cc3d8e3cc3"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/critical-codes.mjs",
+        "sha256": "9a8418c92f0ac0c288a517a20efd35038e2ae0ffe114abd70e7b49c569488986"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+        "sha256": "3c430c172d48678c174244bb9b02dfc3ffd1824fa0016f95d58a7c550ce78521"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/calendar.mjs",
+        "sha256": "343268af3d3901821917787c853a0f5828c89d442e3fa38917a8eb2377432df9"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/lib/snapshot-validation.mjs",
+        "sha256": "8c5c396991fb229686f0f576f337a935a4736754575333ab8ea6a271766aeb6b"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/raw-store.mjs",
+        "sha256": "bb2fe5b1b407e5c8f524c26e2b39ef149bdee67a291e18be24bb88b0207c495f"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/cache-validation.mjs",
+        "sha256": "adb7862cbfeca142bd37f53d75484dc09b9250b48e83d0f11af2787867ef05ba"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/early-market.mjs",
+        "sha256": "23a9362da57421526d705537309acf3a705027ee30de83725e4365bd51e37775"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/approval-gate.mjs",
+        "sha256": "1fddec6709da37fae7affca2d07899d847997316470d9db79ae289559cd98eaa"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/market-summary.mjs",
+        "sha256": "e1fe4e61a470c6ce6653ffb9b030104ab964045586956c325956b73f469164df"
+      },
+      {
+        "path": "scripts/imap/e2e/checks.mjs",
+        "sha256": "e02015389590057d4cdb1f6921c2a4c2cdda270a0671667db9ab13374fa1a9d8"
+      },
+      {
+        "path": "scripts/imap/e2e/v32-checks.mjs",
+        "sha256": "75eae7fde33307e2740457b59fe03bfe753b8ae111f70bc28dfe916254fe380d"
+      },
+      {
+        "path": "scripts/imap/e2e/new-discoveries.mjs",
+        "sha256": "5a04ff27161f6ae22e85a4ee783657e4577f69eb5f887662c79f0afe09c888d3"
+      },
+      {
+        "path": "scripts/imap/e2e/geometry.mjs",
+        "sha256": "2bd8e656e6f0e4a5574b68c1f8ce860c524a75cfb6a697d8c7cb91bc125f9574"
+      },
+      {
+        "path": "scripts/imap/e2e/near-point.mjs",
+        "sha256": "008202d1d002ced8fd6d5bbe46638fc9d8c5bce51ab7995c8f7325130b681fac"
+      },
+      {
+        "path": "scripts/imap/e2e/workers.mjs",
+        "sha256": "9ee693fcf600e9828383f69c0a81cde2c67aa7550ccad3138745f336f86cc00b"
+      },
+      {
+        "path": "scripts/imap/e2e/replay-mutation.mjs",
+        "sha256": "147471bfd44e61f94d099fc13671df9d65204a3de9cb01f23218466fb65b25a5"
+      },
+      {
+        "path": "scripts/imap/e2e/probes.mjs",
+        "sha256": "d2cd65195fd198cf59e7af510f25868c2b08144e8417271eff8ade12d4fb0839"
+      },
+      {
+        "path": "scripts/imap/e2e/capture.mjs",
+        "sha256": "a91cab76230e81c03f42d9a6a91020f7f01ae4967feac0c20feef658f372de63"
+      },
+      {
+        "path": "scripts/imap/e2e/metadata.mjs",
+        "sha256": "3d716b81d26ad87ca4a7b6fa3686802298ad2ee218deb87798345b37ad20bb09"
+      },
+      {
+        "path": "scripts/imap/e2e/security.mjs",
+        "sha256": "b8eccd1a98f5f99dffd2375dc189e85d89f42b07457a1791a703c6270a598837"
+      },
+      {
+        "path": "scripts/imap/e2e/current-setup.mjs",
+        "sha256": "b22fa09f667cd45f0ae3fb01ff95ba812d4a182963e00c96990eb0aa731d48a4"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/page-v3-client.js",
+        "sha256": "573a6470909d3101807d55284f4f90ff19171ad67fde71ced62bb59a144df4f5"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/page-v3-charts.js",
+        "sha256": "167dda03a19b46fd4b60120f7d1183ae23e05c71383a466d04bddf1b2d763c4a"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/page-v3.css",
+        "sha256": "7ff2d54acacc2e9bf2fad395e25e5c3293d18e74cb1d5361d9f0fe532ee47f54"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/render/page-v2.css",
+        "sha256": "421871e51af0d49ab50cd7aba7292cddc3be4c0c033d47b49e3c79a6581a72db"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+        "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633"
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/test/fixtures/rubric-v2-20261008.json",
+        "sha256": "fc48ae88928020b4e1dbb75ab3fc8037f1a3127496486f3d32a4356c41e25865"
+      }
+    ],
+    "supplementFiles": 101,
+    "previousMissingFilesVerified": 68,
+    "fixtures": [
+      {
+        "name": "full",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "fc9d17a9edd1df16b130b2d7a9f486a8482284d501cbec5fdeb8249ac1cc771c",
+          "packet.json": "372e295498a193a84010d0e36ff626a7f07abc13c6018c94a092d58a4299e09f",
+          "release.json": "600f0dafd1bcc54bd32c9884bd47bbd6d9124ece8c20c5b898a5cbb0bbdbc418",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "early-snapshot",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "fddca2832dfc55faff8bd4ee1c06dd3c4c6d708c3bd1cf6a25ab145ecd4cc362",
+          "packet.json": "31311924abbab4de8e079383aa918265e6b7feb475b121c73c467e43517e36b3",
+          "release.json": "080a954e9c77ca7d4b21f0c15f7a40d1157d4c8a0f777ee66fce5a3a3f921541",
+          "status.json": "a50b188d74bd36c1ca873ac9f6ba32694894309f599414c98897504b2f8a7c9b",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "zero-priority",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "38dcd84484e6f109a9a7ceb70d5527d911adf2aab6aa9a5689cd8ea2c9c8524f",
+          "packet.json": "0bda5ebe0a2402df15657d03e6c7ecf62a8a21bd44d47f3b21559d7ebaac2e2e",
+          "release.json": "7fe9b46a3854bd5da160c7de4a9f128fa5fee4a8a3535aabfc7ca179e9721b65",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "multiple-priority",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "f002d18a17cf9056c590d08ab8d7dd72347b95f1b142ea8889166fea2ad05a03",
+          "packet.json": "7b8ee73596cce818c7aca96b38a092a42709a4f08a07a829318241fbd4e8e309",
+          "release.json": "95e4e9c837a96f62724dd4a8fef5c73179f4f196ad963815c11871cacc67be40",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "tie",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "97784a0f34fd1de043de5fc5a9a5959cb8fcbc2f6d806f27387f29b361a35669",
+          "packet.json": "165eb5de4d712d7c96f0727e0057400c44503aae7d7a497d2c1242f692290da6",
+          "release.json": "4c43cdc85ae5d80a6dd3ae06d7ed90af05bb964b4cb29c53694564fc8dda610f",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "signed-top",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "399cd6bd7258a1560a7cb8435a65e071ae179f4f0520b77b0a401cdec9f3961a",
+          "packet.json": "28ccda37bd709685a561044aa9a1c69b48f1df9e36cb5e1c454d508181b4a1f7",
+          "release.json": "b6a56c4f7450b5a5a0a3c9c77be414bfe54ab1ee15971ca00c24b64474e28ebb",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "all-negative",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "28799908b63d6af697d97d23930fe229400bc43dfe06d2726711f79aabc17768",
+          "packet.json": "89998af29c9aec08b5f898164fff94e8ffe7f9acfbaa372cbd627a131afd24db",
+          "release.json": "d5da413318b4f96f219b20330a52c2e76799023149b3b5d60e5033c89125899b",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "cross-zero",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "913352e38393cb8fbb5e14beae17c818447fee7e4ff09bcdfa88341ea4456f45",
+          "packet.json": "0abfcf977aa0c95a38cf8a63850683e632fb60ef4d249d5a05e428ed40a61f48",
+          "release.json": "0ea6ee52a29abf00b5098f865d50a36f4b2e5de97ab221ef93b3f19736d01cff",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "all-zero",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "dd52b7d53bc243af300c0ec4bcdc9e43ad7b6f7fd813a729505578ef04eb7b53",
+          "packet.json": "c1809af99a2fa179f2b4497e35e986a0a256311b2abff80f5c432134c95ab1a7",
+          "release.json": "f21b860a3a7daa0ea4681a1875f217b5f25d70277ade323be9e84f95d5bdcf46",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "null-value",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "550f0db13c12327291a99d9784653f763a7259a5f2e99131fa6e8dfda17491bf",
+          "packet.json": "4c609fd58384aaa5ae5ccaa448621a69e63ed0cd65589c1c7804fb6b28eede1b",
+          "release.json": "9aa91eed8bce8075e3d08a34f6cd41e1a2d6d8ef71d1a28e96123819899b50f8",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "long-name",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "1201f71c15d0c9c85dd0d916dc6c2b93d44f1e76807b42a50c219042b54bea4b",
+          "packet.json": "d4bbc4713d54300edc218d421218e5f346f07417250b839b69fa2e3aa548eb88",
+          "release.json": "49b6e70c7851c1d72e172e4d00a13542452f358d0ef3f980588f29c3550708b7",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "heat-0",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "d39a3a267149602649d4aaf86379d3deb7371e67425bd2e763216898c5be0d91",
+          "packet.json": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089",
+          "release.json": "7aaa1b33854501bbefefc912ec29f9e5fb40441f009bf48321ddbe88f4962101",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "heat-1",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "2a65c38032ddd7621dc34da0df0d82fc2e2fca158c2db7ea5c65ff2418e6904e",
+          "packet.json": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089",
+          "release.json": "98228473f14b659c04914f9566732dd4c406af75d78068318fb685fbb45a922b",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "heat-5",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "b6996c1de1308c0f5f701ab4ad364552d8931050487c70e02b6bf6239fe73219",
+          "packet.json": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089",
+          "release.json": "c1d979aa54442201d20f66418f483c7e171f50317a38628c0f7f7bead24bf9ab",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "heat-8",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "1902a9daa122143e4dad2f14007e9bd5ca6c7ec953b57fc4d019949e52706892",
+          "packet.json": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089",
+          "release.json": "b18d412fa15f0f68ec4db4077d86e252ce438a09cca79ca4c540c987015af143",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "heat-11",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "473c978a927ab296e95f89fb87640142050d28ffde15c69626ec3afdd69050b7",
+          "packet.json": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089",
+          "release.json": "79a1e39612027ebc89e417cb91d829f9dacd33f99665ef355d1f5677abd42dc0",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "early-previous-day",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "1c937b49bcf60a341a995f62a2a1e28953446674ec5f1ec2a159d3e8db56152e",
+          "packet.json": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089",
+          "release.json": "d27dc5945f9d201958feb98ba02925dc251b63365ec1ebe7abbd457503c5aa0e",
+          "status.json": "5ee78579e4285ecfca5739de7965dc9e343514a82ac5d5262c9d9af1ea9840d7",
+          "data/stocks.json": "59387ed8d63429c43c07923bfbbe8a5481f26b7276c5ac5d3b77028209202ad3",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      },
+      {
+        "name": "early-mismatch",
+        "files": [
+          "index.html",
+          "packet.json",
+          "release.json",
+          "status.json",
+          "data/stocks.json",
+          "assets/fonts/InterVariable.woff2",
+          "assets/fonts/OFL.txt"
+        ],
+        "hashes": {
+          "index.html": "2a77de664e776422ae51478bae4f7a081cace690a2ff8e6090c11992ae14eb69",
+          "packet.json": "6046fa03fa5d435496b9d0e07df6bba35a844139a940ee1970dcd0781b5d8089",
+          "release.json": "4a8f7c415234e91723975fb74b9536f3e6704fe944985fee3ee24653cf5e434a",
+          "status.json": "2e9cb3a3b8d1da1fc34c3ee4436ac377ed3c7f6a9d3172ba2817e5931ecdfa8d",
+          "data/stocks.json": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b",
+          "assets/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+          "assets/fonts/OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+        }
+      }
+    ],
+    "candidate": "d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0"
+  },
+  "supplementTransport": {
+    "sha256": "8b6dcedbd9fe8fcdaaecd25453197d2e3de97635b1cfc808da24ff793bcf1477",
+    "files": 101
+  },
+  "supplementReceived": {
+    "status": "PASS",
+    "sha256": "8b6dcedbd9fe8fcdaaecd25453197d2e3de97635b1cfc808da24ff793bcf1477",
+    "bytes": 15984640
+  },
+  "preservedOldArtifacts": [
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v34-candidate-20261015/code.tar",
+      "sha256": "de4f9c08db65c10b2a2ee8faf83e44ad53f644b31338fa56f8ea31f5c1fe48c3"
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v34-candidate-r2-20261016/code.tar",
+      "sha256": "cb3ab1ab7190754b6ac5037606a7737ebc9b6d6f1e761a59dd7d350725504f07"
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v34-candidate-r3-20261017/code.tar",
+      "sha256": "cb593b4834b846e73c1539d97f2be49b3b81dcfdc4ccf5d34125f81e346a4152"
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/jcv-imap-v34-candidate-r4-20261017/code.tar",
+      "sha256": "298b84931dbe1d5bded767f855235590083dd3a89ad91b5503cfee207827d3ce"
+    }
+  ],
+  "sharedFinalCheck": {
+    "status": "PASS",
+    "revision": 56,
+    "stateSha256": "ac9e191226923e02b338378fa9fece2887181c069e77bf65064cb50384572f4c",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+  },
+  "dispatcherUnchanged": {
+    "status": "PASS",
+    "changed": []
+  },
+  "faultSuites": [
+    {
+      "iteration": 1,
+      "suite": "probes-chromium",
+      "checks": 41,
+      "fail": 0
+    },
+    {
+      "iteration": 1,
+      "suite": "probes-firefox",
+      "checks": 41,
+      "fail": 0
+    },
+    {
+      "iteration": 1,
+      "suite": "probes-webkit",
+      "checks": 41,
+      "fail": 0
+    },
+    {
+      "iteration": 2,
+      "suite": "probes-chromium",
+      "checks": 41,
+      "fail": 0
+    },
+    {
+      "iteration": 2,
+      "suite": "probes-firefox",
+      "checks": 41,
+      "fail": 0
+    },
+    {
+      "iteration": 2,
+      "suite": "probes-webkit",
+      "checks": 41,
+      "fail": 0
+    }
+  ],
+  "collectedIntegrity": {
+    "status": "PASS_ARCHIVE_INPUT_INTEGRITY_ONLY",
+    "collectedFilesVerified": 1521,
+    "completeReports": [
+      {
+        "path": "remote/evidence/full-matrix/run-1/results.json",
+        "bytes": 21795108,
+        "sha256": "6b09c85cdee054d9669126db7d498adcd36c19460a447f89dcf6515514e9e1ad",
+        "summary": {
+          "cases": 543,
+          "matrixCases": 540,
+          "checks": 58797,
+          "fail": 1
+        }
+      },
+      {
+        "path": "remote/evidence/full-matrix/run-2/results.json",
+        "bytes": 21794781,
+        "sha256": "f2b920b2b12b257d863b53410d8d2c682f024099492ec64e1994cdff672e058a",
+        "summary": {
+          "cases": 543,
+          "matrixCases": 540,
+          "checks": 58797,
+          "fail": 0
+        }
+      },
+      {
+        "path": "remote/evidence/current-early/run-1/results.json",
+        "bytes": 1128183,
+        "sha256": "00c4f267a39348e2d375fca9e4db35eafb1ff0aef2f104c5e7f74931f0bbd393",
+        "summary": {
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      },
+      {
+        "path": "remote/evidence/current-early/run-2/results.json",
+        "bytes": 1128183,
+        "sha256": "00c4f267a39348e2d375fca9e4db35eafb1ff0aef2f104c5e7f74931f0bbd393",
+        "summary": {
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      },
+      {
+        "path": "remote/evidence/current-full/run-1/results.json",
+        "bytes": 1128183,
+        "sha256": "00c4f267a39348e2d375fca9e4db35eafb1ff0aef2f104c5e7f74931f0bbd393",
+        "summary": {
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      },
+      {
+        "path": "remote/evidence/current-full/run-2/results.json",
+        "bytes": 1128183,
+        "sha256": "00c4f267a39348e2d375fca9e4db35eafb1ff0aef2f104c5e7f74931f0bbd393",
+        "summary": {
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      },
+      {
+        "path": "remote/evidence/https-subset/run-1/results.json",
+        "bytes": 1462434,
+        "sha256": "6aefc6c1ea0b9a1f787ded89df0456ee91f9aa4ca583932cb7f1fa008469b35c",
+        "summary": {
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0
+        }
+      },
+      {
+        "path": "remote/evidence/https-subset/run-2/results.json",
+        "bytes": 1462434,
+        "sha256": "6aefc6c1ea0b9a1f787ded89df0456ee91f9aa4ca583932cb7f1fa008469b35c",
+        "summary": {
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0
+        }
+      }
+    ],
+    "rawComparisons": [
+      {
+        "batch": "full-matrix",
+        "rawBytesIdentical": false
+      },
+      {
+        "batch": "current-early",
+        "rawBytesIdentical": true
+      },
+      {
+        "batch": "current-full",
+        "rawBytesIdentical": true
+      },
+      {
+        "batch": "https-subset",
+        "rawBytesIdentical": true
+      }
+    ],
+    "matrixFirstNativeEqualsFinal": true,
+    "failureScreenshotsVerified": 1
+  },
+  "failureScreenshots": {
+    "failures": [
+      {
+        "batch": "full-matrix",
+        "iteration": 1,
+        "case": "cross-zero-webkit-1440-normal",
+        "check": "details.direct-anchor-entry",
+        "originalCheck": {
+          "id": "details.direct-anchor-entry",
+          "status": "FAIL",
+          "evidence": {
+            "stage": "entry",
+            "href": "#detail-1",
+            "expectedPath": "/industry-map-fixtures/d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0/cross-zero/current/#detail-1",
+            "actualPath": "/industry-map-fixtures/d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0/cross-zero/current/#detail-1",
+            "hash": "#detail-1",
+            "readyState": "complete",
+            "statusText": "正常：早版已核對",
+            "detailCount": 1,
+            "detailOpen": "",
+            "expandedVisible": true,
+            "error": "page.waitForFunction: Timeout 3000ms exceeded."
+          },
+          "reproduce": [
+            "開啟 /industry-map/；cross-zero；webkit；1440px；normal",
+            "首次帶 #detail-N 完整入站，明細即展開。"
+          ],
+          "screenshot": "screenshots/cross-zero-webkit-1440-normal.png"
+        },
+        "screenshot": {
+          "path": "remote/evidence/full-matrix/run-1/screenshots/cross-zero-webkit-1440-normal.png",
+          "bytes": 165755,
+          "sha256": "56ec1abfc9d2a4cc33efd92be3f15bd4e33f86b859379422a7bd7c35c9f9d987"
+        }
+      }
+    ],
+    "count": 1,
+    "allScreenshotsVerified": true
+  },
+  "currentScopeReleaseHashes": [
+    {
+      "releaseId": "20261008-1551-123da95d",
+      "scope": "critical-early",
+      "html": {
+        "bytes": 299112,
+        "sha256": "d9818e22ee2f57f841f46a2aebe5a99fc9059335b3d944f1e4434e84988a2d2b"
+      },
+      "packet": {
+        "bytes": 88891,
+        "sha256": "193c313ccdd9f2dd218abfd5830d5d7c6fee715d5600247652feca0d16efbec1"
+      },
+      "stocks": {
+        "bytes": 2807537,
+        "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+      }
+    },
+    {
+      "releaseId": "20261009-1840-132cda33",
+      "scope": "full",
+      "html": {
+        "bytes": 299112,
+        "sha256": "c63ab67d0348ccb7ad29de7c0522d2938236b7ac8782531261bbf2859bc38b80"
+      },
+      "packet": {
+        "bytes": 88891,
+        "sha256": "b1d45e0ea55578ca8082636d765b3392cbed52e3f66649444c91fec7c5da22af"
+      },
+      "stocks": {
+        "bytes": 2807537,
+        "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+      }
+    }
+  ],
+  "currentScopeEvidenceNote": "REMOTE_CURRENT results use the common URL and generic checks; releaseId/scope are in per-round current-setup.json. Across early/full, HTML and packet SHA differ and each authenticated HTTP byte gate passed. Equal cross-batch results SHA is not release identity evidence.",
+  "browserVersions": {
+    "playwright": "1.59.1",
+    "builds": {
+      "comment": "Do not edit this file, use utils/roll_browser.js",
+      "browsers": [
+        {
+          "name": "chromium",
+          "revision": "1217",
+          "installByDefault": true,
+          "browserVersion": "147.0.7727.15",
+          "title": "Chrome for Testing"
+        },
+        {
+          "name": "chromium-headless-shell",
+          "revision": "1217",
+          "installByDefault": true,
+          "browserVersion": "147.0.7727.15",
+          "title": "Chrome Headless Shell"
+        },
+        {
+          "name": "chromium-tip-of-tree",
+          "revision": "1417",
+          "installByDefault": false,
+          "browserVersion": "148.0.7755.0",
+          "title": "Chrome Canary for Testing"
+        },
+        {
+          "name": "chromium-tip-of-tree-headless-shell",
+          "revision": "1417",
+          "installByDefault": false,
+          "browserVersion": "148.0.7755.0",
+          "title": "Chrome Canary Headless Shell"
+        },
+        {
+          "name": "firefox",
+          "revision": "1511",
+          "installByDefault": true,
+          "browserVersion": "148.0.2",
+          "title": "Firefox"
+        },
+        {
+          "name": "firefox-beta",
+          "revision": "1505",
+          "installByDefault": false,
+          "browserVersion": "148.0b9",
+          "title": "Firefox Beta"
+        },
+        {
+          "name": "webkit",
+          "revision": "2272",
+          "installByDefault": true,
+          "revisionOverrides": {
+            "mac14": "2251",
+            "mac14-arm64": "2251",
+            "debian11-x64": "2105",
+            "debian11-arm64": "2105",
+            "ubuntu20.04-x64": "2092",
+            "ubuntu20.04-arm64": "2092"
+          },
+          "browserVersion": "26.4",
+          "title": "WebKit"
+        },
+        {
+          "name": "ffmpeg",
+          "revision": "1011",
+          "installByDefault": true,
+          "revisionOverrides": {
+            "mac12": "1010",
+            "mac12-arm64": "1010"
+          }
+        },
+        {
+          "name": "winldd",
+          "revision": "1007",
+          "installByDefault": false
+        },
+        {
+          "name": "android",
+          "revision": "1001",
+          "installByDefault": false
+        }
+      ]
+    },
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "147.0.7727.15",
+        "executable": "/home/chenkuichen/.local/share/imap-v34-acceptance-20261016/browsers/chromium-1217/chrome-linux64/chrome"
+      },
+      {
+        "name": "firefox",
+        "version": "148.0.2",
+        "executable": "/home/chenkuichen/.local/share/imap-v34-acceptance-20261016/browsers/firefox-1511/firefox/firefox"
+      },
+      {
+        "name": "webkit",
+        "version": "26.4",
+        "executable": "/home/chenkuichen/.local/share/imap-v34-acceptance-20261016/browsers/webkit-2272/pw_run.sh"
+      }
+    ]
+  },
+  "osPackages": {
+    "count": 0,
+    "changes": []
+  },
+  "restoredNative": {
+    "p2": {
+      "MainPID": "666",
+      "NRestarts": "0",
+      "ActiveState": "active",
+      "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+    },
+    "health": 200,
+    "timer": {
+      "is-enabled": "disabled",
+      "is-active": "inactive"
+    },
+    "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "siteCurrent": "releases/20261009-1808-68032391",
+    "programManifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+    "programFilesVerified": 1347,
+    "programDrift": []
+  },
+  "firstFailureNativeScreenshot": {
+    "path": "/home/chenkuichen/.local/share/imap-v34-r5-acceptance-20261017/evidence/full-matrix/run-1/screenshots/cross-zero-webkit-1440-normal.png",
+    "bytes": 165755,
+    "sha256": "56ec1abfc9d2a4cc33efd92be3f15bd4e33f86b859379422a7bd7c35c9f9d987"
+  },
+  "cloudFinal": {
+    "id": "3948745368206475401",
+    "lastStartTimestamp": "2026-10-16T19:47:06.230-07:00",
+    "lastStopTimestamp": "2026-10-17T01:40:38.446-07:00",
+    "name": "jcv-staging",
+    "networkInterfaces": [
+      {
+        "accessConfigs": [
+          {
+            "kind": "compute#accessConfig",
+            "name": "external-nat",
+            "natIP": "35.206.209.228",
+            "networkTier": "STANDARD",
+            "type": "ONE_TO_ONE_NAT"
+          }
+        ],
+        "fingerprint": "5pft2Sq_mEA=",
+        "kind": "compute#networkInterface",
+        "name": "nic0",
+        "network": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/global/networks/jcv-staging-net",
+        "networkIP": "10.43.0.2",
+        "stackType": "IPV4_ONLY",
+        "subnetwork": "https://www.googleapis.com/compute/v1/projects/jcv-code-dev-20261005/regions/asia-east1/subnetworks/jcv-staging-subnet"
+      }
+    ],
+    "status": "TERMINATED"
+  },
+  "mainCompletion": {
+    "errors": [
+      "CLEANUP_EXIT:1"
+    ],
+    "clock": "2026-10-17(Sat) 16:40:47 +0800"
+  },
+  "restorationDetail": {
+    "status": "FAIL_BASELINE_DRIFT",
+    "rawCleanupStatus": "FAIL",
+    "p2Health": 200,
+    "p2Unchanged": true,
+    "timer": {
+      "is-enabled": "disabled",
+      "is-active": "inactive"
+    },
+    "timerUnchanged": true,
+    "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+    "programRestored": true,
+    "siteCurrent": "releases/20261009-1808-68032391",
+    "siteCurrentRestored": true,
+    "originalRawCacheFiles": 838,
+    "originalRawCacheChanged": [],
+    "changedFiles": [
+      "/etc/nginx/sites-available/imap-staging.conf"
+    ],
+    "helpersRestored": true,
+    "noManualLockCleanup": true,
+    "nginxDifferenceSource": "UNKNOWN; no content/actor evidence obtained; no unauthorized restore attempted"
+  },
+  "nginxDriftTimeline": [
+    {
+      "snapshot": "staging-before",
+      "clock": "2026-10-17(Sat) 02:48:02 UTC",
+      "nginxSiteSha256": "7ed85ce4e70d00f9fdd50d05321c7cb845fd379adf07b169effad155804a8134",
+      "health": 200,
+      "p2": {
+        "MainPID": "666",
+        "NRestarts": "0",
+        "ActiveState": "active",
+        "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+      },
+      "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965"
+    },
+    {
+      "snapshot": "candidate-active",
+      "clock": "2026-10-17(Sat) 02:48:53 UTC",
+      "nginxSiteSha256": "7ed85ce4e70d00f9fdd50d05321c7cb845fd379adf07b169effad155804a8134",
+      "health": 200,
+      "p2": {
+        "MainPID": "666",
+        "NRestarts": "0",
+        "ActiveState": "active",
+        "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+      },
+      "program": "releases/d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0"
+    },
+    {
+      "snapshot": "cleanup-before",
+      "clock": "2026-10-17(Sat) 08:39:12 UTC",
+      "nginxSiteSha256": "cd370552c86392cdf0d5880ccb846e3f708429b5fd87c1d55cae806d5fa307cd",
+      "health": 200,
+      "p2": {
+        "MainPID": "666",
+        "NRestarts": "0",
+        "ActiveState": "active",
+        "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+      },
+      "program": "releases/d3099b0060c57c02ae26207f0ce5d74c1a8ed7d65c14c4bbde9dd821229144a0"
+    },
+    {
+      "snapshot": "rollback-baseline",
+      "clock": "2026-10-17(Sat) 08:39:33 UTC",
+      "nginxSiteSha256": "cd370552c86392cdf0d5880ccb846e3f708429b5fd87c1d55cae806d5fa307cd",
+      "health": 200,
+      "p2": {
+        "MainPID": "666",
+        "NRestarts": "0",
+        "ActiveState": "active",
+        "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+      },
+      "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965"
+    },
+    {
+      "snapshot": "baseline-restored",
+      "clock": "2026-10-17(Sat) 08:39:43 UTC",
+      "nginxSiteSha256": "cd370552c86392cdf0d5880ccb846e3f708429b5fd87c1d55cae806d5fa307cd",
+      "health": 200,
+      "p2": {
+        "MainPID": "666",
+        "NRestarts": "0",
+        "ActiveState": "active",
+        "unitSha256": "011f1ecddb1140594c4fc1e5c9fa5b52961e98fd0b35646bd54e83202c91d57e"
+      },
+      "program": "releases/fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965"
+    }
+  ],
+  "restorationDrift": {
+    "status": "FAIL_BASELINE_DRIFT",
+    "diff": {
+      "files": {
+        "before": {
+          "/opt/jcv-imap-staging/bin/staging-admin.py": "9b8e4e246d7a58891d04a8ed81aa991c90edc8b664f10153fd8753e6d6264b58",
+          "/etc/nginx/sites-available/imap-staging.conf": "7ed85ce4e70d00f9fdd50d05321c7cb845fd379adf07b169effad155804a8134",
+          "/opt/jcv-imap-staging/bin/staging-replay.mjs": "1a8c1f904ccac5db81d577fccba354d09e2999cb23e35a90530dd6e48e438e73",
+          "/opt/jcv-imap-staging/bin/staging-fixture-admin.py": "811c459f2362f8a157f1a1577b353cad7c39d8560e283daf6aafc5a1a829ce93",
+          "/etc/nginx/snippets/imap-staging-fixtures.conf": "b1cb581b2f1b468944312d34917a255955aa55428ecb3d1be9ca8ade243273f9",
+          "/etc/nginx/snippets/industry-map-staging-location.conf": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a"
+        },
+        "after": {
+          "/opt/jcv-imap-staging/bin/staging-admin.py": "9b8e4e246d7a58891d04a8ed81aa991c90edc8b664f10153fd8753e6d6264b58",
+          "/etc/nginx/sites-available/imap-staging.conf": "cd370552c86392cdf0d5880ccb846e3f708429b5fd87c1d55cae806d5fa307cd",
+          "/opt/jcv-imap-staging/bin/staging-replay.mjs": "1a8c1f904ccac5db81d577fccba354d09e2999cb23e35a90530dd6e48e438e73",
+          "/opt/jcv-imap-staging/bin/staging-fixture-admin.py": "811c459f2362f8a157f1a1577b353cad7c39d8560e283daf6aafc5a1a829ce93",
+          "/etc/nginx/snippets/imap-staging-fixtures.conf": "b1cb581b2f1b468944312d34917a255955aa55428ecb3d1be9ca8ade243273f9",
+          "/etc/nginx/snippets/industry-map-staging-location.conf": "125192c9238d662b15f447ea3d763148ce69b16aeb6ca6c1cb9bac5848bf939a"
+        }
+      }
+    }
+  },
+  "spendFinalReadback": {
+    "status": "PASS",
+    "openIntervals": 0,
+    "r5Interval": [
+      "2026-10-17T10:46:57.506000+08:00",
+      "2026-10-17T16:40:41.061000+08:00"
+    ],
+    "r4Interval": [
+      "2026-10-17T01:58:49.626000+08:00",
+      "2026-10-17T08:30:59.791000+08:00"
+    ]
+  },
+  "artifactsFinalReadback": {
+    "status": "PASS",
+    "oldArtifactsUnchanged": 4,
+    "newArtifactUnchanged": true
+  },
+  "sharedNamespaceCorrection": {
+    "path": "/home/chenkuichen/.config/jcv-development/evidence/imap-v34-r5-20261017-terminated-namespace-084301-native.json",
+    "sha256": "de6efcdcf47a46be792a7ff0b530747891523fb802f471b3adf8c26f7683fb5f",
+    "nativeFactsPreserved": true,
+    "controllerChanged": false,
+    "previousCheckPreserved": "shared-terminated-check.json"
+  },
+  "dispatcherStability": {
+    "clock": "2026-10-17(Sat) 16:03:45 +0800",
+    "dispatcherPid": 4068813,
+    "command": "python3 -u .tmp/v34-r5-20261017/driver.py ",
+    "cwd": "/mnt/data/worktrees/jcv-courses-v34",
+    "allControllerSourceUnchanged": true,
+    "changed": [],
+    "monitorOnlyChanged": true,
+    "mainExecSession": 27346
+  },
+  "readOnlyOperatorIssue": {
+    "action": "GitHub webhook count lookup",
+    "initialWrongOwnerHttp": 404,
+    "correctRepo": "qw2811569/jcv-courses",
+    "correctOwnerCount": 0,
+    "acceptanceChecksRerun": false
+  }
+}

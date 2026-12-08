@@ -1,0 +1,35 @@
+{
+  "status": "PASS_EXPECTED_FAILURE_EVIDENCE_GUARD_ONLY",
+  "source": {
+    "path": "scripts/imap/e2e/v32-checks.mjs",
+    "sha256": "bcf5f7daaee9591c3463ef7866442e3e245e5d73bbad3764ac0d1ae923a45b9e"
+  },
+  "guard": {
+    "elapsedMs": 24496,
+    "phase": "final",
+    "event": "expected-failure-guard",
+    "pass": true,
+    "anchorFailures": 2,
+    "statusText": null,
+    "originalErrorPreserved": true
+  },
+  "proofFiles": [
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-anchor-error-readback/native.json",
+      "sha256": "ac03303af38ab22f60db332df364059647d1789bb914a10ab14bdc24050087f7"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-anchor-error-readback/native.log",
+      "sha256": "df1f6c11d5b8a052b86c696bbf33e5efed5afe4485ea2ba92eef3fb632b6b479"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-anchor-error-readback/native.mjs",
+      "sha256": "d3ae754e996ccab60f8dec70b7a72376e07708a3f30dceb2cc40814da10244ee"
+    }
+  ],
+  "firstTwoInjectionGuards": "FAIL: request-count injection only hit reload; both raw traces/logs preserved outside in anchor-error-readback-first/second-injection files. Third uses explicit arming after initial status readback.",
+  "executionRoot": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3",
+  "command": "node .tmp/imap-v32-review/resume2-anchor-error-readback.mjs",
+  "preservedScriptOriginalPath": ".tmp/imap-v32-review/resume2-anchor-error-readback.mjs",
+  "preservedScriptSha256": "d3ae754e996ccab60f8dec70b7a72376e07708a3f30dceb2cc40814da10244ee"
+}

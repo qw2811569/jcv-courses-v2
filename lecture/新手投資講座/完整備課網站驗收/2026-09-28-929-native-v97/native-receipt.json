@@ -1,0 +1,106 @@
+{
+  "round": "course-929-native-sync",
+  "as_of": "2026-09-28",
+  "session_model": {
+    "model_id": "claude-opus-5-5",
+    "display_name": "Claude Opus 5.5",
+    "normalization": "recorded from the running session"
+  },
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "new_artifact_created": false,
+    "sharing_changed": false,
+    "private_before": "pure read header: 'owned by you, private' on version 1789939414-6108",
+    "private_after": "publish tool output: 'This artifact is private: only its owner and the people the owner has given access can open the link.'",
+    "version_before": "1789939414-6108 (V96)",
+    "version_before_readback": {
+      "raw_bytes": 2540224,
+      "raw_sha256": "1ac91484030fb7cb229d90cea69d4984953270ff3ab2536ea1a72d3eaed92674",
+      "prefix_bytes": 355,
+      "suffix_bytes": 15,
+      "core_bytes": 2539854,
+      "core_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+      "stale_markers_in_core": {
+        "五輪": 11,
+        "14:00": 6,
+        "15:35": 6,
+        "9/29": 0,
+        "六回合": 0
+      },
+      "saved_as": "live-before-v96-index.html"
+    },
+    "published_version": "97",
+    "published_version_id": "1790533211-39c3",
+    "publish_params": "url + file_path + label only; no icon/title/favicon/capabilities/description"
+  },
+  "source": {
+    "path": "/Users/chenkuichen/app/test/.tmp/course-929-native-sync/source.html",
+    "bytes": 941174,
+    "brief_declared_sha256": "e8760f54aec5e5da562c28c080ba4fcde2e9ba1f0b4dfac11675c9724fcb3a7f",
+    "published_sha256": "0ccea038e5e6f9308aa3bdfaf20a1cf48db0b77f4eac84df85e6bef75f646c04",
+    "matches_brief_declared_hash": false,
+    "why_different": "at 2026-09-28 02:17:08 both this file and docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html were rewritten by another process (not this session) to 0ccea038; brief.md was not updated",
+    "delta_proof": "reverting the 15 '真實日 K 見簡報第 N 頁' labels in 0ccea038 to their old values reproduces e8760f54 byte-for-byte (23 differing bytes, all inside those labels); extracted-text diff shows the same 15 lines and nothing else",
+    "equals_local_prep_file": true,
+    "hash_rechecked": {
+      "before_publish_02:20:05": "0ccea038…",
+      "after_readback_02:20:24": "0ccea038…"
+    }
+  },
+  "readback": {
+    "lanes": {
+      "long_path_index": {
+        "out_dir": "readback-long",
+        "raw_bytes": 941544,
+        "raw_sha256": "c1cb32841d4b192116a62b817de2163c5c806c7b2d7aaf98394dc2792704c17b",
+        "source_occurrences": 1,
+        "prefix_bytes": 355,
+        "suffix_bytes": 15,
+        "unwrapped_sha256": "0ccea038e5e6f9308aa3bdfaf20a1cf48db0b77f4eac84df85e6bef75f646c04",
+        "unwrapped_equals_source": true,
+        "inode": 266792672
+      },
+      "short_path_index": {
+        "out_dir": "readback-short",
+        "raw_bytes": 941544,
+        "raw_sha256": "c1cb32841d4b192116a62b817de2163c5c806c7b2d7aaf98394dc2792704c17b",
+        "source_occurrences": 1,
+        "prefix_bytes": 355,
+        "suffix_bytes": 15,
+        "unwrapped_sha256": "0ccea038e5e6f9308aa3bdfaf20a1cf48db0b77f4eac84df85e6bef75f646c04",
+        "unwrapped_equals_source": true,
+        "inode": 266792682
+      }
+    },
+    "both_lanes_report_version_id": "1790533211-39c3",
+    "wrapper_measured_not_assumed": "prefix/suffix located by raw.find(source) in each file",
+    "no_path_read_after_publish": false,
+    "all_unwrapped_equal_source_bytewise": true
+  },
+  "content_review": {
+    "reviewed_hash": "e8760f54 (full text read) + 15-label delta to 0ccea038",
+    "checks_passed": [
+      "no 五輪/五回合; six rounds present",
+      "'八例' appears once, only as the retirement notice; '8 例' is the recomputed count of >20% drawdowns among 20 cases (=8)",
+      "no 14:00/15:35; schedule line says times follow host",
+      "20 cases: max-close median 35.41, group 3-month medians 14.32/3.92/26.97/28.62, every 高點後 value consistent with max and 3-month (tolerance 0.02pt)",
+      "華邦電 5/5 98.8 → 6/22 222 → 8/5 169 (−23.87%) → 8/6 Q2 EPS 5.40; arithmetic and dates consistent with case card and deck p40/p48",
+      "南亞 轉=20 consistent across opening, ranking table, Q&A and case card; 南亞科 82億 equity income kept separate",
+      "84 dated weekday labels all correct",
+      "17 in-page anchors resolve; 0 relative links; 8 images all data: URIs; no external script/link/iframe",
+      "緯創 PE, 凱基 PB, 台燿 PS arithmetic reproduces"
+    ],
+    "finding_on_e8760f54": "15 of 20 per-case deck page labels pointed to the wrong slide of the live 9/29 deck (see deck-page-mismatch.json); fixed in 0ccea038 by the other process",
+    "unverified_observation": "台塑/台化 4/10 cases end on 2026-07-09(Thu) while 2026-07-10 is a Friday; other cases use the same-day-three-months-later or prior trading day. Not checked whether 7/10 was a market closure. Does not affect anything read aloud."
+  },
+  "not_done": [
+    "no sharing change",
+    "no edits to course source/build/entry files",
+    "no six-document version pin update (check-final-checklist.mjs will still name the old version)",
+    "no viewer/device rendering check of V97",
+    "no pure (no-path) read of V97"
+  ],
+  "outcome": "PUBLISHED_AND_VERIFIED_WITH_HASH_DEVIATION"
+}

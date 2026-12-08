@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>真實股價五輪｜投影</title><link rel="stylesheet" href="game.css"><script src="game.js" defer></script></head>
+<body data-view="projection"><main class="projection">
+  <header><p class="eyebrow">五輪股市小劇場 · 真實歷史股價</p><h1 id="stage-label">準備開場</h1></header>
+  <p id="connection" class="status" role="status">連線中…</p>
+  <section id="join" class="panel"><div class="join-box"><img src="join-qr.svg" alt="掃描加入學員頁的 QR 碼"><div><h2>手機掃碼加入</h2><p class="url">34-80-207-76.sslip.io/invest-class/game-929/real/player.html</p><p class="prompt"><span id="player-count">0</span> 人已加入 · <span id="main-status">主力尚未抽出</span></p><p>每人 100 萬元；總共 20 張：主力 10 張、市場 10 張。每次只買或賣 1 張，最多成交 4 次；搶不到就抽籤，上一輪沒抽中的人優先。</p></div></div></section>
+  <section class="panel"><div class="topline"><span id="phase-label"></span><span id="submitted"></span></div><p class="price-label" id="price-label"></p><p class="price"><span id="price">—</span> 元</p><p id="change" class="change"></p><p class="truth" id="truth"></p></section>
+  <section class="panel"><div id="news"></div><p id="supply" class="prompt"></p><div id="result"></div></section>
+  <section class="panel"><h2>走過的階段</h2><ol id="history" class="history"></ol></section>
+  <section id="reveal" class="panel" hidden>
+    <h2 id="reveal-title">揭曉</h2><p class="truth" id="reveal-truth"></p>
+    <h3>五則消息的真實日期</h3><div class="table-wrap"><table><thead><tr><th>階段</th><th>消息時間</th><th>原始標題</th><th>下一交易日開盤／收盤</th></tr></thead><tbody id="reveal-stages"></tbody></table></div>
+    <h3>主力做了什麼</h3><p id="reveal-main"></p><ul id="reveal-delayed"></ul>
+    <h3>抽籤紀錄</h3><ul id="reveal-lotteries"></ul>
+    <h3>散戶結果（名次含抽籤運氣）</h3><div class="table-wrap"><table><thead><tr><th>名次</th><th>暱稱</th><th>總資產</th><th>報酬</th><th>持股</th><th>抽籤 中／未中</th></tr></thead><tbody id="reveal-board"></tbody></table></div>
+    <h3 id="chart-title">真實日 K</h3><div id="price-chart" class="chart"></div><div id="chart-events" class="chart-events"></div><p id="chart-caption" class="hint"></p>
+  </section>
+</main></body></html>

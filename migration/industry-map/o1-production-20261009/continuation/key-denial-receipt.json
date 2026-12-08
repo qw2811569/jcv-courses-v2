@@ -1,0 +1,56 @@
+[
+  {
+    "test": "bash",
+    "exit": 126,
+    "stdout": "{\"status\":\"DENIED\",\"reasonCode\":\"IMAP_COMMAND_INVALID\"}",
+    "stderr": "",
+    "pass": true
+  },
+  {
+    "test": "cat /etc/passwd",
+    "exit": 126,
+    "stdout": "{\"status\":\"DENIED\",\"reasonCode\":\"IMAP_COMMAND_INVALID\"}",
+    "stderr": "",
+    "pass": true
+  },
+  {
+    "test": "status; bash",
+    "exit": 126,
+    "stdout": "{\"status\":\"DENIED\",\"reasonCode\":\"IMAP_COMMAND_INVALID\"}",
+    "stderr": "",
+    "pass": true
+  },
+  {
+    "test": "status\nbash",
+    "exit": 126,
+    "stdout": "{\"status\":\"DENIED\",\"reasonCode\":\"IMAP_COMMAND_INVALID\"}",
+    "stderr": "",
+    "pass": true
+  },
+  {
+    "test": "sudo /bin/bash",
+    "exit": 126,
+    "stdout": "{\"status\":\"DENIED\",\"reasonCode\":\"IMAP_COMMAND_INVALID\"}",
+    "stderr": "",
+    "pass": true
+  },
+  {
+    "test": "deploy-bundle 0000000000000000000000000000000000000000000000000000000000000000",
+    "exit": 126,
+    "stdout": "{\"status\": \"DENIED\", \"reasonCode\": \"IMAP_DEPLOY_VALIDATION_FAILED\"}",
+    "stderr": "",
+    "pass": true
+  },
+  {
+    "test": "direct-forward",
+    "exit": 255,
+    "stderr": "channel 0: open failed: administratively prohibited: open failed\r\nstdio forwarding failed",
+    "pass": true
+  },
+  {
+    "test": "reverse-forward",
+    "exit": 255,
+    "stderr": "Error: remote port forwarding failed for listen port 0",
+    "pass": true
+  }
+]

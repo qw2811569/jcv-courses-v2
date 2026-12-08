@@ -1,0 +1,42 @@
+{
+  "status": "PRIOR_RESULT_METADATA_PRESERVED_NEW_RUN_PENDING",
+  "receiptSha256": "f55b15f1678a73aedb41c4c3c719a1a0e997ad3b497a22f061ca90f4cfd1ffff",
+  "receipt": ".tmp/imap-v32-review/resume4-provenance-review/pinned/regressions-before-resume5.json",
+  "logs": [
+    {
+      "suite": "imap-charts-tools",
+      "expectedSha256": "4d16b6c31023f5319b9b9632bdfa2d005f0e38f722b3cea6ba421c6b36d0a0fc",
+      "currentSha256": "940c08329fea2edcf90232e6c8a35ba46db5b9479fc9f3939aec882d771963ed",
+      "originalBytesAvailableAtPin": false,
+      "reason": "same-name regression log opened by new regression invocation; old log not restored; old summary retained only"
+    },
+    {
+      "suite": "npm-test",
+      "expectedSha256": "8f6298657967b4db3fafaa6eaf9fcfd0bbbee8f98d68b59a6c4ffe6fc8505e11",
+      "currentSha256": "8f6298657967b4db3fafaa6eaf9fcfd0bbbee8f98d68b59a6c4ffe6fc8505e11",
+      "originalBytesAvailableAtPin": true,
+      "preserved": ".tmp/imap-v32-review/resume4-provenance-review/pinned/prior-regression-npm-test.log"
+    },
+    {
+      "suite": "deploy-scope",
+      "expectedSha256": "163c923567e8e722b029dd76b77ba231a080456574f0151f1de8d0a35640da13",
+      "currentSha256": "163c923567e8e722b029dd76b77ba231a080456574f0151f1de8d0a35640da13",
+      "originalBytesAvailableAtPin": true,
+      "preserved": ".tmp/imap-v32-review/resume4-provenance-review/pinned/prior-regression-deploy-scope.log"
+    },
+    {
+      "suite": "staging-tools",
+      "expectedSha256": "03794d9fead387e31f8a512fc25be90341bc68bf925dc425700edfb0a6077983",
+      "currentSha256": "03794d9fead387e31f8a512fc25be90341bc68bf925dc425700edfb0a6077983",
+      "originalBytesAvailableAtPin": true,
+      "preserved": ".tmp/imap-v32-review/resume4-provenance-review/pinned/prior-regression-staging-tools.log"
+    },
+    {
+      "suite": "native-identity",
+      "expectedSha256": "f29d282465e9d8652f24edd05ea3f9c9f92979b542217aa94cc6a5551c769dcb",
+      "currentSha256": "f29d282465e9d8652f24edd05ea3f9c9f92979b542217aa94cc6a5551c769dcb",
+      "originalBytesAvailableAtPin": true,
+      "preserved": ".tmp/imap-v32-review/resume4-provenance-review/pinned/prior-regression-native-identity.log"
+    }
+  ]
+}

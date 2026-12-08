@@ -1,0 +1,35 @@
+{
+  "_what_this_is": "給 root 貼進主稿的候選 patch。我沒有改主稿，這只是要貼的內容與貼的位置。",
+  "target": {
+    "section_id": "ai",
+    "slide_index": 2,
+    "slide_title": "手機早就示範過：更省，不代表需求更少",
+    "field": "figure",
+    "current_value": null,
+    "why_this_slot": "這張投影目前沒有 figure，槽是空的。它的 copy 就是 .phone-specs 三欄數字，照片放右邊剛好是「左邊數字、右邊實機」。"
+  },
+  "pipeline_prerequisites": [
+    "把 rendered/phone-lineup.jpg 複製成 assets/industry-ink/phone-lineup.jpg（必須是 industry-ink 底下的扁平檔名：build-course-materials.mjs 的 figureFile() 會擋掉任何子目錄或路徑）",
+    "檔名要符合 /^[a-z0-9][a-z0-9-]*\\.(png|jpe?g|webp)$/，phone-lineup.jpg 合格",
+    "大小要在 FIGURE_MAX_BYTES=700000 以內，目前 82,868 bytes",
+    "複製完在 assets/iphone-comparison/ 底下重跑一次：python3 build-phone-lineup.py --check ../industry-ink/phone-lineup.jpg --manifest，讓 manifest 的 byte_reproducible 是對著「真正出貨的那一份」成立的，而不是對著我的暫存輸出",
+    "重跑 build-course-materials.mjs，再跑 check-figures-render.mjs"
+  ],
+  "patch": {
+    "figure": {
+      "asset": "phone-lineup.jpg",
+      "alt": "三張實機照片並列：左為 2007 年初代 iPhone（鋁背、方形 home 鍵），中為 2023 年 iPhone 15 粉色機背（兩顆斜對角鏡頭），右為 2024 年 iPhone 16 Pro 白色鈦金屬機背（三顆三角排列鏡頭）。",
+      "caption": "三張都是實機照片，不是示意圖。<b>落到生活：</b>外觀看起來差不多，變的是裡面那幾個數字。照片來源：初代 iPhone／Carl Berkeley（CC BY-SA 2.0）；iPhone 15／Wikimedia 使用者 ΙΡΗΟΝΕ 15（CC BY-SA 4.0）；iPhone 16 Pro／Kyu3a（CC BY-SA 4.0），皆取自 Wikimedia Commons。"
+    }
+  },
+  "caption_notes": {
+    "attribution_is_not_optional": "CC BY-SA 要求姓名標示要出現在學員看得到的地方。放在 caption 是目前管線裡唯一做得到的位置——caption 會走 clean()，<b> 在 allowlist 內，可以正常呈現。",
+    "numbers_stay_in_html": "RAM 128 MB／6 GB／8 GB 與電池 mAh 一律留在 .phone-specs，不畫進圖裡。畫進圖之後沒有任何 gate 驗得到那些數字，而主稿才是單一真相來源。",
+    "no_size_comparison": "圖上已經印了「三張為不同來源的實機照片，拍攝角度與距離不同，圖上大小不可互相比較」。第一版我照機身高度等比排列並寫了『等比』，看圖才發現初代那張是斜放俯拍、畫面高度不是機身高度，那句話是假的，已經拿掉。"
+  },
+  "if_the_figure_slot_is_not_acceptable": {
+    "problem": "投影一頁只有一個 figure 槽，所以三張照片只能先合成一張。如果要三張各自獨立（例如各自對齊 .phone-specs 的三欄），現行管線做不到。",
+    "minimal_pipeline_change_not_implemented": "讓 clean() 的 allowlist 放行 <img>，並限制 src 只能是 assets/industry-ink 下的扁平檔名——但那會打開一個目前被完全關掉的通道，屬於安全邊界變更，我沒有做，也不建議為了版面做。",
+    "alternative_without_code_change": "長版頁面（私人備課／課後講義）有 section.figures 畫廊，可以放三張獨立 figure；投影仍用合成那一張。"
+  }
+}

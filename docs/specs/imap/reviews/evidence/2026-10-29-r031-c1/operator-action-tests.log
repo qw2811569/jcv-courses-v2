@@ -1,0 +1,19 @@
+test_cleanup_failure_rolls_back_without_early_success (__main__.ActionTests.test_cleanup_failure_rolls_back_without_early_success) ... ok
+test_final_check_failure_marks_existing_success_receipt_rejected (__main__.ActionTests.test_final_check_failure_marks_existing_success_receipt_rejected) ... ok
+test_install_rejects_prelock_foreign_target_and_same_target_inode (__main__.ActionTests.test_install_rejects_prelock_foreign_target_and_same_target_inode) ... ok
+test_rollback_slow_snapshot_cross_hard_budget_no_mutation_or_pass (__main__.ActionTests.test_rollback_slow_snapshot_cross_hard_budget_no_mutation_or_pass) ... ok
+test_slow_accepted_write_expiry_rolls_back_in_recovery_budget (__main__.ActionTests.test_slow_accepted_write_expiry_rolls_back_in_recovery_budget) ... ok
+test_slow_precommit_snapshot_no_program_or_approval_mutation (__main__.ActionTests.test_slow_precommit_snapshot_no_program_or_approval_mutation) ... ok
+test_verify_slow_snapshot_no_pass (__main__.ActionTests.test_verify_slow_snapshot_no_pass) ... ok
+test_whole_install_verify_and_snapshot_positive (__main__.ActionTests.test_whole_install_verify_and_snapshot_positive) ... ok
+test_whole_static_rollback_positive (__main__.ActionTests.test_whole_static_rollback_positive) ... ok
+test_home_checker_is_always_unprivileged (__main__.IdentityTests.test_home_checker_is_always_unprivileged) ... ok
+test_final_failure_and_failed_marker_enospc_cannot_pass_fresh_verify (__main__.TerminalCommitTests.test_final_failure_and_failed_marker_enospc_cannot_pass_fresh_verify) ... ok
+test_process_interruption_after_provisional_receipts_before_terminal_commit (__main__.TerminalCommitTests.test_process_interruption_after_provisional_receipts_before_terminal_commit) ... ok
+test_install_wall_cross_after_snapshot_no_commit (__main__.WholeActionWallTests.test_install_wall_cross_after_snapshot_no_commit) ... ok
+test_rollback_wall_cross_no_switch_or_pass (__main__.WholeActionWallTests.test_rollback_wall_cross_no_switch_or_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.931s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "asset": "docs/self-media/lecture/新手投資講座/assets/industry-ink/materials-r83.png",
+  "source_reference": "docs/self-media/lecture/新手投資講座/assets/industry-ink/materials-r78.png",
+  "mode": "built-in image_gen edit",
+  "generation_source": "/Users/chenkuichen/.codex/generated_images/01a0bab2-e64a-7752-ae6a-b68a1d24b070/exec-e6be7642-f190-4b7c-a985-1937b876441e.png",
+  "sha256": "59fa194570ca44d1199b6933e0447181c64ffa2a96bc1988c5aba6968377bc7b",
+  "bytes": 1429533,
+  "visual_review": {
+    "content": "PASS: right PCB now shows four solder pads on two complete connected trace paths; PCB leader lands on a trace. CCL stack and labels remain intact.",
+    "style": "PASS WITH LIMIT: uniform ivory background, fine black outlines, sparse hatching, dark brick-red thin leaders; no dense engraving, gradients, gloss, or 3D.",
+    "checked_with": "view_image after overwrite"
+  },
+  "prompt_constraints": [
+    "preserve CCL to PCB meaning",
+    "sparse fiberglass inset",
+    "no dense engraving",
+    "no 3D/gradients/gloss",
+    "no master or manifest change"
+  ],
+  "revision": "R83 final targeted edit",
+  "edit_changes": [
+    "removed two isolated PCB solder pads",
+    "kept four pads and two complete connected traces",
+    "moved PCB leader endpoint onto a trace",
+    "changed red annotations to #ad523c",
+    "changed leaders to thin solid lines; fiberglass zoom leader remains thin dashed"
+  ]
+}

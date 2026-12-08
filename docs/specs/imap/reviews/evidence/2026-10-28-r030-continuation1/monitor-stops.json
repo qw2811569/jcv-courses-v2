@@ -1,0 +1,28 @@
+{
+  "status": "NOT_INSTALLED_STOP_REMAINS",
+  "at": "2026-10-28(Wed) 12:38:18 +0800",
+  "sourceCommit": "6d09874ca91a5fb326236d14dd1997f5e2ae9dfe",
+  "stops": [
+    {
+      "id": "MONITOR_CAP40",
+      "verdict": "STOP",
+      "monitorDailyLimit": 20,
+      "publisherDailyLimit": 40,
+      "messageSaysLimit": 20,
+      "readerAndRunAlignmentAccepted": false,
+      "reason": "Exact reviewed monitor hardcodes20, including reader/run validation and message. Closing needs reviewed source change; not patched into exact deployment."
+    },
+    {
+      "id": "MONITOR_STANDALONE_DEPLOYMENT",
+      "verdict": "STOP",
+      "monitorIncludedInRuntimeTar": false,
+      "packageImportsUidGroupAclSocketStateRollbackAccepted": false,
+      "nativeAudit": "monitor-native-audit.json",
+      "reason": "No independent accepted monitor package/closure; candidate unit points at file absent from exact runtime."
+    }
+  ],
+  "telegramSent": false,
+  "telegramSentAt": null,
+  "monitorSystemChanges": 0,
+  "followup": "Next authorized monitor window: align cap/reader/run/message and provide exact independent package, UID/group/ACL/socket/state/rollback acceptance before one approved test message."
+}

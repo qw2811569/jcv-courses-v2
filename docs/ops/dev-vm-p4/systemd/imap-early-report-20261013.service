@@ -1,0 +1,5 @@
+[Unit]
+Description=IMAP report 2026-10-13 early release to coordination log (one-shot)
+[Service]
+Type=oneshot
+ExecStart=/home/chenkuichen/.local/share/jcv-imap-monitor/report-early-20261013.sh

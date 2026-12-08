@@ -1,0 +1,37 @@
+
+> jcv-courses@0.0.0 verify:build
+> node scripts/verify-isolated-build.mjs
+
+{
+ "result": "PASS",
+ "out": ".tmp/build/materials",
+ "failures": [],
+ "classroom_equals_shipped": false,
+ "private_equals_shipped": false,
+ "outputs": {
+  "private.html": {
+   "sha256": "9a1fd4b0d589a9819a73fb06605acc01dc8114ab00dde56647d20a632d959767",
+   "bytes": 2540572
+  },
+  "classroom.html": {
+   "sha256": "9b76a748a4781778e6ee313afa6b736ae40da113a04a7b95703ae28e7d35faf3",
+   "bytes": 2168031
+  },
+  "after-class.html": {
+   "sha256": "b0f34fe749044ccbde52f4364eadc2cf4af23b07a013d103d95e26a7e29ddb6e",
+   "bytes": 2515395
+  },
+  "pen-market-game.html": {
+   "sha256": "e502c5b7e2c6275b6f90ab5e71fed7b5e44cc84d81825c1c3aa2cc9a80455ed1",
+   "bytes": 7693
+  },
+  "pen-game-control.html": {
+   "sha256": "4c55359a672b5bb0e36ab5fbf8f9624daf4dc7711ccf86f13425969f315039da",
+   "bytes": 7683
+  },
+  "source-manifest.json": {
+   "sha256": "630d48b086db10fbe6ea9224cbd5960967bfa7bc4aa4c827ae23e3ad22ceb899",
+   "bytes": 8844
+  }
+ }
+}

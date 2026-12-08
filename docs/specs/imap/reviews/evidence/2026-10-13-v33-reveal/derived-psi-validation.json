@@ -1,0 +1,23 @@
+{
+  "clock": "2026-10-13(Tue) 09:32:24 +0800",
+  "decision": "REJECT_ENTIRE_OLD_DERIVED_PSI_RATE_FIELD_FOR_CAUSAL_ACCEPTANCE",
+  "originalsNotRewritten": true,
+  "officialSemantics": "https://docs.kernel.org/accounting/psi.html",
+  "possibleMechanismUnproven": "read-completion clocks are not exact kernel sample timestamps; batching or skew may distort short interval ratios",
+  "groups": {
+    "low": {
+      "samples": 16722,
+      "derivedPsiRateOutsideRange": 2,
+      "rawCounterMonotonic": true,
+      "cpuBusyOutsideRange": 0,
+      "cpuStealOutsideRange": 0
+    },
+    "stress": {
+      "samples": 51424,
+      "derivedPsiRateOutsideRange": 1238,
+      "rawCounterMonotonic": true,
+      "cpuBusyOutsideRange": 0,
+      "cpuStealOutsideRange": 0
+    }
+  }
+}

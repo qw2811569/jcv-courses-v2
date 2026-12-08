@@ -1,0 +1,80 @@
+{
+  "receipt": "929-prep-v98-native-artifact-sync",
+  "generated_at": "2026-09-28T03:07:33+0800",
+  "executor": "claude-opus-5-5 native CLI session (Artifact read/publish tools)",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "new_artifact_created": false,
+    "share_settings_changed": false
+  },
+  "source": {
+    "path": ".tmp/929-requirement-audit/prep-v98-source.html",
+    "twin": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 941913,
+    "sha256": "9a103683af1fa8c8e0f53ba06c9c030f79d8be0dcbb43f855e5b7cf71b0bbcad",
+    "twin_byte_identical": true,
+    "hash_checks": [
+      {"at": "before audit", "sha256_match": true},
+      {"at": "2026-09-28T03:06:22+0800 (before publish)", "sha256_match": true},
+      {"at": "2026-09-28T03:06:41+0800 (after readback)", "sha256_match": true},
+      {"at": "2026-09-28T03:07:33+0800 (final)", "sha256_match": true}
+    ]
+  },
+  "before_publish": {
+    "version_id": "1790533211-39c3",
+    "version_label": "V97",
+    "header": "owned by you, private",
+    "reads": [
+      {"kind": "path=index.html", "file": "v98-sync/before-v97/index.html", "bytes": 941544, "sha256": "c1cb32841d4b192116a62b817de2163c5c806c7b2d7aaf98394dc2792704c17b"},
+      {"kind": "pure read (counts as viewed)", "file": "v98-sync/before-v97/full-read.html", "bytes": 941544, "sha256": "c1cb32841d4b192116a62b817de2163c5c806c7b2d7aaf98394dc2792704c17b"}
+    ],
+    "dewrap": {"prefix_bytes": 355, "suffix_bytes": 15, "core_sha256": "0ccea038e5e6f9308aa3bdfaf20a1cf48db0b77f4eac84df85e6bef75f646c04", "core_equals": ".tmp/929-requirement-audit/prep-v97-before.html"}
+  },
+  "publish": {
+    "params": ["url (long)", "file_path", "label"],
+    "params_not_sent": ["icon", "favicon", "title", "description", "capabilities", "contract", "force"],
+    "label": "9/29 備稿：轉定義與南亞部門口徑",
+    "tool_result": "Published ... at https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm (Version 98, version id 1790535989-bced); This artifact is private"
+  },
+  "after_publish": {
+    "version_id": "1790535989-bced",
+    "version_label": "V98",
+    "header": "owned by you, private",
+    "stored_metadata": "no contract pin · no runtime capabilities declared",
+    "readbacks": [
+      {"kind": "path=index.html via long URL", "file": "v98-sync/readback-long/index.html", "inode": 266881183, "bytes": 942283, "sha256": "07519af69a8a02895078ace6829ef79493456234dfe0cd910c5528a52f32fef1", "prefix_bytes": 355, "suffix_bytes": 15, "source_occurrences": 1, "core_sha256": "9a103683af1fa8c8e0f53ba06c9c030f79d8be0dcbb43f855e5b7cf71b0bbcad", "core_equals_source": true},
+      {"kind": "path=index.html via short URL", "file": "v98-sync/readback-short/index.html", "inode": 266881193, "bytes": 942283, "sha256": "07519af69a8a02895078ace6829ef79493456234dfe0cd910c5528a52f32fef1", "prefix_bytes": 355, "suffix_bytes": 15, "source_occurrences": 1, "core_sha256": "9a103683af1fa8c8e0f53ba06c9c030f79d8be0dcbb43f855e5b7cf71b0bbcad", "core_equals_source": true},
+      {"kind": "pure read via short URL (header only used)", "file": "v98-sync/after-full-read.html", "bytes": 942283, "sha256": "07519af69a8a02895078ace6829ef79493456234dfe0cd910c5528a52f32fef1", "prefix_bytes": 355, "suffix_bytes": 15, "core_equals_source": true}
+    ],
+    "wrapper_prefix_head": "<!doctype html><html><head><meta charset=utf8>...<body>\\n",
+    "wrapper_suffix": "\\n</body></html>"
+  },
+  "render_check": {
+    "script": "v98-sync/check-prep-render.mjs (playwright chromium, file:// on readback bytes)",
+    "target": "v98-sync/readback-long/index.html",
+    "results_file": "v98-sync/render-check-readback.json",
+    "viewports": {
+      "375x812": {"pageErrors": 0, "consoleErrors": 0, "horizontal_overflow": false, "in_page_anchor_refs": 23, "unique": 17, "missing": 0, "links_market_observer_929": true, "links_old_market_observer": false},
+      "1280x800": {"pageErrors": 0, "consoleErrors": 0, "horizontal_overflow": false, "in_page_anchor_refs": 23, "unique": 17, "missing": 0, "links_market_observer_929": true, "links_old_market_observer": false}
+    },
+    "negative_control": {
+      "target": "v98-sync/before-v97/index.html (live V97)",
+      "results_file": "v98-sync/render-check-v97-control.json",
+      "pageErrors": "Cannot read properties of null (reading 'addEventListener') at both viewports",
+      "links_old_market_observer": true,
+      "meaning": "pageerror and old-link detectors discriminate; overflow and missing-anchor detectors were NOT negative-controlled (V97 also passed them)"
+    }
+  },
+  "content_audit": {
+    "diff_v97_to_v98": "13 line-level hunks, all listed in native-sync-result.md; no other bytes changed",
+    "deck_compared": "docs/self-media/lecture/新手投資講座/分享教材/classroom-929.html sha256 169d6688185e6001ee2d0944a59e4060a015227f5743cc2abc292b6b7484a5ad (VM-served copy identical at audit time)",
+    "ranking_table_vs_deck_p24": "20/20 rows identical (rank, company, total/turn)",
+    "blocking_contradictions": 0
+  },
+  "not_done": [
+    "No real-device / Safari / projector view of V98",
+    "check-final-checklist.mjs version pins in six documents not updated (brief forbids editing production files)"
+  ]
+}

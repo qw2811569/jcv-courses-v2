@@ -1,0 +1,33 @@
+{
+  "verifiedAt": "2026-10-09(Fri) 16:54:21+0800",
+  "units": {
+    "jcv-imap.timer": {
+      "NextElapseUSecRealtime": "Fri 2026-10-09 18:30:00 CST",
+      "Id": "jcv-imap.timer",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "UnitFileState": "enabled",
+      "ActiveEnterTimestamp": "Fri 2026-10-09 16:52:46 CST"
+    },
+    "jcv-imap-watchdog.timer": {
+      "NextElapseUSecRealtime": "Fri 2026-10-09 17:00:00 CST",
+      "Id": "jcv-imap-watchdog.timer",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "UnitFileState": "enabled",
+      "ActiveEnterTimestamp": "Fri 2026-10-09 16:52:46 CST"
+    }
+  },
+  "timerSha256": {
+    "jcv-imap.timer": "8ed9dbb92370c5c4871d77dc2949d63872534b1a1a564bc596280324b9a64f7c",
+    "jcv-imap-watchdog.timer": "24d87dc3dc38f760afa421166e81eb980dccaa3e363ca4f43aca3e296671e89e"
+  },
+  "schedule": "# /etc/systemd/system/jcv-imap.timer\n[Unit]\nDescription=JCV IMAP production trial schedule\n[Timer]\nOnCalendar=Mon..Fri *-*-* 18:30:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 20:00:00 Asia/Taipei\nOnCalendar=Mon..Fri *-*-* 22:40:00 Asia/Taipei\nOnCalendar=Sat *-*-* 10:00:00 Asia/Taipei\nPersistent=false\nAccuracySec=1s\nUnit=jcv-imap.service\n[Install]\nWantedBy=timers.target\n\n# /etc/systemd/system/jcv-imap-watchdog.timer\n[Unit]\nDescription=JCV IMAP production watchdog schedule\n[Timer]\nOnCalendar=*-*-* *:00,30:00 Asia/Taipei\nPersistent=false\nAccuracySec=1s\nUnit=jcv-imap-watchdog.service\n[Install]\nWantedBy=timers.target\n",
+  "nextMondaySchedule": {
+    "Mon..Fri *-*-* 18:30:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 18:30:00 Asia/Taipei\n    Next elapse: Mon 2026-10-12 18:30:00 CST\n       (in UTC): Mon 2026-10-12 10:30:00 UTC\n       From now: 3 days left\n",
+    "Mon..Fri *-*-* 20:00:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 20:00:00 Asia/Taipei\n    Next elapse: Mon 2026-10-12 20:00:00 CST\n       (in UTC): Mon 2026-10-12 12:00:00 UTC\n       From now: 3 days left\n",
+    "Mon..Fri *-*-* 22:40:00 Asia/Taipei": "Normalized form: Mon..Fri *-*-* 22:40:00 Asia/Taipei\n    Next elapse: Mon 2026-10-12 22:40:00 CST\n       (in UTC): Mon 2026-10-12 14:40:00 UTC\n       From now: 3 days left\n",
+    "Sat *-*-* 10:00:00 Asia/Taipei": "Normalized form: Sat *-*-* 10:00:00 Asia/Taipei\n    Next elapse: Sat 2026-10-17 10:00:00 CST\n       (in UTC): Sat 2026-10-17 02:00:00 UTC\n       From now: 1 week 0 days left\n"
+  },
+  "status": "PASS_ENABLED_ACTIVE_EXISTING_SCHEDULE"
+}

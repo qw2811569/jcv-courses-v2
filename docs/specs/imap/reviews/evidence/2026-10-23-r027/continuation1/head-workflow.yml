@@ -1,0 +1,38 @@
+name: IMAP market migration CI
+
+on:
+  pull_request:
+    branches: [feat/imap-v34]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: p4-migration-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  imap-tests:
+    runs-on: [self-hosted, jcv-ci-1, p4]
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - name: Record runner and source provenance
+        run: |
+          printf 'runner=%s\nworkflow_sha=%s\ncheckout_sha=%s\n' "$RUNNER_NAME" "$GITHUB_WORKFLOW_SHA" "$GITHUB_SHA"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx --no-install playwright install chromium
+      - run: npm test
+      - name: Full offline IMAP suite including browser checks on CI
+        run: npm run test:imap
+      - name: Preserve historical boundary receipts
+        if: always()
+        run: git diff --exit-code HEAD -- 'migration/industry-map/page-v3-preview/boundary-*-receipt.json'

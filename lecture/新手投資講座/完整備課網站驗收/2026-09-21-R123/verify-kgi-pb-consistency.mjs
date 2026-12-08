@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const repo=path.resolve(root,'../../../../../../');
+const readJson=p=>JSON.parse(fs.readFileSync(path.join(repo,p),'utf8'));
+const r72=readJson('docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r72-fixed-model-reprice-20260918.json');
+const r103=readJson('docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/comparison.json');
+const row=r72.models.find(x=>x.code==='2883');
+const peer=r103.rows.find(x=>x.code==='2882');
+assert.equal(row.source,'proof-extension/r103-financial-pb/comparison.json#rows[code=2882]');
+assert.equal(row.target,peer.conditional_price);
+assert.equal(row.new_upside_pct,peer.upside_pct);
+assert.equal(row.gaps[0],'2026-09-18(Fri)同日國泰金PB（110.50／69.37）為研究比較倍數；不是獲利預估');
+const expected=((25.28*110.50/69.37)/39.30-1)*100;
+assert.ok(Math.abs(expected-row.new_upside_pct)<1e-12);
+const out=[];
+for(const rel of ['docs/self-media/lecture/新手投資講座/分享教材/after-class.html','docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html']){
+ const text=fs.readFileSync(path.join(repo,rel),'utf8');
+ assert.equal((text.match(/40\.99/g)||[]).length,0,`${rel}: stale 40.99`);
+ assert.ok((text.match(/41\.00/g)||[]).length>=3,`${rel}: 41.00 missing`);
+ assert.ok(text.includes('40.27') && text.includes('+2.46%'),`${rel}: current candidate missing`);
+ out.push({file:rel,bytes:Buffer.byteLength(text),sha256:crypto.createHash('sha256').update(text).digest('hex'),stale_40_99_count:0});
+}
+const score=readJson('docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/direction-score-inputs.json');
+const scoreRow=score.directions.find(x=>x.representative?.code==='2883');
+const scoreText=JSON.stringify(scoreRow);
+assert.ok(scoreText.includes('41.00'),'score basis not rounded to 41.00');
+console.log(JSON.stringify({result:'PASS',formula:{target:row.target,upside_pct:row.new_upside_pct,expected},surfaces:out,score_basis:'41.00',boundary:'historical R88 receipts remain archived; current VM R123 and Claude Artifact Version 96 readbacks verified'},null,2));

@@ -1,0 +1,382 @@
+{
+ "question": "score-rubric.json 的 財 level 1 定義是「具名產品或公司已發生、財需同口徑本業改善」。稽核 direction-score-inputs.json 每個方向的 財 分數，是否與官方財報的同口徑本業（營業利益）改善一致。",
+ "method": "全部取 MOPS inline XBRL 官方原件（t164sb01, REPORT_ID=C）。Q2 單季直接取 contextRef=From20260401To20260630，H1 取 From20260101To20260630，Q1＝H1−Q2。營益率＝營業利益÷營業收入。金額單位仟元。",
+ "decision_rule": "same_basis_operating_improvement = (Q2營益率 > Q1營益率) AND (Q2營益金額 > Q1營益金額)。兩者都要，避免只靠營收縮水推高比率。",
+ "rows": [
+  {
+   "code": "3231",
+   "name": "緯創",
+   "canonical_財_level": 0,
+   "canonical_reason": "缺獲利改善數據",
+   "source_file": "mops-3231-2026Q2.big5.html",
+   "source_sha256": "acda605ce1d229d1d79c73e7c84a9121808eebb26d1ae9d3bc69705df6011ade",
+   "Q1": {
+    "revenue_k": 846303026.0,
+    "operating_profit_k": 29137265.0,
+    "operating_margin": 0.034428879615042284,
+    "parent_profit_k": 9630739.0,
+    "basic_eps": 3.06
+   },
+   "Q2": {
+    "revenue_k": 895442616.0,
+    "operating_profit_k": 33447284.0,
+    "operating_margin": 0.037352794475441854,
+    "parent_profit_k": 14827483.0,
+    "basic_eps": 4.72
+   },
+   "op_margin_delta_pp": 0.29239148603995707,
+   "op_profit_qoq_pct": 14.79211930151989,
+   "parent_qoq_pct": 53.959971296076034,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": false,
+   "claim_diagnosis": {
+    "canonical_claim_type": "事實陳述（可直接反證）",
+    "verdict": "理由不成立。「缺獲利改善數據」是關於資料存在與否的陳述，而資料就在該格自己引用的 wistron-forward-model.json 的 actual_ratios 裡，也在 MOPS 官方 XBRL 裡。",
+    "strength": "最強。這是 canonical 內部自相矛盾，不需要任何判斷。"
+   },
+   "q2_report_filed_at": "115/08/11 08:44:59"
+  },
+  {
+   "code": "3037",
+   "name": "欣興",
+   "canonical_財_level": 0,
+   "canonical_reason": "Q2 EPS含大額業外；本業改善缺可比數字。",
+   "source_file": "mops-3037-2026Q2.big5.html",
+   "source_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+   "Q1": {
+    "revenue_k": 37446455.0,
+    "operating_profit_k": 2756634.0,
+    "operating_margin": 0.07361535290857306,
+    "parent_profit_k": 5042976.0,
+    "basic_eps": 3.25
+   },
+   "Q2": {
+    "revenue_k": 42889818.0,
+    "operating_profit_k": 6651152.0,
+    "operating_margin": 0.15507531414565573,
+    "parent_profit_k": 13114938.0,
+    "basic_eps": 8.45
+   },
+   "op_margin_delta_pp": 8.145996123708267,
+   "op_profit_qoq_pct": 141.27802239978178,
+   "parent_qoq_pct": 160.0634625268889,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": false,
+   "claim_diagnosis": {
+    "canonical_claim_type": "前半事實＋後半推論",
+    "verdict": "前半「Q2 EPS含大額業外」可能為真（我未逐項拆業外），但後半「本業改善缺可比數字」不成立——營業利益本身就是本業的可比數字，Q1→Q2 由 7.362% 升到 15.508%、金額 +141.28%。業外大不會讓本業數字消失。",
+    "strength": "強。但我沒有去拆它的業外組成，只證明「本業有可比數字」這一句錯。"
+   },
+   "q2_report_filed_at": "115/07/30 14:40:41"
+  },
+  {
+   "code": "1519",
+   "name": "華城",
+   "canonical_財_level": 0,
+   "canonical_reason": "Q2獲利較Q1轉弱",
+   "source_file": "mops-1519-2026Q2.big5.html",
+   "source_sha256": "58d8ef191cfff5d312f4d1c44de944dd967703d1656c65a6bbc0bf441c7f8553",
+   "Q1": {
+    "revenue_k": 4756515.0,
+    "operating_profit_k": 1008294.0,
+    "operating_margin": 0.21198167145483615,
+    "parent_profit_k": 1038511.0,
+    "basic_eps": 3.29
+   },
+   "Q2": {
+    "revenue_k": 5455671.0,
+    "operating_profit_k": 1206081.0,
+    "operating_margin": 0.22106923236390172,
+    "parent_profit_k": 1021252.0,
+    "basic_eps": 3.23
+   },
+   "op_margin_delta_pp": 0.9087560909065567,
+   "op_profit_qoq_pct": 19.616004855726608,
+   "parent_qoq_pct": -1.661898622161917,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": false,
+   "claim_diagnosis": {
+    "canonical_claim_type": "量錯了那一條線",
+    "verdict": "「Q2獲利較Q1轉弱」在歸母口徑是對的（歸母 QoQ −1.66%），但 rubric 的 財 寫的是「同口徑本業改善」，本業（營業利益）是 +19.62%、營益率 +0.909pp。兩邊講的是不同條線。",
+    "strength": "中。這一條是 rubric 文義之爭，不是資料錯誤——要看 root 認定「財」該讀本業還是歸母。我照 rubric 字面判，但這格最值得被反駁。"
+   },
+   "q2_report_filed_at": "115/08/13 16:29:30"
+  },
+  {
+   "code": "6446",
+   "name": "藥華藥",
+   "canonical_財_level": 0,
+   "canonical_reason": "病患與淨銷售尚未接成改善",
+   "source_file": "mops-6446-2026Q2.big5.html",
+   "source_sha256": "21c7165133d3c549d639caa5e61b9ad5112abb25811d97a7ce699fcb9fcef2d1",
+   "Q1": {
+    "revenue_k": 5121378.0,
+    "operating_profit_k": 2087077.0,
+    "operating_margin": 0.40752254568985147,
+    "parent_profit_k": 2149627.0,
+    "basic_eps": 5.22
+   },
+   "Q2": {
+    "revenue_k": 6855431.0,
+    "operating_profit_k": 3155413.0,
+    "operating_margin": 0.46027930264340783,
+    "parent_profit_k": 2529964.0,
+    "basic_eps": 6.13
+   },
+   "op_margin_delta_pp": 5.275675695355636,
+   "op_profit_qoq_pct": 51.188144951048756,
+   "parent_qoq_pct": 17.693162581229217,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": false,
+   "claim_diagnosis": {
+    "canonical_claim_type": "用了 rubric 沒有要求的標準",
+    "verdict": "「病患與淨銷售尚未接成改善」講的是營運指標（病患數、淨銷售）如何接到獲利，但 rubric 的 財 只要求「同口徑本業改善」。本業改善是事實：營益率 40.752%→46.028%、營益 +51.19%、歸母 +17.69%。",
+    "strength": "強。且這家四條線（營收/營益/歸母/EPS）全部同向改善，沒有口徑爭議。"
+   },
+   "q2_report_filed_at": "115/08/12 10:50:00"
+  },
+  {
+   "code": "3491",
+   "name": "昇達科",
+   "canonical_財_level": 0,
+   "canonical_reason": "Q2 EPS含補償與業外；本業改善缺可比數字。",
+   "source_file": "mops-3491-2026Q2.big5.html",
+   "source_sha256": "c2c5b8531435447ef30a62a24fafd1825a2083daf330488749e102327409757b",
+   "Q1": {
+    "revenue_k": 1020155.0,
+    "operating_profit_k": 313644.0,
+    "operating_margin": 0.30744739769936924,
+    "parent_profit_k": 253127.0,
+    "basic_eps": 3.68
+   },
+   "Q2": {
+    "revenue_k": 902029.0,
+    "operating_profit_k": 241443.0,
+    "operating_margin": 0.2676665606094704,
+    "parent_profit_k": 307838.0,
+    "basic_eps": 4.47
+   },
+   "op_margin_delta_pp": -3.9780837089898826,
+   "op_profit_qoq_pct": -23.020048207521903,
+   "parent_qoq_pct": 21.61405144453179,
+   "same_basis_operating_improvement": false,
+   "matches_canonical": true,
+   "claim_diagnosis": {
+    "canonical_claim_type": "對照組",
+    "verdict": "財=0 正確。營益率 30.745%→26.767%（−3.978pp）、營益 −23.02%。雖然歸母 +21.61%，但那是業外，本業確實轉弱。",
+    "strength": "這格證明我的判準有鑑別力：同樣是「歸母與本業方向相反」，1519 我判該給分、3491 我判不該給，兩次都跟著本業走，沒有雙標。"
+   },
+   "q2_report_filed_at": "115/08/14 15:51:47"
+  },
+  {
+   "code": "2345",
+   "name": "智邦",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q1→Q2 EPS 14.92→19.78，營益率亦提高。",
+   "source_file": "mops-2345-2026Q2.big5.html",
+   "source_sha256": "d395464d7325d771aea9e2af10520f48e092557166aa33c0aef9360c2bfc8609",
+   "Q1": {
+    "revenue_k": 70120741.0,
+    "operating_profit_k": 10048687.0,
+    "operating_margin": 0.14330548788695774,
+    "parent_profit_k": 8341044.0,
+    "basic_eps": 14.92
+   },
+   "Q2": {
+    "revenue_k": 95537694.0,
+    "operating_profit_k": 14331320.0,
+    "operating_margin": 0.15000697002378977,
+    "parent_profit_k": 11053245.0,
+    "basic_eps": 19.78
+   },
+   "op_margin_delta_pp": 0.6701482136832027,
+   "op_profit_qoq_pct": 42.61883169413079,
+   "parent_qoq_pct": 32.51632529453148,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true
+  },
+  {
+   "code": "3017",
+   "name": "奇鋐",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q2毛利率與營益率季增",
+   "source_file": "mops-3017-2026Q2.big5.html",
+   "source_sha256": "d85e06e1312417c7ae8839515c87275a193b543502aae9978af8296482debec7",
+   "Q1": {
+    "revenue_k": 49037946.0,
+    "operating_profit_k": 12019030.0,
+    "operating_margin": 0.24509652178335528,
+    "parent_profit_k": 7915619.0,
+    "basic_eps": 20.17
+   },
+   "Q2": {
+    "revenue_k": 49120964.0,
+    "operating_profit_k": 13477619.0,
+    "operating_margin": 0.2743761095568076,
+    "parent_profit_k": 9567347.0,
+    "basic_eps": 24.37
+   },
+   "op_margin_delta_pp": 2.92795877734523,
+   "op_profit_qoq_pct": 12.135663194117985,
+   "parent_qoq_pct": 20.866694063976542,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true
+  },
+  {
+   "code": "2344",
+   "name": "華邦電",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q2營益率較Q1提高",
+   "source_file": "mops-2344-2026Q2.big5.html",
+   "source_sha256": "d750a866388d3995e9f9b024c21ae875999f9a845fc8e8605cc3fa8ec14c790c",
+   "Q1": {
+    "revenue_k": 38253064.0,
+    "operating_profit_k": 12550494.0,
+    "operating_margin": 0.32809120858919955,
+    "parent_profit_k": 10114310.0,
+    "basic_eps": 2.25
+   },
+   "Q2": {
+    "revenue_k": 59843265.0,
+    "operating_profit_k": 28979336.0,
+    "operating_margin": 0.48425392565061415,
+    "parent_profit_k": 24317032.0,
+    "basic_eps": 5.4
+   },
+   "op_margin_delta_pp": 15.616271706141461,
+   "op_profit_qoq_pct": 130.90195493500096,
+   "parent_qoq_pct": 140.4220554837651,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true
+  },
+  {
+   "code": "6213",
+   "name": "聯茂",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q2毛利率與營益率均較Q1提高",
+   "source_file": "mops-6213-2026Q2.big5.html",
+   "source_sha256": "c42d27c97dc98c1893cd34f021b7925b2775605e76ab7908e46fa037ab85cdc6",
+   "Q1": {
+    "revenue_k": 9143071.0,
+    "operating_profit_k": 424199.0,
+    "operating_margin": 0.04639568040103812,
+    "parent_profit_k": 314523.0,
+    "basic_eps": 0.87
+   },
+   "Q2": {
+    "revenue_k": 11530007.0,
+    "operating_profit_k": 1848093.0,
+    "operating_margin": 0.16028550546413373,
+    "parent_profit_k": 1279361.0,
+    "basic_eps": 3.52
+   },
+   "op_margin_delta_pp": 11.388982506309562,
+   "op_profit_qoq_pct": 335.66651500828624,
+   "parent_qoq_pct": 306.76230355172754,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true
+  },
+  {
+   "code": "6442",
+   "name": "光聖",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q1→Q2歸母淨利0.607→0.890十億元。",
+   "source_file": "mops-6442-2026Q2.big5.html",
+   "source_sha256": "8529d77abf8dc9bb74a1bf629bca94f30b1c31c4df6fd4727307f32ee38a5e6f",
+   "Q1": {
+    "revenue_k": 2705681.0,
+    "operating_profit_k": 714267.0,
+    "operating_margin": 0.26398788327227046,
+    "parent_profit_k": 606763.0,
+    "basic_eps": 7.86
+   },
+   "Q2": {
+    "revenue_k": 3680968.0,
+    "operating_profit_k": 1179950.0,
+    "operating_margin": 0.3205542672470937,
+    "parent_profit_k": 890415.0,
+    "basic_eps": 11.21
+   },
+   "op_margin_delta_pp": 5.656638397482322,
+   "op_profit_qoq_pct": 65.19732816999806,
+   "parent_qoq_pct": 46.74840094072974,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true
+  },
+  {
+   "code": "6781",
+   "name": "AES-KY",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q1→Q2 EPS 10.64→12.81，營益率亦提高。",
+   "source_file": "mops-6781-2026Q2.big5.html",
+   "source_sha256": "ad7d31de52825ec2daa68ec4a7e8de6c33ca675298d71389cc42021748097dbd",
+   "Q1": {
+    "revenue_k": 4529845.0,
+    "operating_profit_k": 1094609.0,
+    "operating_margin": 0.24164380900450236,
+    "parent_profit_k": 908696.0,
+    "basic_eps": 10.64
+   },
+   "Q2": {
+    "revenue_k": 4808058.0,
+    "operating_profit_k": 1310750.0,
+    "operating_margin": 0.2726152637925749,
+    "parent_profit_k": 1094168.0,
+    "basic_eps": 12.81
+   },
+   "op_margin_delta_pp": 3.097145478807253,
+   "op_profit_qoq_pct": 19.745954948296607,
+   "parent_qoq_pct": 20.41078644563199,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true
+  },
+  {
+   "code": "1560",
+   "name": "中砂",
+   "canonical_財_level": 1,
+   "canonical_reason": "Q2 EPS高於Q1",
+   "source_file": "mops-1560-2026Q2.big5.html",
+   "source_sha256": "1b5a4f7382a5700548c7d3820550cc5592cfc4aead1a0b5da63581340fa6db77",
+   "Q1": {
+    "revenue_k": 2293229.0,
+    "operating_profit_k": 444439.0,
+    "operating_margin": 0.193804892577235,
+    "parent_profit_k": 436359.0,
+    "basic_eps": 2.95
+   },
+   "Q2": {
+    "revenue_k": 2492667.0,
+    "operating_profit_k": 603658.0,
+    "operating_margin": 0.2421735434376112,
+    "parent_profit_k": 523376.0,
+    "basic_eps": 3.49
+   },
+   "op_margin_delta_pp": 4.83686508603762,
+   "op_profit_qoq_pct": 35.82471385274471,
+   "parent_qoq_pct": 19.94160771291529,
+   "same_basis_operating_improvement": true,
+   "matches_canonical": true
+  }
+ ],
+ "diagnosis_note": "四家不一致並非同一種錯。3231 是內部自相矛盾（最硬）；3037 是推論錯；6446 是套了 rubric 沒要求的標準；1519 是 rubric 文義之爭（財＝本業還是歸母），是四家裡最該被反駁的一格。3491 為對照組，證明判準不是一律加分。",
+ "what_i_did_not_check": [
+  "轉／缺／漲三欄未做同等稽核",
+  "未逐項拆解 3037、3491 的業外組成"
+ ],
+ "availability_check": {
+  "question": "canonical 的 evidence freeze 是 2026-09-16。這些 Q2 財報在凍結時是否已經可取得？若否，canonical 的理由在當時可能是對的。",
+  "method": "MOPS 電子資料查詢 t57sb01 的「第二季 財務報告書 IFRSs合併財報」公告時間（存檔 raw/doclist-<code>.html）。",
+  "filing_times": {
+   "3231": "115/08/11 08:44:59",
+   "3037": "115/07/30 14:40:41",
+   "1519": "115/08/13 16:29:30",
+   "3491": "115/08/14 15:51:47",
+   "6446": "115/08/12 10:50:00"
+  },
+  "earliest": "115/07/30（欣興）",
+  "latest": "115/08/14（昇達科）",
+  "all_before_freeze": true,
+  "conclusion": "五家全部在 2026-07-30 至 2026-08-14 之間公告，距離 9/16 凍結超過一個月。「凍結當下資料還沒出」不能當作那四格判 0 的理由。",
+  "integrity_note": "6446 的 MOPS 列表標示檔案大小 2,581,350 bytes，與我實際下載的 pec-6446-2026Q2-official.pdf 相同，代表我拿到的就是申報的那一份。"
+ }
+}

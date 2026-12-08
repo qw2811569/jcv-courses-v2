@@ -1,0 +1,156 @@
+{
+  "status": "ENGINEERING_CANDIDATE_ACCEPTED_EXECUTION_DEVIATION_RECORDED",
+  "sourceHead": "c891e188a327764373d882342f2845df42a4b22b",
+  "pr": 27,
+  "reasonClassification": "d: first TPEx listing exception missing; emerging-to-listed raw close sequence",
+  "trigger": {
+    "code": "2249",
+    "field": "dailyChangePct",
+    "dateLabel": "2026-10-22(Thu)",
+    "value": -12.33933162,
+    "basis": "unadjusted close-to-close across emerging and listed markets; not official reference-price daily return"
+  },
+  "pi": "ACCEPT_STATIC",
+  "ciRun": 40056855272,
+  "ci": "PASS_TWO_DEDICATED_JOBS",
+  "replay": {
+    "tradeDateLabel": "2026-10-22(Thu)",
+    "baselineDateLabel": "2026-10-15(Thu)",
+    "original": {
+      "reasonCode": "G-DATA-05",
+      "message": "G-DATA-05: price limit exception lacks official record"
+    },
+    "fixed": {
+      "status": "PASS",
+      "gates": [
+        "G-CAL-01",
+        "G-DATA-01",
+        "G-DATA-02",
+        "G-DATA-03",
+        "G-DATA-04",
+        "G-DATA-05"
+      ],
+      "repeatedFullValidation": "PASS",
+      "standaloneSnapshotValidation": "PASS",
+      "stocks": 1985,
+      "market8908": "TWSE",
+      "outliers": [
+        {
+          "code": "2249",
+          "market": "TPEx",
+          "dateLabel": "2026-10-22(Thu)",
+          "dailyChangePct": -12.33933162,
+          "close": "68.2",
+          "events": [
+            {
+              "kind": "listing",
+              "dateLabel": "2026-10-22(Thu)",
+              "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+              "rawSha256": "72143d444ddb8483d03e27f2f4f72e44ebcb52ad7967895bb8edee36fc364662",
+              "record": {
+                "Date": "1151023",
+                "SecuritiesCompanyCode": "2249",
+                "CompanyName": "湧盛電機股份有限公司",
+                "CompanyAbbreviation": "湧盛",
+                "Registration": "－ ",
+                "SecuritiesIndustryCode": "05",
+                "Address": "3F., No.6, Central 4th Rd., Cianjhen Dist.Kaohsiung City,Taiwan(R.O.C.)",
+                "UnifiedBusinessNo.": "70849653",
+                "Chairman": "林麗玉",
+                "GeneralManager": "萬芸榮",
+                "Spokesman": "方宗琦",
+                "TitleOfSpokesman": "管理部協理",
+                "DeputySpokesperson": "江春枝",
+                "Telephone": "07-8228183",
+                "DateOfIncorporation": "20080825",
+                "DateOfListing": "20261022",
+                "ParValueOfCommonStock": "新台幣                 10.0000元",
+                "Paidin.Capital.NTDollars": "281596900",
+                "PrivateStock.shares": "0",
+                "PreferredStock.shares": "0",
+                "PreparationOfFinancialReportType": "1",
+                "StockTransferAgent": "凱基證券股份有限公司股務代理部",
+                "StockTransferAgentTelephone": "02-23892999",
+                "StockTransferAgentAddress": "10044 台北市重慶南路1段2號5樓",
+                "AccountingFirm": "安侯建業聯合會計師事務所",
+                "CPA.CharteredPublicAccountant.First": "陳永祥",
+                "CPA.CharteredPublicAccountant.Second": "高鈺倫",
+                "Symbol": "YOUNG SHINE",
+                "Fax": "07-8228178",
+                "EmailAddress": "invest@young-shine.com.tw",
+                "WebAddress": "https://www.young-shine.com.tw/",
+                "IssueShares": "28159690"
+              }
+            },
+            {
+              "kind": "price-exception",
+              "dateLabel": "2026-10-22(Thu)",
+              "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+              "rawSha256": "72143d444ddb8483d03e27f2f4f72e44ebcb52ad7967895bb8edee36fc364662",
+              "record": {
+                "Date": "1151023",
+                "SecuritiesCompanyCode": "2249",
+                "CompanyName": "湧盛電機股份有限公司",
+                "CompanyAbbreviation": "湧盛",
+                "Registration": "－ ",
+                "SecuritiesIndustryCode": "05",
+                "Address": "3F., No.6, Central 4th Rd., Cianjhen Dist.Kaohsiung City,Taiwan(R.O.C.)",
+                "UnifiedBusinessNo.": "70849653",
+                "Chairman": "林麗玉",
+                "GeneralManager": "萬芸榮",
+                "Spokesman": "方宗琦",
+                "TitleOfSpokesman": "管理部協理",
+                "DeputySpokesperson": "江春枝",
+                "Telephone": "07-8228183",
+                "DateOfIncorporation": "20080825",
+                "DateOfListing": "20261022",
+                "ParValueOfCommonStock": "新台幣                 10.0000元",
+                "Paidin.Capital.NTDollars": "281596900",
+                "PrivateStock.shares": "0",
+                "PreferredStock.shares": "0",
+                "PreparationOfFinancialReportType": "1",
+                "StockTransferAgent": "凱基證券股份有限公司股務代理部",
+                "StockTransferAgentTelephone": "02-23892999",
+                "StockTransferAgentAddress": "10044 台北市重慶南路1段2號5樓",
+                "AccountingFirm": "安侯建業聯合會計師事務所",
+                "CPA.CharteredPublicAccountant.First": "陳永祥",
+                "CPA.CharteredPublicAccountant.Second": "高鈺倫",
+                "Symbol": "YOUNG SHINE",
+                "Fax": "07-8228178",
+                "EmailAddress": "invest@young-shine.com.tw",
+                "WebAddress": "https://www.young-shine.com.tw/",
+                "IssueShares": "28159690"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "negativeControls": [
+      {
+        "mutation": "remove-event",
+        "reasonCode": "G-DATA-05"
+      },
+      {
+        "mutation": "ordinary-stock-corrupt",
+        "reasonCode": "G-DATA-05"
+      },
+      {
+        "mutation": "invalid-daily-return",
+        "reasonCode": "G-DATA-05"
+      }
+    ],
+    "networkCalls": 0,
+    "finmindResearchCalls": 0,
+    "scope": "offline ingestMarket and validateMarket only; not full publication"
+  },
+  "researchCalls": 0,
+  "researchLimit": 5,
+  "productionDataApiCalls": 0,
+  "accessClosed": true,
+  "deployed": false,
+  "productionSettingsChanged": false,
+  "canAttemptFullAtNextAuthorizedDeployment": true,
+  "fullPublicationAccepted": false,
+  "deviation": "Development Chromium launched by earlier whole-file synthetic publication tests; notified and preserved"
+}

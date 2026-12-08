@@ -1,0 +1,121 @@
+{
+  "scope": "isolated module fixture with score-engine import redirected to actual repo module; not deployment evidence",
+  "unchangedOtherDirections": 19,
+  "oldValueRejectedByDateGuard": true,
+  "changedSourceRejected": true,
+  "scoreChanges": [],
+  "financial": {
+    "id": 16,
+    "direction": "金融",
+    "representative": {
+      "code": "2883",
+      "name": "凱基金"
+    },
+    "factors": {
+      "轉": {
+        "level": 0,
+        "reason": "未見具名Q4營運轉折",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+        ]
+      },
+      "缺": {
+        "level": 0,
+        "reason": "金融業不直接適用缺貨",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+        ]
+      },
+      "漲": {
+        "level": 0,
+        "reason": "未見具名價格改善",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+          "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+        ]
+      },
+      "財": {
+        "level": 1,
+        "reason": "淨收益235.66→384.54億元；本期淨利116.92→167.56億元",
+        "sources": [
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/kgi-h1-results.html",
+          "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-financial-holding-income.json",
+          "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2883-2026Q1.big5.html",
+          "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2883-2026Q2.big5.html"
+        ]
+      }
+    },
+    "valuation": {
+      "baseUpsidePct": 2.4648958034157653,
+      "basis": "同日PB條件比較：凱基金Q2參考淨值25.28 × 國泰金股價110.50 ÷ 國泰金Q2參考淨值69.37 ≈ 40.27元，對2026-09-18(Fri)凱基收盤39.30為+2.46%。",
+      "source": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/comparison.json",
+      "comparable": true,
+      "multipleQuality": "research",
+      "multipleSourceTier": "研究選用2026-09-18(Fri)國泰金PB作條件比較",
+      "sources": [
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-financial-holding-balance.json",
+        "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/twse-20260918-live.json"
+      ],
+      "priceDate": "2026-09-18(Fri)"
+    },
+    "catalyst": {
+      "event": true,
+      "dated": true,
+      "profitLink": false,
+      "reason": "中華開發資本的參號大健康基金與NexGen Fund II列2026 Q4籌資窗口；管理費與獲利貢獻未揭露。",
+      "sources": [
+        "https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf#page=35",
+        "https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf"
+      ]
+    },
+    "headline": "兩項基金籌資計畫落在Q4窗口；先看募資進度，再看管理費與收益貢獻。",
+    "evidence_depth": {
+      "scope": "Q4催化",
+      "status": "deep"
+    },
+    "score": 24,
+    "total": 24,
+    "max": 100,
+    "breakdown": {
+      "轉": 0,
+      "缺": 0,
+      "漲": 0,
+      "財": 10,
+      "valuation": 0,
+      "catalyst": 14
+    },
+    "deductions": [
+      {
+        "key": "轉",
+        "points": 20,
+        "reason": "未見具名Q4營運轉折"
+      },
+      {
+        "key": "缺",
+        "points": 16,
+        "reason": "金融業不直接適用缺貨"
+      },
+      {
+        "key": "漲",
+        "points": 14,
+        "reason": "未見具名價格改善"
+      },
+      {
+        "key": "valuation",
+        "points": 20,
+        "reason": "基準空間不足10%"
+      },
+      {
+        "key": "catalyst.profitLink",
+        "points": 6,
+        "reason": "缺獲利傳導"
+      }
+    ],
+    "majorGaps": [
+      "估值空間不足10%"
+    ],
+    "rank": 14
+  }
+}

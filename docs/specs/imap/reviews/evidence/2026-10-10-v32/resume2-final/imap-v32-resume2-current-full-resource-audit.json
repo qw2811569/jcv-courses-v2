@@ -1,0 +1,1227 @@
+{
+  "scope": "Recorded policy/admission/source/complete-report evidence; not OS resource reservation or process-cancellation proof",
+  "checks": 68,
+  "fail": 0,
+  "actualCapacityTiers": [
+    2,
+    4
+  ],
+  "results": [
+    {
+      "id": "scheduler.cap",
+      "status": "PASS",
+      "evidence": {
+        "engineConcurrency": 1,
+        "pageConcurrency": 4,
+        "memoryAdaptive": true,
+        "resourceAdmission": true,
+        "resourcePolicy": {
+          "maxPages": 4,
+          "minAvailableBytes": 3221225472,
+          "twoPageAvailableBytes": 5368709120,
+          "fourPageAvailableBytes": 8589934592,
+          "loadLimitPerCPU": 2,
+          "resourcePollIntervalMs": 10000,
+          "resourceWaitTimeoutMs": 600000,
+          "caseTimeoutMs": 120000
+        },
+        "caseDeadlineMs": 120000,
+        "resourceWaitDeadlineMs": 600000,
+        "resourceAdmissions": [
+          {
+            "phase": "browser",
+            "iteration": 1,
+            "engine": "chromium",
+            "capacity": 1,
+            "availableBytes": 11810463744,
+            "load": 22.03,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:07:14.987Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 11764379648,
+            "load": 22.03,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:07:15.106Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12500127744,
+            "load": 19.62,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:07:38.430Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 2,
+            "availableBytes": 6147846144,
+            "load": 18.93,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:08:11.933Z(Sat)"
+          },
+          {
+            "phase": "browser",
+            "iteration": 1,
+            "engine": "firefox",
+            "capacity": 1,
+            "availableBytes": 10927497216,
+            "load": 18.74,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:08:36.185Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 11613347840,
+            "load": 18.74,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:08:36.984Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 13145989120,
+            "load": 19.72,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:09:09.371Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 10646937600,
+            "load": 15.25,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:09:41.445Z(Sat)"
+          },
+          {
+            "phase": "browser",
+            "iteration": 1,
+            "engine": "webkit",
+            "capacity": 1,
+            "availableBytes": 13453975552,
+            "load": 12.3,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:10:08.063Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 13443514368,
+            "load": 12.3,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:10:08.243Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12749385728,
+            "load": 14.86,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:10:29.068Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 12895154176,
+            "load": 16.82,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:10:56.534Z(Sat)"
+          },
+          {
+            "phase": "browser",
+            "iteration": 2,
+            "engine": "chromium",
+            "capacity": 1,
+            "availableBytes": 12868476928,
+            "load": 16.93,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:11:18.192Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12855316480,
+            "load": 16.93,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:11:18.277Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12102766592,
+            "load": 14.5,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:11:39.827Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 12722720768,
+            "load": 14.16,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:11:59.355Z(Sat)"
+          },
+          {
+            "phase": "browser",
+            "iteration": 2,
+            "engine": "firefox",
+            "capacity": 1,
+            "availableBytes": 12770574336,
+            "load": 13.39,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:12:17.287Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12725510144,
+            "load": 13.39,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:12:17.820Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 11649302528,
+            "load": 14.51,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:12:49.355Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 11914153984,
+            "load": 12.68,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:13:26.131Z(Sat)"
+          },
+          {
+            "phase": "browser",
+            "iteration": 2,
+            "engine": "webkit",
+            "capacity": 1,
+            "availableBytes": 13332385792,
+            "load": 11.1,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:13:51.722Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 13301927936,
+            "load": 11.1,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:13:51.839Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 11390767104,
+            "load": 16.84,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:14:16.132Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 12266983424,
+            "load": 21.46,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:15:13.998Z(Sat)"
+          }
+        ],
+        "pageAdmissions": [
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 11764379648,
+            "load": 22.03,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:07:15.106Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12500127744,
+            "load": 19.62,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:07:38.430Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 2,
+            "availableBytes": 6147846144,
+            "load": 18.93,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:08:11.933Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 11613347840,
+            "load": 18.74,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:08:36.984Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 13145989120,
+            "load": 19.72,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:09:09.371Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 10646937600,
+            "load": 15.25,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:09:41.445Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 13443514368,
+            "load": 12.3,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:10:08.243Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12749385728,
+            "load": 14.86,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:10:29.068Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 1,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 12895154176,
+            "load": 16.82,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:10:56.534Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12855316480,
+            "load": 16.93,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:11:18.277Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12102766592,
+            "load": 14.5,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:11:39.827Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "chromium",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 12722720768,
+            "load": 14.16,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:11:59.355Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 12725510144,
+            "load": 13.39,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:12:17.820Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 11649302528,
+            "load": 14.51,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:12:49.355Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "firefox",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 11914153984,
+            "load": 12.68,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:13:26.131Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 0,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 13301927936,
+            "load": 11.1,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:13:51.839Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 4,
+            "admittedTasks": 4,
+            "capacity": 4,
+            "availableBytes": 11390767104,
+            "load": 16.84,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:14:16.132Z(Sat)"
+          },
+          {
+            "phase": "matrix",
+            "iteration": 2,
+            "engine": "webkit",
+            "fixture": "target",
+            "offset": 8,
+            "admittedTasks": 2,
+            "capacity": 4,
+            "availableBytes": 12266983424,
+            "load": 21.46,
+            "cpuCount": 12,
+            "clockUTC": "2026-10-10T20:15:13.998Z(Sat)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-identical-full-reports",
+      "status": "PASS",
+      "evidence": [
+        {
+          "iteration": 1,
+          "fingerprint": "ca3f877cd648c7873493f10ada8b1527bcd04a78b486bf021377c34ef8717ed0",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        },
+        {
+          "iteration": 2,
+          "fingerprint": "ca3f877cd648c7873493f10ada8b1527bcd04a78b486bf021377c34ef8717ed0",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      ]
+    },
+    {
+      "id": "round-1.fingerprint",
+      "status": "PASS",
+      "evidence": "ca3f877cd648c7873493f10ada8b1527bcd04a78b486bf021377c34ef8717ed0"
+    },
+    {
+      "id": "round-1.admission.3",
+      "status": "PASS",
+      "evidence": {
+        "phase": "browser",
+        "iteration": 1,
+        "engine": "chromium",
+        "capacity": 1,
+        "availableBytes": 11810463744,
+        "load": 22.03,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:07:14.987Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.4",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "chromium",
+        "fixture": "target",
+        "offset": 0,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 11764379648,
+        "load": 22.03,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:07:15.106Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.5",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "chromium",
+        "fixture": "target",
+        "offset": 4,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 12500127744,
+        "load": 19.62,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:07:38.430Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.6",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "chromium",
+        "fixture": "target",
+        "offset": 8,
+        "admittedTasks": 2,
+        "capacity": 2,
+        "availableBytes": 6147846144,
+        "load": 18.93,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:08:11.933Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.7",
+      "status": "PASS",
+      "evidence": {
+        "phase": "browser",
+        "iteration": 1,
+        "engine": "firefox",
+        "capacity": 1,
+        "availableBytes": 10927497216,
+        "load": 18.74,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:08:36.185Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.8",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "firefox",
+        "fixture": "target",
+        "offset": 0,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 11613347840,
+        "load": 18.74,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:08:36.984Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.9",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "firefox",
+        "fixture": "target",
+        "offset": 4,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 13145989120,
+        "load": 19.72,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:09:09.371Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.10",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "firefox",
+        "fixture": "target",
+        "offset": 8,
+        "admittedTasks": 2,
+        "capacity": 4,
+        "availableBytes": 10646937600,
+        "load": 15.25,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:09:41.445Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.11",
+      "status": "PASS",
+      "evidence": {
+        "phase": "browser",
+        "iteration": 1,
+        "engine": "webkit",
+        "capacity": 1,
+        "availableBytes": 13453975552,
+        "load": 12.3,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:10:08.063Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.12",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "webkit",
+        "fixture": "target",
+        "offset": 0,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 13443514368,
+        "load": 12.3,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:10:08.243Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.13",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "webkit",
+        "fixture": "target",
+        "offset": 4,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 12749385728,
+        "load": 14.86,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:10:29.068Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.admission.14",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 1,
+        "engine": "webkit",
+        "fixture": "target",
+        "offset": 8,
+        "admittedTasks": 2,
+        "capacity": 4,
+        "availableBytes": 12895154176,
+        "load": 16.82,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:10:56.534Z(Sat)"
+      }
+    },
+    {
+      "id": "round-1.browser-phases",
+      "status": "PASS",
+      "evidence": {
+        "chromium": 1,
+        "firefox": 1,
+        "webkit": 1
+      }
+    },
+    {
+      "id": "round-1.probe-phases",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "id": "round-1.batch-coverage.chromium.target",
+      "status": "PASS",
+      "evidence": {
+        "cases": 10,
+        "admitted": 10,
+        "batches": 3
+      }
+    },
+    {
+      "id": "round-1.batch-coverage.firefox.target",
+      "status": "PASS",
+      "evidence": {
+        "cases": 10,
+        "admitted": 10,
+        "batches": 3
+      }
+    },
+    {
+      "id": "round-1.batch-coverage.webkit.target",
+      "status": "PASS",
+      "evidence": {
+        "cases": 10,
+        "admitted": 10,
+        "batches": 3
+      }
+    },
+    {
+      "id": "round-1.batch-groups",
+      "status": "PASS",
+      "evidence": {
+        "groups": 3,
+        "expected": 3
+      }
+    },
+    {
+      "id": "round-2.fingerprint",
+      "status": "PASS",
+      "evidence": "ca3f877cd648c7873493f10ada8b1527bcd04a78b486bf021377c34ef8717ed0"
+    },
+    {
+      "id": "round-2.admission.22",
+      "status": "PASS",
+      "evidence": {
+        "phase": "browser",
+        "iteration": 2,
+        "engine": "chromium",
+        "capacity": 1,
+        "availableBytes": 12868476928,
+        "load": 16.93,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:11:18.192Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.23",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 2,
+        "engine": "chromium",
+        "fixture": "target",
+        "offset": 0,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 12855316480,
+        "load": 16.93,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:11:18.277Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.24",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 2,
+        "engine": "chromium",
+        "fixture": "target",
+        "offset": 4,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 12102766592,
+        "load": 14.5,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:11:39.827Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.25",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 2,
+        "engine": "chromium",
+        "fixture": "target",
+        "offset": 8,
+        "admittedTasks": 2,
+        "capacity": 4,
+        "availableBytes": 12722720768,
+        "load": 14.16,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:11:59.355Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.26",
+      "status": "PASS",
+      "evidence": {
+        "phase": "browser",
+        "iteration": 2,
+        "engine": "firefox",
+        "capacity": 1,
+        "availableBytes": 12770574336,
+        "load": 13.39,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:12:17.287Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.27",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 2,
+        "engine": "firefox",
+        "fixture": "target",
+        "offset": 0,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 12725510144,
+        "load": 13.39,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:12:17.820Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.28",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 2,
+        "engine": "firefox",
+        "fixture": "target",
+        "offset": 4,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 11649302528,
+        "load": 14.51,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:12:49.355Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.29",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 2,
+        "engine": "firefox",
+        "fixture": "target",
+        "offset": 8,
+        "admittedTasks": 2,
+        "capacity": 4,
+        "availableBytes": 11914153984,
+        "load": 12.68,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:13:26.131Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.30",
+      "status": "PASS",
+      "evidence": {
+        "phase": "browser",
+        "iteration": 2,
+        "engine": "webkit",
+        "capacity": 1,
+        "availableBytes": 13332385792,
+        "load": 11.1,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:13:51.722Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.31",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 2,
+        "engine": "webkit",
+        "fixture": "target",
+        "offset": 0,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 13301927936,
+        "load": 11.1,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:13:51.839Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.32",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 2,
+        "engine": "webkit",
+        "fixture": "target",
+        "offset": 4,
+        "admittedTasks": 4,
+        "capacity": 4,
+        "availableBytes": 11390767104,
+        "load": 16.84,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:14:16.132Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.admission.33",
+      "status": "PASS",
+      "evidence": {
+        "phase": "matrix",
+        "iteration": 2,
+        "engine": "webkit",
+        "fixture": "target",
+        "offset": 8,
+        "admittedTasks": 2,
+        "capacity": 4,
+        "availableBytes": 12266983424,
+        "load": 21.46,
+        "cpuCount": 12,
+        "clockUTC": "2026-10-10T20:15:13.998Z(Sat)"
+      }
+    },
+    {
+      "id": "round-2.browser-phases",
+      "status": "PASS",
+      "evidence": {
+        "chromium": 1,
+        "firefox": 1,
+        "webkit": 1
+      }
+    },
+    {
+      "id": "round-2.probe-phases",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "id": "round-2.batch-coverage.chromium.target",
+      "status": "PASS",
+      "evidence": {
+        "cases": 10,
+        "admitted": 10,
+        "batches": 3
+      }
+    },
+    {
+      "id": "round-2.batch-coverage.firefox.target",
+      "status": "PASS",
+      "evidence": {
+        "cases": 10,
+        "admitted": 10,
+        "batches": 3
+      }
+    },
+    {
+      "id": "round-2.batch-coverage.webkit.target",
+      "status": "PASS",
+      "evidence": {
+        "cases": 10,
+        "admitted": 10,
+        "batches": 3
+      }
+    },
+    {
+      "id": "round-2.batch-groups",
+      "status": "PASS",
+      "evidence": {
+        "groups": 3,
+        "expected": 3
+      }
+    },
+    {
+      "id": "matrix-admission-compatibility",
+      "status": "PASS",
+      "evidence": {
+        "matrixAdmissions": 18
+      }
+    },
+    {
+      "id": "source.scripts/imap/e2e/run.mjs",
+      "status": "PASS",
+      "evidence": "a795133bb7819403aaedb501e9b706a3840d199907132f3988c3debc0216fe0a"
+    },
+    {
+      "id": "source.scripts/imap/e2e/checks.mjs",
+      "status": "PASS",
+      "evidence": "a26c3cb7be6e944463e58ff527e5fbbea9896511c4a477a1fa583c406cf06bb1"
+    },
+    {
+      "id": "source.scripts/imap/e2e/v32-checks.mjs",
+      "status": "PASS",
+      "evidence": "bcf5f7daaee9591c3463ef7866442e3e245e5d73bbad3764ac0d1ae923a45b9e"
+    },
+    {
+      "id": "source.scripts/imap/e2e/new-discoveries.mjs",
+      "status": "PASS",
+      "evidence": "5a04ff27161f6ae22e85a4ee783657e4577f69eb5f887662c79f0afe09c888d3"
+    },
+    {
+      "id": "source.scripts/imap/e2e/near-point.mjs",
+      "status": "PASS",
+      "evidence": "008202d1d002ced8fd6d5bbe46638fc9d8c5bce51ab7995c8f7325130b681fac"
+    },
+    {
+      "id": "source.scripts/imap/e2e/replay-mutation.mjs",
+      "status": "PASS",
+      "evidence": "147471bfd44e61f94d099fc13671df9d65204a3de9cb01f23218466fb65b25a5"
+    },
+    {
+      "id": "source.scripts/imap/e2e/geometry.mjs",
+      "status": "PASS",
+      "evidence": "2bd8e656e6f0e4a5574b68c1f8ce860c524a75cfb6a697d8c7cb91bc125f9574"
+    },
+    {
+      "id": "source.scripts/imap/e2e/probes.mjs",
+      "status": "PASS",
+      "evidence": "d2cd65195fd198cf59e7af510f25868c2b08144e8417271eff8ade12d4fb0839"
+    },
+    {
+      "id": "source.scripts/imap/e2e/fixtures.mjs",
+      "status": "PASS",
+      "evidence": "10ac5e5ecf0ac0c1e63faf05629f506b0e60a7b505363818f40985b60fa7a1c5"
+    },
+    {
+      "id": "source.scripts/imap/e2e/server.mjs",
+      "status": "PASS",
+      "evidence": "6c277f8540f92937b0dd123b9d950122eb0d200f9f34d09f1a500d654e23e0be"
+    },
+    {
+      "id": "source.scripts/imap/e2e/security.mjs",
+      "status": "PASS",
+      "evidence": "b8eccd1a98f5f99dffd2375dc189e85d89f42b07457a1791a703c6270a598837"
+    },
+    {
+      "id": "source.scripts/imap/e2e/metadata.mjs",
+      "status": "PASS",
+      "evidence": "3d716b81d26ad87ca4a7b6fa3686802298ad2ee218deb87798345b37ad20bb09"
+    },
+    {
+      "id": "source.scripts/imap/e2e/capture.mjs",
+      "status": "PASS",
+      "evidence": "a91cab76230e81c03f42d9a6a91020f7f01ae4967feac0c20feef658f372de63"
+    },
+    {
+      "id": "source.scripts/imap/e2e/workers.mjs",
+      "status": "PASS",
+      "evidence": "171b5533b582962484212a25d7676ad62f53cad59d5a247c0fe59966babca388"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3.mjs",
+      "status": "PASS",
+      "evidence": "b2a38b9f5068c87897d6a570b24ce7887ed394c5981d5e325c0ed8c4b14587cc"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3-client.js",
+      "status": "PASS",
+      "evidence": "573a6470909d3101807d55284f4f90ff19171ad67fde71ced62bb59a144df4f5"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3-charts.js",
+      "status": "PASS",
+      "evidence": "167dda03a19b46fd4b60120f7d1183ae23e05c71383a466d04bddf1b2d763c4a"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3-chart-data.mjs",
+      "status": "PASS",
+      "evidence": "8e201dc2a53ff2e1b5d42da07b268399b6fa1fe86cfd7119ded21d83851f94fa"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v3.css",
+      "status": "PASS",
+      "evidence": "7c481b6f1a558e7713a05333a81dd2d4a0cd073b0b687b028c8c792f505b8860"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/page-v2.css",
+      "status": "PASS",
+      "evidence": "421871e51af0d49ab50cd7aba7292cddc3be4c0c033d47b49e3c79a6581a72db"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/charts.mjs",
+      "status": "PASS",
+      "evidence": "e42cf1ecdca730ea53d0624a50fbf156f5ef6cc3f615d04de7fb046ef5085405"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/render/market-summary.mjs",
+      "status": "PASS",
+      "evidence": "e1fe4e61a470c6ce6653ffb9b030104ab964045586956c325956b73f469164df"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/assemble.mjs",
+      "status": "PASS",
+      "evidence": "99e788c0340239dc1eee7581821e72432a3d3a5ae940a7379f2c5076e898ad5c"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/engine/score-engine-v2.mjs",
+      "status": "PASS",
+      "evidence": "538852822ca17a7d7e9fd3b0225cd4452853523ee177cc79899fb5cc3d8e3cc3"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/research/judgment/2026-10-09-c.json",
+      "status": "PASS",
+      "evidence": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/research/rubric/2026-10-09-negval.json",
+      "status": "PASS",
+      "evidence": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633"
+    },
+    {
+      "id": "source.lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/test/fixtures/rubric-v2-20261008.json",
+      "status": "PASS",
+      "evidence": "fc48ae88928020b4e1dbb75ab3fc8037f1a3127496486f3d32a4356c41e25865"
+    }
+  ]
+}

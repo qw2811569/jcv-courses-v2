@@ -1,0 +1,19 @@
+判定是 **PASS_EVIDENCE_CLOSURE**，沒有阻擋項。我只核對證據；遠端測試、視覺、正式主機都不是我跑的。報告寫在 `.tmp/imap-v32-review/final-closure/claude-report.md`。
+
+**核對方式**：manifest 20 檔、sidecar 釘住的檔、交易讀回、回歸 log、矩陣 `results.json`，全部重算 SHA，都相符。27 個矩陣 source 跟工作樹逐檔比對，沒有任何變動。另外用檔案修改時間排出先後順序。
+
+**該結清的項目都結清了：**
+- **N63 F1／F2**：sidecar 寫齊了歷史 progress、兩列被取代的 context 紀錄、被排除的失敗列、四版 helper 和 driver 的 SHA、pinned 副本。遺失的東西都老實標成遺失，沒有冒稱保住。
+- **N63 F3**：finalize 對三份 replay log 真的檢查了「FinMind 0 次呼叫、日期 2026-10-08(Thu)、沒走網路備援」；timer 前後都明確查到 disabled／inactive，不再只比「跟之前一樣」。
+- **N63 F4**：歷史 context 紀錄必須剛好 2 列、SHA 都是 `31c2d70…`；新跑的 context check 必須是 revision 8。
+- **N64 G4**：reapply 在 19:58:44（UTC，下同）完成，current-early 矩陣 19:59:22 才開跑，順序正確。early 和 full 各 30×2、0 fail，兩輪結果 bytes 一樣。檢查數 3078 跟之前缺 header 失敗那次相同，表示 cache 那幾條檢查真的有跑，沒被跳過。
+- **N64 G5**：最終 HTTP 檢查中，`current/`、`index.html`、`stocks.json` 都是 200＋`no-store`。P2、timer、舊 early 檔案都跟交易前一樣，指向停在 full release。
+- **N66**：新的 535 回歸全過（535/535），其餘 5 套也 PASS，6 個 log 的 SHA 都對。fixture 在 20:21:01 改完，回歸大約 20:22:28 開跑，所以跑的是新 fixture。
+
+**不擋結案、但要知道的（報告 §4 有完整清單）：**
+- **建議下次跑之前先做**：這次採認的回歸 log 和矩陣目錄還放在固定檔名 `imap-v32-resume2-*` 底下。同一支腳本再跑一次就會把它們整個覆寫掉；這個工單已經發生過兩次（N63 的 context log、N65 的 535 log）。SHA 只能發現檔案被換了，救不回原檔，所以要先複製一份到封存位置。
+- **交付報告的寫法**：`stage-final.json` 裡的 `finmindCalls`、`productionTouched` 這幾個值是程式寫死的。最終交付報告要引用 sidecar 的 `runtimePostCheck`，不要引用 stage-final。
+- **審查中途工作樹被改了**：有別的 session 新增了 `2026-10-11-v32-final-delivery.md` 等檔案。我沒讀它們，事後重驗結論不受影響；上一條的寫法問題要對那份新文件另外核。
+- **我沒看內容的部分**：rollback 那一步的負向 header 值，以及 resume6 terminal 的 source 和 driver log，都不在我這次能讀的清單裡，只核了 SHA。
+
+我只寫了這份報告，沒有改其他檔，也沒有更新 memory。

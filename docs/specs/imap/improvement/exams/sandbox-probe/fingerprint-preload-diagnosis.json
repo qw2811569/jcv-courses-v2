@@ -1,0 +1,817 @@
+{
+  "schema": "jc26-fingerprint-preload-diagnosis/v1",
+  "startedAt": "2026-11-13T00:02:23.969422+00:00",
+  "runs": [
+    {
+      "id": "before-npm-ci",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 5.296,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "\nadded 45 packages, and audited 46 packages in 5s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\n2 vulnerabilities (1 moderate, 1 high)\n\nTo address all issues, run:\n  npm audit fix\n\nRun `npm audit` for details.\n",
+      "stderr": "npm notice\nnpm notice New minor version of npm available! 11.8.0 -> 11.21.2\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.2\nnpm notice To update run: npm install -g npm@11.21.2\nnpm notice\n",
+      "skippedTests": [],
+      "scope": "preparation"
+    },
+    {
+      "id": "before-host-direct",
+      "command": [
+        "node",
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 15.948,
+      "counts": {
+        "tests": 90,
+        "suites": 0,
+        "pass": 90,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTests": [],
+      "stdout": "✔ base fingerprint is deterministic, sealed, has no unknowns and records secrets-free env (257.999807ms)\n✔ accepted environment values are sealed as digests and never persist URL credentials (200.67921ms)\n✔ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (341.421024ms)\n✔ guard: 5A root reader byte limit changes the fingerprint and blocks reuse (233.503259ms)\n✔ guard: 5A root runtime reader byte limit changes the fingerprint and blocks reuse (219.343799ms)\n✔ guard: 5A root runtime reader timeout changes the fingerprint and blocks reuse (189.658261ms)\n✔ guard: 5A root runtime output limit changes the fingerprint and blocks reuse (167.370842ms)\n✔ guard: 5A staging reader byte limit changes the fingerprint and blocks reuse (162.922783ms)\n✔ guard: 5A staging reader timeout changes the fingerprint and blocks reuse (192.630521ms)\n✔ guard: 5A staging output limit changes the fingerprint and blocks reuse (175.256472ms)\n✔ guard: staging entry changes the fingerprint and blocks reuse (180.787461ms)\n✔ guard: current-setup entry changes the fingerprint and blocks reuse (174.243961ms)\n✔ guard: v32 assertions changes the fingerprint and blocks reuse (208.055699ms)\n✔ guard: fixture file content changes the fingerprint and blocks reuse (167.019261ms)\n✔ guard: fixture releaseId/date field is not stripped changes the fingerprint and blocks reuse (171.130212ms)\n✔ guard: fixture file added changes the fingerprint and blocks reuse (152.629273ms)\n✔ guard: fixture file deleted changes the fingerprint and blocks reuse (151.058622ms)\n✔ guard: fixture added to set changes the fingerprint and blocks reuse (184.058021ms)\n✔ guard: served Inter font bytes changes the fingerprint and blocks reuse (182.969381ms)\n✔ guard: harness source run.mjs changes the fingerprint and blocks reuse (189.511991ms)\n✔ guard: assertion checks.mjs changes the fingerprint and blocks reuse (174.215642ms)\n✔ guard: fault suite probes.mjs changes the fingerprint and blocks reuse (185.176091ms)\n✔ guard: new harness file changes the fingerprint and blocks reuse (180.735931ms)\n✔ guard: renderer source changes the fingerprint and blocks reuse (139.059683ms)\n✔ guard: renderer asset via import.meta.url changes the fingerprint and blocks reuse (208.80932ms)\n✔ guard: projector/import chain changes the fingerprint and blocks reuse (204.53121ms)\n✔ guard: engine changes the fingerprint and blocks reuse (191.957851ms)\n✔ guard: pipeline changes the fingerprint and blocks reuse (171.512161ms)\n✔ guard: module imported outside source dirs changes the fingerprint and blocks reuse (192.90801ms)\n✔ guard: fixture research input changes the fingerprint and blocks reuse (194.44289ms)\n✔ guard: archived preview input changes the fingerprint and blocks reuse (182.494422ms)\n✔ guard: lockfile changes the fingerprint and blocks reuse (181.868251ms)\n✔ guard: Node version string changes the fingerprint and blocks reuse (149.404392ms)\n✔ guard: Node ICU/tz data changes the fingerprint and blocks reuse (196.08587ms)\n✔ guard: Playwright version changes the fingerprint and blocks reuse (210.73291ms)\n✔ guard: playwright-core version changes the fingerprint and blocks reuse (190.901981ms)\n✔ guard: Chromium headless shell build bytes changes the fingerprint and blocks reuse (177.040042ms)\n✔ guard: Firefox build bytes changes the fingerprint and blocks reuse (159.805242ms)\n✔ guard: WebKit build file added changes the fingerprint and blocks reuse (130.447424ms)\n✔ guard: browser revision in browsers.json changes the fingerprint and blocks reuse (162.375122ms)\n✔ guard: OS image /etc/os-release changes the fingerprint and blocks reuse (200.71561ms)\n✔ guard: OS kernel changes the fingerprint and blocks reuse (177.170172ms)\n✔ guard: OS packages changes the fingerprint and blocks reuse (183.522042ms)\n✔ guard: glibc changes the fingerprint and blocks reuse (212.05823ms)\n✔ guard: system font list changes the fingerprint and blocks reuse (169.948672ms)\n✔ guard: font fallback order changes the fingerprint and blocks reuse (149.054423ms)\n✔ guard: fontconfig config changes the fingerprint and blocks reuse (169.602472ms)\n✔ guard: locale changes the fingerprint and blocks reuse (188.207791ms)\n✔ guard: timezone changes the fingerprint and blocks reuse (179.500811ms)\n✔ guard: TZ/LANG environment changes the fingerprint and blocks reuse (162.137352ms)\n✔ guard: Playwright environment flag changes the fingerprint and blocks reuse (189.138191ms)\n✔ guard: shared library search path changes the fingerprint and blocks reuse (170.306942ms)\n✔ guard: GL/Mesa rendering override changes the fingerprint and blocks reuse (206.019871ms)\n✔ guard: installed dependency bytes changes the fingerprint and blocks reuse (204.72693ms)\n✔ guard: system font bytes without metadata change changes the fingerprint and blocks reuse (177.075622ms)\n✔ guard: CPU model/count changes the fingerprint and blocks reuse (169.928281ms)\n✔ guard: deleting a source file changes the fingerprint and reports MISSING_SOURCE (129.966373ms)\n✔ guard: matrix mode changes the fingerprint (168.317642ms)\n✔ guard: matrix engines changes the fingerprint (155.694393ms)\n✔ guard: matrix widths changes the fingerprint (174.223662ms)\n✔ guard: matrix fixtures changes the fingerprint (161.496122ms)\n✔ guard: matrix repeat changes the fingerprint (159.070462ms)\n✔ guard: matrix maxHeight changes the fingerprint (165.868963ms)\n✔ guard: matrix maxRatio changes the fingerprint (163.290662ms)\n✔ guard: matrix clock changes the fingerprint (192.669441ms)\n✔ guard: matrix pageConcurrency changes the fingerprint (154.033732ms)\n✔ guard: matrix credentialsConfigured changes the fingerprint (134.074333ms)\n✔ guard: every declared matrix field is mutated by the matrix guard (0.39864ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browser build not installed (166.127342ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browsers.json unreadable (158.118252ms)\n✔ unknown input forces FULL_RUN_REQUIRED: Playwright not installed (121.418154ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-list unavailable (118.835995ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-match unavailable (133.415293ms)\n✔ unknown input forces FULL_RUN_REQUIRED: package list unavailable (123.944404ms)\n✔ unknown input forces FULL_RUN_REQUIRED: os-release unreadable (138.450263ms)\n✔ unknown input forces FULL_RUN_REQUIRED: glibc unknown (153.136693ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page references a file the server cannot serve (137.946133ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page loads an external vendor script (173.428292ms)\n✔ page reference scan finds vendor scripts, stylesheets, fonts and literal fetches but not navigation links (0.37718ms)\n✔ smoke matrix keeps full-run thresholds and selects real fixtures and full widths (0.349981ms)\n✔ empty fixture set is unknown even with a sealed full matrix (97.468465ms)\n✔ fontconfig symlink target bytes are fingerprinted and dangling links are unknown (230.143759ms)\n✔ browser symlink target bytes are fingerprinted (171.196821ms)\n✔ unsealed library/font search paths refuse reuse even when their string is unchanged (147.813432ms)\n✔ preload/loader refuses reuse: --require (123.389574ms)\n✔ preload/loader refuses reuse: --loader (125.726144ms)\n✔ preload/loader refuses reuse: --experimental-loader=/private/loader.mjs (111.890875ms)\n✔ preload/loader refuses reuse: -r/private/preload.cjs (125.997854ms)\n✔ secondary srcset candidates and nested stylesheet references cannot hide external resources (134.422123ms)\n✔ Playwright platform revision override hashes the build actually selected by its registry (187.341771ms)\nℹ tests 90\nℹ suites 0\nℹ pass 90\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 15080.353498\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "matrix"
+    },
+    {
+      "id": "before-host-test",
+      "command": [
+        "node",
+        "--test",
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 20.201,
+      "counts": {
+        "tests": 90,
+        "suites": 0,
+        "pass": 90,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTests": [],
+      "stdout": "✔ base fingerprint is deterministic, sealed, has no unknowns and records secrets-free env (242.781878ms)\n✔ accepted environment values are sealed as digests and never persist URL credentials (155.225543ms)\n✔ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (325.424744ms)\n✔ guard: 5A root reader byte limit changes the fingerprint and blocks reuse (468.811357ms)\n✔ guard: 5A root runtime reader byte limit changes the fingerprint and blocks reuse (336.828594ms)\n✔ guard: 5A root runtime reader timeout changes the fingerprint and blocks reuse (409.7164ms)\n✔ guard: 5A root runtime output limit changes the fingerprint and blocks reuse (302.498315ms)\n✔ guard: 5A staging reader byte limit changes the fingerprint and blocks reuse (436.262579ms)\n✔ guard: 5A staging reader timeout changes the fingerprint and blocks reuse (484.911037ms)\n✔ guard: 5A staging output limit changes the fingerprint and blocks reuse (474.144217ms)\n✔ guard: staging entry changes the fingerprint and blocks reuse (333.413533ms)\n✔ guard: current-setup entry changes the fingerprint and blocks reuse (513.628105ms)\n✔ guard: v32 assertions changes the fingerprint and blocks reuse (398.221051ms)\n✔ guard: fixture file content changes the fingerprint and blocks reuse (417.82615ms)\n✔ guard: fixture releaseId/date field is not stripped changes the fingerprint and blocks reuse (287.174097ms)\n✔ guard: fixture file added changes the fingerprint and blocks reuse (243.423168ms)\n✔ guard: fixture file deleted changes the fingerprint and blocks reuse (245.549508ms)\n✔ guard: fixture added to set changes the fingerprint and blocks reuse (203.95939ms)\n✔ guard: served Inter font bytes changes the fingerprint and blocks reuse (221.331799ms)\n✔ guard: harness source run.mjs changes the fingerprint and blocks reuse (191.571951ms)\n✔ guard: assertion checks.mjs changes the fingerprint and blocks reuse (182.424201ms)\n✔ guard: fault suite probes.mjs changes the fingerprint and blocks reuse (177.716272ms)\n✔ guard: new harness file changes the fingerprint and blocks reuse (191.49377ms)\n✔ guard: renderer source changes the fingerprint and blocks reuse (215.82987ms)\n✔ guard: renderer asset via import.meta.url changes the fingerprint and blocks reuse (188.76533ms)\n✔ guard: projector/import chain changes the fingerprint and blocks reuse (283.219757ms)\n✔ guard: engine changes the fingerprint and blocks reuse (213.054609ms)\n✔ guard: pipeline changes the fingerprint and blocks reuse (203.507271ms)\n✔ guard: module imported outside source dirs changes the fingerprint and blocks reuse (179.696591ms)\n✔ guard: fixture research input changes the fingerprint and blocks reuse (203.10815ms)\n✔ guard: archived preview input changes the fingerprint and blocks reuse (176.126071ms)\n✔ guard: lockfile changes the fingerprint and blocks reuse (196.509671ms)\n✔ guard: Node version string changes the fingerprint and blocks reuse (196.05192ms)\n✔ guard: Node ICU/tz data changes the fingerprint and blocks reuse (190.589141ms)\n✔ guard: Playwright version changes the fingerprint and blocks reuse (174.435782ms)\n✔ guard: playwright-core version changes the fingerprint and blocks reuse (212.942509ms)\n✔ guard: Chromium headless shell build bytes changes the fingerprint and blocks reuse (177.568271ms)\n✔ guard: Firefox build bytes changes the fingerprint and blocks reuse (182.822071ms)\n✔ guard: WebKit build file added changes the fingerprint and blocks reuse (186.13045ms)\n✔ guard: browser revision in browsers.json changes the fingerprint and blocks reuse (200.13652ms)\n✔ guard: OS image /etc/os-release changes the fingerprint and blocks reuse (192.74263ms)\n✔ guard: OS kernel changes the fingerprint and blocks reuse (195.19487ms)\n✔ guard: OS packages changes the fingerprint and blocks reuse (188.793371ms)\n✔ guard: glibc changes the fingerprint and blocks reuse (176.085621ms)\n✔ guard: system font list changes the fingerprint and blocks reuse (173.831742ms)\n✔ guard: font fallback order changes the fingerprint and blocks reuse (181.150461ms)\n✔ guard: fontconfig config changes the fingerprint and blocks reuse (185.924681ms)\n✔ guard: locale changes the fingerprint and blocks reuse (220.584239ms)\n✔ guard: timezone changes the fingerprint and blocks reuse (194.35118ms)\n✔ guard: TZ/LANG environment changes the fingerprint and blocks reuse (192.785161ms)\n✔ guard: Playwright environment flag changes the fingerprint and blocks reuse (201.54292ms)\n✔ guard: shared library search path changes the fingerprint and blocks reuse (175.840371ms)\n✔ guard: GL/Mesa rendering override changes the fingerprint and blocks reuse (166.919572ms)\n✔ guard: installed dependency bytes changes the fingerprint and blocks reuse (213.57587ms)\n✔ guard: system font bytes without metadata change changes the fingerprint and blocks reuse (193.62923ms)\n✔ guard: CPU model/count changes the fingerprint and blocks reuse (187.895461ms)\n✔ guard: deleting a source file changes the fingerprint and reports MISSING_SOURCE (204.73827ms)\n✔ guard: matrix mode changes the fingerprint (190.678591ms)\n✔ guard: matrix engines changes the fingerprint (186.874711ms)\n✔ guard: matrix widths changes the fingerprint (173.746562ms)\n✔ guard: matrix fixtures changes the fingerprint (218.243449ms)\n✔ guard: matrix repeat changes the fingerprint (154.477542ms)\n✔ guard: matrix maxHeight changes the fingerprint (199.580521ms)\n✔ guard: matrix maxRatio changes the fingerprint (220.192079ms)\n✔ guard: matrix clock changes the fingerprint (178.315051ms)\n✔ guard: matrix pageConcurrency changes the fingerprint (174.109842ms)\n✔ guard: matrix credentialsConfigured changes the fingerprint (208.52562ms)\n✔ guard: every declared matrix field is mutated by the matrix guard (0.90773ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browser build not installed (152.997422ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browsers.json unreadable (152.229363ms)\n✔ unknown input forces FULL_RUN_REQUIRED: Playwright not installed (178.028861ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-list unavailable (172.123422ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-match unavailable (165.412422ms)\n✔ unknown input forces FULL_RUN_REQUIRED: package list unavailable (210.7924ms)\n✔ unknown input forces FULL_RUN_REQUIRED: os-release unreadable (175.930211ms)\n✔ unknown input forces FULL_RUN_REQUIRED: glibc unknown (182.816101ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page references a file the server cannot serve (181.888601ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page loads an external vendor script (175.911462ms)\n✔ page reference scan finds vendor scripts, stylesheets, fonts and literal fetches but not navigation links (1.25789ms)\n✔ smoke matrix keeps full-run thresholds and selects real fixtures and full widths (0.84262ms)\n✔ empty fixture set is unknown even with a sealed full matrix (150.829402ms)\n✔ fontconfig symlink target bytes are fingerprinted and dangling links are unknown (218.24295ms)\n✔ browser symlink target bytes are fingerprinted (213.219579ms)\n✔ unsealed library/font search paths refuse reuse even when their string is unchanged (224.15157ms)\n✔ preload/loader refuses reuse: --require (146.013833ms)\n✔ preload/loader refuses reuse: --loader (128.474473ms)\n✔ preload/loader refuses reuse: --experimental-loader=/private/loader.mjs (138.208334ms)\n✔ preload/loader refuses reuse: -r/private/preload.cjs (154.096943ms)\n✔ secondary srcset candidates and nested stylesheet references cannot hide external resources (128.818514ms)\n✔ Playwright platform revision override hashes the build actually selected by its registry (192.93747ms)\nℹ tests 90\nℹ suites 0\nℹ pass 90\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 20129.370184\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "matrix"
+    },
+    {
+      "id": "before-sandbox-direct",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc26",
+        "node",
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "elapsedSeconds": 14.146,
+      "counts": {
+        "tests": 90,
+        "suites": 0,
+        "pass": 89,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTests": [
+        "direct Node CLI preload is hashed without disclosure and conservatively refuses reuse"
+      ],
+      "stdout": "✔ base fingerprint is deterministic, sealed, has no unknowns and records secrets-free env (232.371838ms)\n✔ accepted environment values are sealed as digests and never persist URL credentials (198.94004ms)\n✖ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (265.567467ms)\n✔ guard: 5A root reader byte limit changes the fingerprint and blocks reuse (229.196339ms)\n✔ guard: 5A root runtime reader byte limit changes the fingerprint and blocks reuse (222.476089ms)\n✔ guard: 5A root runtime reader timeout changes the fingerprint and blocks reuse (187.529842ms)\n✔ guard: 5A root runtime output limit changes the fingerprint and blocks reuse (200.60403ms)\n✔ guard: 5A staging reader byte limit changes the fingerprint and blocks reuse (172.462051ms)\n✔ guard: 5A staging reader timeout changes the fingerprint and blocks reuse (179.394241ms)\n✔ guard: 5A staging output limit changes the fingerprint and blocks reuse (221.026559ms)\n✔ guard: staging entry changes the fingerprint and blocks reuse (191.04127ms)\n✔ guard: current-setup entry changes the fingerprint and blocks reuse (180.423032ms)\n✔ guard: v32 assertions changes the fingerprint and blocks reuse (203.90818ms)\n✔ guard: fixture file content changes the fingerprint and blocks reuse (170.326572ms)\n✔ guard: fixture releaseId/date field is not stripped changes the fingerprint and blocks reuse (184.801961ms)\n✔ guard: fixture file added changes the fingerprint and blocks reuse (146.198733ms)\n✔ guard: fixture file deleted changes the fingerprint and blocks reuse (196.51504ms)\n✔ guard: fixture added to set changes the fingerprint and blocks reuse (166.541832ms)\n✔ guard: served Inter font bytes changes the fingerprint and blocks reuse (185.663671ms)\n✔ guard: harness source run.mjs changes the fingerprint and blocks reuse (181.720741ms)\n✔ guard: assertion checks.mjs changes the fingerprint and blocks reuse (188.125021ms)\n✔ guard: fault suite probes.mjs changes the fingerprint and blocks reuse (172.550541ms)\n✔ guard: new harness file changes the fingerprint and blocks reuse (207.74462ms)\n✔ guard: renderer source changes the fingerprint and blocks reuse (200.919181ms)\n✔ guard: renderer asset via import.meta.url changes the fingerprint and blocks reuse (188.952911ms)\n✔ guard: projector/import chain changes the fingerprint and blocks reuse (183.654272ms)\n✔ guard: engine changes the fingerprint and blocks reuse (189.459181ms)\n✔ guard: pipeline changes the fingerprint and blocks reuse (183.241691ms)\n✔ guard: module imported outside source dirs changes the fingerprint and blocks reuse (181.108442ms)\n✔ guard: fixture research input changes the fingerprint and blocks reuse (161.569512ms)\n✔ guard: archived preview input changes the fingerprint and blocks reuse (159.574592ms)\n✔ guard: lockfile changes the fingerprint and blocks reuse (185.344031ms)\n✔ guard: Node version string changes the fingerprint and blocks reuse (164.255952ms)\n✔ guard: Node ICU/tz data changes the fingerprint and blocks reuse (168.817332ms)\n✔ guard: Playwright version changes the fingerprint and blocks reuse (205.27057ms)\n✔ guard: playwright-core version changes the fingerprint and blocks reuse (194.62144ms)\n✔ guard: Chromium headless shell build bytes changes the fingerprint and blocks reuse (191.969101ms)\n✔ guard: Firefox build bytes changes the fingerprint and blocks reuse (174.078171ms)\n✔ guard: WebKit build file added changes the fingerprint and blocks reuse (180.928632ms)\n✔ guard: browser revision in browsers.json changes the fingerprint and blocks reuse (179.109551ms)\n✔ guard: OS image /etc/os-release changes the fingerprint and blocks reuse (186.616181ms)\n✔ guard: OS kernel changes the fingerprint and blocks reuse (173.996822ms)\n✔ guard: OS packages changes the fingerprint and blocks reuse (101.768496ms)\n✔ guard: glibc changes the fingerprint and blocks reuse (85.323446ms)\n✔ guard: system font list changes the fingerprint and blocks reuse (97.488936ms)\n✔ guard: font fallback order changes the fingerprint and blocks reuse (94.946905ms)\n✔ guard: fontconfig config changes the fingerprint and blocks reuse (93.463395ms)\n✔ guard: locale changes the fingerprint and blocks reuse (113.655705ms)\n✔ guard: timezone changes the fingerprint and blocks reuse (110.184674ms)\n✔ guard: TZ/LANG environment changes the fingerprint and blocks reuse (211.920019ms)\n✔ guard: Playwright environment flag changes the fingerprint and blocks reuse (106.304385ms)\n✔ guard: shared library search path changes the fingerprint and blocks reuse (98.926165ms)\n✔ guard: GL/Mesa rendering override changes the fingerprint and blocks reuse (108.620445ms)\n✔ guard: installed dependency bytes changes the fingerprint and blocks reuse (117.542384ms)\n✔ guard: system font bytes without metadata change changes the fingerprint and blocks reuse (110.966865ms)\n✔ guard: CPU model/count changes the fingerprint and blocks reuse (98.837165ms)\n✔ guard: deleting a source file changes the fingerprint and reports MISSING_SOURCE (119.996694ms)\n✔ guard: matrix mode changes the fingerprint (102.724705ms)\n✔ guard: matrix engines changes the fingerprint (114.489975ms)\n✔ guard: matrix widths changes the fingerprint (103.864074ms)\n✔ guard: matrix fixtures changes the fingerprint (103.037515ms)\n✔ guard: matrix repeat changes the fingerprint (99.027345ms)\n✔ guard: matrix maxHeight changes the fingerprint (138.769833ms)\n✔ guard: matrix maxRatio changes the fingerprint (137.233053ms)\n✔ guard: matrix clock changes the fingerprint (151.236683ms)\n✔ guard: matrix pageConcurrency changes the fingerprint (139.289823ms)\n✔ guard: matrix credentialsConfigured changes the fingerprint (109.289045ms)\n✔ guard: every declared matrix field is mutated by the matrix guard (0.41386ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browser build not installed (95.024715ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browsers.json unreadable (97.434765ms)\n✔ unknown input forces FULL_RUN_REQUIRED: Playwright not installed (161.759692ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-list unavailable (111.673304ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-match unavailable (115.906964ms)\n✔ unknown input forces FULL_RUN_REQUIRED: package list unavailable (149.434462ms)\n✔ unknown input forces FULL_RUN_REQUIRED: os-release unreadable (115.015165ms)\n✔ unknown input forces FULL_RUN_REQUIRED: glibc unknown (106.165135ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page references a file the server cannot serve (125.825384ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page loads an external vendor script (95.278265ms)\n✔ page reference scan finds vendor scripts, stylesheets, fonts and literal fetches but not navigation links (0.36088ms)\n✔ smoke matrix keeps full-run thresholds and selects real fixtures and full widths (0.39193ms)\n✔ empty fixture set is unknown even with a sealed full matrix (101.032575ms)\n✔ fontconfig symlink target bytes are fingerprinted and dangling links are unknown (194.662621ms)\n✔ browser symlink target bytes are fingerprinted (125.815804ms)\n✔ unsealed library/font search paths refuse reuse even when their string is unchanged (65.973987ms)\n✔ preload/loader refuses reuse: --require (89.791216ms)\n✔ preload/loader refuses reuse: --loader (87.634836ms)\n✔ preload/loader refuses reuse: --experimental-loader=/private/loader.mjs (66.333417ms)\n✔ preload/loader refuses reuse: -r/private/preload.cjs (63.725846ms)\n✔ secondary srcset candidates and nested stylesheet references cannot hide external resources (91.847006ms)\n✔ Playwright platform revision override hashes the build actually selected by its registry (111.426484ms)\nℹ tests 90\nℹ suites 0\nℹ pass 89\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 13027.394569\n\n✖ failing tests:\n\ntest at scripts/imap/e2e/fingerprint.test.mjs:78:1\n✖ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (265.567467ms)\n  SyntaxError: Unexpected end of JSON input\n      at JSON.parse (<anonymous>)\n      at TestContext.<anonymous> (file://<WORK>/scripts/imap/e2e/fingerprint.test.mjs:88:117)\n      at async Test.run (node:internal/test_runner/test:1110:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n",
+      "stderr": "",
+      "configSha256": "f42a1d1805025bd37cd39796b04c2d275c069e096a57a43946772c458287463c",
+      "codexHomeFreshBeforeConfig": true,
+      "codexHomeFilesAfter": [
+        "config.toml",
+        "tmp/arg0-linux/codex-arg0sfBunW/.lock",
+        "tmp/arg0-linux/codex-arg0sfBunW/apply_patch",
+        "tmp/arg0-linux/codex-arg0sfBunW/applypatch",
+        "tmp/arg0-linux/codex-arg0sfBunW/codex-linux-sandbox"
+      ],
+      "gitMetadataAfter": false,
+      "skippedTests": [],
+      "scope": "matrix",
+      "codexHomeContainsAuthOrHistory": false
+    },
+    {
+      "id": "before-sandbox-test",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc26",
+        "node",
+        "--test",
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "elapsedSeconds": 9.462,
+      "counts": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTests": [
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "stdout": "✖ scripts/imap/e2e/fingerprint.test.mjs (9172.114555ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 9186.546144\n\n✖ failing tests:\n\ntest at scripts/imap/e2e/fingerprint.test.mjs:1:1\n✖ scripts/imap/e2e/fingerprint.test.mjs (9172.114555ms)\n  'test failed'\n",
+      "stderr": "",
+      "configSha256": "b795a98767400218fffbe26f73a524af439e1500bcb8b1999d6a3e4292885e15",
+      "codexHomeFreshBeforeConfig": true,
+      "codexHomeFilesAfter": [
+        "config.toml",
+        "tmp/arg0-linux/codex-arg0H2dA3z/.lock",
+        "tmp/arg0-linux/codex-arg0H2dA3z/apply_patch",
+        "tmp/arg0-linux/codex-arg0H2dA3z/applypatch",
+        "tmp/arg0-linux/codex-arg0H2dA3z/codex-linux-sandbox"
+      ],
+      "gitMetadataAfter": false,
+      "skippedTests": [],
+      "scope": "matrix",
+      "codexHomeContainsAuthOrHistory": false
+    },
+    {
+      "id": "after-npm-ci",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 2.794,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "\nadded 45 packages, and audited 46 packages in 3s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\n2 vulnerabilities (1 moderate, 1 high)\n\nTo address all issues, run:\n  npm audit fix\n\nRun `npm audit` for details.\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "preparation"
+    },
+    {
+      "id": "after-host-direct",
+      "command": [
+        "node",
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 14.158,
+      "counts": {
+        "tests": 129,
+        "suites": 0,
+        "pass": 129,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTests": [],
+      "stdout": "✔ base fingerprint is deterministic, sealed, has no unknowns and records secrets-free env (194.646061ms)\n✔ unlisted random environment variable refuses reuse even with value \"\" (179.285081ms)\n✔ unlisted random environment variable refuses reuse even with value \"0\" (167.305982ms)\n✔ unlisted random environment variable refuses reuse even with value \"CANARY_UNLISTED_VALUE\" (174.826872ms)\n✔ allowlisted environment value moves the fingerprint: PATH (156.109522ms)\n✔ allowlisted environment value moves the fingerprint: LANG (302.455945ms)\n✔ allowlisted environment value moves the fingerprint: LC_ALL (165.216972ms)\n✔ allowlisted environment value moves the fingerprint: TZ (150.216803ms)\n✔ real no-flag subprocess reuses only unchanged allowlisted env against a synthetic baseline (350.311423ms)\nℹ {\"evidence\":\"SYNTHETIC_UNIT_BASELINE\",\"case\":\"unchanged allowlist 1\",\"flags\":0,\"decision\":\"REUSE_ALLOWED\",\"equal\":true,\"variables\":[\"HOME\",\"LANG\",\"LOGNAME\",\"PATH\",\"PWD\",\"SHELL\",\"TERM\",\"TZ\",\"USER\"]}\nℹ {\"evidence\":\"SYNTHETIC_UNIT_BASELINE\",\"case\":\"unchanged allowlist 2\",\"flags\":0,\"decision\":\"REUSE_ALLOWED\",\"equal\":true,\"variables\":[\"HOME\",\"LANG\",\"LOGNAME\",\"PATH\",\"PWD\",\"SHELL\",\"TERM\",\"TZ\",\"USER\"]}\nℹ {\"evidence\":\"SYNTHETIC_UNIT_BASELINE\",\"case\":\"unlisted empty variable\",\"flags\":0,\"decision\":\"FULL_RUN_REQUIRED\",\"reasons\":[\"current: UNAPPROVED_ENV_VARIABLE IMAP_UNLISTED_FBF387B0_5EC6_478B_882E_31A5D19CF079\",\"ELIGIBILITY_CHANGED locale.env.IMAP_UNLISTED_FBF387B0_5EC6_478B_882E_31A5D19CF079\"]}\n✔ unapproved environment values persist neither URL credentials nor value fingerprints (119.724054ms)\n✔ unapproved password canary has no stored digest or length (69.763087ms)\n✔ unapproved environment values are not even read (0.34768ms)\n✔ real subprocess trace and fingerprint never log unapproved values, hashes or lengths (96.776395ms)\n✔ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (145.957073ms)\n✔ guard: 5A root reader byte limit changes the fingerprint and blocks reuse (127.088074ms)\n✔ guard: 5A root runtime reader byte limit changes the fingerprint and blocks reuse (116.891644ms)\n✔ guard: 5A root runtime reader timeout changes the fingerprint and blocks reuse (116.680964ms)\n✔ guard: 5A root runtime output limit changes the fingerprint and blocks reuse (110.338494ms)\n✔ guard: 5A staging reader byte limit changes the fingerprint and blocks reuse (113.098585ms)\n✔ guard: 5A staging reader timeout changes the fingerprint and blocks reuse (115.598884ms)\n✔ guard: 5A staging output limit changes the fingerprint and blocks reuse (105.587815ms)\n✔ guard: staging entry changes the fingerprint and blocks reuse (95.646446ms)\n✔ guard: current-setup entry changes the fingerprint and blocks reuse (100.374996ms)\n✔ guard: v32 assertions changes the fingerprint and blocks reuse (108.776624ms)\n✔ guard: fixture file content changes the fingerprint and blocks reuse (135.664993ms)\n✔ guard: fixture releaseId/date field is not stripped changes the fingerprint and blocks reuse (124.637794ms)\n✔ guard: fixture file added changes the fingerprint and blocks reuse (100.009805ms)\n✔ guard: fixture file deleted changes the fingerprint and blocks reuse (111.365985ms)\n✔ guard: fixture added to set changes the fingerprint and blocks reuse (112.500404ms)\n✔ guard: served Inter font bytes changes the fingerprint and blocks reuse (123.892284ms)\n✔ guard: harness source run.mjs changes the fingerprint and blocks reuse (102.794555ms)\n✔ guard: assertion checks.mjs changes the fingerprint and blocks reuse (107.354135ms)\n✔ guard: fault suite probes.mjs changes the fingerprint and blocks reuse (104.133205ms)\n✔ guard: new harness file changes the fingerprint and blocks reuse (105.175005ms)\n✔ guard: renderer source changes the fingerprint and blocks reuse (92.700425ms)\n✔ guard: renderer asset via import.meta.url changes the fingerprint and blocks reuse (118.586605ms)\n✔ guard: projector/import chain changes the fingerprint and blocks reuse (126.714183ms)\n✔ guard: engine changes the fingerprint and blocks reuse (94.775445ms)\n✔ guard: pipeline changes the fingerprint and blocks reuse (114.685234ms)\n✔ guard: module imported outside source dirs changes the fingerprint and blocks reuse (85.999616ms)\n✔ guard: fixture research input changes the fingerprint and blocks reuse (130.192214ms)\n✔ guard: archived preview input changes the fingerprint and blocks reuse (126.872414ms)\n✔ guard: lockfile changes the fingerprint and blocks reuse (121.726534ms)\n✔ guard: Node version string changes the fingerprint and blocks reuse (115.039904ms)\n✔ guard: Node ICU/tz data changes the fingerprint and blocks reuse (115.953075ms)\n✔ guard: Playwright version changes the fingerprint and blocks reuse (119.278804ms)\n✔ guard: playwright-core version changes the fingerprint and blocks reuse (99.010725ms)\n✔ guard: Chromium headless shell build bytes changes the fingerprint and blocks reuse (104.023145ms)\n✔ guard: Firefox build bytes changes the fingerprint and blocks reuse (112.349015ms)\n✔ guard: WebKit build file added changes the fingerprint and blocks reuse (120.223974ms)\n✔ guard: browser revision in browsers.json changes the fingerprint and blocks reuse (107.259445ms)\n✔ guard: OS image /etc/os-release changes the fingerprint and blocks reuse (115.936584ms)\n✔ guard: OS kernel changes the fingerprint and blocks reuse (117.926364ms)\n✔ guard: OS packages changes the fingerprint and blocks reuse (106.829674ms)\n✔ guard: glibc changes the fingerprint and blocks reuse (97.473455ms)\n✔ guard: system font list changes the fingerprint and blocks reuse (102.291694ms)\n✔ guard: font fallback order changes the fingerprint and blocks reuse (104.954894ms)\n✔ guard: fontconfig config changes the fingerprint and blocks reuse (105.526645ms)\n✔ guard: locale changes the fingerprint and blocks reuse (117.876574ms)\n✔ guard: timezone changes the fingerprint and blocks reuse (111.212065ms)\n✔ guard: TZ/LANG environment changes the fingerprint and blocks reuse (114.679605ms)\n✔ guard: Playwright environment flag changes the fingerprint and blocks reuse (126.168464ms)\n✔ guard: shared library search path changes the fingerprint and blocks reuse (102.926605ms)\n✔ guard: GL/Mesa rendering override changes the fingerprint and blocks reuse (98.567195ms)\n✔ guard: installed dependency bytes changes the fingerprint and blocks reuse (98.706185ms)\n✔ guard: system font bytes without metadata change changes the fingerprint and blocks reuse (95.133295ms)\n✔ guard: CPU model/count changes the fingerprint and blocks reuse (84.929786ms)\n✔ guard: deleting a source file changes the fingerprint and reports MISSING_SOURCE (79.633077ms)\n✔ guard: matrix mode changes the fingerprint (84.549345ms)\n✔ guard: matrix engines changes the fingerprint (97.416595ms)\n✔ guard: matrix widths changes the fingerprint (91.930195ms)\n✔ guard: matrix fixtures changes the fingerprint (87.202306ms)\n✔ guard: matrix repeat changes the fingerprint (80.785106ms)\n✔ guard: matrix maxHeight changes the fingerprint (84.430186ms)\n✔ guard: matrix maxRatio changes the fingerprint (92.127155ms)\n✔ guard: matrix clock changes the fingerprint (97.654596ms)\n✔ guard: matrix pageConcurrency changes the fingerprint (108.881015ms)\n✔ guard: matrix credentialsConfigured changes the fingerprint (96.774455ms)\n✔ guard: every declared matrix field is mutated by the matrix guard (0.3236ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browser build not installed (99.048205ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browsers.json unreadable (120.605135ms)\n✔ unknown input forces FULL_RUN_REQUIRED: Playwright not installed (97.508026ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-list unavailable (108.467424ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-match unavailable (106.367705ms)\n✔ unknown input forces FULL_RUN_REQUIRED: package list unavailable (64.965597ms)\n✔ unknown input forces FULL_RUN_REQUIRED: os-release unreadable (71.727747ms)\n✔ unknown input forces FULL_RUN_REQUIRED: glibc unknown (86.962085ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page references a file the server cannot serve (109.395105ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page loads an external vendor script (107.839855ms)\n✔ page reference scan finds vendor scripts, stylesheets, fonts and literal fetches but not navigation links (0.40538ms)\n✔ smoke matrix keeps full-run thresholds and selects real fixtures and full widths (0.33028ms)\n✔ empty fixture set is unknown even with a sealed full matrix (74.122076ms)\n✔ fontconfig symlink target bytes are fingerprinted and dangling links are unknown (163.423512ms)\n✔ browser symlink target bytes are fingerprinted (97.297975ms)\n✔ unsealed library/font search paths refuse reuse even when their string is unchanged (78.336886ms)\n✔ preload/loader refuses reuse: --require (66.037587ms)\n✔ preload/loader refuses reuse: --loader (88.853125ms)\n✔ preload/loader refuses reuse: --experimental-loader=/private/loader.mjs (72.165776ms)\n✔ preload/loader refuses reuse: -r/private/preload.cjs (186.678321ms)\n✔ config-file/snapshot-blob entry refuses reuse: --experimental-config-file (78.779606ms)\n✔ config-file/snapshot-blob entry refuses reuse: --experimental-config-file=/private/node.config.json (74.497356ms)\n✔ config-file/snapshot-blob entry refuses reuse: --experimental-default-config-file (78.586276ms)\n✔ config-file/snapshot-blob entry refuses reuse: --snapshot-blob (71.148636ms)\n✔ config-file/snapshot-blob entry refuses reuse: --snapshot-blob=/private/snapshot.blob (87.635806ms)\n✔ underscore module alias refuses reuse: --experimental_loader (69.215767ms)\n✔ underscore module alias refuses reuse: --experimental_loader=/private/loader.mjs (75.164096ms)\n✔ underscore module alias refuses reuse: --snapshot_blob (60.205577ms)\n✔ underscore module alias refuses reuse: --snapshot_blob=/private/snapshot.blob (70.723246ms)\n✔ underscore module alias refuses reuse: --experimental_config_file=/private/node.config.json (62.705496ms)\n✔ underscore module alias refuses reuse: --experimental_default_config_file (78.859277ms)\n✔ real underscore loader is executed and refused: split (106.853874ms)\n✔ real underscore loader is executed and refused: equals (109.765475ms)\n✔ unsealed CLI option conservatively refuses reuse: --icu-data-dir (70.810456ms)\n✔ unsealed CLI option conservatively refuses reuse: --openssl-config=/private/openssl.cnf (61.237486ms)\n✔ unsealed CLI option conservatively refuses reuse: --eval (63.190128ms)\n✔ unsealed CLI option conservatively refuses reuse: --no-warnings (71.663266ms)\n✔ real config-file preload cannot bypass the CLI module refusal (142.346213ms)\n✔ environment preload refuses reuse: NODE_OPTIONS (109.808705ms)\n✔ environment preload refuses reuse: LD_PRELOAD (83.981246ms)\n✔ environment preload refuses reuse: OPENSSL_CONF (87.887706ms)\n✔ environment preload refuses reuse: OPENSSL_MODULES (78.333286ms)\n✔ environment preload refuses reuse: OPENSSL_ENGINES (79.084546ms)\n✔ environment preload refuses reuse: LD_AUDIT (82.480906ms)\n✔ environment preload refuses reuse: GCONV_PATH (84.233375ms)\n✔ environment preload refuses reuse: NODE_EXTRA_CA_CERTS (96.164615ms)\n✔ environment preload refuses reuse: LD_IMAP_FUTURE (93.225195ms)\n✔ real script entry without Node CLI flags has a clean CLI fingerprint (82.781155ms)\n✔ secondary srcset candidates and nested stylesheet references cannot hide external resources (69.164857ms)\n✔ Playwright platform revision override hashes the build actually selected by its registry (102.307255ms)\nℹ tests 129\nℹ suites 0\nℹ pass 129\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 13520.322316\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "matrix"
+    },
+    {
+      "id": "after-host-test",
+      "command": [
+        "node",
+        "--test",
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 16.208,
+      "counts": {
+        "tests": 129,
+        "suites": 0,
+        "pass": 129,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTests": [],
+      "stdout": "✔ base fingerprint is deterministic, sealed, has no unknowns and records secrets-free env (166.779202ms)\n✔ unlisted random environment variable refuses reuse even with value \"\" (115.034805ms)\n✔ unlisted random environment variable refuses reuse even with value \"0\" (116.691834ms)\n✔ unlisted random environment variable refuses reuse even with value \"CANARY_UNLISTED_VALUE\" (99.393515ms)\n✔ allowlisted environment value moves the fingerprint: PATH (110.429995ms)\n✔ allowlisted environment value moves the fingerprint: LANG (127.388123ms)\n✔ allowlisted environment value moves the fingerprint: LC_ALL (121.324285ms)\n✔ allowlisted environment value moves the fingerprint: TZ (110.588085ms)\n✔ real no-flag subprocess reuses only unchanged allowlisted env against a synthetic baseline (278.077926ms)\nℹ {\"evidence\":\"SYNTHETIC_UNIT_BASELINE\",\"case\":\"unchanged allowlist 1\",\"flags\":0,\"decision\":\"REUSE_ALLOWED\",\"equal\":true,\"variables\":[\"HOME\",\"LANG\",\"LOGNAME\",\"PATH\",\"PWD\",\"SHELL\",\"TERM\",\"TZ\",\"USER\"]}\nℹ {\"evidence\":\"SYNTHETIC_UNIT_BASELINE\",\"case\":\"unchanged allowlist 2\",\"flags\":0,\"decision\":\"REUSE_ALLOWED\",\"equal\":true,\"variables\":[\"HOME\",\"LANG\",\"LOGNAME\",\"PATH\",\"PWD\",\"SHELL\",\"TERM\",\"TZ\",\"USER\"]}\nℹ {\"evidence\":\"SYNTHETIC_UNIT_BASELINE\",\"case\":\"unlisted empty variable\",\"flags\":0,\"decision\":\"FULL_RUN_REQUIRED\",\"reasons\":[\"current: UNAPPROVED_ENV_VARIABLE IMAP_UNLISTED_B4C38B1D_9FD4_401D_AEDF_08680DAAD362\",\"ELIGIBILITY_CHANGED locale.env.IMAP_UNLISTED_B4C38B1D_9FD4_401D_AEDF_08680DAAD362\"]}\n✔ unapproved environment values persist neither URL credentials nor value fingerprints (106.933494ms)\n✔ unapproved password canary has no stored digest or length (65.631827ms)\n✔ unapproved environment values are not even read (0.42654ms)\n✔ real subprocess trace and fingerprint never log unapproved values, hashes or lengths (96.957365ms)\n✔ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (125.974274ms)\n✔ guard: 5A root reader byte limit changes the fingerprint and blocks reuse (120.179134ms)\n✔ guard: 5A root runtime reader byte limit changes the fingerprint and blocks reuse (130.830013ms)\n✔ guard: 5A root runtime reader timeout changes the fingerprint and blocks reuse (122.407374ms)\n✔ guard: 5A root runtime output limit changes the fingerprint and blocks reuse (123.695704ms)\n✔ guard: 5A staging reader byte limit changes the fingerprint and blocks reuse (112.499764ms)\n✔ guard: 5A staging reader timeout changes the fingerprint and blocks reuse (101.236945ms)\n✔ guard: 5A staging output limit changes the fingerprint and blocks reuse (127.533344ms)\n✔ guard: staging entry changes the fingerprint and blocks reuse (139.973403ms)\n✔ guard: current-setup entry changes the fingerprint and blocks reuse (107.822645ms)\n✔ guard: v32 assertions changes the fingerprint and blocks reuse (106.120835ms)\n✔ guard: fixture file content changes the fingerprint and blocks reuse (94.737185ms)\n✔ guard: fixture releaseId/date field is not stripped changes the fingerprint and blocks reuse (100.499995ms)\n✔ guard: fixture file added changes the fingerprint and blocks reuse (107.517745ms)\n✔ guard: fixture file deleted changes the fingerprint and blocks reuse (100.955345ms)\n✔ guard: fixture added to set changes the fingerprint and blocks reuse (128.880304ms)\n✔ guard: served Inter font bytes changes the fingerprint and blocks reuse (104.724175ms)\n✔ guard: harness source run.mjs changes the fingerprint and blocks reuse (101.295975ms)\n✔ guard: assertion checks.mjs changes the fingerprint and blocks reuse (186.931451ms)\n✔ guard: fault suite probes.mjs changes the fingerprint and blocks reuse (87.419166ms)\n✔ guard: new harness file changes the fingerprint and blocks reuse (109.374634ms)\n✔ guard: renderer source changes the fingerprint and blocks reuse (136.504534ms)\n✔ guard: renderer asset via import.meta.url changes the fingerprint and blocks reuse (96.048935ms)\n✔ guard: projector/import chain changes the fingerprint and blocks reuse (112.218255ms)\n✔ guard: engine changes the fingerprint and blocks reuse (122.140154ms)\n✔ guard: pipeline changes the fingerprint and blocks reuse (87.353936ms)\n✔ guard: module imported outside source dirs changes the fingerprint and blocks reuse (104.759955ms)\n✔ guard: fixture research input changes the fingerprint and blocks reuse (88.219996ms)\n✔ guard: archived preview input changes the fingerprint and blocks reuse (93.315896ms)\n✔ guard: lockfile changes the fingerprint and blocks reuse (91.166855ms)\n✔ guard: Node version string changes the fingerprint and blocks reuse (87.253856ms)\n✔ guard: Node ICU/tz data changes the fingerprint and blocks reuse (97.401335ms)\n✔ guard: Playwright version changes the fingerprint and blocks reuse (98.485336ms)\n✔ guard: playwright-core version changes the fingerprint and blocks reuse (101.999375ms)\n✔ guard: Chromium headless shell build bytes changes the fingerprint and blocks reuse (73.959596ms)\n✔ guard: Firefox build bytes changes the fingerprint and blocks reuse (89.120936ms)\n✔ guard: WebKit build file added changes the fingerprint and blocks reuse (83.362806ms)\n✔ guard: browser revision in browsers.json changes the fingerprint and blocks reuse (103.857295ms)\n✔ guard: OS image /etc/os-release changes the fingerprint and blocks reuse (96.450255ms)\n✔ guard: OS kernel changes the fingerprint and blocks reuse (89.378396ms)\n✔ guard: OS packages changes the fingerprint and blocks reuse (111.731815ms)\n✔ guard: glibc changes the fingerprint and blocks reuse (135.212613ms)\n✔ guard: system font list changes the fingerprint and blocks reuse (126.185284ms)\n✔ guard: font fallback order changes the fingerprint and blocks reuse (136.993503ms)\n✔ guard: fontconfig config changes the fingerprint and blocks reuse (99.676575ms)\n✔ guard: locale changes the fingerprint and blocks reuse (108.943745ms)\n✔ guard: timezone changes the fingerprint and blocks reuse (110.582185ms)\n✔ guard: TZ/LANG environment changes the fingerprint and blocks reuse (120.664534ms)\n✔ guard: Playwright environment flag changes the fingerprint and blocks reuse (121.006044ms)\n✔ guard: shared library search path changes the fingerprint and blocks reuse (120.781234ms)\n✔ guard: GL/Mesa rendering override changes the fingerprint and blocks reuse (121.382104ms)\n✔ guard: installed dependency bytes changes the fingerprint and blocks reuse (100.188146ms)\n✔ guard: system font bytes without metadata change changes the fingerprint and blocks reuse (100.719376ms)\n✔ guard: CPU model/count changes the fingerprint and blocks reuse (101.430225ms)\n✔ guard: deleting a source file changes the fingerprint and reports MISSING_SOURCE (105.394785ms)\n✔ guard: matrix mode changes the fingerprint (105.204875ms)\n✔ guard: matrix engines changes the fingerprint (100.963575ms)\n✔ guard: matrix widths changes the fingerprint (126.737964ms)\n✔ guard: matrix fixtures changes the fingerprint (130.628423ms)\n✔ guard: matrix repeat changes the fingerprint (107.932485ms)\n✔ guard: matrix maxHeight changes the fingerprint (127.502904ms)\n✔ guard: matrix maxRatio changes the fingerprint (147.578312ms)\n✔ guard: matrix clock changes the fingerprint (172.117572ms)\n✔ guard: matrix pageConcurrency changes the fingerprint (256.646907ms)\n✔ guard: matrix credentialsConfigured changes the fingerprint (174.063011ms)\n✔ guard: every declared matrix field is mutated by the matrix guard (0.59861ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browser build not installed (85.924786ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browsers.json unreadable (96.053726ms)\n✔ unknown input forces FULL_RUN_REQUIRED: Playwright not installed (248.812428ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-list unavailable (174.600532ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-match unavailable (107.241245ms)\n✔ unknown input forces FULL_RUN_REQUIRED: package list unavailable (275.878767ms)\n✔ unknown input forces FULL_RUN_REQUIRED: os-release unreadable (297.273517ms)\n✔ unknown input forces FULL_RUN_REQUIRED: glibc unknown (277.101146ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page references a file the server cannot serve (244.029718ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page loads an external vendor script (236.557409ms)\n✔ page reference scan finds vendor scripts, stylesheets, fonts and literal fetches but not navigation links (0.51781ms)\n✔ smoke matrix keeps full-run thresholds and selects real fixtures and full widths (0.37822ms)\n✔ empty fixture set is unknown even with a sealed full matrix (223.547729ms)\n✔ fontconfig symlink target bytes are fingerprinted and dangling links are unknown (312.015655ms)\n✔ browser symlink target bytes are fingerprinted (207.337589ms)\n✔ unsealed library/font search paths refuse reuse even when their string is unchanged (228.713188ms)\n✔ preload/loader refuses reuse: --require (86.675686ms)\n✔ preload/loader refuses reuse: --loader (160.819722ms)\n✔ preload/loader refuses reuse: --experimental-loader=/private/loader.mjs (175.796582ms)\n✔ preload/loader refuses reuse: -r/private/preload.cjs (168.090032ms)\n✔ config-file/snapshot-blob entry refuses reuse: --experimental-config-file (200.75741ms)\n✔ config-file/snapshot-blob entry refuses reuse: --experimental-config-file=/private/node.config.json (174.635252ms)\n✔ config-file/snapshot-blob entry refuses reuse: --experimental-default-config-file (158.534262ms)\n✔ config-file/snapshot-blob entry refuses reuse: --snapshot-blob (154.531862ms)\n✔ config-file/snapshot-blob entry refuses reuse: --snapshot-blob=/private/snapshot.blob (93.207286ms)\n✔ underscore module alias refuses reuse: --experimental_loader (100.792725ms)\n✔ underscore module alias refuses reuse: --experimental_loader=/private/loader.mjs (127.080994ms)\n✔ underscore module alias refuses reuse: --snapshot_blob (76.739686ms)\n✔ underscore module alias refuses reuse: --snapshot_blob=/private/snapshot.blob (76.667997ms)\n✔ underscore module alias refuses reuse: --experimental_config_file=/private/node.config.json (93.570415ms)\n✔ underscore module alias refuses reuse: --experimental_default_config_file (85.771306ms)\n✔ real underscore loader is executed and refused: split (112.376715ms)\n✔ real underscore loader is executed and refused: equals (113.635645ms)\n✔ unsealed CLI option conservatively refuses reuse: --icu-data-dir (74.742476ms)\n✔ unsealed CLI option conservatively refuses reuse: --openssl-config=/private/openssl.cnf (76.418636ms)\n✔ unsealed CLI option conservatively refuses reuse: --eval (67.065477ms)\n✔ unsealed CLI option conservatively refuses reuse: --no-warnings (63.791777ms)\n✔ real config-file preload cannot bypass the CLI module refusal (139.125533ms)\n✔ environment preload refuses reuse: NODE_OPTIONS (82.322146ms)\n✔ environment preload refuses reuse: LD_PRELOAD (100.828966ms)\n✔ environment preload refuses reuse: OPENSSL_CONF (95.170576ms)\n✔ environment preload refuses reuse: OPENSSL_MODULES (88.072315ms)\n✔ environment preload refuses reuse: OPENSSL_ENGINES (81.685827ms)\n✔ environment preload refuses reuse: LD_AUDIT (96.337645ms)\n✔ environment preload refuses reuse: GCONV_PATH (99.887285ms)\n✔ environment preload refuses reuse: NODE_EXTRA_CA_CERTS (90.096896ms)\n✔ environment preload refuses reuse: LD_IMAP_FUTURE (107.968005ms)\n✔ real script entry without Node CLI flags has a clean CLI fingerprint (81.745676ms)\n✔ secondary srcset candidates and nested stylesheet references cannot hide external resources (64.657987ms)\n✔ Playwright platform revision override hashes the build actually selected by its registry (87.881496ms)\nℹ tests 129\nℹ suites 0\nℹ pass 129\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 16166.793887\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "matrix"
+    },
+    {
+      "id": "after-sandbox-direct",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc26",
+        "node",
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "elapsedSeconds": 13.834,
+      "counts": {
+        "tests": 129,
+        "suites": 0,
+        "pass": 122,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "failedTests": [
+        "real no-flag subprocess reuses only unchanged allowlisted env against a synthetic baseline",
+        "real subprocess trace and fingerprint never log unapproved values, hashes or lengths",
+        "direct Node CLI preload is hashed without disclosure and conservatively refuses reuse",
+        "real underscore loader is executed and refused: split",
+        "real underscore loader is executed and refused: equals",
+        "real script entry without Node CLI flags has a clean CLI fingerprint"
+      ],
+      "stdout": "✔ base fingerprint is deterministic, sealed, has no unknowns and records secrets-free env (159.357752ms)\n✔ unlisted random environment variable refuses reuse even with value \"\" (151.437863ms)\n✔ unlisted random environment variable refuses reuse even with value \"0\" (141.862034ms)\n✔ unlisted random environment variable refuses reuse even with value \"CANARY_UNLISTED_VALUE\" (121.665415ms)\n✔ allowlisted environment value moves the fingerprint: PATH (112.621714ms)\n✔ allowlisted environment value moves the fingerprint: LANG (109.667015ms)\n✔ allowlisted environment value moves the fingerprint: LC_ALL (100.105225ms)\n✔ allowlisted environment value moves the fingerprint: TZ (93.569656ms)\n✖ real no-flag subprocess reuses only unchanged allowlisted env against a synthetic baseline (130.212034ms)\n✔ unapproved environment values persist neither URL credentials nor value fingerprints (103.235575ms)\n✔ unapproved password canary has no stored digest or length (75.148186ms)\n✔ unapproved environment values are not even read (0.377049ms)\n✖ real subprocess trace and fingerprint never log unapproved values, hashes or lengths (79.666087ms)\n✖ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (114.436544ms)\n✔ guard: 5A root reader byte limit changes the fingerprint and blocks reuse (109.894215ms)\n✔ guard: 5A root runtime reader byte limit changes the fingerprint and blocks reuse (93.331495ms)\n✔ guard: 5A root runtime reader timeout changes the fingerprint and blocks reuse (122.059444ms)\n✔ guard: 5A root runtime output limit changes the fingerprint and blocks reuse (128.118314ms)\n✔ guard: 5A staging reader byte limit changes the fingerprint and blocks reuse (117.397104ms)\n✔ guard: 5A staging reader timeout changes the fingerprint and blocks reuse (119.892304ms)\n✔ guard: 5A staging output limit changes the fingerprint and blocks reuse (107.971114ms)\n✔ guard: staging entry changes the fingerprint and blocks reuse (208.74175ms)\n✔ guard: current-setup entry changes the fingerprint and blocks reuse (115.480494ms)\n✔ guard: v32 assertions changes the fingerprint and blocks reuse (112.292344ms)\n✔ guard: fixture file content changes the fingerprint and blocks reuse (113.301865ms)\n✔ guard: fixture releaseId/date field is not stripped changes the fingerprint and blocks reuse (108.391465ms)\n✔ guard: fixture file added changes the fingerprint and blocks reuse (123.313664ms)\n✔ guard: fixture file deleted changes the fingerprint and blocks reuse (116.621875ms)\n✔ guard: fixture added to set changes the fingerprint and blocks reuse (102.694666ms)\n✔ guard: served Inter font bytes changes the fingerprint and blocks reuse (108.648305ms)\n✔ guard: harness source run.mjs changes the fingerprint and blocks reuse (109.787675ms)\n✔ guard: assertion checks.mjs changes the fingerprint and blocks reuse (113.475874ms)\n✔ guard: fault suite probes.mjs changes the fingerprint and blocks reuse (113.569925ms)\n✔ guard: new harness file changes the fingerprint and blocks reuse (96.426505ms)\n✔ guard: renderer source changes the fingerprint and blocks reuse (96.932505ms)\n✔ guard: renderer asset via import.meta.url changes the fingerprint and blocks reuse (115.320615ms)\n✔ guard: projector/import chain changes the fingerprint and blocks reuse (200.24598ms)\n✔ guard: engine changes the fingerprint and blocks reuse (96.292375ms)\n✔ guard: pipeline changes the fingerprint and blocks reuse (129.070174ms)\n✔ guard: module imported outside source dirs changes the fingerprint and blocks reuse (123.358934ms)\n✔ guard: fixture research input changes the fingerprint and blocks reuse (120.475374ms)\n✔ guard: archived preview input changes the fingerprint and blocks reuse (107.729275ms)\n✔ guard: lockfile changes the fingerprint and blocks reuse (89.506326ms)\n✔ guard: Node version string changes the fingerprint and blocks reuse (99.539905ms)\n✔ guard: Node ICU/tz data changes the fingerprint and blocks reuse (89.624726ms)\n✔ guard: Playwright version changes the fingerprint and blocks reuse (105.456504ms)\n✔ guard: playwright-core version changes the fingerprint and blocks reuse (97.046806ms)\n✔ guard: Chromium headless shell build bytes changes the fingerprint and blocks reuse (106.972955ms)\n✔ guard: Firefox build bytes changes the fingerprint and blocks reuse (104.874464ms)\n✔ guard: WebKit build file added changes the fingerprint and blocks reuse (110.638825ms)\n✔ guard: browser revision in browsers.json changes the fingerprint and blocks reuse (124.174364ms)\n✔ guard: OS image /etc/os-release changes the fingerprint and blocks reuse (107.093875ms)\n✔ guard: OS kernel changes the fingerprint and blocks reuse (116.366384ms)\n✔ guard: OS packages changes the fingerprint and blocks reuse (87.572036ms)\n✔ guard: glibc changes the fingerprint and blocks reuse (102.528495ms)\n✔ guard: system font list changes the fingerprint and blocks reuse (110.665735ms)\n✔ guard: font fallback order changes the fingerprint and blocks reuse (108.729845ms)\n✔ guard: fontconfig config changes the fingerprint and blocks reuse (109.498665ms)\n✔ guard: locale changes the fingerprint and blocks reuse (117.357164ms)\n✔ guard: timezone changes the fingerprint and blocks reuse (115.373174ms)\n✔ guard: TZ/LANG environment changes the fingerprint and blocks reuse (116.555824ms)\n✔ guard: Playwright environment flag changes the fingerprint and blocks reuse (120.637984ms)\n✔ guard: shared library search path changes the fingerprint and blocks reuse (93.322016ms)\n✔ guard: GL/Mesa rendering override changes the fingerprint and blocks reuse (98.957015ms)\n✔ guard: installed dependency bytes changes the fingerprint and blocks reuse (106.642334ms)\n✔ guard: system font bytes without metadata change changes the fingerprint and blocks reuse (100.287266ms)\n✔ guard: CPU model/count changes the fingerprint and blocks reuse (83.461046ms)\n✔ guard: deleting a source file changes the fingerprint and reports MISSING_SOURCE (89.393185ms)\n✔ guard: matrix mode changes the fingerprint (101.030516ms)\n✔ guard: matrix engines changes the fingerprint (84.953896ms)\n✔ guard: matrix widths changes the fingerprint (87.237046ms)\n✔ guard: matrix fixtures changes the fingerprint (115.543784ms)\n✔ guard: matrix repeat changes the fingerprint (109.413625ms)\n✔ guard: matrix maxHeight changes the fingerprint (114.476854ms)\n✔ guard: matrix maxRatio changes the fingerprint (76.911216ms)\n✔ guard: matrix clock changes the fingerprint (105.209385ms)\n✔ guard: matrix pageConcurrency changes the fingerprint (87.360185ms)\n✔ guard: matrix credentialsConfigured changes the fingerprint (103.079034ms)\n✔ guard: every declared matrix field is mutated by the matrix guard (0.376481ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browser build not installed (106.638245ms)\n✔ unknown input forces FULL_RUN_REQUIRED: browsers.json unreadable (139.056493ms)\n✔ unknown input forces FULL_RUN_REQUIRED: Playwright not installed (129.480853ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-list unavailable (136.725434ms)\n✔ unknown input forces FULL_RUN_REQUIRED: fc-match unavailable (107.378825ms)\n✔ unknown input forces FULL_RUN_REQUIRED: package list unavailable (129.543314ms)\n✔ unknown input forces FULL_RUN_REQUIRED: os-release unreadable (181.776321ms)\n✔ unknown input forces FULL_RUN_REQUIRED: glibc unknown (178.303272ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page references a file the server cannot serve (177.199841ms)\n✔ unknown input forces FULL_RUN_REQUIRED: page loads an external vendor script (164.090242ms)\n✔ page reference scan finds vendor scripts, stylesheets, fonts and literal fetches but not navigation links (0.36416ms)\n✔ smoke matrix keeps full-run thresholds and selects real fixtures and full widths (0.24729ms)\n✔ empty fixture set is unknown even with a sealed full matrix (73.491126ms)\n✔ fontconfig symlink target bytes are fingerprinted and dangling links are unknown (141.741183ms)\n✔ browser symlink target bytes are fingerprinted (125.632714ms)\n✔ unsealed library/font search paths refuse reuse even when their string is unchanged (67.707807ms)\n✔ preload/loader refuses reuse: --require (77.949566ms)\n✔ preload/loader refuses reuse: --loader (83.823736ms)\n✔ preload/loader refuses reuse: --experimental-loader=/private/loader.mjs (78.195626ms)\n✔ preload/loader refuses reuse: -r/private/preload.cjs (92.668466ms)\n✔ config-file/snapshot-blob entry refuses reuse: --experimental-config-file (90.954155ms)\n✔ config-file/snapshot-blob entry refuses reuse: --experimental-config-file=/private/node.config.json (82.250456ms)\n✔ config-file/snapshot-blob entry refuses reuse: --experimental-default-config-file (78.481707ms)\n✔ config-file/snapshot-blob entry refuses reuse: --snapshot-blob (66.957127ms)\n✔ config-file/snapshot-blob entry refuses reuse: --snapshot-blob=/private/snapshot.blob (63.529577ms)\n✔ underscore module alias refuses reuse: --experimental_loader (73.547357ms)\n✔ underscore module alias refuses reuse: --experimental_loader=/private/loader.mjs (83.981677ms)\n✔ underscore module alias refuses reuse: --snapshot_blob (91.942176ms)\n✔ underscore module alias refuses reuse: --snapshot_blob=/private/snapshot.blob (78.037716ms)\n✔ underscore module alias refuses reuse: --experimental_config_file=/private/node.config.json (69.939606ms)\n✔ underscore module alias refuses reuse: --experimental_default_config_file (60.177447ms)\n✖ real underscore loader is executed and refused: split (106.862885ms)\n✖ real underscore loader is executed and refused: equals (109.248995ms)\n✔ unsealed CLI option conservatively refuses reuse: --icu-data-dir (55.615938ms)\n✔ unsealed CLI option conservatively refuses reuse: --openssl-config=/private/openssl.cnf (44.983157ms)\n✔ unsealed CLI option conservatively refuses reuse: --eval (53.837078ms)\n✔ unsealed CLI option conservatively refuses reuse: --no-warnings (54.010727ms)\n﹣ real config-file preload cannot bypass the CLI module refusal (0.11109ms) # SKIP\n✔ environment preload refuses reuse: NODE_OPTIONS (107.259475ms)\n✔ environment preload refuses reuse: LD_PRELOAD (86.279856ms)\n✔ environment preload refuses reuse: OPENSSL_CONF (118.251814ms)\n✔ environment preload refuses reuse: OPENSSL_MODULES (98.955055ms)\n✔ environment preload refuses reuse: OPENSSL_ENGINES (88.653896ms)\n✔ environment preload refuses reuse: LD_AUDIT (194.332831ms)\n✔ environment preload refuses reuse: GCONV_PATH (99.938295ms)\n✔ environment preload refuses reuse: NODE_EXTRA_CA_CERTS (98.717215ms)\n✔ environment preload refuses reuse: LD_IMAP_FUTURE (95.539215ms)\n✖ real script entry without Node CLI flags has a clean CLI fingerprint (78.119356ms)\n✔ secondary srcset candidates and nested stylesheet references cannot hide external resources (72.274626ms)\n✔ Playwright platform revision override hashes the build actually selected by its registry (84.765396ms)\nℹ tests 129\nℹ suites 0\nℹ pass 122\nℹ fail 6\nℹ cancelled 0\nℹ skipped 1\nℹ todo 0\nℹ duration_ms 13286.773536\n\n✖ failing tests:\n\ntest at scripts/imap/e2e/fingerprint.test.mjs:101:1\n✖ real no-flag subprocess reuses only unchanged allowlisted env against a synthetic baseline (130.212034ms)\n  SyntaxError: Unexpected end of JSON input\n      at JSON.parse (<anonymous>)\n      at run (file://<WORK>/scripts/imap/e2e/fingerprint.test.mjs:108:154)\n      at TestContext.<anonymous> (file://<WORK>/scripts/imap/e2e/fingerprint.test.mjs:110:17)\n      at async Test.run (node:internal/test_runner/test:1110:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n\ntest at scripts/imap/e2e/fingerprint.test.mjs:153:1\n✖ real subprocess trace and fingerprint never log unapproved values, hashes or lengths (79.666087ms)\n  SyntaxError: Unexpected end of JSON input\n      at JSON.parse (<anonymous>)\n      at TestContext.<anonymous> (file://<WORK>/scripts/imap/e2e/fingerprint.test.mjs:159:93)\n      at async Test.run (node:internal/test_runner/test:1110:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n\ntest at scripts/imap/e2e/fingerprint.test.mjs:169:1\n✖ direct Node CLI preload is hashed without disclosure and conservatively refuses reuse (114.436544ms)\n  SyntaxError: Unexpected end of JSON input\n      at JSON.parse (<anonymous>)\n      at TestContext.<anonymous> (file://<WORK>/scripts/imap/e2e/fingerprint.test.mjs:179:117)\n      at async Test.run (node:internal/test_runner/test:1110:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n\ntest at scripts/imap/e2e/fingerprint.test.mjs:344:37\n✖ real underscore loader is executed and refused: split (106.862885ms)\n  AssertionError [ERR_ASSERTION]: loader did not execute\n      at TestContext.<anonymous> (file://<WORK>/scripts/imap/e2e/fingerprint.test.mjs:352:9)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1103:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)\n      at Test.postRun (node:internal/test_runner/test:1232:19)\n      at Test.run (node:internal/test_runner/test:1160:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '',\n    expected: /^FP_UNDERSCORE_LOADER_RAN\\r?$/m,\n    operator: 'match',\n    diff: 'simple'\n  }\n\ntest at scripts/imap/e2e/fingerprint.test.mjs:344:37\n✖ real underscore loader is executed and refused: equals (109.248995ms)\n  AssertionError [ERR_ASSERTION]: loader did not execute\n      at TestContext.<anonymous> (file://<WORK>/scripts/imap/e2e/fingerprint.test.mjs:352:9)\n      at Test.runInAsyncScope (node:async_hooks:214:14)\n      at Test.run (node:internal/test_runner/test:1103:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)\n      at Test.postRun (node:internal/test_runner/test:1232:19)\n      at Test.run (node:internal/test_runner/test:1160:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '',\n    expected: /^FP_UNDERSCORE_LOADER_RAN\\r?$/m,\n    operator: 'match',\n    diff: 'simple'\n  }\n\ntest at scripts/imap/e2e/fingerprint.test.mjs:393:1\n✖ real script entry without Node CLI flags has a clean CLI fingerprint (78.119356ms)\n  SyntaxError: Unexpected end of JSON input\n      at JSON.parse (<anonymous>)\n      at TestContext.<anonymous> (file://<WORK>/scripts/imap/e2e/fingerprint.test.mjs:399:63)\n      at async Test.run (node:internal/test_runner/test:1110:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n",
+      "stderr": "",
+      "configSha256": "a2ddfd2ed97517f27bb784770aa3610cb6b65f968d2b0bdfb850fc2b906769fd",
+      "codexHomeFreshBeforeConfig": true,
+      "codexHomeFilesAfter": [
+        "config.toml",
+        "tmp/arg0-linux/codex-arg0zw1LoB/.lock",
+        "tmp/arg0-linux/codex-arg0zw1LoB/apply_patch",
+        "tmp/arg0-linux/codex-arg0zw1LoB/applypatch",
+        "tmp/arg0-linux/codex-arg0zw1LoB/codex-linux-sandbox"
+      ],
+      "gitMetadataAfter": false,
+      "skippedTests": [
+        "real config-file preload cannot bypass the CLI module refusal"
+      ],
+      "scope": "matrix",
+      "codexHomeContainsAuthOrHistory": false
+    },
+    {
+      "id": "after-sandbox-test",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc26",
+        "node",
+        "--test",
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "elapsedSeconds": 12.846,
+      "counts": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTests": [
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "stdout": "✖ scripts/imap/e2e/fingerprint.test.mjs (12714.295203ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 12725.295233\n\n✖ failing tests:\n\ntest at scripts/imap/e2e/fingerprint.test.mjs:1:1\n✖ scripts/imap/e2e/fingerprint.test.mjs (12714.295203ms)\n  'test failed'\n",
+      "stderr": "",
+      "configSha256": "d7042e5f4218f2bc1b97df03e499483e75c659451ab92fbde74e7fcd028fbdf3",
+      "codexHomeFreshBeforeConfig": true,
+      "codexHomeFilesAfter": [
+        "config.toml",
+        "tmp/arg0-linux/codex-arg0phwh6j/.lock",
+        "tmp/arg0-linux/codex-arg0phwh6j/apply_patch",
+        "tmp/arg0-linux/codex-arg0phwh6j/applypatch",
+        "tmp/arg0-linux/codex-arg0phwh6j/codex-linux-sandbox"
+      ],
+      "gitMetadataAfter": false,
+      "skippedTests": [],
+      "scope": "matrix",
+      "codexHomeContainsAuthOrHistory": false
+    },
+    {
+      "id": "host-child-isolation",
+      "command": [
+        "node",
+        "--eval",
+        "const {spawnSync}=require('node:child_process');\nconst cases=[\n ['plain',['--eval',\"console.log('READY')\"]],\n ['module-eval',['--input-type=module','--eval',\"console.log('READY')\"]],\n ['preload-cjs',['--import','data:text/javascript,globalThis.__CANARY_PRELOAD__=true','--eval',\"console.log('READY')\"]],\n ['preload-module',['--import','data:text/javascript,globalThis.__CANARY_PRELOAD__=true','--input-type=module','--eval',\"console.log('READY')\"]],\n ['dynamic-import',['--input-type=module','--eval',\"await import('node:fs');console.log('READY')\"]],\n ['test-exact-preload',['--import','data:text/javascript,globalThis.__CANARY_PRELOAD__=true','--input-type=module','--eval',\"import {execArgvManifest} from './scripts/imap/e2e/fingerprint.mjs';console.log(JSON.stringify(execArgvManifest(process.execArgv)))\"]]\n];\nfor(const [id,args] of cases){const c=spawnSync(process.execPath,args,{encoding:'utf8'});console.log(JSON.stringify({id,args,status:c.status,signal:c.signal,error:c.error?.code??null,stdoutBytes:Buffer.byteLength(c.stdout??''),stderrBytes:Buffer.byteLength(c.stderr??''),stdout:c.stdout,stderr:c.stderr}));}"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.283,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "{\"id\":\"plain\",\"args\":[\"--eval\",\"console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":null,\"stdoutBytes\":6,\"stderrBytes\":0,\"stdout\":\"READY\\n\",\"stderr\":\"\"}\n{\"id\":\"module-eval\",\"args\":[\"--input-type=module\",\"--eval\",\"console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":null,\"stdoutBytes\":6,\"stderrBytes\":0,\"stdout\":\"READY\\n\",\"stderr\":\"\"}\n{\"id\":\"preload-cjs\",\"args\":[\"--import\",\"data:text/javascript,globalThis.__CANARY_PRELOAD__=true\",\"--eval\",\"console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":null,\"stdoutBytes\":6,\"stderrBytes\":0,\"stdout\":\"READY\\n\",\"stderr\":\"\"}\n{\"id\":\"preload-module\",\"args\":[\"--import\",\"data:text/javascript,globalThis.__CANARY_PRELOAD__=true\",\"--input-type=module\",\"--eval\",\"console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":null,\"stdoutBytes\":6,\"stderrBytes\":0,\"stdout\":\"READY\\n\",\"stderr\":\"\"}\n{\"id\":\"dynamic-import\",\"args\":[\"--input-type=module\",\"--eval\",\"await import('node:fs');console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":null,\"stdoutBytes\":6,\"stderrBytes\":0,\"stdout\":\"READY\\n\",\"stderr\":\"\"}\n{\"id\":\"test-exact-preload\",\"args\":[\"--import\",\"data:text/javascript,globalThis.__CANARY_PRELOAD__=true\",\"--input-type=module\",\"--eval\",\"import {execArgvManifest} from './scripts/imap/e2e/fingerprint.mjs';console.log(JSON.stringify(execArgvManifest(process.execArgv)))\"],\"status\":0,\"signal\":null,\"error\":null,\"stdoutBytes\":570,\"stderrBytes\":0,\"stdout\":\"{\\\"count\\\":4,\\\"sha256\\\":\\\"7fa2a33bdf271a8daf2a118aec1ac3a3cda087dc6ca411229fa35b20a890602b\\\",\\\"entries\\\":[{\\\"kind\\\":\\\"import\\\",\\\"empty\\\":false,\\\"bytes\\\":64,\\\"sha256\\\":\\\"77558d474cbf5bbb12975e7812c597bbee61bb38f9213714eb2eaf05515bbd00\\\"},{\\\"kind\\\":\\\"flag\\\",\\\"empty\\\":false,\\\"bytes\\\":19,\\\"sha256\\\":\\\"dd3f62334f336167dc043c975efd1f7ebf6e35fe082879d63153fdbcf76aea9f\\\"},{\\\"kind\\\":\\\"flag\\\",\\\"empty\\\":false,\\\"bytes\\\":6,\\\"sha256\\\":\\\"11a021c9efe0e4326acdf6968ed30053fe4d375409ce2ae493c38dcf9e1b9002\\\"},{\\\"kind\\\":\\\"flag\\\",\\\"empty\\\":false,\\\"bytes\\\":131,\\\"sha256\\\":\\\"f9750c63f8f6ab4f81a87ee6d3293b8e4597dd732aeb60480a557b256737795b\\\"}]}\\n\",\"stderr\":\"\"}\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "diagnostic"
+    },
+    {
+      "id": "sandbox-child-isolation",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc26",
+        "node",
+        "--eval",
+        "const {spawnSync}=require('node:child_process');\nconst cases=[\n ['plain',['--eval',\"console.log('READY')\"]],\n ['module-eval',['--input-type=module','--eval',\"console.log('READY')\"]],\n ['preload-cjs',['--import','data:text/javascript,globalThis.__CANARY_PRELOAD__=true','--eval',\"console.log('READY')\"]],\n ['preload-module',['--import','data:text/javascript,globalThis.__CANARY_PRELOAD__=true','--input-type=module','--eval',\"console.log('READY')\"]],\n ['dynamic-import',['--input-type=module','--eval',\"await import('node:fs');console.log('READY')\"]],\n ['test-exact-preload',['--import','data:text/javascript,globalThis.__CANARY_PRELOAD__=true','--input-type=module','--eval',\"import {execArgvManifest} from './scripts/imap/e2e/fingerprint.mjs';console.log(JSON.stringify(execArgvManifest(process.execArgv)))\"]]\n];\nfor(const [id,args] of cases){const c=spawnSync(process.execPath,args,{encoding:'utf8'});console.log(JSON.stringify({id,args,status:c.status,signal:c.signal,error:c.error?.code??null,stdoutBytes:Buffer.byteLength(c.stdout??''),stderrBytes:Buffer.byteLength(c.stderr??''),stdout:c.stdout,stderr:c.stderr}));}"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.365,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "{\"id\":\"plain\",\"args\":[\"--eval\",\"console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":\"EPERM\",\"stdoutBytes\":0,\"stderrBytes\":0,\"stdout\":\"\",\"stderr\":\"\"}\n{\"id\":\"module-eval\",\"args\":[\"--input-type=module\",\"--eval\",\"console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":\"EPERM\",\"stdoutBytes\":0,\"stderrBytes\":0,\"stdout\":\"\",\"stderr\":\"\"}\n{\"id\":\"preload-cjs\",\"args\":[\"--import\",\"data:text/javascript,globalThis.__CANARY_PRELOAD__=true\",\"--eval\",\"console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":\"EPERM\",\"stdoutBytes\":0,\"stderrBytes\":0,\"stdout\":\"\",\"stderr\":\"\"}\n{\"id\":\"preload-module\",\"args\":[\"--import\",\"data:text/javascript,globalThis.__CANARY_PRELOAD__=true\",\"--input-type=module\",\"--eval\",\"console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":\"EPERM\",\"stdoutBytes\":0,\"stderrBytes\":0,\"stdout\":\"\",\"stderr\":\"\"}\n{\"id\":\"dynamic-import\",\"args\":[\"--input-type=module\",\"--eval\",\"await import('node:fs');console.log('READY')\"],\"status\":0,\"signal\":null,\"error\":\"EPERM\",\"stdoutBytes\":0,\"stderrBytes\":0,\"stdout\":\"\",\"stderr\":\"\"}\n{\"id\":\"test-exact-preload\",\"args\":[\"--import\",\"data:text/javascript,globalThis.__CANARY_PRELOAD__=true\",\"--input-type=module\",\"--eval\",\"import {execArgvManifest} from './scripts/imap/e2e/fingerprint.mjs';console.log(JSON.stringify(execArgvManifest(process.execArgv)))\"],\"status\":0,\"signal\":null,\"error\":\"EPERM\",\"stdoutBytes\":0,\"stderrBytes\":0,\"stdout\":\"\",\"stderr\":\"\"}\n",
+      "stderr": "",
+      "configSha256": "5b8208d0962186bf9dbd9b8737c33f1b6834054051f93ea1dc7b63f2c4e8b102",
+      "codexHomeFreshBeforeConfig": true,
+      "codexHomeFilesAfter": [
+        "config.toml",
+        "tmp/arg0-linux/codex-arg0N1bRd9/.lock",
+        "tmp/arg0-linux/codex-arg0N1bRd9/apply_patch",
+        "tmp/arg0-linux/codex-arg0N1bRd9/applypatch",
+        "tmp/arg0-linux/codex-arg0N1bRd9/codex-linux-sandbox"
+      ],
+      "gitMetadataAfter": false,
+      "skippedTests": [],
+      "scope": "diagnostic",
+      "codexHomeContainsAuthOrHistory": false
+    },
+    {
+      "id": "sandbox-preload-strace",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc26",
+        "/usr/bin/strace",
+        "-f",
+        "-s",
+        "512",
+        "-o",
+        "<WORK>/jc26-preload.strace",
+        "node",
+        "--import",
+        "data:text/javascript,globalThis.__CANARY_PRELOAD__=true",
+        "--input-type=module",
+        "--eval",
+        "console.log('READY')"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "elapsedSeconds": 0.1,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "",
+      "stderr": "/usr/bin/strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted\n/usr/bin/strace: ptrace(PTRACE_TRACEME, ...): Operation not permitted\n/usr/bin/strace: PTRACE_SETOPTIONS: Operation not permitted\n/usr/bin/strace: cleanup: waitpid(-1, __WALL): No child processes\n",
+      "configSha256": "f424c3aafe36bf60ef2ec3d509682b0df13078ea31f34aa47ce02a1168f4f601",
+      "codexHomeFreshBeforeConfig": true,
+      "codexHomeFilesAfter": [
+        "config.toml",
+        "tmp/arg0-linux/codex-arg0wOV43N/.lock",
+        "tmp/arg0-linux/codex-arg0wOV43N/apply_patch",
+        "tmp/arg0-linux/codex-arg0wOV43N/applypatch",
+        "tmp/arg0-linux/codex-arg0wOV43N/codex-linux-sandbox"
+      ],
+      "gitMetadataAfter": false,
+      "skippedTests": [],
+      "scope": "diagnostic",
+      "codexHomeContainsAuthOrHistory": false
+    },
+    {
+      "id": "host-stdio-controls",
+      "command": [
+        "node",
+        "--eval",
+        "const fs=require('node:fs'),{spawnSync}=require('node:child_process');\nfor(const [id,options] of [['pipe',{}],['inherit',{stdio:'inherit'}],['ignore',{stdio:'ignore'}]]){\n const c=spawnSync(process.execPath,['--eval',\"console.log('CHILD_EXECUTED')\"],{encoding:'utf8',...options});\n console.log(JSON.stringify({id,status:c.status,signal:c.signal,error:c.error?{code:c.error.code,errno:c.error.errno,syscall:c.error.syscall}:null,stdout:c.stdout,stderr:c.stderr}));\n}\nconst fd=fs.openSync('jc26-child-output.txt','w');const c=spawnSync(process.execPath,['--eval',\"console.log('CHILD_EXECUTED')\"],{stdio:['ignore',fd,fd]});fs.closeSync(fd);console.log(JSON.stringify({id:'file-fd',status:c.status,error:c.error?.code??null,output:fs.readFileSync('jc26-child-output.txt','utf8')}));fs.unlinkSync('jc26-child-output.txt');"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.167,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "{\"id\":\"pipe\",\"status\":0,\"signal\":null,\"error\":null,\"stdout\":\"CHILD_EXECUTED\\n\",\"stderr\":\"\"}\nCHILD_EXECUTED\n{\"id\":\"inherit\",\"status\":0,\"signal\":null,\"error\":null,\"stdout\":null,\"stderr\":null}\n{\"id\":\"ignore\",\"status\":0,\"signal\":null,\"error\":null,\"stdout\":null,\"stderr\":null}\n{\"id\":\"file-fd\",\"status\":0,\"error\":null,\"output\":\"CHILD_EXECUTED\\n\"}\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "diagnostic"
+    },
+    {
+      "id": "sandbox-stdio-controls",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc26",
+        "node",
+        "--eval",
+        "const fs=require('node:fs'),{spawnSync}=require('node:child_process');\nfor(const [id,options] of [['pipe',{}],['inherit',{stdio:'inherit'}],['ignore',{stdio:'ignore'}]]){\n const c=spawnSync(process.execPath,['--eval',\"console.log('CHILD_EXECUTED')\"],{encoding:'utf8',...options});\n console.log(JSON.stringify({id,status:c.status,signal:c.signal,error:c.error?{code:c.error.code,errno:c.error.errno,syscall:c.error.syscall}:null,stdout:c.stdout,stderr:c.stderr}));\n}\nconst fd=fs.openSync('jc26-child-output.txt','w');const c=spawnSync(process.execPath,['--eval',\"console.log('CHILD_EXECUTED')\"],{stdio:['ignore',fd,fd]});fs.closeSync(fd);console.log(JSON.stringify({id:'file-fd',status:c.status,error:c.error?.code??null,output:fs.readFileSync('jc26-child-output.txt','utf8')}));fs.unlinkSync('jc26-child-output.txt');"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.245,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "{\"id\":\"pipe\",\"status\":0,\"signal\":null,\"error\":{\"code\":\"EPERM\",\"errno\":-1,\"syscall\":\"spawnSync <NODE_DIR>/bin/node\"},\"stdout\":\"\",\"stderr\":\"\"}\nCHILD_EXECUTED\n{\"id\":\"inherit\",\"status\":0,\"signal\":null,\"error\":null,\"stdout\":null,\"stderr\":null}\n{\"id\":\"ignore\",\"status\":0,\"signal\":null,\"error\":null,\"stdout\":null,\"stderr\":null}\n{\"id\":\"file-fd\",\"status\":0,\"error\":null,\"output\":\"CHILD_EXECUTED\\n\"}\n",
+      "stderr": "",
+      "configSha256": "3f50722f50288ab873622e674947697868ecfd2bbb4c34800a3ac293f88f3ac1",
+      "codexHomeFreshBeforeConfig": true,
+      "codexHomeFilesAfter": [
+        "config.toml",
+        "tmp/arg0-linux/codex-arg0dc40bn/.lock",
+        "tmp/arg0-linux/codex-arg0dc40bn/apply_patch",
+        "tmp/arg0-linux/codex-arg0dc40bn/applypatch",
+        "tmp/arg0-linux/codex-arg0dc40bn/codex-linux-sandbox"
+      ],
+      "gitMetadataAfter": false,
+      "skippedTests": [],
+      "scope": "diagnostic",
+      "codexHomeContainsAuthOrHistory": false
+    },
+    {
+      "id": "host-syscall-controls",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import errno,json,os,socket\nfor kind in ['pipe','socketpair','socket']:\n try:\n  if kind=='pipe':\n   a,b=os.pipe();os.close(a);os.close(b)\n  elif kind=='socketpair':\n   a,b=socket.socketpair(socket.AF_UNIX,socket.SOCK_STREAM);a.close();b.close()\n  else:\n   a=socket.socket(socket.AF_INET,socket.SOCK_STREAM);a.close()\n  print(json.dumps(dict(kind=kind,allowed=True)))\n except OSError as e:print(json.dumps(dict(kind=kind,allowed=False,errno=e.errno,code=errno.errorcode[e.errno])))"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.032,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "{\"kind\": \"pipe\", \"allowed\": true}\n{\"kind\": \"socketpair\", \"allowed\": true}\n{\"kind\": \"socket\", \"allowed\": true}\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "diagnostic"
+    },
+    {
+      "id": "sandbox-syscall-controls",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc26",
+        "/usr/bin/python3",
+        "-c",
+        "import errno,json,os,socket\nfor kind in ['pipe','socketpair','socket']:\n try:\n  if kind=='pipe':\n   a,b=os.pipe();os.close(a);os.close(b)\n  elif kind=='socketpair':\n   a,b=socket.socketpair(socket.AF_UNIX,socket.SOCK_STREAM);a.close();b.close()\n  else:\n   a=socket.socket(socket.AF_INET,socket.SOCK_STREAM);a.close()\n  print(json.dumps(dict(kind=kind,allowed=True)))\n except OSError as e:print(json.dumps(dict(kind=kind,allowed=False,errno=e.errno,code=errno.errorcode[e.errno])))"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.116,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "{\"kind\": \"pipe\", \"allowed\": true}\n{\"kind\": \"socketpair\", \"allowed\": true}\n{\"kind\": \"socket\", \"allowed\": false, \"errno\": 1, \"code\": \"EPERM\"}\n",
+      "stderr": "",
+      "configSha256": "e78a3985167361fa83086b47f71ed0c612f98fbc57784c5fd20fb494954f67e7",
+      "codexHomeFreshBeforeConfig": true,
+      "codexHomeFilesAfter": [
+        "config.toml",
+        "tmp/arg0-linux/codex-arg0RFlv0q/.lock",
+        "tmp/arg0-linux/codex-arg0RFlv0q/apply_patch",
+        "tmp/arg0-linux/codex-arg0RFlv0q/applypatch",
+        "tmp/arg0-linux/codex-arg0RFlv0q/codex-linux-sandbox"
+      ],
+      "gitMetadataAfter": false,
+      "skippedTests": [],
+      "scope": "diagnostic",
+      "codexHomeContainsAuthOrHistory": false
+    },
+    {
+      "id": "host-traces-sandbox-spawn",
+      "command": [
+        "/usr/bin/strace",
+        "-f",
+        "-s",
+        "128",
+        "-e",
+        "trace=process,network,file",
+        "-o",
+        "<RUNTIME>/outer.strace",
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "node",
+        "--eval",
+        "const c=require('node:child_process').spawnSync(process.execPath,['--eval',\"console.log('CHILD_EXECUTED')\"],{encoding:'utf8'});console.log(JSON.stringify({status:c.status,error:c.error?.code,stdout:c.stdout,stderr:c.stderr}))"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.547,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "{\"status\":0,\"error\":\"EPERM\",\"stdout\":\"\",\"stderr\":\"\"}\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "diagnostic"
+    },
+    {
+      "id": "host-unix-socket-operations",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import errno,json,socket\nfor op in ['getsockname','setsockopt','shutdown']:\n a,b=socket.socketpair(socket.AF_UNIX,socket.SOCK_STREAM)\n try:\n  if op=='getsockname':a.getsockname()\n  elif op=='setsockopt':a.setsockopt(socket.SOL_SOCKET,socket.SO_RCVBUF,65536)\n  else:a.shutdown(socket.SHUT_WR)\n  print(json.dumps(dict(operation=op,allowed=True)))\n except OSError as e:print(json.dumps(dict(operation=op,allowed=False,errno=e.errno,code=errno.errorcode[e.errno])))\n finally:a.close();b.close()"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.032,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "{\"operation\": \"getsockname\", \"allowed\": true}\n{\"operation\": \"setsockopt\", \"allowed\": true}\n{\"operation\": \"shutdown\", \"allowed\": true}\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "diagnostic"
+    },
+    {
+      "id": "sandbox-unix-socket-operations",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc26",
+        "/usr/bin/python3",
+        "-c",
+        "import errno,json,socket\nfor op in ['getsockname','setsockopt','shutdown']:\n a,b=socket.socketpair(socket.AF_UNIX,socket.SOCK_STREAM)\n try:\n  if op=='getsockname':a.getsockname()\n  elif op=='setsockopt':a.setsockopt(socket.SOL_SOCKET,socket.SO_RCVBUF,65536)\n  else:a.shutdown(socket.SHUT_WR)\n  print(json.dumps(dict(operation=op,allowed=True)))\n except OSError as e:print(json.dumps(dict(operation=op,allowed=False,errno=e.errno,code=errno.errorcode[e.errno])))\n finally:a.close();b.close()"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.108,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "{\"operation\": \"getsockname\", \"allowed\": false, \"errno\": 1, \"code\": \"EPERM\"}\n{\"operation\": \"setsockopt\", \"allowed\": false, \"errno\": 1, \"code\": \"EPERM\"}\n{\"operation\": \"shutdown\", \"allowed\": false, \"errno\": 1, \"code\": \"EPERM\"}\n",
+      "stderr": "",
+      "configSha256": "785c4a63ce39099f8aa208bc8e7220ed9fadd8a6092a056130f6c0e50e9385ca",
+      "codexHomeFreshBeforeConfig": true,
+      "codexHomeFilesAfter": [
+        "config.toml",
+        "tmp/arg0-linux/codex-arg0bsMyj5/.lock",
+        "tmp/arg0-linux/codex-arg0bsMyj5/apply_patch",
+        "tmp/arg0-linux/codex-arg0bsMyj5/applypatch",
+        "tmp/arg0-linux/codex-arg0bsMyj5/codex-linux-sandbox"
+      ],
+      "gitMetadataAfter": false,
+      "skippedTests": [],
+      "scope": "diagnostic",
+      "codexHomeContainsAuthOrHistory": false
+    },
+    {
+      "id": "repository-npm-test",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 13.372,
+      "counts": {
+        "tests": 64,
+        "suites": 0,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTests": [],
+      "stdout": "\n> jcv-courses@0.0.0 test\n> npm run test:games && npm run check:frozen\n\n\n> jcv-courses@0.0.0 test:games\n> node --test --test-concurrency=1 \"lecture/新手投資講座/game-live/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/live-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/real-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/server.test.mjs\" \"lecture/新手投資講座/presenter-sync/server.test.mjs\"\n\n✔ public state does not leak options, future prices, or unchosen news (67.612756ms)\n✔ teacher control and actions work without a login or bearer token (25.472588ms)\n✔ opening price can be set only while ready and reset restores the rounds initial price (31.056309ms)\n✔ invalid opening prices are rejected without advancing revision (63.605357ms)\n✔ five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides (80.520355ms)\n✔ settlement price is required and must be a positive number without advancing revision on rejection (81.365906ms)\n✔ state survives restart and reset advances revision (24.451018ms)\n✔ same-origin CORS and body limit are enforced (14.11892ms)\n✔ direct entry through a symlink starts the real HTTP server (106.683275ms)\n✔ requires the server invite to create a room, then only the room key (76.909296ms)\n✔ refuses to start without a valid invite (1.55571ms)\n✔ requires the room and write key for state and private notes (41.342438ms)\n✔ isolates multiple rooms and reclaims expired rooms (38.374428ms)\n✔ caps active rooms at 16 without changing existing rooms (112.462464ms)\n✔ accepts only 1–44 and persists revisions across restart (42.382578ms)\n✔ rejects oversized, malformed, query credentials and cross-origin requests (20.851229ms)\n✔ serves deck and notes shell with self-connect CSP and no-store (6.143629ms)\n✔ five rounds publish teacher-selected news and quoted price together; other news stays private until finish (187.423211ms)\n✔ five-by-two suggested prices are host-only, manual, and include two counter-news moves (36.675308ms)\n✔ quoted price is visible before order and is its exact fill; quarter uses 250,000 starting capital (36.345107ms)\n✔ 20% warning is server enforced; unaffordable quarter buy is rejected without spending an action (58.745437ms)\n✔ four executed buy/sell actions total; hold is free, with no groups or public scoreboard (136.348293ms)\n✔ mounted /live routes reuse existing 8794 server and isolate files/state (44.639768ms)\n✔ live player record survives service restart; reset requires explicit typed confirmation (53.518707ms)\n✔ one current-round reopen restores every ledger, clears orders, then permits corrected quote and resubmission (128.756223ms)\n✔ corrupt live-state in a separate server process gives only /live 503 while six-round API still serves (132.110543ms)\n✔ five stages are r1, r2, r4, r5, r6 and every trade price equals the TWSE bar (269.515646ms)\n✔ a price that drifts from the TWSE bar stops the game from starting (4.54848ms)\n✔ no future price, stock identity, main identity or undisclosed news leaks before its time (272.939557ms)\n✔ 20 lots are conserved in randomized games, across three independent views (4594.291567ms)\n✔ a state file that breaks the 20-lot total is refused at startup (48.996708ms)\n✔ four trades counts only filled trades; a lost lottery or missing cash does not consume one (293.738696ms)\n✔ lottery clears in one batch, puts last round losers first, and sells the main release before the pool (1356.891944ms)\n✔ unsold main release returns to the main player; sells refill the pool for same-round buyers (87.517776ms)\n✔ delayed news: hidden in its own stage, labelled when published next stage, capped at two, never in the last stage (141.676523ms)\n✔ the last stage cannot be delayed even when delays are left (124.902444ms)\n✔ host proxies an absent main player: publish, release nothing, and the main player cannot act afterwards (153.209903ms)\n✔ main draw: needs two players, happens once, uses the random source, and roles cannot cross (58.839307ms)\n✔ reopen restores the exact pre-settlement books once; reset needs typed confirmation (101.170105ms)\n✔ ranking excludes the main player and late joiners and shows lottery luck (172.627071ms)\nreal-mode initialization failed; other games remain available Error: invalid state\n    at validateState (file://<TASK_WORKTREE>/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:94:274)\n    at createRealGameHandler (file://<TASK_WORKTREE>/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:296:3)\n    at createStockGameServer (file://<TASK_WORKTREE>/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/server.mjs:250:17)\n    at TestContext.<anonymous> (file://<TASK_WORKTREE>/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.test.mjs:351:18)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Test.run (node:internal/test_runner/test:1110:7)\n    at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)\n✔ mounted beside the other games: a broken real-mode state or module leaves six-round and live games running (238.035618ms)\n✔ public API and static whitelist hide all future prices and verdicts before settlement (128.602734ms)\n✔ join, reconnect, one current allocation, and unauthenticated host rejection (79.073356ms)\n✔ six rounds execute at hidden next open; hold is default; final delayed mark determines wealth winner (180.602271ms)\n✔ quarter actions spend available cash and sell existing shares at the next open (71.388967ms)\n✔ buying a quarter with no available cash records zero shares traded (78.791126ms)\n✔ quarter actions also update the normalized comeback book without whole-share rounding (119.273804ms)\n✔ cash target sells at open, late joins are unranked, and false answer wins the separate fact award (186.474141ms)\n✔ a correct rumor answer alone does not earn the fact award without six explicit orders (115.067124ms)\n✔ comeback baseline uses R4 execution open before orders, so an upward gap cannot favor existing holders (155.007932ms)\n✔ real Wan Hai prices: identical R4–R6 decisions tie on the normalized comeback book despite earlier holdings (206.51365ms)\n✔ comeback half means half cash and half fractional shares; reset clears both comeback records (94.132415ms)\n✔ R4+ persisted state missing comeback book fails closed instead of inventing results (72.808477ms)\n✔ state persists through restart and host action rejects stale phase without a revision race from player orders (57.854557ms)\n✔ the shipped Wan Hai case reveals six real executions only after each decision closes (146.820993ms)\n✔ older pre-R4 lobby state migrates without losing its revision or players (16.680439ms)\n✔ reset replaces a legacy state without carrying poolLots into the new lobby (6.73615ms)\n✔ scenario gate verifies every branch, next session, initial cash and chronology (3.2385ms)\n✔ four-factor labels are validated but hidden until the final reveal (2.686729ms)\n✔ all 32 branch paths advance with nonnegative accounts and use the next trading day after round five (34.806529ms)\n✔ orders require integer lots, use cash and holdings, and record partial fills (3.48627ms)\n✔ phase conflicts, main-only choice, and concurrent guesses (2.403759ms)\n✔ HTTP responses and static assets do not expose unchosen/future card before finish (120.817394ms)\n✔ 20 simultaneous orders and guesses accept one shared revision; settled public state has no rankings (474.869857ms)\nℹ tests 64\nℹ suites 0\nℹ pass 64\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 12622.364837\n\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "repository-regression"
+    },
+    {
+      "id": "repository-check-frozen",
+      "command": [
+        "npm",
+        "run",
+        "check:frozen"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.249,
+      "counts": {},
+      "failedTests": [],
+      "stdout": "\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n",
+      "stderr": "",
+      "skippedTests": [],
+      "scope": "repository-regression"
+    }
+  ],
+  "snapshots": [
+    {
+      "version": "before",
+      "commit": "083fbd81a613ed012dc32ec7a127c2027d15283f",
+      "testSha256Before": "d04a886cdb26486781a390bb0511964f906e9b5bd9f1385223e40a759b422063",
+      "lockSha256": "f19d0701d1a09ddd46813aa7d106999e8377759c98a52eb32dd7fdf020142af1",
+      "testSha256After": "d04a886cdb26486781a390bb0511964f906e9b5bd9f1385223e40a759b422063",
+      "e2eTrackedSourceComparison": {
+        "files": 36,
+        "mismatches": []
+      }
+    },
+    {
+      "version": "after",
+      "commit": "77dc2beb276cfc295ac59561db2757b8f733f996",
+      "testSha256Before": "1e3472d4752a4332f5fa7739c2afefe5612593363c54ac6932d5a6017cc29643",
+      "lockSha256": "f19d0701d1a09ddd46813aa7d106999e8377759c98a52eb32dd7fdf020142af1",
+      "testSha256After": "1e3472d4752a4332f5fa7739c2afefe5612593363c54ac6932d5a6017cc29643",
+      "e2eTrackedSourceComparison": {
+        "files": 36,
+        "mismatches": []
+      }
+    }
+  ],
+  "modelSessionsStarted": 0,
+  "environment": {
+    "node": "v24.13.1",
+    "codex": "codex-cli 0.167.2",
+    "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+    "kernel": "7.0.0-1014-gcp",
+    "outerEnvironment": {
+      "PATH": "<NODE_DIR>/bin:/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "HOME": "<HOST_HOME>"
+    },
+    "harnessTemplateSha256": "f51e7c6f447f50a323e26aafdf115bdac81a65a39ad286abc4fb31fe90765570",
+    "jc25RunnerSha256": "b189edc880a95a9a0ecdaa98a56bea6540869def7f7fd974222e8f67f76c09e0"
+  },
+  "cleanup": {
+    "snapshots": [
+      {
+        "snapshot": "before-snapshot",
+        "sizeBeforeRemoval": "1.8G\t<RUNTIME>/before-snapshot",
+        "removed": true
+      },
+      {
+        "snapshot": "after-snapshot",
+        "sizeBeforeRemoval": "1.8G\t<RUNTIME>/after-snapshot",
+        "removed": true
+      }
+    ],
+    "dfCommand": [
+      "df",
+      "-h",
+      "/"
+    ],
+    "dfOutput": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       242G  177G   65G  74% /\n",
+    "recordedAt": "2026-11-13T00:07:21.647497+00:00"
+  },
+  "method": {
+    "baseTaskCommit": "1c874d88947250454ccc20e5673b3402f75cd1d6",
+    "snapshotPreparation": [
+      "git archive <commit> streamed through tarfile into <WORK> under this task .tmp",
+      "npm ci --ignore-scripts, only inside each snapshot, outside native sandbox",
+      "Run host direct, host --test, sandbox direct, sandbox --test sequentially at the same WORK path",
+      "Rename completed snapshot before archiving the next version at WORK; restore after snapshot for follow-up controls",
+      "Compare all 36 tracked scripts/imap/e2e source files with the respective Git commit before cleanup"
+    ],
+    "installEnvironment": {
+      "PATH": "<NODE_DIR>/bin:/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "HOME": "<RUNTIME>/npm-home",
+      "NPM_CONFIG_USERCONFIG": "/dev/null"
+    },
+    "sandboxEnvironment": "Same minimal host environment plus a fresh CODEX_HOME for every native invocation; no inherited token/proxy/NODE_OPTIONS/LD_* variables",
+    "sandboxConfigTemplate": "harness-config.example.toml",
+    "profile": "harness",
+    "filesystem": {
+      ":root": "deny",
+      ":minimal": "read",
+      "additionalReadable": [
+        "<NODE_DIR>",
+        "<CODEX_BINARY>"
+      ],
+      "hostWritable": [
+        "<WORK>"
+      ]
+    },
+    "networkEnabled": false,
+    "privateTmp": "mkdir -p /tmp in the sandbox invocation, matching JC-25",
+    "testReporter": "Node v24 default spec reporter, summary parsed from actual ℹ lines; --test failure may be a file-level count, not inner test count",
+    "models": "No model session was used for preparation, tests or native diagnostics. Required delivery review is separate."
+  },
+  "conclusion": {
+    "attribution": "SANDBOX_CAUSED",
+    "fixed": false,
+    "bug": "Node child-process stdio uses AF_UNIX socketpairs; creation succeeds, but getsockname/setsockopt/shutdown return EPERM under this native no-network profile. spawnSync returns error.code=EPERM alongside status=0 and empty output. The preload test checks status then parses empty stdout.",
+    "notProductRegression": "Both historical versions pass all fingerprint tests on the host with the same clean environment.",
+    "configurationCorrectionAttempts": [],
+    "configurationCorrectionStatus": "No compliant path/environment correction established; no permissions changed. Stop at diagnosed, not fixed. The two failed-fix limit was not reached because no candidate setting correction was attempted.",
+    "competitionReadiness": "Do not use this exact sandbox/profile fingerprint result as a fair AI-code comparison yet.",
+    "skipExplanation": "After-version supportsConfig probes node --help through spawnSync with piped output. Empty sandbox output falsely disables the real config-file preload test; host does not skip it."
+  },
+  "trace": {
+    "commandRunId": "host-traces-sandbox-spawn",
+    "tracerRunsOutsideSandbox": true,
+    "categories": "process,network,file (no file read payloads)",
+    "note": "Tracing from inside sandbox failed PTRACE_TRACEME EPERM; failure retained as diagnostic evidence. Host tracer then observed the unchanged sandbox.",
+    "excerpt": [
+      "2560805 socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0, [7, 8]) = 0",
+      "2560848 socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [22, 23]) = 0",
+      "2560848 setsockopt(22, SOL_SOCKET, SO_RCVBUF, [65536], 4) = -1 EPERM (Operation not permitted)",
+      "2560848 setsockopt(22, SOL_SOCKET, SO_SNDBUF, [65536], 4) = -1 EPERM (Operation not permitted)",
+      "2560848 socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [24, 25]) = 0",
+      "2560848 socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [26, 27]) = 0",
+      "2560848 shutdown(22, SHUT_WR)           = -1 EPERM (Operation not permitted)",
+      "2560858 getsockname(0, 0x7ffc16b177c0, [128]) = -1 EPERM (Operation not permitted)",
+      "2560858 getsockname(1, 0x7ffc16b177c0, [128]) = -1 EPERM (Operation not permitted)",
+      "2560858 getsockname(2, 0x7ffc16b177c0, [128]) = -1 EPERM (Operation not permitted)",
+      "2560858 getsockname(1, 0x7ffc16b13a00, [128]) = -1 EPERM (Operation not permitted)"
+    ]
+  },
+  "finishedAt": "2026-11-13T00:08:28.478949+00:00"
+}

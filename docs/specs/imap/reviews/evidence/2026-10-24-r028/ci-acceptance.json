@@ -1,0 +1,43 @@
+{
+  "runId": 40045796432,
+  "head": "f1fe50a7e66652ef83ab09ec942eabf4815bd1fb",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 120727102581,
+      "name": "quick-checks",
+      "conclusion": "success",
+      "runner_id": 116,
+      "runner_name": "jcv-ci-1-p4",
+      "started_at": "2026-10-24T02:21:58Z",
+      "completed_at": "2026-10-24T02:23:05Z"
+    },
+    {
+      "id": 120752585069,
+      "name": "imap-tests",
+      "conclusion": "success",
+      "runner_id": 117,
+      "runner_name": "jcv-ci-1-p4",
+      "started_at": "2026-10-24T02:24:40Z",
+      "completed_at": "2026-10-24T02:28:49Z"
+    }
+  ],
+  "actualCheckoutShaProven": "f1fe50a7e66652ef83ab09ec942eabf4815bd1fb",
+  "workflowSha": "f1fe50a7e66652ef83ab09ec942eabf4815bd1fb",
+  "logsSha256": "f8ffaf452a0ff82e009ca6bf6b53c52a49c3397e903009bdb8f9ffc975318902",
+  "testCountLines": [],
+  "suiteCounts": {
+    "quick-checks": {
+      "tests": 64,
+      "pass": 64,
+      "fail": 0,
+      "skipped": 0
+    },
+    "imap-tests": {
+      "tests": 556,
+      "pass": 556,
+      "fail": 0,
+      "skipped": 0
+    }
+  }
+}

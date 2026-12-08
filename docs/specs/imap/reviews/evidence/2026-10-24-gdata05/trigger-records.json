@@ -1,0 +1,130 @@
+[
+  {
+    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/22&response=json",
+    "rawSha256": "968961200b6563ca6d0aaa53d4378ee122a8a38c7d01a3689e3f871aa1a4a825",
+    "dataDateLabel": "2026-10-22(Thu)",
+    "fields": [
+      "代號",
+      "名稱",
+      "收盤",
+      "漲跌",
+      "開盤",
+      "最高",
+      "最低",
+      "均價",
+      "成交股數",
+      "成交金額(元)",
+      "成交筆數",
+      "最後買價",
+      "最後買量(張數)",
+      "最後賣價",
+      "最後賣量(張數)",
+      "發行股數",
+      "次日 參考價",
+      "次日 漲停價",
+      "次日 跌停價"
+    ],
+    "records": [
+      [
+        "2249",
+        "湧盛",
+        "68.20",
+        "+2.20",
+        "70.20",
+        "70.20",
+        "66.90",
+        "68.11",
+        "658,967",
+        "44,883,816",
+        "557",
+        "67.10",
+        "1",
+        "68.20",
+        "2",
+        "31,679,690",
+        "68.20",
+        "9995.00",
+        "0.01"
+      ]
+    ]
+  },
+  {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-22&end_date=2026-10-22",
+    "rawSha256": "f9ac4854c3499c7b85b281371c60468d5ae641a376b5a0007307231e01e8a153",
+    "dataDateLabel": "2026-10-22(Thu)",
+    "records": [
+      {
+        "date": "2026-10-22",
+        "stock_id": "2249",
+        "Trading_Volume": 658967,
+        "Trading_money": 44883816,
+        "open": 70.2,
+        "max": 70.2,
+        "min": 66.9,
+        "close": 68.2,
+        "spread": 2.2,
+        "Trading_turnover": 557
+      }
+    ]
+  },
+  {
+    "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-21&end_date=2026-10-21",
+    "rawSha256": "1be9b71a790c1e442bcaa40f47d0bc661703c6aedad09b800298acbe017e4b8b",
+    "dataDateLabel": "2026-10-21(Wed)",
+    "records": [
+      {
+        "date": "2026-10-21",
+        "stock_id": "2249",
+        "Trading_Volume": 70825,
+        "Trading_money": 5399780,
+        "open": 77.42,
+        "max": 77.9,
+        "min": 75.0,
+        "close": 77.8,
+        "spread": -1.18,
+        "Trading_turnover": 118
+      }
+    ]
+  },
+  {
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+    "rawSha256": "72143d444ddb8483d03e27f2f4f72e44ebcb52ad7967895bb8edee36fc364662",
+    "listingDateLabel": "2026-10-22(Thu)",
+    "records": [
+      {
+        "Date": "1151023",
+        "SecuritiesCompanyCode": "2249",
+        "CompanyName": "湧盛電機股份有限公司",
+        "CompanyAbbreviation": "湧盛",
+        "Registration": "－ ",
+        "SecuritiesIndustryCode": "05",
+        "Address": "3F., No.6, Central 4th Rd., Cianjhen Dist.Kaohsiung City,Taiwan(R.O.C.)",
+        "UnifiedBusinessNo.": "70849653",
+        "Chairman": "林麗玉",
+        "GeneralManager": "萬芸榮",
+        "Spokesman": "方宗琦",
+        "TitleOfSpokesman": "管理部協理",
+        "DeputySpokesperson": "江春枝",
+        "Telephone": "07-8228183",
+        "DateOfIncorporation": "20080825",
+        "DateOfListing": "20261022",
+        "ParValueOfCommonStock": "新台幣                 10.0000元",
+        "Paidin.Capital.NTDollars": "281596900",
+        "PrivateStock.shares": "0",
+        "PreferredStock.shares": "0",
+        "PreparationOfFinancialReportType": "1",
+        "StockTransferAgent": "凱基證券股份有限公司股務代理部",
+        "StockTransferAgentTelephone": "02-23892999",
+        "StockTransferAgentAddress": "10044 台北市重慶南路1段2號5樓",
+        "AccountingFirm": "安侯建業聯合會計師事務所",
+        "CPA.CharteredPublicAccountant.First": "陳永祥",
+        "CPA.CharteredPublicAccountant.Second": "高鈺倫",
+        "Symbol": "YOUNG SHINE",
+        "Fax": "07-8228178",
+        "EmailAddress": "invest@young-shine.com.tw",
+        "WebAddress": "https://www.young-shine.com.tw/",
+        "IssueShares": "28159690"
+      }
+    ]
+  }
+]

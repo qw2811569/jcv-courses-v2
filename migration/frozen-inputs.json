@@ -1,0 +1,1507 @@
+{
+  "version": 1,
+  "product": "jcv-courses",
+  "capturedAt": "2026-10-07T13:08:36.121914+00:00",
+  "sourceRoot": "/home/chenkuichen/app/test/docs/self-media",
+  "sourceHead": "84e7cbdfbbe5c045e184841a3e41385f6236322b",
+  "sourceBytes": "working-tree bytes at capture time (includes uncommitted/untracked); sourceGitState marks each file against sourceHead",
+  "canonical": "NOT canonical. P5 research canonical stays in self-media (sourceHead above); P3 files stay canonical in self-media podcast/. These are frozen teaching inputs for P4 builds/checks only.",
+  "layout": {
+    "frozenRoot": "frozen-inputs/self-media-84e7cbd",
+    "why": "P5 modules derive their root by walking up to a directory containing docs/self-media (sync-r80/sync-r82) or by counting 7 parents (research-coverage-view). Keeping the original P1-shaped nesting under frozenRoot makes every such derivation stop at frozenRoot, never at an outer workspace.",
+    "symlinks": {
+      "stock-reports": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports",
+      "podcast": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast",
+      "frozen-inputs/self-media-84e7cbd/docs/self-media/lecture": "../../../../lecture"
+    },
+    "consumerRelative": "lecture/新手投資講座 keeps its original ../../stock-reports and ../../podcast literals"
+  },
+  "writers": [
+    {
+      "script": "lecture/新手投資講座/build-course-materials.mjs",
+      "calls": [
+        "sync-r18-reprice.mjs",
+        "sync-r80-hantang.mjs",
+        "sync-r82-yageo-zerone.mjs"
+      ],
+      "effect": "P5 sync rewrites rows marked rewrittenByCourseRun inside the frozen copy and lecture/新手投資講座/research-model-manifest.json (via the lecture symlink). Idempotent on this snapshot: bytes unchanged after a full run (verified in sandbox baseline-B). npm run check:frozen detects any drift."
+    },
+    {
+      "script": "lecture/新手投資講座/sync-pen-projection.mjs",
+      "effect": "regenerates podcast/產業地圖/pen-market-game.html (P4 copy)"
+    },
+    {
+      "script": "lecture/新手投資講座/check-owner-status-behavior.mjs",
+      "effect": "temporarily mutates two proof-extension .md files and restores them (temp-mutation.mjs)"
+    }
+  ],
+  "selection": "minimal closure = files actually opened (strace) by run-all-checks + build entry scripts in an original-layout sandbox, plus existing static path literals; 0 directory listings under these trees, so partial copy does not change readdir results",
+  "files": [
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast/course-transfer-current.md",
+      "consumerPath": "podcast/course-transfer-current.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/podcast/course-transfer-current.md",
+      "sha256": "a42306e3f0639dcae493375c9e162b44dfe51bd179b93e439703b621a09a888c",
+      "size": 38199,
+      "owner": "P3",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-cross-doc-facts.mjs",
+        "lecture/新手投資講座/check-current-course-sync.mjs",
+        "lecture/新手投資講座/check-final-checklist.mjs",
+        "lecture/新手投資講座/check-owner-requirements.mjs",
+        "lecture/新手投資講座/check-user-requirements-consistency.mjs",
+        "lecture/新手投資講座/u01-u70-landing-manifest.json"
+      ],
+      "note": "Podcast→課程交接檔（P3 撰寫）；課程 check 只讀"
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast/data/shared-research/versions/434fa55cf7b7df34b1a5b3b4b9e74cb84d982e2cb7c6cb0c7e8aba71933f8f6a.json",
+      "consumerPath": "podcast/data/shared-research/versions/434fa55cf7b7df34b1a5b3b4b9e74cb84d982e2cb7c6cb0c7e8aba71933f8f6a.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/podcast/data/shared-research/versions/434fa55cf7b7df34b1a5b3b4b9e74cb84d982e2cb7c6cb0c7e8aba71933f8f6a.json",
+      "sha256": "c1d7db0503667681eca9b118b3a5bbfcb10e44e95d1a0482a5882fb09c511a3c",
+      "size": 118376,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-prep-sync.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast/ep50/event-forward-register.json",
+      "consumerPath": "podcast/ep50/event-forward-register.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/podcast/ep50/event-forward-register.json",
+      "sha256": "6c17cce0871b0e86e8fa4e40ac03ee834cac5aa3dd6c328507e3138edc0d8ddd",
+      "size": 3169,
+      "owner": "P3",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/checkpoint-settlement-manifest.json",
+        "lecture/新手投資講座/cold-archive-manifest-2026-09-30.json"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast/ep52/event-review-verdicts.json",
+      "consumerPath": "podcast/ep52/event-review-verdicts.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/podcast/ep52/event-review-verdicts.json",
+      "sha256": "6b80fefd2414f4c0be6372db776929acc9c7f6f94cf160c2b4f250f89a237ec1",
+      "size": 5152,
+      "owner": "P3",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-episode-checkpoint-settlement.mjs",
+        "lecture/新手投資講座/checkpoint-settlement-manifest.json",
+        "lecture/新手投資講座/cold-archive-manifest-2026-09-30.json"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast/industry-map-roadmap.md",
+      "consumerPath": "podcast/industry-map-roadmap.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/podcast/industry-map-roadmap.md",
+      "sha256": "5e93b51b1f795f046d9be2a8a0aa4de0711002a29c5c3ec4a3a6d8a4634438cb",
+      "size": 41812,
+      "owner": "P3",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-modified",
+      "consumers": [
+        "lecture/新手投資講座/check-final-checklist.mjs",
+        "lecture/新手投資講座/u01-u70-landing-manifest.json"
+      ],
+      "note": "週三系列課表／狀態（P3）；check-final-checklist 只讀"
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast/wednesday-artifact.md",
+      "consumerPath": "podcast/wednesday-artifact.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/podcast/wednesday-artifact.md",
+      "sha256": "041573124bf38df6ca60bffc8330ef22f817c5d7ebe1e5eaeb1f3d0c94b3572f",
+      "size": 24137,
+      "owner": "P3",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-modified",
+      "consumers": [
+        "lecture/新手投資講座/check-final-checklist.mjs",
+        "lecture/新手投資講座/u01-u70-landing-manifest.json"
+      ],
+      "note": "週三 Artifact 紀錄（P3）；check-final-checklist 只讀"
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast/產業地圖/course-plan.md",
+      "consumerPath": "podcast/產業地圖/course-plan.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/podcast/產業地圖/course-plan.md",
+      "sha256": "dc7876589191675c07b50d6128c38b1f2fd9be4936bebb1b973ebd3ebc5aefd8",
+      "size": 45234,
+      "owner": "P4",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-prep-sync.mjs",
+        "lecture/新手投資講座/verify-private-coach.mjs"
+      ],
+      "note": "講座教案（candidate-v5 D3 判給 P4）；產業地圖逐檔 manifest 完成前，原 self-media 位置仍是 canonical，這裡只是 frozen 副本"
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast/產業地圖/index.html",
+      "consumerPath": "podcast/產業地圖/index.html",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/podcast/產業地圖/index.html",
+      "sha256": "863f579e6bd3e3cedd0a41bd2c06bccbc97772c014031aea304a824807463b35",
+      "size": 43835,
+      "owner": "P3",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-modified",
+      "consumers": [
+        "lecture/新手投資講座/check-prep-sync.mjs",
+        "lecture/新手投資講座/check-user-requirements-consistency.mjs"
+      ],
+      "note": "週三產業地圖週更頁（P3）；課程 check 只讀它比對"
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast/產業地圖/pen-market-game.html",
+      "consumerPath": "podcast/產業地圖/pen-market-game.html",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/podcast/產業地圖/pen-market-game.html",
+      "sha256": "e502c5b7e2c6275b6f90ab5e71fed7b5e44cc84d81825c1c3aa2cc9a80455ed1",
+      "size": 7693,
+      "owner": "P4",
+      "status": "p4-generated-copy",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929.mjs",
+        "lecture/新手投資講座/build-course-hub.mjs",
+        "lecture/新手投資講座/build-course-materials.mjs",
+        "lecture/新手投資講座/build-story-game.mjs",
+        "lecture/新手投資講座/capture-r70-game.mjs",
+        "lecture/新手投資講座/check-current-course-sync.mjs",
+        "lecture/新手投資講座/check-final-checklist.mjs",
+        "lecture/新手投資講座/check-pen-market-game.mjs",
+        "lecture/新手投資講座/check-shipped-materials.mjs",
+        "lecture/新手投資講座/check-valuation-units.mjs",
+        "lecture/新手投資講座/current-materials-manifest.json",
+        "lecture/新手投資講座/refresh-current-manifest.mjs",
+        "lecture/新手投資講座/sync-pen-projection.mjs",
+        "lecture/新手投資講座/verify-live-mobile-r46.mjs",
+        "lecture/新手投資講座/verify-pen-market-projection.cjs",
+        "lecture/新手投資講座/課堂主稿.json"
+      ],
+      "note": "遊戲投影公開副本；由 lecture/新手投資講座/sync-pen-projection.mjs 從 一支筆市場遊戲-投影版.html 產生（P4 產物，放在原 P3 目錄位置以保留相對路徑）"
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/derived/stocks.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/derived/stocks.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/derived/stocks.json",
+      "sha256": "941c6d5bfceb6750372bd57b2a5ea708cb36a7c622f045318af84e212fa44873",
+      "size": 8619052,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929-route.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/direction-score-inputs.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/direction-score-inputs.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/direction-score-inputs.json",
+      "sha256": "24fe6ddf2bb91a5e63348bf774ca801db047a55b9e84852e439380900e1b5ede",
+      "size": 82213,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-user-requirements-consistency.mjs",
+        "lecture/新手投資講座/factor-status-view.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs"
+      ],
+      "rewrittenByCourseRun": true
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/price-factor-overlay-20260929.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/price-factor-overlay-20260929.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/price-factor-overlay-20260929.json",
+      "sha256": "1a0c67cf2de969d30b6ddc9dfe3d369412a2c133628526927f2d735c0ef320e0",
+      "size": 1827,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/research-coverage-view.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/research-coverage-view.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/research-coverage-view.mjs",
+      "sha256": "54f9988eb81b87084ef2ee176f67567daa93a5d771eca74a05170077b8ab840d",
+      "size": 2947,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/factor-status-view.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-engine.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-engine.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-engine.mjs",
+      "sha256": "52d9e92a8fb2f0c2aae229f8d1f55e05083ade030787e6885666412b2bedee8f",
+      "size": 6281,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929.mjs",
+        "lecture/新手投資講座/build-course-materials.mjs",
+        "lecture/新手投資講座/factor-status-view.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-view.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-view.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-view.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-view.mjs",
+      "sha256": "84bb0e94aa09a287ebb64301ad34304b002d41e1b511c277c2b4ff0c1420d712",
+      "size": 14682,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/build-course-materials.mjs",
+        "lecture/新手投資講座/factor-status-view.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/turn-factor-overlay-20260927.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/turn-factor-overlay-20260927.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/turn-factor-overlay-20260927.json",
+      "sha256": "69f1c1342a8525c21a448250f7c358494602bb413d15e572df798cde0f8c9cb2",
+      "size": 3806,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json",
+      "sha256": "939a835d32a8adb28e78cdf9b8843525748034638719856f77c81505d6256da1",
+      "size": 52407,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/research-model-manifest.json"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json",
+      "sha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+      "size": 23260,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/research-model-manifest.json"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json",
+      "sha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+      "size": 18031,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/research-model-manifest.json"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json",
+      "sha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+      "size": 21050,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/research-model-manifest.json"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r18-reprice.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r18-reprice.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r18-reprice.mjs",
+      "sha256": "3f4eb033c687f656e31689698ef7bba21468b18203dcb180570bbbb83cac4822",
+      "size": 4134,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/build-course-materials.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs",
+      "sha256": "cfeb6bc149d7ed1e43856415ad1455157fe70ebe5cd4e2a0a4cf4b8be051f80d",
+      "size": 13688,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/build-course-materials.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs",
+      "sha256": "29ae0810d5cb43e0c6ddc5fc9d4812850c80f2b3fe4795560bffd2f2ae0e1f5c",
+      "size": 27448,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/build-course-materials.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-assumptions.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-assumptions.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-assumptions.json",
+      "sha256": "40e51caf5330802d95c8ba104781c95dc50961a64728e525e7bb26216117d14c",
+      "size": 6546,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json",
+      "sha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+      "size": 40531,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-content-seams.mjs",
+        "lecture/新手投資講座/research-model-manifest.json"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-response-to-root-r2.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-response-to-root-r2.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-response-to-root-r2.md",
+      "sha256": "56f0eabdf25d11fcbada086903961e48a6987083d9f1d7d222554485f7cf3eae",
+      "size": 17568,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-owner-requirements.mjs",
+        "lecture/新手投資講座/check-owner-status-behavior.mjs"
+      ],
+      "rewrittenByCourseRun": true
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-sources/daiwa-3017-20260910.html",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-sources/daiwa-3017-20260910.html",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-sources/daiwa-3017-20260910.html",
+      "sha256": "309f6b75ead4d0040e8c96d4bf781e4b095dda4df45d08f99f96ee40cc831346",
+      "size": 135384,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/conditional-candidate-basket-20260918.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/conditional-candidate-basket-20260918.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/conditional-candidate-basket-20260918.json",
+      "sha256": "64744d6806772a6511afc777e21bcce092c27a1dbf98a41f4721771e560cb2fc",
+      "size": 8432,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-candidate-board-mutation.mjs",
+        "lecture/新手投資講座/check-candidate-board.mjs",
+        "lecture/新手投資講座/check-conditional-appendix-mutation.mjs",
+        "lecture/新手投資講座/check-conditional-appendix.mjs",
+        "lecture/新手投資講座/check-conditional-surface-mutation.mjs",
+        "lecture/新手投資講座/check-conditional-surface.mjs",
+        "lecture/新手投資講座/check-final-checklist.mjs",
+        "lecture/新手投資講座/check-owner-requirements.mjs",
+        "lecture/新手投資講座/check-run-all-wiring-mutation.mjs",
+        "lecture/新手投資講座/check-user-requirements-consistency.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json",
+      "sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331",
+      "size": 8917,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-conditional-appendix.mjs",
+        "lecture/新手投資講座/research-model-manifest.json",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs"
+      ],
+      "rewrittenByCourseRun": true
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/method-independent-proof-review.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/method-independent-proof-review.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/method-independent-proof-review.md",
+      "sha256": "41bdf6e411272ba6b506cbaaaa72bfb622ca9b1bb2250f1be4196a929aa3e453",
+      "size": 13399,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-owner-requirements.mjs",
+        "lecture/新手投資講座/check-owner-status-behavior.mjs"
+      ],
+      "rewrittenByCourseRun": true
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/original-candidates-price-20260916.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/original-candidates-price-20260916.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/original-candidates-price-20260916.json",
+      "sha256": "219dac3020fd1038954fce1874358fadb0233d202019e3215f3ac74a7312a40b",
+      "size": 1976,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-candidate-board.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/pec-common-window.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/pec-common-window.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/pec-common-window.json",
+      "sha256": "bc73acc0823f6f33bfd39d7a79bf4cf1484955a691a17bb2c63434b38245cd40",
+      "size": 2722,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/check-candidate-board.mjs",
+        "lecture/新手投資講座/research-model-manifest.json",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/podcast-handoff-receipt.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/podcast-handoff-receipt.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/podcast-handoff-receipt.json",
+      "sha256": "05c92841ab1c0b93cd31bc59cd34cede6b564c9461f7f241651b870e823becfe",
+      "size": 1083,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-owner-requirements.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/price-verification.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/price-verification.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/price-verification.json",
+      "sha256": "12e921356b7903c510e8a507451174779a7aa2fe2e57a1cd17dae73f2f27007c",
+      "size": 1828,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-modified",
+      "consumers": [
+        "lecture/新手投資講座/check-candidate-board.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/comparison.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/comparison.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/comparison.json",
+      "sha256": "99ed3af0e921c5a8aa39189d6ca49ec523381bb8f047777bebbcb7c93639a350",
+      "size": 5826,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-conditional-appendix.mjs",
+        "lecture/新手投資講座/reprice-comparison.mjs",
+        "lecture/新手投資講座/research-model-manifest.json",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-approval.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-approval.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-approval.json",
+      "sha256": "0c91817b14ca98d439294ec3b5941698b5db37978d24084c124a7ff0689a2e79",
+      "size": 500,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-policy.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-policy.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs",
+      "sha256": "6ba2f970197d032a2f0ef52b3992164acb19e8719f8bc5131078816d133b912d",
+      "size": 4904,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/method-approval.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/method-approval.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/method-approval.json",
+      "sha256": "c481c13e78f5ea0e2e121b058f58b5363dd3ac5396429009aee73b3492ccd359",
+      "size": 605,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-approval.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-approval.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-approval.json",
+      "sha256": "4cf57c0658a617866173bac6d401f14cc65f6419570e84128e2c32a546666831",
+      "size": 691,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-policy.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-policy.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-policy.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-policy.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-policy.mjs",
+      "sha256": "bc78b5bcfcd60abddf0dfed9198365ab9776cb0b72fc07c0ec4e07296d9fcb3b",
+      "size": 6236,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/proposal.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/proposal.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/proposal.json",
+      "sha256": "87aaf7d9b4a6987d1b321637455157b8e4228018013e7f09263b50d916ec4194",
+      "size": 2539,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-policy.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/apply-current-valuations.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/root-method-decision.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/root-method-decision.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/root-method-decision.md",
+      "sha256": "cb3813b2c9253d34ffda228cc15282886e68d53da915898748c345fe56cdfcce",
+      "size": 2225,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/claude-review.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/claude-review.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/claude-review.md",
+      "sha256": "f1e8ce7cfb630bf5f5cbe133bd1604355b921fdeb1b57c9feb103ae8be645751",
+      "size": 1465,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-approval.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-approval.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-approval.json",
+      "sha256": "324b85a2139c1159e91714e80321e37b547c1c8fc0ce376054961e9364f6636a",
+      "size": 457,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-policy.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-policy.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-policy.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-policy.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-policy.mjs",
+      "sha256": "826de38eec820c600332af2693be8b66ee923b0e00d07b64a6c90abe71d5bff1",
+      "size": 4447,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/seasonality-sensitivity.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/seasonality-sensitivity.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/seasonality-sensitivity.json",
+      "sha256": "550621e941bdf7656a0e709fa1ab1441f050a09313aa95320b40a5c4aabc67a7",
+      "size": 722,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-policy.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/verified-inputs.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/verified-inputs.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/verified-inputs.json",
+      "sha256": "aba48e92e45ac1c7f6cd860617bb96e621a83784d6fc229105d1886b201629b7",
+      "size": 584,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-policy.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+      "sha256": "dc893484e1cf3354684e031006918a22fb2321207fff49d8b3f5f1971be3055b",
+      "size": 21649,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-direction-evidence-matrix.mjs",
+        "lecture/新手投資講座/check-owner-requirements.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "size": 60899,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-modified",
+      "consumers": [
+        "lecture/新手投資講座/check-candidate-board.mjs",
+        "lecture/新手投資講座/check-content-seams.mjs",
+        "lecture/新手投資講座/check-research-support-claims.mjs",
+        "lecture/新手投資講座/課堂主稿.json",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r18-reprice.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r72-fixed-model-reprice-20260918.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r72-fixed-model-reprice-20260918.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r72-fixed-model-reprice-20260918.json",
+      "sha256": "571b158d8e6f4b91a8af96888508ebc2911ae56907e1bec70b1d5d019646d975",
+      "size": 81432,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/reprice-comparison.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r18-reprice.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs"
+      ],
+      "rewrittenByCourseRun": true
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r72-fixed-model-reprice-20260918.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r72-fixed-model-reprice-20260918.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r72-fixed-model-reprice-20260918.md",
+      "sha256": "2ddeb941f696226061c8c19a004c3547394a8ca6063382c695aa3b0117259b38",
+      "size": 11094,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r18-reprice.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs"
+      ],
+      "rewrittenByCourseRun": true
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-visco-bridge.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-visco-bridge.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-visco-bridge.json",
+      "sha256": "2f91ba3a44e26e48bd6b11763903f146730ad8b96f89148023d0e9c134625a0f",
+      "size": 8981,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-course-materials.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r73-yageo-zerone-models.json",
+      "sha256": "e89cd66b87206d4ac697ec296e6d8a963a9345d733c6c950e619e55c9b7f7099",
+      "size": 26742,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-course-materials.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-contract.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-contract.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-contract.json",
+      "sha256": "04b2b0ff0c1b9d25261ef18d7bae6a1479d3440970c36bd6ae7fb4743524fe7e",
+      "size": 423,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/research-model-manifest.json",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs"
+      ],
+      "rewrittenByCourseRun": true
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-model.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-model.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-model.json",
+      "sha256": "ebd41060a8b3dfab93fc6704779842fb0296b66bc74a14a294a8e651d61379aa",
+      "size": 32718,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-2327-contract-view.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-2327-contract-view.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-2327-contract-view.json",
+      "sha256": "b324137e58a097abe61ca26914d48c8faa8fe5217bf492bda7470d9a1a3ca890",
+      "size": 664,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/research-model-manifest.json"
+      ],
+      "rewrittenByCourseRun": true
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-3029-contract-view.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-3029-contract-view.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-3029-contract-view.json",
+      "sha256": "9e0f85b964b00cfb07fdbe5a1f189de42f1ce5f4dcf0ee38c35584b2faf2c9e1",
+      "size": 649,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/research-model-manifest.json"
+      ],
+      "rewrittenByCourseRun": true
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json",
+      "sha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+      "size": 6394,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r84-visco/comparison.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r84-visco/comparison.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r84-visco/comparison.json",
+      "sha256": "5ec8dfe169f7160a0929f923a3a52ab92b2b73b1658490109ec1f546f5af0a82",
+      "size": 1902,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/check-conditional-appendix.mjs",
+        "lecture/新手投資講座/reprice-comparison.mjs",
+        "lecture/新手投資講座/research-model-manifest.json",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r80-hantang.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/pipeline/sync-r82-yageo-zerone.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+      "sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5",
+      "size": 1725631,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+      "sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0",
+      "size": 4705862,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r90-observer/observer-score-inputs.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r90-observer/observer-score-inputs.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r90-observer/observer-score-inputs.json",
+      "sha256": "bfde244d0666ad9b9ce21ddd3101bffc6e77a4e9c5c562cd6b024c424df44390",
+      "size": 88594,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/build-reviewed-scores.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/build-reviewed-scores.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/build-reviewed-scores.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/build-reviewed-scores.mjs",
+      "sha256": "f4addf8dad1cdc26f1cb1ac9491f69cbed76f7e28dc9932e6a4b6ff03f277fcb",
+      "size": 8996,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/catalyst-evidence.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/catalyst-evidence.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/catalyst-evidence.mjs",
+      "sha256": "270c5ddd4d3d3b3603d2787f1d98a9a772802b6fbf922f5bf2befea7227b7d79",
+      "size": 7600,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/build-reviewed-scores.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/evidence-policy.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/evidence-policy.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/evidence-policy.json",
+      "sha256": "139feeb86441699267cecbed09344f7d0e672fb19d2023d35c9228cbe7a29aa7",
+      "size": 5789,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/build-reviewed-scores.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/evidence-rows-draft.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/evidence-rows-draft.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/evidence-rows-draft.json",
+      "sha256": "59994e96b748d8e939a8a1a0d64f767b7d13928c13e275892fcdb7962e9baf25",
+      "size": 19911,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/build-reviewed-scores.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/group-a/raw/3491-cna-20260806.txt",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/group-a/raw/3491-cna-20260806.txt",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/group-a/raw/3491-cna-20260806.txt",
+      "sha256": "fd357da6e16b027810069e049bf3289cd92c55e4bcb8d8f7cc2a4a69ffafed36",
+      "size": 30837,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/1303-2026h1-presentation.txt",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/1303-2026h1-presentation.txt",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/1303-2026h1-presentation.txt",
+      "sha256": "a7511c3df03ff740597da80c9fb23af174cf458cd6bd5315224adfceea9ce3fa",
+      "size": 64558,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/1560-20260811-presentation.txt",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/1560-20260811-presentation.txt",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/1560-20260811-presentation.txt",
+      "sha256": "40e75d0e8278eb5ca632b0acc664e43c80a4036b7190238d739f0409b57f7e0d",
+      "size": 15770,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/2883-kgi-2026-h1-investor-presentation.txt",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/2883-kgi-2026-h1-investor-presentation.txt",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/2883-kgi-2026-h1-investor-presentation.txt",
+      "sha256": "3aa9c324e835f1742f57faae4f9fb1f5b85fa41cc4dbe5611beea7330362e3f4",
+      "size": 39644,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/3231-moneydj-20260909.web.txt",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/3231-moneydj-20260909.web.txt",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/3231-moneydj-20260909.web.txt",
+      "sha256": "a3e11efd8db78c9e47d386206365ff125ab95f98118733a662a43e2e07f1b368",
+      "size": 7986,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/6213-secondary-udn.text.txt",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/6213-secondary-udn.text.txt",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/6213-secondary-udn.text.txt",
+      "sha256": "e99b502ec1356f06826ec4886cc02d7a5210949d5897935e7db01bf0065228e2",
+      "size": 11849,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/6442-year-end-order-20260912.text.txt",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/6442-year-end-order-20260912.text.txt",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/6442-year-end-order-20260912.text.txt",
+      "sha256": "43366302c1b71f4fe7e086b4797191e1d989f9abcaad29ef86529f4b13b011be",
+      "size": 4962,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/6446-20260825-presentation.txt",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/6446-20260825-presentation.txt",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/6446-20260825-presentation.txt",
+      "sha256": "c4045cd99c9a7871e2dc346ad525404800d55a6a987cf14ceea51037878bc8f1",
+      "size": 21733,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/scenario-results.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/scenario-results.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/scenario-results.json",
+      "sha256": "4006ba67ee9d2dd90fba09160b7aa580e732c254d8c9fcb56c9b05db33a63b8c",
+      "size": 16252,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-policy.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/valuation-reference/yahoo-020650069.html",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/valuation-reference/yahoo-020650069.html",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/valuation-reference/yahoo-020650069.html",
+      "sha256": "1b16f8d067fe416ee284c12a9ee3caa13a8842098f623d0d38ad7c2c280df0e0",
+      "size": 460308,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r95-primary-outlook/3491-profit-sensitivity.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r95-primary-outlook/3491-profit-sensitivity.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r95-primary-outlook/3491-profit-sensitivity.json",
+      "sha256": "617658be3d5ae164ab700c6e455d924cf9afd5c0e768597ac1051cc454afedc1",
+      "size": 17521,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/3491-change-ledger.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/3491-change-ledger.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/3491-change-ledger.json",
+      "sha256": "975f7b84bb7c7f3e6e8de2b1e2f00c0e105b09824eb04240083773907d19fc02",
+      "size": 2430,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/adoption.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/adoption.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/adoption.json",
+      "sha256": "608db92a8b2d834fe7faee1d1c10df9adc0d428f4c0e4e98fd1b64fdc4f31d40",
+      "size": 1139,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/apply-current-valuations.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/apply-current-valuations.mjs",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/apply-current-valuations.mjs",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/apply-current-valuations.mjs",
+      "sha256": "eb419ce3b2902f47bb2b2f40807f5570eb411c6a9d1e3c411a4cfa4b8960764a",
+      "size": 2075,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/build-classroom-929.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/check-conditional-sensitivity.py",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/check-conditional-sensitivity.py",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/check-conditional-sensitivity.py",
+      "sha256": "41c5a3f2c723027fd17c5d2718a127a7e7ce39fff0198af85ba0094be689ac70",
+      "size": 1102,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/conditional-crosscheck.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/conditional-crosscheck.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/conditional-crosscheck.json",
+      "sha256": "b2a19dcf38a3245cb83a5733495241d8c5dbb6ea6a0085984bbbd20ad0233c2a",
+      "size": 2599,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/fairness-audit.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/fairness-audit.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/fairness-audit.md",
+      "sha256": "3c191998e4180a2aafd12940610c9f6281fbe80d0e346127428268bf4ca1ecd5",
+      "size": 5965,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/final-review.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/final-review.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/final-review.md",
+      "sha256": "41443677b8185eb6403dbdc75d627fa8ed0ecc84fd6a0c1f1758f989776767cb",
+      "size": 15380,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/proposal.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/proposal.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/proposal.json",
+      "sha256": "a2f7cc4fb2fde5c315ff742db9d12792698044fa0042919a0ca6c622261bcefc",
+      "size": 9256,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/observer-policy.mjs",
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/apply-current-valuations.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/review.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/review.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/review.md",
+      "sha256": "e9a788dec4d2b8bb6a55d519dcfaefde2436ea65ec4a949f0c29b51de5510d4f",
+      "size": 12328,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "lecture/新手投資講座/check-owner-requirements.mjs",
+        "lecture/新手投資講座/check-owner-status-behavior.mjs",
+        "lecture/新手投資講座/check-user-requirements-consistency.mjs",
+        "lecture/新手投資講座/cold-archive-manifest-2026-09-30.json",
+        "lecture/新手投資講座/deck-design.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/root-response.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/root-response.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/root-response.md",
+      "sha256": "3145b9942d363329a7c1b88e187bd6bf14693e2e8e7e57b9eb80337ee4ebe7f0",
+      "size": 1489,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/2330-financials-frozen.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/2330-financials-frozen.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/2330-financials-frozen.json",
+      "sha256": "30a5bb14f90a35d1ad026da7a93b99fea4bf36f958472957e07d0aa2fc0485cb",
+      "size": 27711,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-content-seams.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/2344-prices.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/2344-prices.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/2344-prices.json",
+      "sha256": "ab9dbe01e9ec933833ff3676eeaa505d4a9d0a737ce2743d477600e5daa8508b",
+      "size": 406,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/3231-prices.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/3231-prices.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/3231-prices.json",
+      "sha256": "54b1529ae9f53125b2de6b12a18ae0d3120fc9aa3c5f0036217075356cbcf140",
+      "size": 403,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/3661-prices.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/3661-prices.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/3661-prices.json",
+      "sha256": "538d9f1edde70fb6f5edb98aebe32c837aff8ece53d2bcad438bcd8bd3e7340b",
+      "size": 226,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-tpex-company-basics-otc-20260919.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-tpex-company-basics-otc-20260919.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-tpex-company-basics-otc-20260919.json",
+      "sha256": "0c246821c9b1cad92c04c7c75e02448b4451d72bb16cb0c0500b2ca3d5c40269",
+      "size": 1073225,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-twse-company-basics-listed-20260918.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-twse-company-basics-listed-20260918.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-twse-company-basics-listed-20260918.json",
+      "sha256": "1055ea955680058ff68c913882124e7fddd2815182f8b62503deb10c6c090439",
+      "size": 1326320,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-mops-xbrl.big5.html",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-mops-xbrl.big5.html",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-mops-xbrl.big5.html",
+      "sha256": "fea50a6c9637e387c11d1c20ef492a34ae1f003fb1e09cad7a2423507ef6278c",
+      "size": 1505965,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-official.pdf",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-official.pdf",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-2327-2026Q2-official.pdf",
+      "sha256": "cf0bc1a51edb3fc3fc0160310c7c903b36e3766ce80fb3eaa8d949bc0c4d9561",
+      "size": 2150692,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-zerone-official-source-manifest.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-zerone-official-source-manifest.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-yageo-zerone-official-source-manifest.json",
+      "sha256": "2212ecab98b7e0269bb78d3693fd61822d2423fe0acb074432f1bfecb0cffc69",
+      "size": 3007,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2025Q4-mops-xbrl.big5.html",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2025Q4-mops-xbrl.big5.html",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2025Q4-mops-xbrl.big5.html",
+      "sha256": "c0d7afdebef967e51ea89a14673ad148eac8345793908abe1f1ce81c53a2d021",
+      "size": 596935,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-mops-xbrl.big5.html",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-mops-xbrl.big5.html",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-mops-xbrl.big5.html",
+      "sha256": "1db9c29646695714b283be170b945d5f1f384e995f0ba267640110d7271349f4",
+      "size": 624262,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-official.pdf",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-official.pdf",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-zerone-3029-2026Q2-official.pdf",
+      "sha256": "580c42df36d5458c32b9fbdaa847fe0fb48b18e2e93a7dacf5d74cfdcc0840d3",
+      "size": 1511098,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "untracked",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+      "sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff",
+      "size": 244816,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "indirect: path assembled at runtime (sha-pinned source ref inside a P5 JSON/module); observed opened via strace"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/research-coverage-status.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/research-coverage-status.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/research-coverage-status.json",
+      "sha256": "619e6fefcab83f4663b6ab5608d54743b32e5f13c0082ad037f79cf39597f3e8",
+      "size": 12465,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/research-coverage-view.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/root-response-to-claude.md",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/root-response-to-claude.md",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/root-response-to-claude.md",
+      "sha256": "0030f32dc8d707dac320af4155034bb46a58fb00902fc606b44c5157eed0f559",
+      "size": 4431,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-owner-requirements.mjs"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/tuc-forward-model.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/tuc-forward-model.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/tuc-forward-model.json",
+      "sha256": "14ff6947eb7b728b982a34836d09f3f213ffd50182a375ac540bc4ec69ce384b",
+      "size": 9531,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/research-model-manifest.json"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json",
+      "sha256": "b4d6d8fc8fbeba4fefe32c58232785a7b121fb39c2938e804f9406484f77b07b",
+      "size": 21984,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/check-research-support-claims.mjs",
+        "lecture/新手投資講座/research-model-manifest.json"
+      ]
+    },
+    {
+      "path": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json",
+      "consumerPath": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json",
+      "sourcePath": "/home/chenkuichen/app/test/docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json",
+      "sha256": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+      "size": 17242,
+      "owner": "P5",
+      "status": "frozen-noncanonical",
+      "sourceGitState": "tracked-clean",
+      "consumers": [
+        "lecture/新手投資講座/research-model-manifest.json"
+      ]
+    }
+  ]
+}

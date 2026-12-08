@@ -1,0 +1,268 @@
+{
+  "status": "PASS_PRODUCTION_V33_DEPLOYED_WATCHDOG_05_35",
+  "dateLabel": "2026-10-15(Thu) 11:02:30 +0800",
+  "ownerRuling": "IMAP-R022 and 2026-10-15 10:5x attempt-path clarification",
+  "deployStart": {
+    "startedAt": "2026-10-15(Thu) 10:56:51 +0800",
+    "tar": "/home/chenkuichen/.local/share/jcv-imap-v33-candidate-r2-20261013/code.tar",
+    "blackoutCheck": "PASS"
+  },
+  "rebuildFinishedAt": "2026-10-15(Thu) 10:57:14 +0800",
+  "program": {
+    "programPointer": "/opt/jcv-imap/releases/b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+    "manifestSha256": "868980be590c7970e80674579dfa1515fc09b7c58bdc38c1c69b81144f47cf85",
+    "acceptedTarSha256": "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+    "runLiveSha256": "df206c9321ec0cd495ac146773cebe2316d9e1c84df65595e543f67a4c80ac70",
+    "attemptOriginalsHaveManifestField": false,
+    "basis": "Unmodified start/finish files bound by rebuild time, accepted tar, current program manifest and matching source; no manifest field added to attempt originals"
+  },
+  "manifestFileCount": 1348,
+  "checks": {
+    "program": true,
+    "manifest": true,
+    "manifestFiles": true,
+    "releaseFiles": true,
+    "attemptHistory": true,
+    "fullCacheNoFinmind": true,
+    "runRelease": true,
+    "selector": true,
+    "onlyWatchdogChanged": true,
+    "routes": true,
+    "p2Health": true,
+    "attemptWindow": true,
+    "attemptFinishEqualsRunLatest": true,
+    "programFingerprint": true,
+    "p2ListenerPidUnchanged": true,
+    "p2UnitUnchanged": true,
+    "reader": true,
+    "temporaryAccessClosed": true,
+    "temporaryLocalKeysDeleted": true
+  },
+  "attemptId": "8c5ae1d2-1e66-4376-8c90-b6e079daa931",
+  "attemptTimes": {
+    "start": {
+      "mtime": "2026-10-15(Thu) 10:56:54.658805 +0800",
+      "withinWindow": true,
+      "sha256": "3ef989b92bea9a8e6dc536cc8ee98acfded4ac9380d44c1fdbf41b4f652432e6",
+      "bytes": 257
+    },
+    "finish": {
+      "mtime": "2026-10-15(Thu) 10:57:13.833095 +0800",
+      "withinWindow": true,
+      "sha256": "d2588a849d3d4e00ae36fef02109190368bb76a9e3490b245578a342c998f85a",
+      "bytes": 68222
+    }
+  },
+  "releaseId": "20261015-1056-3f05e050",
+  "marketTradeDateLabel": "2026-10-14(Wed)",
+  "runDateLabel": "2026-10-15(Thu)",
+  "scope": "full",
+  "reader": {
+    "status": {
+      "bytes": 16685,
+      "sha256": "e4111dcd9dfc3cdac340bec73d5e1e917a8775b09c7c43ec8c717fbfeadba1ef"
+    },
+    "packet": {
+      "bytes": 89116,
+      "sha256": "66709bd4363b770786c5d081738eeb14fea8c5d51829a5e039e86e0baaf04e52"
+    },
+    "release": {
+      "bytes": 17471,
+      "sha256": "ef62f93ac3f48bcee672a4a1457d808d1afdeb9e97da74aa6d4927fa736c2018"
+    },
+    "checks": {
+      "latestMatchesRelease": true,
+      "packetBytesAndSha": true,
+      "releaseMatchesNative": true,
+      "packetTradeDate": true,
+      "scopeFull": true,
+      "latestNormal": true
+    }
+  },
+  "releaseFiles": {
+    "assets/fonts/InterVariable.woff2": {
+      "actualSha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+      "actualBytes": 352240,
+      "expected": {
+        "bytes": 352240,
+        "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
+      }
+    },
+    "assets/fonts/OFL.txt": {
+      "actualSha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "actualBytes": 4380,
+      "expected": {
+        "bytes": 4380,
+        "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+      }
+    },
+    "data/stocks.json": {
+      "actualSha256": "f37a7f684ed18d7a847bcd0757c474dcaf95aa7d46cecc3b8acf31cf5db8d38b",
+      "actualBytes": 2805477,
+      "expected": {
+        "bytes": 2805477,
+        "sha256": "f37a7f684ed18d7a847bcd0757c474dcaf95aa7d46cecc3b8acf31cf5db8d38b"
+      }
+    },
+    "index.html": {
+      "actualSha256": "4623defc1278f8cd994e1ffa2fc93758faca00bdb0fbac2ade2dbc2636635819",
+      "actualBytes": 210567,
+      "expected": {
+        "bytes": 210567,
+        "sha256": "4623defc1278f8cd994e1ffa2fc93758faca00bdb0fbac2ade2dbc2636635819"
+      }
+    },
+    "packet.json": {
+      "actualSha256": "66709bd4363b770786c5d081738eeb14fea8c5d51829a5e039e86e0baaf04e52",
+      "actualBytes": 89116,
+      "expected": {
+        "bytes": 89116,
+        "sha256": "66709bd4363b770786c5d081738eeb14fea8c5d51829a5e039e86e0baaf04e52"
+      }
+    }
+  },
+  "finmind": {
+    "actualCalls": 0,
+    "cacheHits": 20,
+    "quota": null
+  },
+  "finmindAccountQuota": {
+    "used": 30,
+    "limit": 6000,
+    "remaining": 5970,
+    "checkedAt": "2026-10-15T02:56:33.762Z"
+  },
+  "watchdog": {
+    "at": "2026-10-15(Thu) 10:56:50 +0800",
+    "approvedBeforeSha256": "50e559ee85ba005f62d484e006bccbf9549415134ec2817e75633ddd63e7444b",
+    "approvedAfterSha256": "836bdbddaa11c0e17f961cfbb6ded5e968b9e707348ff7efc8cca295f48b1feb",
+    "approvedReadback": {
+      "schema": "imap.approved-program/v1",
+      "bundleSha256": [
+        "59c1cc25d36aaaa87943e4eac892d916958c59c19d34369b2f0b20150920dedf",
+        "efe32531f98e5b1357e794932d748780e420fcdfb354844ce474fa9bc22ba996",
+        "c78bf19260b89f626003f050931b251854823b4756a4997de9f4596f166caee2",
+        "e43083cdcbad56532574431b00403639928b7e4b00954d10f3713dcb1046944a",
+        "771b2c47960f24f4656f22bea363fb8a5223b1dc61007313b986c0e4fe2f183f",
+        "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+        "b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59"
+      ],
+      "basis": "R009 original closure; R010 parameterized judgment selection with Claude runtime review"
+    },
+    "watchdogOriginalSha256": "24d87dc3dc38f760afa421166e81eb980dccaa3e363ca4f43aca3e296671e89e",
+    "watchdogNewSha256": "5023393846abaa6cdd759b4bcbd8167ddbda706ab339cf4c8b44426596cdaf56",
+    "watchdogNewBytes": "[Unit]\nDescription=JCV IMAP production watchdog schedule\n[Timer]\nOnCalendar=*-*-* *:05,35:00 Asia/Taipei\nPersistent=false\nAccuracySec=1s\nUnit=jcv-imap-watchdog.service\n[Install]\nWantedBy=timers.target\n",
+    "publisherSha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+    "timerShow": "TimersCalendar={ OnCalendar=*-*-* *:05,35:00 Asia/Taipei ; next_elapse=Thu 2026-10-15 02:35:00 UTC }\nNextElapseUSecRealtime=\nActiveState=active\nUnitFileState=enabled\n",
+    "listTimers": "NEXT                        LEFT          LAST                        PASSED   UNIT                    ACTIVATES\nThu 2026-10-15 07:10:00 UTC 4h 13min left Wed 2026-10-14 14:40:00 UTC 12h ago  jcv-imap.timer          jcv-imap.service\nn/a                         n/a           Thu 2026-10-15 02:56:50 UTC 29ms ago jcv-imap-watchdog.timer jcv-imap-watchdog.service\n\n2 timers listed.\n"
+  },
+  "timersReadback": {
+    "rc": 0,
+    "stdout": "NEXT                        LEFT          LAST                        PASSED       UNIT                    ACTIVATES\nThu 2026-10-15 03:05:00 UTC 4min 19s left Thu 2026-10-15 02:56:50 UTC 3min 49s ago jcv-imap-watchdog.timer jcv-imap-watchdog.service\nThu 2026-10-15 07:10:00 UTC 4h 9min left  Wed 2026-10-14 14:40:00 UTC 12h ago      jcv-imap.timer          jcv-imap.service\n\n2 timers listed.\n",
+    "stderr": ""
+  },
+  "watchdogNextLocal": "2026-10-15(Thu) 11:05:00 +0800",
+  "publisherTimerSha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+  "protectedDiff": {
+    "/etc/systemd/system/jcv-imap-watchdog.timer": {
+      "before": "24d87dc3dc38f760afa421166e81eb980dccaa3e363ca4f43aca3e296671e89e",
+      "after": "5023393846abaa6cdd759b4bcbd8167ddbda706ab339cf4c8b44426596cdaf56"
+    }
+  },
+  "p2": {
+    "p2Socket": {
+      "rc": 0,
+      "stdout": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      511        127.0.0.1:9527      0.0.0.0:*    users:((\"node /var/www/a\",pid=3359548,fd=19))\n",
+      "stderr": ""
+    },
+    "pm2Unit": {
+      "rc": 0,
+      "stdout": "MainPID=683\nNRestarts=0\nActiveState=active\nFragmentPath=/etc/systemd/system/pm2-chenkuichen.service\n",
+      "stderr": ""
+    },
+    "pm2UnitSha256": "0f295411044f70ab72fa98b3c7b7cd640591df4ef1e1d5151a320aa2d3e1d6c3"
+  },
+  "http": {
+    "imap": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    },
+    "imapCurrent": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    },
+    "packet": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    },
+    "font": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    },
+    "course": {
+      "rc": 0,
+      "httpStatus": "200",
+      "bytes": 45046,
+      "sha256": "99208bcb25d94bff6b785869d0a62c5940432927fe287e11a20ad521090c04f9"
+    },
+    "p2": {
+      "rc": 0,
+      "httpStatus": "200",
+      "bytes": 35,
+      "sha256": "21e8050eaeed3d373d11ec7933691a1c15d33bc75114b5e2f93949b743fb673e"
+    },
+    "p1": {
+      "rc": 0,
+      "httpStatus": "200",
+      "bytes": 545,
+      "sha256": "ffe11aef44ed1372bc9b114be01a53b1bb6e52cef1f589f79ca00c49ba706d91"
+    },
+    "podcast": {
+      "rc": 0,
+      "httpStatus": "401",
+      "bytes": 188,
+      "sha256": "5648d4acb12aa2624ca034ce1f1392d52cb941ae56dd5a260805b991be4e1930"
+    }
+  },
+  "authenticatedHttpsPayloadChecked": false,
+  "httpEvidence": "Unauthenticated 401 body bytes unchanged; payload bytes independently verified through pinned read-only reader and native release manifest",
+  "nativeVm": {
+    "name": "jcv-dev",
+    "id": "6713727124463636319",
+    "status": "RUNNING",
+    "machineType": "https://www.googleapis.com/compute/v1/projects/jcv-dev-joyce-20260605/zones/asia-east1-b/machineTypes/e2-custom-8-16384"
+  },
+  "nativeExternalIp": "34.80.207.76",
+  "freshBaselineBackup": "/opt/jcv-imap/backups/v33-r022-20261015T105614",
+  "approvalAndTimerBackupUsed": "/opt/jcv-imap/backups/v33-r022-20261015T104554",
+  "journalConclusion": {
+    "nativeAvailableFrom": "2026-10-14(Wed) 11:38:28 +0800",
+    "requestedPriorDatesUnavailable": [
+      "2026-10-12(Mon)",
+      "2026-10-13(Tue)"
+    ],
+    "busyLines": [
+      "2026-10-14(Wed) 18:30:01.308394 +0800 jcv-dev bash[480228]:   \"reasonCode\": \"IMAP_RUN_BUSY\",",
+      "2026-10-14(Wed) 20:00:02.267801 +0800 jcv-dev bash[705397]:   \"reasonCode\": \"IMAP_RUN_BUSY\","
+    ],
+    "caution": "Historical local incident files, if read, are prior preserved receipts, not fresh native journal."
+  },
+  "webhookCount": 0,
+  "telegramSent": false,
+  "rollbackExecuted": false,
+  "rawRoot": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-o1-resume-20261015",
+  "archive": {
+    "path": "/home/chenkuichen/.local/share/jcv-imap-v33-o1-deploy-20261015/evidence.tar.gz",
+    "sha256": "1359c469f5108356df93594e0f90e7f5d9b0d1103681a35d47e090a0de57674b",
+    "readback": "all files byte-identical",
+    "note": "Original native attempt bytes and SHA retained in native runtime; committed JSONs labelled readback are parsed documents, not original-byte copies"
+  }
+}

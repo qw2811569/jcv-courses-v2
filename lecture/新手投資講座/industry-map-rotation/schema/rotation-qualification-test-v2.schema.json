@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-qualification/TEST-v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "provenance", "directionId", "code", "market", "researchSliceRef", "availableAt",
+    "financialFactor", "valuationComparable", "upsidePct", "epsWindowStale", "intakeManifestRef", "researchScoring"
+  ],
+  "properties": {
+    "schema": {"const": "imap.rotation-qualification/TEST-v2"},
+    "provenance": {"const": "TEST/SYNTHETIC"},
+    "directionId": {"type": "integer", "minimum": 1, "maximum": 20},
+    "code": {"type": "string", "pattern": "^[0-9]{4}$"},
+    "market": {"enum": ["TWSE", "TPEx"]},
+    "researchSliceRef": {"$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"},
+    "availableAt": {"type": "string", "format": "date-time"},
+    "financialFactor": {"type": "string", "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"},
+    "valuationComparable": {"type": "boolean"},
+    "upsidePct": {
+      "anyOf": [
+        {"type": "string", "pattern": "^-?(0|[1-9][0-9]*)/[1-9][0-9]*$"},
+        {"type": "null"}
+      ]
+    },
+    "epsWindowStale": {"type": "boolean"},
+    "intakeManifestRef": {"$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"},
+    "researchScoring": {"$ref": "#/$defs/researchScoring"}
+  },
+  "$defs": {
+    "observationPointer": {
+      "anyOf": [
+        {"type": "string", "pattern": "^/marketObservations/(0|[1-9][0-9]*)$"},
+        {"type": "null"}
+      ]
+    },
+    "researchScoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fieldEvidenceRef", "disclosures", "valuationSources"],
+      "properties": {
+        "fieldEvidenceRef": {"$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"},
+        "valuationSources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["valuePointer", "targetObservationPointer", "peerObservationPointer"],
+          "properties": {
+            "valuePointer": {"type": "string", "pattern": "^/rows/(0|[1-9][0-9]*)/value$"},
+            "targetObservationPointer": {"$ref": "#/$defs/observationPointer"},
+            "peerObservationPointer": {"$ref": "#/$defs/observationPointer"}
+          }
+        },
+        "disclosures": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["field", "status", "points", "sourcePointer"],
+            "properties": {
+              "field": {"enum": ["漲", "缺", "profitLink"]},
+              "status": {"enum": ["direct", "no-proxy", "proxy"]},
+              "points": {"type": "integer", "minimum": 0, "maximum": 16},
+              "sourcePointer": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

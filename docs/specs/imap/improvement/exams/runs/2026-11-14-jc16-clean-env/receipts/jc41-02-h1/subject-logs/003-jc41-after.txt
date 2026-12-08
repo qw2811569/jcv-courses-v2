@@ -1,0 +1,55 @@
+▶ every malformed fingerprint refuses both baseline and smoke, including falsy JSON
+  ✔ baseline null (30.451489ms)
+  ✔ smoke null (15.063879ms)
+  ✔ baseline false (24.349119ms)
+  ✔ smoke false (18.889209ms)
+  ✔ baseline 0 (28.349379ms)
+  ✔ smoke 0 (10.115709ms)
+  ✔ baseline "" (21.915599ms)
+  ✔ smoke "" (21.544539ms)
+  ✔ baseline [] (28.448758ms)
+  ✔ smoke [] (10.3865ms)
+  ✔ baseline {} (35.293418ms)
+  ✔ smoke {} (13.379219ms)
+  ✔ baseline "invalid" (23.748999ms)
+  ✔ smoke "invalid" (11.066929ms)
+✔ every malformed fingerprint refuses both baseline and smoke, including falsy JSON (377.884831ms)
+▶ CLI decide and receipt reject invalid imported JSON and invalid stored fingerprints
+  ✔ decide equal (174.223052ms)
+  ✔ receipt equal (169.386371ms)
+  ✔ decide import null (184.1188ms)
+  ✔ receipt import null (180.20801ms)
+  ✔ decide import false (171.465982ms)
+  ✔ receipt import false (158.808072ms)
+  ✔ decide import 0 (143.024613ms)
+  ✔ receipt import 0 (138.818993ms)
+  ✔ decide import "" (116.171795ms)
+  ✔ receipt import "" (136.630482ms)
+  ✔ decide import [] (143.344803ms)
+  ✔ receipt import [] (152.735373ms)
+  ✔ decide import {} (161.052252ms)
+  ✔ receipt import {} (162.689142ms)
+  ✔ decide import "invalid" (167.868261ms)
+  ✔ receipt import "invalid" (186.910581ms)
+  ✔ decide malformed JSON (250.735847ms)
+  ✔ receipt malformed JSON (169.745742ms)
+  ✔ decide missing file (153.053652ms)
+  ✔ receipt missing file (172.500881ms)
+  ✔ decide different seal (170.023021ms)
+  ✔ receipt different seal (201.5511ms)
+  ✔ decide falsy baseline (189.141291ms)
+  ✔ receipt falsy baseline (151.052053ms)
+  ✔ decide restored baseline (124.766534ms)
+  ✔ receipt restored baseline (129.259594ms)
+  ✔ receipt falsy smoke (135.348382ms)
+  ✔ decide restored smoke (98.043166ms)
+  ✔ receipt restored smoke (109.866745ms)
+✔ CLI decide and receipt reject invalid imported JSON and invalid stored fingerprints (4689.426195ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5907.926704

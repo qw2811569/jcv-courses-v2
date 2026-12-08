@@ -1,0 +1,35 @@
+START shared-context-check
+PASS shared-context-check
+版本：revision 8；state SHA256：a697fa6d7e7b12a0de4e3e762444dd2708fd6218509e91d5883629e26dffe1b0。
+HISTORICAL_CONTEXT_CHECK_SUPERSEDED_BY_FRESH_REVISION_8:31c2d70fc57bfa6889d0a4ba8cc70a046178f8808e07c7fbb70d374e5cc088f3
+HISTORICAL_CONTEXT_CHECK_SUPERSEDED_BY_FRESH_REVISION_8:31c2d70fc57bfa6889d0a4ba8cc70a046178f8808e07c7fbb70d374e5cc088f3
+START current-full-baseline
+PASS current-full-baseline
+START native-resource-preflight
+PASS native-resource-preflight
+START fixtures-http-resume
+PASS fixtures-http-resume
+REUSED_COMPLETE_HTTPS_FIXTURES_TWO_IDENTICAL_ROUNDS
+START fixtures-dimensions
+PASS fixtures-dimensions
+START current-early
+PASS current-early
+START current-early-matrix
+PASS current-early-matrix
+START current-full
+PASS current-full
+START current-full-matrix
+PASS current-full-matrix
+START http-final
+PASS http-final
+START native-final
+PASS native-final
+STAGING_COMPLETE
+START regressions
+Traceback (most recent call last):
+  File "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-review/resume5-staging-current-resume.py", line 98, in <module>
+    run('regressions',['python3','.tmp/imap-v32-review/resume2-regressions.py'])
+  File "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v32-review/resume5-staging-current-resume.py", line 11, in run
+    if p.returncode:raise RuntimeError('STAGE_STEP_FAILED:'+name)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: STAGE_STEP_FAILED:regressions

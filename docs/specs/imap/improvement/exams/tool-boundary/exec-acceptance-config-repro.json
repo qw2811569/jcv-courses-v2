@@ -1,0 +1,17 @@
+{
+  "schema": "p4-project-config-repro/v1",
+  "fixture": "empty work/.codex/config.toml; no model launched",
+  "oldSourceCommit": "bb5770b",
+  "oldSourceSha256": "d79920ce0062731bccf3ebd7fb8a801a11afb6a0599fa22a63c87aafff8b5cf2",
+  "observations": [
+    {
+      "source": "before bb5770b",
+      "projectConfigAccepted": true
+    },
+    {
+      "source": "after current source",
+      "projectConfigAccepted": false,
+      "error": "PREFLIGHT_REJECTED_PROJECT_CONFIG: .codex"
+    }
+  ]
+}

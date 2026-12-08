@@ -1,0 +1,767 @@
+{
+ "version": 1,
+ "product": "jcv-courses",
+ "role": "P4 (Claude Code)",
+ "generatedAt": "2026-10-07T13:18:54.018447+00:00",
+ "boundary": "development readiness only; no commit/push/deploy/SSH; original /home/chenkuichen/app/test untouched (re-hashed: 0 changed)",
+ "sourceSnapshot": {
+  "path": "migration/source-snapshot.json",
+  "sha256": "2bd0d2b31b958003becd9e2c5f1480492a070fe3088aa8dcf07a7cf523c0edf6",
+  "files": 4106,
+  "unchanged_files": 4079,
+  "missing": []
+ },
+ "modifiedSnapshotFiles": [
+  {
+   "path": "lecture/新手投資講座/build-classroom-929.mjs",
+   "before_sha256": "f30e8997cc87c71b1a7133271a2573f56a91ac063160dc61b62f33c85a03d981",
+   "before_size": 65183,
+   "after_sha256": "458540f22c3961aacb2ad1a811abad1c8cded9126c15d444dcc94e8a54c0b009",
+   "after_size": 65150
+  },
+  {
+   "path": "lecture/新手投資講座/build-course-materials.mjs",
+   "before_sha256": "0774b993c4e34fcab1314e6d46be2835bbfcfe406e5725481be5b6c0a1650850",
+   "before_size": 55125,
+   "after_sha256": "28ee2edaeb4f0203186c1066dbc900c915f2f33d8e5540028560b01d3c5f6890",
+   "after_size": 55092
+  },
+  {
+   "path": "lecture/新手投資講座/build-score-composition-929.mjs",
+   "before_sha256": "9f6231ce63451a28d67e51bfc0570d5a45f4d77a30264ecdfcbb636ec9b75cdb",
+   "before_size": 15944,
+   "after_sha256": "dd9ac7025c9e3f10ca7642ec7c14a5d8ce9520d36eff393d16864c452aac6940",
+   "after_size": 15916
+  },
+  {
+   "path": "lecture/新手投資講座/check-929-consistency.mjs",
+   "before_sha256": "7cfe0399cc5ae1d86279b00bd700ba42b41f149fa30eabcdb0530746a13e0eff",
+   "before_size": 9865,
+   "after_sha256": "91dc459c056992c4cd254dbf11687faaf4cbc3e542ef78287006a624a9db3d0b",
+   "after_size": 9832
+  },
+  {
+   "path": "lecture/新手投資講座/check-conditional-surface-mutation.mjs",
+   "before_sha256": "ed5d3188dba0213dc2344f03597f377e0e5803f439b15e578bf4d8f42ee44c9b",
+   "before_size": 9699,
+   "after_sha256": "ef8593aec0d0b86a772baf2ee4ca2fad2f52585472522f6c2544fe1b1a9c782e",
+   "after_size": 9725
+  },
+  {
+   "path": "lecture/新手投資講座/check-content-seams.mjs",
+   "before_sha256": "bc3a47cef18de0dce795aaabfa27dc6e168560db54d0b492a437f33d986cda98",
+   "before_size": 12377,
+   "after_sha256": "2cae43298cc0689ad9c8f9a4efb01e68ac324054a446dc0ab54ff5ba78ec4758",
+   "after_size": 12344
+  },
+  {
+   "path": "lecture/新手投資講座/check-current-course-sync.mjs",
+   "before_sha256": "773e2e47029f4772b817bc02be1865d19345d0ef7f817e4d230c36e78bcc50aa",
+   "before_size": 31920,
+   "after_sha256": "f9abc88d571830397cc26e3d2dfcfbafc4b86c84cdc81c8c0b16963c8a9c02a1",
+   "after_size": 31957
+  },
+  {
+   "path": "lecture/新手投資講座/check-deck-diagram-scale.mjs",
+   "before_sha256": "a7dc46b9da0355d9f36896832f7b1305c117dab819f43ba2789412253fe32835",
+   "before_size": 25739,
+   "after_sha256": "ba228c6ab23602f4587744e06f24f04006145873561f80683f4b68a77f8a707c",
+   "after_size": 25771
+  },
+  {
+   "path": "lecture/新手投資講座/check-deck-fits.mjs",
+   "before_sha256": "f03c4882094d9703be2e1f5f96ac0238a454fd7e5c21f25356bb08c0d747d08e",
+   "before_size": 4327,
+   "after_sha256": "c27d3e15f5f673625b82c3717d7309d3de642da0b460047ef0deb4caac28b211",
+   "after_size": 4359
+  },
+  {
+   "path": "lecture/新手投資講座/check-figures-render.mjs",
+   "before_sha256": "f2b37c752fa93c094a2ac57b7e90745fc2469728bcbab43f7cf880fb587fad78",
+   "before_size": 14820,
+   "after_sha256": "6e5536b0e0dcc738947fcfa8496871bd64ce1f71dff7a705abe257182fb7a133",
+   "after_size": 14852
+  },
+  {
+   "path": "lecture/新手投資講座/check-final-checklist.mjs",
+   "before_sha256": "7c99b37d00f68429789f5c5f97f881280c03cdd298af7c91f5b8dec22dd0ec91",
+   "before_size": 16629,
+   "after_sha256": "5831796306b578c6229da2e0e3ed1586f421f0e8b504425c799b8afe8c790a07",
+   "after_size": 16666
+  },
+  {
+   "path": "lecture/新手投資講座/check-flow-layout.mjs",
+   "before_sha256": "9525e9d04d21af9818067eec87f620a0bacc94eb0a87fc0a6fa741c078549b2c",
+   "before_size": 6423,
+   "after_sha256": "b7ac90bb1fa3843129e3d45cb2dc4d14f951a5edf15692f234d2ee9271f4d3ea",
+   "after_size": 6455
+  },
+  {
+   "path": "lecture/新手投資講座/check-flow-locations.test.mjs",
+   "before_sha256": "b2b69265d93754628ad35d05b47e59202fd740eb85f8171d0936c6d51722eb4e",
+   "before_size": 4547,
+   "after_sha256": "290b421e384d06c247d61bdee41e64d6d335b410d070ab2866e911cbe33fa6b1",
+   "after_size": 4579
+  },
+  {
+   "path": "lecture/新手投資講座/check-outreach-facts.mjs",
+   "before_sha256": "81c27665a4c7a02974f12276f71e05347ab3c881504b9120b95cf6241d307211",
+   "before_size": 8351,
+   "after_sha256": "5df5eeb05f3b87354508a07b0997804405fd36823054f3d33365f9279d514412",
+   "after_size": 8377
+  },
+  {
+   "path": "lecture/新手投資講座/check-owner-requirements.mjs",
+   "before_sha256": "781ea5a8f95a10f990c817ece1b9b507a4b4b0f532b5c754f9ddeaef417b1f54",
+   "before_size": 26808,
+   "after_sha256": "341ce5b2880f0d0d520988f3b8268b606d704a5d3d7310dcb8b71225c6551492",
+   "after_size": 26834
+  },
+  {
+   "path": "lecture/新手投資講座/check-owner-status-behavior.mjs",
+   "before_sha256": "34daab1a6ed32e442277bd2473fba6dcf4f43f935b5d7b8a2a70caf4c93400c3",
+   "before_size": 8751,
+   "after_sha256": "5d516b34140a81aea9ad1c73bddd98e6d1ec0250f178fa66d33787b7ae695cdb",
+   "after_size": 8777
+  },
+  {
+   "path": "lecture/新手投資講座/check-reading-diagrams.mjs",
+   "before_sha256": "7be72f727a2881737ef0739024c44348d4903cd084c0044923fae207d1c8b3b8",
+   "before_size": 4890,
+   "after_sha256": "e6821743f53a5bf817631b767a5811a90f7458fbff5b633e37f081064b9762a2",
+   "after_size": 4857
+  },
+  {
+   "path": "lecture/新手投資講座/check-recompute-surface-mutation.mjs",
+   "before_sha256": "8329b04b7f5aaed05cabc5d7bb129bdf4114efe0fbe0ab4507e6cb7eadd56178",
+   "before_size": 4834,
+   "after_sha256": "eca1d731d0f594a6dc234d57bee8d515930549f155d731080952b98630071110",
+   "after_size": 4860
+  },
+  {
+   "path": "lecture/新手投資講座/check-rendered-tag-leak.mjs",
+   "before_sha256": "c0cfce0cc0f9f6a91a6f0fd2304bb189e60f7c1a0e9d3c21369a0a0774d8ddec",
+   "before_size": 4972,
+   "after_sha256": "ece7a66efaa55c96d7f732b97e85620b8dcd458dbd45aa2adc8d4f0d33e1c9a1",
+   "after_size": 4998
+  },
+  {
+   "path": "lecture/新手投資講座/check-run-all-wiring-mutation.mjs",
+   "before_sha256": "904421d84a277f6dd16b9677a706588a3bcf2c72ecfc6f69786c02fd4e67cffd",
+   "before_size": 21218,
+   "after_sha256": "07a30c1c1b4af04ee85b960e7b389da46bcd906799bda02eb97bab94985a55ac",
+   "after_size": 21669
+  },
+  {
+   "path": "lecture/新手投資講座/check-tracked-validation-assets.mjs",
+   "before_sha256": "aabd07bf8b09edc475ef750f276ff59c3aa09951ffba0ad323349cdda73dc70b",
+   "before_size": 6237,
+   "after_sha256": "63261446141918880b9b62037a814b5672ac4406ad97a68fbe80ff46e91799f3",
+   "after_size": 6548
+  },
+  {
+   "path": "lecture/新手投資講座/check-user-requirements-consistency.mjs",
+   "before_sha256": "1c4c2a56003f23d89f6c6dec1d94144ad3ee5a3377998c89e19796f32c6f3dc9",
+   "before_size": 28914,
+   "after_sha256": "ab6dd8b1f0eb267b71831249c192838fe9cefb237cb20489302fee16e48966e6",
+   "after_size": 28940
+  },
+  {
+   "path": "lecture/新手投資講座/presenter-sync/README.md",
+   "before_sha256": "8748fa424e49d8352b3041fdaea9e6fa00408a84011ac06a1c245ec12d5bbe85",
+   "before_size": 4414,
+   "after_sha256": "a5de05caeca9379ded90b27773bfb1288fd82ff6470be5e307dd40f05fac36d0",
+   "after_size": 4382
+  },
+  {
+   "path": "lecture/新手投資講座/run-all-checks.mjs",
+   "before_sha256": "8b41d85d89c5411a0fcf2e507e4116da1774f902070b0659f27fe05f2ccae69d",
+   "before_size": 9855,
+   "after_sha256": "e43cd8689a8a56fb0184ac891c7391df131280500e2536d8d58b6923d1ba7f94",
+   "after_size": 9649
+  },
+  {
+   "path": "lecture/新手投資講座/stock-game-929/real-mode/README.md",
+   "before_sha256": "85c0899c6e7ddff9d46313cd80da84824359a4baaa2fa8cf00324018be4f1536",
+   "before_size": 4958,
+   "after_sha256": "5703c594f12262d331ed1883bc112effca32351422aaaa91fdca65b349ea014a",
+   "after_size": 4926
+  },
+  {
+   "path": "lecture/新手投資講座/verify-live-mobile-r46.mjs",
+   "before_sha256": "b82468c5d7da228e6a1a37bb775a64b718d8b560aa6223319c4dc05d4d33d8a6",
+   "before_size": 3723,
+   "after_sha256": "371a12b38e029ba1f9e54eebd44508a01913c3337e25f31699c008eb3da33a91",
+   "after_size": 3694
+  },
+  {
+   "path": "lecture/新手投資講座/verify-pen-market-projection.cjs",
+   "before_sha256": "e532a98b3d1d58254af8d485cb1284ce5ae46d3d47e113caa7d385cd297188f9",
+   "before_size": 2260,
+   "after_sha256": "a4f088986c4c600b1265a47a56df72bc48b7a4b122707ca49daf346297e402e7",
+   "after_size": 2166
+  }
+ ],
+ "addedFiles": [
+  {
+   "path": "package.json",
+   "sha256": "9021487cb0c3436e8b7a051545c2000cc4b1183886daca18066da31f64c31ee7",
+   "size": 2426
+  },
+  {
+   "path": "package-lock.json",
+   "sha256": "97a39724e157a39ba1a082a6090467c1dbd49215afec23cc11eba14c68ffa65b",
+   "size": 20270
+  },
+  {
+   "path": "README.md",
+   "sha256": "3347e5099556e7cc44ce4a05b78856e082e4e0f7f3b941042f9a7fb5789a5fde",
+   "size": 2157
+  },
+  {
+   "path": "CLAUDE.md",
+   "sha256": "c627640420aaab66afe884bbc402692f07546f46cd761e332f217800f9647da9",
+   "size": 2168
+  },
+  {
+   "path": "AGENTS.md",
+   "sha256": "eaaa5dc25ad2e7d18f5f46fb536426c666099d86e20b3b68027234a88d626d8e",
+   "size": 136
+  },
+  {
+   "path": "scripts/check-frozen-inputs.mjs",
+   "sha256": "9eda1704a9d7193b4fcb645f00622dc3d2720903e07ceb31945536c9df725191",
+   "size": 3873
+  },
+  {
+   "path": "scripts/verify-isolated-build.mjs",
+   "sha256": "a0c001ee0de99bd3d7b7f8aaf9d73d9a3305ba80ea61346732fbc68686847015",
+   "size": 4936
+  },
+  {
+   "path": "frozen-inputs/self-media-84e7cbd/README.md",
+   "sha256": "8325265de45381026dc0ea825849526d7c43706951e6b0f3c8d9d17d64db9ad8",
+   "size": 1138
+  },
+  {
+   "path": "migration/frozen-inputs.json",
+   "sha256": "13677c30fa53bd030da5b24a848a4d631baac1ce4784ef077e0f848064cf98aa",
+   "size": 102679
+  },
+  {
+   "path": "migration/p4-release-readiness.md",
+   "sha256": "3996a7dcf53c984f44d511b4992b1e9da2505b74bd171afb19b7c6c5395dd598",
+   "size": 5629
+  },
+  {
+   "path": "migration/claude-p4-result.md",
+   "sha256": "2fc332751b4f9b4c5b03e86ef02c7e65d34ee3134f35e2695963ca9d53f15df5",
+   "size": 8720
+  },
+  {
+   "path": "lecture/新手投資講座/lib/chromium-executable.mjs",
+   "sha256": "fdb8e71462f7ab5b6b562c93f44edfe4ee77f70b1b5a38354ea976cd62b6554b",
+   "size": 548
+  },
+  {
+   "path": "lecture/新手投資講座/lib/repo-root.mjs",
+   "sha256": "9e44a885be4ce2928a5d64247eed1925f76845db7697bd66e70e9d6d3b03422a",
+   "size": 466
+  }
+ ],
+ "symlinks": {
+  "stock-reports": "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports",
+  "podcast": "frozen-inputs/self-media-84e7cbd/docs/self-media/podcast",
+  "frozen-inputs/self-media-84e7cbd/docs/self-media/lecture": "../../../../lecture"
+ },
+ "frozenInputs": {
+  "manifest": "migration/frozen-inputs.json",
+  "manifest_sha256": "13677c30fa53bd030da5b24a848a4d631baac1ce4784ef077e0f848064cf98aa",
+  "files": 105,
+  "bytes": 26179852,
+  "by_owner": {
+   "P3": 6,
+   "P4": 2,
+   "P5": 97
+  },
+  "sourceHead": "84e7cbdfbbe5c045e184841a3e41385f6236322b"
+ },
+ "tests": [
+  {
+   "command": "npm ci",
+   "exit": 0,
+   "scope": "41 packages from package-lock.json (registry.npmjs.org only, 0 file: links); parse5 8.0.0 / playwright 1.59.1 / jsdom 29.0.1 pinned to the versions the original P1 root resolved"
+  },
+  {
+   "command": "npm test",
+   "exit": 0,
+   "scope": "test:games 64/64 (game-live, 929 classic, live, real, V2, presenter-sync server tests: real HTTP, auth, revision, state persist, stale request) + check:frozen PASS"
+  },
+  {
+   "command": "npm run test:games:ui",
+   "exit": 0,
+   "scope": "13/13 Playwright tests (live/real/V2 ui, V2 rules-20260929, V2 archival), --test-concurrency=1"
+  },
+  {
+   "command": "node scripts/verify-isolated-build.mjs --compare .tmp/trace-root/out-full",
+   "exit": 0,
+   "scope": "full build to .tmp/build/materials; 6/6 outputs byte-identical to the original-layout baseline build; after-class == shipped; manifest + research-input hashes match frozen capture; classroom/private differ from shipped (shipped intentionally frozen, same in baseline)"
+  },
+  {
+   "command": "npm run check:frozen",
+   "exit": 0,
+   "scope": "105 files sha256/size, no unlisted files, 3 symlinks, findRepo + 7-up root derivations stop at frozen root; negative controls: 1 appended byte -> exit 1, 1 extra file -> exit 1"
+  },
+  {
+   "command": "GIT_INDEX_FILE=.tmp/verify-index node lecture/新手投資講座/run-all-checks.mjs (final state)",
+   "exit": 1,
+   "scope": "49 steps: 31 PASS / 18 FAIL; all 18 FAIL also FAIL in original-layout baseline-B with identical decisive error lines; 0 migration regressions"
+  },
+  {
+   "command": "GIT_INDEX_FILE=.tmp/verify-index node .../check-tracked-validation-assets.mjs ; check-run-all-wiring-mutation.mjs",
+   "exit": 0,
+   "scope": "PASS with closure (156 files) staged in a scratch index; real .git/index never created"
+  },
+  {
+   "command": "rsync copy to .tmp/clone-check/jcv-courses (other absolute path) + npm ci + npm test + verify:build --compare",
+   "exit": 0,
+   "scope": "independent checkout works without any /home/chenkuichen/app/test path; copy deleted afterwards"
+  },
+  {
+   "command": "re-hash original sources (4106 lecture snapshot + 105 frozen sourcePaths)",
+   "exit": 0,
+   "scope": "0 changed since capture; self-media HEAD still 84e7cbdfbbe5c045e184841a3e41385f6236322b"
+  }
+ ],
+ "runAll": [
+  {
+   "step": "build-course-materials.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "build-course-hub.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-929-consistency.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-pen-market-game.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "rehearse-pen-market-game.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-runbook-slide-map.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-runbook-slide-map.test.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "build-runsheet-print.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-shipped-materials.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: 私人備課 奎叔完整備課-2026-09-15.html 缺 checks 要求的內容（出貨私人頁比主稿舊）；baseline 同錯"
+  },
+  {
+   "step": "check-stock-reasoning.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-candidate-board.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-candidate-board-mutation.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-conditional-appendix.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: 私人備課頁沒有 2344 +39.30% 條件列；baseline 同錯"
+  },
+  {
+   "step": "check-conditional-appendix-mutation.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: 同上，mutation anchor 0 次；baseline 同錯"
+  },
+  {
+   "step": "check-conditional-surface.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: 私人備課頁沒有 2344 +39.30% headline；baseline 同錯"
+  },
+  {
+   "step": "check-conditional-surface-mutation.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting cascade: surface baseline red；baseline 同錯"
+  },
+  {
+   "step": "check-temp-mutation-mutation.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-rendered-tag-leak.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-content-seams.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: private: corrected TSMC bridge absent（原始未修補時更早死在 parse5 硬路徑）"
+  },
+  {
+   "step": "check-final-checklist.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: Artifact source receipt sha f8e8… 與已發布 9bd6… 不符；baseline 同錯"
+  },
+  {
+   "step": "check-flow-layout.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: 私人備課頁 .flow 5 張、清單要 7 張（原始未修補時死在 Mac Chrome 路徑）"
+  },
+  {
+   "step": "check-flow-locations.test.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: actual builder output 斷言落在私人備課頁（原始未修補時死在 Mac Chrome 路徑）"
+  },
+  {
+   "step": "check-deck-fits.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "verify-local-surface-emulation.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-deck-diagram-scale.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-figures-render.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: 私人備課頁 8 張內嵌圖、主稿推導 24 張（原始未修補時死在 Mac Chrome 路徑）"
+  },
+  {
+   "step": "check-figures-render.test.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-outreach-facts.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "environment: 開發 VM 缺 Python pypdf（ModuleNotFoundError）；baseline 同錯"
+  },
+  {
+   "step": "check-doc-counts.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: 私人備課 必須宣稱目前模型覆蓋數；baseline 同錯"
+  },
+  {
+   "step": "check-valuation-units.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: V10/V12 私人備課頁缺條件價；baseline 同錯"
+  },
+  {
+   "step": "recompute-candidate-space.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-recompute-surface-mutation.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-episode-checkpoint-settlement.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-research-support-claims.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-direction-evidence-matrix.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "verify-pen-market-projection.cjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "sync-current-prep-game.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "sync-pen-projection.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-prep-sync.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-interaction-time.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-source-provenance.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  },
+  {
+   "step": "check-cross-doc-facts.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: private 缺藥華藥目前+36.89%；baseline 同錯"
+  },
+  {
+   "step": "check-current-course-sync.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "environment cascade: check-outreach-facts 沒產出 .tmp/outreach-facts-20260919.json；baseline 同錯"
+  },
+  {
+   "step": "check-native-receipt-evidence.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: receipt source SHA mismatch（同 final-checklist）；baseline 同錯"
+  },
+  {
+   "step": "check-owner-status-behavior.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting cascade: U04/U28 probe 前不是 CLOSED；baseline 同錯"
+  },
+  {
+   "step": "check-manifest-provenance.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "FAIL",
+   "classification": "source-preexisting: current-materials-manifest canonical_sha256 與磁碟檔不符；baseline 同錯"
+  },
+  {
+   "step": "check-tracked-validation-assets.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "PASS",
+   "classification": "environment: 需要 closure 進 git index；新 repo 未 commit。用 .tmp 替代 index stage 後 PASS（sandbox baseline 無 git 故紅）。first run 紅是因 run-all 第 1 步重寫了快照裡過期的 source-manifest.json"
+  },
+  {
+   "step": "check-run-all-wiring-mutation.mjs",
+   "baselineA_original_unpatched": "FAIL",
+   "baselineB_original_layout_patched": "FAIL",
+   "repo_first_run": "FAIL",
+   "repo_final_run": "PASS",
+   "classification": "migration regression found+fixed（nested-repo guard、legacy allowlist basket 經 symlink）；index stage 後 PASS"
+  },
+  {
+   "step": "check-user-requirements-consistency.mjs",
+   "baselineA_original_unpatched": "PASS",
+   "baselineB_original_layout_patched": "PASS",
+   "repo_first_run": "PASS",
+   "repo_final_run": "PASS",
+   "classification": "pass"
+  }
+ ],
+ "evidence_dir": ".tmp/evidence",
+ "evidence_sha256": {
+  "baseline-run-all.stderr": "444efc61bb4fcbfe334de1193a617786f6966baaf9bdf369a232d836415e6387",
+  "baseline-run-all.stdout": "cb987319f22a3c085d25f8906f41d9bfe0c5d4b9b7f8b08d22aa6aa8b4b418db",
+  "baseline-strace.log": "8fa6f60010f588b38533cdc571563a258f23214e77fee4716115160768ef7c2a",
+  "baselineB-run-all.stderr": "899b19b0b524ded6ab82051b9918861aa3b6161ec45055bcb32de12f68bba5aa",
+  "baselineB-run-all.stdout": "357db897b1f6001fb7dba1fb40dc6eda9f4939d14912e75921dd92816554d9b3",
+  "baselineB-strace.log": "2944e32d7e9836223b0f61c3c1f196d338d00159688843c53bd04c07c161fad7",
+  "build-build-classroom-929-route.mjs.out": "3ab3e99d587d9671ffe1b2c1ff19ea6a1a72ce01560765f91e55126d033f88e7",
+  "build-build-classroom-929.mjs.out": "3a5e480ea1afc9b1223336c791c6f8cd67ec8949933577da50bab4924ab24e5d",
+  "build-build-course-materials.mjs.out": "4eb693333a35c843a1c6f0c407001c74b49c95ba31cb3edb8f89f87bf85c9beb",
+  "build-build-deck.mjs.out": "c7c62aea7e69e61f1ff1f9e4d9e5e2f6f361dac71ab77a493abc67f95226ab08",
+  "build-build-factor-929.mjs.out": "56d86ae7aebeff7908b6ae59f8ee723b417124332e2d517bb59c14afc6fc1bfa",
+  "build-build-notes.mjs.out": "a32326881cb027ef5939f43b51f9cd6776f8c6deec051a6b68c61512e175e46b",
+  "build-build-score-composition-929.mjs.out": "da39cd9e295cd53b7e6a6f81f01b74417332dfa478d2508615155425a211748f",
+  "build-build-story-game.mjs.out": "69b229e39a1c92297eb7b038260252648b4fa3eb1db0ef650812839494bceeaf",
+  "build-check-owner-requirements.mjs.out": "8af5e653451fbd322b15a371a6ff8e0d44554740c88e4bb05ed56d43c63b1446",
+  "build-update-prep-929-route.mjs.out": "95302ee9a859d0d2e2682b5cec9025aba83ce973a6e96804ee906e24cb51cbed",
+  "builds-strace.log": "dbe9483bc4391d1be49f3b2fc041c400d1a27d844f100039a2d9bdebc44875f9",
+  "closure-final.json": "ca1d9518ddcc1f376dacd37b272f537acd531b3dfea0ad33fb8359bdbb6db3df",
+  "dynamic-closure.json": "4d829fe0b51f9b87b9b8873bf2ee8d341ab9b2ee25c9e20fb7e6086043005d15",
+  "final-run-all.stderr": "0248788ef8114859e89614a600e9c8462294801035043e302a1269231ccaafd7",
+  "final-run-all.stdout": "e15633a37f3579727af3f2d4102a1438d807ae52785daa3a09bc20a447b7219a",
+  "neg-frozen-drift.json": "49b7ee7c78ef0f7679e7807781263f68e719920e4b00c31af14e507aa888302d",
+  "neg-frozen-extra.json": "fc5ed70ea29182e3012c6faf98905b91d88b621c625b1a273d4617bade270b5a",
+  "npm-test.out": "997bb869031b9d3c686ef9deae9e18bc75173af0282ff989cff1c2c5aa3f9ba0",
+  "repo-closure-final.txt": "c5720af564176f8eb0416c3001384ec7c378253b1a0c810b1714b734fe849a6c",
+  "repo-closure.txt": "c5720af564176f8eb0416c3001384ec7c378253b1a0c810b1714b734fe849a6c",
+  "repo-run-all.stderr": "95f91f7c7bbe37ce4c5e79d6a061825632e0d0799be7f081095a7be98b9fca84",
+  "repo-run-all.stdout": "6f1f6f9c72a24f624e3cfabd3f48703ed91ca484d00c6133b3952713f6069a6f",
+  "repo-tracked-rerun.out": "0b0fd37707a7977ad00af7cef90878e6aa3a29fc68c30f85c9c4dc1b545a39a4",
+  "repo-wiring-rerun.out": "745c113786f749c16a28318830bc480cc572a8831421245ab9c7014e143b09ac",
+  "static-closure.json": "7e01329988c4dea4703b310b470be329e6966d0b3a103d19fc9526e1ddc914d7",
+  "static-closure.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test-games-ui.out": "b0d9d527bb3b59c4e505b28f18502e0c0405441c04a7db2ec78bd3bc628fc360",
+  "verify-build.json": "0e756603d0d333f2c5a30e28397f5d2c8f28ab87104f31cab6d3f459bb11419a"
+ }
+}

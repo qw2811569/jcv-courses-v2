@@ -1,0 +1,72 @@
+{
+  "revisionBefore": 17,
+  "receipt": "/home/chenkuichen/.config/jcv-development/evidence/imap-v33-on-demand-final-20261013-native.json",
+  "receiptSha256": "91e4c0437366866835188e02ccb5243be9eb797f28abab17c58b85d300ed7277",
+  "stagingFinalStatus": "TERMINATED",
+  "fixedIp": "35.206.209.228",
+  "matrices": {
+    "current-early": {
+      "runs": [
+        {
+          "iteration": 1,
+          "fingerprint": "fcf3e3a4d183af078f942bf682f22db9f930f2782278ab1992e6b50e38ae756f",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 2981,
+          "fail": 1
+        },
+        {
+          "iteration": 2,
+          "fingerprint": "14fcc3e53f2f499b5521e6b328aef248fe1c36af30acd4b7c2676df352c3bf07",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      ],
+      "repeatability": "FAIL"
+    },
+    "current-full": {
+      "runs": [
+        {
+          "iteration": 1,
+          "fingerprint": "cf35b5fca0a43942172ab160ddd90c7afe0732c891bed9a2c7769b87593aa230",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 2884,
+          "fail": 2
+        },
+        {
+          "iteration": 2,
+          "fingerprint": "8492064cff103c283095b387ab4ebbff1813f23e77d10c490004d298494d4056",
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0
+        }
+      ],
+      "repeatability": "FAIL"
+    },
+    "https-subset": {
+      "runs": [
+        {
+          "iteration": 1,
+          "fingerprint": "bdae4d137ca4001840c4c310a6a8e5c9cf4677658406df8ac1aeff0b0b645bb5",
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0
+        },
+        {
+          "iteration": 2,
+          "fingerprint": "bdae4d137ca4001840c4c310a6a8e5c9cf4677658406df8ac1aeff0b0b645bb5",
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0
+        }
+      ],
+      "repeatability": "PASS"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "p4-imap-r026-early-observation/v1",
+  "task": "p4-r026-early-20261022",
+  "status": {
+    "activeReleaseId": "20261022-1510-9c72fb63",
+    "consecutiveFailures": 0,
+    "earlyConfirmed": true,
+    "earlyMismatch": false,
+    "lastAttemptAt": "2026-10-22T07:10:25.087Z",
+    "lastFailure": {
+      "attemptedAt": "2026-10-21T17:25:29.488Z",
+      "reasonCode": "G-DATA-03"
+    },
+    "lastSuccessAt": "2026-10-22T07:10:25.087Z",
+    "nextExpectedAt": "2026-10-22T19:30:00+08:00",
+    "notificationPending": false,
+    "previousReleaseId": "20261020-1510-342031b8",
+    "reasonCode": "OK",
+    "schema": "imap.status/v1",
+    "scope": "critical-early",
+    "status": "normal",
+    "waitingReason": null
+  },
+  "at": "2026-10-22(Thu) 15:32:18 +0800",
+  "sourceCommit": "3b8e259a5d03faaef5c5eeb070b5ccc3a74424f0",
+  "tarSha256": "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+  "manifestSha256": "79c7f8a8e020a565c4351c17aceea3077d914a5513dba0f7b819642e21d453a4",
+  "attemptId": "a372e6be-85cb-4894-8462-3773b58e4282",
+  "startedLabel": "2026-10-22(Thu) 15:10:03 +0800",
+  "finishedLabel": "2026-10-22(Thu) 15:10:25 +0800",
+  "invocationId": "c2c8005bf9d14b7885bfb9dc86f02d8b",
+  "serviceExit": 0,
+  "releaseId": "20261022-1510-9c72fb63",
+  "scope": "critical-early",
+  "marketTradeDateLabel": "2026-10-22(Thu)",
+  "fullMarketTradeDateLabel": "2026-10-15(Thu)",
+  "finmindCallsNaturalEarly": 0,
+  "dailyCounter": {
+    "calls": 17,
+    "date": "2026-10-22",
+    "dateLabel": "2026-10-22(Thu)",
+    "limit": 20
+  },
+  "manualFinmindUserInfoCalls": 0,
+  "manualDataEndpointCalls": 0,
+  "telegramCalls": 0,
+  "packet": {
+    "bytes": 89583,
+    "sha256": "7fbcde6592814b956b40aaa1ea31aa0a3c39a5cd9ca74ab1d9dde32819cc1dad"
+  },
+  "checks": {
+    "helpersUnitsTimersNginxSelectorApprovalP2FilesExact": true,
+    "all1352InstalledFilesExact": true,
+    "kernelLockInodesExact": true,
+    "p2Health200": true,
+    "p2Pid683Restarts0": true,
+    "readerReleaseNativeExact": true,
+    "readerPacketNativeExact": true,
+    "readerStatusNativeExact": true,
+    "originalFailurePreserved": true
+  },
+  "programConfigTimerMutation": false,
+  "rollbackPerformed": false,
+  "rollbackReason": "No proven program/migration defect. Early success does not exercise full migration.",
+  "watchdogBoundary": "Only existing 2026-10-22(Thu)15:05 natural watchdog captured; no post-early watchdog replay or claim. No restore was performed.",
+  "readOnlyNoEnvironmentRefresh": true,
+  "sharedContextRevision": 82,
+  "full8908PublishAccepted": false,
+  "nextChecks": [
+    "2026-10-23(Fri)18:45 full",
+    "2026-10-23(Fri)20:15 retry/minimal readback"
+  ],
+  "accessClosed": {
+    "at": "2026-10-22(Thu) 15:29:53 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "newSshRejected": true,
+    "probeExit": 255,
+    "probeError": "chenkuichen@34.80.207.76: Permission denied (publickey).\r\n",
+    "projectSshKeysItemAbsent": true,
+    "normalizationAssertionNote": "First close validator represented marker-only ssh-keys as empty-string SHA before removal but absent item after removal. Native project has no ssh-keys item after removal. Before snapshot was not persisted; do not claim independent per-item pre/post hash verification. CAS code preserves all unrelated entries by construction.",
+    "metadataFingerprint": "GuP6b2Bon9U=",
+    "dedicatedKeysAtInstance": 1,
+    "localKeyPairDeleted": true
+  },
+  "knownTonightQuotaFailureExpected": true,
+  "boundary": "Early first natural run accepted. No new full release, full-market migration acceptance, browser or authenticated HTTP acceptance."
+}

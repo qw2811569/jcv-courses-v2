@@ -1,0 +1,85 @@
+{
+  "as_of": "2026-09-19(Sat)",
+  "price_basis": "2026-09-16(Wed)",
+  "price": 2380,
+  "checks": {
+    "operating_income": {
+      "codex_used": 766603,
+      "from_rounded_operating_margin": 766039.1,
+      "from_rounded_gross_margin_minus_opex": 761067.3,
+      "note": "官方只給到 0.1% 的毛利率／營益率，兩條路推出來差 5,532 百萬；Codex 用的 766,603 兩條都不等於，六位有效數字在公開原件裡沒有出處。",
+      "implied_om_pct_of_codex_number": 60.344
+    },
+    "pretax_identity": {
+      "codex_pretax": 862430,
+      "oi_plus_nonop_rounded_source": 862433,
+      "implied_nonop_of_codex": 95827,
+      "presentation_nonop_rounded": 95830,
+      "diff_mn": 3,
+      "matches_within_rounding": true
+    },
+    "eps_identity": {
+      "ni_over_shares": 27.2463,
+      "official_eps": 27.25,
+      "rounds_to_official": true
+    },
+    "vanguard_is_after_tax": {
+      "gross_gain": 63000,
+      "eps_effect_times_shares": 58089,
+      "implied_tax_and_minority_on_the_gain_pct": 7.8,
+      "note": "2.24×股數＝58,088，小於稅前 63,000 → 2.24 是稅後每股效果。方法B 分子扣 58,088、分母扣 63,000 才是一致的。"
+    },
+    "eps_rounding_band": {
+      "low": 2.235,
+      "high": 2.245,
+      "ni_swing_mn": 259
+    }
+  },
+  "models": [
+    {
+      "name": "A0_原研究未正常化",
+      "window_eps": 121.6,
+      "value_at_25x": 3040,
+      "space_pct": 27.74,
+      "multiple_needed_for_40pct": 27.4
+    },
+    {
+      "name": "A_比例式正常化",
+      "window_eps": 111.61,
+      "value_at_25x": 2790,
+      "space_pct": 17.23,
+      "multiple_needed_for_40pct": 29.85
+    },
+    {
+      "name": "B_固定業外正常化",
+      "window_eps": 111.13,
+      "value_at_25x": 2778,
+      "space_pct": 16.73,
+      "multiple_needed_for_40pct": 29.98
+    },
+    {
+      "name": "C_固定業外_兩季均值",
+      "window_eps": 110.88,
+      "value_at_25x": 2772,
+      "space_pct": 16.47,
+      "multiple_needed_for_40pct": 30.05
+    }
+  ],
+  "drivers": {
+    "method_choice_pp": 0.5,
+    "guidance_band_pp": 6.93,
+    "guidance_band_space_pct": [
+      13.3,
+      20.23
+    ],
+    "oi_basis_pp": 0.09,
+    "contamination_pp": 10.5
+  },
+  "limitations": [
+    "營益利 766,603 的六位有效數字在官方 presentation 找不到出處（只給 60.3%）；影響 0.09pp，不改結論但要標。",
+    "台積電沒有指引稅率與業外，所以任何保留率都是我們的假設，不是官方數字。",
+    "Q4 +5%、2027 兩季與 Q4 持平，全部是研究假設；官方只指引到 2026Q3。",
+    "25 倍是研究折讓，無券商原件；跨 40% 需要的倍數見 multiple_needed_for_40pct。",
+    "全部是同一價格日、同一獲利窗的估值空間，不是 10–12 月的報酬預測。"
+  ]
+}

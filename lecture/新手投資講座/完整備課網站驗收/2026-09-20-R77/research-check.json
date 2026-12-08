@@ -1,0 +1,13 @@
+{
+ "result": "PASS",
+ "checks": 348,
+ "matched": {
+  "modeled_rows": 10,
+  "unmodeled_rows": 10,
+  "model_files": 11,
+  "contract_rows": 11,
+  "arithmetic_bound": 10
+ },
+ "failures": [],
+ "claim": "「已建模型」的宣稱對得上 manifest 登記的模型檔，該檔在 corpus 裡存在、解得開、有價格基準，並符合它自己那一份逐檔 contract（情境容器＋必備情境＋EPS 欄＋倍數欄，十份沒有共同 schema 所以不做共同 shape 規則）；comparison row 的 model_forward_eps（若有）或 forward_eps 必須等於該模型情境，current forward_eps／pe／value／gap_pct 則必須彼此自洽並與 score input 的現行 base 對上；EPS 字面值不得被兩份登記模型共用。**仍然不驗的**：模型的營運假設對不對、EPS 推導本身對不對、那個方向值不值得買；也不驗 comparison row 的 price 是不是當日真實收盤（價格真確性不在這支 gate 的範圍）。同一隻手同時改主稿＋manifest＋模型檔＋comparison row 仍可造出一致的假宣稱，只是代價從「一個 {price:1} 空殼」升到「四處算術自洽且表上要印出公司名」"
+}

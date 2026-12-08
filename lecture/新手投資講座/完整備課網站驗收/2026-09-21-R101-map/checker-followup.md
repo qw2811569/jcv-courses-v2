@@ -1,0 +1,1 @@
+原生審查指出canonical import chain並不要求途經R101。已增加observer必須可達R101條件；重跑builder通過且HTML hash未變。這是驗證器的後續補強，不重發地圖。來源JSON新pin與原始bytes未恢復界線見研究側normalization收據。

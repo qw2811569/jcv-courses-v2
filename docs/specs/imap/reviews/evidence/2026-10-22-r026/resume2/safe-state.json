@@ -1,0 +1,127 @@
+{
+  "at": "2026-10-22(Thu) 10:27:17 +0800",
+  "pointers": {
+    "/opt/jcv-imap/current": "/opt/jcv-imap/releases/b33c3e3745901f4b17ced2e782063fcc9663ae3c79b055de77275e09a0235b59",
+    "/opt/jcv-imap/previous": null,
+    "/srv/jcv-imap/site/current": "releases/20261020-1510-342031b8",
+    "/srv/jcv-imap/site/previous": null
+  },
+  "files": {
+    "/opt/jcv-imap/approved-bundles.json": {
+      "sha256": "836bdbddaa11c0e17f961cfbb6ded5e968b9e707348ff7efc8cca295f48b1feb",
+      "bytes": 673
+    },
+    "/opt/jcv-imap/active-judgment-id": {
+      "sha256": "b3eedd454845dc44193c2f3e595e43fe0d0771dc1306f964a2b2338ac8c610c0",
+      "bytes": 13
+    },
+    "/opt/jcv-imap/bin/boundary-probe.py": {
+      "sha256": "96b176bde0ce69eb7591794e5443ea424b385ae4f8d0e7cb99a8fed7ff028eb5",
+      "bytes": 804
+    },
+    "/opt/jcv-imap/bin/imap-deploy-gate": {
+      "sha256": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+      "bytes": 912
+    },
+    "/opt/jcv-imap/bin/run-production.sh": {
+      "sha256": "468947ede9902894537b2d50e0b78031f6f4cb97282ecf4cf6ae8a9d72def17f",
+      "bytes": 1097
+    },
+    "/opt/jcv-imap/bin/imap-reader-command": {
+      "sha256": "ebd4083dbc9cb186bbe3cfa16a27f12d46d7a1f70ef4460ba4340c4b00f97929",
+      "bytes": 116
+    },
+    "/opt/jcv-imap/bin/imap-admin": {
+      "sha256": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+      "bytes": 12676
+    },
+    "/opt/jcv-imap/bin/imap-reader-gate.py": {
+      "sha256": "4bbd543e5818944b65a75c49644ed4111ef821bb0a0438e5b6ba568db8b3edba",
+      "bytes": 3239
+    },
+    "/opt/jcv-imap/bin/site-permissions.py": {
+      "sha256": "ded76dd470e27cda6b95e703dace3625cfc76220a0ac536d94c262ffb4111957",
+      "bytes": 412
+    },
+    "/opt/jcv-imap/bin/production-maintenance.mjs": {
+      "sha256": "201e53f4978cbdd87645ebdb0ce5b5bfec08acf40609e422169f2b79c662e542",
+      "bytes": 940
+    },
+    "/etc/systemd/system/jcv-imap.service": {
+      "sha256": "39dcf1bf88e9dff0e4776967fe707859b9da1c0ca28356f0626de5c07fa0f19b",
+      "bytes": 578
+    },
+    "/etc/systemd/system/jcv-imap-watchdog.service": {
+      "sha256": "7eb92da7f196c4aa4194d3a6841e175f202437e772019ce70935b4b314aa8d10",
+      "bytes": 502
+    },
+    "/etc/systemd/system/jcv-imap.timer": {
+      "sha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+      "bytes": 544
+    },
+    "/etc/systemd/system/jcv-imap-watchdog.timer": {
+      "sha256": "5023393846abaa6cdd759b4bcbd8167ddbda706ab339cf4c8b44426596cdaf56",
+      "bytes": 201
+    },
+    "/etc/systemd/system/pm2-chenkuichen.service": {
+      "sha256": "0f295411044f70ab72fa98b3c7b7cd640591df4ef1e1d5151a320aa2d3e1d6c3",
+      "bytes": 756
+    },
+    "/etc/nginx/snippets/industry-map-location.conf": {
+      "sha256": "ceb45916b14f312676b23416e3d86ce9e93c4408d73057e86c93d041458b1d2e",
+      "bytes": 2030
+    }
+  },
+  "manifestSha256": "868980be590c7970e80674579dfa1515fc09b7c58bdc38c1c69b81144f47cf85",
+  "counter": {
+    "calls": 17,
+    "date": "2026-10-22",
+    "dateLabel": "2026-10-22(Thu)",
+    "limit": 20
+  },
+  "stateLockNamesTypes": [
+    {
+      "name": "finmind-budget.flock",
+      "type": "file",
+      "inode": 5537
+    },
+    {
+      "name": "publish.flock",
+      "type": "file",
+      "inode": 52626
+    },
+    {
+      "name": "run.lock",
+      "type": "file",
+      "inode": 47637
+    }
+  ],
+  "service": {
+    "rc": 0,
+    "stdout": "TimeoutStartUSec=20min\nMainPID=0\nResult=exit-code\nActiveState=failed\nDropInPaths=\n",
+    "stderr": ""
+  },
+  "timers": {
+    "rc": 0,
+    "stdout": "NextElapseUSecRealtime=Thu 2026-10-22 07:10:00 UTC\nActiveState=active\nUnitFileState=enabled\n\nNextElapseUSecRealtime=Thu 2026-10-22 02:35:00 UTC\nActiveState=active\nUnitFileState=enabled\n",
+    "stderr": ""
+  },
+  "p2": {
+    "rc": 0,
+    "stdout": "MainPID=683\nNRestarts=0\nActiveState=active\n",
+    "stderr": ""
+  },
+  "p2Health": {
+    "rc": 0,
+    "stdout": "200",
+    "stderr": ""
+  },
+  "dropins": [],
+  "readerNative": {
+    "releaseId": "20261020-1510-342031b8",
+    "packet": {
+      "bytes": 90565,
+      "sha256": "66fb08cb3e8933c14a0bad1e4389fa91f51e9fd4a0a4e9e7b48cbc0118f72f27"
+    }
+  }
+}

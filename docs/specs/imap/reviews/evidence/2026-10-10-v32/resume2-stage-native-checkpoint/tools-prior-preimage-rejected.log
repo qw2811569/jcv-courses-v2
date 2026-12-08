@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+  File "/tmp/imap-staging-3c9355ce89154b82fc325d378cb639d4d010a0802b02887add35d061ec139e8d-6b6543ffa94c4a789c476fed14098c8c.py", line 107, in <module>
+    if sys.argv[1]=='apply':result=apply(sys.argv[2],sys.argv[3])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/imap-staging-3c9355ce89154b82fc325d378cb639d4d010a0802b02887add35d061ec139e8d-6b6543ffa94c4a789c476fed14098c8c.py", line 64, in apply
+    require(digest(server_bytes)==SERVER_PREIMAGE_SHA,'STAGING_SERVER_PREIMAGE')
+  File "/tmp/imap-staging-3c9355ce89154b82fc325d378cb639d4d010a0802b02887add35d061ec139e8d-6b6543ffa94c4a789c476fed14098c8c.py", line 12, in require
+    if not ok:raise RuntimeError(reason)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: STAGING_SERVER_PREIMAGE

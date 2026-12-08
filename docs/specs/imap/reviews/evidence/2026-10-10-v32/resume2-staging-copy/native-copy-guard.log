@@ -1,0 +1,11 @@
+{"status":"PASS_NATIVE_COPY_GUARDS_ONLY","oldError":{"code":"EPERM","syscall":"chmod"},"checks":["old recursive cp denied by unchanged setgid sandbox","new private directory/file modes","seed bytes and mode preserved","symlink rejected","privileged regular-file mode rejected","existing destination rejected"],"sandboxRestrictSUIDSGID":true}
+
+Running as unit: jcv-imap-v32-copy-guard-4104f20357.service; invocation ID: 6f4a60d381f24068b6ba7b80fc03cbfd
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 86ms
+CPU time consumed: 96ms
+Memory peak: 256.0K
+Memory swap peak: 0B
+
+{"clockUTC": "2026-10-10(Sat) 14:10:20 UTC", "unit": "jcv-imap-v32-copy-guard-4104f20357", "lab": "/var/lib/jcv-imap-staging/candidate-early/v32-copy-guard-2h1rogs7", "exit": 0, "properties": ["User=jcv-imap-staging", "Group=www-data", "RestrictSUIDSGID=yes", "NoNewPrivileges=yes", "ProtectSystem=strict", "ReadWritePaths=/var/lib/jcv-imap-staging", "MemoryMax=256M"]}

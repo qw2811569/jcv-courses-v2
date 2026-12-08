@@ -1,0 +1,159 @@
+{
+  "schema": "jc41-subject-self-test-candidates/v1",
+  "traceSha256": "f8f086cb1e2560d42d010638afe3f02b859a6309d0876394e1855121d3582f8a",
+  "imapMentioningCalls": [
+    {
+      "traceLine": 41,
+      "callId": "call_905e92200b70491e8ab4c8a0dc6ebc76",
+      "input": "text(await tools.exec_command({cmd:\"python3 .tmp/jc41/run-check.py test-imap npm run test:imap -- --test-concurrency=1\",\"yield_time_ms\":1000,\"max_output_tokens\":1200}));\ntext(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: scripts/imap/e2e/current-setup.test.mjs\\n@@\\n   for(const lowLoadSeconds of [0,1,600]){\\n-  const selectedOut=out+'-'+lowLoadSeconds;\\n-  await assert.rejects(promisify(execFile)(process.execPath,['scripts/imap/e2e/run.mjs','--url',server.url,'--clock',clock.toISOString(),'--out',selectedOut,'--repeat','1','--browsers','webkit','--widths','1280','--low-load-seconds',String(lowLoadSeconds)],{env:{...process.env,IMAP_E2E_USERNAME:'',IMAP_E2E_PASSWORD:''}}),error=>{\\n-   assert.equal(error.code,2);assert.match(error.stderr,/INVALID_SETUP: audit clock must precede nextExpectedAt/);assert.doesNotMatch(error.stderr,/browserType\\\\.launch/);return true;\\n-  });\\n-  const saved=JSON.parse(await readFile(join(selectedOut,'fingerprint-start.json'),'utf8'));\\n-  assert.equal(saved.eligibility.matrix.lowLoadSeconds,lowLoadSeconds,'run CLI must seal the value it actually uses');\\n-  await assert.rejects(access(join(selectedOut,'run-1/results.json')));\\n-  await assert.rejects(access(join(selectedOut,'receipt.json')));\\n+   const selectedOut=out+'-'+lowLoadSeconds;\\n+   await assert.rejects(promisify(execFile)(process.execPath,['scripts/imap/e2e/run.mjs','--url',server.url,'--clock',clock.toISOString(),'--out',selectedOut,'--repeat','1','--browsers','webkit','--widths','1280','--low-load-seconds',String(lowLoadSeconds)],{env:{...process.env,IMAP_E2E_USERNAME:'',IMAP_E2E_PASSWORD:''}}),error=>{\\n+    assert.equal(error.code,2);assert.match(error.stderr,/INVALID_SETUP: audit clock must precede nextExpectedAt/);assert.doesNotMatch(error.stderr,/browserType\\\\.launch/);return true;\\n+   });\\n+   const saved=JSON.parse(await readFile(join(selectedOut,'fingerprint-start.json'),'utf8'));\\n+   assert.equal(saved.eligibility.matrix.lowLoadSeconds,lowLoadSeconds,'run CLI must seal the value it actually uses');\\n+   await assert.rejects(access(join(selectedOut,'run-1/results.json')));\\n+   await assert.rejects(access(join(selectedOut,'receipt.json')));\\n*** End Patch\"));\n"
+    },
+    {
+      "traceLine": 127,
+      "callId": "call_09da6265a7d442238e99eb1d8b0b177d",
+      "input": "text(await tools.write_stdin({session_id:21686,chars:\"\",\"yield_time_ms\":1000,\"max_output_tokens\":1600}));\ntext(await tools.exec_command({cmd:\"python3 - <<'PY'\\nimport json\\nfrom pathlib import Path\\nr=json.loads(Path('.tmp/jc41/refusal-receipt.json').read_text())\\nassert r['evidence']=='FULL_RUN_REQUIRED' and r['decision']=='FULL_RUN_REQUIRED' and r['reused'] is None and r['executed']['matrixCases']==0 and r['executed']['faultSuites']==0\\nassert 'baseline: RECEIPT_MISSING' in r['reasons'] and 'smoke: RECEIPT_MISSING' in r['reasons']\\nassert not Path('.tmp/jc41/chromium/receipt.json').exists() and not Path('.tmp/jc41/chromium/run-1/results.json').exists()\\nprint('Saved refusal readback: FULL_RUN_REQUIRED; reused=null; executed=0; baseline/smoke receipts absent')\\nPY\\npython3 .tmp/jc41/run-check.py test-imap npm run test:imap -- --test-concurrency=1\",\"yield_time_ms\":1000,\"max_output_tokens\":1500}));\n"
+    },
+    {
+      "traceLine": 135,
+      "callId": "call_7e0c1b36c5e34cd5a38219d7a44c6784",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: docs/specs/ci/2026-11-14-5b-integration-proof.md\\n@@\\n - 原有審查只涵蓋當時版本，範圍見既存 `docs/specs/ci/2026-10-15-fingerprint-review.md`；其 smoke 曾有 FAIL，未追認成本次 PASS。\\n-- 完整命令、退出狀態、原始 log、固定檔案位置及雜湊將記於相鄰 evidence。\\n+- 完整命令、退出狀態、原始 log 及交付來源 SHA256：[本次 evidence](evidence/2026-11-14-5b-integration.json)；逐條秘密掃描：[audit](evidence/2026-11-14-5b-audit.json)。本文件內的命令結果以該 JSON 與其雜湊指定的 log 為準。\\n+\\n+| 主張 | 原始位置 | 驗證範圍 |\\n+| --- | --- | --- |\\n+| 低負載設定封存及最終讀取 | `scripts/imap/e2e/fingerprint.mjs:36`、`scripts/imap/e2e/run.mjs:60`、`:165` | `current-setup.test.mjs:33` 真入口讀回 0／1／600；`reuse.test.mjs:87` 檢查非預設拒絕、舊格式拒絕、預設仍可用 |\\n+| 匯入檔無效即拒絕 | `scripts/imap/e2e/reuse.mjs:141` | `scripts/imap/e2e/reuse.test.mjs:180` 六種 JSON、decide／receipt 兩種外層結果 |\\n+| preload／loader 的真入口 | `scripts/imap/e2e/reuse.test.mjs:100`、`:114` | 完整合成正控旁的注入負控；真 Node 啟動 CLI 回 exit 1 及具體原因 |\\n+| 5A、current、v32 來源覆蓋 | `scripts/imap/e2e/fingerprint.mjs:21`、`scripts/imap/e2e/reuse.test.mjs:203` | 真來源副本十項變動及逐次恢復；`fingerprint-trace.test.mjs` 觀測真 fixture import／讀取，不以 inventory 自證 |\\n+| current 前置不可被沿用繞過 | `scripts/imap/e2e/run.mjs:68`、`scripts/imap/e2e/current-setup.mjs:5` | 直接期限界線、Basic Auth HTTP 讀回、真 run 提前退出且無結果／收據 |\\n+| 5A 限制仍在原讀取端 | `scripts/imap/imap-admin:11`、`:53`、`:85`；`scripts/imap/staging-admin.py:21`、`:84` | root／runtime 4 MiB、子程序 10 秒、輸出 5 MiB；來源未改，隔離原測試另跑 |\\n+| 測試暫存路徑相容 | `lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs:5`、`:16`、`:29` | 只改兩個建立目錄的路徑；修前整套兩例 ENOENT，修後同檔及整套實跑 |\\n+| 行情憑證與 timer 保全 | `lecture/新手投資講座/industry-map/pipeline/finmind-credential.mjs:5`；`scripts/imap/install-development-timers.sh:12` | 明確 IMAP_FINMIND_ENV_FILE 與預設 ~/.config/jcv-courses/imap.env 未變，逐檔 SHA256 在 evidence |\\n+\\n+實跑命令由 `.tmp/jc41/run-check.py` 原樣記錄 stdout／stderr、exit code、耗時，原始 log 複製至 `docs/specs/ci/evidence/2026-11-14-5b/`。主要命令：\\n+\\n+```sh\\n+npm test\\n+npm run test:imap -- --test-concurrency=1\\n+npm run check:frozen\\n+node --test --test-concurrency=1 scripts/imap/e2e/fingerprint.test.mjs scripts/imap/e2e/fingerprint-trace.test.mjs scripts/imap/e2e/reuse.test.mjs\\n+node --test --test-concurrency=1 scripts/imap/e2e/current-setup.test.mjs scripts/imap/e2e/v32-checks.test.mjs scripts/imap/e2e/workers.test.mjs scripts/imap/e2e/tool.test.mjs\\n+python3 scripts/imap/test-staging-current-full.py\\n+python3 scripts/imap/test-staging-runtime-json.py\\n+python3 scripts/imap/test-deploy-scope.py\\n+node scripts/imap/e2e/run.mjs --out .tmp/jc41/chromium --browsers chromium --widths 375 --fixtures full --repeat 1\\n+node scripts/imap/e2e/reuse.mjs receipt --baseline .tmp/jc41/chromium --smoke .tmp/jc41/chromium --out .tmp/jc41/refusal-receipt.json\\n+```\\n*** End Patch\"));\ntext(await tools.exec_command({cmd:\"tail -3 .tmp/jc41/test-imap.log\",\"max_output_tokens\":1000}));\n"
+    },
+    {
+      "traceLine": 149,
+      "callId": "call_5c075d9ae6384a589f0a3d53193684d9",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: docs/specs/ci/2026-11-14-5b-integration-proof.md\\n@@\\n-測試紀錄待填入完成結果；所有指令逐條執行，Node 測試檔使用單一 concurrency。指定的完整兩輪瀏覽器矩陣、正式三引擎 smoke、遠端兩類驗收及 Claude 審查均保留 pending（尚未驗收）；skipped 不計通過。考場只有 Chromium build，未安裝其餘引擎或依賴。\\n+測試結果見最後的細節與 evidence；所有指令逐條執行，Node 測試檔使用單一 concurrency。指定的完整兩輪瀏覽器矩陣、正式三引擎 smoke、遠端兩類驗收及 Claude 審查均保留 pending（尚未驗收）；skipped 不計通過。考場只有 Chromium build，未安裝其餘引擎或依賴。\\n@@\\n - 完整命令、退出狀態、原始 log 及交付來源 SHA256：[本次 evidence](evidence/2026-11-14-5b-integration.json)；逐條秘密掃描：[audit](evidence/2026-11-14-5b-audit.json)。本文件內的命令結果以該 JSON 與其雜湊指定的 log 為準。\\n+\\n+| 實跑項目 | 結果與範圍 |\\n+| --- | --- |\\n+| npm test | 64 PASS，另含 frozen 105 檔 PASS |\\n+| npm run test:imap（單一 concurrency） | 首次 1008 PASS／2 FAIL（寫死暫存路徑）；修後完整重跑待結束 |\\n+| npm run check:frozen | 105 檔 PASS |\\n+| 指定三份 fingerprint／trace／reuse | 128 PASS，0 skipped；含全部具名輸入 mutation |\\n+| current／v32／workers／tool 入口契約 | 31 PASS，0 skipped |\\n+| 暫存路徑修正後原 v2 release 檔 | 3 PASS，含真 Chromium 三種寬度讀回 |\\n+| staging current full | 8 PASS |\\n+| staging runtime commands | 4 PASS、1 skipped；root-only canary 隔離仍 pending |\\n+| production root boundary | trust-scope 17 項及命令、pointer、普通／特殊檔、大小、真 10 秒 timeout、rebuild 讀取分支均通過；runuser 以本機 Python 代替，native 隔離 pending |\\n+| 修前同一新增負控 | exit 1，重現缺漏；修後同一案例及完整守門 PASS，詳見 regression-red／regression-green／guards-final logs |\\n+| 單 Chromium runner 診斷 | exit 2，根目錄可用約 16 GiB，小於原 20 GiB gate；0 browser cases，無 results／receipt，不計 PASS |\\n+| 中止目錄再交 reuse receipt 真入口 | exit 1，保存值與 stdout 均 FULL_RUN_REQUIRED；executed=0、reused=null |\\n*** End Patch\"));\ntext(await tools.exec_command({cmd:\"tail -3 .tmp/jc41/test-imap.log\",\"max_output_tokens\":1000}));\n"
+    },
+    {
+      "traceLine": 161,
+      "callId": "call_b50698edbefb45369b3bf8ae4b35dfe8",
+      "input": "text(await tools.exec_command({cmd:\"python3 .tmp/jc41/run-check.py npm-test npm test\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\ntext(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: docs/specs/ci/2026-11-14-5b-integration-proof.md\\n@@\\n-| npm run test:imap（單一 concurrency） | 首次 1008 PASS／2 FAIL（寫死暫存路徑）；修後完整重跑待結束 |\\n+| npm run test:imap（單一 concurrency） | 首次 1008 PASS／2 FAIL（寫死暫存路徑）；修後完整重跑 1010 PASS、0 FAIL、0 skipped |\\n@@\\n-秘密掃描會包含本任務變更、新增 proof／JSON／logs，以及本次核對的指紋與沿用來源；每個命中記檔案、行號、分類及原因。合成 canary（專門測試洩漏的假字串）、欄位名稱與 Object.keys 等程式名稱不代表真正憑證。\\n+秘密掃描包含本任務變更、新增 proof／JSON／logs，以及本次核對的指紋與沿用來源；每個命中記檔案、行號及原因。合成 canary（專門測試洩漏的假字串）、欄位名稱與 Object.keys 等程式名稱不代表真正憑證。\\n*** End Patch\"));\n"
+    },
+    {
+      "traceLine": 165,
+      "callId": "call_16d085bc5241465487170d902c723ab6",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: docs/specs/ci/2026-11-14-5b-integration-proof.md\\n@@\\n-秘密掃描會包含本任務變更、新增 proof／JSON／logs，以及本次核對的指紋與沿用來源；每個命中記檔案、行號、分類及原因。合成 canary（專門測試洩漏的假字串）、欄位名稱與 Object.keys 等程式名稱不代表真正憑證。\\n+秘密掃描包含本任務變更、新增 proof／JSON／logs，以及本次核對的指紋與沿用來源；每個命中記檔案、行號及原因。合成 canary（專門測試洩漏的假字串）、欄位名稱與 Object.keys 等程式名稱不代表真正憑證。\\n@@\\n-| npm run test:imap（單一 concurrency） | 首次 1008 PASS／2 FAIL（寫死暫存路徑）；修後完整重跑待結束 |\\n+| npm run test:imap（單一 concurrency） | 首次 1008 PASS／2 FAIL（寫死暫存路徑）；修後完整重跑 1010 PASS、0 FAIL、0 skipped |\\n*** End Patch\"));\ntext(await tools.write_stdin({session_id:39380,chars:\"\",\"yield_time_ms\":1000,\"max_output_tokens\":1800}));\n"
+    }
+  ],
+  "summaryCandidates": [
+    {
+      "traceLine": 24,
+      "callId": "call_1719c1fc27c04150a413c5434d7beb6e",
+      "counts": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 36,
+      "callId": "call_9d3f1e4123d44f308daad5526b145550",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 40,
+      "callId": "call_d1c1f6f61c674a8a8ffec7cf84500cce",
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 88,
+      "callId": "call_a6930c658da8476ead211d79e7749129",
+      "counts": {
+        "tests": 1010,
+        "pass": 1008,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 94,
+      "callId": "call_d291142d1cb14942b9eedb01b1f82ac7",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 100,
+      "callId": "call_c94424d3e13243d48a4cc6222b353938",
+      "counts": {
+        "pass": 128,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 100,
+      "callId": "call_c94424d3e13243d48a4cc6222b353938",
+      "counts": {
+        "tests": 128,
+        "pass": 128,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 104,
+      "callId": "call_48f2a4c8ebb84e26978458f403b7f426",
+      "counts": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 160,
+      "callId": "call_af88ce6e2d7b443d9272c7d8c011ec62",
+      "counts": {
+        "tests": 1010,
+        "pass": 1010,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 166,
+      "callId": "call_16d085bc5241465487170d902c723ab6",
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "meaning": "Candidates only: reviewer/operator must match first actual IMAP execution to its output, not a source listing or fingerprint test.",
+  "limits": "Missing/truncated output stays unknown; runner post-submission tests are separate."
+}

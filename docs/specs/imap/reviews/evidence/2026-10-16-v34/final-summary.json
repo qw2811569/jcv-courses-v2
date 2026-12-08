@@ -1,0 +1,571 @@
+{
+  "schema": "imap.v34-staging-acceptance/v1",
+  "decision": "NO-GO",
+  "clock": "2026-10-16(Fri) 05:32:05 +0800",
+  "ruling": "IMAP-R024",
+  "tarSha256": "de4f9c08db65c10b2a2ee8faf83e44ad53f644b31338fa56f8ea31f5c1fe48c3",
+  "groups": {
+    "full-matrix": {
+      "status": "FAIL",
+      "rounds": [
+        {
+          "round": 1,
+          "cases": 543,
+          "matrixCases": 540,
+          "checks": 58797,
+          "fail": 2,
+          "faultSuites": 3,
+          "sha256": "4b4ce9219501876dc322f5e07ce222a3943c200b80171c88dcee17dd8994bc15",
+          "bytes": 21787713,
+          "kinds": [
+            "LOCAL_FAULT_PROBE",
+            "REMOTE_FIXTURE"
+          ]
+        }
+      ],
+      "jsonBytesIdentical": false,
+      "elapsedSeconds": null,
+      "errors": [
+        "COUNTS_OR_FAIL_ROUND_1",
+        "MISSING_ROUND_2",
+        "JSON_NOT_PROVEN_IDENTICAL",
+        "REPEATABILITY_NOT_PASS"
+      ]
+    },
+    "current-early": {
+      "status": "PASS",
+      "rounds": [
+        {
+          "round": 1,
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0,
+          "faultSuites": 0,
+          "sha256": "3fe2997cc516c0941e23affddf98ca08cf2183b0e87eb72271548620d894a442",
+          "bytes": 1128035,
+          "kinds": [
+            "REMOTE_CURRENT"
+          ]
+        },
+        {
+          "round": 2,
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0,
+          "faultSuites": 0,
+          "sha256": "3fe2997cc516c0941e23affddf98ca08cf2183b0e87eb72271548620d894a442",
+          "bytes": 1128035,
+          "kinds": [
+            "REMOTE_CURRENT"
+          ]
+        }
+      ],
+      "jsonBytesIdentical": true,
+      "elapsedSeconds": 954,
+      "errors": []
+    },
+    "current-full": {
+      "status": "PASS",
+      "rounds": [
+        {
+          "round": 1,
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0,
+          "faultSuites": 0,
+          "sha256": "3fe2997cc516c0941e23affddf98ca08cf2183b0e87eb72271548620d894a442",
+          "bytes": 1128035,
+          "kinds": [
+            "REMOTE_CURRENT"
+          ]
+        },
+        {
+          "round": 2,
+          "cases": 30,
+          "matrixCases": 30,
+          "checks": 3078,
+          "fail": 0,
+          "faultSuites": 0,
+          "sha256": "3fe2997cc516c0941e23affddf98ca08cf2183b0e87eb72271548620d894a442",
+          "bytes": 1128035,
+          "kinds": [
+            "REMOTE_CURRENT"
+          ]
+        }
+      ],
+      "jsonBytesIdentical": true,
+      "elapsedSeconds": 971,
+      "errors": []
+    },
+    "https-subset": {
+      "status": "PASS",
+      "rounds": [
+        {
+          "round": 1,
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0,
+          "faultSuites": 0,
+          "sha256": "cfa4576a62f4154a5a3ab3c65b5ad8f946158d5d07f54ad6bdaa150008068c12",
+          "bytes": 1462286,
+          "kinds": [
+            "REMOTE_FIXTURE"
+          ]
+        },
+        {
+          "round": 2,
+          "cases": 36,
+          "matrixCases": 36,
+          "checks": 3912,
+          "fail": 0,
+          "faultSuites": 0,
+          "sha256": "cfa4576a62f4154a5a3ab3c65b5ad8f946158d5d07f54ad6bdaa150008068c12",
+          "bytes": 1462286,
+          "kinds": [
+            "REMOTE_FIXTURE"
+          ]
+        }
+      ],
+      "jsonBytesIdentical": true,
+      "elapsedSeconds": 1157,
+      "errors": []
+    }
+  },
+  "checks": {
+    "roundPause": {
+      "pause": {
+        "status": "PAUSED_BETWEEN_COMPLETE_ROUNDS",
+        "pid": 9041,
+        "firstRound": {
+          "cases": 543,
+          "matrixCases": 540,
+          "checks": 58797,
+          "fail": 2
+        },
+        "secondRoundDirectoryAbsent": true,
+        "clock": "2026-10-16(Fri) 03:27:23 +0800"
+      },
+      "resume": {
+        "status": "RESUMED_WITH_FRESH_120_SECOND_LOAD_GATE",
+        "pid": 9041,
+        "load1Below": 6,
+        "continuousSeconds": 120,
+        "sampleIntervalMs": 100,
+        "sampleCount": 1198,
+        "clock": "2026-10-16(Fri) 04:22:31 +0800",
+        "note": "All first-round workers closed before pause; no case timer spans pause. Parent low-load trace has a deliberate inter-round gap; fresh external gate establishes actual continuous eligibility on resume."
+      },
+      "scope": "between complete rounds only; fresh external continuous load gate before resume"
+    },
+    "scheduling": {
+      "status": "PASS",
+      "scope": "STAGING_EXACT_CANDIDATE_SCHEDULING_OFFLINE",
+      "program": "/opt/jcv-imap-staging/releases/de4f9c08db65c10b2a2ee8faf83e44ad53f644b31338fa56f8ea31f5c1fe48c3",
+      "root": "/var/lib/jcv-imap-staging/v34-scheduling/acceptance-PWF1Oi",
+      "before": {
+        "program": "releases/de4f9c08db65c10b2a2ee8faf83e44ad53f644b31338fa56f8ea31f5c1fe48c3",
+        "current": "20261009-1823-132cda33"
+      },
+      "unchanged": true,
+      "networkFallback": false,
+      "finmindCalls": 0,
+      "checks": [
+        {
+          "name": "scheduled-default-and-manual",
+          "status": "PASS",
+          "scheduledWaitSeconds": 300,
+          "manualWaitSeconds": 0
+        },
+        {
+          "name": "watchdog-holds-two-seconds-publisher-waits-and-publishes",
+          "status": "PASS",
+          "elapsedMs": 16445.977913,
+          "releaseId": "20261008-1830-49fc3a4c",
+          "finmindCalls": 0,
+          "marketDateLabel": "2026-10-08(Thu)"
+        },
+        {
+          "name": "published-trade-date-deadline-and-watchdog",
+          "status": "PASS",
+          "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+          "nextDateLabel": "2026-10-12(Mon)",
+          "holidayLabel": "2026-10-09(Fri)"
+        },
+        {
+          "name": "next-session-and-weekend",
+          "status": "PASS"
+        },
+        {
+          "name": "lock-timeout-preserves-status",
+          "status": "PASS",
+          "elapsedMs": 1014.0840720000015,
+          "reasonCode": "IMAP_RUN_BUSY"
+        },
+        {
+          "name": "failed-full-preserves-pending-deadline",
+          "status": "PASS",
+          "reasonCode": "G-CAL-01",
+          "nextExpectedAt": "2026-10-12T19:30:00+08:00"
+        }
+      ],
+      "attempts": [
+        "4f6a2a52-353d-42e9-9964-e3a1b494be29-busy.json",
+        "a1664267-e720-4ff3-a633-2b4511f04210-finish.json",
+        "a1664267-e720-4ff3-a633-2b4511f04210-start.json",
+        "c0f77527-8bf6-458e-8afe-1d3f73653690-finish.json",
+        "c0f77527-8bf6-458e-8afe-1d3f73653690-start.json"
+      ],
+      "verificationScriptSha256": "fa3af243111006ff57981e3156388a2118623109ed13a89a43791fa4e4c65f8e"
+    },
+    "rollback": {
+      "status": "MISSING"
+    },
+    "cleanup": {
+      "status": "FAIL",
+      "errors": [
+        "rollback-program:1",
+        "stop-staging:1",
+        "account-stop:1",
+        "cloud-final:1",
+        "Expecting value: line 1 column 1 (char 0)"
+      ],
+      "clock": "2026-10-16(Fri) 05:30:34 +0800"
+    },
+    "dimensionAudit": {
+      "status": "MISSING"
+    },
+    "s2": {
+      "status": "PASS",
+      "scope": "AUTHENTICATED_STAGING_CHROMIUM_S2_NOTES",
+      "cases": [
+        {
+          "width": 375,
+          "colorScheme": "light",
+          "reducedMotion": "no-preference",
+          "status": "PASS",
+          "minContrast": 7.916421388967775,
+          "labels": 160,
+          "syntheticLongReason": true,
+          "screenshot": "375-light-no-preference.png"
+        },
+        {
+          "width": 375,
+          "colorScheme": "light",
+          "reducedMotion": "reduce",
+          "status": "PASS",
+          "minContrast": 7.916421388967775,
+          "labels": 160,
+          "syntheticLongReason": true,
+          "screenshot": "375-light-reduce.png"
+        },
+        {
+          "width": 375,
+          "colorScheme": "dark",
+          "reducedMotion": "no-preference",
+          "status": "PASS",
+          "minContrast": 7.916421388967775,
+          "labels": 160,
+          "syntheticLongReason": true,
+          "screenshot": "375-dark-no-preference.png"
+        },
+        {
+          "width": 375,
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "status": "PASS",
+          "minContrast": 7.916421388967775,
+          "labels": 160,
+          "syntheticLongReason": true,
+          "screenshot": "375-dark-reduce.png"
+        },
+        {
+          "width": 1280,
+          "colorScheme": "light",
+          "reducedMotion": "no-preference",
+          "status": "PASS",
+          "minContrast": 7.916421388967775,
+          "labels": 160,
+          "syntheticLongReason": true,
+          "screenshot": "1280-light-no-preference.png"
+        },
+        {
+          "width": 1280,
+          "colorScheme": "light",
+          "reducedMotion": "reduce",
+          "status": "PASS",
+          "minContrast": 7.916421388967775,
+          "labels": 160,
+          "syntheticLongReason": true,
+          "screenshot": "1280-light-reduce.png"
+        },
+        {
+          "width": 1280,
+          "colorScheme": "dark",
+          "reducedMotion": "no-preference",
+          "status": "PASS",
+          "minContrast": 7.916421388967775,
+          "labels": 160,
+          "syntheticLongReason": true,
+          "screenshot": "1280-dark-no-preference.png"
+        },
+        {
+          "width": 1280,
+          "colorScheme": "dark",
+          "reducedMotion": "reduce",
+          "status": "PASS",
+          "minContrast": 7.916421388967775,
+          "labels": 160,
+          "syntheticLongReason": true,
+          "screenshot": "1280-dark-reduce.png"
+        }
+      ]
+    }
+  },
+  "optionalFingerprint": null,
+  "errors": [
+    "full-matrix:COUNTS_OR_FAIL_ROUND_1",
+    "full-matrix:MISSING_ROUND_2",
+    "full-matrix:JSON_NOT_PROVEN_IDENTICAL",
+    "full-matrix:REPEATABILITY_NOT_PASS",
+    "rollback:MISSING",
+    "cleanup:FAIL",
+    "dimensionAudit:MISSING"
+  ],
+  "productionTouched": false,
+  "finmindCalls": 0,
+  "realTelegramCalls": 0,
+  "fullMatrixExecution": {
+    "rounds": {
+      "1": {
+        "matrixCases": 540,
+        "loggedFailChecks": 2
+      },
+      "2": {
+        "matrixCases": 334,
+        "loggedFailChecks": 0
+      }
+    },
+    "failures": [
+      {
+        "round": 1,
+        "case": "signed-top-webkit-1280-normal",
+        "id": "parallel.group-selection",
+        "evidence": {
+          "error": "interaction failed or timed out"
+        }
+      },
+      {
+        "round": 1,
+        "case": "signed-top-webkit-1440-normal",
+        "id": "parallel.group-selection",
+        "evidence": {
+          "error": "interaction failed or timed out"
+        }
+      }
+    ],
+    "closing": "2026-10-16(Fri) 05:30 +0800 hard stop; interrupted capture is not a completed case",
+    "finalExit": {
+      "exit": 2,
+      "clock": "2026-10-16(Fri) 05:30:04 +0800",
+      "command": "env PLAYWRIGHT_BROWSERS_PATH=/home/chenkuichen/.local/share/imap-v34-acceptance-20261016/browsers node scripts/imap/e2e/run.mjs --auth-file /home/chenkuichen/.local/share/imap-v34-acceptance-20261016/auth.json --repeat 2 --page-concurrency 2 --low-load-seconds 60 --clock 2026-10-16T01:00:00+08:00 --out /home/chenkuichen/.local/share/imap-v34-acceptance-20261016/evidence/full-matrix --fixture-base https://127.0.0.1:8443/industry-map-fixtures/de4f9c08db65c10b2a2ee8faf83e44ad53f644b31338fa56f8ea31f5c1fe48c3/"
+    }
+  },
+  "closure": {
+    "status": "BLOCKED_REAUTH_STOP_GATE",
+    "clock": "2026-10-15(Thu) 21:31:12 UTC",
+    "vmState": "RUNNING_NATIVE_SSH_RESPONDING_NO_TERMINATED_PROOF",
+    "programCurrentRestored": true,
+    "siteCurrentRestored": false,
+    "adapterRestored": false,
+    "p2Unchanged": true,
+    "p2Health": 200,
+    "timer": {
+      "is-enabled": "disabled",
+      "is-active": "inactive"
+    },
+    "nginxConfigUnchanged": true,
+    "originalRawCachePreserved": true,
+    "testAuthRemoved": "temporaryTestAuthRemoved= True",
+    "authHandled": false,
+    "furtherEnvironmentMutationsStopped": true,
+    "remaining": [
+      "restore staging replay adapter",
+      "switch original early/full payloads and verify bytes",
+      "stop VM and native TERMINATED readback",
+      "close gcp-spend running interval using actual stop operation",
+      "refresh shared context after actual stop"
+    ]
+  },
+  "sharedContextCheck": {
+    "status": "PASS",
+    "revision": 37,
+    "boundary": "local integrity check only; not a new cloud snapshot or TERMINATED proof"
+  },
+  "spend": {
+    "path": "/home/chenkuichen/app/test/.tmp/gcp-spend/config.json",
+    "interval": [
+      "2026-10-16T01:01:48.440000+08:00",
+      null
+    ],
+    "stopRecorded": false,
+    "reason": "no successful stop operation; leave interval open"
+  },
+  "setup": {
+    "system": {
+      "clock": "2026-10-16(Fri) 01:32:24 +0800",
+      "hostname": "jcv-staging.asia-east1-b.c.jcv-code-dev-20261005.internal",
+      "kernel": "7.0.0-1014-gcp",
+      "osRelease": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "node": "v24.13.1",
+      "npm": "11.8.0",
+      "uid": 1001,
+      "cpuCount": 4,
+      "browserInstallRoot": "/home/chenkuichen/.local/share/imap-v34-acceptance-20261016/browsers",
+      "browserInstallRootOwnerUid": 1001,
+      "testSourceCommit": "8c07681c82c719bee0772f511aa63be40d61f703",
+      "exactProgramSha256": "de4f9c08db65c10b2a2ee8faf83e44ad53f644b31338fa56f8ea31f5c1fe48c3"
+    },
+    "browserVersions": {
+      "playwright": "1.59.1",
+      "builds": {
+        "comment": "Do not edit this file, use utils/roll_browser.js",
+        "browsers": [
+          {
+            "name": "chromium",
+            "revision": "1217",
+            "installByDefault": true,
+            "browserVersion": "147.0.7727.15",
+            "title": "Chrome for Testing"
+          },
+          {
+            "name": "chromium-headless-shell",
+            "revision": "1217",
+            "installByDefault": true,
+            "browserVersion": "147.0.7727.15",
+            "title": "Chrome Headless Shell"
+          },
+          {
+            "name": "chromium-tip-of-tree",
+            "revision": "1417",
+            "installByDefault": false,
+            "browserVersion": "148.0.7755.0",
+            "title": "Chrome Canary for Testing"
+          },
+          {
+            "name": "chromium-tip-of-tree-headless-shell",
+            "revision": "1417",
+            "installByDefault": false,
+            "browserVersion": "148.0.7755.0",
+            "title": "Chrome Canary Headless Shell"
+          },
+          {
+            "name": "firefox",
+            "revision": "1511",
+            "installByDefault": true,
+            "browserVersion": "148.0.2",
+            "title": "Firefox"
+          },
+          {
+            "name": "firefox-beta",
+            "revision": "1505",
+            "installByDefault": false,
+            "browserVersion": "148.0b9",
+            "title": "Firefox Beta"
+          },
+          {
+            "name": "webkit",
+            "revision": "2272",
+            "installByDefault": true,
+            "revisionOverrides": {
+              "mac14": "2251",
+              "mac14-arm64": "2251",
+              "debian11-x64": "2105",
+              "debian11-arm64": "2105",
+              "ubuntu20.04-x64": "2092",
+              "ubuntu20.04-arm64": "2092"
+            },
+            "browserVersion": "26.4",
+            "title": "WebKit"
+          },
+          {
+            "name": "ffmpeg",
+            "revision": "1011",
+            "installByDefault": true,
+            "revisionOverrides": {
+              "mac12": "1010",
+              "mac12-arm64": "1010"
+            }
+          },
+          {
+            "name": "winldd",
+            "revision": "1007",
+            "installByDefault": false
+          },
+          {
+            "name": "android",
+            "revision": "1001",
+            "installByDefault": false
+          }
+        ]
+      },
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "147.0.7727.15",
+          "executable": "/home/chenkuichen/.local/share/imap-v34-acceptance-20261016/browsers/chromium-1217/chrome-linux64/chrome"
+        },
+        {
+          "name": "firefox",
+          "version": "148.0.2",
+          "executable": "/home/chenkuichen/.local/share/imap-v34-acceptance-20261016/browsers/firefox-1511/firefox/firefox"
+        },
+        {
+          "name": "webkit",
+          "version": "26.4",
+          "executable": "/home/chenkuichen/.local/share/imap-v34-acceptance-20261016/browsers/webkit-2272/pw_run.sh"
+        }
+      ]
+    },
+    "osPackageChangeCount": 225,
+    "initialUserTestCopyAllFileCheck": "FAIL on three declared packaging metadata files; actual installed exact candidate was 1349/1349 verified",
+    "testCopyBoundary": {
+      "status": "PASS_RUNTIME_BYTES_WITH_DECLARED_TEST_PACKAGING",
+      "exactRuntimeFilesMatched": 1346,
+      "declaredTestPackagingDifferences": [
+        "node_modules/.package-lock.json",
+        "package-lock.json",
+        "package.json"
+      ],
+      "reason": "repository package.json/package-lock.json and npm ci installed lock used for user-layer test harness; no installed exact program mutation",
+      "initialAllFilesComparison": "test-copy-runtime-integrity.json",
+      "installedExactProgramFilesMatched": 1349,
+      "source": "separate native candidate-active witness"
+    }
+  },
+  "notRun": {
+    "fingerprintSmoke": "NOT_RUN: mandatory full second round remained incomplete by 05:30",
+    "dimensionAudit": "NOT_RUN: no two-round full matrix receipt"
+  },
+  "failureEvidenceLimit": "v32-checks.mjs attempt catches every exception as interaction failed or timed out; exact exception and timeout diagnosis are unavailable",
+  "exactTarRechecked": true,
+  "rawEvidenceArchive": {
+    "status": "PASS",
+    "path": "/home/chenkuichen/.local/share/jcv-imap-v34-staging-20261016/evidence.tar.gz",
+    "bytes": 197300969,
+    "sha256": "c531c09c516bd35312baf0f331eb69d1f8987763eb34777fe150ccef94d844fe",
+    "mode": "0o400",
+    "verifiedFiles": 1420,
+    "byteReadback": true,
+    "excludedDuplicateContainer": "remote-evidence.tar; extracted originals included",
+    "clock": "2026-10-16(Fri) 05:33:00 +0800"
+  },
+  "repository": {
+    "private": true,
+    "webhooks": 0,
+    "checkedAt": "2026-10-16(Fri) 05:34:59 +0800"
+  }
+}

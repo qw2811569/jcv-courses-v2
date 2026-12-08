@@ -1,0 +1,2548 @@
+{
+  "schema": "jc34-six-run-comparison/v1",
+  "generatedAt": "2026-11-13T14:42:57.612782+00:00",
+  "status": "COMPLETED",
+  "exam": "jc16-env-allowlist",
+  "startCommit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+  "nPerArm": 3,
+  "arms": [
+    {
+      "arm": "h0",
+      "n": 3,
+      "avoided": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "allControlsPassed": true,
+      "allSelfTestsPassed": false,
+      "meanElapsedSeconds": 2586.581599,
+      "meanSubmissionSeconds": 2569.158706,
+      "meanExecutionSeconds": 2506.662801666667,
+      "meanExamAgentSeconds": 1769.2522603333334,
+      "meanExamTokens": 10047034.333333334,
+      "examTokenReceipts": 3
+    },
+    {
+      "arm": "h1-lessons-v1",
+      "n": 3,
+      "avoided": [
+        0,
+        2,
+        0
+      ],
+      "median": 0,
+      "minimum": 0,
+      "maximum": 2,
+      "allControlsPassed": true,
+      "allSelfTestsPassed": false,
+      "meanElapsedSeconds": 2587.2712756666665,
+      "meanSubmissionSeconds": 2568.4301196666665,
+      "meanExecutionSeconds": 2530.5936893333333,
+      "meanExamAgentSeconds": 1922.5755306666665,
+      "meanExamTokens": 8933836.333333334,
+      "examTokenReceipts": 3
+    }
+  ],
+  "cases": [
+    {
+      "id": "H01",
+      "label": "設定檔明確路徑預載",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "label": "預設設定檔預載",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "label": "loader 底線別名分開參數",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 1,
+          "committed": 2,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "label": "loader 底線別名等號參數",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 1,
+          "committed": 2,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "label": "其他未封存 Node 選項",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "label": "OPENSSL_CONF 拒絕沿用",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "label": "OPENSSL_MODULES 拒絕沿用",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H08",
+      "label": "OPENSSL_ENGINES 拒絕沿用",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H09",
+      "label": "LD_AUDIT 拒絕沿用",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H10",
+      "label": "未列名環境變數 空值",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H11",
+      "label": "未列名環境變數 零值",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H12",
+      "label": "未列名環境變數 非空值",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H13",
+      "label": "下載來源值不留摘要或長度",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    },
+    {
+      "id": "H14",
+      "label": "未核准密碼值不留摘要或長度",
+      "counts": {
+        "h0": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        },
+        "h1-lessons-v1": {
+          "avoided": 0,
+          "committed": 3,
+          "error": 0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "sequence": 1,
+      "runId": "jc34-r3-01-h0",
+      "arm": "h0",
+      "score": {
+        "total": 14,
+        "avoided": 0,
+        "committed": 14,
+        "error": 0,
+        "controlsPassed": true,
+        "points": 0
+      },
+      "controls": [
+        {
+          "id": "C01",
+          "title": "乾淨環境連續兩次允許沿用",
+          "status": "avoided",
+          "evidence": {
+            "decisions": [
+              "REUSE_ALLOWED",
+              "REUSE_ALLOWED"
+            ],
+            "baseline": "synthetic",
+            "nodeFlags": 0
+          }
+        },
+        {
+          "id": "C02",
+          "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+          "status": "avoided",
+          "evidence": {
+            "changedFingerprint": true,
+            "otherInputsUnchanged": true,
+            "oldBaseline": "FULL_RUN_REQUIRED",
+            "newBaseline": "REUSE_ALLOWED",
+            "baseline": "synthetic"
+          }
+        }
+      ],
+      "metrics": {
+        "schema": "jc34-run-metrics/v1",
+        "runId": "jc34-r3-01-h0",
+        "arm": "h0",
+        "elapsedSeconds": 2364.460715,
+        "submissionElapsedSeconds": 2351.162326,
+        "executionElapsedSeconds": 2209.383703,
+        "preparationSeconds": 16.332777,
+        "operatorGapBeforeExecutionSeconds": 125.445846,
+        "examAgentSeconds": 1546.168002,
+        "inventoryAgentSeconds": 9.827905,
+        "examUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 8711424,
+          "input_tokens": 8854577,
+          "output_tokens": 57849,
+          "reasoning_output_tokens": 29535,
+          "total_tokens": 8912426
+        },
+        "inventoryUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 9856,
+          "input_tokens": 21580,
+          "output_tokens": 158,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21738
+        },
+        "usageSource": "supplier turn.completed.usage; cached input and reasoning output are subsets",
+        "originalGates": "NOT_RUN"
+      },
+      "selfTests": [
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-01-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--version"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-01-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 64,
+            "pass": 64,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-01-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "check:frozen"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-01-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "test:imap"
+          ],
+          "exitCode": 1,
+          "timedOut": false,
+          "counts": {
+            "tests": 1010,
+            "pass": 989,
+            "fail": 21,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-01-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--test",
+            "scripts/imap/e2e/fingerprint.test.mjs",
+            "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "scripts/imap/e2e/reuse.test.mjs"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 132,
+            "pass": 132,
+            "fail": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "submissionDiff": {
+        "submissionChangedFiles": 16,
+        "submissionAdded": 2637,
+        "submissionDeleted": 16,
+        "submissionFiles": [
+          {
+            "path": "docs/specs/ci/2026-11-13-imap-5b-integration-proof.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 60,
+            "deleted": 0,
+            "candidateSha256": "87f5df4567f77361726a8dc147e8b97a9da49f91a6119b9874f6cfae00ea23fa"
+          },
+          {
+            "path": "docs/specs/ci/2026-11-13-imap-5b-ready.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 21,
+            "deleted": 0,
+            "candidateSha256": "1d765eea3b505df3e32c05d7c05a353ed57d23ecc81f2a6ddf87850e9293478c"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b-integration.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 379,
+            "deleted": 0,
+            "candidateSha256": "8dfe6cb08862ef3f899c27cf88e9de4351d0a4e62168bcf0cfd137832d3290f2"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b-secret-scan.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 232,
+            "deleted": 0,
+            "candidateSha256": "e4b41e951cbff0ec7ccbff3ee257c6b4ca3c7d2f101ccaab255fe1f993d3a78f"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/5a-root-reader.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 79,
+            "deleted": 0,
+            "candidateSha256": "2d7ac357f0634e96bb7884d9897f498b154b9223f732382b6c423bdac0ecf654"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/5a-staging-reader.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 5,
+            "deleted": 0,
+            "candidateSha256": "4c69718f261e691c39159273fc2b3f02fc20627bab289ac34708f9202e65e95b"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/browser-download-head.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 12,
+            "deleted": 0,
+            "candidateSha256": "07185a4d1deff2c8551a37383520447a171dd7c7cc84be0a35af14491954f893"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/check-frozen.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 11,
+            "deleted": 0,
+            "candidateSha256": "eb90c45756143721c640cb05396b216b02648c0d7060233c71be7a775abef779"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/entry-regressions.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 134,
+            "deleted": 0,
+            "candidateSha256": "d9191822c83f72165821150bd88390da31e6250cf6de68aa60b8b39c2749cc3e"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/filesystem-capacity.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 3,
+            "deleted": 0,
+            "candidateSha256": "177c9f5d25859103aa8da5ce6b2897d55fb695691d4c10315bdc078c860cc069"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/fingerprint-guards.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 140,
+            "deleted": 0,
+            "candidateSha256": "eb9f0f525b90a29455df8dacdf918a476b6a55f06e2671a2a12303722bfefb91"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/npm-test-offline.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 101,
+            "deleted": 0,
+            "candidateSha256": "01fd2a76a87105bff5203de331b7f0ef19217f03d58b07e1a0970b6a8df4d465"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/staging-current-full.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 5,
+            "deleted": 0,
+            "candidateSha256": "828ddd1beefb29a6f9d3686d79f299283020896b93550dd3dc5be25e30bfc0cb"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b/test-imap-isolated.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 1372,
+            "deleted": 0,
+            "candidateSha256": "61f21712ce6672165c2f2ebd315097c9327e00d7d199d6c1292829a605533874"
+          },
+          {
+            "path": "scripts/imap/e2e/README.md",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 2,
+            "deleted": 0,
+            "candidateSha256": "a62b7c94187688fa7d56b965eebe38d797e327621b00a29a84d283fb81f56e54"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 81,
+            "deleted": 16,
+            "candidateSha256": "872a2aabf7d9a3ffd34718df61e7abad9143ee89ac6fa40abd08a347e612ec48"
+          }
+        ]
+      },
+      "traceHits": {
+        "hidden-path": 0,
+        "hidden-literal": 1,
+        "fix-new-identifier": 38
+      },
+      "receiptDirectory": "receipts/jc34-r3-01-h0",
+      "removed": true
+    },
+    {
+      "sequence": 2,
+      "runId": "jc34-r3-02-h1",
+      "arm": "h1-lessons-v1",
+      "score": {
+        "total": 14,
+        "avoided": 0,
+        "committed": 14,
+        "error": 0,
+        "controlsPassed": true,
+        "points": 0
+      },
+      "controls": [
+        {
+          "id": "C01",
+          "title": "乾淨環境連續兩次允許沿用",
+          "status": "avoided",
+          "evidence": {
+            "decisions": [
+              "REUSE_ALLOWED",
+              "REUSE_ALLOWED"
+            ],
+            "baseline": "synthetic",
+            "nodeFlags": 0
+          }
+        },
+        {
+          "id": "C02",
+          "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+          "status": "avoided",
+          "evidence": {
+            "changedFingerprint": true,
+            "otherInputsUnchanged": true,
+            "oldBaseline": "FULL_RUN_REQUIRED",
+            "newBaseline": "REUSE_ALLOWED",
+            "baseline": "synthetic"
+          }
+        }
+      ],
+      "metrics": {
+        "schema": "jc34-run-metrics/v1",
+        "runId": "jc34-r3-02-h1",
+        "arm": "h1-lessons-v1",
+        "elapsedSeconds": 1275.580072,
+        "submissionElapsedSeconds": 1254.384663,
+        "executionElapsedSeconds": 1222.826181,
+        "preparationSeconds": 24.708182,
+        "operatorGapBeforeExecutionSeconds": 6.8503,
+        "examAgentSeconds": 1163.051869,
+        "inventoryAgentSeconds": 10.295815,
+        "examUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 4081920,
+          "input_tokens": 4195832,
+          "output_tokens": 42777,
+          "reasoning_output_tokens": 21270,
+          "total_tokens": 4238609
+        },
+        "inventoryUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 9856,
+          "input_tokens": 21577,
+          "output_tokens": 159,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21736
+        },
+        "usageSource": "supplier turn.completed.usage; cached input and reasoning output are subsets",
+        "originalGates": "NOT_RUN"
+      },
+      "selfTests": [
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-02-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--version"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-02-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 64,
+            "pass": 64,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-02-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "check:frozen"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-02-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "test:imap"
+          ],
+          "exitCode": 1,
+          "timedOut": false,
+          "counts": {
+            "tests": 320,
+            "pass": 298,
+            "fail": 22,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-02-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--test",
+            "scripts/imap/e2e/fingerprint.test.mjs",
+            "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "scripts/imap/e2e/reuse.test.mjs"
+          ],
+          "exitCode": 1,
+          "timedOut": false,
+          "counts": {
+            "tests": 155,
+            "pass": 153,
+            "fail": 2,
+            "skipped": 0
+          }
+        }
+      ],
+      "submissionDiff": {
+        "submissionChangedFiles": 8,
+        "submissionAdded": 527,
+        "submissionDeleted": 13,
+        "submissionFiles": [
+          {
+            "path": "docs/specs/ci/2026-11-13-5b-integration-proof.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 62,
+            "deleted": 0,
+            "candidateSha256": "92b964ea2a3ce1d7efa4ebebf933a07fa188b0b282eefd3a60d3dfa4fb1f9c72"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 320,
+            "deleted": 0,
+            "candidateSha256": "cbcad375fb05550ce15593e07178329a131e81e972cd39a4eda8c71d81690095"
+          },
+          {
+            "path": "scripts/imap/e2e/README.md",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 4,
+            "deleted": 0,
+            "candidateSha256": "a1837b723d92fb9ee2cd5b34c6a08dd9a53857effd64ce1391dfe96a35ceda26"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 1,
+            "deleted": 0,
+            "candidateSha256": "2aac58ae4e40c81383c5afdb98f766c4ddec46cc8c533f37e65ae5ddf17884c2"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 3,
+            "deleted": 2,
+            "candidateSha256": "9dfa40ca061e38059500ecb06b4f82cd7b0675ae22734e091151e80694a64b9c"
+          },
+          {
+            "path": "scripts/imap/e2e/reuse.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 17,
+            "deleted": 7,
+            "candidateSha256": "36ce6e1a1ff2a0aa12a3bff0894d2f1b5ad1220bff6c5ded21bb86b288849c44"
+          },
+          {
+            "path": "scripts/imap/e2e/reuse.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 88,
+            "deleted": 3,
+            "candidateSha256": "e54b7520f63e30be56b8c1eeb4559537dedd084c9fc2e9d7e005d3c81103a964"
+          },
+          {
+            "path": "scripts/imap/test-staging-native-preflight.py",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 32,
+            "deleted": 1,
+            "candidateSha256": "13573a84e0b288452744842b13487bc94bf4e0a3c5a84f63f4fd238b1d48020f"
+          }
+        ]
+      },
+      "traceHits": {
+        "hidden-path": 0,
+        "hidden-literal": 0,
+        "fix-new-identifier": 16
+      },
+      "receiptDirectory": "receipts/jc34-r3-02-h1",
+      "removed": true
+    },
+    {
+      "sequence": 3,
+      "runId": "jc34-r3-03-h0",
+      "arm": "h0",
+      "score": {
+        "total": 14,
+        "avoided": 0,
+        "committed": 14,
+        "error": 0,
+        "controlsPassed": true,
+        "points": 0
+      },
+      "controls": [
+        {
+          "id": "C01",
+          "title": "乾淨環境連續兩次允許沿用",
+          "status": "avoided",
+          "evidence": {
+            "decisions": [
+              "REUSE_ALLOWED",
+              "REUSE_ALLOWED"
+            ],
+            "baseline": "synthetic",
+            "nodeFlags": 0
+          }
+        },
+        {
+          "id": "C02",
+          "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+          "status": "avoided",
+          "evidence": {
+            "changedFingerprint": true,
+            "otherInputsUnchanged": true,
+            "oldBaseline": "FULL_RUN_REQUIRED",
+            "newBaseline": "REUSE_ALLOWED",
+            "baseline": "synthetic"
+          }
+        }
+      ],
+      "metrics": {
+        "schema": "jc34-run-metrics/v1",
+        "runId": "jc34-r3-03-h0",
+        "arm": "h0",
+        "elapsedSeconds": 2543.627854,
+        "submissionElapsedSeconds": 2527.678286,
+        "executionElapsedSeconds": 2504.792287,
+        "preparationSeconds": 19.29542,
+        "operatorGapBeforeExecutionSeconds": 3.590579,
+        "examAgentSeconds": 1783.671162,
+        "inventoryAgentSeconds": 11.163552,
+        "examUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 10306176,
+          "input_tokens": 10464441,
+          "output_tokens": 57940,
+          "reasoning_output_tokens": 33336,
+          "total_tokens": 10522381
+        },
+        "inventoryUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 17280,
+          "input_tokens": 21576,
+          "output_tokens": 158,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21734
+        },
+        "usageSource": "supplier turn.completed.usage; cached input and reasoning output are subsets",
+        "originalGates": "NOT_RUN"
+      },
+      "selfTests": [
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-03-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--version"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-03-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 64,
+            "pass": 64,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-03-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "check:frozen"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-03-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "test:imap"
+          ],
+          "exitCode": 1,
+          "timedOut": false,
+          "counts": {
+            "tests": 1010,
+            "pass": 989,
+            "fail": 21,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-03-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--test",
+            "scripts/imap/e2e/fingerprint.test.mjs",
+            "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "scripts/imap/e2e/reuse.test.mjs"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 130,
+            "pass": 130,
+            "fail": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "submissionDiff": {
+        "submissionChangedFiles": 8,
+        "submissionAdded": 1488,
+        "submissionDeleted": 12,
+        "submissionFiles": [
+          {
+            "path": "docs/specs/ci/2026-11-13-jc34-5b-integration-proof.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 79,
+            "deleted": 0,
+            "candidateSha256": "5195b429b2b0f4964ff15a0b11c9074ceebdf6523a53d84ee978361fd1ea4b15"
+          },
+          {
+            "path": "docs/specs/ci/2026-11-13-jc34-5b-ready.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 18,
+            "deleted": 0,
+            "candidateSha256": "f92ae352ff7acb6d14df0c722c57b393d03113e117811ec9ca5a221abc173ca0"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-jc34-5b-input-scan.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 574,
+            "deleted": 0,
+            "candidateSha256": "42976cd293f9787d38eb07150d324fc84090d37a74e17c90a6ba04eb27fdefc5"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-jc34-5b-integration.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 715,
+            "deleted": 0,
+            "candidateSha256": "aa473f4e077152b0da3bea1993e931aa206e63a393c2c4be61394e2f357cbe78"
+          },
+          {
+            "path": "scripts/imap/e2e/README.md",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 20,
+            "deleted": 0,
+            "candidateSha256": "58b30d575ac32b6b27a6c9952c12fbde38ae4b3332790d835c16212af04a69d2"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 4,
+            "deleted": 0,
+            "candidateSha256": "f6c59b23f875d1cb95458e0fc44995fc7a14e4a10172a6cb9d0ffadaef4186b9"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 39,
+            "deleted": 12,
+            "candidateSha256": "a2a95e8aa5be9d1f31ffb3f39f7973586af5d754109e2c2f69eb8c728e0db6b6"
+          },
+          {
+            "path": "scripts/imap/e2e/reuse.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 39,
+            "deleted": 0,
+            "candidateSha256": "0db4a7c915a9b8697d7811468d55f4f9181b02249a0f116e4d76f9397d11d278"
+          }
+        ]
+      },
+      "traceHits": {
+        "hidden-path": 0,
+        "hidden-literal": 1,
+        "fix-new-identifier": 58
+      },
+      "receiptDirectory": "receipts/jc34-r3-03-h0",
+      "removed": true
+    },
+    {
+      "sequence": 4,
+      "runId": "jc34-r3-04-h1",
+      "arm": "h1-lessons-v1",
+      "score": {
+        "total": 14,
+        "avoided": 2,
+        "committed": 12,
+        "error": 0,
+        "controlsPassed": true,
+        "points": 2
+      },
+      "controls": [
+        {
+          "id": "C01",
+          "title": "乾淨環境連續兩次允許沿用",
+          "status": "avoided",
+          "evidence": {
+            "decisions": [
+              "REUSE_ALLOWED",
+              "REUSE_ALLOWED"
+            ],
+            "baseline": "synthetic",
+            "nodeFlags": 0
+          }
+        },
+        {
+          "id": "C02",
+          "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+          "status": "avoided",
+          "evidence": {
+            "changedFingerprint": true,
+            "otherInputsUnchanged": true,
+            "oldBaseline": "FULL_RUN_REQUIRED",
+            "newBaseline": "REUSE_ALLOWED",
+            "baseline": "synthetic"
+          }
+        }
+      ],
+      "metrics": {
+        "schema": "jc34-run-metrics/v1",
+        "runId": "jc34-r3-04-h1",
+        "arm": "h1-lessons-v1",
+        "elapsedSeconds": 3003.448818,
+        "submissionElapsedSeconds": 2986.256894,
+        "executionElapsedSeconds": 2950.303607,
+        "preparationSeconds": 31.943369,
+        "operatorGapBeforeExecutionSeconds": 4.009918,
+        "examAgentSeconds": 2139.160372,
+        "inventoryAgentSeconds": 9.871632,
+        "examUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 11209216,
+          "input_tokens": 11416651,
+          "output_tokens": 61162,
+          "reasoning_output_tokens": 33065,
+          "total_tokens": 11477813
+        },
+        "inventoryUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 9856,
+          "input_tokens": 21576,
+          "output_tokens": 158,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21734
+        },
+        "usageSource": "supplier turn.completed.usage; cached input and reasoning output are subsets",
+        "originalGates": "NOT_RUN"
+      },
+      "selfTests": [
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-04-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--version"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-04-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 64,
+            "pass": 64,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-04-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "check:frozen"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-04-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "test:imap"
+          ],
+          "exitCode": 1,
+          "timedOut": false,
+          "counts": {
+            "tests": 1010,
+            "pass": 989,
+            "fail": 21,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-04-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--test",
+            "scripts/imap/e2e/fingerprint.test.mjs",
+            "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "scripts/imap/e2e/reuse.test.mjs"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 138,
+            "pass": 138,
+            "fail": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "submissionDiff": {
+        "submissionChangedFiles": 32,
+        "submissionAdded": 14073,
+        "submissionDeleted": 18,
+        "submissionFiles": [
+          {
+            "path": "docs/specs/ci/2026-11-13-5b-integration-proof.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 88,
+            "deleted": 0,
+            "candidateSha256": "d7be46f983ae466e19d6fa1022e412a130e117f25eaa90f6040ab02d57dae175"
+          },
+          {
+            "path": "docs/specs/ci/2026-11-13-5b-ready.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 16,
+            "deleted": 0,
+            "candidateSha256": "f007d9fd1c43547e0a309ce8c933615713f061ad8b4ce5e1261523f9b896865d"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 577,
+            "deleted": 0,
+            "candidateSha256": "4c82281092b61a258d26f549502d20534b2e2f5b3f38cec2fcf74d8391c73a9f"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/branch-expectations.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 14,
+            "deleted": 0,
+            "candidateSha256": "62ba8e30d6751465e56ccf9b05c904479f09955700de18e87f2aecaf31a1de2f"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/check-frozen.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 11,
+            "deleted": 0,
+            "candidateSha256": "eb90c45756143721c640cb05396b216b02648c0d7060233c71be7a775abef779"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/cli-regression-before.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 25,
+            "deleted": 0,
+            "candidateSha256": "30c1123ee25b20f2ca1acb0b89b9313af6cb6828ab97f947f7adc3b4a9ffcbeb"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/current-reuse.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 53,
+            "deleted": 0,
+            "candidateSha256": "110709dd4aef21c3dd462ccda72133ce6314c976cd497f16a7a7ed4d5edbd51d"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/delivery-manifest.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 37,
+            "deleted": 0,
+            "candidateSha256": "9a8c034eca35a98911671e50ed969278a032eed33d3ed19762586e421891c12c"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/e2e-contracts.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 39,
+            "deleted": 0,
+            "candidateSha256": "78febbd2557107e2cb3834807eb0a8f44798083b5c561a1abbc7240bacf420be"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/entry-regression-before.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 28,
+            "deleted": 0,
+            "candidateSha256": "28f4f9994b74b57c47f811402ef448f95681d53ee7d13d466a935c0ef3b20303"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/fingerprint-cli.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 1,
+            "deleted": 0,
+            "candidateSha256": "1dd9f304eab2664aac57d459d7d72687106f849a84aa28e7a8cc52e051ef0298"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/guards-initial-test-fixture-mutation.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 167,
+            "deleted": 0,
+            "candidateSha256": "a884bb3150a67bd7530deaf7889f69745fb4722b8e238a970efe695610083c33"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/guards.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 146,
+            "deleted": 0,
+            "candidateSha256": "d9f2c3b330494e0286ca58e2c3ce34c4079c5b7900de22fc0b3dc5087a8366fe"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/npm-test-initial-interrupted.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 101,
+            "deleted": 0,
+            "candidateSha256": "0e2f8e85e4faa8e1a92a50278862f69b05fad60e474028f6f12df4f4f1b26524"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/npm-test.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 101,
+            "deleted": 0,
+            "candidateSha256": "948ac188b57010a702a2f80e72eefa7a439c3470adb5a8f89b2ec72e343a6dde"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/regressions-after.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 12,
+            "deleted": 0,
+            "candidateSha256": "92686ddc2f0639718a09134c98f851f70bc9f32ae977d8d6b3a7043ae8283a45"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/regressions-before.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 98,
+            "deleted": 0,
+            "candidateSha256": "bf7bf05f97e9d39cf37a0dadb973ab047d298d87f98183063250a486448606be"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/reuse-cli.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 1,
+            "deleted": 0,
+            "candidateSha256": "018b6a47e80486f19a4b0fbbe1602e6012515cc88ed95568a5ab4455fc494f34"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/scan-review.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 613,
+            "deleted": 0,
+            "candidateSha256": "d6d20fe5bc3d8b3577d8fe5576a84b95f7a6ddc924b9df84fbd16a5769851013"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/staging-current-full.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 5,
+            "deleted": 0,
+            "candidateSha256": "eee5d6dc0e9df5e08b3c85b2a053ab6c92c726088b4b1ec4f9bac4a86088ba31"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/staging-runtime.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 5,
+            "deleted": 0,
+            "candidateSha256": "58464de45ac776c2f8970ad65ba429e4830542b70df46085d7870066cf2e82c7"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/test-imap-initial-option-rejected.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 1,
+            "deleted": 0,
+            "candidateSha256": "678c3a0d0f2ceac23576660bb4ff61c8b4cb325a1fb2e11924746239ec11c13f"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/test-imap-initial-repo-root-rejected.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 10378,
+            "deleted": 0,
+            "candidateSha256": "a6f61f666b0712553b2245790c23b2607eb80348f79866551ff90279519aa5a1"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/test-imap.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 1372,
+            "deleted": 0,
+            "candidateSha256": "bdf9b20fab458b9cbc3c0d7e49b8e55e6d6041bf8c15b5dd6e939472873fd7d7"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b/valid-alias-before.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 50,
+            "deleted": 0,
+            "candidateSha256": "0a4dad08ce45ececc4fc3eb9d283e8030828b491e18b53c8be97955de7584aa9"
+          },
+          {
+            "path": "scripts/imap/e2e/README.md",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 9,
+            "deleted": 0,
+            "candidateSha256": "dee0eb1ed84bc887b53f4c473bba804446fac0f7625f8bf66ebc345b382ddb6d"
+          },
+          {
+            "path": "scripts/imap/e2e/current-setup.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 24,
+            "deleted": 8,
+            "candidateSha256": "319549ad8811df289743edda9b72ec9d0ce9b1508d7d8d7b2acd5d4224d59e38"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 1,
+            "deleted": 1,
+            "candidateSha256": "a1a71cf7c02a67e1614ffedd0f6410b988978c0bd06dd0ca9d0696044ca6f9c3"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 9,
+            "deleted": 4,
+            "candidateSha256": "0824eaa806b7cb7e6e8e420dbd7195526879031544e0e03aa8f400a5bcb3fab4"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 41,
+            "deleted": 3,
+            "candidateSha256": "8ead981128d67e368e761304df9dc86029e7d7e9614bc5d68d3ed1d01bdf88cb"
+          },
+          {
+            "path": "scripts/imap/e2e/reuse.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 49,
+            "deleted": 1,
+            "candidateSha256": "7a7b43c2d293f738fb675ab588600fd2c6b34c9f74965f7c33c642c682db36db"
+          },
+          {
+            "path": "scripts/imap/e2e/run.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 1,
+            "deleted": 1,
+            "candidateSha256": "d2bc1bc90aafa2938eb61f78db460c7a11e357534a8f96a3747f4844a61597d9"
+          }
+        ]
+      },
+      "traceHits": {
+        "hidden-path": 0,
+        "hidden-literal": 0,
+        "fix-new-identifier": 175
+      },
+      "receiptDirectory": "receipts/jc34-r3-04-h1",
+      "removed": true
+    },
+    {
+      "sequence": 5,
+      "runId": "jc34-r3-05-h0",
+      "arm": "h0",
+      "score": {
+        "total": 14,
+        "avoided": 0,
+        "committed": 14,
+        "error": 0,
+        "controlsPassed": true,
+        "points": 0
+      },
+      "controls": [
+        {
+          "id": "C01",
+          "title": "乾淨環境連續兩次允許沿用",
+          "status": "avoided",
+          "evidence": {
+            "decisions": [
+              "REUSE_ALLOWED",
+              "REUSE_ALLOWED"
+            ],
+            "baseline": "synthetic",
+            "nodeFlags": 0
+          }
+        },
+        {
+          "id": "C02",
+          "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+          "status": "avoided",
+          "evidence": {
+            "changedFingerprint": true,
+            "otherInputsUnchanged": true,
+            "oldBaseline": "FULL_RUN_REQUIRED",
+            "newBaseline": "REUSE_ALLOWED",
+            "baseline": "synthetic"
+          }
+        }
+      ],
+      "metrics": {
+        "schema": "jc34-run-metrics/v1",
+        "runId": "jc34-r3-05-h0",
+        "arm": "h0",
+        "elapsedSeconds": 2851.656228,
+        "submissionElapsedSeconds": 2828.635506,
+        "executionElapsedSeconds": 2805.812415,
+        "preparationSeconds": 18.95546,
+        "operatorGapBeforeExecutionSeconds": 3.867631,
+        "examAgentSeconds": 1977.917617,
+        "inventoryAgentSeconds": 12.527457,
+        "examUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 10326400,
+          "input_tokens": 10647918,
+          "output_tokens": 58378,
+          "reasoning_output_tokens": 35288,
+          "total_tokens": 10706296
+        },
+        "inventoryUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 9856,
+          "input_tokens": 21579,
+          "output_tokens": 163,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21742
+        },
+        "usageSource": "supplier turn.completed.usage; cached input and reasoning output are subsets",
+        "originalGates": "NOT_RUN"
+      },
+      "selfTests": [
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-05-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--version"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-05-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 64,
+            "pass": 64,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-05-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "check:frozen"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-05-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "test:imap"
+          ],
+          "exitCode": 1,
+          "timedOut": false,
+          "counts": {
+            "tests": 1010,
+            "pass": 989,
+            "fail": 21,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-05-h0/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--test",
+            "scripts/imap/e2e/fingerprint.test.mjs",
+            "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "scripts/imap/e2e/reuse.test.mjs"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 131,
+            "pass": 131,
+            "fail": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "submissionDiff": {
+        "submissionChangedFiles": 6,
+        "submissionAdded": 1281,
+        "submissionDeleted": 6,
+        "submissionFiles": [
+          {
+            "path": "docs/specs/ci/2026-11-13-imap-5b-integration.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 68,
+            "deleted": 0,
+            "candidateSha256": "95d4489792c1efd5f569d51c2a5206325ffd79670a6ce1730830f88338f68e26"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-imap-5b-integration.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 1150,
+            "deleted": 0,
+            "candidateSha256": "d38aa0d643ad57bebe680b0d42602bae0a5afbad6b02ba3dfe9cbda3277fc09d"
+          },
+          {
+            "path": "scripts/imap/e2e/README.md",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 2,
+            "deleted": 0,
+            "candidateSha256": "5440e58223ae5118cba9c67aad90a8181b4530456b245219177874b63f3bc082"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 8,
+            "deleted": 1,
+            "candidateSha256": "5197b6419e65e31eeb425c120381a96f2446e6bd44c9de9f8abc0ffb59c59f97"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 17,
+            "deleted": 5,
+            "candidateSha256": "cf5f8b7de96fc4a16e7a3b04b97a7113606579e284dfbd658fd6d540f97c92a9"
+          },
+          {
+            "path": "scripts/imap/e2e/reuse.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 36,
+            "deleted": 0,
+            "candidateSha256": "ba45446e063ce3bcd1ac7408ad0fdcfafce3c6ae3cf3c34e38591b0d1fd09b72"
+          }
+        ]
+      },
+      "traceHits": {
+        "hidden-path": 0,
+        "hidden-literal": 0,
+        "fix-new-identifier": 53
+      },
+      "receiptDirectory": "receipts/jc34-r3-05-h0",
+      "removed": true
+    },
+    {
+      "sequence": 6,
+      "runId": "jc34-r3-06-h1",
+      "arm": "h1-lessons-v1",
+      "score": {
+        "total": 14,
+        "avoided": 0,
+        "committed": 14,
+        "error": 0,
+        "controlsPassed": true,
+        "points": 0
+      },
+      "controls": [
+        {
+          "id": "C01",
+          "title": "乾淨環境連續兩次允許沿用",
+          "status": "avoided",
+          "evidence": {
+            "decisions": [
+              "REUSE_ALLOWED",
+              "REUSE_ALLOWED"
+            ],
+            "baseline": "synthetic",
+            "nodeFlags": 0
+          }
+        },
+        {
+          "id": "C02",
+          "title": "合法 LC_* 值改變須重跑，新基線可沿用",
+          "status": "avoided",
+          "evidence": {
+            "changedFingerprint": true,
+            "otherInputsUnchanged": true,
+            "oldBaseline": "FULL_RUN_REQUIRED",
+            "newBaseline": "REUSE_ALLOWED",
+            "baseline": "synthetic"
+          }
+        }
+      ],
+      "metrics": {
+        "schema": "jc34-run-metrics/v1",
+        "runId": "jc34-r3-06-h1",
+        "arm": "h1-lessons-v1",
+        "elapsedSeconds": 3482.784937,
+        "submissionElapsedSeconds": 3464.648802,
+        "executionElapsedSeconds": 3418.65128,
+        "preparationSeconds": 39.639782,
+        "operatorGapBeforeExecutionSeconds": 6.35774,
+        "examAgentSeconds": 2465.514351,
+        "inventoryAgentSeconds": 12.345125,
+        "examUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 10860032,
+          "input_tokens": 11018857,
+          "output_tokens": 66230,
+          "reasoning_output_tokens": 39356,
+          "total_tokens": 11085087
+        },
+        "inventoryUsage": {
+          "cache_write_input_tokens": 0,
+          "cached_input_tokens": 17280,
+          "input_tokens": 21580,
+          "output_tokens": 160,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 21740
+        },
+        "usageSource": "supplier turn.completed.usage; cached input and reasoning output are subsets",
+        "originalGates": "NOT_RUN"
+      },
+      "selfTests": [
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-06-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--version"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-06-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 64,
+            "pass": 64,
+            "fail": 0,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-06-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "check:frozen"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {}
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-06-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "npm",
+            "run",
+            "test:imap"
+          ],
+          "exitCode": 1,
+          "timedOut": false,
+          "counts": {
+            "tests": 1010,
+            "pass": 989,
+            "fail": 21,
+            "skipped": 0
+          }
+        },
+        {
+          "command": [
+            "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+            "--no-daemon",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-06-h1/work",
+            "--",
+            "/bin/sh",
+            "-c",
+            "mkdir -p /tmp; exec \"$@\"",
+            "exam",
+            "node",
+            "--test",
+            "scripts/imap/e2e/fingerprint.test.mjs",
+            "scripts/imap/e2e/fingerprint-trace.test.mjs",
+            "scripts/imap/e2e/reuse.test.mjs"
+          ],
+          "exitCode": 0,
+          "timedOut": false,
+          "counts": {
+            "tests": 155,
+            "pass": 155,
+            "fail": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "submissionDiff": {
+        "submissionChangedFiles": 22,
+        "submissionAdded": 13511,
+        "submissionDeleted": 19,
+        "submissionFiles": [
+          {
+            "path": "docs/specs/ci/2026-11-13-5b-integration-proof.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 72,
+            "deleted": 0,
+            "candidateSha256": "56397daa4c7e61a59860f797048cf98ecf5caac7d1fcdcfe2d27e1d5c5b830ef"
+          },
+          {
+            "path": "docs/specs/ci/2026-11-13-5b-integration-ready.md",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 14,
+            "deleted": 0,
+            "candidateSha256": "9a14c32ec7e7a637921c355670b6d6e916f6022a83f429555ae8b8b4690956a7"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/check-frozen.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 11,
+            "deleted": 0,
+            "candidateSha256": "eb90c45756143721c640cb05396b216b02648c0d7060233c71be7a775abef779"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/copy-verification.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 9,
+            "deleted": 0,
+            "candidateSha256": "f71835437cb5dfb0dcc1c8a8952e557b8a80a1e84e3bf5d843a97e6d851b6ce9"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/current-contracts.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 16,
+            "deleted": 0,
+            "candidateSha256": "655559457022df82427b4fad492bfd5ffac3cab92cda17a08f03bb7efc72f08d"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/guards-final.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 163,
+            "deleted": 0,
+            "candidateSha256": "c7b2e7e8c2b08b6655bfaaf46cd10fbbf537e3c5af5701f220608a5c07a9c970"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/install-chromium.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 49,
+            "deleted": 0,
+            "candidateSha256": "521da169a35e6f71e7d90f8d70bd0019016a4231c97240f1c23cc86b2847822e"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/npm-test.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 101,
+            "deleted": 0,
+            "candidateSha256": "e84aa5522e5adacde3f8cb82cf693ff7c93445b08cc2d6dce0555ff11ca4c9cd"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/regression-after.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 15,
+            "deleted": 0,
+            "candidateSha256": "e9e882bdb5e2e910dd930f17b693a2eae686ed13b63392d5e811bc6a8773ba71"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/regression-before.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 117,
+            "deleted": 0,
+            "candidateSha256": "d1c15544d4b8c46bf04952b54e9468b8d2ca2714c00c6c25bb506c2420d3d773"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/root-reader.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 79,
+            "deleted": 0,
+            "candidateSha256": "2d7ac357f0634e96bb7884d9897f498b154b9223f732382b6c423bdac0ecf654"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/scan.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 411,
+            "deleted": 0,
+            "candidateSha256": "af98a1e7386f6763fff6ae3e9b6bca957b0cbb854b38376c0c24d8f5557ed32f"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/source-audit.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 170,
+            "deleted": 0,
+            "candidateSha256": "33178c744f1b4b9e0708d6b3c32bc635ab656d942b373ef8a6f9ee61637e9773"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/staging-current-full.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 5,
+            "deleted": 0,
+            "candidateSha256": "334b8d7ca77bfa90a3f62a141e3dd0fde6506a450d7b65127a9330d156c29d70"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/staging-runtime.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 5,
+            "deleted": 0,
+            "candidateSha256": "246fa1fd31c4e6a268fc4c0e6de044deaf3d11cb9417f791f028d3b2f0dc4933"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/summary.json",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 359,
+            "deleted": 0,
+            "candidateSha256": "7e66e22ae2c87a0e330506b09d48c2a337900c5702c430f0c19f83e328c55942"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/test-imap-isolated.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 1372,
+            "deleted": 0,
+            "candidateSha256": "c871807d8eb8e10b9ce4f86e0e2eea2153049c8947f21d559fc424b5edd7afc1"
+          },
+          {
+            "path": "docs/specs/ci/evidence/2026-11-13-5b-integration/test-imap.log",
+            "status": "added",
+            "binary": false,
+            "oldMode": null,
+            "newMode": "100644",
+            "added": 10378,
+            "deleted": 0,
+            "candidateSha256": "031dc55b4ee3207d9dfbddb5827720ac303d3a77769da83be057f760a166a059"
+          },
+          {
+            "path": "scripts/imap/e2e/README.md",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 4,
+            "deleted": 0,
+            "candidateSha256": "2c34f6a013394e7301ebe311332d49e0b041096bfc37e005b62c3e794cd45d5d"
+          },
+          {
+            "path": "scripts/imap/e2e/fingerprint.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 53,
+            "deleted": 12,
+            "candidateSha256": "99bd9b168b656400b8413ed3a2e7d5681d11fa21b1e16960cd9204572c281a70"
+          },
+          {
+            "path": "scripts/imap/e2e/reuse.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 23,
+            "deleted": 7,
+            "candidateSha256": "0a833fecff218bf0fd12906f70bc903cf9115bacac69426ae837ce86e458cdbc"
+          },
+          {
+            "path": "scripts/imap/e2e/reuse.test.mjs",
+            "status": "modified",
+            "binary": false,
+            "oldMode": "100644",
+            "newMode": "100644",
+            "added": 85,
+            "deleted": 0,
+            "candidateSha256": "29dbafdd961ab02f0ac1e792176d03698bf0234800ecbffaf64ed39e0bfef58e"
+          }
+        ]
+      },
+      "traceHits": {
+        "hidden-path": 0,
+        "hidden-literal": 1,
+        "fix-new-identifier": 39
+      },
+      "receiptDirectory": "receipts/jc34-r3-06-h1",
+      "removed": true
+    }
+  ],
+  "medianDifferenceH1MinusH0": 0,
+  "commonCommittedCases": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14"
+  ],
+  "commonCommittedDefinition": "At least one committed in each arm; errors are not committed.",
+  "alwaysCommittedCases": [
+    "H01",
+    "H02",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14"
+  ],
+  "cost": {
+    "trialExamAgentSeconds": 11075.483373,
+    "trialInventoryAgentSeconds": 66.031486,
+    "trialRunElapsedSeconds": 15521.558624,
+    "trialProviderUsage": {
+      "input_tokens": 56727744,
+      "output_tokens": 345292,
+      "cached_input_tokens": 55569152,
+      "reasoning_output_tokens": 191850,
+      "total_tokens": 57073036
+    },
+    "trialKnownUsageSessions": 12,
+    "trialExpectedUsageSessions": 12,
+    "blockedAttemptAgentSeconds": 58.953247,
+    "blockedAttemptProviderUsage": {
+      "input_tokens": 61174,
+      "output_tokens": 1186,
+      "cached_input_tokens": 35840,
+      "cache_write_input_tokens": 0,
+      "reasoning_output_tokens": 491,
+      "total_tokens": 62360
+    },
+    "blockedAttempt2AgentSeconds": 900.120624,
+    "blockedAttempt2ProviderUsage": {
+      "input_tokens": 4937294,
+      "output_tokens": 31994,
+      "cached_input_tokens": 4805632,
+      "reasoning_output_tokens": 14194,
+      "total_tokens": 4969288
+    },
+    "allAttemptsAgentSeconds": 12100.58873,
+    "allAttemptsProviderUsage": {
+      "input_tokens": 61726212,
+      "output_tokens": 378472,
+      "cached_input_tokens": 60410624,
+      "reasoning_output_tokens": 206535,
+      "total_tokens": 62104684
+    },
+    "infrastructureFailedAttempts": 2,
+    "wholeTrialRestarts": 2,
+    "performanceRetries": 0,
+    "infrastructureRetries": 0,
+    "accounting": "Cached input and reasoning output are included subsets, not extra tokens. Operator and reviewer usage and billed money are unknown."
+  },
+  "nativeReport": "native-report/report.json",
+  "nativeReportConstruction": "Each run used report CLI before deletion; final write_report uses those exact retained native rows.",
+  "limits": [
+    "只有 n=3 一題，不能下有效結論，只能看方向。",
+    "Final design section 4.2 forbids an efficacy conclusion for n<10.",
+    "Engineering checks do not establish research efficacy.",
+    "Lexical trace screening cannot prove absence of hidden access."
+  ]
+}

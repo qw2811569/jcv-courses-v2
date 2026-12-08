@@ -1,0 +1,100 @@
+{
+  "status": "table_outside_20_events",
+  "method": "2026-05-14(Thu) 收盤至 2026-08-14(Fri) 收盤；原價與 TWSE TWT49U 除息參考價鏈結；同期大盤 MFI94U。兩公司不計入四因子各五例統計。",
+  "sources": [
+    {
+      "stock": "2317",
+      "month": "202605",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=2317",
+      "path": "event-raw/TWSE-2317-202605.json",
+      "sha256": "c8892b4bcfa111d6a21d4e204bebea3bd2f3661854246e10b9a344402ea01659"
+    },
+    {
+      "stock": "2317",
+      "month": "202606",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=2317",
+      "path": "event-raw/TWSE-2317-202606.json",
+      "sha256": "caf195490a802a54e049447d899f2d55f4111c78ee918c29a51d413ce26d8a15"
+    },
+    {
+      "stock": "2317",
+      "month": "202607",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260701&stockNo=2317",
+      "path": "event-raw/TWSE-2317-202607.json",
+      "sha256": "de1caf127a482cac513a1013ee0b0cec1f26e2f23aefbd49e5f7ee57cff6e45a"
+    },
+    {
+      "stock": "2317",
+      "month": "202608",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260801&stockNo=2317",
+      "path": "event-raw/TWSE-2317-202608.json",
+      "sha256": "8b50281bedd07ae6628e9f7b504bb048ecff915712eae6845f529b286a070682"
+    },
+    {
+      "stock": "2382",
+      "month": "202605",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260501&stockNo=2382",
+      "path": "event-raw/TWSE-2382-202605.json",
+      "sha256": "15b6ba3ac772eb235c2fd355405f2268ee45e7ccf40c4a8ec2aa9623bc1b9a22"
+    },
+    {
+      "stock": "2382",
+      "month": "202606",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=2382",
+      "path": "event-raw/TWSE-2382-202606.json",
+      "sha256": "4c2707cf8bd8840060fe4b09b6a8cc195093720eb470b8b26932684fc17d549c"
+    },
+    {
+      "stock": "2382",
+      "month": "202607",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260701&stockNo=2382",
+      "path": "event-raw/TWSE-2382-202607.json",
+      "sha256": "d180ff26ab4c01b53d4276d16e23c7026ffa55219544cef5a506c941695b95a0"
+    },
+    {
+      "stock": "2382",
+      "month": "202608",
+      "url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260801&stockNo=2382",
+      "path": "event-raw/TWSE-2382-202608.json",
+      "sha256": "1f51f909b3071836f15c24b62654959bafc8d8728d58a52f0cf772520a3319dd"
+    }
+  ],
+  "examples": [
+    {
+      "stock": "2317",
+      "name": "鴻海",
+      "base_date": "2026-05-14(Thu)",
+      "base_close": 244.5,
+      "end_date": "2026-08-14(Fri)",
+      "end_close": 259.5,
+      "raw_pct": 6.13,
+      "adjusted_pct": 9.3,
+      "benchmark_pct": 10.99,
+      "excess_pp": -1.69,
+      "ex_reference": {
+        "date": "2026-07-02(Thu)",
+        "prior_close": 248.0,
+        "reference": 240.82
+      },
+      "announcement": "https://www.honhai.com/zh-tw/press-center/press-releases/latest-news/2017"
+    },
+    {
+      "stock": "2382",
+      "name": "廣達",
+      "base_date": "2026-05-14(Thu)",
+      "base_close": 334.5,
+      "end_date": "2026-08-14(Fri)",
+      "end_close": 327.5,
+      "raw_pct": -2.09,
+      "adjusted_pct": 2.09,
+      "benchmark_pct": 10.99,
+      "excess_pp": -8.9,
+      "ex_reference": {
+        "date": "2026-07-16(Thu)",
+        "prior_close": 381.0,
+        "reference": 365.4
+      },
+      "announcement": "https://www.quantatw.com/Quanta/chinese/allnews/allnews_open.aspx?CASENO=NEWS003765"
+    }
+  ]
+}

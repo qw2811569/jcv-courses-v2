@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-10-22(Thu) 01:45:11 +0800",
+  "readerCommands": [
+    "latest",
+    "status",
+    "release 20261020-1510-342031b8"
+  ],
+  "current": {
+    "status": "stopped",
+    "reasonCode": "G-DATA-03",
+    "consecutiveFailures": 11,
+    "nextExpectedAt": "2026-10-22T19:30:00+08:00"
+  },
+  "lastSuccessAt": "2026-10-20(Tue) 15:10:35 +0800",
+  "latestRelease": {
+    "releaseId": "20261020-1510-342031b8",
+    "packetSha256": "66fb08cb3e8933c14a0bad1e4389fa91f51e9fd4a0a4e9e7b48cbc0118f72f27",
+    "marketTradeDate": "2026-10-20",
+    "status": "stopped",
+    "statusReleaseId": "20261020-1510-342031b8"
+  },
+  "latestReleaseScope": "critical-early",
+  "priorFullRelease": "20261015-2240-c5b4ab6d",
+  "knownPriorAttempt": {
+    "provenance": "2026-10-22(Thu) pre-deployment native baseline archive, not fresh reader attempt readback",
+    "attemptId": "b68d9493-4f9d-4b44-8969-8891535bdfed",
+    "runDateLabel": "2026-10-21(Wed)",
+    "scope": "full",
+    "status": "STOP",
+    "reasonCode": "FINMIND_DAILY_LIMIT",
+    "attemptedAt": "2026-10-21(Wed) 22:40:02 +0800",
+    "timeSource": "archived watchdog journal lastFailure.attemptedAt"
+  },
+  "all20261021Attempts": "UNAVAILABLE: existing forced reader has no attempts/journal command; no privilege expansion or bootstrap mutation performed. Do not infer other slots or attempt IDs.",
+  "formalMutations": 0,
+  "finmindCalls": 0
+}

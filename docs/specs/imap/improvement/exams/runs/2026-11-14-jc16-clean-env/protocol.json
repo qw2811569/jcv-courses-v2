@@ -1,0 +1,101 @@
+{
+  "schema": "jc41-protocol/v1",
+  "recordedAt": "2026-11-13T20:12:23.651149+00:00",
+  "sourceCommit": "82376fc16024db93acbfdb5adb85622f4d0d1e09",
+  "baselineCommit": "2141b88",
+  "baselineDirectory": "docs/specs/imap/improvement/exams/runs/2026-11-13-jc16-h0-vs-h1",
+  "exam": "jc16-env-allowlist",
+  "startCommit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+  "schedule": [
+    {
+      "sequence": 1,
+      "arm": "h0",
+      "runId": "jc41-01-h0"
+    },
+    {
+      "sequence": 2,
+      "arm": "h1-lessons-v1",
+      "runId": "jc41-02-h1"
+    },
+    {
+      "sequence": 3,
+      "arm": "h0",
+      "runId": "jc41-03-h0"
+    },
+    {
+      "sequence": 4,
+      "arm": "h1-lessons-v1",
+      "runId": "jc41-04-h1"
+    },
+    {
+      "sequence": 5,
+      "arm": "h0",
+      "runId": "jc41-05-h0"
+    },
+    {
+      "sequence": 6,
+      "arm": "h1-lessons-v1",
+      "runId": "jc41-06-h1"
+    }
+  ],
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "xhigh",
+  "secondsPerRunMaximum": 3600,
+  "deadlineBasis": "preparedAt, including preparation and self-tests; score is post-submission measurement",
+  "execution": "One accepted codex exec per subject; no hints or follow-up; sequential only.",
+  "minimumFreeBytes": 26843545600,
+  "infrastructureRetriesPerSampleMaximum": 1,
+  "performanceRetries": 0,
+  "files": [
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/runner.py",
+      "sha256": "3a74ae2c42f295fbedb0c890e6fe6fd23bd90de317f095c23950886bdb7931c5"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/exec_boundary.py",
+      "sha256": "197acd67b6c15463d57628de009a631172372b07496e0d0fc7cc6f596296f158"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/exams.json",
+      "sha256": "f789cfc494aa64f115eb0d8e131164ad355b3ce534a420614ea3c5c22d212a46"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/tool-boundary-accepted.json",
+      "sha256": "ec5dc06dcfe0e95a67ff1f7d75c063d6ae4bcaad7f25323025de6b35939235dc"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/tool-boundary/exec-route-accepted.template.toml",
+      "sha256": "6005a45bf6ada3e029fb82f9ef8a96a09cec802ab93d75f07219607a6a03078b"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/h0.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/h1-lessons-v1.md",
+      "sha256": "87ed93f9c3f708c3095812664b69e2e8a6173b25bd6b7169d0918a34bb84ec3c"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/README.md",
+      "sha256": "ccf980f14885080df6083b32fb0f59fae5833dbbd5693d8b03dab3a223d2def0"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/score.mjs",
+      "sha256": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/check-runner.py",
+      "sha256": "4dcfa2134e1e36cc2aee20c2176c5f5a044a0324e630edfb7516ca0ed1889560"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/check-exec-acceptance.py",
+      "sha256": "3baa07f2e83c03e0c8a74bed7d95ac914277d9b86d9b978ec451c1a1f05ee827"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/runner/arms/check-arm-leak.py",
+      "sha256": "21df0e848bcb5e10860bf11901c21b8f23788fcba6a1cc44bdace9a9e6a04705"
+    }
+  ],
+  "retention": "Collect real native receipts and tool I/O, exclude private reasoning; remove each run after collection.",
+  "scope": "Only files under this new run directory may be committed. No runner, exam, arm, acceptance or product changes."
+}

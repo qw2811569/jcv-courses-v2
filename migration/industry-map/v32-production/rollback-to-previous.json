@@ -1,0 +1,43 @@
+{
+  "status": "OK",
+  "programRelease": "fee08f273dc6f747af8d958e34482b6d32822f777639128c491575dfbf6de965",
+  "judgmentBundleId": "2026-10-09-c",
+  "bundleManifestSha256": "3083a57ff338757f6c67f5da9831286c9980274366914428e01d9460c371be7f",
+  "packetSha256": "a8871621b493c84a9aaad7be985c9e53b1a2351d97f47a0a968557c1f09b804b",
+  "packetRubricVersion": "2026-10-09-negval",
+  "packetJudgmentBundleId": "2026-10-09-c",
+  "siteStatus": {
+    "activeReleaseId": "20261010-1000-68bc4e7d",
+    "consecutiveFailures": 0,
+    "earlyComparison": null,
+    "earlyConfirmed": false,
+    "earlyMismatch": false,
+    "lastAttemptAt": "2026-10-11T02:47:57.737Z",
+    "lastSuccessAt": "2026-10-11T02:47:57.737Z",
+    "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+    "notificationPending": false,
+    "previousReleaseId": "20261011-1047-71b8b965",
+    "reasonCode": "IMAP_ROLLED_BACK",
+    "rollbackAt": "2026-10-11T02:51:13.255Z",
+    "schema": "imap.status/v1",
+    "scope": "full",
+    "status": "stopped",
+    "waitingReason": null
+  },
+  "rootOwnedSha256": {
+    "/opt/jcv-imap/bin/imap-admin": "0e6de078e2b4a06ebdc16d4e970f7eba922b6af947d240517591f343ec89c577",
+    "/opt/jcv-imap/bin/imap-deploy-gate": "bf8332bac43cab8dd5cd6592cdd9ece3606aff4f2d25661a09fd7a53c2c423c7",
+    "/opt/jcv-imap/bin/run-production.sh": "468947ede9902894537b2d50e0b78031f6f4cb97282ecf4cf6ae8a9d72def17f",
+    "/opt/jcv-imap/bin/production-maintenance.mjs": "201e53f4978cbdd87645ebdb0ce5b5bfec08acf40609e422169f2b79c662e542",
+    "/opt/jcv-imap/bin/site-permissions.py": "ded76dd470e27cda6b95e703dace3625cfc76220a0ac536d94c262ffb4111957",
+    "/etc/systemd/system/jcv-imap.service": "39dcf1bf88e9dff0e4776967fe707859b9da1c0ca28356f0626de5c07fa0f19b",
+    "/etc/systemd/system/jcv-imap-watchdog.service": "7eb92da7f196c4aa4194d3a6841e175f202437e772019ce70935b4b314aa8d10",
+    "/etc/systemd/system/jcv-imap-rollback.service": "0c482b3aef0881edb46bd75254c9fe7fd74f3bb1e31357e628630a8fda30f25c",
+    "/etc/systemd/system/jcv-imap.timer": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+    "/etc/systemd/system/jcv-imap-watchdog.timer": "24d87dc3dc38f760afa421166e81eb980dccaa3e363ca4f43aca3e296671e89e"
+  },
+  "timers": {
+    "jcv-imap.timer": "active",
+    "jcv-imap-watchdog.timer": "active"
+  }
+}

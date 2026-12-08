@@ -1,0 +1,25 @@
+{
+  "status": "PASS_LOCAL_STAGING_TRANSACTION_TESTS_ONLY",
+  "command": [
+    "python3",
+    "scripts/imap/test-staging-v32-tools.py",
+    "-v"
+  ],
+  "tests": 13,
+  "sourceFiles": [
+    {
+      "path": "scripts/imap/test-staging-v32-tools.py",
+      "sha256": "0dfcab8ba9a939549f5dd1cb37aac325cef9fe116ecc63b2bdb73234e0947956"
+    },
+    {
+      "path": "scripts/imap/staging-v32-tools.py",
+      "sha256": "3c9355ce89154b82fc325d378cb639d4d010a0802b02887add35d061ec139e8d"
+    },
+    {
+      "path": "scripts/imap/staging-fixture-admin.py",
+      "sha256": "811c459f2362f8a157f1a1577b353cad7c39d8560e283daf6aafc5a1a829ce93"
+    }
+  ],
+  "logSha256": "524fe64d0802a3bbd0fe7076f83202dc4fd90b6be4113b933aff9378c6d5e469",
+  "nativeHelperSeparate": "native-copy-guard.json"
+}

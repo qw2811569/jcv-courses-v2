@@ -1,0 +1,63 @@
+✖ 2026-10-23(Fri) reviewed typhoon closure changes the session and deadline (61.724235ms)
+✖ scheduled early run on the closure skips with zero HTTP and saves the actual session (137.381656ms)
+✖ closure is exact reviewed evidence, never inferred from an empty endpoint (1.429184ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1339.370727
+
+✖ failing tests:
+
+test at lecture/新手投資講座/industry-map/pipeline/calendar-closures.test.mjs:12:1
+✖ 2026-10-23(Fri) reviewed typhoon closure changes the session and deadline (61.724235ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (file:///mnt/data/worktrees/jcv-courses-closure-20261023/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/calendar-closures.test.mjs:14:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at lecture/新手投資講座/industry-map/pipeline/calendar-closures.test.mjs:31:1
+✖ scheduled early run on the closure skips with zero HTTP and saves the actual session (137.381656ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'STOP'
+  - 'NO_EARLY_SESSION'
+
+      at TestContext.<anonymous> (file:///mnt/data/worktrees/jcv-courses-closure-20261023/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/calendar-closures.test.mjs:37:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'STOP',
+    expected: 'NO_EARLY_SESSION',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at lecture/新手投資講座/industry-map/pipeline/calendar-closures.test.mjs:45:1
+✖ closure is exact reviewed evidence, never inferred from an empty endpoint (1.429184ms)
+  TypeError: Cannot read properties of undefined (reading 'length')
+      at TestContext.<anonymous> (file:///mnt/data/worktrees/jcv-courses-closure-20261023/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/calendar-closures.test.mjs:47:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)

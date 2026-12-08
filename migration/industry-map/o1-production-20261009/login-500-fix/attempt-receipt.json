@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-09(Fri) 16:28:21+0800",
+  "backup": "/opt/jcv-imap/backups/industry-map-before-login500-20261009T082821.conf",
+  "beforeNeighbors": [
+    {
+      "path": "/invest-class/materials/course-hub.html",
+      "status": 200
+    },
+    {
+      "path": "/agent-bridge/api/health",
+      "status": 200
+    },
+    {
+      "path": "/podcast-cron/",
+      "status": 401
+    },
+    {
+      "path": "/industry-map/",
+      "status": 401
+    }
+  ],
+  "reproducedBefore": {
+    "path": "/industry-map/",
+    "authenticated": true,
+    "status": 500
+  },
+  "authenticatedAfter": [
+    {
+      "path": "/industry-map/",
+      "authenticated": true,
+      "status": 302
+    },
+    {
+      "path": "/industry-map/current/",
+      "authenticated": true,
+      "status": 200,
+      "finalPath": "/industry-map/current/",
+      "sha256": "e48d4183635b01dbc2edc25003e9f7ef8a5f5ab960e67bb3d924e41a416cec42"
+    },
+    {
+      "path": "/industry-map/current/index.html",
+      "authenticated": true,
+      "status": 200,
+      "finalPath": "/industry-map/current/index.html",
+      "sha256": "e48d4183635b01dbc2edc25003e9f7ef8a5f5ab960e67bb3d924e41a416cec42"
+    },
+    {
+      "path": "/industry-map/current/data/stocks.json",
+      "authenticated": true,
+      "status": 200,
+      "finalPath": "/industry-map/current/data/stocks.json",
+      "sha256": "1c45f434c3e9fdf3ac29b194041806d8fb8fc94e26b5dee3602e030a08e30b6b"
+    },
+    {
+      "path": "/industry-map/current/packet.json",
+      "authenticated": true,
+      "status": 200,
+      "finalPath": "/industry-map/current/packet.json",
+      "sha256": "33b4fa0f73a0613126fb6443e57533018aa23b5ec94b845105137a73a9bd52d6"
+    },
+    {
+      "path": "/industry-map/current/release.json",
+      "authenticated": true,
+      "status": 200,
+      "finalPath": "/industry-map/current/release.json",
+      "sha256": "13a52ea6f91609f0858a3d65ecbbf89a73f3d1575dd19b075d71376b7fd4dcf1"
+    },
+    {
+      "path": "/industry-map/status.json",
+      "authenticated": true,
+      "status": 200,
+      "finalPath": "/industry-map/status.json",
+      "sha256": "19b1c5535f1e651ffcb97ba95b3ccb4811d4fe0c8ca04afc21ec99f6de222c8d"
+    },
+    {
+      "path": "/industry-map/releases/20261008-0000-9fc1df33/",
+      "authenticated": true,
+      "status": 200,
+      "finalPath": "/industry-map/releases/20261008-0000-9fc1df33/",
+      "sha256": "e48d4183635b01dbc2edc25003e9f7ef8a5f5ab960e67bb3d924e41a416cec42"
+    },
+    {
+      "path": "/industry-map/releases/20261008-0000-9fc1df33/index.html",
+      "authenticated": true,
+      "status": 200,
+      "finalPath": "/industry-map/releases/20261008-0000-9fc1df33/index.html",
+      "sha256": "e48d4183635b01dbc2edc25003e9f7ef8a5f5ab960e67bb3d924e41a416cec42"
+    }
+  ],
+  "failure": "AUTHENTICATED_CHECK_FAILED"
+}

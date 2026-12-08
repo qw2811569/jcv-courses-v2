@@ -1,0 +1,6 @@
+# R66 發布範圍
+使用者已授權課程同步；同一VM總入口及同一私人Artifact，不另開版本網址。
+已SSH核對baseline：3cd59aa92d81a2f63cc1970843f48f4f33403433008fff4f88f9905d2a46f170。
+內容：真實手機照片與授權、8張TWSE真實事件K線及本人日期、20方向因子狀態、Q4逐股追蹤；沿用既有凍結行情，不冒充新增市場研究。
+12檔staging，先逐hash確認；使用VM同nginx/worker/location於隔離18966埠回播，破壞副本須拒絕，current不得變。收到exact成品雙方審查後才用同payload原子發布。不得restart live服務或改既有nginx設定。
+停點：baseline/hash漂移、回播不符、內容實質錯誤；發布後HTTP不相符回baseline。局部發布不是全課10/10或全市場研究完成。

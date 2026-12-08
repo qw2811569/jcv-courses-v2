@@ -1,0 +1,55 @@
+{
+  "status": "delivered",
+  "taskId": "imap-v32-r2-pi-capture-terminal",
+  "runId": "20261009T201809Z-648f86",
+  "models": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "receiptPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-r2-pi-capture-terminal/20261009T201809Z-648f86/receipt.json",
+  "receiptSha256": "ae8cb2143bd413d65ec043adaeafdb0a6f29c9e24011f6cf933d146ada17c4ed",
+  "outputSha256": "e23b0857ea29e40d3a67dc588a45fe4dff5638115a628b96a5adc45bef87dbee",
+  "sourceFiles": [
+    {
+      "path": "scripts/imap/e2e/capture.mjs",
+      "sourceSha256": "810454e6e3168d261ecf309907947288d464399ef0cac031267bac58b3f1a6d5"
+    },
+    {
+      "path": "scripts/imap/e2e/capture.test.mjs",
+      "sourceSha256": "7b4028d88f0e9154c6710693596c04f8c675cee159a6ad8c3cc84d3193e48a4b"
+    },
+    {
+      "path": "scripts/imap/e2e/workers.mjs",
+      "sourceSha256": "2b47c2e524e680c943cd87a3e4e3479d8c8eb501de40d19dc8b2464a47d5e8d9"
+    },
+    {
+      "path": "scripts/imap/e2e/workers.test.mjs",
+      "sourceSha256": "c6e896d853649ccb0e47aee649d3723f2bcc3cce4c05ea5dec421f515b5b2d50"
+    },
+    {
+      "path": "scripts/imap/e2e/run.mjs",
+      "sourceSha256": "b8b35e4ae4c446ee0c90da77b80ac8f6c1558647a2a7b332776aa727a54c6c5f"
+    },
+    {
+      "path": "scripts/imap/e2e/probes.mjs",
+      "sourceSha256": "9765ca7c700dbdf3a144edb5ef938529100d4a030015d2378b2e525bb936241b"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-audit-r2-pi-closed.md",
+      "sourceSha256": "d132b4407fcb082682f1a8e55af1b629e4aaea922b2d6add1f78ffba15dcee64"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/capture-abort-final.json",
+      "sourceSha256": "7f90a4df7715f529bd324030352855276f74a0766cfe944508c494de0e91ded0"
+    },
+    {
+      "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/capture-diagnostic-final.json",
+      "sourceSha256": "af7b5d1656df6da449930e1fa1deac2e180d14ea663feb8b2756a9d457583450"
+    },
+    {
+      "path": ".tmp/imap-v32-workers-tool-terminal.log",
+      "sourceSha256": "05f82af45219e3cc0d0dbbd9d6d11c4952ce8e92756bda05d08f707477363edd"
+    }
+  ],
+  "outputVerified": true,
+  "scope": "STATIC_ONLY; Pi/Codex same model, not independent cross-model signature"
+}

@@ -1,0 +1,60 @@
+{
+  "npmCi": "PASS",
+  "npmTest": {
+    "tests": 64,
+    "pass": 64,
+    "fail": 0
+  },
+  "testImap": {
+    "tests": 516,
+    "pass": 516,
+    "fail": 0
+  },
+  "monitor": {
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  },
+  "verifyBuild": "PASS",
+  "boundaryReceiptsRestored": true,
+  "logs": {
+    "npm-ci": {
+      "path": ".tmp/v34-review/npm-ci.log",
+      "summary": []
+    },
+    "npm-test": {
+      "path": ".tmp/v34-review/npm-test.log",
+      "summary": [
+        "\u2139 tests 64",
+        "\u2139 pass 64",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0"
+      ]
+    },
+    "test-imap": {
+      "path": ".tmp/v34-review/test-imap.log",
+      "summary": [
+        "\u2139 tests 516",
+        "\u2139 pass 516",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0"
+      ]
+    },
+    "monitor-test": {
+      "path": ".tmp/v34-review/monitor-test.log",
+      "summary": [
+        "\u2139 tests 8",
+        "\u2139 pass 8",
+        "\u2139 fail 0",
+        "\u2139 cancelled 0",
+        "\u2139 skipped 0"
+      ]
+    },
+    "verify-build": {
+      "path": ".tmp/v34-review/verify-build.log",
+      "summary": []
+    }
+  }
+}

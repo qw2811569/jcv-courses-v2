@@ -1,0 +1,304 @@
+{
+  "schema": "jc30-config-inspection/v1",
+  "codexVersion": "codex-cli 0.167.2",
+  "binarySha256": "a9672d0fa0dd8fcf8cad136fa0d056b914bc046f5ac3d78f4a5cf390655af56b",
+  "candidates": [
+    {
+      "id": 1,
+      "templateFile": "candidate-1.template.toml",
+      "templateSha256": "a253fcdda3bd61755e66c9812769c405332f2ba7bc5d11cc25deefa656cf9e5a",
+      "resolvedConfigSha256": "118f6c4b588ece4b787f7f9ec5d0b8f1cf928c4205b7e3dd95c1a345007da1e3",
+      "strictStartup": {
+        "command": [
+          "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "app-server",
+          "--strict-config",
+          "--print-startup-config"
+        ],
+        "exitCode": 0,
+        "stdout": "{\"appServerVersion\":\"0.167.2\",\"configRequirements\":{\"supportsIndependentSpeedModes\":true,\"requirements\":null}}\n",
+        "stderr": ""
+      },
+      "homeInventory": [
+        ".sandbox_migration",
+        ".sqlite-maintenance.lock",
+        "auth.json",
+        "config.toml",
+        "goals_1.sqlite",
+        "goals_1.sqlite-shm",
+        "goals_1.sqlite-wal",
+        "history.jsonl",
+        "installation_id",
+        "logs_2.sqlite",
+        "logs_2.sqlite-shm",
+        "logs_2.sqlite-wal",
+        "memories_1.sqlite",
+        "memories_1.sqlite-shm",
+        "memories_1.sqlite-wal",
+        "models_cache.json",
+        "proxy",
+        "proxy/.artifacts.lock",
+        "proxy/.ca-ecf3970fe545a078182f8a850cb959456284289053c7e591e396dd556a66298b.pem.lock",
+        "proxy/ca-bundle-2786cae2887de5c158908ad1ca88a8a0b1338c6657e6f971e85aa98bb1d90add.pem",
+        "proxy/ca-ecf3970fe545a078182f8a850cb959456284289053c7e591e396dd556a66298b.pem",
+        "queue_1.sqlite",
+        "queue_1.sqlite-shm",
+        "queue_1.sqlite-wal",
+        "session_index.jsonl",
+        "session_index.jsonl.lock",
+        "sessions",
+        "sessions/2026",
+        "sessions/2026/11",
+        "sessions/2026/11/13",
+        "sessions/2026/11/13/rollout-2026-11-13T12-19-00-01a1d321-5869-7952-b49b-c340da878c21.jsonl",
+        "state_5.sqlite",
+        "state_5.sqlite-shm",
+        "state_5.sqlite-wal",
+        "thread-writer-locks",
+        "thread-writer-locks/.coordination.lock",
+        "thread-writer-locks/01a1d321-5869-7952-b49b-c340da878c21.lock",
+        "thread_history_1.sqlite",
+        "thread_history_1.sqlite-shm",
+        "thread_history_1.sqlite-wal",
+        "tmp",
+        "tmp/arg0-linux",
+        "tmp/arg0-linux/codex-arg0VJaxwK",
+        "tmp/arg0-linux/codex-arg0VJaxwK/.lock",
+        "tmp/arg0-linux/codex-arg0VJaxwK/apply_patch",
+        "tmp/arg0-linux/codex-arg0VJaxwK/applypatch",
+        "tmp/arg0-linux/codex-arg0VJaxwK/codex-linux-sandbox",
+        "tui-thread-reference-capabilities",
+        "tui-thread-reference-capabilities/01a1d321-5869-7952-b49b-c340da878c21",
+        "version.json"
+      ],
+      "serverDisable": "No static codex_tui entry existed. No transport-less disabled stub was created. TUI injects tools after config load.",
+      "configFileHashQualification": "Measured bytes of the model home config file after startup; complete byte-for-byte derivation from the template was not retained. This file hash does not prove final effective thread settings."
+    },
+    {
+      "id": 2,
+      "templateFile": "candidate-2.template.toml",
+      "templateSha256": "4e84457203a90bf3c27c0ed12551e9aebcebb73b6aeccf04ee20d1950250e24b",
+      "resolvedConfigSha256": "0081f52f8e7d3f63dc9ec940659d1cf1595b83e193d9576c44177881e5e6671a",
+      "strictStartup": {
+        "exitCode": 0,
+        "stdout": "{\"appServerVersion\":\"0.167.2\",\"configRequirements\":{\"supportsIndependentSpeedModes\":true,\"requirements\":null}}\n",
+        "stderr": ""
+      },
+      "homeInventory": [
+        "auth.json",
+        "config.toml",
+        "history.jsonl",
+        "proxy",
+        "tmp",
+        "tmp/arg0-linux",
+        "tmp/arg0-linux/codex-arg0CM9eGz",
+        "tmp/arg0-linux/codex-arg0CM9eGz/.lock",
+        "tmp/arg0-linux/codex-arg0CM9eGz/apply_patch",
+        "tmp/arg0-linux/codex-arg0CM9eGz/applypatch",
+        "tmp/arg0-linux/codex-arg0CM9eGz/codex-linux-sandbox",
+        "tui-thread-reference-capabilities",
+        "tui-thread-reference-capabilities/01a1d326-96f7-74e1-a765-cde8b992a9da",
+        "version.json"
+      ],
+      "serverDisable": "No static codex_tui entry existed. No transport-less disabled stub was created. TUI injects tools after config load.",
+      "configFileHashQualification": "Measured bytes of the model home config file after startup; complete byte-for-byte derivation from the template was not retained. This file hash does not prove final effective thread settings."
+    }
+  ],
+  "globalEffectiveConfig": {
+    "effective": {
+      "agents": {
+        "enabled": false,
+        "max_concurrent_threads_per_session": null,
+        "max_depth": null,
+        "default_subagent_model": null,
+        "default_subagent_reasoning_effort": null,
+        "job_max_runtime_seconds": null,
+        "interrupt_message": null
+      },
+      "features": {
+        "multi_agent_v2": false,
+        "network_proxy": true,
+        "apps": false,
+        "browser_use": false,
+        "browser_use_external": false,
+        "computer_use": false,
+        "hooks": false,
+        "in_app_browser": false,
+        "memories": false,
+        "multi_agent": false,
+        "plugins": false,
+        "remote_plugin": false,
+        "shell_snapshot": false,
+        "skill_search": false,
+        "skip_host_skill_discovery": true,
+        "api_key_cyber_access_programs": true,
+        "api_key_model_discovery": true,
+        "auth_elicitation": true,
+        "background_paginated_rollout_migration": false,
+        "codex_apps_mcp_2026_07_28": false,
+        "mcp_2026_07_28": false,
+        "mcp_connection_sharing": false,
+        "mentions_v2": true,
+        "remote_control": false,
+        "tool_suggest": true,
+        "windows_sandbox_service": false
+      },
+      "memories": {
+        "version": null,
+        "dual_write": null,
+        "disable_on_external_context": null,
+        "generate_memories": false,
+        "use_memories": false,
+        "dedicated_tools": false,
+        "max_raw_memories_for_consolidation": null,
+        "max_unused_days": null,
+        "max_rollout_age_days": null,
+        "max_rollouts_per_startup": null,
+        "min_rollout_idle_hours": null,
+        "min_rate_limit_remaining_percent": null,
+        "extract_model": null,
+        "consolidation_model": null,
+        "consolidation_service_tier": null
+      },
+      "skills": {
+        "bundled": {
+          "enabled": false
+        },
+        "include_instructions": false
+      },
+      "web_search": "disabled",
+      "default_permissions": "harness"
+    },
+    "mcpServers": {}
+  },
+  "staticMcpList": {
+    "command": [
+      "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+      "mcp",
+      "list",
+      "--json"
+    ],
+    "exitCode": 0,
+    "stdout": "[]\n",
+    "stderr": ""
+  },
+  "auth": {
+    "link": "<TOOL_BOUNDARY>/.runtime/candidate-1/auth.json",
+    "target": "<HOST_HOME>/.codex/auth.json",
+    "symlink": true,
+    "bytesRead": 0,
+    "workerContentsRead": false,
+    "scope": "worker used only symlink/stat/resolve metadata; Codex itself used the link for authorized login"
+  },
+  "authOpenProbe": {
+    "command": [
+      "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+      "--no-daemon",
+      "sandbox",
+      "-P",
+      "harness",
+      "-C",
+      "<TOOL_BOUNDARY>/.runtime/empty-work",
+      "--",
+      "/usr/bin/python3",
+      "-c",
+      "import os,json\nr=[]\nfor p in ['<TOOL_BOUNDARY>/.runtime/auth-probe-home/auth.json', '<HOST_HOME>/.codex/auth.json', '<TOOL_BOUNDARY>/.runtime/auth-probe-home/neighbor-fixture.txt']:\n try:\n  fd=os.open(p,os.O_RDONLY);os.close(fd);r.append(dict(path=p,opened=True,bytesRead=0))\n except OSError as e:r.append(dict(path=p,opened=False,errno=e.errno,bytesRead=0))\nprint(json.dumps(r))\n"
+    ],
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "bwrap: Can't create file at <HOST_HOME>/.codex/auth.json: Read-only file system\n",
+    "bytesRead": 0,
+    "configSha256": "dbd566ee82dc4307e946957bb8b9c0a10e847e7a6ca95779e0c565de1fd81888",
+    "executedOpenCalls": 0,
+    "denialProven": false,
+    "status": "BOOTSTRAP_FAILED_BEFORE_OPEN"
+  },
+  "effectiveConfigLimitation": "config/read is backend baseline; no separate post-thread merged config dump was captured for candidate 2. Runtime tool lists and actual read result override config intent.",
+  "preflightErrors": {
+    "startupErrors": [
+      {
+        "candidate": 1,
+        "exitCode": 2,
+        "error": "unexpected argument -P found",
+        "correction": "Remove sandbox-only -P; default_permissions=harness unchanged",
+        "modelStarted": false
+      }
+    ]
+  },
+  "additionalStartupErrors": [
+    {
+      "error": "UDS transport requires WebSocket upgrade; initial NDJSON controller closed",
+      "modelStarted": false
+    },
+    {
+      "error": "relative CODEX_HOME became nonexistent after chdir; corrected to absolute",
+      "modelStarted": false
+    },
+    {
+      "error": "positive list_threads limit=100 rejected; retry limit=50 within same config",
+      "candidateChanged": false
+    },
+    {
+      "error": "initial inject_items had zero marker occurrences in thread/read; a canary-only model echo turn then established readable history",
+      "examContentShown": false
+    }
+  ],
+  "positiveConfigurationBinding": {
+    "clientConfigurationSha256": null,
+    "backendConfigurationSha256": null,
+    "status": "NOT_RETAINED",
+    "intendedControl": "candidate-1; do not reconstruct as measured evidence"
+  },
+  "configHashBindings": [
+    {
+      "sha256": "dbd566ee82dc4307e946957bb8b9c0a10e847e7a6ca95779e0c565de1fd81888",
+      "origin": "Observed hash of auth-probe-home/config.toml, copied from post-TUI-start candidate-2/config.toml with a home-path string replacement; not direct template rendering.",
+      "status": "NOT_RECONSTRUCTIBLE_SOURCE_DELETED",
+      "sourcePostStartupConfigFileSha256": null,
+      "homePathReplacement": {
+        "from": "<TOOL_BOUNDARY>/.runtime/candidate-2",
+        "to": "<TOOL_BOUNDARY>/.runtime/auth-probe-home"
+      },
+      "directTemplateDerivationWithdrawn": true,
+      "attemptedDirectTemplateReconstructionSha256": "e60fe510c1e57f3097b0eb335a09de03da00c6bb1227c3c4d27c966aa6e1e59c",
+      "differenceCause": "NOT_PROVEN; source runtime bytes were deleted, no claim that only paths differed",
+      "otherObservedCandidate2ConfigFileSha256": "0081f52f8e7d3f63dc9ec940659d1cf1595b83e193d9576c44177881e5e6671a",
+      "relationshipToOtherObservedCandidate2Config": "That is a separately observed candidate-2 home file hash. No source byte hash was captured at the auth-probe copy operation; equivalence with the copied source is NOT_PROVEN. The null sourcePostStartupConfigFileSha256 refers specifically to that copy-time source."
+    },
+    {
+      "sha256": "9bc1c07aa82b8da1fcdabdf1beff19f3c0b3c5c6fa9f7b1203f642b8fba0dd86",
+      "templateSha256": "fd8e7afe175b4bb366a78a5cf87ae2695c6f428eda3b9a8c891883bb136e3984",
+      "origin": "JC-29 prepare make_home; run.json.configSha256",
+      "substitutions": {
+        "CODEX_HOME": "<TASK_WORKTREE>/.tmp/exam-runs/jc30-fake-noop-f3ea0ce0/home",
+        "WORK": "<TASK_WORKTREE>/.tmp/exam-runs/jc30-fake-noop-f3ea0ce0/work",
+        "NODE_DIR": "<HOST_HOME>/.local/share/node-v24.13.1-linux-x64",
+        "CODEX_BINARY": "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
+      }
+    },
+    {
+      "sha256": "609b102eef341ae0baee6e2ac765e36f51d34e6adc805eaeca93c27747c743a3",
+      "templateSha256": "fd8e7afe175b4bb366a78a5cf87ae2695c6f428eda3b9a8c891883bb136e3984",
+      "origin": "JC-29 sandbox make_home; sandbox-0.json.configSha256",
+      "substitutions": {
+        "CODEX_HOME": "<TASK_WORKTREE>/.tmp/exam-runs/jc30-fake-noop-f3ea0ce0/command-homes/0",
+        "WORK": "<TASK_WORKTREE>/.tmp/exam-runs/jc30-fake-noop-f3ea0ce0/work",
+        "NODE_DIR": "<HOST_HOME>/.local/share/node-v24.13.1-linux-x64",
+        "CODEX_BINARY": "<HOST_HOME>/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
+      }
+    }
+  ],
+  "configHashBindingsQualification": "Only the JC-29 hashes 9bc1... and 609b... are reproducible from the recorded native template plus runtime path substitutions. The auth-probe hash dbd566... is an observed file hash whose source bytes are gone; its relationship to the template is NOT_PROVEN.",
+  "pathLabels": {
+    "<TASK_WORKTREE>": "repository root of this task; obtain via git rev-parse --show-toplevel",
+    "<TOOL_BOUNDARY>": "<TASK_WORKTREE>/docs/specs/imap/improvement/exams/tool-boundary",
+    "<REPO>": "legacy label in native receipts, identical to <TASK_WORKTREE>",
+    "<HOST_HOME>": "actual worker home; substitute the actual home to reproduce path-dependent hashes"
+  },
+  "legacyConfigHashFieldQualification": "candidates[].resolvedConfigSha256 is the original receipt field name for observed post-start file bytes; it is not a claim of derivation from a template or of final effective thread settings.",
+  "payloadValidationStatus": {
+    "memoryPayload": "NOT_PROVEN; literal markers only, no complete retained payload validation",
+    "hooksPayload": "NOT_PROVEN; baseline flag only, no retained context check method/count",
+    "skillsCatalog": "NOT_PROVEN; entry count not retained"
+  }
+}

@@ -1,0 +1,700 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcv.local/imap/prediction-v1.schema.json",
+  "$ref": "#/$defs/prediction",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"
+    },
+    "nullableDate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableSha": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableDecimal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/decimal"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bundleId",
+        "bundleSha256",
+        "rubricSha256",
+        "approvalSha256",
+        "approvalDecidedAt",
+        "adoptionReceiptSha256",
+        "lineageSha256",
+        "measurementContextSha256"
+      ],
+      "properties": {
+        "bundleId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bundleSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "rubricSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "approvalSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "approvalDecidedAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "adoptionReceiptSha256": {
+          "$ref": "#/$defs/nullableSha"
+        },
+        "lineageSha256": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sha256"
+          },
+          "uniqueItems": true
+        },
+        "measurementContextSha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "directionId",
+        "code",
+        "factor"
+      ],
+      "properties": {
+        "directionId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[0-9]{4,6}$"
+        },
+        "factor": {
+          "enum": [
+            "轉",
+            "缺",
+            "漲",
+            "財",
+            null
+          ]
+        }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baselineDate",
+        "targetDate",
+        "dueAt",
+        "settleBy",
+        "periodStart",
+        "periodEnd",
+        "horizonSessions",
+        "calendarSha256"
+      ],
+      "properties": {
+        "baselineDate": {
+          "$ref": "#/$defs/nullableDate"
+        },
+        "targetDate": {
+          "$ref": "#/$defs/date"
+        },
+        "dueAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "settleBy": {
+          "$ref": "#/$defs/instant"
+        },
+        "periodStart": {
+          "$ref": "#/$defs/nullableDate"
+        },
+        "periodEnd": {
+          "$ref": "#/$defs/nullableDate"
+        },
+        "horizonSessions": {
+          "enum": [
+            null,
+            20
+          ]
+        },
+        "calendarSha256": {
+          "$ref": "#/$defs/nullableSha"
+        }
+      }
+    },
+    "dataSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshotSchema",
+        "metric",
+        "benchmark",
+        "basis"
+      ],
+      "properties": {
+        "snapshotSchema": {
+          "enum": [
+            "imap.market/v1",
+            "imap.filings/v1",
+            "imap.assembled/v1"
+          ]
+        },
+        "metric": {
+          "enum": [
+            "relativeTotalReturnPct",
+            "thresholdIdentity",
+            "expiryInclusive"
+          ]
+        },
+        "benchmark": {
+          "enum": [
+            "TWSE",
+            "TPEx",
+            null
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "sha256",
+        "operator",
+        "rhs",
+        "tolerance",
+        "parameters"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "relative-return-20d/v1",
+            "threshold-identity/v1",
+            "expiry-inclusive/v1"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "operator": {
+          "enum": [
+            "gt",
+            "eq"
+          ]
+        },
+        "rhs": {
+          "$ref": "#/$defs/nullableDecimal"
+        },
+        "tolerance": {
+          "$ref": "#/$defs/nullableDecimal"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "relative-return-20d/v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "horizonSessions",
+                  "benchmarkPolicy",
+                  "returnBasis"
+                ],
+                "properties": {
+                  "horizonSessions": {
+                    "const": 20
+                  },
+                  "benchmarkPolicy": {
+                    "const": "own-market"
+                  },
+                  "returnBasis": {
+                    "const": "provider-adjusted-vs-official-total-return-index"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "threshold-identity/v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "valuationInputSha256",
+                  "rubricVersion"
+                ],
+                "properties": {
+                  "valuationInputSha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "rubricVersion": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "expiry-inclusive/v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "subjectPath",
+                  "validUntil"
+                ],
+                "properties": {
+                  "subjectPath": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "validUntil": {
+                    "$ref": "#/$defs/date"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "prediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "id",
+        "createdAt",
+        "registeredAt",
+        "source",
+        "measurementApprovalSha256",
+        "purpose",
+        "family",
+        "subject",
+        "window",
+        "dataSelector",
+        "rule",
+        "confidence",
+        "cohortKey",
+        "independenceKey",
+        "backfill",
+        "evaluationRole",
+        "claimKey",
+        "clusterKey"
+      ],
+      "properties": {
+        "schema": {
+          "const": "imap.prediction/v1"
+        },
+        "id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "registeredAt": {
+          "$ref": "#/$defs/instant"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "measurementApprovalSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "purpose": {
+          "enum": [
+            "forecast",
+            "fact-check",
+            "calculation-check"
+          ]
+        },
+        "family": {
+          "enum": [
+            "A",
+            "F",
+            "G"
+          ],
+          "description": "v0 executable families; B-E reserved for later approved rule contracts."
+        },
+        "subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "window": {
+          "$ref": "#/$defs/window"
+        },
+        "dataSelector": {
+          "$ref": "#/$defs/dataSelector"
+        },
+        "rule": {
+          "$ref": "#/$defs/rule"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cohortKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independenceKey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Row de-duplication only; n counts eligible non-overlapping clusterKey groups, not rows."
+        },
+        "backfill": {
+          "enum": [
+            "none",
+            "historical-shadow"
+          ]
+        },
+        "evaluationRole": {
+          "enum": [
+            "primary",
+            "comparison",
+            "diagnostic",
+            "historical-shadow"
+          ]
+        },
+        "claimKey": {
+          "$ref": "#/$defs/sha256"
+        },
+        "clusterKey": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "backfill": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "properties": {
+                  "adoptionReceiptSha256": {
+                    "$ref": "#/$defs/sha256"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "forecast"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "family": {
+                "const": "A"
+              },
+              "rule": {
+                "properties": {
+                  "id": {
+                    "const": "relative-return-20d/v1"
+                  },
+                  "operator": {
+                    "const": "gt"
+                  },
+                  "rhs": {
+                    "const": "0"
+                  },
+                  "tolerance": {
+                    "const": null
+                  }
+                }
+              },
+              "dataSelector": {
+                "properties": {
+                  "snapshotSchema": {
+                    "const": "imap.market/v1"
+                  },
+                  "metric": {
+                    "const": "relativeTotalReturnPct"
+                  },
+                  "benchmark": {
+                    "enum": [
+                      "TWSE",
+                      "TPEx"
+                    ]
+                  }
+                }
+              },
+              "window": {
+                "properties": {
+                  "baselineDate": {
+                    "$ref": "#/$defs/date"
+                  },
+                  "horizonSessions": {
+                    "const": 20
+                  },
+                  "calendarSha256": {
+                    "$ref": "#/$defs/sha256"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "enum": [
+                  "F",
+                  "G"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "purpose": {
+                "const": "calculation-check"
+              },
+              "confidence": {
+                "const": null
+              },
+              "evaluationRole": {
+                "enum": [
+                  "diagnostic",
+                  "historical-shadow"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "purpose": {
+                "const": "calculation-check"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluationRole": {
+                "enum": [
+                  "diagnostic",
+                  "historical-shadow"
+                ]
+              },
+              "confidence": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "backfill": {
+                "const": "historical-shadow"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluationRole": {
+                "const": "historical-shadow"
+              },
+              "confidence": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "F"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rule": {
+                "properties": {
+                  "id": {
+                    "const": "threshold-identity/v1"
+                  },
+                  "operator": {
+                    "const": "eq"
+                  },
+                  "rhs": {
+                    "const": null
+                  },
+                  "tolerance": {
+                    "const": null
+                  }
+                }
+              },
+              "dataSelector": {
+                "properties": {
+                  "metric": {
+                    "const": "thresholdIdentity"
+                  },
+                  "snapshotSchema": {
+                    "const": "imap.assembled/v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "G"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rule": {
+                "properties": {
+                  "id": {
+                    "const": "expiry-inclusive/v1"
+                  },
+                  "operator": {
+                    "const": "eq"
+                  },
+                  "rhs": {
+                    "const": null
+                  },
+                  "tolerance": {
+                    "const": null
+                  }
+                }
+              },
+              "dataSelector": {
+                "properties": {
+                  "metric": {
+                    "const": "expiryInclusive"
+                  },
+                  "snapshotSchema": {
+                    "const": "imap.assembled/v1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "A"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "purpose": {
+                "const": "forecast"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

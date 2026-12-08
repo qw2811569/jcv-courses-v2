@@ -1,0 +1,6 @@
+[Unit]
+Description=P4 IMAP earnings batch 1 prep (Codex) for 2026-10-20 review
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/chenkuichen/.local/share/jcv-p4-scheduled/earnings-batch1/run.sh
+TimeoutStartSec=6h

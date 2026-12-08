@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "clockUTC": "2026-10-10(Sat) 19:58:49 UTC",
+  "releaseId": "20261008-1520-123da95d",
+  "checks": [
+    {
+      "path": "/industry-map/current/",
+      "status": 200,
+      "cacheControl": "no-store",
+      "expected": "no-store"
+    },
+    {
+      "path": "/industry-map/current/index.html",
+      "status": 200,
+      "cacheControl": "no-store",
+      "expected": "no-store"
+    },
+    {
+      "path": "/industry-map/current/data/stocks.json",
+      "status": 200,
+      "cacheControl": "no-store",
+      "expected": "no-store"
+    },
+    {
+      "path": "/industry-map/status.json",
+      "status": 200,
+      "cacheControl": "no-store",
+      "expected": "no-store"
+    },
+    {
+      "path": "/industry-map/releases/20261008-1520-123da95d/",
+      "status": 200,
+      "cacheControl": null,
+      "expected": null
+    }
+  ]
+}

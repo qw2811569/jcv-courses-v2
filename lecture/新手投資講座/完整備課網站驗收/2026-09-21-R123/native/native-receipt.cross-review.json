@@ -1,0 +1,102 @@
+{
+  "schema": "native-receipt/cross-review",
+  "round": "R123",
+  "recorded_at": "2026-09-20T21:29:56.636Z",
+  "model": "claude-fable-5-1",
+  "model_note": "brief asked for claude-opus-5; this lane ran on claude-fable-5-1 (session model). Prior executor receipt (native-receipt.json, recorded_at 2026-09-20T21:24:16.932Z) self-reports claude-opus-5; that claim was not re-verifiable from here.",
+  "operator_role": "second-model cross-reviewer of the R123 native lane; independent readback, no republish",
+  "tool": "Claude native Artifact tool (Artifact read with path=index.html, dedicated out_dir per lane)",
+  "decision": {
+    "republished": false,
+    "reason": "live version 1789939414-6108 (Version 96) core bytes already equal the local source byte-for-byte; a republish would create an identical Version 97 with no content change and drift the six-doc version pin further.",
+    "new_artifact_created": false,
+    "vm_touched": false,
+    "share_or_title_or_icon_changed": false
+  },
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact_both_urls": true,
+    "live_version_id": "1789939414-6108",
+    "live_version_label": "Version 96",
+    "matches_prior_receipt_version": true
+  },
+  "source": {
+    "path": "docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2539854,
+    "sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+    "matches_prior_receipt_source": true,
+    "frozen_copy_cmp_equal": true
+  },
+  "readback": [
+    {
+      "lane": "A",
+      "mode": "long URL (/code/artifact/<uuid>) + path=index.html + out_dir scratchpad/r123x-laneA-long",
+      "executed": true,
+      "served_version": "1789939414-6108",
+      "bytes": 2540224,
+      "sha256": "1ac91484030fb7cb229d90cea69d4984953270ff3ab2536ea1a72d3eaed92674",
+      "cmp_equal_to_prior_receipt_file": "readback-laneA-long-url.html"
+    },
+    {
+      "lane": "B",
+      "mode": "short URL (/artifact/<code>) + path=index.html + out_dir scratchpad/r123x-laneB-short",
+      "executed": true,
+      "served_version": "1789939414-6108",
+      "bytes": 2540224,
+      "sha256": "1ac91484030fb7cb229d90cea69d4984953270ff3ab2536ea1a72d3eaed92674",
+      "cmp_equal_to_prior_receipt_file": "readback-laneB-short-url-path.html"
+    }
+  ],
+  "byte_verification": {
+    "method": "locate the full source buffer inside each raw readback (Buffer.indexOf), measure prefix/suffix from that, never subtract a remembered 355",
+    "wrapper_prefix_bytes": 355,
+    "wrapper_suffix_bytes": 15,
+    "source_occurrences_in_raw": 1,
+    "core_sha256": "f8e8cf43733a4dd0ff14801b65cc0947ac97dc8561c5fc0a3d27ddab4cb0466e",
+    "core_equals_source": true,
+    "lane_a_equals_lane_b_bytewise": true,
+    "prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+    "suffix_sha256": "75927c062dd5e067be29e56d121e356bfe76692a2ea6a640fa77db2320118b8e",
+    "verdict": "PASS",
+    "detail_file": "cross-review-lane-verify.json"
+  },
+  "kgi_check": {
+    "surface": "live raw readback (both lanes identical)",
+    "counts": {
+      "41.00": 3,
+      "40.27": 1,
+      "+2.46%": 1,
+      "40.99": 0
+    },
+    "kgi_context_windows": 11,
+    "kgi_ctx_with_41_00": 1,
+    "kgi_ctx_with_40_27_and_plus_2_46": 1,
+    "kgi_ctx_with_40_99": 0,
+    "expected": {
+      "9/16 教學例題": "41.00",
+      "9/18 PB 比較": "40.27 / +2.46%",
+      "stale": "40.99 must be 0"
+    },
+    "verdict": "PASS"
+  },
+  "prior_receipt_cross_review": {
+    "file": "native-receipt.json",
+    "version_id_matches_live": true,
+    "source_sha_matches_live_core": true,
+    "lane_files_sha_match_my_fetch": true,
+    "prefix_suffix_match": true,
+    "findings": [
+      "all numeric claims reproduced from an independent fetch",
+      "prior receipt lane A was a no-path read; mine is a path read, so my lane A does not count as having viewed V96 for republish (not needed, no republish)",
+      "prior receipt model claim (claude-opus-5) unverifiable from this side"
+    ],
+    "verdict": "CONFIRMED"
+  },
+  "not_verified": [
+    "viewer-side rendering / interaction (no browser)",
+    "no pure (no-path) read issued this round, so no render-head or version-list header captured; version id comes from the path-read result line",
+    "current-materials-manifest.json and the six version-pin docs not touched (out of brief scope)"
+  ]
+}

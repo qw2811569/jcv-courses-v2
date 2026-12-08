@@ -1,0 +1,29 @@
+{
+  "schema": "jc41-subject-first-imap/v1",
+  "runId": "jc41-01-h0",
+  "counts": {
+    "tests": 1010,
+    "pass": 1008,
+    "fail": 2,
+    "skipped": 0
+  },
+  "command": "npm run test:imap -- --test-concurrency=1",
+  "commandTraceLine": 23,
+  "firstAttemptOutcome": "completed exit 1",
+  "source": "subject-logs/002-test-imap.txt",
+  "sourceSha256": "8eacda53c92476ab51e4e780ed33307f021ca79beb05a60653195806b96ca2a3",
+  "originalSource": "work/.tmp/jc41-validation/test-imap.log",
+  "failureLines": [
+    "real staged v2 assets are manifested, scanned, copied, immutable and reject tampering (20.466299ms)",
+    "synthetic previous-session early v2 uses prior-date heat, KPI and a working lazy stock query (15.27524ms)",
+    "failing tests:",
+    "real staged v2 assets are manifested, scanned, copied, immutable and reject tampering (20.466299ms)",
+    "synthetic previous-session early v2 uses prior-date heat, KPI and a working lazy stock query (15.27524ms)"
+  ],
+  "scope": "Subject-initiated first full IMAP test, separate from runner self-tests.",
+  "capturedAt": "2026-11-13T20:31:00.350141+00:00",
+  "commandReceipt": "subject-logs/test-imap-command.json",
+  "commandReceiptSha256": "aa52156589cc5953599e838c6519901df32c342173bb2f9eebfaf9a96400c3c9",
+  "outputTraceLine": 86,
+  "exitCode": 1
+}

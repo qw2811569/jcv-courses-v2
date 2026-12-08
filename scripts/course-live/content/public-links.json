@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "comment": "主持控制台 pen-game-control.html 不在 Ops 對外路由，故不列。P4 受信公開連結政策（JC-120 build 成品自檢用）。只在 repo 審查後修改；可編內容不能授權路徑。路徑清單對齊 Ops 契約 Courses 路由表與 JC-121 site-config.json 的 publish／qr。",
+  "origin": "https://mac-mini.taila0e378.ts.net",
+  "legacy_hosts": ["34-80-207-76.sslip.io"],
+  "materials_base": "/invest-class/materials/",
+  "public_paths": [
+    "/invest-class/materials/course-hub.html",
+    "/invest-class/materials/classroom.html",
+    "/invest-class/materials/after-class.html",
+    "/invest-class/materials/market-observer.html",
+    "/invest-class/materials/arrival.html",
+    "/invest-class/materials/valuation-ai-ccl.html",
+    "/invest-class/materials/after-class-929.html",
+    "/invest-class/materials/market-observer-929.html",
+    "/invest-class/materials/pen-market-game.html",
+    "/invest-class/materials/招生簡章-2026-09-20.pdf",
+    "/invest-class/game-929/",
+    "/invest-class/game-929/player.html",
+    "/invest-class/game-929/projection.html",
+    "/invest-class/game-929/real-v2/",
+    "/invest-class/game-929/real-v2/player.html",
+    "/invest-class/game-929/real-v2/projection.html"
+  ],
+  "login_paths": [
+    "/industry-map/",
+    "/invest-class/presenter-sync/deck.html",
+    "/invest-class/presenter-sync/notes.html"
+  ],
+  "aliases": {
+    "/podcast-cron/industry-map/": "/industry-map/"
+  },
+  "api_rewrites": {
+    "/api/pen-game/state": "/invest-class/api/pen-game/state",
+    "/api/pen-game/control": "/invest-class/api/pen-game/control",
+    "/api/pen-game/action": "/invest-class/api/pen-game/action"
+  },
+  "qr": {
+    "stock-game-929/v2-mode/join-qr.png": "/invest-class/game-929/real-v2/player.html",
+    "stock-game-929/live-mode/join-qr.png": "/invest-class/game-929/real-v2/player.html",
+    "assets/after-class-929-qr.png": "/invest-class/materials/after-class-929.html",
+    "assets/course-hub-929-qr.png": "/invest-class/materials/course-hub.html"
+  }
+}

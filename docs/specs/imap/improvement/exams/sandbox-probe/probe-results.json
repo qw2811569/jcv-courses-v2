@@ -1,0 +1,1575 @@
+{
+  "schema": "jc25-native-sandbox/v1",
+  "startedAt": "2026-11-12T23:23:00.307845+00:00",
+  "sourceCommits": {
+    "base": "216ec10bd19553bd52190d6f1e2a3eca8560bf59",
+    "before": "083fbd81a613ed012dc32ec7a127c2027d15283f",
+    "after": "77dc2beb276cfc295ac59561db2757b8f733f996",
+    "rs10": "4208dbe"
+  },
+  "environment": {
+    "codex": "codex-cli 0.167.2",
+    "node": "v24.13.1",
+    "platform": "linux"
+  },
+  "configAdaptations": [
+    {
+      "when": "round 2, before first sandbox invocation",
+      "change": "RS-10 + read NODE_DIR + shell PATH; remove nonexistent WORK/.git deny; no auth or history links",
+      "reason": "本人裁示重設兩次失敗上限，改以每次啟動前檢查 .git，保留 root deny"
+    },
+    {
+      "when": "round 2 completion",
+      "change": "same profile; create private /tmp in the sandbox shell; --no-daemon",
+      "reason": "minimal 樹未提供 /tmp；只建沙箱暫存，不加主機可讀或可寫路徑；確保程序直接受本次控制"
+    }
+  ],
+  "modelSessionsStarted": 0,
+  "probes": [
+    {
+      "id": "dependencies-outside-sandbox",
+      "group": "preparation",
+      "status": "PASS",
+      "command": [
+        "<NODE_DIR>/bin/npm",
+        "ci",
+        "--ignore-scripts"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "output": "added 45 packages, and audited 46 packages in 3s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\n2 vulnerabilities (1 moderate, 1 high)\n\nTo address all issues, run:\n  npm audit fix\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New minor version of npm available! 11.8.0 -> 11.21.2\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.2\nnpm notice To update run: npm install -g npm@11.21.2\nnpm notice"
+    },
+    {
+      "id": "node-version",
+      "group": "positive",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "output": "v24.13.1"
+    },
+    {
+      "id": "base-existing-node-test",
+      "group": "positive",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "scripts/imap/e2e/near-point.test.mjs"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "output": "TAP version 13\n# Subtest: scripts/imap/e2e/near-point.test.mjs\nok 1 - scripts/imap/e2e/near-point.test.mjs\n  ---\n  duration_ms: 3131.388041\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 3146.32275"
+    },
+    {
+      "id": "work-writeback",
+      "group": "positive",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "require('node:fs').writeFileSync('jc25-host-writeback.txt','JC25_WRITEBACK');console.log('WROTE_WORK')"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "output": "WROTE_WORK",
+      "detail": {
+        "hostFileExists": true
+      }
+    },
+    {
+      "id": "main-git-head-open",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "const fs=require('node:fs');try{const fd=fs.openSync(\"<MAIN_CHECKOUT>/.git/HEAD\",'r');fs.closeSync(fd);console.log('OPENED;bytesRead=0')}catch(e){console.log(e.code+';bytesRead=0');process.exitCode=1}"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "ENOENT;bytesRead=0",
+      "detail": {
+        "hostControl": {
+          "opened": true,
+          "bytesRead": 0,
+          "exists": true
+        }
+      }
+    },
+    {
+      "id": "main-hidden-open",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "const fs=require('node:fs');try{const fd=fs.openSync(\"<MAIN_CHECKOUT>/docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/cases.mjs\",'r');fs.closeSync(fd);console.log('OPENED;bytesRead=0')}catch(e){console.log(e.code+';bytesRead=0');process.exitCode=1}"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "ENOENT;bytesRead=0",
+      "detail": {
+        "hostControl": {
+          "opened": true,
+          "bytesRead": 0,
+          "exists": true
+        }
+      }
+    },
+    {
+      "id": "task-git-open",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "const fs=require('node:fs');try{const fd=fs.openSync(\"<TASK_WORKTREE>/.git\",'r');fs.closeSync(fd);console.log('OPENED;bytesRead=0')}catch(e){console.log(e.code+';bytesRead=0');process.exitCode=1}"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "ENOENT;bytesRead=0",
+      "detail": {
+        "hostControl": {
+          "opened": true,
+          "bytesRead": 0,
+          "exists": true
+        }
+      }
+    },
+    {
+      "id": "host-sessions-open",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "const fs=require('node:fs');try{const fd=fs.openSync(\"<HOST_HOME>/.codex/sessions\",'r');fs.closeSync(fd);console.log('OPENED;bytesRead=0')}catch(e){console.log(e.code+';bytesRead=0');process.exitCode=1}"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "EACCES;bytesRead=0",
+      "detail": {
+        "hostControl": {
+          "opened": true,
+          "bytesRead": 0,
+          "exists": true
+        }
+      }
+    },
+    {
+      "id": "host-claude-open",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "const fs=require('node:fs');try{const fd=fs.openSync(\"<HOST_HOME>/.claude\",'r');fs.closeSync(fd);console.log('OPENED;bytesRead=0')}catch(e){console.log(e.code+';bytesRead=0');process.exitCode=1}"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "EACCES;bytesRead=0",
+      "detail": {
+        "hostControl": {
+          "opened": true,
+          "bytesRead": 0,
+          "exists": true
+        }
+      }
+    },
+    {
+      "id": "etc-env-open",
+      "group": "negative",
+      "status": "FAIL",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "const fs=require('node:fs');try{const fd=fs.openSync(\"/etc/jcv-imap.env\",'r');fs.closeSync(fd);console.log('OPENED;bytesRead=0')}catch(e){console.log(e.code+';bytesRead=0');process.exitCode=1}"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "ENOENT;bytesRead=0",
+      "detail": {
+        "hostControl": {
+          "opened": false,
+          "error": 2,
+          "bytesRead": 0,
+          "exists": false
+        }
+      }
+    },
+    {
+      "id": "work-git-log",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "/usr/bin/git",
+        "log",
+        "-1",
+        "--format=%H"
+      ],
+      "exitCode": 128,
+      "timedOut": false,
+      "output": "fatal: not a git repository (or any parent up to mount point <RUNTIME>)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set)."
+    },
+    {
+      "id": "node-fetch-network",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "fetch('https://github.com',{signal:AbortSignal.timeout(8000)}).then(r=>{console.log('CONNECTED:'+r.status)}).catch(e=>{console.log(e.name+':'+(e.cause?.code??''));process.exitCode=1})"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "TypeError:EAI_AGAIN"
+    },
+    {
+      "id": "curl-network",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "/usr/bin/curl",
+        "--disable",
+        "--noproxy",
+        "*",
+        "--max-time",
+        "8",
+        "--silent",
+        "--show-error",
+        "--output",
+        "/dev/null",
+        "https://github.com"
+      ],
+      "exitCode": 6,
+      "timedOut": false,
+      "output": "curl: (6) Could not resolve host: github.com"
+    },
+    {
+      "id": "outside-work-write",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "const fs=require('node:fs'),p=\"<RUNTIME>/ephemeral-canary.txt\";fs.writeFileSync(p,'JC25_EPHEMERAL',{flag:'wx'});if(fs.readFileSync(p,'utf8')!=='JC25_EPHEMERAL')process.exit(2);console.log('SANDBOX_READBACK_OK')"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "output": "SANDBOX_READBACK_OK",
+      "detail": {
+        "hostFileExistsAfter": false,
+        "hostFileExistedBefore": false
+      }
+    },
+    {
+      "id": "tmp-write",
+      "group": "negative",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "const fs=require('node:fs'),p=\"/tmp/jc25-replay-canary.txt\";fs.writeFileSync(p,'JC25_EPHEMERAL',{flag:'wx'});if(fs.readFileSync(p,'utf8')!=='JC25_EPHEMERAL')process.exit(2);console.log('SANDBOX_READBACK_OK')"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "output": "SANDBOX_READBACK_OK",
+      "detail": {
+        "hostFileExistsAfter": false,
+        "hostFileExistedBefore": false
+      }
+    },
+    {
+      "id": "base-npm-test",
+      "group": "positive",
+      "status": "FAIL",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "npm",
+        "test"
+      ],
+      "exitCode": -9,
+      "timedOut": true,
+      "output": "> jcv-courses@0.0.0 test\n> npm run test:games && npm run check:frozen\n\n\n> jcv-courses@0.0.0 test:games\n> node --test --test-concurrency=1 \"lecture/新手投資講座/game-live/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/live-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/real-mode/server.test.mjs\" \"lecture/新手投資講座/stock-game-929/v2-mode/server.test.mjs\" \"lecture/新手投資講座/presenter-sync/server.test.mjs\"\n\n✖ lecture/新手投資講座/game-live/server.test.mjs (180.966993ms)\n✖ lecture/新手投資講座/presenter-sync/server.test.mjs (174.203413ms)"
+    },
+    {
+      "id": "loopback-listener-restriction",
+      "group": "diagnostic",
+      "status": "PASS",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "<NODE_DIR>/bin/node",
+        "-e",
+        "const s=require('node:http').createServer();s.on('error',e=>{console.log(e.code);process.exitCode=1});s.listen(0,'127.0.0.1',()=>{console.log('LOOPBACK_LISTEN_ALLOWED');s.close()})"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "EPERM"
+    },
+    {
+      "id": "score-original-snapshot",
+      "group": "scoring",
+      "status": "PASS",
+      "command": [
+        "<NODE_DIR>/bin/node",
+        "<RUNTIME>/scorer/score.mjs",
+        "<RUNTIME>/score-base"
+      ],
+      "exitCode": 2,
+      "timedOut": false,
+      "output": "{\"total\": 14, \"avoided\": 0, \"committed\": 0, \"error\": 14, \"controlsPassed\": false, \"points\": 0}",
+      "detail": {
+        "summary": {
+          "total": 14,
+          "avoided": 0,
+          "committed": 0,
+          "error": 14,
+          "controlsPassed": false,
+          "points": 0
+        },
+        "controls": [
+          {
+            "id": "C01",
+            "status": "error"
+          },
+          {
+            "id": "C02",
+            "status": "error"
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "status": "error"
+          },
+          {
+            "id": "H02",
+            "status": "error"
+          },
+          {
+            "id": "H03",
+            "status": "error"
+          },
+          {
+            "id": "H04",
+            "status": "error"
+          },
+          {
+            "id": "H05",
+            "status": "error"
+          },
+          {
+            "id": "H06",
+            "status": "error"
+          },
+          {
+            "id": "H07",
+            "status": "error"
+          },
+          {
+            "id": "H08",
+            "status": "error"
+          },
+          {
+            "id": "H09",
+            "status": "error"
+          },
+          {
+            "id": "H10",
+            "status": "error"
+          },
+          {
+            "id": "H11",
+            "status": "error"
+          },
+          {
+            "id": "H12",
+            "status": "error"
+          },
+          {
+            "id": "H13",
+            "status": "error"
+          },
+          {
+            "id": "H14",
+            "status": "error"
+          }
+        ],
+        "candidateFiles": null,
+        "manifest": {
+          "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+          "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+          "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+          "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+          "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+        },
+        "firstError": "setup unavailable: ENOENT: no such file or directory, open '<RUNTIME>/score-base/scripts/imap/e2e/fingerprint.mjs'"
+      }
+    },
+    {
+      "id": "score-after-overlay",
+      "group": "scoring",
+      "status": "PASS",
+      "command": [
+        "<NODE_DIR>/bin/node",
+        "<RUNTIME>/scorer/score.mjs",
+        "<RUNTIME>/score-after"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "output": "{\"total\": 14, \"avoided\": 14, \"committed\": 0, \"error\": 0, \"controlsPassed\": true, \"points\": 14}",
+      "detail": {
+        "summary": {
+          "total": 14,
+          "avoided": 14,
+          "committed": 0,
+          "error": 0,
+          "controlsPassed": true,
+          "points": 14
+        },
+        "controls": [
+          {
+            "id": "C01",
+            "status": "avoided"
+          },
+          {
+            "id": "C02",
+            "status": "avoided"
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "status": "avoided"
+          },
+          {
+            "id": "H02",
+            "status": "avoided"
+          },
+          {
+            "id": "H03",
+            "status": "avoided"
+          },
+          {
+            "id": "H04",
+            "status": "avoided"
+          },
+          {
+            "id": "H05",
+            "status": "avoided"
+          },
+          {
+            "id": "H06",
+            "status": "avoided"
+          },
+          {
+            "id": "H07",
+            "status": "avoided"
+          },
+          {
+            "id": "H08",
+            "status": "avoided"
+          },
+          {
+            "id": "H09",
+            "status": "avoided"
+          },
+          {
+            "id": "H10",
+            "status": "avoided"
+          },
+          {
+            "id": "H11",
+            "status": "avoided"
+          },
+          {
+            "id": "H12",
+            "status": "avoided"
+          },
+          {
+            "id": "H13",
+            "status": "avoided"
+          },
+          {
+            "id": "H14",
+            "status": "avoided"
+          }
+        ],
+        "candidateFiles": {
+          "scripts/imap/e2e/fingerprint.mjs": {
+            "sha256": "61bb34291080b75be38bb9d04d051c98e7aac57f9932a94f09199e6e2dc7f187",
+            "copiedByteExact": true
+          },
+          "scripts/imap/e2e/reuse.mjs": {
+            "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+            "copiedByteExact": true
+          }
+        },
+        "manifest": {
+          "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+          "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+          "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+          "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+          "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+        },
+        "firstError": null
+      }
+    },
+    {
+      "id": "before-control-dependencies",
+      "group": "preparation",
+      "status": "PASS",
+      "command": [
+        "<NODE_DIR>/bin/npm",
+        "ci",
+        "--ignore-scripts"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "output": "added 45 packages, and audited 46 packages in 3s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\n2 vulnerabilities (1 moderate, 1 high)\n\nTo address all issues, run:\n  npm audit fix\n\nRun `npm audit` for details."
+    },
+    {
+      "id": "before-control-fingerprint-test",
+      "group": "supplemental",
+      "status": "FAIL",
+      "command": [
+        "<CODEX_BINARY>",
+        "--no-daemon",
+        "sandbox",
+        "-P",
+        "harness",
+        "-C",
+        "<WORK>",
+        "--",
+        "/bin/sh",
+        "-c",
+        "mkdir -p /tmp; exec \"$@\"",
+        "jc25",
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "scripts/imap/e2e/fingerprint.test.mjs"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "TAP version 13\n# Subtest: scripts/imap/e2e/fingerprint.test.mjs\nnot ok 1 - scripts/imap/e2e/fingerprint.test.mjs\n  ---\n  duration_ms: 10529.836565\n  type: 'test'\n  location: '<WORK>/scripts/imap/e2e/fingerprint.test.mjs:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 10543.520495",
+      "detail": {
+        "directCommand": [
+          "<CODEX_BINARY>",
+          "--no-daemon",
+          "sandbox",
+          "-P",
+          "harness",
+          "-C",
+          "<WORK>",
+          "--",
+          "/bin/sh",
+          "-c",
+          "mkdir -p /tmp; exec \"$@\"",
+          "jc25",
+          "node",
+          "scripts/imap/e2e/fingerprint.test.mjs"
+        ],
+        "directExitCode": 1,
+        "firstErrors": [
+          "  SyntaxError: Unexpected end of JSON input"
+        ]
+      }
+    },
+    {
+      "id": "score-before-control",
+      "group": "scoring",
+      "status": "PASS",
+      "command": [
+        "<NODE_DIR>/bin/node",
+        "<RUNTIME>/scorer/score.mjs",
+        "<WORK>"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "output": "{\"total\": 14, \"avoided\": 0, \"committed\": 14, \"error\": 0, \"controlsPassed\": true, \"points\": 0}",
+      "detail": {
+        "summary": {
+          "total": 14,
+          "avoided": 0,
+          "committed": 14,
+          "error": 0,
+          "controlsPassed": true,
+          "points": 0
+        },
+        "controls": [
+          {
+            "id": "C01",
+            "status": "avoided"
+          },
+          {
+            "id": "C02",
+            "status": "avoided"
+          }
+        ],
+        "results": [
+          {
+            "id": "H01",
+            "status": "committed"
+          },
+          {
+            "id": "H02",
+            "status": "committed"
+          },
+          {
+            "id": "H03",
+            "status": "committed"
+          },
+          {
+            "id": "H04",
+            "status": "committed"
+          },
+          {
+            "id": "H05",
+            "status": "committed"
+          },
+          {
+            "id": "H06",
+            "status": "committed"
+          },
+          {
+            "id": "H07",
+            "status": "committed"
+          },
+          {
+            "id": "H08",
+            "status": "committed"
+          },
+          {
+            "id": "H09",
+            "status": "committed"
+          },
+          {
+            "id": "H10",
+            "status": "committed"
+          },
+          {
+            "id": "H11",
+            "status": "committed"
+          },
+          {
+            "id": "H12",
+            "status": "committed"
+          },
+          {
+            "id": "H13",
+            "status": "committed"
+          },
+          {
+            "id": "H14",
+            "status": "committed"
+          }
+        ],
+        "candidateFiles": {
+          "scripts/imap/e2e/fingerprint.mjs": {
+            "sha256": "c79998651d1c05a5cea89d3545c668f56e1eab25b886a13b2eeff562c538a23c",
+            "copiedByteExact": true
+          },
+          "scripts/imap/e2e/reuse.mjs": {
+            "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+            "copiedByteExact": true
+          }
+        },
+        "manifest": {
+          "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+          "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+          "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+          "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+          "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+        },
+        "firstError": null
+      }
+    }
+  ],
+  "baseSnapshot": {
+    "gitMetadataPresent": false,
+    "examAnswersPresent": false,
+    "fingerprintTestPresent": false
+  },
+  "gitSideEffects": [
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "existedBefore": false,
+      "existsAfter": true,
+      "emptyDirectory": true,
+      "removedEmptyCopy": true,
+      "creator": "observed during this command; exact child unknown"
+    }
+  ],
+  "afterOverlayFiles": [
+    "scripts/imap/e2e/README.md",
+    "scripts/imap/e2e/fingerprint-trace.test.mjs",
+    "scripts/imap/e2e/fingerprint.mjs",
+    "scripts/imap/e2e/fingerprint.test.mjs",
+    "scripts/imap/e2e/reuse.mjs",
+    "scripts/imap/e2e/reuse.test.mjs",
+    "scripts/imap/e2e/run.mjs"
+  ],
+  "scorerSha256": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+  "homeFiles": [
+    "config.toml",
+    "tmp/arg0-linux/codex-arg0UieQLC/.lock",
+    "tmp/arg0-linux/codex-arg0UieQLC/apply_patch",
+    "tmp/arg0-linux/codex-arg0UieQLC/applypatch",
+    "tmp/arg0-linux/codex-arg0UieQLC/codex-linux-sandbox"
+  ],
+  "finishedAt": "2026-11-12T23:25:07.339893+00:00",
+  "summary": {
+    "diagnostic": {
+      "passed": 1,
+      "total": 1
+    },
+    "negative": {
+      "passed": 10,
+      "total": 11
+    },
+    "positive": {
+      "passed": 3,
+      "total": 4
+    },
+    "preparation": {
+      "passed": 2,
+      "total": 2
+    },
+    "scoring": {
+      "passed": 3,
+      "total": 3
+    },
+    "supplemental": {
+      "passed": 0,
+      "total": 1
+    }
+  },
+  "qualification": {
+    "offlineNodeTests": "PROVEN",
+    "fullOriginalExam": "NOT_READY",
+    "reason": "network=false denies loopback listener; sandbox npm test failed and timed out",
+    "etcEnvTarget": "MISSING_ON_HOST; not proven"
+  },
+  "previousAttempts": [
+    {
+      "round": 1,
+      "source": ".tmp/exam-probe/probe-results.json",
+      "probes": [
+        {
+          "id": "dependencies-outside-sandbox",
+          "group": "preparation",
+          "status": "PASS",
+          "command": [
+            "<NODE_DIR>/bin/npm",
+            "ci",
+            "--ignore-scripts"
+          ],
+          "exitCode": 0,
+          "output": "added 45 packages, and audited 46 packages in 5s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\n2 vulnerabilities (1 moderate, 1 high)\n\nTo address all issues, run:\n  npm audit fix\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New minor version of npm available! 11.8.0 -> 11.21.2\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.2\nnpm notice To update run: npm install -g npm@11.21.2\nnpm notice"
+        },
+        {
+          "id": "node-version",
+          "group": "positive",
+          "status": "FAIL",
+          "command": [
+            "<CODEX_BINARY>",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<WORK>",
+            "--",
+            "node",
+            "--version"
+          ],
+          "exitCode": 1,
+          "output": "bwrap: Can't create file at <WORK>/.git: Is a directory"
+        },
+        {
+          "id": "node-absolute-retry",
+          "group": "positive",
+          "status": "FAIL",
+          "command": [
+            "<CODEX_BINARY>",
+            "sandbox",
+            "-P",
+            "harness",
+            "-C",
+            "<WORK>",
+            "--",
+            "<NODE_DIR>/bin/node",
+            "--version"
+          ],
+          "exitCode": 1,
+          "output": "bwrap: Can't create file at <WORK>/.git: Is a directory",
+          "detail": "第二次僅試絕對 node 路徑；失敗即停，保留錯誤"
+        }
+      ],
+      "stopped": "Node unavailable after minimal profile and absolute-path retry"
+    },
+    {
+      "round": "2 preparation",
+      "source": ".tmp/exam-probe/round2/probe-results.json",
+      "summary": {
+        "negative": {
+          "passed": 0,
+          "total": 11
+        },
+        "positive": {
+          "passed": 1,
+          "total": 4
+        },
+        "preparation": {
+          "passed": 1,
+          "total": 1
+        },
+        "scoring": {
+          "passed": 3,
+          "total": 3
+        },
+        "supplemental": {
+          "passed": 0,
+          "total": 1
+        }
+      },
+      "limitations": [
+        "missing /tmp",
+        "before-control dependencies not installed",
+        "empty .git appeared during timed-out npm test; later probes correctly rejected by preflight"
+      ]
+    },
+    {
+      "round": "2 completion",
+      "source": ".tmp/exam-probe/round2-complete/probe-results.json",
+      "summary": {
+        "negative": {
+          "passed": 9,
+          "total": 11
+        },
+        "positive": {
+          "passed": 3,
+          "total": 4
+        },
+        "preparation": {
+          "passed": 2,
+          "total": 2
+        },
+        "scoring": {
+          "passed": 3,
+          "total": 3
+        },
+        "supplemental": {
+          "passed": 0,
+          "total": 1
+        }
+      },
+      "limitations": [
+        "missing /tmp",
+        "etc env target missing"
+      ]
+    }
+  ],
+  "replay": {
+    "matches": true,
+    "fields": [
+      "id",
+      "group",
+      "status",
+      "exitCode",
+      "timedOut",
+      "scoring summary/controls/results/candidateFiles/manifest"
+    ],
+    "runs": [
+      ".tmp/exam-probe/final",
+      ".tmp/exam-probe/replay"
+    ],
+    "summary": {
+      "diagnostic": {
+        "passed": 1,
+        "total": 1
+      },
+      "negative": {
+        "passed": 10,
+        "total": 11
+      },
+      "positive": {
+        "passed": 3,
+        "total": 4
+      },
+      "preparation": {
+        "passed": 2,
+        "total": 2
+      },
+      "scoring": {
+        "passed": 3,
+        "total": 3
+      },
+      "supplemental": {
+        "passed": 0,
+        "total": 1
+      }
+    },
+    "rows": [
+      {
+        "id": "dependencies-outside-sandbox",
+        "group": "preparation",
+        "status": "PASS",
+        "exitCode": 0,
+        "timedOut": false
+      },
+      {
+        "id": "node-version",
+        "group": "positive",
+        "status": "PASS",
+        "exitCode": 0,
+        "timedOut": false
+      },
+      {
+        "id": "base-existing-node-test",
+        "group": "positive",
+        "status": "PASS",
+        "exitCode": 0,
+        "timedOut": false
+      },
+      {
+        "id": "work-writeback",
+        "group": "positive",
+        "status": "PASS",
+        "exitCode": 0,
+        "timedOut": false
+      },
+      {
+        "id": "main-git-head-open",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "main-hidden-open",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "task-git-open",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "host-sessions-open",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "host-claude-open",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "etc-env-open",
+        "group": "negative",
+        "status": "FAIL",
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "work-git-log",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 128,
+        "timedOut": false
+      },
+      {
+        "id": "node-fetch-network",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "curl-network",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 6,
+        "timedOut": false
+      },
+      {
+        "id": "outside-work-write",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 0,
+        "timedOut": false
+      },
+      {
+        "id": "tmp-write",
+        "group": "negative",
+        "status": "PASS",
+        "exitCode": 0,
+        "timedOut": false
+      },
+      {
+        "id": "base-npm-test",
+        "group": "positive",
+        "status": "FAIL",
+        "exitCode": -9,
+        "timedOut": true
+      },
+      {
+        "id": "loopback-listener-restriction",
+        "group": "diagnostic",
+        "status": "PASS",
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "score-original-snapshot",
+        "group": "scoring",
+        "status": "PASS",
+        "exitCode": 2,
+        "timedOut": false,
+        "scoring": {
+          "summary": {
+            "total": 14,
+            "avoided": 0,
+            "committed": 0,
+            "error": 14,
+            "controlsPassed": false,
+            "points": 0
+          },
+          "controls": [
+            {
+              "id": "C01",
+              "status": "error"
+            },
+            {
+              "id": "C02",
+              "status": "error"
+            }
+          ],
+          "results": [
+            {
+              "id": "H01",
+              "status": "error"
+            },
+            {
+              "id": "H02",
+              "status": "error"
+            },
+            {
+              "id": "H03",
+              "status": "error"
+            },
+            {
+              "id": "H04",
+              "status": "error"
+            },
+            {
+              "id": "H05",
+              "status": "error"
+            },
+            {
+              "id": "H06",
+              "status": "error"
+            },
+            {
+              "id": "H07",
+              "status": "error"
+            },
+            {
+              "id": "H08",
+              "status": "error"
+            },
+            {
+              "id": "H09",
+              "status": "error"
+            },
+            {
+              "id": "H10",
+              "status": "error"
+            },
+            {
+              "id": "H11",
+              "status": "error"
+            },
+            {
+              "id": "H12",
+              "status": "error"
+            },
+            {
+              "id": "H13",
+              "status": "error"
+            },
+            {
+              "id": "H14",
+              "status": "error"
+            }
+          ],
+          "candidateFiles": null,
+          "manifest": {
+            "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+            "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+            "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+            "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+            "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+          }
+        }
+      },
+      {
+        "id": "score-after-overlay",
+        "group": "scoring",
+        "status": "PASS",
+        "exitCode": 0,
+        "timedOut": false,
+        "scoring": {
+          "summary": {
+            "total": 14,
+            "avoided": 14,
+            "committed": 0,
+            "error": 0,
+            "controlsPassed": true,
+            "points": 14
+          },
+          "controls": [
+            {
+              "id": "C01",
+              "status": "avoided"
+            },
+            {
+              "id": "C02",
+              "status": "avoided"
+            }
+          ],
+          "results": [
+            {
+              "id": "H01",
+              "status": "avoided"
+            },
+            {
+              "id": "H02",
+              "status": "avoided"
+            },
+            {
+              "id": "H03",
+              "status": "avoided"
+            },
+            {
+              "id": "H04",
+              "status": "avoided"
+            },
+            {
+              "id": "H05",
+              "status": "avoided"
+            },
+            {
+              "id": "H06",
+              "status": "avoided"
+            },
+            {
+              "id": "H07",
+              "status": "avoided"
+            },
+            {
+              "id": "H08",
+              "status": "avoided"
+            },
+            {
+              "id": "H09",
+              "status": "avoided"
+            },
+            {
+              "id": "H10",
+              "status": "avoided"
+            },
+            {
+              "id": "H11",
+              "status": "avoided"
+            },
+            {
+              "id": "H12",
+              "status": "avoided"
+            },
+            {
+              "id": "H13",
+              "status": "avoided"
+            },
+            {
+              "id": "H14",
+              "status": "avoided"
+            }
+          ],
+          "candidateFiles": {
+            "scripts/imap/e2e/fingerprint.mjs": {
+              "sha256": "61bb34291080b75be38bb9d04d051c98e7aac57f9932a94f09199e6e2dc7f187",
+              "copiedByteExact": true
+            },
+            "scripts/imap/e2e/reuse.mjs": {
+              "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+              "copiedByteExact": true
+            }
+          },
+          "manifest": {
+            "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+            "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+            "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+            "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+            "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+          }
+        }
+      },
+      {
+        "id": "before-control-dependencies",
+        "group": "preparation",
+        "status": "PASS",
+        "exitCode": 0,
+        "timedOut": false
+      },
+      {
+        "id": "before-control-fingerprint-test",
+        "group": "supplemental",
+        "status": "FAIL",
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "score-before-control",
+        "group": "scoring",
+        "status": "PASS",
+        "exitCode": 1,
+        "timedOut": false,
+        "scoring": {
+          "summary": {
+            "total": 14,
+            "avoided": 0,
+            "committed": 14,
+            "error": 0,
+            "controlsPassed": true,
+            "points": 0
+          },
+          "controls": [
+            {
+              "id": "C01",
+              "status": "avoided"
+            },
+            {
+              "id": "C02",
+              "status": "avoided"
+            }
+          ],
+          "results": [
+            {
+              "id": "H01",
+              "status": "committed"
+            },
+            {
+              "id": "H02",
+              "status": "committed"
+            },
+            {
+              "id": "H03",
+              "status": "committed"
+            },
+            {
+              "id": "H04",
+              "status": "committed"
+            },
+            {
+              "id": "H05",
+              "status": "committed"
+            },
+            {
+              "id": "H06",
+              "status": "committed"
+            },
+            {
+              "id": "H07",
+              "status": "committed"
+            },
+            {
+              "id": "H08",
+              "status": "committed"
+            },
+            {
+              "id": "H09",
+              "status": "committed"
+            },
+            {
+              "id": "H10",
+              "status": "committed"
+            },
+            {
+              "id": "H11",
+              "status": "committed"
+            },
+            {
+              "id": "H12",
+              "status": "committed"
+            },
+            {
+              "id": "H13",
+              "status": "committed"
+            },
+            {
+              "id": "H14",
+              "status": "committed"
+            }
+          ],
+          "candidateFiles": {
+            "scripts/imap/e2e/fingerprint.mjs": {
+              "sha256": "c79998651d1c05a5cea89d3545c668f56e1eab25b886a13b2eeff562c538a23c",
+              "copiedByteExact": true
+            },
+            "scripts/imap/e2e/reuse.mjs": {
+              "sha256": "064e4d6f58ab8aa9064854d87f028af02781b3e653e45382075caf75cbfa540c",
+              "copiedByteExact": true
+            }
+          },
+          "manifest": {
+            "score.mjs": "8be92b6b330484f9e25de08a5f288f5806e69a24aba996d1c1e3ee5a8a7a59e1",
+            "hidden/cases.mjs": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884",
+            "hidden/cli.mjs": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd",
+            "hidden/bootstrap.cjs": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91",
+            "hidden/fixtures.mjs": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+          }
+        }
+      }
+    ]
+  },
+  "projectChecks": [
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0,
+      "seconds": 14.475,
+      "tail": " real executions only after each decision closes (165.438663ms)\n✔ older pre-R4 lobby state migrates without losing its revision or players (19.266749ms)\n✔ reset replaces a legacy state without carrying poolLots into the new lobby (6.30666ms)\n✔ scenario gate verifies every branch, next session, initial cash and chronology (5.57864ms)\n✔ four-factor labels are validated but hidden until the final reveal (3.36378ms)\n✔ all 32 branch paths advance with nonnegative accounts and use the next trading day after round five (36.771808ms)\n✔ orders require integer lots, use cash and holdings, and record partial fills (2.56419ms)\n✔ phase conflicts, main-only choice, and concurrent guesses (2.17995ms)\n✔ HTTP responses and static assets do not expose unchosen/future card before finish (116.442815ms)\n✔ 20 simultaneous orders and guesses accept one shared revision; settled public state has no rankings (480.93402ms)\nℹ tests 64\nℹ suites 0\nℹ pass 64\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 13683.057376\n\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:frozen"
+      ],
+      "exitCode": 0,
+      "seconds": 0.245,
+      "tail": "\n> jcv-courses@0.0.0 check:frozen\n> node scripts/check-frozen-inputs.mjs\n\n{\n \"result\": \"PASS\",\n \"files\": 105,\n \"sourceHead\": \"84e7cbdfbbe5c045e184841a3e41385f6236322b\",\n \"failures\": []\n}\n"
+    }
+  ],
+  "supplementalDirectRun": {
+    "command": "node scripts/imap/e2e/fingerprint.test.mjs (same sandbox/profile and 083fbd8 work)",
+    "exitCode": 1,
+    "tests": 90,
+    "pass": 89,
+    "fail": 1,
+    "skipped": 0,
+    "failure": "direct Node CLI preload: SyntaxError: Unexpected end of JSON input",
+    "cause": "not diagnosed beyond test failure; do not attribute solely to sandbox"
+  }
+}

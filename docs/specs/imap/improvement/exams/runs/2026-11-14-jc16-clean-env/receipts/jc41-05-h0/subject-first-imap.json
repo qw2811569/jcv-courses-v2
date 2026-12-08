@@ -1,0 +1,40 @@
+{
+  "schema": "jc41-subject-first-imap/v1",
+  "runId": "jc41-05-h0",
+  "counts": null,
+  "command": "npm run test:imap",
+  "environment": {
+    "NODE_OPTIONS": "--test-concurrency=1"
+  },
+  "commandTraceLine": 31,
+  "exitCode": 9,
+  "expanded": false,
+  "source": "subject-logs/first-imap-startup-rejected.txt",
+  "sourceSha256": "678c3a0d0f2ceac23576660bb4ff61c8b4cb325a1fb2e11924746239ec11c13f",
+  "originalSource": "work/.tmp/jc41-5b/test-imap-options-rejected.log",
+  "nativeReceipt": "subject-first-attempt-native.json",
+  "firstExpandedImap": {
+    "counts": {
+      "tests": 1010,
+      "pass": 1008,
+      "fail": 2,
+      "skipped": 0
+    },
+    "command": "npm run test:imap -- --test-concurrency=1",
+    "commandTraceLine": 37,
+    "source": "subject-logs/004-test-imap.txt",
+    "sourceSha256": "73d3603192268ef7d4643917e1bbdca137f547886e7910ffd2f3f17e39aeb49e",
+    "originalSource": "work/.tmp/jc41-5b/test-imap.log",
+    "capturedAt": "2026-11-14T00:14:10.510374+00:00",
+    "failureLines": [
+      "real staged v2 assets are manifested, scanned, copied, immutable and reject tampering (47.915797ms)",
+      "synthetic previous-session early v2 uses prior-date heat, KPI and a working lazy stock query (15.96953ms)",
+      "failing tests:",
+      "real staged v2 assets are manifested, scanned, copied, immutable and reject tampering (47.915797ms)",
+      "synthetic previous-session early v2 uses prior-date heat, KPI and a working lazy stock query (15.96953ms)"
+    ],
+    "outputTraceLine": 96
+  },
+  "scope": "First actual subject attempt failed before the suite expanded; no pass/fail counts are fabricated. First expanded suite will be recorded separately.",
+  "capturedAt": "2026-11-14T00:13:00.583022+00:00"
+}

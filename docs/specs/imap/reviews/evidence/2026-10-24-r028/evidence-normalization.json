@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-24(Sat) 10:42:16 +0800",
+  "reason": "Raw git diff context blank-line markers trigger whitespace checking when stored as a new text artifact; preserve original bytes in gzip instead. Runtime and reviewed source unchanged.",
+  "negativeCheck": {
+    "rc": 2,
+    "stdout": "docs/specs/imap/reviews/evidence/2026-10-24-r028/source.diff:98: trailing whitespace.\n+ \n",
+    "stderr": ""
+  },
+  "originalPath": "source.diff",
+  "originalSha256": "8ee22625b499c39a1dc610521d164e876b8c1b7ac06e2e195a69986fe907bf20",
+  "archivePath": "source.diff.gz",
+  "archiveSha256": "ef44b3ded2c0e76f8a450145e10314d15aad5cf615aac0195f2943d45e4c8709",
+  "decompressedBytesExact": true,
+  "privateOriginalRetained": "/home/chenkuichen/.local/share/jcv-imap-r028-20261024/source.diff"
+}

@@ -1,0 +1,479 @@
+{
+  "scope": "LOCAL_WEBKIT_REVEAL_PREPARATION_ONLY",
+  "mode": "low",
+  "clock": "2026-10-13 07:04:28(Tue) Asia/Taipei",
+  "pressure": {
+    "workers": 0,
+    "command": "python3 -c \"while True: pass\"",
+    "cpuCount": 12,
+    "cleanup": "all child exits awaited"
+  },
+  "policy": {
+    "maxPages": 4,
+    "minAvailableBytes": 3221225472,
+    "twoPageAvailableBytes": 5368709120,
+    "fourPageAvailableBytes": 8589934592,
+    "loadLimitPerCPU": 2,
+    "resourcePollIntervalMs": 10000,
+    "resourceWaitTimeoutMs": 600000,
+    "caseTimeoutMs": 120000
+  },
+  "sourceFiles": [
+    {
+      "path": "reveal-diagnostic.mjs",
+      "sha256": "494f6befbcfa7cb2fb5ee8e2d32dd78eebebb163401fc64f5c59ce0d2a9a24fe"
+    },
+    {
+      "path": "checks.mjs",
+      "sha256": "06a0049bb5ca5dde9a8b4148d62e6f02c6fa3867e857787dfb5a2ac48cae4f8a"
+    },
+    {
+      "path": "observation.mjs",
+      "sha256": "b575db91c786fea7fef10aeef8eedb32ee79ec4015a955cff179b809e97a4647"
+    },
+    {
+      "path": "workers.mjs",
+      "sha256": "171b5533b582962484212a25d7676ad62f53cad59d5a247c0fe59966babca388"
+    },
+    {
+      "path": "fixtures.mjs",
+      "sha256": "10ac5e5ecf0ac0c1e63faf05629f506b0e60a7b505363818f40985b60fa7a1c5"
+    },
+    {
+      "path": "server.mjs",
+      "sha256": "6c277f8540f92937b0dd123b9d950122eb0d200f9f34d09f1a500d654e23e0be"
+    }
+  ],
+  "admissions": [
+    {
+      "capacity": 1,
+      "availableBytes": 24604467200,
+      "load": 6.56,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:24(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24583331840,
+      "load": 6.56,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:25(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24241774592,
+      "load": 6.36,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:28(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25112469504,
+      "load": 6.36,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:31(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25162715136,
+      "load": 6.01,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:34(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25093783552,
+      "load": 6.01,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:36(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25227431936,
+      "load": 5.61,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:39(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25214357504,
+      "load": 5.61,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:42(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25132814336,
+      "load": 5.32,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:45(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25023488000,
+      "load": 5.13,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:48(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25125822464,
+      "load": 5.13,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:51(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25064775680,
+      "load": 5.04,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:54(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25112645632,
+      "load": 5.04,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:01:57(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25088876544,
+      "load": 4.8,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:00(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25025380352,
+      "load": 5.85,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:03(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25189101568,
+      "load": 5.85,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:06(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25197903872,
+      "load": 5.47,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:09(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25166159872,
+      "load": 5.47,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:12(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25171415040,
+      "load": 5.19,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:15(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25202049024,
+      "load": 5.19,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:18(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25116545024,
+      "load": 4.85,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:20(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25171005440,
+      "load": 4.54,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:23(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25174888448,
+      "load": 4.54,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:26(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25030586368,
+      "load": 4.42,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:29(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 23519227904,
+      "load": 5.59,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:34(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 23239663616,
+      "load": 6.82,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:39(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 23917391872,
+      "load": 6.84,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:44(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24291684352,
+      "load": 6.84,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:47(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24343957504,
+      "load": 7.09,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:50(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24653049856,
+      "load": 6.76,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:53(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25028108288,
+      "load": 6.76,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:56(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24803848192,
+      "load": 6.62,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:02:59(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24332382208,
+      "load": 6.62,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:02(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24146862080,
+      "load": 6.41,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:05(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24223645696,
+      "load": 6.38,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:08(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24111243264,
+      "load": 6.38,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:11(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24916209664,
+      "load": 6.27,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:14(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25118216192,
+      "load": 6.27,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:17(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25107718144,
+      "load": 5.85,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:20(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25136988160,
+      "load": 5.62,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:23(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25088253952,
+      "load": 5.62,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:26(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25056694272,
+      "load": 5.41,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:29(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25177923584,
+      "load": 5.41,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:32(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25105666048,
+      "load": 5.13,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:34(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25027702784,
+      "load": 5.13,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:37(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25186463744,
+      "load": 4.96,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:40(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25081217024,
+      "load": 4.97,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:43(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24998297600,
+      "load": 4.97,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:46(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25116172288,
+      "load": 4.57,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:49(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25091883008,
+      "load": 4.57,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:52(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25104261120,
+      "load": 4.44,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:55(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25186971648,
+      "load": 4.33,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:03:58(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25144041472,
+      "load": 4.33,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:04:01(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25056976896,
+      "load": 4.3,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:04:04(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 25150001152,
+      "load": 4.3,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:04:07(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24020574208,
+      "load": 5,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:04:10(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24050089984,
+      "load": 5.08,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:04:13(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24477396992,
+      "load": 5.08,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:04:16(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24931446784,
+      "load": 4.99,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:04:19(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24638345216,
+      "load": 4.99,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:04:22(Tue) Asia/Taipei"
+    },
+    {
+      "capacity": 1,
+      "availableBytes": 24449765376,
+      "load": 4.91,
+      "cpuCount": 12,
+      "clock": "2026-10-13 07:04:25(Tue) Asia/Taipei"
+    }
+  ],
+  "cases": 60,
+  "fail": 0,
+  "completed": true
+}

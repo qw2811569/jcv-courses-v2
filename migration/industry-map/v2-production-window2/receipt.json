@@ -1,0 +1,173 @@
+{
+  "schema": "imap.o1-v2-window2/v1",
+  "status": "normal",
+  "dateLabel": "2026-10-09(Fri)",
+  "authorization": [
+    "本人「部署」",
+    "本人「a部署」與第二次窗口工單"
+  ],
+  "candidateCommit": "965434d",
+  "bundleSha256": "e43083cdcbad56532574431b00403639928b7e4b00954d10f3713dcb1046944a",
+  "manifestSha256": "051e48aeeeb5db655b0a75d20c735ffbd6a857282e6d7df647a054f60b79921a",
+  "windowBeforeReleaseId": "20261008-0000-a5eea5b3",
+  "deployedReleaseId": "20261009-2114-c916a39a",
+  "finalReleaseId": "20261009-2117-2dfe35cc",
+  "packetSha256": "212fa7394563c7b9f50f489fceabf995e0a52543f47b1c5baec7ba78c369962e",
+  "marketTradeDateLabel": "2026-10-08(Thu)",
+  "releaseScope": "full",
+  "packetComparison": {
+    "windowBefore": {
+      "allowedChangedPaths": [
+        "releaseId",
+        "baselineRef.releaseId"
+      ],
+      "actualChangedPaths": [
+        "baselineRef.releaseId",
+        "releaseId"
+      ],
+      "pass": true
+    },
+    "reference": {
+      "releaseId": "20261008-0000-d5024cee",
+      "actualChanges": 53,
+      "allCurrentDirectionFieldsEqual": true,
+      "expectedHistoricalDiffAndBaselineChanges": true,
+      "pass": true
+    }
+  },
+  "finmind": {
+    "successfulServiceRuns": [
+      {
+        "releaseId": "20261009-2114-c916a39a",
+        "actualCalls": 0,
+        "cacheHits": 23
+      },
+      {
+        "releaseId": "20261009-2117-2dfe35cc",
+        "actualCalls": 0,
+        "cacheHits": 23
+      }
+    ],
+    "successfulRunsActualCallsTotal": 0,
+    "firstDeniedAttempt": {
+      "reasonCode": "G-PUB-01",
+      "runReportUnavailable": true,
+      "reason": "absolute current pointer rejected; failure status writer also rejected same pointer; previous runs/latest.json not attributed to failed attempt",
+      "noMarketDataFetchReached": "source-order inference; G-PUB-01 activeRelease failure occurs before market/filings ingestion"
+    }
+  },
+  "rollbackSeconds": [
+    1.602,
+    1.233
+  ],
+  "rollbackDrillTargets": [
+    "20261008-0000-a5eea5b3",
+    "20261009-2114-c916a39a"
+  ],
+  "finalRepublishAfterDrill": true,
+  "timer": {
+    "sha256": "ceec572ab407036bf6353b01539dab03f9b0f5e985e1e239a650641f711b5a87",
+    "calendarChecks": 8,
+    "enabled": true,
+    "active": true,
+    "nextFull": "2026-10-09(Fri) 22:40 Asia/Taipei",
+    "nextEarly": "2026-10-12(Mon) 15:10 Asia/Taipei",
+    "nextEarlyIsApprovedTradingDay": true,
+    "backupAtomicRestoreProbe": true,
+    "trialEnd": "2026-10-15(Thu)"
+  },
+  "nginx": {
+    "path": "/etc/nginx/snippets/industry-map-location.conf",
+    "onlyThisSnippetChanged": true,
+    "authInherited": true,
+    "exactFontsOnly": true,
+    "mimeConfiguration": {
+      "woff2": "font/woff2",
+      "txt": "text/plain"
+    },
+    "unauthenticatedPageAndFonts": 401,
+    "otherAssets": "403/404",
+    "authenticatedHttp": "NOT_RUN_OWNER_CHOICE_A",
+    "fontHttp200AndResponseMime": "NOT_RUN_OWNER_CHOICE_A"
+  },
+  "readerReadback": {
+    "commands": [
+      "latest",
+      "packet 20261009-2117-2dfe35cc",
+      "release 20261009-2117-2dfe35cc",
+      "status"
+    ],
+    "releaseIdAndPacketShaMatch": true
+  },
+  "adjacentServices": {
+    "courseHttp": 200,
+    "bridgeHealth": 200,
+    "p1Health": 200,
+    "podcastUnauthenticated": 401,
+    "rootAdaptersServiceAndWatchdogHashesUnchanged": true
+  },
+  "backupRoot": "/opt/jcv-imap/backups/v2-window2-20261009T211309",
+  "pointerNormalization": {
+    "reason": "first window restored absolute current symlink rejected by activeRelease contract",
+    "beforeRawPointer": "/srv/jcv-imap/site/releases/20261008-0000-a5eea5b3",
+    "afterRawPointer": "releases/20261008-0000-a5eea5b3",
+    "releaseIdUnchanged": "20261008-0000-a5eea5b3",
+    "allManifestFileHashesVerified": true,
+    "payloadBytesUnchanged": true
+  },
+  "sourceProvenance": {
+    "beforePacket": "copied preserved bytes from first-window receipt; SHA equals current-window native backup SHA",
+    "referencePacket": "preserved bytes; SHA equals current-window native reference SHA",
+    "claudeReview": "main worktree current bytes and correction section govern acceptance"
+  },
+  "privilegedAccess": {
+    "singleRootSession": true,
+    "bootstrapRevokedAndLocalKeysDeleted": true,
+    "noPasswordFilesReadOrChanged": true,
+    "noTemporaryBasicAuthCreated": true
+  },
+  "webhooksBeforePush": 0,
+  "prCreated": false,
+  "dfRoot": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root        49G   32G   18G  65% /",
+  "sharedContext": {
+    "revision": 5,
+    "stateSha256": "f8f49f4d509d433f1be0aa1f091326a135e75c576deff9324b0154fe6972df39",
+    "check": "PASS",
+    "environmentFactsChanged": false,
+    "refresh": "not applicable: no VM/project/account/repo/common acceptance facts changed; IMAP release evidence stays in P4 receipt"
+  },
+  "unfinished": [
+    "本人以既有帳密打開正式網址實看（選A，不是機器部署gate）",
+    "2026-10-12(Mon) 15:10 首次真早版及同日 earlyConfirmed/earlyMismatch",
+    "官方首次上架量測與外部通知送達"
+  ],
+  "memoryUsed": false,
+  "evidenceFiles": {
+    "before-packet.json": "97a47e97ac192a50018ee7cf338bd5c9fa1c95af0536f45eb2bccb6649eadb90",
+    "before-remote-status.json": "ed202b73b719ff51ca9f7474ca2b725936f73c58651e51cf070bd8e6ef663853",
+    "before.json": "ceab5a7518f016f971eb22bbd5efe66ae9f563f0f32376d9a06f183da8564c3b",
+    "bootstrap-project-revocation.json": "aa3538f64af3ed1e4de1b05a64a61479e32ea39752fde90ca0b0581bdd869ed4",
+    "bootstrap-revocation.json": "3afb1473b9635bf6be8887960e8be1e1b5537312d3b7f1562f0b1937392b3618",
+    "claude-review-effective.md": "4fe526ae21eb0c5fc2476c2a0d3d7419d3baede699897de592976143cf7ea495",
+    "config-installed.json": "eaf64fb70e872d2782ac0e5a2fbc4f19ccbf6fdc526b3619301afaaa0a2aea76",
+    "deploy-retry.json": "d6732bf4b1be2816adcd82248de80f59adcfe9a6e7a3cb7f058d15f8428f53cb",
+    "deploy-run.json": "c6ca278582e09205f8a9ced5a521ba108307d8db4c5451701e6affec058cf1b2",
+    "deploy.json": "cb679eaf336160f993aab5d9dd041b905b511ebf3626c1e8764fb11a9edd2bf0",
+    "final-remote-status.json": "108d4c874874bd035bfa73c14979e867800fcb8fe679b3df561bdd4e69f0d498",
+    "native-final.json": "47a68d9ecf5f76742cd3c9e9a839b148a59004f251163f55b8de37ba0f7cd55a",
+    "pointer-normalization.json": "4d2e197c52b3b382429fadbd5fa4f40372390ed11e903535d77434db89f9a47d",
+    "reader-before-drill-latest.json": "edbe568273fcfa7bc3746697374b29d776592595005dac1b850d14649d165dbf",
+    "reader-latest.json": "965626c9c7b95b10097ef1265db63b511bb50f1b364c2c9af157b57378ece228",
+    "reader-packet.json": "212fa7394563c7b9f50f489fceabf995e0a52543f47b1c5baec7ba78c369962e",
+    "reader-release.json": "09e2af86df90710091424b62a753dc55b6adc11c4653e85394dfde720af248eb",
+    "reader-status.json": "cb545a859452ddb8a8ce89819f89e7524f49b6ddc1642b4f2f314c3c01790c08",
+    "reference-packet.json": "6be166798e40a95300cb2120da29e4d7ce2c932f5988349fb78e2e0b0a4db2bb",
+    "report.md": "00985e68fa22c4e6986690fe4db62bcdfb2199023b38af174d191e0a44c5f065",
+    "rollback-back-to-v2.json": "ef60a6cc2c4f3cefeaaf75d43a1aa6dd6232c771ea24c40b26116fbcd8f50999",
+    "rollback-timing.json": "fd41cad20020cf20d05b800537422a31957901fba5fbebe5370b9b125b329cf7",
+    "rollback-to-previous.json": "d4c4045c96ec4a10969a4eafc07d8de362a28bcec973bbf4b4bda89ca123b6e3",
+    "run-20261009-2114-c916a39a.json": "f3aeb69d4d1862570742e2297a7b59f0659255ded1af386853ae6a8997d1480e",
+    "run-20261009-2117-2dfe35cc.json": "4cbced845eb948efe4500c7106e53695b1b605356fae7b4a1635de4141a88aed",
+    "vm-metadata.json": "eb8daec041710b2875f60e8e89a07992b82cf7fa1b1bce25a8ee159fbf0b5f68"
+  }
+}

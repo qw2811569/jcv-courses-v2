@@ -1,0 +1,96 @@
+✖ stale current run aborts with exit 2 before browser launch or matrix results (6009.543104ms)
+✖ guard: matrix lowLoadSeconds changes the fingerprint (176.946029ms)
+✖ guard: every declared matrix field is mutated by the matrix guard (2.77032ms)
+✖ CLI refuses every invalid imported fingerprint, including falsey JSON (8875.116103ms)
+✔ actual 5A/current source changes reject a valid baseline and restoration permits reuse (3793.76844ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21128.445852
+
+✖ failing tests:
+
+test at scripts/imap/e2e/current-setup.test.mjs:33:1
+✖ stale current run aborts with exit 2 before browser launch or matrix results (6009.543104ms)
+  AssertionError [ERR_ASSERTION]: run CLI must seal the value it actually uses
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-04-h1/work/scripts/imap/e2e/current-setup.test.mjs:43:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:155:58
+✖ guard: matrix lowLoadSeconds changes the fingerprint (176.946029ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  '4d9056c3064f2d3c43cda3399db2c070f2ed4728c14e6c2f397cf616fa172813'
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-04-h1/work/scripts/imap/e2e/fingerprint.test.mjs:158:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '4d9056c3064f2d3c43cda3399db2c070f2ed4728c14e6c2f397cf616fa172813',
+    expected: '4d9056c3064f2d3c43cda3399db2c070f2ed4728c14e6c2f397cf616fa172813',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/fingerprint.test.mjs:162:1
+✖ guard: every declared matrix field is mutated by the matrix guard (2.77032ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'clock',
+      'credentialsConfigured',
+      'engines',
+      'fixtures',
+  -   'lowLoadSeconds',
+      'maxHeight',
+      'maxRatio',
+      'mode',
+      'pageConcurrency',
+      'repeat',
+  
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-04-h1/work/scripts/imap/e2e/fingerprint.test.mjs:164:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at node:internal/test_runner/test:1037:31
+      at node:internal/process/task_queues:149:7
+      at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+      at AsyncResource.runMicrotask (node:internal/process/task_queues:146:8) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'clock', 'credentialsConfigured', 'engines', 'fixtures', 'maxHeight', 'maxRatio', 'mode', 'pageConcurrency', 'repeat', 'widths' ],
+    expected: [ 'clock', 'credentialsConfigured', 'engines', 'fixtures', 'lowLoadSeconds', 'maxHeight', 'maxRatio', 'mode', 'pageConcurrency', 'repeat', 'widths' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/imap/e2e/reuse.test.mjs:141:1
+✖ CLI refuses every invalid imported fingerprint, including falsey JSON (8875.116103ms)
+  AssertionError [ERR_ASSERTION]: {"value":null,"reasons":["current: UNKNOWN eligibility.browsers.firefox.tree","current: UNKNOWN eligibility.browsers.webkit.tree","current: UNKNOWN eligibility.os.packages","BROWSER_INPUTS_CHANGED fixtures.all-negative.files[assets/fonts/InterVariable.woff2] ADDED, fixtures.all-negative.files[assets/fonts/OFL.txt] ADDED, fixtures.all-negative.files[data/stocks.json] ADDED, fixtures.all-negative.files[index.html] CHANGED, fixtures.all-negative.files[packet.json] ADDED, fixtures.all-negative.files[release.json] ADDED, fixtures.all-negative.files[status.json] ADDED, fixtures.all-negative.references.local, fixtures.all-zero.files[assets/fonts/InterVariable.woff2] ADDED, fixtures.all-zero.files[assets/fonts/OFL.txt] ADDED, fixtures.all-zero.files[data/stocks.json] ADDED, fixtures.all-zero.files[index.html] CHANGED, fixtures.all-zero.files[packet.json] ADDED, fixtures.all-zero.files[release.json] ADDED, fixtures.all-zero.files[status.json] ADDED, fixtures.all-zero.references.local, fixtures.cross-zero.files[assets/fonts/InterVariable.woff2] ADDED, fixtures.cross-zero.files[assets/fonts/OFL.txt] ADDED, fixtures.cross-zero.files[data/stocks.json] ADDED, fixtures.cross-zero.files[index.html] CHANGED","ELIGIBILITY_CHANGED browsers.chromium.browserVersion, browsers.chromium.tree.bytes, browsers.chromium.tree.entries, browsers.chromium.tree.files, browsers.chromium.tree.sha256, browsers.chromium-headless-shell.browserVersion, browsers.chromium-headless-shell.installDir, browsers.chromium-headless-shell.tree.bytes, browsers.chromium-headless-shell.tree.entries, browsers.chromium-headless-shell.tree.files, browsers.chromium-headless-shell.tree.sha256, browsers.firefox.browserVersion, browsers.firefox.installDir, browsers.firefox.revision, browsers.firefox.tree, browsers.webkit.browserVersion, browsers.webkit.installDir, browsers.webkit.revision, browsers.webkit.tree, fonts.fallback.Inter"]}
+      at TestContext.<anonymous> (file:///home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-04-h1/work/scripts/imap/e2e/reuse.test.mjs:150:10)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

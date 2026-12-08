@@ -1,0 +1,276 @@
+{
+ "result": "built",
+ "out": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/assets/iphone-comparison/rendered/phone-lineup.jpg",
+ "bytes": 57382,
+ "sha256": "a771e661d052005f7727849d5165efb3975e1ad28ea63f06b719cfbc982a8b5b",
+ "under_figure_budget": true,
+ "devices": [
+  {
+   "key": "orig-2007",
+   "file": "orig-2007-candidate-a.jpg",
+   "year": "2007",
+   "name": "初代 iPhone",
+   "body_mm": 115.0,
+   "angled": true,
+   "drawn_px": [
+    440,
+    314
+   ],
+   "column_center": 250,
+   "scaled_to_body_mm": false
+  },
+  {
+   "key": "15-2023",
+   "file": "15-2023-candidate-a.jpg",
+   "year": "2023",
+   "name": "iPhone 15",
+   "body_mm": 147.6,
+   "angled": false,
+   "drawn_px": [
+    284,
+    588
+   ],
+   "column_center": 750,
+   "scaled_to_body_mm": false
+  },
+  {
+   "key": "16pro-2024",
+   "file": "16pro-2024-candidate-c.jpg",
+   "year": "2024",
+   "name": "iPhone 16 Pro",
+   "body_mm": 149.6,
+   "angled": false,
+   "drawn_px": [
+    287,
+    588
+   ],
+   "column_center": 1250,
+   "scaled_to_body_mm": false
+  }
+ ],
+ "environment": {
+  "python": "3.9.6",
+  "pillow": "11.3.0",
+  "font": {
+   "path": "/System/Library/Fonts/STHeiti Light.ttc",
+   "sha256": "a57b0316cc0544f682b8fb9855e14ade79ae77340ef6a01ba9210e25b4c5a5b7"
+  }
+ },
+ "inputs": [
+  {
+   "file": "orig-2007-candidate-a.jpg",
+   "sha256": "fd9f1bb90056248d35562dbe9f9e138053246f71a93e5e835a139340b68c3c6a",
+   "bytes": 38365
+  },
+  {
+   "file": "15-2023-candidate-a.jpg",
+   "sha256": "2e49e1a8ead86b98ae23d0a9073bebbafabedeee220e2ac077a85d3200d26b2c",
+   "bytes": 153286
+  },
+  {
+   "file": "16pro-2024-candidate-c.jpg",
+   "sha256": "3fea27c05231af8b1e9ebf05d3d05aa25f42e53cefbf840c9c38f0c5a1310251",
+   "bytes": 330612
+  }
+ ],
+ "renderer": {
+  "path": "assets/iphone-comparison/build-phone-lineup.py",
+  "sha256": "8c5db3062b7d34b8a46157a48025e9f350b6ed1d69fceb7f699a9f63ed7f4fe4"
+ },
+ "sources_file": {
+  "path": "assets/iphone-comparison/photo-sources.json",
+  "sha256": "11384c28dd9a2a1a27ca66dd08d84e0d896954915e39fc096a8876c423432225"
+ },
+ "byte_reproducible": true,
+ "check": {
+  "shipped_present": true,
+  "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/assets/industry-ink/phone-lineup.jpg",
+  "shipped_sha256": "a771e661d052005f7727849d5165efb3975e1ad28ea63f06b719cfbc982a8b5b",
+  "byte_identical": true
+ },
+ "files": [
+  {
+   "asset": "phone-lineup.jpg",
+   "sha256": "a771e661d052005f7727849d5165efb3975e1ad28ea63f06b719cfbc982a8b5b",
+   "bytes": 57382
+  }
+ ],
+ "sources": {
+  "collected_at": "2026-09-20(Sun)",
+  "collected_by": "claude-opus-5",
+  "purpose": "課堂投影「手機早就示範過：更省，不代表需求更少」那一頁要用真實產品照片，不用 CSS 示意框、不用 AI 生成圖。",
+  "method": {
+   "no_ai_generated": true,
+   "no_hotlink": "全部下載到本機 assets/iphone-comparison/photos/；成品離線可看。",
+   "user_agent": "CourseMaterialFetcher/1.0（Wikimedia 要求具名 UA）",
+   "fetch_route": "https://commons.wikimedia.org/wiki/Special:FilePath/<檔名>?width=1100（Special:FilePath 會自己解 hash 目錄，不要手算 /a/ab/ 路徑）",
+   "model_confirmation_rule": "每一款都要兩個獨立來源，而且要真的把圖打開看過。只看檔名不算——本輪就有一張檔名寫 Apple iPhone 15、實際拍的是 15 與 15 Plus 四台。"
+  },
+  "why_not_apple_or_ifixit": {
+   "apple_newsroom": "Apple 官方產品圖是 © Apple，授權條款不允許第三方教材重新散布。可以連過去當來源，不能下載嵌進離線教材。",
+   "ifixit": "iFixit 拆解照通常是 CC BY-NC-SA。NC（非商業）條款對收費或商業性質的課程是實質限制，不能當成沒事。",
+   "conclusion": "所以照片一律取自 Wikimedia Commons 上標示 CC BY-SA 的版本；規格數字仍引用 iFixit 與 Apple newsroom（那是引用事實，不是散布圖片）。"
+  },
+  "devices": [
+   {
+    "key": "orig-2007",
+    "model_label": "初代 iPhone（1st generation）",
+    "year": 2007,
+    "local_file": "photos/orig-2007-candidate-a.jpg",
+    "bytes": 38365,
+    "sha256": "fd9f1bb90056248d35562dbe9f9e138053246f71a93e5e835a139340b68c3c6a",
+    "pixels": [
+     765,
+     575
+    ],
+    "source_page": "https://commons.wikimedia.org/wiki/File:IPhone_First_Generation.jpg",
+    "direct_file": "https://upload.wikimedia.org/wikipedia/commons/4/45/IPhone_First_Generation.jpg",
+    "license": "CC BY-SA 2.0 Generic",
+    "attribution_required": "Carl Berkeley (Riverside, California), via Wikimedia Commons, CC BY-SA 2.0",
+    "commercial_use_allowed": true,
+    "share_alike": true,
+    "model_evidence": [
+     {
+      "kind": "來源頁描述",
+      "detail": "Commons 檔案頁描述為 Apple 2007-01-09 發表的第一代 iPhone"
+     },
+     {
+      "kind": "目視特徵",
+      "detail": "鋁合金背蓋＋底部黑色塑膠段，是初代獨有；iPhone 3G／3GS 改成整片亮面塑膠背。方形 home 鍵圖示、3.5 吋螢幕。已開圖確認。"
+     },
+     {
+      "kind": "既有教材來源",
+      "detail": "規格已引用 https://www.ifixit.com/Device/iPhone_1st_Generation（iphone-evidence.json）"
+     },
+     {
+      "kind": "判準（root 2026-09-20）",
+      "detail": "機型以來源頁明寫的型號為準；另一台機器的 About 畫面只是型號背景，不構成同一張照片身份的第二獨立證明。"
+     }
+    ],
+    "photo_quality": "棚拍等級：淺色背景、光線均勻、單一機身。三張裡最乾淨的一張。",
+    "caveat": "斜放俯拍。畫面上的高度不等於機身高度，不能拿來跟另外兩張比大小。"
+   },
+   {
+    "key": "15-2023",
+    "model_label": "iPhone 15（標準版，非 Pro、非 Plus）",
+    "year": 2023,
+    "local_file": "photos/15-2023-candidate-a.jpg",
+    "bytes": 153286,
+    "pixels": [
+     1280,
+     960
+    ],
+    "source_page": "https://commons.wikimedia.org/wiki/File:Apple_iPhone_15.jpg",
+    "direct_file": "https://upload.wikimedia.org/wikipedia/commons/4/48/Apple_iPhone_15.jpg",
+    "license": "CC BY-SA 4.0 International",
+    "attribution_required": "Wikimedia Commons user ΙΡΗΟΝΕ 15, CC BY-SA 4.0",
+    "commercial_use_allowed": true,
+    "share_alike": true,
+    "crop_applied": "取畫面最左側那一台（粉色背面）。原圖是四台並排：iPhone 15 背面、iPhone 15 正面、iPhone 15 Plus 背面、iPhone 15 Plus 正面。",
+    "model_evidence": [
+     {
+      "kind": "來源頁描述",
+      "detail": "Commons 檔案頁標示為標準版 iPhone 15，非 Pro"
+     },
+     {
+      "kind": "目視特徵",
+      "detail": "背面兩顆鏡頭斜對角排列＝15／15 Plus 系列（Pro 是三顆三角排列）；同一張畫面裡它比右邊那台明顯小，所以是 15 不是 15 Plus。已開圖確認。"
+     },
+     {
+      "kind": "判準（root 2026-09-20）",
+      "detail": "機型以來源頁明寫的型號為準；另一台機器的 About 畫面只是型號背景，不構成同一張照片身份的第二獨立證明。"
+     }
+    ],
+    "photo_quality": "白色平面棚拍，但原圖是四台合照，必須裁切。",
+    "rejected_alternatives": [
+     {
+      "file": "File:IPhone_15.jpg",
+      "why": "店頭展示機，帶防盜線與日文鎖定畫面，看不到背面鏡頭，無法目視確認標準版"
+     },
+     {
+      "file": "File:Apple_iPhone_15_Pink_(November_1,_2024).jpg",
+      "why": "店頭展示，旁邊的價目牌寫「iPhone 15 P…」，無法確認架上那台是標準版還是 Plus"
+     }
+    ],
+    "sha256": "2e49e1a8ead86b98ae23d0a9073bebbafabedeee220e2ac077a85d3200d26b2c"
+   },
+   {
+    "key": "16pro-2024",
+    "model_label": "iPhone 16 Pro（非 Pro Max、非標準 16）",
+    "year": 2024,
+    "local_file": "photos/16pro-2024-candidate-c.jpg",
+    "bytes": 330612,
+    "pixels": [
+     1280,
+     2276
+    ],
+    "source_page": "https://commons.wikimedia.org/wiki/File:Back_of_iPhone_16_Pro_-_1.jpg",
+    "license": "CC BY-SA 4.0 International",
+    "attribution_required": "Kyu3a, via Wikimedia Commons, CC BY-SA 4.0",
+    "license_status": "VERIFIED",
+    "commercial_use_allowed": true,
+    "share_alike": true,
+    "model_evidence": [
+     {
+      "kind": "來源頁描述",
+      "detail": "Commons 檔案頁日文描述：iPhone 16 Pro の背面，於 Apple Store 名古屋栄拍攝；明寫 Pro 非 Pro Max"
+     },
+     {
+      "kind": "目視特徵",
+      "detail": "背面三顆鏡頭三角排列＝Pro 系列（標準 16 是兩顆直列）；白色鈦金屬機身。已開圖確認。"
+     },
+     {
+      "kind": "無法從照片判定的部分",
+      "detail": "手持背面照本身分不出 Pro 與 Pro Max（外觀相同、只差尺寸）。Pro 這個判定靠的是上面那張「關於本機」，不是這張。"
+     },
+     {
+      "kind": "判準（root 2026-09-20）",
+      "detail": "機型以來源頁明寫的型號為準；另一台機器的 About 畫面只是型號背景，不構成同一張照片身份的第二獨立證明。"
+     }
+    ],
+    "photo_quality": "店頭手持，左側有手指、背景是木桌與展示牌。三張裡最不乾淨的一張。",
+    "rejected_alternatives": [
+     {
+      "file": "File:IPhone_16_Pro_(54251031592).jpg",
+      "why": "手持側視、相機 App 畫面，看不到背面鏡頭排列"
+     }
+    ],
+    "sha256": "3fea27c05231af8b1e9ebf05d3d05aa25f42e53cefbf840c9c38f0c5a1310251",
+    "source_description": "iPhone 16 Proの背面。Apple Store名古屋栄で撮影（來源頁明寫 Pro，不是 Pro Max）"
+   }
+  ],
+  "rights_open_question": {
+   "status": "resolved",
+   "decision": "合成照片採 CC BY-SA 4.0；各原照保留作者、來源與原授權，明示裁切及並排。此授權標示範圍為合成圖片。",
+   "basis": "CC BY-SA 2.0 §4(b) permits a later version with the same License Elements.",
+   "official_source": "https://creativecommons.org/licenses/by-sa/2.0/legalcode.en",
+   "output_license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "retention_status": {
+   "recorded_at": "2026-09-20",
+   "policy": "採用中的三張一律保留；備用佐證照片在磁碟壓力下可刪，因為它們不是合成圖的輸入、也沒有被 phone-photo-manifest.json 的 inputs 釘住。",
+   "removed_for_disk_pressure": [
+    {
+     "file": "photos/16pro-2024-candidate-a.jpg",
+     "bytes_before": 3983516,
+     "was": "iPhone 16 Pro 的「關於本機」畫面，型號名稱 iPhone 16 Pro、型號 3N740CH/A",
+     "refetch": "https://commons.wikimedia.org/wiki/Special:FilePath/About_iPhone_16_Pro_White_Titanium.jpg?width=1100",
+     "note": "root 已釐清：另一台機器的 About 畫面只能當「該型號存在」的背景，不能當這張照片本身身份的第二獨立證明。機型判定改以來源頁明寫型號為準，所以刪除不影響判定鏈。"
+    },
+    {
+     "file": "photos/15-2023-candidate-c.jpg",
+     "bytes_before": 290595,
+     "was": "iPhone 15 的「關於本機」畫面，型號名稱 iPhone 15",
+     "refetch": "https://commons.wikimedia.org/wiki/Special:FilePath/About_iPhone_15_Blue.jpg?width=1100",
+     "note": "同上。"
+    }
+   ],
+   "still_present": [
+    "15-2023-candidate-a.jpg",
+    "16pro-2024-candidate-c.jpg",
+    "orig-2007-candidate-a.jpg"
+   ],
+   "not_deleted_again": "root 指示：不要再刪照片救磁碟。已無損 dedup 釋出 528MiB。"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "classification": "FINMIND_RESPONSE_INVALID; underlying provider/data cause not determined; no proven program or migration defect",
+  "sites": [
+    {
+      "path": "pipeline/finmind-budget.mjs",
+      "lines": [
+        44,
+        91
+      ],
+      "conditions": [
+        "JSON.parse failure",
+        "status != 200, missing/nonarray/empty dataset except allowed datasets"
+      ]
+    }
+  ],
+  "rawPersistenceBoundary": "guardedFetch stores raw only after wire/response gate succeeds. Failed response body is not present in these receipts. No new fetch or empty-query retry.",
+  "existingSourceReceipts": "source-receipts.json",
+  "graph": "jcv-courses index generation 2026-10-08T07:36:22Z; no symbol hit, cited paths freshness not_tracked; used exact source read fallback and installed hashes. Graph absence is not proof.",
+  "exactSourceBoundary": "PR13 market-ingest/raw-store read locally; native installed hashes match. Budget native hash belongs to cap40 bundle; PR13 budget shows historical20 and was not treated as live40.",
+  "rollbackPerformed": false,
+  "rollbackBasis": "Neither R027 cap40 defect nor R026 migration/program defect proved. Keep current program and payload."
+}

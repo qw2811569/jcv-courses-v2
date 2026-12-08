@@ -1,0 +1,255 @@
+{
+  "schema": "pi-task-receipt/v1",
+  "taskId": "imap-v32-resume2-staging-copy-terminal",
+  "runId": "20261010T141146Z-ede973",
+  "status": "delivered",
+  "semanticAcceptance": "pending-integrator",
+  "reasons": [],
+  "startedAt": "2026-10-10T14:11:46.719Z",
+  "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+  "workspace": {
+    "path": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3",
+    "gitHead": "80ee8c60636074545392e7e681d89b71e65038bb",
+    "expectedGitHead": null
+  },
+  "isolation": "任務檔案包＋工具層精確白名單；不是 OS 沙箱、不是憑證隔離。Pi 程序與擴充是同一 UID，讀得到 HOME（含 ~/.pi/agent/auth.json）。",
+  "paths": {
+    "runDir": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973",
+    "filesRoot": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/files",
+    "manifest": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/manifest.json",
+    "brief": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/brief.md",
+    "systemPrompt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/system-prompt.md",
+    "packet": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/packet.json",
+    "toolLog": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/tool-log.jsonl",
+    "events": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/events.jsonl",
+    "stderr": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/stderr.log",
+    "receipt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/receipt.json",
+    "lockPath": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/locks/imap-v32-resume2-staging-copy-terminal.lock"
+  },
+  "manifestSha256": "91076d854f7625096a98e7da875a836989e2dd6040809342d89d2b08724b7342",
+  "briefSha256": "1f3cce3b000e10b4bd610a032faa307126a8afe8e44c979948e52a523e686095",
+  "preambleInjected": true,
+  "limits": {
+    "maxFileBytes": 1048576,
+    "timeoutSec": 1800,
+    "killGraceMs": 10000
+  },
+  "requested": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "thinking": "high",
+    "offline": true
+  },
+  "process": {
+    "piBin": "/home/chenkuichen/.local/bin/pi",
+    "piVersion": "1.1.0",
+    "node": "v24.13.1",
+    "codeSha256": {
+      "launcher": "6938bfb126fb154884c3653f46622370841ee9f2e95113eae610e525491328c3",
+      "runner": "d7ec54c46a4d69078e8e0420f07846edf5d0bab973c109705e6c4469b78ac4c6",
+      "tools": "2525a771ff2e93cf0ce0a8b7aaf33353ba77d0ceab563a650e50ce746933e016"
+    },
+    "argv": [
+      "--print",
+      "--mode",
+      "json",
+      "--no-session",
+      "--model",
+      "openai-codex/gpt-6.1-sol",
+      "--thinking",
+      "high",
+      "--no-builtin-tools",
+      "--tools",
+      "task_read,task_write",
+      "--no-extensions",
+      "-e",
+      "/home/chenkuichen/app/jcv-agent-bridge/scripts/lib/pi-task-tools.mjs",
+      "--no-skills",
+      "--no-prompt-templates",
+      "--no-themes",
+      "--no-context-files",
+      "--no-approve",
+      "--no-mcp",
+      "--offline",
+      "--append-system-prompt",
+      "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/system-prompt.md",
+      "--",
+      "依照上方任務說明執行。只能用 task_read／task_write；完成後依系統指示回報。"
+    ],
+    "envKeys": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      "LOGNAME",
+      "NO_COLOR",
+      "PATH",
+      "PI_SKIP_VERSION_CHECK",
+      "PI_TASK_PACKET",
+      "PI_TELEMETRY",
+      "TERM",
+      "TMPDIR",
+      "USER"
+    ],
+    "pgid": 2430827,
+    "exitCode": 0,
+    "signal": null,
+    "spawnError": null,
+    "timedOut": false,
+    "interrupted": null,
+    "durationMs": 135823,
+    "groupGone": true,
+    "lockReleased": true
+  },
+  "observed": {
+    "eventLines": 3063,
+    "unparsedLines": 0,
+    "sessionHeader": true,
+    "assistantMessages": 18,
+    "models": [
+      "openai-codex/gpt-6.1-sol"
+    ],
+    "stopReasons": [
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "toolUse",
+      "stop"
+    ],
+    "finalStopReason": "stop",
+    "finalErrorMessage": null,
+    "finalText": "已寫入：\n`docs/specs/imap/reviews/2026-10-10-v32-resume2-pi-staging-copy-terminal.md`\n\n- **N60 STATIC PASS**：未發現本次 delta 的阻擋 bug；已列 source SHA 與原生證據界線。\n- 未解：新版 tools 交易、完整 early service／HTTPS 尚待驗收，不能宣稱 staging 全部完成。\n- 建議主責跑 `node --check`、SHA 核對、tools apply→rollback→reapply、實際 early replay 與 journal／HTTPS bytes 驗收；報告已列命令。\n\n本輪未執行測試或修改 source。",
+    "toolStarts": {
+      "task_read": 16,
+      "task_write": 1
+    },
+    "toolErrors": {}
+  },
+  "tools": {
+    "enabled": [
+      "task_read",
+      "task_write"
+    ],
+    "activeToolsObserved": [
+      "task_read,task_write"
+    ],
+    "activeToolsRecords": 2,
+    "blockedCalls": [],
+    "calls": {
+      "task_read": {
+        "ok": 16,
+        "rejected": 0
+      },
+      "task_write": {
+        "ok": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "files": {
+    "read": [
+      {
+        "path": "scripts/imap/staging-replay.mjs",
+        "sourceSha256": "1a8c1f904ccac5db81d577fccba354d09e2999cb23e35a90530dd6e48e438e73"
+      },
+      {
+        "path": "scripts/imap/staging-v32-tools.py",
+        "sourceSha256": "3c9355ce89154b82fc325d378cb639d4d010a0802b02887add35d061ec139e8d"
+      },
+      {
+        "path": "scripts/imap/jcv-imap-staging.service",
+        "sourceSha256": "8df55fb590934b93ccce6019f840224e1c6240c0fa220569147f9a27ef949aba"
+      },
+      {
+        "path": "scripts/imap/staging-site-permissions.py",
+        "sourceSha256": "c5cad3f840129da5865571b3d9366e1ceebd390c2c656ffc673180f5f42dbb17"
+      },
+      {
+        "path": "docs/specs/imap/reviews/2026-10-10-v32-resume2-staging-copy.md",
+        "sourceSha256": "845eee63928ee92991ca6c2bf746904213cb2a90197ca9e5ab550a955ef7d95c"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/imap-v32-resume2-stage-progress.json",
+        "sourceSha256": "980b936aa053cd35ba3cfaea75877a70d48c26e79fca89d24d226315e95ead75"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/imap-v32-resume2-stage-replay-early.log",
+        "sourceSha256": "a39ac22402247fac41b6ab7aab895a1dbd88eb1c83f0c7c1b0df1958d33bb9f9"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/native-copy-guard-remote.py",
+        "sourceSha256": "82ab2f665968f5f4470f5b3e05166aae59998e530b62704f19965c7691e13508"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/native-copy-guard.json",
+        "sourceSha256": "1890eafab101815d6a04b791d09984bf1a5e93edb42915d3791c116746868ec8"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/native-copy-guard.log",
+        "sourceSha256": "5dd4812a286230c68db5ecc9579cc626f469d70a3d9bbbd5ea0b29d7ca22183c"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/native-copy-guard.mjs",
+        "sourceSha256": "e77b5168a3f2ed38c4eed936233186181e36c945b672d7f0c8e77646cb6d5014"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/native-journal.log",
+        "sourceSha256": "573382e00f7698d803de6f57851f11cd334b32f310f915c75b9be1b86b90a6c6"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/native-paths.log",
+        "sourceSha256": "5863d198a6d037bd588bbd2ef1dc526fb17db25e777c6d6c77ec6053509b0083"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/native-sandbox.log",
+        "sourceSha256": "66deaef293b8d59040b3386fdbad78c23a798aa32c4062621cb3614da9b5f2c1"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/staging-replay-before.mjs",
+        "sourceSha256": "de0b1cfaadb90f0527b61746ae28750ffcb8bc6c134abc5e22d763ad590022f8"
+      },
+      {
+        "path": "docs/specs/imap/reviews/evidence/2026-10-10-v32/resume2-staging-copy/tools-tests.log",
+        "sourceSha256": "524fe64d0802a3bbd0fe7076f83202dc4fd90b6be4113b933aff9378c6d5e469"
+      }
+    ],
+    "write": [
+      {
+        "path": "docs/specs/imap/reviews/2026-10-10-v32-resume2-pi-staging-copy-terminal.md",
+        "required": true,
+        "sourceSha256": null,
+        "declaredBaseSha256": null,
+        "outputSha256": "52b31e1cc59d814bf62fa623e825ebd1b340e4be38f5f9127b9d02ecd5eba30e",
+        "bytes": 7456,
+        "writtenByTool": true,
+        "changed": true
+      },
+      {
+        "path": "PI-BLOCKED.json",
+        "required": false,
+        "sourceSha256": null,
+        "declaredBaseSha256": null,
+        "outputSha256": null,
+        "bytes": 0,
+        "writtenByTool": false,
+        "changed": false
+      }
+    ]
+  },
+  "unexpectedPacketFiles": [],
+  "endedAt": "2026-10-10T14:14:02.612Z",
+  "nextStep": "整合者讀 /home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/files 裡的產物、跑驗收；通過後 node scripts/lib/pi-task-runner.mjs apply /home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/receipt.json"
+}

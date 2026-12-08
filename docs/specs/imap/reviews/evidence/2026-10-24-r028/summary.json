@@ -1,0 +1,338 @@
+{
+  "schema": "p4-imap-r028-calendar-deploy/v1",
+  "status": "FULL_REJECTED_SAFE_PROGRAM_RESTORED",
+  "at": "2026-10-24(Sat) 10:38:23 +0800",
+  "authorization": "IMAP-R028; one full only; failure returns current accepted cap40",
+  "r028Commit": "90d7009493c705787efa3b7684fba6684dd9fec9",
+  "sourceCommit": "63cf35c2dd2deabe76a4b20931625376c0e0d898",
+  "draftPr": 26,
+  "sourceFilesComparedToPr24": {
+    "at": "2026-10-24(Sat) 08:35:04 +0800",
+    "sourceCommit": "63cf35c2dd2deabe76a4b20931625376c0e0d898",
+    "baseSource": "c0cf2211b806c2332cd08ba188b6558902c4c884",
+    "reviewedSource": "2f500325b2b066051f751d29d34903d3a90aa713",
+    "pr24Final": "54ecc9a67c74fa2592e2eeb192d62752eb8cf847",
+    "changedFiles": [
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/calendar-closures.test.mjs",
+        "sha256": "df683b19f67fec44b54d5842bf575d71ba6e41400c43ba441ef7956bb0851a1d",
+        "pr24ReviewedSourceExact": true
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/calendar.mjs",
+        "sha256": "1d72b8c12f4e0fbf98217fbbb4ab1821b3202fd303f20325399bc7c102f73e5a",
+        "pr24ReviewedSourceExact": true
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+        "sha256": "8d9f1739bd052d379ef8a779512f6483d45a86fb71e6d9c9333df0aa6a7d434b",
+        "pr24ReviewedSourceExact": true
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/research/calendar/2026.json",
+        "sha256": "a3bfd9f91eab39979fbc2f252a7248229813189e314e39f9b1ef07d7bf93ee73",
+        "pr24ReviewedSourceExact": true
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/schema/calendar-v1.schema.json",
+        "sha256": "829775fec22349f685328c542732f5874de276db0b18f0c2193488325e9c81a3",
+        "pr24ReviewedSourceExact": true
+      }
+    ],
+    "budgetSha256": "d553d8c7d738449411f3c0844b98f2c3f25df266bcddf526618d37f4c8eb6750",
+    "dailyLimit": 40,
+    "onlyCalendarCorrectionAndTest": true,
+    "cherryPick": "2f500325 --no-commit; diagnostic docs excluded to keep five-file scope"
+  },
+  "bundle": {
+    "at": "2026-10-24(Sat) 08:36:00 +0800",
+    "sourceCommit": "63cf35c2dd2deabe76a4b20931625376c0e0d898",
+    "oldTarSha256": "25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+    "tarPath": "/home/chenkuichen/.local/share/jcv-imap-r028-20261024/bundle/imap-r028-calendar-cap40-63cf35c2-code.tar",
+    "tarSha256": "f470f5cc2c620dcc2c48606348a0c35151ea211ae99e148d1ef0c3cc8011ad4c",
+    "bytes": 19927040,
+    "manifestSha256": "7eb1e4ec41298b10ccbaeeb3bc4999f89a5e67e8096080eadb2cc941c459d201",
+    "regularFiles": 1353,
+    "manifestEntries": 1352,
+    "changedFiles": [
+      {
+        "path": "bundle-manifest.json",
+        "oldSha256": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+        "newSha256": "7eb1e4ec41298b10ccbaeeb3bc4999f89a5e67e8096080eadb2cc941c459d201",
+        "same": false
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/calendar.mjs",
+        "oldSha256": "343268af3d3901821917787c853a0f5828c89d442e3fa38917a8eb2377432df9",
+        "newSha256": "1d72b8c12f4e0fbf98217fbbb4ab1821b3202fd303f20325399bc7c102f73e5a",
+        "same": false
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+        "oldSha256": "d59e2b5672943a1494f7f0dc9f8e20caa6a617c6b60606d54196765c3c2be4d6",
+        "newSha256": "8d9f1739bd052d379ef8a779512f6483d45a86fb71e6d9c9333df0aa6a7d434b",
+        "same": false
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/research/calendar/2026.json",
+        "oldSha256": "98206f7280b95a7e468123b449de6288948586186281824ba3c88dba7286181b",
+        "newSha256": "a3bfd9f91eab39979fbc2f252a7248229813189e314e39f9b1ef07d7bf93ee73",
+        "same": false
+      },
+      {
+        "path": "lecture/新手投資講座/industry-map/schema/calendar-v1.schema.json",
+        "oldSha256": "d3ac592fa178bd312886ab03175a37c2c3dab788c4fcfaec3c1ae32f1f3b507c",
+        "newSha256": "829775fec22349f685328c542732f5874de276db0b18f0c2193488325e9c81a3",
+        "same": false
+      }
+    ],
+    "dailyLimit": 40,
+    "budgetUnchanged": true,
+    "allOtherPayloadBytesExact": true,
+    "piReviewedCorrectionFilesExact": true,
+    "testExcludedFromRuntimeTar": true,
+    "ciFilesAbsent": true
+  },
+  "pi": {
+    "verdict": "ACCEPT",
+    "runId": "20261024T003517Z-880711",
+    "receiptSha256": "1c7678e309cdf66394d0cf19718c40ddaaeea933ec3863f82b70e005404d6947",
+    "reviewSha256": "5cbaebbbbcb52cb520d1b7cf0c7473f599ae15b3a22d0b37cbfe4dbfeb4996c9",
+    "readInputs": 7,
+    "pr24CorrectionSourceExact": true,
+    "independentCrossModel": false
+  },
+  "ci": {
+    "runId": 40045796432,
+    "head": "f1fe50a7e66652ef83ab09ec942eabf4815bd1fb",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 120727102581,
+        "name": "quick-checks",
+        "conclusion": "success",
+        "runner_id": 116,
+        "runner_name": "jcv-ci-1-p4",
+        "started_at": "2026-10-24T02:21:58Z",
+        "completed_at": "2026-10-24T02:23:05Z"
+      },
+      {
+        "id": 120752585069,
+        "name": "imap-tests",
+        "conclusion": "success",
+        "runner_id": 117,
+        "runner_name": "jcv-ci-1-p4",
+        "started_at": "2026-10-24T02:24:40Z",
+        "completed_at": "2026-10-24T02:28:49Z"
+      }
+    ],
+    "actualCheckoutShaProven": "f1fe50a7e66652ef83ab09ec942eabf4815bd1fb",
+    "workflowSha": "f1fe50a7e66652ef83ab09ec942eabf4815bd1fb",
+    "logsSha256": "f8ffaf452a0ff82e009ca6bf6b53c52a49c3397e903009bdb8f9ffc975318902",
+    "testCountLines": [],
+    "suiteCounts": {
+      "quick-checks": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "skipped": 0
+      },
+      "imap-tests": {
+        "tests": 556,
+        "pass": 556,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "natural1000": {
+    "programReadback": "/opt/jcv-imap/releases/25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+    "manifestReadback": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+    "counter": {
+      "calls": 4,
+      "date": "2026-10-24",
+      "dateLabel": "2026-10-24(Sat)",
+      "limit": 40
+    },
+    "attempts": [
+      {
+        "path": "/var/lib/jcv-imap/runs/attempts/a69c326e-dd95-4e6a-96f6-c9a8dea0585e-finish.json",
+        "mtimeLabel": "2026-10-24(Sat) 10:00:09 +0800",
+        "sha256": "73c311916f4afb439a37711f5a7c7f3495f7872508d21af8a01a3a1064e03b37",
+        "bytes": 836,
+        "original": {
+          "attemptId": "a69c326e-dd95-4e6a-96f6-c9a8dea0585e",
+          "finishedAt": "2026-10-24T02:00:09.895Z",
+          "report": {
+            "attemptId": "a69c326e-dd95-4e6a-96f6-c9a8dea0585e",
+            "cacheComplete": false,
+            "date": "2026-10-23",
+            "dateLabel": "2026-10-23(Fri)",
+            "endpoints": null,
+            "finmind": {
+              "actualCalls": 4,
+              "cacheHits": 6,
+              "quota": {
+                "checkedAt": "2026-10-24T02:00:01.489Z",
+                "limit": 6000,
+                "remaining": 5795,
+                "reserve": 100,
+                "used": 205
+              }
+            },
+            "finmindCalls": 4,
+            "historicalReplay": false,
+            "reasonCode": "FINMIND_RESPONSE_INVALID",
+            "runDate": "2026-10-24",
+            "runDateLabel": "2026-10-24(Sat)",
+            "scope": "full",
+            "status": "STOP"
+          },
+          "schema": "imap.attempt/v1",
+          "startedAt": "2026-10-24T02:00:01.466Z",
+          "state": "finished"
+        },
+        "startedAtLabel": "2026-10-24(Sat) 10:00:01.466000 +0800",
+        "finishedAtLabel": "2026-10-24(Sat) 10:00:09.895000 +0800"
+      },
+      {
+        "path": "/var/lib/jcv-imap/runs/attempts/a69c326e-dd95-4e6a-96f6-c9a8dea0585e-start.json",
+        "mtimeLabel": "2026-10-24(Sat) 10:00:01 +0800",
+        "sha256": "2b30f7b4d0419633e623a3a182d4302f0713282a6851b3dc079980ffa7018d7c",
+        "bytes": 257,
+        "original": {
+          "attemptId": "a69c326e-dd95-4e6a-96f6-c9a8dea0585e",
+          "evaluationDate": null,
+          "historicalReplay": false,
+          "runDate": "2026-10-24",
+          "scheduled": true,
+          "schema": "imap.attempt/v1",
+          "startedAt": "2026-10-24T02:00:01.466Z",
+          "state": "started"
+        },
+        "startedAtLabel": "2026-10-24(Sat) 10:00:01.466000 +0800"
+      }
+    ],
+    "timerNotIntercepted": true
+  },
+  "deployment": {
+    "startedAt": "2026-10-24(Sat) 10:30:35 +0800",
+    "installedAt": "2026-10-24(Sat) 10:30:38 +0800",
+    "rebuildStartedAt": "2026-10-24(Sat) 10:30:38 +0800",
+    "finishedAt": "2026-10-24(Sat) 10:30:54 +0800",
+    "backupRoot": "/opt/jcv-imap/backups/r028-calendar-20261024T103035",
+    "conditionalFullExecuted": true,
+    "todayRemainingBefore": 36,
+    "accountQuotaBefore": {
+      "quotaExit": 0,
+      "quota": {
+        "used": 229,
+        "limit": 6000,
+        "remaining": 5771,
+        "checkedAt": "2026-10-24T02:21:23.630Z"
+      }
+    },
+    "fullAttempt": {
+      "attemptId": "d3dbe5d5-a3f2-4914-be71-964c501e6ecf",
+      "cacheComplete": false,
+      "date": "2026-10-22",
+      "dateLabel": "2026-10-22(Thu)",
+      "endpoints": null,
+      "finmind": {
+        "actualCalls": 13,
+        "cacheHits": 4,
+        "quota": {
+          "checkedAt": "2026-10-24T02:30:39.095Z",
+          "limit": 6000,
+          "remaining": 5750,
+          "reserve": 100,
+          "used": 250
+        }
+      },
+      "finmindCalls": 13,
+      "historicalReplay": false,
+      "reasonCode": "G-DATA-05",
+      "runDate": "2026-10-24",
+      "runDateLabel": "2026-10-24(Sat)",
+      "scope": "full",
+      "status": "STOP"
+    },
+    "calendarDateCorrect": true,
+    "programRestored": true,
+    "approvalBytesExactRestored": true,
+    "newFullRelease": false,
+    "stock8908PublishAccepted": false,
+    "rebuildsTriggered": 1,
+    "secondRebuildCalled": false,
+    "nativeCandidateManifestEntriesVerified": 1352,
+    "nativePayloadDiffOnlyFourCalendarFiles": true
+  },
+  "currentProgram": "/opt/jcv-imap/releases/25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be",
+  "currentManifestSha256": "47c7a9a5dcfcee552714c6e04414ceb1ddcb58d6fb6e7f4c503126b8d9c5306b",
+  "counterBefore": {
+    "calls": 4,
+    "date": "2026-10-24",
+    "dateLabel": "2026-10-24(Sat)",
+    "limit": 40
+  },
+  "counterAfter": {
+    "calls": 17,
+    "date": "2026-10-24",
+    "dateLabel": "2026-10-24(Sat)",
+    "limit": 40
+  },
+  "pipelineRemainingAfter": 23,
+  "installedAndCandidateDailyLimit": 40,
+  "rawCounterNeverResetOrEdited": true,
+  "effectiveTimeout": "30min",
+  "protectedFilesUnchanged": 14,
+  "kernelFlockInodesPreserved": {
+    "run.lock": 47637,
+    "publish.flock": 52626,
+    "finmind-budget.flock": 5537
+  },
+  "p2Health": "200",
+  "p2PidRestartsUnchanged": true,
+  "reader": {
+    "releaseId": "20261022-1510-9c72fb63",
+    "scope": "critical-early",
+    "marketTradeDateLabel": "2026-10-22(Thu)",
+    "fullMarketTradeDateLabel": "2026-10-15(Thu)",
+    "packetBytes": 89583,
+    "packetSha256": "7fbcde6592814b956b40aaa1ea31aa0a3c39a5cd9ca74ab1d9dde32819cc1dad",
+    "matchesNative": true,
+    "newFullRelease": false,
+    "stock8908PublishAcceptance": false
+  },
+  "watchdog": {
+    "label": "2026-10-24(Sat) 10:35",
+    "naturalTrigger": true,
+    "result": "success",
+    "exitCode": 0,
+    "noBusy": true,
+    "invocationId": "e2d3c2903f3949608f6921a1be57365b",
+    "program": "/opt/jcv-imap/releases/25ab136625cce2fed7453bd69707945a8b89a81e49d0776cfe67ac234d74f0be"
+  },
+  "accessClosed": {
+    "at": "2026-10-24(Sat) 10:36:05 +0800",
+    "projectBootstrapAbsent": true,
+    "instanceBootstrapAbsent": true,
+    "metadataOriginalExactRestored": true,
+    "beforeSha256": {},
+    "afterSha256": {},
+    "beforeFingerprint": "GuP6b2Bon9U=",
+    "afterFingerprint": "GuP6b2Bon9U=",
+    "newSshRejected": true,
+    "probeExit": 255,
+    "probeError": "chenkuichen@34.80.207.76: Permission denied (publickey).\r\n",
+    "localKeyPairDeleted": true
+  },
+  "pipelineDataRequestsOutsideAuthorizedFull": 0,
+  "quotaOnlyPreflightRequests": 1,
+  "browserOnDevelopment": false,
+  "newManualPublisherCallsAfterFailure": 0,
+  "telegramCalls": 0,
+  "merged": false,
+  "stagingTouched": false,
+  "rootCauseBoundary": "G-DATA-05 is the immutable failed attempt gate; exact data row/provider cause is not yet proven. Correct calendar selection alone is not full/8908 publication acceptance. Original accepted program, approval and reader were restored, not the failed attempt/counter/raw evidence."
+}

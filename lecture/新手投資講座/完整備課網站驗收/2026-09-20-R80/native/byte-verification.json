@@ -1,0 +1,16 @@
+{
+ "round": "R80",
+ "source_sha256": "b61f136c29bf7b98a5a85f43bff7866f4abfbbd89945f50848b6e811338bb3a6",
+ "source_bytes": 2498258,
+ "readback_sha256": "504c50aee08a36a0e8e1655190d42f61e1796d36831195d6b4e81d0572bf8520",
+ "readback_bytes": 2498628,
+ "measured_prefix_bytes": 355,
+ "measured_suffix_bytes": 15,
+ "marker_head_occurrences": 1,
+ "marker_tail_occurrences": 1,
+ "core_bytes": 2498258,
+ "core_sha256": "b61f136c29bf7b98a5a85f43bff7866f4abfbbd89945f50848b6e811338bb3a6",
+ "core_equals_source_bytewise": true,
+ "verdict": "PASS",
+ "method": "搜尋 source 前後各 64 bytes 在 readback 中的偏移，assert 各出現恰 1 次，再反推 wrapper；未預設 355/15"
+}

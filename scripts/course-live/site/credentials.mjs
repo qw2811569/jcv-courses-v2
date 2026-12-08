@@ -1,0 +1,61 @@
+// 登入門帳密檔：只存 PBKDF2-SHA256 雜湊，放 secretsDir（0700）下、檔案 0600；不寫明碼、不印出。
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const CREDENTIALS = 'credentials.json';
+const ITERATIONS = 210_000;
+const USER = /^[A-Za-z0-9._-]{1,32}$/;
+
+export function credentialsPath(install) { return path.join(install.secretsDir, CREDENTIALS); }
+
+export function loadCredentials(file) {
+  let stat;
+  try { stat = fs.lstatSync(file); } catch { return {version: 1, realms: {}}; }
+  if (!stat.isFile() || stat.isSymbolicLink() || (stat.mode & 0o077) !== 0) throw Error('credentials file must be a regular 0600 file');
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (data.version !== 1 || typeof data.realms !== 'object') throw Error('bad credentials file');
+  return data;
+}
+
+export function addCredential(file, realm, user, password, realms) {
+  if (!Object.hasOwn(realms, realm)) throw Error('unknown realm');
+  if (!USER.test(user)) throw Error('user must be 1-32 chars [A-Za-z0-9._-]');
+  if (typeof password !== 'string' || password.length < 12 || password.length > 256) throw Error('password must be 12-256 chars');
+  const dir = path.dirname(file);
+  const dstat = fs.lstatSync(dir);
+  if (!dstat.isDirectory() || dstat.isSymbolicLink() || (dstat.mode & 0o077) !== 0) throw Error('secrets dir must be a 0700 directory');
+  const data = loadCredentials(file);
+  const salt = crypto.randomBytes(16);
+  const hash = crypto.pbkdf2Sync(password, salt, ITERATIONS, 32, 'sha256');
+  data.realms[realm] = [...(data.realms[realm] ?? []).filter(entry => entry.user !== user), {user, salt: salt.toString('base64'), iterations: ITERATIONS, hash: hash.toString('base64')}];
+  const temp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(temp, JSON.stringify(data, null, 2) + '\n', {mode: 0o600, flag: 'wx'});
+  fs.renameSync(temp, file);
+}
+
+// 成功驗證結果短暫快取（只存 header 的 SHA-256），避免每個請求都跑 PBKDF2。
+export function createVerifier(file, {ttlMs = 10 * 60 * 1000, now = Date.now} = {}) {
+  const cache = new Map();
+  return (realm, header) => {
+    const match = /^Basic ([A-Za-z0-9+/=]{4,512})$/.exec(String(header ?? ''));
+    if (!match) return false;
+    const key = crypto.createHash('sha256').update(`${realm}\0${match[1]}`).digest('hex');
+    const hit = cache.get(key);
+    if (hit && hit > now()) return true;
+    const decoded = Buffer.from(match[1], 'base64').toString('utf8');
+    const colon = decoded.indexOf(':');
+    if (colon < 1) return false;
+    const user = decoded.slice(0, colon), password = decoded.slice(colon + 1);
+    let data;
+    try { data = loadCredentials(file); } catch { return false; }
+    const entry = (data.realms?.[realm] ?? []).find(item => item.user === user);
+    if (!entry) return false;
+    const expected = Buffer.from(entry.hash, 'base64');
+    const actual = crypto.pbkdf2Sync(password, Buffer.from(entry.salt, 'base64'), entry.iterations, expected.length, 'sha256');
+    if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) return false;
+    if (cache.size > 256) cache.clear();
+    cache.set(key, now() + ttlMs);
+    return true;
+  };
+}

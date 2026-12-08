@@ -1,0 +1,45 @@
+{
+  "status": "STATIC_PASS_ACCEPTED_REQUIRED_RUNTIME_CLOSURE_COMPLETE",
+  "receipt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-interaction-pi/20261010T202200Z-a8c8bf/receipt.json",
+  "receiptSha256": "265af591d537212a56eca056c11d46dfc75dca9c989ee097030bf13aa59eecca",
+  "model": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "sources": [
+    {
+      "path": "scripts/imap/e2e/interaction.test.mjs",
+      "sourceSha256": "00e76dc52eb1993a56c85d06bc156ddeb6694b50aa039a5e4c515e8fc471d07d"
+    },
+    {
+      "path": "scripts/imap/e2e/checks.mjs",
+      "sourceSha256": "a26c3cb7be6e944463e58ff527e5fbbea9896511c4a477a1fa583c406cf06bb1"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/interaction.test.mjs",
+      "sourceSha256": "c658118071e52a37023b2664d536d732a79d9159a3bb109aaaa8b0ec00bd71ce"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/native-raf-trace.json",
+      "sourceSha256": "b24b45b3087647caad3f33d0a96b89135953d08fed0bd4220d18cdc9343207fc"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/native-task-trace.json",
+      "sourceSha256": "a1ac72f4b79ad8e71d8fc4ed752d8873a07af52a463fcf0f8f084136ac272c5c"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/trace.mjs",
+      "sourceSha256": "8551273b05356bc71daa1b6998b5cff399ede46fd21068020ccb2b2f15b7e341"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/task-trace.mjs",
+      "sourceSha256": "a9523ae7e01fd25e9390b9afb25302986b11a1234781263e8a4f3a8860da482b"
+    },
+    {
+      "path": ".tmp/imap-v32-review/interaction-delta/failed-regression-preserved.json",
+      "sourceSha256": "c1cacac7d669c8a517656aa95565c08511063bb8048712e0352b9d508c5668ce"
+    }
+  ],
+  "reportSha256": "0e721d46173c1dcf9aeb93f06acce084dcb5371d7aa1a57d7a2298d8ff37b6f8",
+  "regressionsSha256": "7391b45e2ed29b4061e08bf47af12c44e33a4add2efc391092eff695048b5ba9",
+  "runtimeScope": "Matrix/source/raw bytes/native/HTTP/6 regression suites verified by Codex integrator; Pi same model as Codex, not independent runtime or cross-model signature."
+}

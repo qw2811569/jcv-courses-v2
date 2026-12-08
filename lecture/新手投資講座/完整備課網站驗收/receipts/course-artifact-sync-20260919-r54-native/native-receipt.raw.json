@@ -1,0 +1,154 @@
+{
+ "round": "course-artifact-sync-20260919-r54",
+ "as_of": "2026-09-19",
+ "session_model": "Claude Opus 5",
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "same_artifact_both_urls": true,
+  "same_artifact_evidence": "every lane's tool output header printed the identical artifact id 145917dc-6c65-412d-a76b-b6b77d9a988a and the identical version id 1789820736-6983",
+  "private": true,
+  "sharing": "unchanged by this round; this lane cannot and did not change sharing",
+  "new_artifact_created": false,
+  "pre_publish_version": "60",
+  "pre_publish_version_id": "1789818401-a420",
+  "published_version": "61",
+  "published_version_id": "1789820736-6983",
+  "publish_label": null,
+  "icon_or_title_passed": false,
+  "pre_publish_native_read": "read without path before publishing; header reported owned by you, private",
+  "pre_publish_live_body": {
+   "version": "60",
+   "version_id": "1789818401-a420",
+   "raw_bytes": 2258604,
+   "dewrapped_bytes": 2258234,
+   "dewrapped_sha256": "fd062ac5d8f8a88f561e190b6149bdd2d216a48a11689e9583000bceb942d9eb",
+   "note": "V60 was an OLDER build than either frozen source — it is neither 2260211 nor 2260140. The round's improvement is measured against this, not against the local file.",
+   "dead_claim_hits_in_v60": {
+    "我沒貨了": 6,
+    "買滿12張就沒得買": 1,
+    "只記最後一個": 2,
+    "按舉手先後成交": 1,
+    "我的卡和點數會用完": 1,
+    "total": 11
+   }
+  }
+ },
+ "source": {
+  "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+  "bytes": 2260140,
+  "sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+  "sha256_expected_by_brief": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+  "bytes_expected_by_brief": 2260140,
+  "matches_brief": true,
+  "superseded_frozen_source": {
+   "bytes": 2260211,
+   "bytes_measured_this_round": true,
+   "sha256_as_stated_by_the_superseded_brief": "9a22a74e…b358e47d",
+   "sha256_re_derivable_this_round": false,
+   "why_not": "that build was overwritten on disk by Codex's rebuild before this receipt was written, so the full digest cannot be recomputed here; only its byte count was measured earlier this round",
+   "why_not_published": "it still carried the unreachable out-of-stock line in assets/pen-game-resources.json's game lead"
+  },
+  "changed_during_round": false,
+  "rehashed_after_all_four_lanes": true
+ },
+ "wrapper": {
+  "prefix_bytes": 355,
+  "suffix_bytes": 15,
+  "total_bytes": 370,
+  "source_bytes_inside_wrapper_unmodified": true,
+  "source_substring_occurs_exactly_once_in_every_lane": true,
+  "arithmetic": "2260140 source + 355 prefix + 15 suffix = 2260510 raw, measured on all four lanes"
+ },
+ "four_lane_readback": {
+  "lanes": [
+   "long_path_index",
+   "short_path_index",
+   "long_nopath",
+   "short_nopath"
+  ],
+  "raw_bytes": 2260510,
+  "all_four_raw_sha_identical": true,
+  "raw_sha256": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+  "all_four_unwrapped_sha_identical": true,
+  "unwrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+  "unwrapped_equals_source": true,
+  "per_lane": {
+   "long_path_index": {
+    "raw_bytes": 2260510,
+    "raw_sha256": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+    "source_occurrences": 1,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "unwrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+    "unwrapped_equals_source": true
+   },
+   "short_path_index": {
+    "raw_bytes": 2260510,
+    "raw_sha256": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+    "source_occurrences": 1,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "unwrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+    "unwrapped_equals_source": true
+   },
+   "long_nopath": {
+    "raw_bytes": 2260510,
+    "raw_sha256": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+    "source_occurrences": 1,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "unwrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+    "unwrapped_equals_source": true
+   },
+   "short_nopath": {
+    "raw_bytes": 2260510,
+    "raw_sha256": "c47cf0ed3ebb6201540e1e08d7e65c8234794fc430bc8119c065f1420b58f4fe",
+    "source_occurrences": 1,
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "unwrapped_sha256": "5d1fe75409d8d745b6c89c7367aa438ae08f2ee1d4954f4af0e9401ceb791c5b",
+    "unwrapped_equals_source": true
+   }
+  },
+  "no_path_cache_reuse_ruled_out": {
+   "method": "both no-path lanes resolve to one local file whose name is fixed by artifact id + version id, so the second read can only be proved live by deleting that file between them",
+   "shared_local_file": "/Users/chenkuichen/.claude/projects/-Users-chenkuichen-app-test/79624bdd-0723-45fa-9843-244e4e4d8791/tool-results/artifact-145917dc-1789820736-6983.html",
+   "long_lane_file_mtime": 1789820750,
+   "shared_file_deleted_between_lanes": true,
+   "deleted_confirmed_absent": true,
+   "short_lane_file_mtime": 1789820763,
+   "short_lane_file_recreated": true,
+   "mtime_delta_seconds": 13,
+   "mtime_strictly_increased": true
+  },
+  "honest_limitation": "this proves the local file was re-fetched and re-written after deletion; it does not prove the service had no upstream cache of its own, which this lane cannot observe"
+ },
+ "content_state_published": {
+  "dead_claim_needles": [
+   "我沒貨了",
+   "會用完",
+   "卡最多買回到",
+   "主力沒貨",
+   "按舉手先後成交",
+   "只記最後一個",
+   "假手勢",
+   "就沒得買",
+   "花完就不能再買"
+  ],
+  "hits_in_published_body": 0,
+  "consumers_swept": 8,
+  "consumers_dirty": 0,
+  "blocker_found_and_closed": "assets/pen-game-resources.json game lead carried the unreachable out-of-stock line; sync-current-prep-game.mjs only rewrites the #pen-game-ops details block, so nothing regenerated it and check-pen-market-game.mjs never opens that file",
+  "per_needle_hits": "all zero",
+  "measured_on": "long_nopath-dewrap.html (the de-wrapped published body, not the local source)"
+ },
+ "not_done_in_this_round": [
+  "no VM publish — Codex executes it; this lane wrote nothing to the VM and only read over ssh",
+  "no commit, no push, no subagents, no edits to any tracked source file",
+  "no human rehearsal, no timing, no projector",
+  "assets/pen-game-resources.json is still outside every gate's read list, so the deleted line can be written back without anything going red",
+  "check-shipped-materials.mjs / check-current-course-sync.mjs:55 / check-content-seams.mjs:85 are red on publishing-metadata drift; Codex closes them with the post-publish readback"
+ ]
+}

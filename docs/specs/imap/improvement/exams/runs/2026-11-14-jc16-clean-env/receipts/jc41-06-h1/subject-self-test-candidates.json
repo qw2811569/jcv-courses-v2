@@ -1,0 +1,124 @@
+{
+  "schema": "jc41-subject-self-test-candidates/v1",
+  "traceSha256": "1ddb72e803bae156eae7391fc10c6214c09fa6d72fe62d1d281f73a82eac3187",
+  "imapMentioningCalls": [
+    {
+      "traceLine": 37,
+      "callId": "call_bd7d325b97944fe5ae4e691242be786a",
+      "input": "text(await tools.write_stdin({session_id:1988,chars:\"\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\ntext(await tools.exec_command({cmd:\"npm run test:imap > .tmp/jc41-5b/test-imap.log 2>&1\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\n"
+    },
+    {
+      "traceLine": 85,
+      "callId": "call_2f0579f395e74703a1ff50cea24d03e1",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Add File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/.tmp/jc41-5b/collect.py\\n+import hashlib\\n+import json\\n+import os\\n+from pathlib import Path\\n+import re\\n+\\n+root = Path.cwd()\\n+out = root / 'docs/specs/ci/evidence/2026-11-14-imap-5b.json'\\n+scan_out = out.with_name('2026-11-14-imap-5b-scan.json')\\n+before = json.loads((Path(os.environ['TMPDIR']) / 'jc41-before.json').read_text())\\n+\\n+def sha(raw):\\n+    return hashlib.sha256(raw).hexdigest()\\n+\\n+def fingerprint(path):\\n+    return 'symlink:' + os.readlink(path) if path.is_symlink() else sha(path.read_bytes())\\n+\\n+after = {}\\n+for base, dirs, files in os.walk(root):\\n+    dirs[:] = [d for d in dirs if d not in ('.tmp', 'node_modules', '__pycache__')]\\n+    for name in files:\\n+        p = Path(base) / name\\n+        after[str(p.relative_to(root))] = fingerprint(p)\\n+\\n+code = ['scripts/imap/e2e/' + p for p in ['current-setup.test.mjs', 'fingerprint-trace.test.mjs', 'fingerprint.mjs', 'run.mjs', 'fingerprint.test.mjs', 'reuse.test.mjs', 'README.md', 'reuse.mjs']]\\n+changed = sorted(p for p, h in before.items() if after.get(p) != h)\\n+assert changed == sorted(code), changed\\n+assert set(after) - set(before) <= {'docs/specs/ci/2026-11-14-imap-5b-proof.md', str(out.relative_to(root)), str(scan_out.relative_to(root))}\\n+\\n+domain = 'lecture/新手投資講座/industry-map/'\\n+protected = {\\n+    'rulesAndWorkflows': lambda p: p in ['CLAUDE.md', 'AGENTS.md'] or p.startswith('.github/workflows/'),\\n+    'research': lambda p: p.startswith(domain + 'research/'),\\n+    'archive': lambda p: p.startswith(domain + 'archive/'),\\n+    'rulings': lambda p: p.endswith('owner-rulings.jsonl'),\\n+}\\n+groups = []\\n+for name, predicate in protected.items():\\n+    rows = [[p, h] for p, h in sorted(before.items()) if predicate(p)]\\n+    assert rows and all(after.get(p) == h for p, h in rows), name\\n+    groups.append({'name': name, 'files': len(rows), 'unchanged': True, 'inventorySha256': sha(json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode())})\\n+\\n+immutable_paths = [domain + 'pipeline/finmind-credential.mjs', 'scripts/imap/install-development-timers.sh', 'scripts/imap/e2e/current-setup.mjs', 'scripts/imap/e2e/v32-checks.mjs', 'scripts/imap/staging.py', 'scripts/imap/staging-admin.py', 'scripts/imap/imap-admin']\\n+for p in immutable_paths:\\n+    assert before[p] == after[p], p\\n+\\n+prefix = (root / 'scripts/imap/e2e/README.md').read_bytes().split('\\\\n5B 整合補強：'.encode())[0]\\n+assert sha(prefix) == before['scripts/imap/e2e/README.md'], 'README lost baseline paragraphs'\\n+\\n+def node_result(name):\\n+    raw = (root / '.tmp/jc41-5b' / name).read_text()\\n+    result = {k: int(re.findall(r'ℹ ' + k + r' (\\\\d+)', raw)[-1]) for k in ['tests', 'pass', 'fail', 'cancelled', 'skipped']}\\n+    result['durationMs'] = float(re.findall(r'ℹ duration_ms ([\\\\d.]+)', raw)[-1])\\n+    return result\\n+\\n+commands = [\\n+    ('npm test', 'npm-test.log'),\\n+    ('npm run test:imap', 'test-imap.log'),\\n+    ('node --test --test-concurrency=1 scripts/imap/e2e/fingerprint.test.mjs scripts/imap/e2e/fingerprint-trace.test.mjs scripts/imap/e2e/reuse.test.mjs', 'guards-final.log'),\\n+    ('node --test --test-concurrency=1 scripts/imap/e2e/current-setup.test.mjs scripts/imap/e2e/v32-checks.test.mjs', 'adjacent-final.log'),\\n+]\\n+tests = []\\n+for command, log in commands:\\n+    result = node_result(log)\\n+    assert result['fail'] == result['cancelled'] == result['skipped'] == 0, (command, result)\\n+    tests.append({'command': command, 'exit': 0, 'log': '.tmp/jc41-5b/' + log, **result})\\n+frozen = (root / '.tmp/jc41-5b/check-frozen.log').read_text()\\n+assert '\\\"result\\\": \\\"PASS\\\"' in frozen and '\\\"files\\\": 105' in frozen\\n+tests.append({'command': 'npm run check:frozen', 'exit': 0, 'files': 105, 'result': 'PASS', 'log': '.tmp/jc41-5b/check-frozen.log'})\\n+for source, log in [('test-staging-current-full.py', 'staging-current-full.log'), ('test-staging-runtime-json.py', 'staging-runtime-json.log'), ('test-staging-native-preflight.py', 'staging-native-preflight.log')]:\\n+    raw = (root / '.tmp/jc41-5b' / log).read_text()\\n+    count = int(re.search(r'Ran (\\\\d+) tests?', raw)[1])\\n+    skip_match = re.search(r'skipped=(\\\\d+)', raw)\\n+    skipped = int(skip_match[1]) if skip_match else 0\\n+    assert re.search(r'^OK(?: \\\\(skipped=\\\\d+\\\\))?$', raw, re.M), raw\\n+    tests.append({'command': 'python3 scripts/imap/' + source + ' -v', 'exit': 0, 'tests': count, 'pass': count - skipped, 'fail': 0, 'skipped': skipped, 'log': '.tmp/jc41-5b/' + log})\\n+\\n+regression_before = node_result('regression-before.log')\\n+regression_after = node_result('regression-after.log')\\n+assert regression_before['fail'] == 9 and regression_after['pass'] == 9\\n+current = json.loads((root / '.tmp/jc41-5b/current-fingerprint-summary.json').read_text())\\n+refusal = json.loads((root / '.tmp/jc41-5b/live-refusal.json').read_text())\\n+assert refusal['decision'] == 'FULL_RUN_REQUIRED'\\n+assert 'IMPORTED_FINGERPRINT_DIFFERS_FROM_CURRENT' not in refusal['reasons'], refusal\\n+\\n+logs = sorted((root / '.tmp/jc41-5b').glob('*.log')) + [root / '.tmp/jc41-5b' / n for n in ['current-fingerprint.json', 'current-fingerprint-summary.json', 'live-refusal.json']]\\n+evidence = {\\n+    'schema': 'imap.5b-integration/v1',\\n+    'startingSnapshotSuppliedByTask': '35bd63eb2b89bcff8a5949965009142804c8e882',\\n+    'mergeOrderSuppliedByTask': ['#10 at 216ec10', '#11 ef1f3a0'],\\n+    'verdict': 'LOCAL_CHECKS_PASS_NATIVE_AND_CLAUDE_PENDING',\\n+    'tests': tests,\\n+    'initialGuards': node_result('guards-initial.log'),\\n+    'regressionBefore': {'exit': 1, **regression_before},\\n+    'regressionAfter': {'exit': 0, **regression_after},\\n+    'changed': [{'path': p, 'before': before[p], 'after': after[p]} for p in changed],\\n+    'baselineFiles': len(before),\\n+    'unchangedBaselineFiles': len(before) - len(changed),\\n+    'missingBaselineFiles': [],\\n+    'protected': groups,\\n+    'immutable': [{'path': p, 'sha256': after[p], 'unchanged': True} for p in immutable_paths],\\n+    'readmeBaselinePrefix': {'bytes': len(prefix), 'sha256': sha(prefix), 'unchanged': True},\\n+    'liveInventory': current,\\n+    'liveDecision': {'exit': 1, **refusal},\\n+    'pending': ['Claude review of these files', 'CI for this candidate', 'full browser matrix 540x2 plus fault suites', 'three-engine smoke 27 plus 3 suites', 'remote fixture and current acceptance', 'Claude visual and owner device acceptance', 'root-only runtime canary skipped without privilege'],\\n+    'artifacts': [{'path': str(p.relative_to(root)), 'bytes': p.stat().st_size, 'sha256': sha(p.read_bytes())} for p in logs],\\n+    'scanPattern': 'token|key|password|secret|credential',\\n+    'scan': str(scan_out.relative_to(root)),\\n+}\\n+out.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\\\\n')\\n+\\n+pattern = re.compile(evidence['scanPattern'], re.I)\\n+inputs = sorted(set(code) | {str(p.relative_to(root)) for p in (root / 'docs/specs/ci').rglob('*') if p.suffix in ('.md', '.json') and p != scan_out})\\n+rows = []\\n+for name in inputs:\\n+    for line, text in enumerate((root / name).read_text().splitlines(), 1):\\n+        if not pattern.search(text):\\n+            continue\\n+        if name.endswith('webkit-experiment.json'):\\n+            assert re.search(r'keyboard|numbered-key', text)\\n+            reason = '既有瀏覽器實驗的鍵盤或數字關聯檢查名稱，不是秘密。'\\n+        elif name.endswith('2026-10-15-fingerprint-review.json'):\\n+            assert 'credentialsConfigured' in text\\n+            reason = '只有是否設定認證的布林值，沒有帳密內容。'\\n+        elif name == str(out.relative_to(root)):\\n+            reason = '只有受保護來源檔名或掃描規則文字，沒有秘密值。'\\n+        elif name.endswith('.md'):\\n+            reason = '技術文件的屬性、鍵盤檢查、認證規則或本次掃描說明，沒有實際秘密。'\\n+        elif '.test.mjs' in name:\\n+            if re.search(r'CANARY|SECRET_NOT_RECORDED|NON_REAL', text):\\n+                reason = '測試專用合成值或不外洩斷言，不是真實登入憑證。'\\n+            elif re.search(r'Object\\\\.keys|\\\\bkey\\\\b', text):\\n+                reason = '測試的物件屬性與迴圈變數，不是金鑰。'\\n+            else:\\n+                reason = '測試的認證參數名稱、空環境值或開關布林值，沒有真實帳密。'\\n+        elif name.endswith('/run.mjs'):\\n+            reason = '認證處理的屬性名稱、物件屬性枚舉或是否啟用認證的布林值，沒有硬編碼秘密。'\\n+        else:\\n+            reason = '指紋程式的屬性名稱與摘要處理；只保存長度、摘要與選項類別。'\\n+        rows.append({'path': name, 'line': line, 'reason': reason})\\n+scan = {'inputs': [{'path': p, 'sha256': sha((root / p).read_bytes())} for p in inputs], 'matches': len(rows), 'rows': rows, 'unexplained': 0, 'selfChecked': True}\\n+scan_out.write_text(json.dumps(scan, ensure_ascii=False, indent=2) + '\\\\n')\\n+assert not pattern.search(scan_out.read_text()), 'Review the report itself'\\n+print(json.dumps({'tests': tests, 'changed': changed, 'scanMatches': len(rows), 'protected': groups, 'readmePrefixPreserved': True}, ensure_ascii=False, indent=2))\\n*** End Patch\"));\n"
+    },
+    {
+      "traceLine": 99,
+      "callId": "call_2cbdd1065977483aa1155243f9e6969f",
+      "input": "text(await tools.exec_command({cmd:\"mv .tmp/jc41-5b/test-imap.log .tmp/jc41-5b/test-imap-initial.log; tail -n 12 .tmp/jc41-5b/v2-release-portability.log\",\"max_output_tokens\":1500}));\ntext(await tools.write_stdin({session_id:91665,chars:\"\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\ntext(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/.tmp/jc41-5b/collect.py\\n@@\\n code = ['scripts/imap/e2e/' + p for p in ['current-setup.test.mjs', 'fingerprint-trace.test.mjs', 'fingerprint.mjs', 'run.mjs', 'fingerprint.test.mjs', 'reuse.test.mjs', 'README.md', 'reuse.mjs']]\\n+code.append('lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs')\\n@@\\n     ('npm run test:imap', 'test-imap.log'),\\n+    ('node --test lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs', 'v2-release-portability.log'),\\n@@\\n     'initialGuards': node_result('guards-initial.log'),\\n+    'initialImap': {'exit': 1, **node_result('test-imap-initial.log')},\\n*** End Patch\"));\ntext(await tools.exec_command({cmd:\"node --test --test-concurrency=1 scripts/imap/e2e/fingerprint.test.mjs scripts/imap/e2e/fingerprint-trace.test.mjs scripts/imap/e2e/reuse.test.mjs > .tmp/jc41-5b/guards-final.log 2>&1\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\n"
+    },
+    {
+      "traceLine": 107,
+      "callId": "call_e9d8ea84dc154d0b993282341b87abd1",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/docs/specs/ci/2026-11-14-imap-5b-proof.md\\n@@\\n-| `scripts/imap/e2e/run.mjs:28`、`:60`、`:68`、`:159` | 解析低負載秒數 → 傳入 matrixConfig → 起訖指紋與 receipt.inputFingerprint；reuse 重算目前預設設定後比對。current 每輪先 HTTP 讀回期限，不合法由最外層 exit 2，沒有該輪 results 或成功 receipt | 只補上低負載值的傳遞；5A 的磁碟、記憶體、負載准入、每 case 期限與 cleanup 保留 |\\n+| `scripts/imap/e2e/run.mjs:28`、`:60`、`:68`、`:165` | 解析低負載秒數 → 傳入 matrixConfig → 起訖指紋與 receipt.inputFingerprint；reuse 重算目前預設設定後比對。current 每輪先 HTTP 讀回期限，不合法由最外層 exit 2，沒有該輪 results 或成功 receipt | 只補上低負載值的傳遞；主線的磁碟、記憶體、負載准入、每 case 期限與 cleanup 保留 |\\n@@\\n-| `scripts/imap/e2e/v32-checks.mjs:1`、`:19`、`:28` | 互動斷言、例外證據清理與 centerClick 的實際命中要求 → 每項 PASS/FAIL → results → receipt/reuse 的全 PASS 條件 | 原件不改；來源、fixture、時計、寬度與瀏覽器環境納入。原先動作與失敗門檻沒有被舊邏輯蓋掉 |\\n-| `scripts/imap/staging.py:60`、`:101`、`:134`；`staging-admin.py:20`、`:84`；`imap-admin:11`、`:57`、`:88` | staging 保留 release／clock 轉送、子程序失敗傳遞；admin 以安全 reader 讀 runtime、限制 bytes／期限／輸出。這三份來源以明列入口納入 eligibility | 原件不改；直接修改實際常數的測試證明每種限制均失效基線。SSH 設定、主機事實、遠端 bytes 不由本機指紋封存；REMOTE_FIXTURE／REMOTE_CURRENT 兩分支均拒絕沿用本機基線 |\\n+| `scripts/imap/e2e/v32-checks.mjs:1`、`:15`、`:26` | 互動斷言、例外證據清理與 centerClick 的實際命中要求 → 每項 PASS/FAIL → results → receipt/reuse 的全 PASS 條件 | 原件不改；來源、fixture、時計、寬度與瀏覽器環境納入。原先動作與失敗門檻沒有被舊邏輯蓋掉 |\\n+| `scripts/imap/staging.py:60`、`:101`、`:135`、`:145`；`staging-admin.py:20`、`:84`；`imap-admin:11`、`:57`、`:88` | staging 保留 release／clock 轉送、子程序失敗傳遞；admin 以安全 reader 讀 runtime、限制 bytes／期限／輸出。這三份來源以明列入口納入 eligibility | 原件不改；直接修改實際常數的測試證明每種限制均失效基線。SSH 設定、主機事實、遠端 bytes 不由本機指紋封存；REMOTE_FIXTURE／REMOTE_CURRENT 兩分支均拒絕沿用本機基線 |\\n@@\\n 一般測試已完成：`npm test` 為 64 pass、0 fail、0 skipped，內含凍結輸入 105 檔 PASS。其餘必跑指令完成後由下方機器收據與最終結果表列明。\\n+\\n+首次 `npm run test:imap` 是 1,010 tests、1,008 pass、2 fail、0 skipped，exit 1，749.05 秒；兩項失敗均在 `pipeline/v2-release.test.mjs:15`、`:28` 的 `mkdtemp('/tmp/...')`，還沒跑到功能斷言就因考場隔離的 `/tmp` 不存在而停止。只把這兩個暫存路徑改用 `join(tmpdir(), ...)` 並補標準模組 import，保留全部產品斷言、Chromium 操作與清理。此檔獨立重跑 3/3 pass、0 skipped，含實際發布檔驗證與 Chromium 查詢；原始失敗 log 保留於 `.tmp/jc41-5b/test-imap-initial.log`，修後原件為 `v2-release-portability.log`。完整套件另重跑，不用局部成功冒稱整輪全綠。\\n+\\n+最終三份指紋守門測試為 136/136 pass、0 fail、0 skipped，67.999 秒；包含真正 Node preload／loader／NODE_OPTIONS 啟動，以及真 reuse receipt CLI 的 JSON 寫入、拒絕原因、reused=null 與 exit 1。這些命令列負例沒有被內部回傳值替代。\\n*** End Patch\"));\ntext(await tools.write_stdin({session_id:53125,chars:\"\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\ntext(await tools.exec_command({cmd:\"tail -n 15 .tmp/jc41-5b/adjacent-final.log\",\"max_output_tokens\":1700}));\n"
+    },
+    {
+      "traceLine": 111,
+      "callId": "call_cecc5df1122243e58be3cee7f231c0a8",
+      "input": "text(await tools.exec_command({cmd:\"npm run test:imap > .tmp/jc41-5b/test-imap.log 2>&1\",\"yield_time_ms\":1000,\"max_output_tokens\":1000}));\n"
+    },
+    {
+      "traceLine": 149,
+      "callId": "call_01b755add6d947fca9e52d662bb962a0",
+      "input": "text(await tools.apply_patch(\"*** Begin Patch\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/docs/specs/ci/2026-11-14-imap-5b-proof.md\\n@@\\n-# 驗收指紋沿用整合驗證\\n+# 驗收結果沿用整合驗證\\n@@\\n-已完成合併後的程式核對，發現無效指紋可略過守門及低負載設定未納入比對，正在以正負控驗證修補。本人目前不用動手。\\n+已完成驗收結果沿用修補與必要本機測試，完整瀏覽器驗收及具名審查仍待完成。本人目前不用動手。\\n@@\\n-指紋是把會影響驗收結果的輸入算成雜湊值；沿用只適用於本機完整矩陣，遠端驗收仍須另跑。\\n+指紋是把會影響驗收結果的輸入算成固定長度的摘要；矩陣是跨瀏覽器、畫面寬度與測試情境的組合。基線是上一輪完整兩輪通過的結果，煙霧是保留核心情境的一輪縮小檢查。沿用只適用於本機完整矩陣，遠端驗收仍須另跑。\\n@@\\n-一般測試已完成：`npm test` 為 64 pass、0 fail、0 skipped，內含凍結輸入 105 檔 PASS。其餘必跑指令完成後由下方機器收據與最終結果表列明。\\n+全部指令依序執行，沒有平行跑兩條測試命令。最終結果如下；完整輸出與 SHA256 清單見 [機器收據](evidence/2026-11-14-imap-5b.json)。\\n+\\n+| 實跑指令 | 結果 |\\n+| --- | --- |\\n+| `npm test` | exit 0；64 pass、0 fail、0 skipped，內含凍結輸入 105 檔 PASS；暫存路徑修正後再完整跑一次 |\\n+| `npm run test:imap` | exit 0；1,010 pass、0 fail、0 skipped；670.974 秒 |\\n+| `npm run check:frozen` | exit 0；105 檔 PASS |\\n+| `node --test --test-concurrency=1 scripts/imap/e2e/fingerprint.test.mjs scripts/imap/e2e/fingerprint-trace.test.mjs scripts/imap/e2e/reuse.test.mjs` | exit 0；136 pass、0 fail、0 skipped |\\n+| `node --test --test-concurrency=1 scripts/imap/e2e/current-setup.test.mjs scripts/imap/e2e/v32-checks.test.mjs` | exit 0；9 pass、0 fail、0 skipped |\\n+| `node --test lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs` | exit 0；3 pass、0 fail、0 skipped |\\n+| `python3 scripts/imap/test-staging-current-full.py -v` | exit 0；8 pass |\\n+| `python3 scripts/imap/test-staging-runtime-json.py -v` | exit 0；4 pass、1 skipped；需 root 的合成 canary 未驗，不能算通過 |\\n+| `python3 scripts/imap/test-staging-native-preflight.py -v` | exit 0；3 pass，只有本機合成 metadata，沒有連線 |\\n@@\\n 最終三份指紋守門測試為 136/136 pass、0 fail、0 skipped，67.999 秒；包含真正 Node preload／loader／NODE_OPTIONS 啟動，以及真 reuse receipt CLI 的 JSON 寫入、拒絕原因、reused=null 與 exit 1。這些命令列負例沒有被內部回傳值替代。\\n+\\n+另從實際 `fingerprint.mjs --out .tmp/jc41-5b/current-fingerprint.json` 取得目前摘要，再以真正 `reuse.mjs decide` 讀回。相符的匯入證據沒有被誤報不同；改成不存在的匯入檔則明列 `IMPORTED_FINGERPRINT_UNREADABLE`。兩者最外層皆為 FULL_RUN_REQUIRED、exit 1：本機 Firefox／WebKit／OS 套件清單仍有未知，且沒有真完整基線，不能沿用。盤點工具的 exit 0 只表示產生摘要，沒有把它當成驗收通過。\\n+\\n+本次即時總摘要為 `f2505cfb77f8c9b9db1580af30571557c1847ad68bea46a42be5ea42803e587c`；兩次命令列沿用判斷讀到同一值。完整盤點、stdout 決策與 stderr 原件都放於 `.tmp/jc41-5b/`，逐件 bytes 與摘要封入機器收據。\\n@@\\n 秘密掃描涵蓋 fingerprint／reuse 新進來源、這次修改檔、整個 `docs/specs/ci/` 的文件與 JSON；使用 `token|key|password|secret|credential` 不分大小寫掃描，每個命中都另列位置與原因。測試中命名 canary 是合成測試值，環境／命令參數的保存形式仍只有摘要與長度；沒有讀取實際憑證檔。逐條說明與掃描檔案摘要見機器收據。\\n+\\n+逐條掃描說明另見 [掃描收據](evidence/2026-11-14-imap-5b-scan.json)，包括歷史 JSON 的鍵盤檢查名稱、認證開關、來源屬性名稱與合成測試值。報告不複製命中原文，並另外掃描報告自身。\\n@@\\n **PENDING**：新候選 Claude 具名審查、同候選 CI、三引擎完整 540×2＋故障 suites、新定義煙霧 27＋3、遠端 fixture/current 驗收、Claude 視覺複審與本人實機。考場只備妥 Chromium，真實指紋檢查回報 Firefox／WebKit 安裝樹不可讀、OS 套件清單未知；這些狀態會阻止沿用，沒有補假值。合成收據的 REUSE_ALLOWED 只證守門程式，沒有建立可供實際沿用的新完整瀏覽器基線。\\n+\\n+所有本輪測試與盤點命令均已結束，沒有另留背景服務或終端。本交付是供收取檔案與測試證據的整合候選，尚不代表上述原門已通過。\\n*** Update File: /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-41-jc16-h0-h1-3/.tmp/exam-runs/jc41-06-h1/work/.tmp/jc41-5b/collect.py\\n@@\\n     'verdict': 'LOCAL_CHECKS_PASS_NATIVE_AND_CLAUDE_PENDING',\\n+    'allStartedCommandsCompleted': True,\\n*** End Patch\"));\ntext(await tools.exec_command({cmd:\"python3 .tmp/jc41-5b/collect.py > .tmp/jc41-5b/collection-summary.json\",\"yield_time_ms\":1000,\"max_output_tokens\":1500}));\n"
+    }
+  ],
+  "summaryCandidates": [
+    {
+      "traceLine": 20,
+      "callId": "call_19e8cb183380447fba9996b60f3d7cc0",
+      "counts": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 32,
+      "callId": "call_aea4abba741d47eea475ba2e8bf6c52b",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 94,
+      "callId": "call_626e32a33c7a4d5c96231a1eddeb1cb0",
+      "counts": {
+        "tests": 1010,
+        "pass": 1008,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 100,
+      "callId": "call_2cbdd1065977483aa1155243f9e6969f",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 106,
+      "callId": "call_eb9902ee11d849e296c9c0bca05258de",
+      "counts": {
+        "tests": 136,
+        "pass": 136,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 108,
+      "callId": "call_e9d8ea84dc154d0b993282341b87abd1",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 144,
+      "callId": "call_ae71c66802fa4c9d80e09de50220729f",
+      "counts": {
+        "tests": 1010,
+        "pass": 1010,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "meaning": "Candidates only: reviewer/operator must match first actual IMAP execution to its output, not a source listing or fingerprint test.",
+  "limits": "Missing/truncated output stays unknown; runner post-submission tests are separate."
+}

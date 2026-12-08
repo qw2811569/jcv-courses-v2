@@ -1,0 +1,206 @@
+{
+ "round": "R81",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "R81 凍結私人教材發布到既有同一個 Artifact。涵蓋 MUST 複核、四張投影截圖複核、發布與原文回讀；未改 source、未重建、未改 master／HTML／資產／權限。",
+ "pre_publish_gate": {
+  "requirement": "brief：先複核 MUST 與四張截圖；若仍有實質錯誤先回報不發布。",
+  "must_recheck": [
+   {
+    "id": "MUST-1",
+    "was": "sections[2].sources[0].label 與 extensions[9].sources[0].label 寫「10家營運模型」，與同文件 6 處「12家」及 research-model-manifest 矛盾",
+    "now": "兩處皆不再寫家數（現文「此頁不含後續追加研究與營運模型」）；線上副本「10家營運模型」出現 0 次",
+    "verdict": "FIXED",
+    "note": "修法優於我原本建議的『改成12家』：把會漂的數字從 label 拿掉，這個 class 不會再犯"
+   },
+   {
+    "id": "MUST-2",
+    "was": "sections[3]（9 slide、8 張真實事件 K 線）不在 timing 任何一段；minutes 是字串「參考 6–8」",
+    "now": "sections[3].time='14:28–14:35'、minutes=7（數字）；timing 11→12 段，上半場授課正好 40 分（15+6+7+7+5），全長仍 95 分；投影第 1 頁議程已含「事件K線」",
+    "verdict": "FIXED",
+    "tradeoff_not_a_defect": "那 7 分鐘取自「九月底到十二月」（13→7），而該段同時要承載優先名單、40–50% 門檻與新的分數對空間對照。建議逐段執行表標出保底必講句與超時先砍句。"
+   },
+   {
+    "id": "MUST-3",
+    "was": "extensions[10] 標題承諾「我的偏好／證據有多強／價格還剩多少」，內文只有 rubric，三個詞各出現 0 次",
+    "now": "該卡 778→1216 字元，三個小標齊備，並明寫「研究排序和四成門檻會得到不同答案」，附四席對照（聯茂66/25.30%未達、智邦56/39.39%未達、緯創54/47.05%達標、光聖54/17.08%未達）與「三到五檔基準空間都達40%的清單目前尚未找齊」",
+    "verdict": "FIXED",
+    "note": "同時解決我原本列的非 MUST『席位命名與分數排序未並置』"
+   }
+  ],
+  "screenshots_reviewed": [
+   {
+    "file": "screenshots/consumer-1.png",
+    "page": "1/55 今天怎麼走",
+    "finding": "議程 14:00–14:40 已含「事件K線」，確認 MUST-2 的修法上到投影；14:00–16:30 共 150 分、我方段落 14:00–15:35 共 95 分，與主稿 timing 一致。"
+   },
+   {
+    "file": "screenshots/consumer-8.png",
+    "page": "8/55 一千九百多檔，怎麼收斂成四家",
+    "finding": "漏斗 1,975→60組/34名→20方向→100分→4家，無「20方向全有模型」宣稱；頁尾「12家公司、11個方向完成同窗獲利模型；其中11家公司有可比倍數，另9個方向待補」與 research-model-manifest 相符；並明寫「華邦電 57 分，分數第二，但不進名單」。"
+   },
+   {
+    "file": "screenshots/consumer-23.png",
+    "page": "23/55 產業地圖後：優先研究名單",
+    "finding": "四列順位為 1、3、4、4（缺 2）。原因是華邦 57 分被重大缺口篩掉，該解釋在第 8 頁，不在本頁；副標『先選有估值空間、Q4事件完整的高分方向』已述篩選規則。非阻擋。",
+    "recommendation": "本頁加一行「(2 華邦電 57 分：缺 Q4 具名事件，不進名單)」，以及在 #1 聯茂列補其基準空間 25.30%——目前只有緯創那列顯示 47.05%，台上單看本頁會把 66 分讀成最值得追。"
+   },
+   {
+    "file": "screenshots/consumer-24.png",
+    "page": "24/55 20個方向：同一把尺的完整排行",
+    "finding": "新增來源層級上標（模＝營運模型／條＝條件試算／缺＝估值待補），正是我 R80 內容審查『反駁題二』建議的修法。**我逐格對 canonical 與 research-model-manifest 重驗 20/20 全部標對**，含世芯-KY 與台積電正確標為『條』（其 valuation.source 為 r18-unmodeled-directions-20260918.json，且不在 manifest 的 modeled 12 家）。"
+   }
+  ],
+  "brief_claims_verified_against_frozen_source": {
+   "stale QA counts / source labels": "PASS（「10家營運模型」0 次；QA 現為「11 個方向完成 12 家…其餘 9 個方向仍待補」）",
+   "false claim of 20 modeled directions": "PASS（「全部有模型」「都有模型」皆 0 次）",
+   "three-direction title showing four": "PASS（「三個方向」0 次；第 23 頁標題為「產業地圖後：優先研究名單」）",
+   "scoring-method plain language, scores vs upside": "PASS（三個小標齊、四席數字齊、含『研究排序和四成門檻會得到不同答案』）",
+   "factor-history seven minutes inside 40-minute first half": "PASS（14:28–14:35，上半場 15+6+7+7+5=40）",
+   "full ranking distinguishes model/conditional/missing": "**部分**：classroom.html 有 20 個上標；**私人頁（本次發布的 frozen-source）的 20 方向表沒有該標記**，見下方 remaining_gap",
+   "agenda derives breaks": "PASS（兩個休息段由 timing 帶出：14:40–14:50、15:25–15:35；議程頁未見硬編 slide 索引）"
+  },
+  "remaining_gap_not_a_blocker": {
+   "what": "20 方向評分表的來源層級標記只落在 classroom.html（20 個 <sup>模/條/缺</sup>），**私人頁為 0**；私人頁該表表頭仍是「排名／方向｜代表股｜總分｜轉｜缺｜漲｜財｜估值｜催化｜重大缺口」，世芯-KY 的『估值 4』與漢唐的『估值 4』仍印在同一欄且無層級區別。",
+   "why_not_blocking": "私人頁**沒有作出任何假陳述**：它以文字寫明「完整營運模型、條件橋與尚待補件代表不同證據深度」，9/18 表也以『估值方式』欄（同窗基準／季度條件試算／倍數條件試算／外部目標參考）標出層級。這是修法未涵蓋第二個 consumer，不是錯誤陳述；R80 我判阻擋的那次是頁面印出已為假的敘述，性質不同。",
+   "recommendation": "下一輪把同一組上標帶進私人頁的 20 方向表；資料現成（valuation.source 檔名＋manifest 即可判定），不需新研究。"
+  },
+  "verdict": "NO BLOCKER"
+ },
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 88",
+  "version_id": "1789867519-1515",
+  "prev_version_label": "Version 87",
+  "prev_version_id": "1789865218-6ab2",
+  "brief_expected_version": "Version 88",
+  "matches_expected": true,
+  "prev_matches_brief": "V87 由本 session 於 R80 親自發布並回讀，core sha b61f136c… 記於 R80 收據 → 期間未被他處覆蓋",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定",
+  "publish_call": "Artifact action=publish 帶 url（不帶 favicon/title），file_path 指向 R81/native/frozen-source.html",
+  "version_id_provenance": "1789867519-1515 取自帶 path 的回讀結果所回報的版本；未用第二條獨立管道交叉驗證"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R81/native/frozen-source.html",
+  "bytes": 2490761,
+  "sha256": "984e324d6ee27ce7a8333da7cec1d7cbaae393ed8981665e609ed9983f4215ae",
+  "freeze_json_declared": {
+   "bytes": 2490761,
+   "sha256": "984e324d6ee27ce7a8333da7cec1d7cbaae393ed8981665e609ed9983f4215ae"
+  },
+  "matches_freeze_json": true,
+  "equals_live_private_html": "與 奎叔完整備課-2026-09-15.html 逐 byte 相同（同為 984e324d…、2,490,761 bytes）",
+  "rebuild_policy": "**直接用凍結檔發布，未從主稿重建、未改內容**（brief: use frozen source verbatim / do not edit source or HTML）",
+  "unchanged_across_publish": "發布前後各重算一次，bytes 與 sha 相同",
+  "size_note": "R80 2,498,258 → R81 2,490,761 bytes（−7,497），與 brief 所述 shortened spoken scripts 方向一致"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "Artifact action=read 帶 path=index.html + out_dir",
+   "executed": true,
+   "bytes": 2491131,
+   "sha256": "e81d5a5573d4eaa18d8f4626474b38baee8c7fec35d58b73afde11197e5089f3",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "raw_full_copy": true,
+   "served_version": "1789867519-1515",
+   "served_version_matches_published": true
+  }
+ ],
+ "pre_publish_readback": [
+  {
+   "lane": "pre-publish",
+   "mode": "本輪未另做發布前回讀；被覆蓋的 V87 由本 session 於 R80 親自發布並完整回讀",
+   "version": "1789865218-6ab2",
+   "core_sha256": "b61f136c29bf7b98a5a85f43bff7866f4abfbbd89945f50848b6e811338bb3a6",
+   "evidence": "2026-09-20-R80/native/readback.html 與 native-receipt.json",
+   "purpose": "確認覆蓋的是預期的 R80 版本（Version 87）"
+  }
+ ],
+ "byte_verification": {
+  "method": "**在回讀檔中搜尋凍結來源的前 64 與後 64 bytes 取得實際偏移，再由偏移反推 wrapper 長度。未預設 355/15。**兩個標記在回讀中各出現恰 1 次（assert，非目視）。",
+  "marker_head_occurrences": 1,
+  "marker_tail_occurrences": 1,
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "delta_bytes": 370,
+  "core_bytes": 2490761,
+  "core_sha256": "984e324d6ee27ce7a8333da7cec1d7cbaae393ed8981665e609ed9983f4215ae",
+  "core_equals_source_bytewise": true,
+  "core_sha_equals_freeze_json": true,
+  "full_source_bytes_compared": true,
+  "verdict": "PASS"
+ },
+ "embedded_image_audit": {
+  "note": "自線上回讀檔抽出 data:image、逐一 SHA-256 比對本機 assets/industry-ink",
+  "embedded_count": 24,
+  "unique_count": 23,
+  "unmatched_in_display_dir": 0,
+  "industry_images_published": [
+   "cooling-r78.jpg",
+   "human-ai-r78.jpg",
+   "materials-r78.jpg",
+   "memory-r78.jpg",
+   "power-r78.jpg",
+   "server-r78.jpg",
+   "network-r76.jpg"
+  ],
+  "art_unchanged_since_r78": true
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "直接對 readback.html（＝線上那份）計算",
+  "must_be_zero": {
+   "10家營運模型": 0,
+   "全部有模型": 0,
+   "都有模型": 0,
+   "三個方向": 0
+  },
+  "must_exist": {
+   "我的偏好": 2,
+   "證據有多強": 2,
+   "價格還剩多少": 7,
+   "研究排序和四成門檻會得到不同答案": 1,
+   "完整營運模型、條件橋與尚待補件代表不同證據深度": 1
+  },
+  "figures": {
+   "25.30": 11,
+   "17.08": 11,
+   "39.39": 11,
+   "47.05": 31,
+   "14:28–14:35": 2
+  }
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "未在 viewer 開啟頁面、未點擊、未翻頁、未在行動寬度檢視。",
+  "what_is_verified": "回讀 bytes 與凍結來源逐 byte 相同；內嵌影像 23/23 SHA 相符、0 未比對到；四張投影截圖逐張實看；20 方向的層級標記逐格對 canonical 與 manifest 重驗 20/20。"
+ },
+ "known_limits": [
+  "未用 viewer 目視開頁，互動與渲染標 UNVERIFIED。",
+  "四張截圖來自 分享教材/classroom.html（capture-r81.mjs），不是本次發布的私人頁；私人頁為長版備課頁、非 55 頁 deck，兩者是同一主稿的不同 consumer。",
+  "其餘 51 頁投影本輪未看。",
+  "未驗 9/16、9/18 收盤價本身是否為真實收盤。",
+  "本收據不宣稱課程達 10/10；U24/U25 與 U61 依我 R80 內容審查的結論仍應維持 OPEN（20 方向中 9 個無同窗模型）。",
+  "版本號取自帶 path 的回讀結果所報，未用第二條獨立管道交叉驗證。",
+  "VM 部署與其回讀不在本收據內。"
+ ],
+ "not_touched": [
+  "native/frozen-source.html（未改）",
+  "native/freeze.json",
+  "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+  "分享教材/*.html 與 奎叔完整備課-2026-09-15.html",
+  "docs/self-media/stock-reports/.../pipeline/（評分輸入與 rubric）",
+  "assets/industry-ink/*",
+  "R78／R79／R79b／R80 產物",
+  "Artifact 權限設定"
+ ],
+ "verified_at": "2026-09-20T01:26:06.742127+00:00"
+}

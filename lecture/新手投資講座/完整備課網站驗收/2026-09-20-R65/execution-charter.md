@@ -1,0 +1,5 @@
+# R65 發布範圍
+使用者已授權教材同步。沿用R64已審靜態發布流程，當前baseline經SSH核為3340957ce712a98e36779b041517de55e7c69398f55366b172d1e9c8cafb28d1。
+範圍：五候選兩頁、PS倍數橋、講師舊頁碼/接段、遊戲接課句；不改行情或模型。12檔staging，其中其餘路由保留原內容。先凍結payload/manifest，再production nginx相同binary、www-data、現行location在隔離18965埠回播與破壞副本反證，確認current未變，才原子切换。不得改nginx既有設定或restart服務。
+停點：baseline異動、hash不符、回播失敗、內容複核實質錯誤或授權範圍外變更。原子切換失敗前保留baseline；發布後HTTP不相同即回baseline並調查。
+本輪不是全課10/10驗收。46步baseline有16失敗已分類；其中內容缺席已修，部分收據與舊契約尚待收口。不以局部版面與圖片檢查取代全市場研究或真人驗收。

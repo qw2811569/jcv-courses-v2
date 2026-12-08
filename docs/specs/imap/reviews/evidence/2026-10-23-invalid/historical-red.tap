@@ -1,0 +1,18 @@
+✖ future closure does not invalidate the immutable prior full market inherited by early (273.927859ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1744.7235
+
+✖ failing tests:
+
+test at lecture/新手投資講座/industry-map/pipeline/calendar-closures.test.mjs:72:1
+✖ future closure does not invalidate the immutable prior full market inherited by early (273.927859ms)
+  TypeError: snapshotCalendar is not a function
+      at TestContext.<anonymous> (file:///mnt/data/worktrees/jcv-courses-closure-20261023/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/calendar-closures.test.mjs:78:20)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)

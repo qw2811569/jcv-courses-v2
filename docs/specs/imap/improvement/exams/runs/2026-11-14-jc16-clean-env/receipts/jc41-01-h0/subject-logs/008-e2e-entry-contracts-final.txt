@@ -1,0 +1,43 @@
+✔ one-time probe scroll tool failure aborts the worker group and never reaches fallback/success receipt (4.372539ms)
+✔ one-time probe evaluate tool failure aborts the worker group and never reaches fallback/success receipt (1.13328ms)
+✔ one-time probe screenshot tool failure aborts the worker group and never reaches fallback/success receipt (0.81565ms)
+✔ ordinary probe assertion exception records a failed suite; a fallback capture error still rejects (0.439359ms)
+✔ current preflight requires a valid deadline strictly after the audit clock (3.02688ms)
+✔ HTTP status readback uses Basic Auth and rejects unavailable or malformed status without exposing credentials (52.069818ms)
+✔ stale current run aborts with exit 2 before browser launch or matrix results (5496.534395ms)
+✔ redaction handles escaped credentials while preserving numeric data and object keys (2.14016ms)
+✔ offline clock is fixed, URL audit clock uses invocation time, explicit ISO clock is validated (0.96311ms)
+✔ offline server keeps exact redirect/status/current/font allowlist and cache/MIME contracts (62.087836ms)
+✔ offline Basic Auth challenges anonymous requests and accepts supplied credentials (14.532189ms)
+✔ all seven frozen inputs regenerate identically; dates have year/weekday; synthetic metadata hashes match (3024.898718ms)
+✔ rejects permissive auth files without leaking their contents, and rejects URL credentials (1547.264333ms)
+✔ v3.2 synthetic fixtures recompute factors, exact valuation, ranks, seats and signed boundaries; damaged inputs reject (1613.354779ms)
+✔ matrix evidence distinguishes partial/mixed fixtures, HTTP, credentials and actual case clocks (1.36817ms)
+✔ interaction evidence keeps legacy error and actual exception without ANSI or URL credentials (2.16815ms)
+✔ redaction precedes the 500 character limit and handles non-Error throws (0.6913ms)
+✔ attempt catch emits sanitized original details without changing the failed verdict or steps (1.47046ms)
+✔ group selection uses the shared stable hit-tested center input and preserves the 20-group verdict (2.33551ms)
+✔ v3.2 checks click chart controls only through the shared centerClick helper (11.615209ms)
+✔ worker start failure rejects the group and closes every initialized resource (2.44734ms)
+✔ worker launch failure rejects the group and closes every initialized resource (0.47285ms)
+✔ worker task failure rejects the group and closes every initialized resource (0.40808ms)
+✔ worker disk failure rejects the group and closes every initialized resource (0.24102ms)
+✔ worker browser-close failure rejects the group and closes every initialized resource (0.37591ms)
+✔ worker server-close failure rejects the group and closes every initialized resource (0.24614ms)
+✔ deferred tasks obey concurrency and stop admitting work after a failure (74.149246ms)
+✔ every deferred engine rechecks capacity before launch and cleans its server on denial (1.49499ms)
+✔ page admission rechecks headroom at each batch and never exceeds the requested limit (7.84951ms)
+✔ admission failure publishes abort and closes the engine before any page task starts (1.59928ms)
+✔ resource gate admits no browser under memory pressure or excessive load, then samples again before launch (0.95164ms)
+✔ unresponsive resource sampling times out, closes the initialized server, and never launches a browser (9.307419ms)
+✔ stalled page handshake exceeds its outer deadline, waits for admitted peers, then closes resources and blocks the next engine (13.23256ms)
+✔ peer at its last case observes a cleanup failure before probes; both cleanup attempts still run (1.110509ms)
+✔ extra low-load eligibility preserves the true sample and original admission deadline (5.17923ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13707.341184

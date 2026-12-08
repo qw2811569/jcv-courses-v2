@@ -1,0 +1,946 @@
+{
+  "scope": "CONTROLLED_LATENCY_NATIVE_DIAGNOSTIC_NOT_ACCEPTANCE",
+  "statusDelayMs": 500,
+  "traces": [
+    {
+      "elapsedMs": 1434,
+      "phase": "initial",
+      "event": "request",
+      "id": 1,
+      "path": "/industry-map/",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 1640,
+      "phase": "initial",
+      "event": "requestfinished",
+      "id": 1,
+      "path": "/industry-map/",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 1640,
+      "phase": "initial",
+      "event": "request",
+      "id": 2,
+      "path": "/industry-map/current/",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 1664,
+      "phase": "initial",
+      "event": "requestfinished",
+      "id": 2,
+      "path": "/industry-map/current/",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 1724,
+      "phase": "initial",
+      "event": "navigation",
+      "path": "/industry-map/current/",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 1752,
+      "phase": "initial",
+      "event": "request",
+      "id": 3,
+      "path": "/industry-map/status.json",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 1753,
+      "phase": "initial",
+      "event": "controlled-status-delay",
+      "delayMs": 500
+    },
+    {
+      "elapsedMs": 1801,
+      "phase": "initial",
+      "event": "request",
+      "id": 4,
+      "path": "/industry-map/current/assets/fonts/InterVariable.woff2",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 1829,
+      "phase": "initial",
+      "event": "requestfinished",
+      "id": 4,
+      "path": "/industry-map/current/assets/fonts/InterVariable.woff2",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 2261,
+      "phase": "initial",
+      "event": "requestfinished",
+      "id": 3,
+      "path": "/industry-map/status.json",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 2401,
+      "phase": "clock.native-layout-source",
+      "event": "assertion",
+      "id": "clock.native-layout-source",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "layout.horizontal-overflow",
+      "event": "assertion",
+      "id": "layout.horizontal-overflow",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "A3.content",
+      "event": "assertion",
+      "id": "A3.content",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "A3.font-min-10px",
+      "event": "assertion",
+      "id": "A3.font-min-10px",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "A3.text-overlap",
+      "event": "assertion",
+      "id": "A3.text-overlap",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "A3.card-bounds",
+      "event": "assertion",
+      "id": "A3.card-bounds",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "A3.proportion",
+      "event": "assertion",
+      "id": "A3.proportion",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "B1.content",
+      "event": "assertion",
+      "id": "B1.content",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "B1.font-min-10px",
+      "event": "assertion",
+      "id": "B1.font-min-10px",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "B1.text-overlap",
+      "event": "assertion",
+      "id": "B1.text-overlap",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "B1.card-bounds",
+      "event": "assertion",
+      "id": "B1.card-bounds",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "B1.proportion",
+      "event": "assertion",
+      "id": "B1.proportion",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "C1.content",
+      "event": "assertion",
+      "id": "C1.content",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "C1.font-min-10px",
+      "event": "assertion",
+      "id": "C1.font-min-10px",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "C1.text-overlap",
+      "event": "assertion",
+      "id": "C1.text-overlap",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "C1.card-bounds",
+      "event": "assertion",
+      "id": "C1.card-bounds",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "C1.proportion",
+      "event": "assertion",
+      "id": "C1.proportion",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "D1.content",
+      "event": "assertion",
+      "id": "D1.content",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "D1.font-min-10px",
+      "event": "assertion",
+      "id": "D1.font-min-10px",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "D1.text-overlap",
+      "event": "assertion",
+      "id": "D1.text-overlap",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "D1.card-bounds",
+      "event": "assertion",
+      "id": "D1.card-bounds",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "D1.proportion",
+      "event": "assertion",
+      "id": "D1.proportion",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "E1.content",
+      "event": "assertion",
+      "id": "E1.content",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "E1.font-min-10px",
+      "event": "assertion",
+      "id": "E1.font-min-10px",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "E1.text-overlap",
+      "event": "assertion",
+      "id": "E1.text-overlap",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "E1.card-bounds",
+      "event": "assertion",
+      "id": "E1.card-bounds",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "E1.proportion",
+      "event": "assertion",
+      "id": "E1.proportion",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "F3.content",
+      "event": "assertion",
+      "id": "F3.content",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "F3.font-min-10px",
+      "event": "assertion",
+      "id": "F3.font-min-10px",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3842,
+      "phase": "F3.text-overlap",
+      "event": "assertion",
+      "id": "F3.text-overlap",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3843,
+      "phase": "F3.card-bounds",
+      "event": "assertion",
+      "id": "F3.card-bounds",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3843,
+      "phase": "F3.proportion",
+      "event": "assertion",
+      "id": "F3.proportion",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3843,
+      "phase": "G2.content",
+      "event": "assertion",
+      "id": "G2.content",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3843,
+      "phase": "G2.font-min-10px",
+      "event": "assertion",
+      "id": "G2.font-min-10px",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3843,
+      "phase": "G2.text-overlap",
+      "event": "assertion",
+      "id": "G2.text-overlap",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3843,
+      "phase": "G2.card-bounds",
+      "event": "assertion",
+      "id": "G2.card-bounds",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3843,
+      "phase": "G2.proportion",
+      "event": "assertion",
+      "id": "G2.proportion",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3878,
+      "phase": "status.normal",
+      "event": "assertion",
+      "id": "status.normal",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3882,
+      "phase": "font.loaded",
+      "event": "assertion",
+      "id": "font.loaded",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3891,
+      "phase": "data.packet-charts",
+      "event": "assertion",
+      "id": "data.packet-charts",
+      "pass": true
+    },
+    {
+      "elapsedMs": 3895,
+      "phase": "data.direction-counts",
+      "event": "assertion",
+      "id": "data.direction-counts",
+      "pass": true
+    },
+    {
+      "elapsedMs": 4004,
+      "phase": "data.packet-table",
+      "event": "assertion",
+      "id": "data.packet-table",
+      "pass": true
+    },
+    {
+      "elapsedMs": 4035,
+      "phase": "data.market-date",
+      "event": "assertion",
+      "id": "data.market-date",
+      "pass": true
+    },
+    {
+      "elapsedMs": 4115,
+      "phase": "data.market-date",
+      "event": "request",
+      "id": 5,
+      "path": "/industry-map/current/data/stocks.json",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 4139,
+      "phase": "data.market-date",
+      "event": "requestfinished",
+      "id": 5,
+      "path": "/industry-map/current/data/stocks.json",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 4315,
+      "phase": "query.load",
+      "event": "assertion",
+      "id": "query.load",
+      "pass": true
+    },
+    {
+      "elapsedMs": 4412,
+      "phase": "query.code",
+      "event": "assertion",
+      "id": "query.code",
+      "pass": true
+    },
+    {
+      "elapsedMs": 4481,
+      "phase": "query.name",
+      "event": "assertion",
+      "id": "query.name",
+      "pass": true
+    },
+    {
+      "elapsedMs": 4525,
+      "phase": "query.numeric-format",
+      "event": "assertion",
+      "id": "query.numeric-format",
+      "pass": true
+    },
+    {
+      "elapsedMs": 4594,
+      "phase": "query.no-result",
+      "event": "assertion",
+      "id": "query.no-result",
+      "pass": true
+    },
+    {
+      "elapsedMs": 4743,
+      "phase": "query.industry",
+      "event": "assertion",
+      "id": "query.industry",
+      "pass": true
+    },
+    {
+      "elapsedMs": 4853,
+      "phase": "query.direction",
+      "event": "assertion",
+      "id": "query.direction",
+      "pass": true
+    },
+    {
+      "elapsedMs": 5435,
+      "phase": "query.more",
+      "event": "assertion",
+      "id": "query.more",
+      "pass": true
+    },
+    {
+      "elapsedMs": 5581,
+      "phase": "query.filter-reset",
+      "event": "assertion",
+      "id": "query.filter-reset",
+      "pass": true
+    },
+    {
+      "elapsedMs": 5598,
+      "phase": "query.date",
+      "event": "assertion",
+      "id": "query.date",
+      "pass": true
+    },
+    {
+      "elapsedMs": 5677,
+      "phase": "parallel.select",
+      "event": "assertion",
+      "id": "parallel.select",
+      "pass": true
+    },
+    {
+      "elapsedMs": 6166,
+      "phase": "parallel.replay-selection",
+      "event": "assertion",
+      "id": "parallel.replay-selection",
+      "pass": true
+    },
+    {
+      "elapsedMs": 6467,
+      "phase": "parallel.click",
+      "event": "assertion",
+      "id": "parallel.click",
+      "pass": true
+    },
+    {
+      "elapsedMs": 7091,
+      "phase": "details.expand",
+      "event": "assertion",
+      "id": "details.expand",
+      "pass": true
+    },
+    {
+      "elapsedMs": 7710,
+      "phase": "B1.replay",
+      "event": "assertion",
+      "id": "B1.replay",
+      "pass": true
+    },
+    {
+      "elapsedMs": 8364,
+      "phase": "C1.replay",
+      "event": "assertion",
+      "id": "C1.replay",
+      "pass": true
+    },
+    {
+      "elapsedMs": 8939,
+      "phase": "D1.replay",
+      "event": "assertion",
+      "id": "D1.replay",
+      "pass": true
+    },
+    {
+      "elapsedMs": 9568,
+      "phase": "E1.replay",
+      "event": "assertion",
+      "id": "E1.replay",
+      "pass": true
+    },
+    {
+      "elapsedMs": 10101,
+      "phase": "F3.replay",
+      "event": "assertion",
+      "id": "F3.replay",
+      "pass": true
+    },
+    {
+      "elapsedMs": 10641,
+      "phase": "G2.replay",
+      "event": "assertion",
+      "id": "G2.replay",
+      "pass": true
+    },
+    {
+      "elapsedMs": 10676,
+      "phase": "copy.technical-rule-hidden",
+      "event": "assertion",
+      "id": "copy.technical-rule-hidden",
+      "pass": true
+    },
+    {
+      "elapsedMs": 10761,
+      "phase": "B1.readout-keyboard",
+      "event": "assertion",
+      "id": "B1.readout-keyboard",
+      "pass": true
+    },
+    {
+      "elapsedMs": 10836,
+      "phase": "C1.readout-keyboard",
+      "event": "assertion",
+      "id": "C1.readout-keyboard",
+      "pass": true
+    },
+    {
+      "elapsedMs": 10910,
+      "phase": "D1.readout-keyboard",
+      "event": "assertion",
+      "id": "D1.readout-keyboard",
+      "pass": true
+    },
+    {
+      "elapsedMs": 11228,
+      "phase": "parallel.group-selection",
+      "event": "assertion",
+      "id": "parallel.group-selection",
+      "pass": true
+    },
+    {
+      "elapsedMs": 11331,
+      "phase": "parallel.line-keyboard",
+      "event": "assertion",
+      "id": "parallel.line-keyboard",
+      "pass": true
+    },
+    {
+      "elapsedMs": 11336,
+      "phase": "E1.first-accessible-name",
+      "event": "assertion",
+      "id": "E1.first-accessible-name",
+      "pass": true
+    },
+    {
+      "elapsedMs": 11758,
+      "phase": "A3.replay-effect",
+      "event": "assertion",
+      "id": "A3.replay-effect",
+      "pass": true
+    },
+    {
+      "elapsedMs": 11779,
+      "phase": "F3.group-annotation",
+      "event": "assertion",
+      "id": "F3.group-annotation",
+      "pass": true
+    },
+    {
+      "elapsedMs": 11784,
+      "phase": "charts.text-tables",
+      "event": "assertion",
+      "id": "charts.text-tables",
+      "pass": true
+    },
+    {
+      "elapsedMs": 11840,
+      "phase": "C1.signed-glyphs",
+      "event": "assertion",
+      "id": "C1.signed-glyphs",
+      "pass": true
+    },
+    {
+      "elapsedMs": 11872,
+      "phase": "D1.total-column",
+      "event": "assertion",
+      "id": "D1.total-column",
+      "pass": true
+    },
+    {
+      "elapsedMs": 11906,
+      "phase": "B1.labels-reference-collision",
+      "event": "assertion",
+      "id": "B1.labels-reference-collision",
+      "pass": true
+    },
+    {
+      "elapsedMs": 13470,
+      "phase": "charts.replay-buttons-keyboard",
+      "event": "assertion",
+      "id": "charts.replay-buttons-keyboard",
+      "pass": true
+    },
+    {
+      "elapsedMs": 13560,
+      "phase": "B1.numbered-key-association",
+      "event": "assertion",
+      "id": "B1.numbered-key-association",
+      "pass": true
+    },
+    {
+      "elapsedMs": 13570,
+      "phase": "B1.grouped-point-copy",
+      "event": "assertion",
+      "id": "B1.grouped-point-copy",
+      "pass": true
+    },
+    {
+      "elapsedMs": 14459,
+      "phase": "B1.touch-targets",
+      "event": "assertion",
+      "id": "B1.touch-targets",
+      "pass": true
+    },
+    {
+      "elapsedMs": 14949,
+      "phase": "C1.touch-targets",
+      "event": "assertion",
+      "id": "C1.touch-targets",
+      "pass": true
+    },
+    {
+      "elapsedMs": 15449,
+      "phase": "D1.touch-targets",
+      "event": "assertion",
+      "id": "D1.touch-targets",
+      "pass": true
+    },
+    {
+      "elapsedMs": 15728,
+      "phase": "D1.zero-markers-click",
+      "event": "assertion",
+      "id": "D1.zero-markers-click",
+      "pass": true
+    },
+    {
+      "elapsedMs": 16403,
+      "phase": "B1.near-points-readout",
+      "event": "assertion",
+      "id": "B1.near-points-readout",
+      "pass": true
+    },
+    {
+      "elapsedMs": 16412,
+      "phase": "C1.full-short-names",
+      "event": "assertion",
+      "id": "C1.full-short-names",
+      "pass": true
+    },
+    {
+      "elapsedMs": 16437,
+      "phase": "G2.zero-seat-legends",
+      "event": "assertion",
+      "id": "G2.zero-seat-legends",
+      "pass": true
+    },
+    {
+      "elapsedMs": 17051,
+      "phase": "E1.selected-text-overlap",
+      "event": "assertion",
+      "id": "E1.selected-text-overlap",
+      "pass": true
+    },
+    {
+      "elapsedMs": 17065,
+      "phase": "E1.scale-copy",
+      "event": "assertion",
+      "id": "E1.scale-copy",
+      "pass": true
+    },
+    {
+      "elapsedMs": 17092,
+      "phase": "G2.text-contrast",
+      "event": "assertion",
+      "id": "G2.text-contrast",
+      "pass": true
+    },
+    {
+      "elapsedMs": 17106,
+      "phase": "charts.numeric-label-glyph-collision",
+      "event": "assertion",
+      "id": "charts.numeric-label-glyph-collision",
+      "pass": true
+    },
+    {
+      "elapsedMs": 17121,
+      "phase": "C1.annotation-members",
+      "event": "assertion",
+      "id": "C1.annotation-members",
+      "pass": true
+    },
+    {
+      "elapsedMs": 17126,
+      "phase": "copy.empty-states-and-public-method",
+      "event": "assertion",
+      "id": "copy.empty-states-and-public-method",
+      "pass": true
+    },
+    {
+      "elapsedMs": 17249,
+      "phase": "query.code-name-spacing",
+      "event": "assertion",
+      "id": "query.code-name-spacing",
+      "pass": true
+    },
+    {
+      "elapsedMs": 17289,
+      "phase": "query.code-name-spacing",
+      "event": "navigation",
+      "path": "blank",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17300,
+      "phase": "query.code-name-spacing",
+      "event": "request",
+      "id": 6,
+      "path": "/industry-map/current/",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17315,
+      "phase": "query.code-name-spacing",
+      "event": "requestfinished",
+      "id": 6,
+      "path": "/industry-map/current/",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17350,
+      "phase": "query.code-name-spacing",
+      "event": "navigation",
+      "path": "/industry-map/current/",
+      "hash": "#detail-1"
+    },
+    {
+      "elapsedMs": 17361,
+      "phase": "query.code-name-spacing",
+      "event": "request",
+      "id": 7,
+      "path": "/industry-map/status.json",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17361,
+      "phase": "query.code-name-spacing",
+      "event": "controlled-status-delay",
+      "delayMs": 500
+    },
+    {
+      "elapsedMs": 17405,
+      "phase": "query.code-name-spacing",
+      "event": "request",
+      "id": 8,
+      "path": "/industry-map/current/assets/fonts/InterVariable.woff2",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17410,
+      "phase": "query.code-name-spacing",
+      "event": "requestfinished",
+      "id": 8,
+      "path": "/industry-map/current/assets/fonts/InterVariable.woff2",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17588,
+      "phase": "details.direct-anchor-entry",
+      "event": "assertion",
+      "id": "details.direct-anchor-entry",
+      "pass": true,
+      "evidence": {
+        "stage": "entry",
+        "href": "#detail-1",
+        "expectedPath": "/industry-map/current/#detail-1",
+        "actualPath": "/industry-map/current/#detail-1",
+        "hash": "#detail-1",
+        "readyState": "complete",
+        "detailCount": 1,
+        "detailOpen": "",
+        "expandedVisible": true
+      }
+    },
+    {
+      "elapsedMs": 17617,
+      "phase": "details.direct-anchor-entry",
+      "event": "requestfailed",
+      "id": 7,
+      "path": "/industry-map/status.json",
+      "hash": "",
+      "failure": "NS_BINDING_ABORTED"
+    },
+    {
+      "elapsedMs": 17620,
+      "phase": "details.direct-anchor-entry",
+      "event": "request",
+      "id": 9,
+      "path": "/industry-map/current/",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17736,
+      "phase": "details.direct-anchor-entry",
+      "event": "requestfinished",
+      "id": 9,
+      "path": "/industry-map/current/",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17752,
+      "phase": "details.direct-anchor-entry",
+      "event": "navigation",
+      "path": "/industry-map/current/",
+      "hash": "#detail-1"
+    },
+    {
+      "elapsedMs": 17772,
+      "phase": "details.direct-anchor-entry",
+      "event": "request",
+      "id": 10,
+      "path": "/industry-map/status.json",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17773,
+      "phase": "details.direct-anchor-entry",
+      "event": "controlled-status-delay",
+      "delayMs": 500
+    },
+    {
+      "elapsedMs": 17844,
+      "phase": "details.direct-anchor-entry",
+      "event": "request",
+      "id": 11,
+      "path": "/industry-map/current/assets/fonts/InterVariable.woff2",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 17850,
+      "phase": "details.direct-anchor-entry",
+      "event": "requestfinished",
+      "id": 11,
+      "path": "/industry-map/current/assets/fonts/InterVariable.woff2",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 18033,
+      "phase": "details.direct-anchor-reload",
+      "event": "assertion",
+      "id": "details.direct-anchor-reload",
+      "pass": true,
+      "evidence": {
+        "stage": "reload",
+        "href": "#detail-1",
+        "expectedPath": "/industry-map/current/#detail-1",
+        "actualPath": "/industry-map/current/#detail-1",
+        "hash": "#detail-1",
+        "readyState": "complete",
+        "detailCount": 1,
+        "detailOpen": "",
+        "expandedVisible": true
+      }
+    },
+    {
+      "elapsedMs": 18281,
+      "phase": "details.direct-anchor-reload",
+      "event": "requestfinished",
+      "id": 10,
+      "path": "/industry-map/status.json",
+      "hash": ""
+    },
+    {
+      "elapsedMs": 22684,
+      "phase": "keyboard.tab-focus",
+      "event": "assertion",
+      "id": "keyboard.tab-focus",
+      "pass": true
+    },
+    {
+      "elapsedMs": 22687,
+      "phase": "layout.after-interaction",
+      "event": "assertion",
+      "id": "layout.after-interaction",
+      "pass": true
+    },
+    {
+      "elapsedMs": 22687,
+      "phase": "final",
+      "event": "complete",
+      "failedRequests": [
+        {
+          "elapsedMs": 17617,
+          "phase": "details.direct-anchor-entry",
+          "event": "requestfailed",
+          "id": 7,
+          "path": "/industry-map/status.json",
+          "hash": "",
+          "failure": "NS_BINDING_ABORTED"
+        }
+      ]
+    }
+  ]
+}

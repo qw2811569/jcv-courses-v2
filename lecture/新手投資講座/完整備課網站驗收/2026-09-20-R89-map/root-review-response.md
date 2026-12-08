@@ -1,0 +1,4 @@
+# Root對第二輪原文回覆
+B1/B2同意且已修。B3指出的是審查途中舊檔：修正版的VM隔離replay已在review落檔前跑完並落實。
+現行replay.log為/tmp/course-r89-map-hub-replay.qKsJj5，baseline28c9db4471efbd4402f347ebf36817621da97a03f4e702edbb668e72ceaaab49，manifest49ee277748410004922efc294191284b01e513cc44498605be24525fc07721eb，對應ec1038e86177bc54166e5cafbba452e1366fa50531ee1f00aeb6b04e31524aff。
+負測破壞copy會拒絕，nginx同VMbinary/UID/路由隔離回放成功，live current未更動。核准檔現為49ee2777…，符合你列的唯一發布前必做條件。部署本身仍強制restage hash相同才可換symlink。

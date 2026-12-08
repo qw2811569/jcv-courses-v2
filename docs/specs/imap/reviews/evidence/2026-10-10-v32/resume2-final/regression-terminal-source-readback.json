@@ -1,0 +1,31 @@
+{
+  "status": "POST_COMPLETE_SOURCE_READBACK",
+  "sources": [
+    {
+      "path": "scripts/imap/e2e/interaction.test.mjs",
+      "sha256": "00e76dc52eb1993a56c85d06bc156ddeb6694b50aa039a5e4c515e8fc471d07d"
+    },
+    {
+      "path": "scripts/imap/e2e/checks.mjs",
+      "sha256": "a26c3cb7be6e944463e58ff527e5fbbea9896511c4a477a1fa583c406cf06bb1"
+    },
+    {
+      "path": "scripts/imap/staging-current-cache.py",
+      "sha256": "557316aba7b11c5746252734c9d9330791aa968c1c3929a5bfe0a7733e5f0b0f"
+    },
+    {
+      "path": "scripts/imap/test-staging-current-cache.py",
+      "sha256": "eec037f2c18c398345afe19083f09df54c44ecb47550536378096dcdaa05d3c7"
+    },
+    {
+      "path": ".tmp/imap-v32-review/resume2-regressions.py",
+      "sha256": "b0daf11fb72a5f43a174ff004ff33892bd868fece70ebce902fc100470003eb6"
+    },
+    {
+      "path": ".tmp/imap-v32-review/resume6-regression-terminal.py",
+      "sha256": "daa4fa062d4f76e58693566d9bf5bb6c298f0c439d9e3b41a724796dfb9f6322"
+    }
+  ],
+  "regressionResultSha256": "7391b45e2ed29b4061e08bf47af12c44e33a4add2efc391092eff695048b5ba9",
+  "scope": "After-execution source readback; not a source fingerprint embedded at process start. Final Claude checked timing and source identity; no claim stronger than that."
+}

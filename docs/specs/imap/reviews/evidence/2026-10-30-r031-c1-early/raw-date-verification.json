@@ -1,0 +1,77 @@
+{
+  "at": "2026-10-30(Fri) 15:30:16 +0800",
+  "raw": [
+    {
+      "market": "TWSE",
+      "expectedTradeDateLabel": "2026-10-30(Fri)",
+      "sha256": "51f224a8bc755c15dbd3386becf2373116c79968a974195c55e54eb3e000395d",
+      "bytes": 250714,
+      "responseDateFields": {
+        "stat": "OK",
+        "date": "20261030"
+      },
+      "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261030&type=ALLBUT0999",
+      "controlledIndices": [
+        {
+          "indexSha256": "f14b95a3caea61374820b0394d8af6b57dbe64f8a46682f9c3cb62b6418fc27f",
+          "fetchedAtLabel": "2026-10-30(Fri) 15:10:08.159000 +0800",
+          "bytes": 250714
+        }
+      ],
+      "casAndIndexExact": true
+    },
+    {
+      "market": "TPEx",
+      "expectedTradeDateLabel": "2026-10-30(Fri)",
+      "sha256": "2848a286174a6db0343183ac61e7e0473bd181a0d69445296ee87193438f42c3",
+      "bytes": 1991824,
+      "responseDateFields": {
+        "date": "20261030",
+        "stat": "ok"
+      },
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/30&response=json",
+      "controlledIndices": [
+        {
+          "indexSha256": "56f47725320f62f00363de0dc09d3498bdb1a8afe508ca98291575dcbf9c4c27",
+          "fetchedAtLabel": "2026-10-30(Fri) 15:10:09.071000 +0800",
+          "bytes": 1991824
+        }
+      ],
+      "casAndIndexExact": true
+    }
+  ],
+  "market": {
+    "schema": "imap.critical-market/v1",
+    "tradeDateLabel": "2026-10-30(Fri)",
+    "stockCount": 21,
+    "stockDateLabels": [
+      "2026-10-30(Fri)"
+    ],
+    "anchorDateLabels": [
+      "2026-10-30(Fri)"
+    ],
+    "anchorsAllMatch": true,
+    "source": {
+      "provider": "official-critical",
+      "rawSha256": {
+        "official-TPEx": "2848a286174a6db0343183ac61e7e0473bd181a0d69445296ee87193438f42c3",
+        "official-TWSE": "51f224a8bc755c15dbd3386becf2373116c79968a974195c55e54eb3e000395d"
+      },
+      "status": "complete"
+    },
+    "calendarSha256": "6b3e0cd16b17ddd9001ee6ac81fdfddebcff9d0a0627b0a8a70d39cd63529f48"
+  },
+  "fullMarket": {
+    "tradeDateLabel": "2026-10-27(Tue)",
+    "scopeMeaning": "carried baseline; not a new full success"
+  },
+  "calculation": {
+    "releaseId": "20261030-1510-ce52b4a9",
+    "runDateLabel": "2026-10-30(Fri)",
+    "scope": "critical-early",
+    "internalCalendarSha256": "6b3e0cd16b17ddd9001ee6ac81fdfddebcff9d0a0627b0a8a70d39cd63529f48",
+    "internalMarketSha256": "1d4b3d9b4209362f26dae7a394d658780196cb8207364593b38641d74018bb70",
+    "canonicalCrossCheck": "See canonical-verification.json: exact deployed serializer passes. Initial Python compact serializer mismatch retained only in private raw-verification.json; it was not a gate result."
+  },
+  "allCriticalDatesTarget": true
+}

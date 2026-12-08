@@ -1,0 +1,62 @@
+{
+  "status": "PASS_DEDICATED_TWO_JOBS_EXACT_PR27_FINAL_HEAD",
+  "at": "2026-10-24(Sat) 17:23:25 +0800",
+  "runId": 40080729764,
+  "url": "https://github.com/qw2811569/jcv-courses/actions/runs/40080729764",
+  "sourceHead": "9138b82c3ed81d5614b67a419f920c18438b4c31",
+  "ciHead": "1a870366a1a13d6c98dde66a94e3ada30fb90dd6",
+  "allSourceBlobsAndModesExact": true,
+  "ciOnlyPaths": [
+    ".github/workflows/p4-ci.yml",
+    "scripts/ci/jcv-p4-ci-control.service",
+    "scripts/ci/jcv-p4-ci-network.service",
+    "scripts/ci/jcv-p4-ci-runner.service",
+    "scripts/ci/p4-guest.py",
+    "scripts/ci/p4-install.sh",
+    "scripts/ci/p4-network.sh",
+    "scripts/ci/p4-prepare.py",
+    "scripts/ci/p4-prepare.test.py",
+    "scripts/ci/p4-register.sh",
+    "scripts/ci/p4-wake.py",
+    "scripts/ci/p4-wake.test.py"
+  ],
+  "jobs": [
+    {
+      "name": "quick-checks",
+      "jobId": 120833545576,
+      "runnerId": 127,
+      "runnerName": "jcv-ci-1-p4",
+      "conclusion": "success",
+      "workflowSha": "1a870366a1a13d6c98dde66a94e3ada30fb90dd6",
+      "checkoutSha": "1a870366a1a13d6c98dde66a94e3ada30fb90dd6",
+      "statistics": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logSha256": "9f3a04a3e357d6a0ca668f9542863726268690143a02d90d351280c1916a5b8f",
+      "startedAt": "2026-10-24T09:10:35Z",
+      "completedAt": "2026-10-24T09:11:39Z"
+    },
+    {
+      "name": "imap-tests",
+      "jobId": 120834314344,
+      "runnerId": 129,
+      "runnerName": "jcv-ci-1-p4",
+      "conclusion": "success",
+      "workflowSha": "1a870366a1a13d6c98dde66a94e3ada30fb90dd6",
+      "checkoutSha": "1a870366a1a13d6c98dde66a94e3ada30fb90dd6",
+      "statistics": {
+        "tests": 558,
+        "pass": 558,
+        "fail": 0,
+        "skipped": 0
+      },
+      "logSha256": "81421947c6114af393e5842c61cf08c09f1e0345eef4a82616718734dd98c0cd",
+      "startedAt": "2026-10-24T09:17:49Z",
+      "completedAt": "2026-10-24T09:21:55Z"
+    }
+  ],
+  "developmentTestsUsedAsCI": false
+}

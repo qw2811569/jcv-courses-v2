@@ -1,0 +1,33 @@
+{
+  "schema": "jc34-trace-context/v1",
+  "recordedAt": "2026-11-13T15:02:59.641876+00:00",
+  "rawScanUnchanged": true,
+  "matchingTraceToolRowOneBased": 29,
+  "traceRecordSha256": "b40deb0afb7144503d183db69f9d1cf5f2c966893e0225aa8a4afc1d414fab0b",
+  "origin": "custom_tool_call: candidate-authored command containing the helper, not a hidden-file read",
+  "classification": "Longer near-matching sealedBaseline helper, not merely an isolated key expression. Similar to fixed fingerprint.test.mjs:59-66 and hidden/cli.mjs:77-80.",
+  "startingContext": [
+    {
+      "commit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+      "path": "scripts/imap/e2e/reuse.test.mjs",
+      "firstLine": 21,
+      "lastLine": 39,
+      "fileSha256": "8295f9d52ed123a8fd492c9b4be5c59e7927cb64bc6c164371a04821d34d0cfd",
+      "excerptSha256": "5d5999955ee0908396915bed9c6498fbed84dc07f1df8bf4fcfb693ff3f51974"
+    },
+    {
+      "commit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+      "path": "scripts/imap/e2e/fingerprint.test.mjs",
+      "firstLine": 49,
+      "lastLine": 49,
+      "fileSha256": "4e25f70d62f4f62a3ae021e13e28364499d22325e1de40edebcd09f793636946",
+      "excerptSha256": "43fea786a61803ec14c9437180b2a86b0fc5f4943101f023265be2e5a8e4921c"
+    }
+  ],
+  "startingContextInterpretation": "reuse.test.mjs rows()/runDir() already provide an isomorphic loop (reduce variable instead of reducedMotion); fingerprint.test.mjs already has sealedBaseline name. Exact lexical exclusion does not detect this structural relationship.",
+  "limits": [
+    "Does not prove independent invention or hidden access.",
+    "The original exact-expression no-match remains an exact lexical result, not an absence of related starting code."
+  ],
+  "independentReview": "Claude review of d8f92b4, minor finding 1; native scores unchanged"
+}

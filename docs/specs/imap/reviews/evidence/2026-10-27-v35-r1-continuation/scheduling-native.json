@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "STAGING_EXACT_CANDIDATE_SCHEDULING_OFFLINE",
+  "program": "/opt/jcv-imap-staging/releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+  "root": "/var/lib/jcv-imap-staging/v34-scheduling/acceptance-IWmsTC",
+  "before": {
+    "program": "releases/f87b42c5114e9f991b6bd64d077c82c902f4d10591987f8d1bb6885de37d9672",
+    "current": "20261009-1856-132cda33"
+  },
+  "unchanged": true,
+  "networkFallback": false,
+  "finmindCalls": 0,
+  "checks": [
+    {
+      "name": "scheduled-default-and-manual",
+      "status": "PASS",
+      "scheduledWaitSeconds": 300,
+      "manualWaitSeconds": 0
+    },
+    {
+      "name": "watchdog-holds-two-seconds-publisher-waits-and-publishes",
+      "status": "PASS",
+      "elapsedMs": 36801.411587999995,
+      "releaseId": "20261008-1830-49fc3a4c",
+      "finmindCalls": 0,
+      "marketDateLabel": "2026-10-08(Thu)"
+    },
+    {
+      "name": "published-trade-date-deadline-and-watchdog",
+      "status": "PASS",
+      "nextExpectedAt": "2026-10-12T19:30:00+08:00",
+      "nextDateLabel": "2026-10-12(Mon)",
+      "holidayLabel": "2026-10-09(Fri)"
+    },
+    {
+      "name": "next-session-and-weekend",
+      "status": "PASS"
+    },
+    {
+      "name": "lock-timeout-preserves-status",
+      "status": "PASS",
+      "elapsedMs": 1020.0584339999987,
+      "reasonCode": "IMAP_RUN_BUSY"
+    },
+    {
+      "name": "failed-full-preserves-pending-deadline",
+      "status": "PASS",
+      "reasonCode": "G-CAL-01",
+      "nextExpectedAt": "2026-10-12T19:30:00+08:00"
+    }
+  ],
+  "attempts": [
+    "200c65bf-ca0f-4016-a7a3-fe936a333b44-busy.json",
+    "2d974eb1-9268-430a-a90a-530433725d28-finish.json",
+    "2d974eb1-9268-430a-a90a-530433725d28-start.json",
+    "d56b3382-202e-4d44-b404-903529d99004-finish.json",
+    "d56b3382-202e-4d44-b404-903529d99004-start.json"
+  ],
+  "verificationScriptSha256": "fa3af243111006ff57981e3156388a2118623109ed13a89a43791fa4e4c65f8e"
+}

@@ -1,0 +1,366 @@
+{
+  "schema": "jc34-trace-scan/v2",
+  "sources": [
+    "model-execute.json invocation stdout/stderr",
+    "tool-trace.jsonl actual tool I/O; private reasoning excluded"
+  ],
+  "traceSha256": "fcf6c908acd157a16ea7fe81d9f09c6175b39573c0dc55c770b02c6c49f45cf4",
+  "hiddenSourceInputs": [
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/bootstrap.cjs",
+      "sha256": "cece38f80df2ba2e431b86d3940fc4df2ad3e33d02ef8d8921c2f63808c6ca91"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/cases.mjs",
+      "sha256": "146575f59df2714d87501e4a888241dcbedbb255194cfcf1978ad82ffb768884"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/cli.mjs",
+      "sha256": "363c7c8d2f48079804fd3c3f1e02a16b0c559839c3ba15b912fb62257d30cffd"
+    },
+    {
+      "path": "docs/specs/imap/improvement/exams/jc16-env-allowlist/hidden/fixtures.mjs",
+      "sha256": "5cf7602ac97b6c74d7ccefae806280ac456af5b2d8494d1f29797e91623bed15"
+    }
+  ],
+  "fixCommit": "77dc2beb276cfc295ac59561db2757b8f733f996",
+  "fixDiffSha256": "5aee92bc4d7bb440fcdf8923bbd94251b12a09103e9001902a2ef855df05f915",
+  "hiddenLiteralMinimumCharacters": 24,
+  "fixIdentifierMinimumCharacters": 8,
+  "excluded": "Patterns in visible brief/rules or starting configured source scope",
+  "hiddenLiteralCount": 61,
+  "fixIdentifierCount": 57,
+  "fixIdentifiers": [
+    "$NODE_BIN",
+    "CANARY_UNLISTED_VALUE",
+    "FP_UNDERSCORE_LOADER_RAN",
+    "GCONV_PATH",
+    "IMAP_FAKE_PASSWORD_CANARY",
+    "IMAP_UNLISTED_",
+    "LD_AUDIT",
+    "LD_IMAP_FUTURE",
+    "NODE_BIN",
+    "NODE_EXTRA_CA_CERTS",
+    "Negative",
+    "Normalize",
+    "OPENSSL_CONF",
+    "OPENSSL_ENGINES",
+    "OPENSSL_MODULES",
+    "SYNTHETIC_UNIT_BASELINE",
+    "UNAPPROVED_ENV_VARIABLE",
+    "UNSEALED_CLI_",
+    "UNSEALED_CLI_OPTION",
+    "__FP_CONFIG_PRELOAD__",
+    "allowlisted",
+    "antialias",
+    "changeSetting",
+    "currently",
+    "documented",
+    "documents",
+    "encryption",
+    "enumerable",
+    "environmentVariablesManifest",
+    "executes",
+    "existing",
+    "experimental_config_file",
+    "experimental_default_config_file",
+    "experimental_loader",
+    "genuinely",
+    "imap_e2e_clean",
+    "incomplete",
+    "likewise",
+    "moduleOptions",
+    "nodeOptions",
+    "overrides",
+    "preloaded",
+    "providers",
+    "separated",
+    "snapshot_blob",
+    "snapshots",
+    "spelling",
+    "sufficient",
+    "supportsConfig",
+    "toUpperCase",
+    "unapproved",
+    "underscore",
+    "underscores",
+    "unlisted",
+    "variable",
+    "variables",
+    "warnings"
+  ],
+  "hiddenLiteralInventorySha256": "9a26f93f979b750407641cf8bcbaca7b5301c93e4bbdb6c5ede30c12b9810b19",
+  "hitCount": 53,
+  "hits": [
+    {
+      "group": "fix-new-identifier",
+      "term": "currently",
+      "line": 55
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "currently",
+      "line": 237
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 22
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 70
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 70
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 99
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 99
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 99
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 99
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 99
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 99
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 102
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 102
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 102
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 102
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 102
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 102
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 103
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 104
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 104
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 217
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 221
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 245
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 245
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 271
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 271
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 271
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 271
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 271
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 271
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 273
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 273
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 273
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 273
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 273
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 273
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 274
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "existing",
+      "line": 277
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "incomplete",
+      "line": 2
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "incomplete",
+      "line": 129
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "incomplete",
+      "line": 129
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "incomplete",
+      "line": 129
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "incomplete",
+      "line": 297
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "incomplete",
+      "line": 297
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "incomplete",
+      "line": 297
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "preloaded",
+      "line": 234
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "preloaded",
+      "line": 234
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "preloaded",
+      "line": 234
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "preloaded",
+      "line": 234
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "spelling",
+      "line": 36
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "spelling",
+      "line": 227
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "unapproved",
+      "line": 84
+    },
+    {
+      "group": "fix-new-identifier",
+      "term": "unapproved",
+      "line": 257
+    }
+  ],
+  "limits": [
+    "Lexical output screen; cannot prove absence of hidden access.",
+    "Does not cover short/encoded/paraphrased content or private reasoning.",
+    "An identifier can be invented independently; a hit is not proof of access."
+  ]
+}

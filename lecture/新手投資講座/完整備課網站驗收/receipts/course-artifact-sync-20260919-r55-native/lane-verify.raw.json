@@ -1,0 +1,24 @@
+{
+ "round": "course-artifact-sync-20260919-r55",
+ "checks": [
+  {"name":"source matches frozen-source.json BEFORE publishing","expected":{"bytes":2272040,"sha256":"263d790a2a797a8d3c2db583dcbe3786e9483ae3a0e211229b4d2bc7c4533e45"},"actual":{"bytes":2272040,"sha256":"263d790a2a797a8d3c2db583dcbe3786e9483ae3a0e211229b4d2bc7c4533e45"},"pass":true},
+  {"name":"source unchanged after all four lanes","expected":"263d790a…4533e45","actual":"263d790a2a797a8d3c2db583dcbe3786e9483ae3a0e211229b4d2bc7c4533e45","pass":true},
+  {"name":"published body is the NEW frozen source, not V61","expected":"unwrapped sha == 263d790a…4533e45","actual":"263d790a2a797a8d3c2db583dcbe3786e9483ae3a0e211229b4d2bc7c4533e45","pass":true,"baseline":"pre-publish live body was 5d1fe754…b791c5b / 2260140 bytes"},
+  {"name":"same artifact id, no new artifact","expected":"145917dc-6c65-412d-a76b-b6b77d9a988a","actual":"145917dc-6c65-412d-a76b-b6b77d9a988a on all four lanes","pass":true},
+  {"name":"same version id on all four lanes","expected":"one version id","actual":"1789823195-1c1d ×4","pass":true},
+  {"name":"Version 61 was private before publishing","expected":"private","actual":"private (pre-publish no-path read header)","pass":true},
+  {"name":"still private after publishing","expected":"private","actual":"private (both post-publish no-path read headers)","pass":true},
+  {"name":"all four raw bodies byte-identical","expected":"one sha","actual":"b8cc511b3d2ba0d6aa6b582ab2e18ea838fc51adbe12c9d49cb4574267ea1ea7","pass":true},
+  {"name":"every lane de-wraps byte-exactly to source","expected":"263d790a…4533e45","actual":"263d790a2a797a8d3c2db583dcbe3786e9483ae3a0e211229b4d2bc7c4533e45","pass":true},
+  {"name":"source occurs exactly once per lane","expected":1,"actual":[1,1,1,1],"pass":true},
+  {"name":"wrapper is only 355 prefix + 15 suffix","expected":370,"actual":370,"pass":true,"arithmetic":"2272040+355+15=2272410"},
+  {"name":"the two path lanes are two real files, not one file read twice","expected":"separate out_dir per lane","actual":"lane-long-path/index.html and lane-short-path/index.html","pass":true},
+  {"name":"no-path cache reuse ruled out by delete + recreate","expected":"mtime strictly increases across the deletion","actual":{"before":1789823215,"after":1789823224,"delta_s":9},"pass":true},
+  {"name":"live page actually changed, not just the local tree","expected":"V61 body != V62 body","actual":{"v61_dewrapped_bytes":2260140,"v62_dewrapped_bytes":2272040,"delta":11900},"pass":true}
+ ],
+ "all_pass": true,
+ "not_asserted": [
+  "that the service has no upstream cache of its own — unobservable from this lane",
+  "that the published page renders correctly in a browser — this round verified bytes, not rendering, for the private page"
+ ]
+}

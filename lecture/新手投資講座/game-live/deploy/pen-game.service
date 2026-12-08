@@ -1,0 +1,23 @@
+[Unit]
+Description=Classroom pen market live game
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/pen-game/current
+EnvironmentFile=/etc/pen-game.env
+ExecStartPre=/usr/bin/test -f /opt/pen-game/current/server.mjs
+ExecStart=/usr/bin/node /opt/pen-game/current/server.mjs
+Restart=on-failure
+RestartSec=2
+StateDirectory=pen-game
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/pen-game
+[Install]
+WantedBy=multi-user.target

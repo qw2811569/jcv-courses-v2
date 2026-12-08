@@ -1,0 +1,18 @@
+{
+  "status": "NATURAL_WATCHDOG_PENDING_TIMESTAMP_DELTA_VERIFIED",
+  "before": {
+    "attemptedAt": "2026-10-29T16:05:01.397Z",
+    "reasonCode": "IMAP_DEADLINE_MISSED"
+  },
+  "after": {
+    "attemptedAt": "2026-10-29T16:35:01.851Z",
+    "reasonCode": "IMAP_DEADLINE_MISSED"
+  },
+  "beforeSha256": "fc6f46f38c28222f13efd050392921426c83f6780ba8f75b351298c727ef99dd",
+  "afterSha256": "b9a544e9cdea96396e5d3bc6c6810239ea7c079f5faaefbd4f12061cd2f8615a",
+  "onlyChangedProducerPath": "notifications/pending.json",
+  "metadataUnchanged": true,
+  "noSendProof": "sender absent / monitor not installed; this is producer pending flag only",
+  "watchdogSourceSha256": "6aebe448efc92da4ea84004c2afb75facc34b4fe00f06fd6d18bcc0f6b25c0c2",
+  "originalAllDataTreeExactAssertion": "NOT_TRUE_ACROSS_NATURAL_WATCHDOG; original negative preserved"
+}

@@ -1,0 +1,33 @@
+{
+  "candidateSha256": "0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+  "manifestSha256": "70536ed9e04d4747b80e8dbd8f4a60be13970924766f53d6d40eeae58ad6cec6",
+  "sourceFiles": [
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-mode.mjs",
+      "bytes": 1264,
+      "sha256": "4946885fdbed00b771ed0cdbbbaa71e8a812decd41cdeede363190da17a21392"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+      "bytes": 14449,
+      "sha256": "d59e2b5672943a1494f7f0dc9f8e20caa6a617c6b60606d54196765c3c2be4d6"
+    }
+  ],
+  "probeKind": "pure local runScope; no runtime publish or network",
+  "probes": [
+    {
+      "at": "2026-10-18(Sun) 11:30:00 +0800",
+      "marketTradeDate": "2026-10-16(Fri)",
+      "scheduled": true,
+      "scope": "skip"
+    },
+    {
+      "at": "2026-10-18(Sun) 19:55:00 +0800",
+      "marketTradeDate": "2026-10-16(Fri)",
+      "scheduled": true,
+      "scope": "full"
+    }
+  ],
+  "exactTarSourceByteComparison": "PASS",
+  "checkedAt": "2026-10-18(Sun) 19:52:57 +0800"
+}

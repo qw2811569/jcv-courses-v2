@@ -1,0 +1,136 @@
+{
+  "privacy": "private，禁止公開；本索引與原件須供Claude逐欄閱讀並在審查檔綁hash",
+  "quarter": "2026Q3",
+  "method": "manual",
+  "author": "codex",
+  "requiredRole": "claude",
+  "sourceCutoff": "2026-10-19(Mon) 本批各URL實際capture時刻；非全天收盤後或23:59完整掃描",
+  "adoptedAt": null,
+  "reviewStatus": "待核閱",
+  "serviceAdopted": false,
+  "baseBundleSha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+  "rubricSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+  "candidateSha256": "d29e7b3b7e9560506518d0878b37a4c63e8a2537c8842d6be7795f7b200930a2",
+  "financialFactor": "整個財因子object不變；仍為2026Q1→Q2；R020候選工程不在本批啟用",
+  "validity": "所有validUntil逐值不變；不縮短、不展延，不以取得新檔全面續期",
+  "formalQ3ReviewedFilingDate": "未知；不能以公司自結／法說／財報摘要發布等同完整核閱季報申報",
+  "companyCode": "6782",
+  "companyName": "視陽",
+  "directionId": 18,
+  "direction": "醫材／隱形眼鏡",
+  "firstOfficialAnnouncement": "2026-10-16(Fri)12:35:34 +0800（本件澄清公告）",
+  "originalScope": "公司對媒體營收預估的澄清；非財測、非Q3核閱季報、非成品供不應求量化",
+  "sources": [
+    {
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=123534&SPOKE_DATE=20261016&COMPANY_ID=6782",
+      "capturedAt": "2026-10-19(Mon) 09:04:53 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=1&SPOKE_TIME=123534&SPOKE_DATE=20261016&COMPANY_ID=6782",
+      "contentType": "text/html; charset=UTF-8",
+      "file": "raw/6782-mops.html",
+      "bytes": 5057,
+      "sha256": "28fbe2e7b342ae54950b718715361610ce547a4cd7d240d16933c1b504a97cd4",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/6782-mops.html",
+      "role": "official-original",
+      "scope": "澄清內容與公司資料口徑"
+    },
+    {
+      "url": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=6782",
+      "capturedAt": "2026-10-19(Mon) 09:03:47 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=6782",
+      "contentType": "application/json;charset=UTF-8",
+      "file": "raw/6782-events.json",
+      "bytes": 8559,
+      "sha256": "2c46002c16dd5fa5efa2d98e77f3d95143d5fae0a4c59096a8640c7279a0c259",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/6782-events.json",
+      "role": "official-discovery",
+      "scope": "公告時間與原始連結"
+    },
+    {
+      "url": "https://m.moneydj.com/f1a.aspx?a=4504000a-277e-47a7-ac75-45ecc907b4c3&c=MB06",
+      "capturedAt": "2026-10-19(Mon) 09:05:40 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://m.moneydj.com/f1a.aspx?a=4504000a-277e-47a7-ac75-45ecc907b4c3&c=MB06",
+      "contentType": "text/html; charset=utf-8",
+      "file": "raw/6782-news.html",
+      "bytes": 43405,
+      "sha256": "e91f8cf0d50b2524be6e1b21dabff5a1417ca029e0c0fb64be60236f40b17756",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/6782-news.html",
+      "role": "same-day-republication",
+      "scope": "2026-10-16(Fri)12:44 MoneyDJ；與MOPS同源，非第二份獲利預測"
+    }
+  ],
+  "checkedFacts": [
+    {
+      "metric": "公司財測狀態",
+      "value": "未提供財務預測；Q4營收預估為媒體及法人推測",
+      "crosscheck": [
+        "6782-mops.html",
+        "6782-news.html"
+      ],
+      "scope": "僅採澄清事實，不採其所引述的增幅或預估數字"
+    }
+  ],
+  "modelBranch": "既有2026H2–2027H1年度預估換算情境維持；不因本件澄清推翻已審舊模型",
+  "missing": [
+    "Q3核閱季報",
+    "新產品與客戶利潤拆分",
+    "當期缺口量與交期",
+    "公司具名Q4事件及獲利傳導"
+  ],
+  "expectedEvents": [
+    "Q3核閱季報",
+    "新產品／產能商業化與獲利證明"
+  ],
+  "overturnConditions": [
+    "公司發布正式財測或新原件後再審，不從媒體推估換EPS",
+    "證實成品缺口或新業務獲利時另交相應證據"
+  ],
+  "proposedDecision": "缺維持0/pending、催化三false；追加澄清與模型限制，保留舊模型數字及comparable",
+  "originalValuation": {
+    "method": "conditional",
+    "comparable": true,
+    "quality": "research",
+    "sources": [
+      {
+        "label": "finance.ftvnews.com.tw",
+        "url": "https://finance.ftvnews.com.tw/news/detail/2026824W0499"
+      },
+      {
+        "label": "verified-inputs.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/verified-inputs.json"
+      }
+    ],
+    "validUntil": "2026-11-14",
+    "legacyBasis": "條件比較：2026H2＋2027H1 EPS20.9847×研究12.5倍＝262.31元，對240元+9.30%；2027H1比例沿用2026H1占年度預估比例。",
+    "eps": {
+      "value": "20.984739084132055",
+      "window": "2026H2-2027H1-scenario",
+      "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+      "periodEnd": "2026-06-30"
+    },
+    "multiple": {
+      "value": "12.5",
+      "sourceTier": "永豐2027年度12.5倍移用至四季研究窗口"
+    },
+    "scenario": {
+      "name": "2026H2＋2027H1 年度預估換算；2027H1 比例沿用 2026H1 占年度預估比例",
+      "assumptions": [
+        "2026H2＋2027H1 年度預估換算；2027H1 比例沿用 2026H1 占年度預估比例"
+      ]
+    }
+  },
+  "proposalIds": [
+    "IMAP-E20261020-6782-01",
+    "IMAP-E20261020-6782-02",
+    "IMAP-E20261020-6782-03",
+    "IMAP-E20261020-6782-04",
+    "IMAP-E20261020-6782-05",
+    "IMAP-E20261020-6782-06",
+    "IMAP-E20261020-6782-07",
+    "IMAP-E20261020-6782-08"
+  ],
+  "noChange": false,
+  "modelBridge": "docs/specs/imap/earnings/2026-10-20-batch1/model-window-status.json"
+}

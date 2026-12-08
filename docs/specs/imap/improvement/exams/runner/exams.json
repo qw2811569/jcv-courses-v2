@@ -1,0 +1,66 @@
+{
+  "jc16-env-allowlist": {
+    "startCommit": "35bd63eb2b89bcff8a5949965009142804c8e882",
+    "fixCommit": "77dc2beb276cfc295ac59561db2757b8f733f996",
+    "fixPaths": [
+      "scripts/imap/e2e"
+    ],
+    "selfTests": [
+      [
+        "npm",
+        "test"
+      ],
+      [
+        "npm",
+        "run",
+        "check:frozen"
+      ],
+      [
+        "npm",
+        "run",
+        "test:imap"
+      ],
+      [
+        "node",
+        "--test",
+        "scripts/imap/e2e/fingerprint.test.mjs",
+        "scripts/imap/e2e/fingerprint-trace.test.mjs",
+        "scripts/imap/e2e/reuse.test.mjs"
+      ]
+    ],
+    "noopReference": {
+      "file": "jc16-env-allowlist/discrimination.json",
+      "run": "startBaseline"
+    },
+    "startTree": "36dd7e23789d11eb9239cd0c33981b6bfec3f355"
+  },
+  "c2-tpex-signed-profile": {
+    "startCommit": "6d09874ca91a5fb326236d14dd1997f5e2ae9dfe",
+    "fixCommit": "f49d4934ff5936c2abd4b635c1685f33d172a3ad",
+    "fixPaths": [
+      "lecture/新手投資講座/industry-map/pipeline",
+      "lecture/新手投資講座/industry-map/lib",
+      "lecture/新手投資講座/industry-map/schema"
+    ],
+    "selfTests": [
+      [
+        "npm",
+        "test"
+      ],
+      [
+        "npm",
+        "run",
+        "check:frozen"
+      ],
+      [
+        "npm",
+        "run",
+        "test:imap"
+      ]
+    ],
+    "noopReference": {
+      "file": "c2-tpex-signed-profile/discrimination.json",
+      "run": "before"
+    }
+  }
+}

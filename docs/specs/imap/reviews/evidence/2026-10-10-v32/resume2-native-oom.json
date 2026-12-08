@@ -1,0 +1,26 @@
+{
+  "status": "NATIVE_GLOBAL_OOM_AND_CONTROLLED_STOP_NO_ACCEPTANCE",
+  "events": [
+    {
+      "clock": "2026-10-10(Sat) 04:07:01 UTC",
+      "message": "google_guest_ag invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=-999"
+    },
+    {
+      "clock": "2026-10-10(Sat) 04:07:10 UTC",
+      "message": "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=google-guest-agent.service,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1001.slice/session-1161.scope,task=chrome-headless,pid=2629575,uid=1001"
+    },
+    {
+      "clock": "2026-10-10(Sat) 04:07:10 UTC",
+      "message": "Out of memory: Killed process 2629575 (chrome-headless) total-vm:1459621856kB, anon-rss:186312kB, file-rss:2048kB, shmem-rss:0kB, UID:1001 pgtables:1480kB oom_score_adj:300"
+    }
+  ],
+  "matrixPid": 2629261,
+  "matrixProcStatus": "Name:\tMainThread\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t2629261\nNgid:\t0\nPid:\t2629261\nPPid:\t2628888\nTracerPid:\t0\nUid:\t1001\t1001\t1001\t1001\nGid:\t1002\t1002\t1002\t1002\nFDSize:\t64\nGroups:\t4 20 24 25 29 30 44 46 105 111 1000 1001 1002 \nNStgid:\t2629261\nNSpid:\t2629261\nNSpgid:\t2628888\nNSsid:\t2628888\nKthread:\t0\nVmPeak:\t 1823780 kB\nVmSize:\t 1680788 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  159300 kB\nVmRSS:\t   74408 kB\nRssAnon:\t   58240 kB\nRssFile:\t   16168 kB\nRssShmem:\t       0 kB\nVmData:\t  662000 kB\nVmStk:\t     136 kB\nVmExe:\t   41848 kB\nVmLib:\t    4984 kB\nVmPTE:\t    1768 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t11\nSigQ:\t1/118204\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100014603\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tfff\nCpus_allowed_list:\t0-11\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2662\nnonvoluntary_ctxt_switches:\t3071\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+  "memory": "MemTotal:       32856988 kB\nMemFree:         1776060 kB\nMemAvailable:    3900732 kB\nBuffers:           74984 kB\nCached:         17050408 kB\nSwapCached:            0 kB\nActive:         12965272 kB\nInactive:       15764016 kB\nActive(anon):   12602684 kB\nInactive(anon): 14897308 kB\nActive(file):     362588 kB\nInactive(file):   866708 kB\nUnevictable:       26956 kB\nMlocked:           26956 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              8276 kB\nWriteback:             0 kB\nAnonPages:      11630196 kB\nMapped:           480324 kB\nShmem:          15887760 kB\nKReclaimable:    1351004 kB\nSlab:            1720540 kB\nSReclaimable:    1351004 kB\nSUnreclaim:       369536 kB\nKernelStack:       32384 kB\nPageTables:       202568 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    16428492 kB\nCommitted_AS:   38077516 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       41160 kB\nVmallocChunk:          0 kB\nPercpu:             9984 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:    114688 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:           79444 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      103172 kB\nDirectMap2M:     8282112 kB\nDirectMap1G:    27262976 kB\n",
+  "load": "16.08 23.39 24.47 35/2019 2693413\n",
+  "browserChildrenExited": [
+    "2629441"
+  ],
+  "completedCases": 0,
+  "limitation": "Kernel proves global OOM and killed chrome-headless PID. Exact killed renderer ancestry and sole cause of earlier individual FAILs are not proven."
+}

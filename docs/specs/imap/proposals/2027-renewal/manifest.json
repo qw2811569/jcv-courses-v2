@@ -1,0 +1,162 @@
+{
+  "schema": "jc55.renewal-draft/v1",
+  "status": "open",
+  "evaluationDate": "2027-01-04",
+  "cutoff": "2027-03-31",
+  "proposedUntil": "2027-06-30",
+  "rationale": "半年為待審候選上限，避免把尚未校準且仍用 2026 季度的規則一次授權一整年；研究層可縮短，未重審前不採用。",
+  "entries": [
+    {
+      "target": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+      "proposal": "rubric-2026-09-27-legacy929.json",
+      "sourceSha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5",
+      "disposition": "needs-research-review",
+      "candidateUntil": "2027-06-30",
+      "reason": "需要研究層重審：financialFactor 仍指定 2026Q1→Q2，catalystQuarter=2026Q4；不建議原樣續期。日期僅為隔離測試候選，保留既有扣分與權重。",
+      "scope": "expiry-only conditional simulation",
+      "requiredBeforeAdoption": [
+        "research-owner review",
+        "owner validity ruling",
+        "exact-bytes independent review and hash bindings"
+      ]
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+      "proposal": "rubric-2026-10-09-negval.json",
+      "sourceSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+      "disposition": "needs-research-review",
+      "candidateUntil": "2027-06-30",
+      "reason": "需要研究層重審：financialFactor 仍指定 2026Q1→Q2，catalystQuarter=2026Q4；不建議原樣續期。日期僅為隔離測試候選，保留既有扣分與權重。",
+      "scope": "expiry-only conditional simulation",
+      "requiredBeforeAdoption": [
+        "research-owner review",
+        "owner validity ruling",
+        "exact-bytes independent review and hash bindings"
+      ]
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a-dates-v2.json",
+      "proposal": "approvals-2026-10-09-a-dates-v2.json",
+      "sourceSha256": "f17a409aad1cd2076594c61a0acc912ccdf7c0a8c940c42cccc6e3a0a0bfae14",
+      "disposition": "needs-research-review",
+      "candidateUntil": "2027-06-30",
+      "reason": "需要研究層先確認同一判斷包仍可沿用，再由本人簽期限；不能拿舊 review 批准新 bytes。",
+      "scope": "expiry-only conditional simulation",
+      "requiredBeforeAdoption": [
+        "research-owner review",
+        "owner validity ruling",
+        "exact-bytes independent review and hash bindings"
+      ]
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a.json",
+      "proposal": "approvals-2026-10-09-a.json",
+      "sourceSha256": "3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae",
+      "disposition": "not-renew-superseded",
+      "candidateUntil": null,
+      "reason": "不續期：已被 dates-v2 取代，保留原始 bytes 供 supersedes 回查，不把歷史紀錄當現行簽核。",
+      "scope": "no changes proposed",
+      "requiredBeforeAdoption": []
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b-dates-v2.json",
+      "proposal": "approvals-2026-10-09-b-dates-v2.json",
+      "sourceSha256": "459eed2a941c0fc6bc0782a36053fba4ce932baaa67c71ebca5f94b4d922ee48",
+      "disposition": "needs-research-review",
+      "candidateUntil": "2027-06-30",
+      "reason": "需要研究層先確認同一判斷包仍可沿用，再由本人簽期限；不能拿舊 review 批准新 bytes。",
+      "scope": "expiry-only conditional simulation",
+      "requiredBeforeAdoption": [
+        "research-owner review",
+        "owner validity ruling",
+        "exact-bytes independent review and hash bindings"
+      ]
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b.json",
+      "proposal": "approvals-2026-10-09-b.json",
+      "sourceSha256": "23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0",
+      "disposition": "not-renew-superseded",
+      "candidateUntil": null,
+      "reason": "不續期：已被 dates-v2 取代，保留原始 bytes 供 supersedes 回查，不把歷史紀錄當現行簽核。",
+      "scope": "no changes proposed",
+      "requiredBeforeAdoption": []
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-c.json",
+      "proposal": "approvals-2026-10-09-c.json",
+      "sourceSha256": "b89442c2977be7c97a4cf750352337fad73b12ca637b1e9d05c7fabd2fa35837",
+      "disposition": "needs-research-review",
+      "candidateUntil": "2027-06-30",
+      "reason": "需要研究層先確認同一判斷包仍可沿用，再由本人簽期限；不能拿舊 review 批准新 bytes。",
+      "scope": "expiry-only conditional simulation",
+      "requiredBeforeAdoption": [
+        "research-owner review",
+        "owner validity ruling",
+        "exact-bytes independent review and hash bindings"
+      ]
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/judgment/2026-10-08-legacy929.json",
+      "proposal": "judgment-2026-10-08-legacy929.json",
+      "sourceSha256": "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c",
+      "disposition": "needs-research-review",
+      "candidateUntil": null,
+      "reason": "需要研究層重審：100 筆四因子／估值已於 2026-11-14 到期，20 筆 Q4 催化於 12/31 到期；IMAP-R019 禁止自動展延。periodEnd 只是會計期末，不能改日期冒充更新財報。",
+      "scope": "no changes proposed",
+      "requiredBeforeAdoption": [
+        "research-layer replacement proposal"
+      ]
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-a.json",
+      "proposal": "judgment-2026-10-09-a.json",
+      "sourceSha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc",
+      "disposition": "needs-research-review",
+      "candidateUntil": null,
+      "reason": "需要研究層重審：100 筆四因子／估值已於 2026-11-14 到期，20 筆 Q4 催化於 12/31 到期；IMAP-R019 禁止自動展延。periodEnd 只是會計期末，不能改日期冒充更新財報。",
+      "scope": "no changes proposed",
+      "requiredBeforeAdoption": [
+        "research-layer replacement proposal"
+      ]
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-b.json",
+      "proposal": "judgment-2026-10-09-b.json",
+      "sourceSha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7",
+      "disposition": "needs-research-review",
+      "candidateUntil": null,
+      "reason": "需要研究層重審：100 筆四因子／估值已於 2026-11-14 到期，20 筆 Q4 催化於 12/31 到期；IMAP-R019 禁止自動展延。periodEnd 只是會計期末，不能改日期冒充更新財報。",
+      "scope": "no changes proposed",
+      "requiredBeforeAdoption": [
+        "research-layer replacement proposal"
+      ]
+    },
+    {
+      "target": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "proposal": "judgment-2026-10-09-c.json",
+      "sourceSha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+      "disposition": "needs-research-review",
+      "candidateUntil": null,
+      "reason": "需要研究層重審：100 筆四因子／估值已於 2026-11-14 到期，20 筆 Q4 催化於 12/31 到期；IMAP-R019 禁止自動展延。periodEnd 只是會計期末，不能改日期冒充更新財報。",
+      "scope": "no changes proposed",
+      "requiredBeforeAdoption": [
+        "research-layer replacement proposal"
+      ]
+    }
+  ],
+  "simulationOnly": [
+    "all writes confined to new OS temp root",
+    "rebind rubricSha256 for both current and superseded approvals to exercise existing supersession equality; never a historical-record adoption plan",
+    "refresh supersedes hashes after temporary rebinding",
+    "replace c hash-bound review with explicitly synthetic test text containing new rubric SHA; no real approval implied"
+  ],
+  "adoptionBlockers": [
+    "rubric-v1/v2 schema effectiveTo const=2026-12-31; changing only expiry yields G-ENG-01; no schema/gate change authorized here",
+    "2026 financial/catalyst periods need research review under IMAP-R019",
+    "renewed rubric bytes need new independent review; old review SHA is not transferable",
+    "supersession payload forbids rubricSha256 changes; no append-only renewal chain proven",
+    "existing c baseline plus changed rubric hash fails G-DIFF-01; approved migration baseline required",
+    "JC-54 multi-year calendar and signed 2027 calendar still required; this branch retains 2026 calendar"
+  ]
+}

@@ -1,0 +1,1202 @@
+{
+ "schema": "valuation-peers/v1",
+ "status": "claude-approved",
+ "approvedAt": "2026-10-15",
+ "standard": "docs/specs/valuation-rulers/STANDARD-v1.md (附錄 4：排除自己後少於 3 家 → 資料不足)",
+ "basis": [
+  "peers-v1-draft.json（Claude 初稿）",
+  "peers-v1-codex-review-part1/2/3a/3b/4.md（Codex 以 MOPS 公司基本資料逐家核對業務）"
+ ],
+ "nameSource": "TWSE t187ap03_L、TPEx mopsfin_t187ap03_O（2026-10-14 抓取），代號／簡稱逐一核對；7865 為興櫃",
+ "rule": "同業參考＝排除自己後、同一天有效倍數的同業平均；名單足 3 家不代表當天有效倍數足 3 家，實算時再判。名單增刪要留紀錄與官方依據。",
+ "groups": [
+  {
+   "id": "odm-server",
+   "name": "ODM／伺服器",
+   "members": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "market": "TWSE"
+    },
+    {
+     "code": "2356",
+     "name": "英業達",
+     "market": "TWSE"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "market": "TWSE"
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "market": "TWSE"
+    },
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "market": "TWSE"
+    },
+    {
+     "code": "3706",
+     "name": "神達",
+     "market": "TWSE"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "market": "TWSE"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 1 緯創3231",
+    "P1 緯創3231"
+   ],
+   "note": null
+  },
+  {
+   "id": "network-switch",
+   "name": "資料中心交換器",
+   "members": [
+    {
+     "code": "3380",
+     "name": "明泰",
+     "market": "TWSE"
+    },
+    {
+     "code": "3558",
+     "name": "神準",
+     "market": "TPEx"
+    },
+    {
+     "code": "2345",
+     "name": "智邦",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 2 智邦2345"
+   ],
+   "note": "智邦扣除自己 2 家 → 資料不足；寬頻／無線 CPE 廠不列入"
+  },
+  {
+   "id": "thermal",
+   "name": "散熱",
+   "members": [
+    {
+     "code": "3324",
+     "name": "雙鴻",
+     "market": "TPEx"
+    },
+    {
+     "code": "3653",
+     "name": "健策",
+     "market": "TWSE"
+    },
+    {
+     "code": "2421",
+     "name": "建準",
+     "market": "TWSE"
+    },
+    {
+     "code": "6230",
+     "name": "尼得科超眾",
+     "market": "TWSE"
+    },
+    {
+     "code": "8996",
+     "name": "高力",
+     "market": "TWSE"
+    },
+    {
+     "code": "3483",
+     "name": "力致",
+     "market": "TPEx"
+    },
+    {
+     "code": "3017",
+     "name": "奇鋐",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 3 奇鋐3017",
+    "P1 奇鋐3017"
+   ],
+   "note": null
+  },
+  {
+   "id": "memory",
+   "name": "記憶體 IDM",
+   "members": [
+    {
+     "code": "2337",
+     "name": "旺宏",
+     "market": "TWSE"
+    },
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "market": "TWSE"
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 4 華邦電2344"
+   ],
+   "note": "華邦電扣除自己 2 家 → 資料不足；IC 設計型 DRAM 不列入"
+  },
+  {
+   "id": "ccl",
+   "name": "銅箔基板 CCL",
+   "members": [
+    {
+     "code": "2383",
+     "name": "台光電",
+     "market": "TWSE"
+    },
+    {
+     "code": "6274",
+     "name": "台燿",
+     "market": "TPEx"
+    },
+    {
+     "code": "6213",
+     "name": "聯茂",
+     "market": "TWSE"
+    },
+    {
+     "code": "6672",
+     "name": "騰輝電子-KY",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 5 聯茂6213",
+    "P1 台燿6274"
+   ],
+   "note": null
+  },
+  {
+   "id": "optical",
+   "name": "光通訊",
+   "members": [
+    {
+     "code": "4979",
+     "name": "華星光",
+     "market": "TPEx"
+    },
+    {
+     "code": "3363",
+     "name": "上詮",
+     "market": "TPEx"
+    },
+    {
+     "code": "3081",
+     "name": "聯亞",
+     "market": "TPEx"
+    },
+    {
+     "code": "4908",
+     "name": "前鼎",
+     "market": "TPEx"
+    },
+    {
+     "code": "3163",
+     "name": "波若威",
+     "market": "TPEx"
+    },
+    {
+     "code": "6442",
+     "name": "光聖",
+     "market": "TWSE"
+    },
+    {
+     "code": "4977",
+     "name": "眾達-KY",
+     "market": "TWSE"
+    },
+    {
+     "code": "3234",
+     "name": "光環",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "IMAP 6 光聖6442",
+    "P1 華星光4979"
+   ],
+   "note": null
+  },
+  {
+   "id": "asic",
+   "name": "ASIC 設計服務",
+   "members": [
+    {
+     "code": "3443",
+     "name": "創意",
+     "market": "TWSE"
+    },
+    {
+     "code": "3035",
+     "name": "智原",
+     "market": "TWSE"
+    },
+    {
+     "code": "3661",
+     "name": "世芯-KY",
+     "market": "TWSE"
+    },
+    {
+     "code": "8227",
+     "name": "巨有科技",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "IMAP 7 世芯3661",
+    "P1 創意3443",
+    "P1 巨有8227"
+   ],
+   "note": null
+  },
+  {
+   "id": "psu",
+   "name": "電源供應器",
+   "members": [
+    {
+     "code": "2308",
+     "name": "台達電",
+     "market": "TWSE"
+    },
+    {
+     "code": "2301",
+     "name": "光寶科",
+     "market": "TWSE"
+    },
+    {
+     "code": "6412",
+     "name": "群電",
+     "market": "TWSE"
+    },
+    {
+     "code": "3015",
+     "name": "全漢",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 台達電2308"
+   ],
+   "note": null
+  },
+  {
+   "id": "bbu",
+   "name": "備援電池（BBU）",
+   "members": [
+    {
+     "code": "6781",
+     "name": "AES-KY",
+     "market": "TWSE"
+    },
+    {
+     "code": "3211",
+     "name": "順達",
+     "market": "TPEx"
+    },
+    {
+     "code": "4931",
+     "name": "新盛力",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "IMAP 8 AES-KY6781"
+   ],
+   "note": "AES-KY 扣除自己 2 家 → 資料不足"
+  },
+  {
+   "id": "battery-pack",
+   "name": "電池模組",
+   "members": [
+    {
+     "code": "6121",
+     "name": "新普",
+     "market": "TPEx"
+    },
+    {
+     "code": "3211",
+     "name": "順達",
+     "market": "TPEx"
+    },
+    {
+     "code": "3323",
+     "name": "加百裕",
+     "market": "TPEx"
+    },
+    {
+     "code": "4931",
+     "name": "新盛力",
+     "market": "TPEx"
+    },
+    {
+     "code": "3625",
+     "name": "西勝",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "P1 加百裕3323"
+   ],
+   "note": null
+  },
+  {
+   "id": "reclaim-wafer",
+   "name": "再生晶圓／製程耗材",
+   "members": [
+    {
+     "code": "8028",
+     "name": "昇陽半導體",
+     "market": "TWSE"
+    },
+    {
+     "code": "1560",
+     "name": "中砂",
+     "market": "TWSE"
+    },
+    {
+     "code": "3583",
+     "name": "辛耘",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 9 中砂1560"
+   ],
+   "note": "中砂扣除自己 2 家 → 資料不足"
+  },
+  {
+   "id": "adv-packaging",
+   "name": "封測（僅分類參照）",
+   "members": [
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "market": "TWSE"
+    },
+    {
+     "code": "6239",
+     "name": "力成",
+     "market": "TWSE"
+    },
+    {
+     "code": "2449",
+     "name": "京元電子",
+     "market": "TWSE"
+    },
+    {
+     "code": "6147",
+     "name": "頎邦",
+     "market": "TPEx"
+    },
+    {
+     "code": "3374",
+     "name": "精材",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "IMAP 10 台積電2330（不適用）"
+   ],
+   "note": "台積電無合格可比同業 → 資料不足；本組不作台積電平均"
+  },
+  {
+   "id": "abf",
+   "name": "ABF 載板",
+   "members": [
+    {
+     "code": "8046",
+     "name": "南電",
+     "market": "TWSE"
+    },
+    {
+     "code": "3189",
+     "name": "景碩",
+     "market": "TWSE"
+    },
+    {
+     "code": "3037",
+     "name": "欣興",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 11 欣興3037"
+   ],
+   "note": "欣興扣除自己 2 家 → 資料不足"
+  },
+  {
+   "id": "heavy-electric",
+   "name": "重電／輸配電設備",
+   "members": [
+    {
+     "code": "1503",
+     "name": "士電",
+     "market": "TWSE"
+    },
+    {
+     "code": "1513",
+     "name": "中興電",
+     "market": "TWSE"
+    },
+    {
+     "code": "1514",
+     "name": "亞力",
+     "market": "TWSE"
+    },
+    {
+     "code": "1519",
+     "name": "華城",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 12 華城1519",
+    "P1 士電1503"
+   ],
+   "note": null
+  },
+  {
+   "id": "fab-facility",
+   "name": "廠務工程",
+   "members": [
+    {
+     "code": "6139",
+     "name": "亞翔",
+     "market": "TWSE"
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "market": "TWSE"
+    },
+    {
+     "code": "5536",
+     "name": "聖暉*",
+     "market": "TPEx"
+    },
+    {
+     "code": "6691",
+     "name": "洋基工程",
+     "market": "TWSE"
+    },
+    {
+     "code": "2404",
+     "name": "漢唐",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 13 漢唐2404",
+    "P1 亞翔6139"
+   ],
+   "note": null
+  },
+  {
+   "id": "passive",
+   "name": "被動元件（廣義）",
+   "members": [
+    {
+     "code": "2492",
+     "name": "華新科",
+     "market": "TWSE"
+    },
+    {
+     "code": "2375",
+     "name": "凱美",
+     "market": "TWSE"
+    },
+    {
+     "code": "2472",
+     "name": "立隆電",
+     "market": "TWSE"
+    },
+    {
+     "code": "6173",
+     "name": "信昌電",
+     "market": "TPEx"
+    },
+    {
+     "code": "3026",
+     "name": "禾伸堂",
+     "market": "TWSE"
+    },
+    {
+     "code": "2327",
+     "name": "國巨*",
+     "market": "TWSE"
+    },
+    {
+     "code": "2478",
+     "name": "大毅",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 14 國巨2327",
+    "P1 禾伸堂3026"
+   ],
+   "note": null
+  },
+  {
+   "id": "inductor",
+   "name": "電感／磁性元件",
+   "members": [
+    {
+     "code": "3236",
+     "name": "千如",
+     "market": "TPEx"
+    },
+    {
+     "code": "6862",
+     "name": "三集瑞-KY",
+     "market": "TWSE"
+    },
+    {
+     "code": "3357",
+     "name": "臺慶科",
+     "market": "TPEx"
+    },
+    {
+     "code": "6155",
+     "name": "鈞寶",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 三集瑞6862"
+   ],
+   "note": null
+  },
+  {
+   "id": "new-drug",
+   "name": "新藥開發／商業化",
+   "members": [
+    {
+     "code": "4743",
+     "name": "合一",
+     "market": "TPEx"
+    },
+    {
+     "code": "4162",
+     "name": "智擎",
+     "market": "TPEx"
+    },
+    {
+     "code": "6446",
+     "name": "藥華藥",
+     "market": "TWSE"
+    },
+    {
+     "code": "6576",
+     "name": "逸達",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "IMAP 15 藥華藥6446",
+    "P1 藥華藥6446"
+   ],
+   "note": "新藥公司多虧損，PE 多不適用"
+  },
+  {
+   "id": "financial",
+   "name": "綜合金控（壽險＋銀行／證券）",
+   "members": [
+    {
+     "code": "2881",
+     "name": "富邦金",
+     "market": "TWSE"
+    },
+    {
+     "code": "2882",
+     "name": "國泰金",
+     "market": "TWSE"
+    },
+    {
+     "code": "2891",
+     "name": "中信金",
+     "market": "TWSE"
+    },
+    {
+     "code": "2883",
+     "name": "凱基金",
+     "market": "TWSE"
+    },
+    {
+     "code": "2887",
+     "name": "台新新光金",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 16 凱基金2883"
+   ],
+   "note": "主尺 PB"
+  },
+  {
+   "id": "it-services",
+   "name": "企業 IT 代理／整合",
+   "members": [
+    {
+     "code": "6214",
+     "name": "精誠",
+     "market": "TWSE"
+    },
+    {
+     "code": "2480",
+     "name": "敦陽科",
+     "market": "TWSE"
+    },
+    {
+     "code": "3029",
+     "name": "零壹",
+     "market": "TWSE"
+    },
+    {
+     "code": "6112",
+     "name": "邁達特",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 17 零壹3029"
+   ],
+   "note": null
+  },
+  {
+   "id": "contact-lens",
+   "name": "軟式隱形眼鏡",
+   "members": [
+    {
+     "code": "1565",
+     "name": "精華",
+     "market": "TPEx"
+    },
+    {
+     "code": "6491",
+     "name": "晶碩",
+     "market": "TWSE"
+    },
+    {
+     "code": "6782",
+     "name": "視陽",
+     "market": "TWSE"
+    },
+    {
+     "code": "4771",
+     "name": "望隼",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 18 視陽6782"
+   ],
+   "note": null
+  },
+  {
+   "id": "petrochem",
+   "name": "大宗石化／樹脂（參考）",
+   "members": [
+    {
+     "code": "1301",
+     "name": "台塑",
+     "market": "TWSE"
+    },
+    {
+     "code": "1326",
+     "name": "台化",
+     "market": "TWSE"
+    },
+    {
+     "code": "1304",
+     "name": "台聚",
+     "market": "TWSE"
+    },
+    {
+     "code": "1308",
+     "name": "亞聚",
+     "market": "TWSE"
+    },
+    {
+     "code": "1312",
+     "name": "國喬",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "IMAP 19 南亞1303（不適用）"
+   ],
+   "note": "南亞業務含電子材料，不適用本組 → 資料不足"
+  },
+  {
+   "id": "microwave-satcom",
+   "name": "微波／衛星元件",
+   "members": [
+    {
+     "code": "3491",
+     "name": "昇達科",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "IMAP 20 昇達科3491",
+    "P1 昇達科3491"
+   ],
+   "note": "昇達科無合格同業 → 資料不足"
+  },
+  {
+   "id": "pcb",
+   "name": "PCB 製造（廣義）",
+   "members": [
+    {
+     "code": "3044",
+     "name": "健鼎",
+     "market": "TWSE"
+    },
+    {
+     "code": "2368",
+     "name": "金像電",
+     "market": "TWSE"
+    },
+    {
+     "code": "4958",
+     "name": "臻鼎-KY",
+     "market": "TWSE"
+    },
+    {
+     "code": "8155",
+     "name": "博智",
+     "market": "TPEx"
+    },
+    {
+     "code": "2313",
+     "name": "華通",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 華通2313"
+   ],
+   "note": null
+  },
+  {
+   "id": "pcb-resin",
+   "name": "工業合成樹脂",
+   "members": [
+    {
+     "code": "4722",
+     "name": "國精化",
+     "market": "TWSE"
+    },
+    {
+     "code": "1717",
+     "name": "長興",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 長興1717"
+   ],
+   "note": "長興扣除自己 1 家 → 資料不足"
+  },
+  {
+   "id": "e-glass",
+   "name": "電子玻纖／玻纖布",
+   "members": [
+    {
+     "code": "5475",
+     "name": "德宏",
+     "market": "TPEx"
+    },
+    {
+     "code": "1815",
+     "name": "富喬",
+     "market": "TPEx"
+    },
+    {
+     "code": "5340",
+     "name": "建榮",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "P1 富喬1815"
+   ],
+   "note": "富喬扣除自己 2 家 → 資料不足"
+  },
+  {
+   "id": "copper-foil",
+   "name": "電解銅箔",
+   "members": [
+    {
+     "code": "8358",
+     "name": "金居",
+     "market": "TPEx"
+    },
+    {
+     "code": "4989",
+     "name": "榮科",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [],
+   "note": "各剩 1 家 → 資料不足"
+  },
+  {
+   "id": "chassis",
+   "name": "機殼／機構",
+   "members": [
+    {
+     "code": "8210",
+     "name": "勤誠",
+     "market": "TWSE"
+    },
+    {
+     "code": "3693",
+     "name": "營邦",
+     "market": "TPEx"
+    },
+    {
+     "code": "6117",
+     "name": "迎廣",
+     "market": "TWSE"
+    },
+    {
+     "code": "3013",
+     "name": "晟銘電",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 晟銘電3013"
+   ],
+   "note": null
+  },
+  {
+   "id": "foundry-mature",
+   "name": "成熟製程晶圓代工",
+   "members": [
+    {
+     "code": "2303",
+     "name": "聯電",
+     "market": "TWSE"
+    },
+    {
+     "code": "5347",
+     "name": "世界",
+     "market": "TPEx"
+    },
+    {
+     "code": "6770",
+     "name": "力積電",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 力積電6770"
+   ],
+   "note": "力積電扣除自己 2 家 → 資料不足"
+  },
+  {
+   "id": "motion-control",
+   "name": "精密傳動／運動控制",
+   "members": [
+    {
+     "code": "2049",
+     "name": "上銀",
+     "market": "TWSE"
+    },
+    {
+     "code": "1597",
+     "name": "直得",
+     "market": "TWSE"
+    },
+    {
+     "code": "4576",
+     "name": "大銀微系統",
+     "market": "TWSE"
+    },
+    {
+     "code": "4583",
+     "name": "台灣精銳",
+     "market": "TWSE"
+    },
+    {
+     "code": "4540",
+     "name": "全球傳動",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 台灣精銳4583"
+   ],
+   "note": null
+  },
+  {
+   "id": "pcb-equipment",
+   "name": "PCB 設備",
+   "members": [
+    {
+     "code": "3563",
+     "name": "牧德",
+     "market": "TWSE"
+    },
+    {
+     "code": "6664",
+     "name": "群翊",
+     "market": "TPEx"
+    },
+    {
+     "code": "2467",
+     "name": "志聖",
+     "market": "TWSE"
+    },
+    {
+     "code": "3167",
+     "name": "大量",
+     "market": "TWSE"
+    },
+    {
+     "code": "6438",
+     "name": "迅得",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 大量3167"
+   ],
+   "note": null
+  },
+  {
+   "id": "machine-tool",
+   "name": "工具機",
+   "members": [
+    {
+     "code": "1530",
+     "name": "亞崴",
+     "market": "TWSE"
+    },
+    {
+     "code": "4526",
+     "name": "東台",
+     "market": "TWSE"
+    },
+    {
+     "code": "1583",
+     "name": "程泰",
+     "market": "TWSE"
+    },
+    {
+     "code": "4562",
+     "name": "穎漢",
+     "market": "TWSE"
+    },
+    {
+     "code": "4510",
+     "name": "高鋒",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "P1 穎漢4562"
+   ],
+   "note": null
+  },
+  {
+   "id": "distribution",
+   "name": "電子零組件通路",
+   "members": [
+    {
+     "code": "3036",
+     "name": "文曄",
+     "market": "TWSE"
+    },
+    {
+     "code": "3702",
+     "name": "大聯大",
+     "market": "TWSE"
+    },
+    {
+     "code": "3028",
+     "name": "增你強",
+     "market": "TWSE"
+    },
+    {
+     "code": "8096",
+     "name": "擎亞",
+     "market": "TPEx"
+    },
+    {
+     "code": "3033",
+     "name": "威健",
+     "market": "TWSE"
+    },
+    {
+     "code": "3048",
+     "name": "益登",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 擎亞8096"
+   ],
+   "note": null
+  },
+  {
+   "id": "display-tv",
+   "name": "電視代工",
+   "members": [
+    {
+     "code": "2489",
+     "name": "瑞軒",
+     "market": "TWSE"
+    },
+    {
+     "code": "2352",
+     "name": "佳世達",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 瑞軒2489"
+   ],
+   "note": "佳世達僅寬口徑參考 → 資料不足"
+  },
+  {
+   "id": "construction",
+   "name": "營造承攬",
+   "members": [
+    {
+     "code": "2546",
+     "name": "根基",
+     "market": "TWSE"
+    },
+    {
+     "code": "2597",
+     "name": "潤弘",
+     "market": "TWSE"
+    },
+    {
+     "code": "5521",
+     "name": "工信",
+     "market": "TWSE"
+    },
+    {
+     "code": "2535",
+     "name": "達欣工",
+     "market": "TWSE"
+    },
+    {
+     "code": "2543",
+     "name": "皇昌",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 皇昌2543"
+   ],
+   "note": null
+  },
+  {
+   "id": "pcb-drill-consumables",
+   "name": "PCB 鑽孔耗材／絕緣材料",
+   "members": [
+    {
+     "code": "8074",
+     "name": "鉅橡",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "P1 鉅橡8074"
+   ],
+   "note": "未核滿 3 家同業 → 資料不足"
+  },
+  {
+   "id": "recycled-lead",
+   "name": "再生鉛／廢鉛酸電池回收",
+   "members": [
+    {
+     "code": "7865",
+     "name": "金聯成",
+     "market": "TPEx-emerging"
+    }
+   ],
+   "usedBy": [
+    "P1 金聯成7865（興櫃）"
+   ],
+   "note": "未核滿 3 家同業 → 資料不足"
+  },
+  {
+   "id": "generic-505b2",
+   "name": "學名藥／改良劑型",
+   "members": [
+    {
+     "code": "1799",
+     "name": "易威",
+     "market": "TPEx"
+    }
+   ],
+   "usedBy": [
+    "P1 易威1799"
+   ],
+   "note": "未核滿 3 家同業 → 資料不足"
+  },
+  {
+   "id": "bnct",
+   "name": "BNCT 放射治療平台",
+   "members": [
+    {
+     "code": "7799",
+     "name": "禾榮科",
+     "market": "TWSE"
+    }
+   ],
+   "usedBy": [
+    "P1 禾榮科7799"
+   ],
+   "note": "未核滿 3 家同業 → 資料不足"
+  }
+ ],
+ "insufficientUsers": [
+  "IMAP 2 智邦2345",
+  "IMAP 4 華邦電2344",
+  "IMAP 8 AES-KY6781",
+  "IMAP 9 中砂1560",
+  "IMAP 11 欣興3037",
+  "IMAP 20 昇達科3491",
+  "P1 昇達科3491",
+  "P1 長興1717",
+  "P1 富喬1815",
+  "P1 力積電6770",
+  "P1 瑞軒2489",
+  "P1 鉅橡8074",
+  "P1 金聯成7865（興櫃）",
+  "P1 易威1799",
+  "P1 禾榮科7799",
+  "IMAP 10 台積電2330（不適用）",
+  "IMAP 19 南亞1303（不適用）"
+ ]
+}

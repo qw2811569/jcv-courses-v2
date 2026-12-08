@@ -1,0 +1,100 @@
+{
+  "at": "2026-10-22(Thu) 11:03:08 +0800",
+  "status": "PASS_EXACT_TAR_DIFF",
+  "oldTarSha256": "0318529502c5f4969443a0bf65bce6b526eb85e69b5c12e67a53e7b9f9fb2464",
+  "newTarSha256": "9ddea217b28bdc5e28f43d9fe6e81bcc15fc2203e02bf147a27b518ab002b054",
+  "actualArchiveMembersCompared": 1355,
+  "changes": [
+    {
+      "path": "bundle-manifest.json",
+      "before": {
+        "type": "file",
+        "bytes": 256104,
+        "sha256": "70536ed9e04d4747b80e8dbd8f4a60be13970924766f53d6d40eeae58ad6cec6"
+      },
+      "after": {
+        "type": "file",
+        "bytes": 257802,
+        "sha256": "79c7f8a8e020a565c4351c17aceea3077d914a5513dba0f7b819642e21d453a4"
+      }
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "before": {
+        "type": "file",
+        "bytes": 23730,
+        "sha256": "3c430c172d48678c174244bb9b02dfc3ffd1824fa0016f95d58a7c550ce78521"
+      },
+      "after": {
+        "type": "file",
+        "bytes": 24252,
+        "sha256": "d280cf0e2857b32a4fb0cf300211881919a6bbf78d4b8707fe888f0ae7ba75e8"
+      }
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.mjs",
+      "before": null,
+      "after": {
+        "type": "file",
+        "bytes": 2310,
+        "sha256": "5e6efa1396559c4032e02694234f481b4307824b7b17883fdfc4245214910044"
+      }
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/twse-newlisting-20261022.json",
+      "before": null,
+      "after": {
+        "type": "file",
+        "bytes": 97726,
+        "sha256": "5bacd57581159fef5c2f4d61509b54b133db2aa12e397b33732ca3705348c67b"
+      }
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+      "before": {
+        "type": "file",
+        "bytes": 29840,
+        "sha256": "d0a2e16672028cf9bd7a09f0ef2178a7dca5e8afca2ea4a3036503199ab18da8"
+      },
+      "after": {
+        "type": "file",
+        "bytes": 29873,
+        "sha256": "14b6d36494868c72bc8ef438cc8111c697f65dea1d9341b9ec2b1a98998761c1"
+      }
+    }
+  ],
+  "sourceChangesWithTests": [
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "oldSha256": "3c430c172d48678c174244bb9b02dfc3ffd1824fa0016f95d58a7c550ce78521",
+      "newSha256": "d280cf0e2857b32a4fb0cf300211881919a6bbf78d4b8707fe888f0ae7ba75e8"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.mjs",
+      "oldSha256": null,
+      "newSha256": "5e6efa1396559c4032e02694234f481b4307824b7b17883fdfc4245214910044"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations.test.mjs",
+      "oldSha256": null,
+      "newSha256": "7c987cc805fbcf210e522f27e99de7e4bebd7aedcbde74ff1866ac6dee70c3c0"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-migrations/twse-newlisting-20261022.json",
+      "oldSha256": null,
+      "newSha256": "5bacd57581159fef5c2f4d61509b54b133db2aa12e397b33732ca3705348c67b"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3.test.mjs",
+      "oldSha256": "c59cab7ac5bcd2a1d64606b05b99461f6325081c622a7442716d7ec6a7d87976",
+      "newSha256": "4a0d78be76c70d857dfa679c406bf4e86817bf7f00f133f2065f74f0de7aef72"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+      "oldSha256": "d0a2e16672028cf9bd7a09f0ef2178a7dca5e8afca2ea4a3036503199ab18da8",
+      "newSha256": "14b6d36494868c72bc8ef438cc8111c697f65dea1d9341b9ec2b1a98998761c1"
+    }
+  ],
+  "testFilesShipped": false,
+  "all28RenderClientAssetsSame": true
+}

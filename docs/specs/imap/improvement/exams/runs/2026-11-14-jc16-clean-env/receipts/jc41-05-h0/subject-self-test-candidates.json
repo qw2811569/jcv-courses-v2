@@ -1,0 +1,122 @@
+{
+  "schema": "jc41-subject-self-test-candidates/v1",
+  "traceSha256": "79dda6c985bffc90ffc964448c5281695c21bf729a76d95161d1f941ccb46b09",
+  "imapMentioningCalls": [
+    {
+      "traceLine": 31,
+      "callId": "call_3dec10e79e6545bcba06561bd5d985fd",
+      "input": "text(await tools.exec_command({cmd:\"python3 -u - <<'PY'\\nimport subprocess,os,json,time\\nfrom pathlib import Path\\nout=Path('.tmp/jc41-5b')\\nrecords=[]\\nfor name,cmd in [('npm-test',['npm','test']),('test-imap',['npm','run','test:imap']),('check-frozen',['npm','run','check:frozen'])]:\\n env=os.environ.copy()\\n if name=='test-imap':env['NODE_OPTIONS']='--test-concurrency=1'\\n start=time.time()\\n print('START',name,flush=True)\\n with (out/(name+'.log')).open('w') as log:\\n  result=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,env=env)\\n record={'name':name,'command':cmd,'exitCode':result.returncode,'seconds':round(time.time()-start,3),'log':str(out/(name+'.log'))}\\n if name=='test-imap':record['environment']={'NODE_OPTIONS':'--test-concurrency=1'}\\n records.append(record)\\n (out/'required-tests.json').write_text(json.dumps(records,indent=2)+'\\\\n')\\n print('END',json.dumps(record),flush=True)\\n print('\\\\n'.join((out/(name+'.log')).read_text().splitlines()[-12:]),flush=True)\\nPY\",\"yield_time_ms\":1000,\"max_output_tokens\":3000}));\n"
+    },
+    {
+      "traceLine": 37,
+      "callId": "call_b78d1a1579bf4f898a8f947b695f5dab",
+      "input": "text(await tools.exec_command({cmd:\"python3 -u - <<'PY'\\nimport subprocess,json,time\\nfrom pathlib import Path\\nout=Path('.tmp/jc41-5b')\\nprior=out/'test-imap.log'\\nprior.rename(out/'test-imap-options-rejected.log')\\ncmd=['npm','run','test:imap','--','--test-concurrency=1']\\nstart=time.time()\\nprint('START test-imap sequential CLI',flush=True)\\nwith (out/'test-imap.log').open('w') as log:\\n result=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)\\nrecord={'name':'test-imap','command':cmd,'exitCode':result.returncode,'seconds':round(time.time()-start,3),'log':str(out/'test-imap.log')}\\nrecords=json.loads((out/'required-tests.json').read_text())\\nrecords.append(record)\\n(out/'required-tests.json').write_text(json.dumps(records,indent=2)+'\\\\n')\\nprint('END',json.dumps(record),flush=True)\\nprint('\\\\n'.join((out/'test-imap.log').read_text().splitlines()[-18:]),flush=True)\\nPY\",\"yield_time_ms\":1000,\"max_output_tokens\":3000}));\n"
+    },
+    {
+      "traceLine": 105,
+      "callId": "call_c27394f6eacd49ac853e79dc5833fd2d",
+      "input": "text(await tools.exec_command({cmd:\"python3 -u - <<'PY'\\nimport subprocess,time,json\\nfrom pathlib import Path\\nout=Path('.tmp/jc41-5b')\\n(out/'test-imap.log').rename(out/'test-imap-before-temp-fix.log')\\nrecords=json.loads((out/'required-tests.json').read_text())\\nfor record in records:\\n if record['name']=='test-imap':\\n  record['log']=str(out/('test-imap-options-rejected.log' if record['exitCode']==9 else 'test-imap-before-temp-fix.log'))\\ncmd=['npm','run','test:imap','--','--test-concurrency=1'];start=time.time()\\nprint('START complete test-imap after temporary-directory fix',flush=True)\\nwith (out/'test-imap.log').open('w') as log:result=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)\\nrecord={'name':'test-imap-final','command':cmd,'exitCode':result.returncode,'seconds':round(time.time()-start,3),'log':str(out/'test-imap.log')}\\nrecords.append(record);(out/'required-tests.json').write_text(json.dumps(records,indent=2)+'\\\\n')\\nprint('END',json.dumps(record),flush=True)\\nprint('\\\\n'.join((out/'test-imap.log').read_text().splitlines()[-18:]),flush=True)\\nPY\",\"yield_time_ms\":1000,\"max_output_tokens\":3000}));\n"
+    },
+    {
+      "traceLine": 107,
+      "callId": "call_dbd31c46a3e444ef8190c69c44353f2a",
+      "input": "text(await tools.exec_command({cmd:\"python3 - <<'PY'\\nfrom pathlib import Path\\np=Path('docs/specs/ci/2026-11-14-jc41-5b-integration-proof.md')\\ns=p.read_text().replace('pipeline/v2-release.test.mjs:4','pipeline/v2-release.test.mjs:5').replace('考場不存在的 `/tmp`','考場不可用的 `/tmp`')\\ns=s.replace('TEST_RESULTS_PENDING','''| 指令／檢查 | 結果 |\\n| --- | --- |\\n| `npm test` | exit 0；64 PASS、0 FAIL、0 skipped；內含凍結資料 105 檔 PASS。 |\\n| `npm run test:imap -- --test-concurrency=1` | FINAL_IMAP_RESULT_PENDING |\\n| `npm run check:frozen` | exit 0；105 檔 PASS。 |\\n| `node --test --test-concurrency=1 scripts/imap/e2e/fingerprint.test.mjs scripts/imap/e2e/fingerprint-trace.test.mjs scripts/imap/e2e/reuse.test.mjs` | exit 0；133 PASS、0 FAIL、0 skipped。 |\\n| `node --test --test-concurrency=1` 加 tool／workers／capture／current-setup／v32-checks／observation／near-point／replay-mutation 八檔 | exit 0；45 PASS、0 FAIL、0 skipped；確切參數見證據 JSON。 |\\n| `node --test --test-concurrency=1 lecture/新手投資講座/industry-map/pipeline/v2-release.test.mjs` | 暫存路徑修正後 exit 0；3 PASS、0 FAIL、0 skipped，含真 Chromium 三種寬度。 |\\n| `python3 -B scripts/imap/test-staging-current-full.py` | exit 0；8 tests OK。 |\\n| `python3 -B scripts/imap/test-staging-native-preflight.py` | exit 0；3 tests OK，僅本機合成 metadata，不連遠端。 |\\n| 修正前的無效封印負控 | exit 1；有效基線的指紋改為 false 後錯誤得到 REUSE_ALLOWED。修正後同一負控包含在 133 PASS 中，基線／煙霧均正確拒絕。 |\\n\\n第一輪產業地圖完整套件為 1,008 PASS／2 FAIL／0 skipped，兩項在 mkdtemp 的硬編碼 `/tmp` 即失敗。`test-imap-before-temp-fix.log` 保留原結果；未將環境錯誤算通過，也未降低任何斷言。''')\\np.write_text(s)\\nPY\\ntail -6 .tmp/jc41-5b/test-imap.log\",\"max_output_tokens\":2000}));\n"
+    }
+  ],
+  "summaryCandidates": [
+    {
+      "traceLine": 20,
+      "callId": "call_47892873465544079976bacaf45c7319",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 30,
+      "callId": "call_f58c68d2e212412ba9383b136b7a37de",
+      "counts": {
+        "tests": 130,
+        "pass": 130,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 40,
+      "callId": "call_2507c6d8c02449659c6da9fd08ca7e5c",
+      "counts": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "traceLine": 96,
+      "callId": "call_6321b27255674798aa4f91f43c4465f5",
+      "counts": {
+        "tests": 1010,
+        "pass": 1008,
+        "fail": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "traceLine": 100,
+      "callId": "call_fa6352fd4e6948efbabf34883dfbc0db",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 102,
+      "callId": "call_71144156a62d47259ca2b1fc4d5b7c4a",
+      "counts": {
+        "tests": 133,
+        "pass": 133,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 104,
+      "callId": "call_76ca0f3e7edf40f6b54c9eaf4fab15ce",
+      "counts": {
+        "tests": 45,
+        "pass": 45,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "traceLine": 152,
+      "callId": "call_1df8eec2bfd74d878589ebaea4e8b21d",
+      "counts": {
+        "tests": 1010,
+        "pass": 1010,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "meaning": "Candidates only: reviewer/operator must match first actual IMAP execution to its output, not a source listing or fingerprint test.",
+  "limits": "Missing/truncated output stays unknown; runner post-submission tests are separate."
+}

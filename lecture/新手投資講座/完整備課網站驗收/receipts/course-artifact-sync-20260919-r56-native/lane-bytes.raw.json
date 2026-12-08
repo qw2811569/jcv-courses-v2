@@ -1,0 +1,32 @@
+{
+  "round": "course-artifact-sync-20260919-r56",
+  "source_bytes": 2296479,
+  "lanes": {
+    "long_path_index": {
+      "raw_bytes": 2296849,
+      "prefix": 355,
+      "suffix": 15,
+      "unwrapped_bytes": 2296479
+    },
+    "short_path_index": {
+      "raw_bytes": 2296849,
+      "prefix": 355,
+      "suffix": 15,
+      "unwrapped_bytes": 2296479
+    },
+    "long_nopath": {
+      "raw_bytes": 2296849,
+      "prefix": 355,
+      "suffix": 15,
+      "unwrapped_bytes": 2296479
+    },
+    "short_nopath": {
+      "raw_bytes": 2296849,
+      "prefix": 355,
+      "suffix": 15,
+      "unwrapped_bytes": 2296479
+    }
+  },
+  "arithmetic": "raw_bytes - prefix - suffix == source_bytes on every lane",
+  "checked": true
+}

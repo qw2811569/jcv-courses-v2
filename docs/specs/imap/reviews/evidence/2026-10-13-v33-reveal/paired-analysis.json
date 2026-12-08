@@ -1,0 +1,709 @@
+{
+  "source": "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-reveal-20261013/paired",
+  "complete": true,
+  "groups": {
+    "low": {
+      "cases": 80,
+      "fail": 0,
+      "targetCounts": {
+        "1440": 20,
+        "768": 20,
+        "1024": 20
+      },
+      "lowLoadInvalid": 26,
+      "initialPreparationRevealFailures": 0,
+      "targetInitialPreparationRevealFailures": 0,
+      "revealCount": 1120,
+      "revealFailures": 0,
+      "inFlight": 0,
+      "loadMin": 0.77,
+      "loadMax": 9.38,
+      "runnableMax": 46,
+      "cpuBusyMaxPct": 100,
+      "cpuStealMaxPct": 2.5641025641025643,
+      "psiMaxPct": 137.85432390473986,
+      "zeroTickOrInitialUnknown": 81,
+      "sampleGapMaxMs": 222.74999099969864,
+      "charts": {
+        "A3": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 249.1896310000011,
+          "medianMs": 181.40362850006204
+        },
+        "B1": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 660.1151250000112,
+          "medianMs": 436.1577100001741
+        },
+        "C1": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 214.91793300001882,
+          "medianMs": 155.34055600012653
+        },
+        "D1": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 275.6009770000819,
+          "medianMs": 226.88218750013039
+        },
+        "E1": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 524.7976359995082,
+          "medianMs": 301.24508650018834
+        },
+        "F3": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 185.57523200009018,
+          "medianMs": 157.18816350004636
+        },
+        "G2": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 258.4946589998435,
+          "medianMs": 152.8187274998054
+        }
+      }
+    },
+    "stress": {
+      "cases": 80,
+      "fail": 26,
+      "targetCounts": {
+        "1440": 20,
+        "768": 20,
+        "1024": 20
+      },
+      "lowLoadInvalid": 0,
+      "initialPreparationRevealFailures": 0,
+      "targetInitialPreparationRevealFailures": 0,
+      "revealCount": 1115,
+      "revealFailures": 1,
+      "inFlight": 0,
+      "loadMin": 5.37,
+      "loadMax": 41.49,
+      "runnableMax": 136,
+      "cpuBusyMaxPct": 100,
+      "cpuStealMaxPct": 2.542372881355932,
+      "psiMaxPct": 15916.598263332,
+      "zeroTickOrInitialUnknown": 80,
+      "sampleGapMaxMs": 1069.813358000014,
+      "charts": {
+        "A3": {
+          "revealCount": 160,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 613.785574000096,
+          "medianMs": 288.27586300019175
+        },
+        "B1": {
+          "revealCount": 160,
+          "fail": 1,
+          "inFlight": 0,
+          "maxMs": 3814.260493000038,
+          "medianMs": 1694.0554500001017
+        },
+        "C1": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 455.7330559999682,
+          "medianMs": 249.0251519996673
+        },
+        "D1": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 2504.9354039998725,
+          "medianMs": 773.9041510000825
+        },
+        "E1": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 1962.5706909999717,
+          "medianMs": 969.1316989995539
+        },
+        "F3": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 1479.4154259997886,
+          "medianMs": 294.1890320000239
+        },
+        "G2": {
+          "revealCount": 159,
+          "fail": 0,
+          "inFlight": 0,
+          "maxMs": 1612.6483689998277,
+          "medianMs": 352.24806500039995
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "case": "stress-6-early-snapshot-webkit-1280-normal",
+      "error": null,
+      "phases": [
+        {
+          "phase": "setup",
+          "elapsedMs": 0.02586900000460446,
+          "clockUTC": "2026-10-13T00:00:17.139Z(Tue)"
+        },
+        {
+          "phase": "pressure-warmup",
+          "elapsedMs": 12.00761100021191,
+          "clockUTC": "2026-10-13T00:00:17.151Z(Tue)"
+        },
+        {
+          "phase": "goto",
+          "elapsedMs": 3776.96098600002,
+          "clockUTC": "2026-10-13T00:00:20.916Z(Tue)"
+        },
+        {
+          "phase": "status",
+          "elapsedMs": 6756.874195000157,
+          "clockUTC": "2026-10-13T00:00:23.896Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 7132.19251600001,
+          "clockUTC": "2026-10-13T00:00:24.271Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:scroll",
+          "elapsedMs": 7267.127952000126,
+          "clockUTC": "2026-10-13T00:00:24.406Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:waitForFunction",
+          "elapsedMs": 7486.777666000184,
+          "clockUTC": "2026-10-13T00:00:24.626Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:settle",
+          "elapsedMs": 7499.182671000017,
+          "clockUTC": "2026-10-13T00:00:24.638Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 7622.9986010000575,
+          "clockUTC": "2026-10-13T00:00:24.762Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:scroll",
+          "elapsedMs": 7623.0351250001695,
+          "clockUTC": "2026-10-13T00:00:24.762Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:waitForFunction",
+          "elapsedMs": 7680.979545000009,
+          "clockUTC": "2026-10-13T00:00:24.820Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:settle",
+          "elapsedMs": 8930.260837000096,
+          "clockUTC": "2026-10-13T00:00:26.069Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 9115.081122000003,
+          "clockUTC": "2026-10-13T00:00:26.254Z(Tue)"
+        },
+        {
+          "phase": "reveal:C1:scroll",
+          "elapsedMs": 9115.122242000187,
+          "clockUTC": "2026-10-13T00:00:26.254Z(Tue)"
+        },
+        {
+          "phase": "reveal:C1:waitForFunction",
+          "elapsedMs": 9194.750200000126,
+          "clockUTC": "2026-10-13T00:00:26.334Z(Tue)"
+        },
+        {
+          "phase": "reveal:C1:settle",
+          "elapsedMs": 9204.674929000204,
+          "clockUTC": "2026-10-13T00:00:26.344Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 9339.022451000055,
+          "clockUTC": "2026-10-13T00:00:26.478Z(Tue)"
+        },
+        {
+          "phase": "reveal:D1:scroll",
+          "elapsedMs": 9339.067052000202,
+          "clockUTC": "2026-10-13T00:00:26.478Z(Tue)"
+        },
+        {
+          "phase": "reveal:D1:waitForFunction",
+          "elapsedMs": 9376.63466900005,
+          "clockUTC": "2026-10-13T00:00:26.516Z(Tue)"
+        },
+        {
+          "phase": "reveal:D1:settle",
+          "elapsedMs": 9941.685544000007,
+          "clockUTC": "2026-10-13T00:00:27.081Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 10145.997803000035,
+          "clockUTC": "2026-10-13T00:00:27.285Z(Tue)"
+        },
+        {
+          "phase": "reveal:E1:scroll",
+          "elapsedMs": 10146.03532600007,
+          "clockUTC": "2026-10-13T00:00:27.285Z(Tue)"
+        },
+        {
+          "phase": "reveal:E1:waitForFunction",
+          "elapsedMs": 10185.0606610002,
+          "clockUTC": "2026-10-13T00:00:27.324Z(Tue)"
+        },
+        {
+          "phase": "reveal:E1:settle",
+          "elapsedMs": 11432.714974000119,
+          "clockUTC": "2026-10-13T00:00:28.572Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 12108.660305000143,
+          "clockUTC": "2026-10-13T00:00:29.248Z(Tue)"
+        },
+        {
+          "phase": "reveal:F3:scroll",
+          "elapsedMs": 12108.878912000218,
+          "clockUTC": "2026-10-13T00:00:29.248Z(Tue)"
+        },
+        {
+          "phase": "reveal:F3:waitForFunction",
+          "elapsedMs": 12544.26541500003,
+          "clockUTC": "2026-10-13T00:00:29.683Z(Tue)"
+        },
+        {
+          "phase": "reveal:F3:settle",
+          "elapsedMs": 12604.087633000221,
+          "clockUTC": "2026-10-13T00:00:29.743Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 13588.258274000138,
+          "clockUTC": "2026-10-13T00:00:30.727Z(Tue)"
+        },
+        {
+          "phase": "reveal:G2:scroll",
+          "elapsedMs": 13588.426729000174,
+          "clockUTC": "2026-10-13T00:00:30.728Z(Tue)"
+        },
+        {
+          "phase": "reveal:G2:waitForFunction",
+          "elapsedMs": 13767.73967400007,
+          "clockUTC": "2026-10-13T00:00:30.907Z(Tue)"
+        },
+        {
+          "phase": "reveal:G2:settle",
+          "elapsedMs": 13803.93319000001,
+          "clockUTC": "2026-10-13T00:00:30.943Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 14948.356170000043,
+          "clockUTC": "2026-10-13T00:00:32.087Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 14948.39055700018,
+          "clockUTC": "2026-10-13T00:00:32.088Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:scroll",
+          "elapsedMs": 106693.01088700001,
+          "clockUTC": "2026-10-13T00:02:03.832Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:waitForFunction",
+          "elapsedMs": 106758.75273900013,
+          "clockUTC": "2026-10-13T00:02:03.898Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:settle",
+          "elapsedMs": 106771.24721600022,
+          "clockUTC": "2026-10-13T00:02:03.910Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 106908.44399200007,
+          "clockUTC": "2026-10-13T00:02:04.048Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:scroll",
+          "elapsedMs": 106908.63856800017,
+          "clockUTC": "2026-10-13T00:02:04.048Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:waitForFunction",
+          "elapsedMs": 106972.39081200003,
+          "clockUTC": "2026-10-13T00:02:04.112Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 110722.8798880002,
+          "clockUTC": "2026-10-13T00:02:07.862Z(Tue)"
+        },
+        {
+          "phase": "capture",
+          "elapsedMs": 110761.95800600015,
+          "clockUTC": "2026-10-13T00:02:07.901Z(Tue)"
+        }
+      ],
+      "reveals": [
+        {
+          "chart": "B1",
+          "startedMs": 106908.60019400017,
+          "clockUTC": "2026-10-13T00:02:04.048Z(Tue)",
+          "stage": "waitForFunction",
+          "status": "FAIL",
+          "elapsedMs": 3814.260493000038,
+          "error": "page.waitForFunction: Timeout 3000ms exceeded."
+        }
+      ],
+      "loadMin": 22.55,
+      "loadMax": 41.49
+    },
+    {
+      "case": "stress-6-early-snapshot-webkit-1440-normal",
+      "error": "TOOL_DEADLINE_EXCEEDED: stress-6-early-snapshot-webkit-1440-normal",
+      "phases": [
+        {
+          "phase": "setup",
+          "elapsedMs": 0.014797999989241362,
+          "clockUTC": "2026-10-13T00:00:17.254Z(Tue)"
+        },
+        {
+          "phase": "pressure-warmup",
+          "elapsedMs": 0.7156789998989552,
+          "clockUTC": "2026-10-13T00:00:17.254Z(Tue)"
+        },
+        {
+          "phase": "goto",
+          "elapsedMs": 3662.791845000116,
+          "clockUTC": "2026-10-13T00:00:20.917Z(Tue)"
+        },
+        {
+          "phase": "status",
+          "elapsedMs": 4841.080263999989,
+          "clockUTC": "2026-10-13T00:00:22.095Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 5286.927480000071,
+          "clockUTC": "2026-10-13T00:00:22.541Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:scroll",
+          "elapsedMs": 5419.473444999894,
+          "clockUTC": "2026-10-13T00:00:22.673Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:waitForFunction",
+          "elapsedMs": 5618.340707000112,
+          "clockUTC": "2026-10-13T00:00:22.872Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:settle",
+          "elapsedMs": 5632.679044000106,
+          "clockUTC": "2026-10-13T00:00:22.886Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 5765.442946000025,
+          "clockUTC": "2026-10-13T00:00:23.019Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:scroll",
+          "elapsedMs": 5765.482819000026,
+          "clockUTC": "2026-10-13T00:00:23.019Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:waitForFunction",
+          "elapsedMs": 5831.8292870000005,
+          "clockUTC": "2026-10-13T00:00:23.086Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:settle",
+          "elapsedMs": 7433.046761000063,
+          "clockUTC": "2026-10-13T00:00:24.687Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 7598.107402000111,
+          "clockUTC": "2026-10-13T00:00:24.852Z(Tue)"
+        },
+        {
+          "phase": "reveal:C1:scroll",
+          "elapsedMs": 7598.1429449999705,
+          "clockUTC": "2026-10-13T00:00:24.852Z(Tue)"
+        },
+        {
+          "phase": "reveal:C1:waitForFunction",
+          "elapsedMs": 7643.092794999946,
+          "clockUTC": "2026-10-13T00:00:24.897Z(Tue)"
+        },
+        {
+          "phase": "reveal:C1:settle",
+          "elapsedMs": 7664.6199849999975,
+          "clockUTC": "2026-10-13T00:00:24.918Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 7873.645063000033,
+          "clockUTC": "2026-10-13T00:00:25.127Z(Tue)"
+        },
+        {
+          "phase": "reveal:D1:scroll",
+          "elapsedMs": 7873.688297000015,
+          "clockUTC": "2026-10-13T00:00:25.127Z(Tue)"
+        },
+        {
+          "phase": "reveal:D1:waitForFunction",
+          "elapsedMs": 7914.227461999981,
+          "clockUTC": "2026-10-13T00:00:25.168Z(Tue)"
+        },
+        {
+          "phase": "reveal:D1:settle",
+          "elapsedMs": 8561.325207999907,
+          "clockUTC": "2026-10-13T00:00:25.815Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 8734.447752000066,
+          "clockUTC": "2026-10-13T00:00:25.988Z(Tue)"
+        },
+        {
+          "phase": "reveal:E1:scroll",
+          "elapsedMs": 8734.49171099998,
+          "clockUTC": "2026-10-13T00:00:25.988Z(Tue)"
+        },
+        {
+          "phase": "reveal:E1:waitForFunction",
+          "elapsedMs": 8783.044625000097,
+          "clockUTC": "2026-10-13T00:00:26.037Z(Tue)"
+        },
+        {
+          "phase": "reveal:E1:settle",
+          "elapsedMs": 9537.530625999905,
+          "clockUTC": "2026-10-13T00:00:26.791Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 9703.355462000007,
+          "clockUTC": "2026-10-13T00:00:26.957Z(Tue)"
+        },
+        {
+          "phase": "reveal:F3:scroll",
+          "elapsedMs": 9703.398111999966,
+          "clockUTC": "2026-10-13T00:00:26.957Z(Tue)"
+        },
+        {
+          "phase": "reveal:F3:waitForFunction",
+          "elapsedMs": 9729.677611999912,
+          "clockUTC": "2026-10-13T00:00:26.983Z(Tue)"
+        },
+        {
+          "phase": "reveal:F3:settle",
+          "elapsedMs": 9738.152882999973,
+          "clockUTC": "2026-10-13T00:00:26.992Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 9909.975299000042,
+          "clockUTC": "2026-10-13T00:00:27.164Z(Tue)"
+        },
+        {
+          "phase": "reveal:G2:scroll",
+          "elapsedMs": 9910.060395000037,
+          "clockUTC": "2026-10-13T00:00:27.164Z(Tue)"
+        },
+        {
+          "phase": "reveal:G2:waitForFunction",
+          "elapsedMs": 9945.15871200012,
+          "clockUTC": "2026-10-13T00:00:27.199Z(Tue)"
+        },
+        {
+          "phase": "reveal:G2:settle",
+          "elapsedMs": 9962.218840999994,
+          "clockUTC": "2026-10-13T00:00:27.216Z(Tue)"
+        },
+        {
+          "phase": "initial-settle",
+          "elapsedMs": 10176.06825500005,
+          "clockUTC": "2026-10-13T00:00:27.430Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 10176.101971999975,
+          "clockUTC": "2026-10-13T00:00:27.430Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:scroll",
+          "elapsedMs": 100896.61681400007,
+          "clockUTC": "2026-10-13T00:01:58.150Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:waitForFunction",
+          "elapsedMs": 101244.95279300003,
+          "clockUTC": "2026-10-13T00:01:58.499Z(Tue)"
+        },
+        {
+          "phase": "reveal:A3:settle",
+          "elapsedMs": 101353.85499599995,
+          "clockUTC": "2026-10-13T00:01:58.608Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 101510.368792,
+          "clockUTC": "2026-10-13T00:01:58.764Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:scroll",
+          "elapsedMs": 101510.41488800012,
+          "clockUTC": "2026-10-13T00:01:58.764Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:waitForFunction",
+          "elapsedMs": 101820.54350799997,
+          "clockUTC": "2026-10-13T00:01:59.074Z(Tue)"
+        },
+        {
+          "phase": "reveal:B1:settle",
+          "elapsedMs": 104256.32261499995,
+          "clockUTC": "2026-10-13T00:02:01.510Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 104498.59086000011,
+          "clockUTC": "2026-10-13T00:02:01.752Z(Tue)"
+        },
+        {
+          "phase": "reveal:C1:scroll",
+          "elapsedMs": 104498.63893299992,
+          "clockUTC": "2026-10-13T00:02:01.752Z(Tue)"
+        },
+        {
+          "phase": "reveal:C1:waitForFunction",
+          "elapsedMs": 104582.18424899993,
+          "clockUTC": "2026-10-13T00:02:01.836Z(Tue)"
+        },
+        {
+          "phase": "reveal:C1:settle",
+          "elapsedMs": 104605.35305700009,
+          "clockUTC": "2026-10-13T00:02:01.859Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 104793.81036500004,
+          "clockUTC": "2026-10-13T00:02:02.048Z(Tue)"
+        },
+        {
+          "phase": "reveal:D1:scroll",
+          "elapsedMs": 104793.86089899996,
+          "clockUTC": "2026-10-13T00:02:02.048Z(Tue)"
+        },
+        {
+          "phase": "reveal:D1:waitForFunction",
+          "elapsedMs": 104880.47996099992,
+          "clockUTC": "2026-10-13T00:02:02.134Z(Tue)"
+        },
+        {
+          "phase": "reveal:D1:settle",
+          "elapsedMs": 106680.65595500008,
+          "clockUTC": "2026-10-13T00:02:03.934Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 107298.79667100008,
+          "clockUTC": "2026-10-13T00:02:04.553Z(Tue)"
+        },
+        {
+          "phase": "reveal:E1:scroll",
+          "elapsedMs": 107298.84301099996,
+          "clockUTC": "2026-10-13T00:02:04.553Z(Tue)"
+        },
+        {
+          "phase": "reveal:E1:waitForFunction",
+          "elapsedMs": 107414.02905500005,
+          "clockUTC": "2026-10-13T00:02:04.668Z(Tue)"
+        },
+        {
+          "phase": "reveal:E1:settle",
+          "elapsedMs": 108048.22514200001,
+          "clockUTC": "2026-10-13T00:02:05.302Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 108329.12081,
+          "clockUTC": "2026-10-13T00:02:05.583Z(Tue)"
+        },
+        {
+          "phase": "reveal:F3:scroll",
+          "elapsedMs": 108329.16406999994,
+          "clockUTC": "2026-10-13T00:02:05.583Z(Tue)"
+        },
+        {
+          "phase": "reveal:F3:waitForFunction",
+          "elapsedMs": 108376.48471900006,
+          "clockUTC": "2026-10-13T00:02:05.630Z(Tue)"
+        },
+        {
+          "phase": "reveal:F3:settle",
+          "elapsedMs": 108385.56558099994,
+          "clockUTC": "2026-10-13T00:02:05.639Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 108714.71529199998,
+          "clockUTC": "2026-10-13T00:02:05.968Z(Tue)"
+        },
+        {
+          "phase": "reveal:G2:scroll",
+          "elapsedMs": 108714.77087399992,
+          "clockUTC": "2026-10-13T00:02:05.969Z(Tue)"
+        },
+        {
+          "phase": "reveal:G2:waitForFunction",
+          "elapsedMs": 108800.86083999998,
+          "clockUTC": "2026-10-13T00:02:06.055Z(Tue)"
+        },
+        {
+          "phase": "reveal:G2:settle",
+          "elapsedMs": 108841.34626300004,
+          "clockUTC": "2026-10-13T00:02:06.095Z(Tue)"
+        },
+        {
+          "phase": "geometry-and-interactions",
+          "elapsedMs": 109204.62779000006,
+          "clockUTC": "2026-10-13T00:02:06.458Z(Tue)"
+        },
+        {
+          "phase": "capture",
+          "elapsedMs": 118167.4554669999,
+          "clockUTC": "2026-10-13T00:02:15.421Z(Tue)"
+        }
+      ],
+      "reveals": [],
+      "loadMin": 22.55,
+      "loadMax": 41.49
+    }
+  ]
+}

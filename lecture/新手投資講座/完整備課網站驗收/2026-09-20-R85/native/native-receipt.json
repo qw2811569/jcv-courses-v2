@@ -1,0 +1,270 @@
+{
+ "round": "R85",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "只把 R85 私人講稿（奎叔完整備課-2026-09-15.html）同步到既有同一個 Artifact。未新建、未改權限、未動 VM、未改 manifest、未 commit／push。",
+ "research_review_before_publish": {
+  "read": [
+   ".tmp/course-completion-audit/claude-r84-research-review.md",
+   "完整備課網站驗收/2026-09-20-R85/research-closeout.md"
+  ],
+  "method": "對 R84 凍結稿做 token 級 diff（38 個 hunk 全部逐一讀過），再用 FinMind TaiwanStockPrice 官方收盤獨立覆核每一個被動到的價格分母，不採信文件自述。",
+  "diff_hunks": 38,
+  "price_reverification_finmind": {
+   "2327": {
+    "2026-09-16(Wed)": 536.0,
+    "2026-09-18(Fri)": 550.0
+   },
+   "3029": {
+    "2026-09-16(Wed)": 119.5,
+    "2026-09-18(Fri)": 125.0
+   },
+   "6213": {
+    "2026-09-15(Tue)": 519.0,
+    "2026-09-16(Wed)": 550.0,
+    "2026-09-18(Fri)": 505.0
+   },
+   "6782": {
+    "2026-09-16(Wed)": 231.5,
+    "2026-09-18(Fri)": 240.0
+   },
+   "3711": {
+    "2026-09-16(Wed)": 605.0
+   }
+  },
+  "findings_upheld": [
+   "缺陷一／二（家數方向數）已修：selection 段與 QA 段皆為 13 方向／14 家／13 家可比倍數／7 方向待補；『13家有數值估值＋創意＝14家』加法成立。舊值 12家／11家／11個方向／9個方向 全樹 0 次。",
+   "缺陷三（視陽兩組空間）已修：⑩ 段改回 2026-09-16(Wed) 231.5 元基準、−7.83%～+26.91%；舊的 −11.10%／+22.41% 全樹 0 次。6782 9/16 官方收盤 = 231.5 覆核相符。",
+   "缺陷五（勤誠基準）已修且措辭正確：1.25 倍那格補上『7、8月月均營收僅為H1的0.99倍，基準也待後續加速支持』，把基準與上行放在同一份證據下，沒有把假設寫成實績。",
+   "ASE 課後加讀新增卡：三情境倍數 36.81／28.90／21.80 對 605 元；卡內自陳業外貢獻 3.32 元、基準拿掉合併調整後 20.93→約 20.15、公司尚未給後三季指引、不列 40% 候選、台積電評分不借用其獲利加分。未見把研究假設寫成實績。"
+  ],
+  "new_claims_verified": [
+   "國巨 2327 進同窗估值：18.480267295653555×26＝480.49 元；對 9/16 收 536 為 −10.36%（實算 −10.356%）✓。9/18 重評表另列 480.49／550＝−12.64%（實算 −12.638%）✓，該表表頭明寫「9/18收盤」。",
+   "零壹 3029：7.352766487278464×16.9＝124.26 元；對 9/16 收 119.5 為 +3.98%（實算 +3.985%）✓。9/18 表 124.26／125.00＝−0.59%（實算 −0.592%）✓。",
+   "33 檔拆分由『22 檔有價格／11 檔缺』改為『24 檔有價格／9 檔缺』，與新增兩檔一致。"
+  ],
+  "objections_raised": [
+   {
+    "item": "同一份教材同時存在 9/16 與 9/18 兩個比較分母（國巨 536 vs 550、零壹 119.5 vs 125）",
+    "verdict": "不成立 — 不重複缺陷三",
+    "why": "9/18 那組住在標題為『週五收盤後，33檔候選的價格空間剩多少？』的獨立段落，表頭欄名literal就是「9/18收盤」，段內還宣告『換成週五收盤 2026-09-18(Fri)』。基準日是被宣告的，不是隱含的；缺陷三的問題是同一個模型在沒有宣告的情況下換了分母。"
+   },
+   {
+    "item": "ASE 三個倍數與 605÷四捨五入後EPS 不一致（605/20.93=28.906 應印 28.91，卡上印 28.90）",
+    "verdict": "不成立 — 但留下可複核註記",
+    "why": "三個倍數各差 0.01 且方向不同，反推倍數是用未捨入 EPS 算的（16.4358–16.4380／20.9306–20.9379／27.755–27.7587，四捨五入後分別為 16.44／20.93／27.76，全部自洽）。算法一致，非錯值。代價是學員照卡上 EPS 手算會得到 28.91。"
+   },
+   {
+    "item": "新增的估值驗算列印出 18.480267295653555、7.352766487278464 等 15 位小數",
+    "verdict": "風格問題，非本輪引入的新類別",
+    "why": "R84 凍結稿已有 17.94062071108976／62.30909451474612／28.5959281138，另有 25.119999999999997、6.38000000000001 這種浮點雜訊。是既有慣例，本輪未擴大也未收斂；本輪不改內容故未動。"
+   }
+  ],
+  "inherited_limits_not_reverified": [
+   "ASE Q3 指引 21%–22%／營益率 11.5%–12.5% 出自所引法說 PDF，本輪未開 PDF 覆核（R84 同樣未開）。",
+   "TrendForce 2026-09-14 原文本輪未抓取；華邦缺／漲兩 factor 的分段事實未獨立驗證。",
+   "遊戲相關內容沿用 R84 已驗結果，本輪只做零洩漏與存在性抽查，未重驗遊戲後端。"
+  ]
+ },
+ "pre_publish_gate": {
+  "secret_leak_check": {
+   "Bearer": 0,
+   "GAME_ADMIN_TOKEN": 0,
+   "token": 0,
+   "verdict": "PASS — 私人頁不含控制碼",
+   "checked_on": "凍結來源與發布後回讀兩份都查"
+  },
+  "stale_value_scan": {
+   "12家": 0,
+   "11家": 0,
+   "11個方向": 0,
+   "9個方向": 0,
+   "11檔尚缺": 0,
+   "−11.10%": 0,
+   "+22.41%": 0
+  },
+  "verdict": "NO BLOCKER"
+ },
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 91",
+  "version_id": "1789881369-b25d",
+  "prev_version_label": "Version 90",
+  "prev_version_id": "1789874411-814c",
+  "prev_verified": "發布前 action=read（不帶 path）回報版本即 1789874411-814c，與 R84-game 收據所記 V90 相同；另以 path 讀回該版全文，扣除前後綴後 core 與 R84 凍結稿逐 byte 相同（core_bytes 2533865、sha bec5fd0f…f066e），期間未被他處覆蓋。",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "sharing": "private（owner only）；本輪未碰 Share 選單",
+  "publish_call": "Artifact action=publish 帶 url（不帶 icon／title／description／files／capabilities）",
+  "separately_published_files": "無 — action=list scope=files 回『this artifact is a single page with no separately published files』。R84 收據裡那份 industry-ink 資產清單指的不是本 Artifact 的 published files。"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R85/native/frozen-source.html",
+  "bytes": 2536823,
+  "sha256": "6e6e77985d6733c6a130cf85eca5c884393cdc48770358bd80bba41aa28f62e4",
+  "freeze_json_declared": {
+   "content_release": "R85",
+   "visual_revision": "R83",
+   "source_bytes": 2536823,
+   "source_sha256": "6e6e77985d6733c6a130cf85eca5c884393cdc48770358bd80bba41aa28f62e4",
+   "note": "R85 研究修正：14家/13方向/13可比倍數/7缺口統一；視陽⑩改回9/16 231.5基準；勤誠1.25倍基準補0.99倍實績註記；國巨/零壹進同窗估值表；ASE課後加讀新增"
+  },
+  "matches_freeze_json": true,
+  "equals_live_private_html": "凍結時 cmp 對 奎叔完整備課-2026-09-15.html 逐 byte 相同",
+  "rebuild_policy": "直接用凍結檔發布，未從主稿重建、未改一個 byte",
+  "size_note": "R84-game 2,533,865 → R85 2,536,823 bytes（+2,958）"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "Artifact action=read 帶 path=index.html + out_dir（獨立目錄 post/，不與發布前的 pre/ 互蓋）",
+   "executed": true,
+   "bytes": 2537193,
+   "sha256": "ff5243f84908bfa4d7c442cf0fb9a8e3f9557f2a882aebc2e5fce31757584b8e",
+   "saved_as": "native/post/index.html",
+   "raw_full_copy": true,
+   "served_version": "1789881369-b25d",
+   "served_version_matches_published": true,
+   "listing_verified": true
+  },
+  {
+   "lane": "B",
+   "mode": "Artifact action=read 帶 path=index.html + out_dir=confirm/（root 交付之後再讀一次，獨立目錄不互蓋）",
+   "executed": true,
+   "bytes": 2537193,
+   "sha256": "ff5243f84908bfa4d7c442cf0fb9a8e3f9557f2a882aebc2e5fce31757584b8e",
+   "saved_as": "native/confirm/index.html",
+   "raw_full_copy": true,
+   "served_version": "1789881369-b25d",
+   "served_version_matches_published": true,
+   "measured_prefix_bytes": 355,
+   "measured_suffix_bytes": 15,
+   "core_bytes": 2536823,
+   "core_sha256": "6e6e77985d6733c6a130cf85eca5c884393cdc48770358bd80bba41aa28f62e4",
+   "core_equals_source_bytewise": true,
+   "identical_to_lane_A": true,
+   "purpose": "確認 live 版本在本輪未被他處覆蓋；lane A／B 兩次回讀 sha 相同"
+  }
+ ],
+ "byte_verification": {
+  "method": "在回讀全文定位來源前200/後200 bytes，各 assert 恰1次，扣除前後綴後逐 byte 比對",
+  "source_bytes": 2536823,
+  "source_sha256": "6e6e77985d6733c6a130cf85eca5c884393cdc48770358bd80bba41aa28f62e4",
+  "readback_bytes": 2537193,
+  "readback_sha256": "ff5243f84908bfa4d7c442cf0fb9a8e3f9557f2a882aebc2e5fce31757584b8e",
+  "marker_bytes": 200,
+  "marker_head_occurrences": 1,
+  "marker_tail_occurrences": 1,
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "measured_prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+  "core_bytes": 2536823,
+  "core_sha256": "6e6e77985d6733c6a130cf85eca5c884393cdc48770358bd80bba41aa28f62e4",
+  "core_equals_source_bytewise": true,
+  "arithmetic_check": true,
+  "result": "PASS",
+  "core_sha_equals_freeze_json": true
+ },
+ "wrapper_note": {
+  "measured_this_round": "prefix 355 bytes ＋ suffix 15 bytes（\\n</body></html>），來源 2,536,823 bytes 原封不動夾在中間。",
+  "prefix_is_not_a_constant": "發布前那次 path 讀回（V90）帶了『could not be verified against the artifact's file listing, so it was saved exactly as served』警告，實測 prefix = 36,707 bytes（不是 355），suffix 仍 15。core 仍與 R84 凍結稿逐 byte 相同，所以那是服務端回傳型態差異，不是內容漂移。結論：前綴長度必須每輪實測，不能沿用 355 這個數字。"
+ },
+ "embedded_image_audit": {
+  "embedded_count": 24,
+  "unique_count": 23,
+  "data_uri_count": 24,
+  "file_ref_count": 0,
+  "unmatched_in_assets": 0,
+  "missing": [],
+  "industry_images_published": [],
+  "legacy_r78_r76_present": [],
+  "note": "對 readback（線上那一份）計算，非本機來源；file ref 以講座目錄為 root 檢查存在",
+  "all_inline": true,
+  "integrity": "core 與凍結來源逐 byte 相同，故 24 張內嵌影像的 bytes 亦逐 byte 相同（由 byte_verification 蘊含，非另行抽樣）"
+ },
+ "content_spotcheck_on_published_copy": {
+  "must_be_zero": {
+   "Bearer": 0,
+   "GAME_ADMIN_TOKEN": 0,
+   "token": 0
+  },
+  "must_exist": {
+   "五輪": 9,
+   "四次": 1,
+   "觀望": 5,
+   "pen-market-game.html": 3,
+   "pen-game-control.html": 1,
+   "13 個方向完成 14 家": 1,
+   "13 家有可比倍數": 1,
+   "7 個方向仍待補": 1,
+   "13家有可比倍數": 1,
+   "13家有數值估值": 1,
+   "−7.83% 到 +26.91%": 1,
+   "2026-09-16(Wed) 收盤 231.5 元": 1,
+   "0.99倍": 2,
+   "ase-extension": 1,
+   "28.90 倍": 1,
+   "605 元": 3
+  },
+  "stale_must_be_zero": {
+   "12家": 0,
+   "11家": 0,
+   "11個方向": 0,
+   "9個方向": 0,
+   "−11.10%": 0,
+   "+22.41%": 0
+  },
+  "note": "直接對 post/index.html（＝線上那一份）計算，不是對本機來源"
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "attempted": true,
+  "blocker": "viewer 自動瀏覽遭 Cloudflare 驗證攔下（human-verification challenge）",
+  "why_not_counted": "被挑戰頁擋住＝沒有載入到備課頁本身，連渲染都沒發生；『嘗試過』不是『驗過』。不得以此充當互動已驗。",
+  "explicitly_not_retried": "用戶指示不需再探索，本輪不再嘗試繞過或重試。",
+  "what_was_not_done": "未在 viewer 開頁、未點任何連結、未在行動寬度（含 375px）檢視、未看渲染結果。",
+  "what_is_verified": "線上那份的 bytes 與凍結來源逐 byte 相同；線上副本的內容抽查與零洩漏；每個被改動的價格分母對 FinMind 官方收盤覆核。"
+ },
+ "known_limits": [
+  "viewer 互動 UNVERIFIED：自動瀏覽遭 Cloudflare 人機驗證攔下，未載入到頁面本身；依用戶指示不再重試。",
+  "版本號取自發布與回讀所報，未用第二條獨立管道交叉驗證（root 的獨立檢查只涵蓋 bytes／sha，不含版本號）。",
+  "VM／總入口本輪完全未碰（root 主責，已回報 12 routes 回讀一致，本輪未複驗）。",
+  "公開 55 頁投影本輪未看、未動。",
+  "視覺層仍是 R83，本輪未動圖。",
+  "本輪未 commit／push；凍結檔與收據只落在本機工作樹（docs/self-media/ 為 gitignore）。"
+ ],
+ "not_touched": [
+  "課堂主稿.json",
+  "分享教材/*.html",
+  "assets/*",
+  "game-live/*",
+  "VM",
+  "Artifact 權限",
+  "manifest"
+ ],
+ "verified_at": "2026-09-20T05:18:34.189054+00:00",
+ "cross_model_review": {
+  "reviewer": "Codex root（非執行模型）",
+  "artifact": "native/root-independent-bytes.json",
+  "claims": {
+   "verifier": "Codex root",
+   "source_bytes": 2536823,
+   "raw_bytes": 2537193,
+   "source_sha256": "6e6e77985d6733c6a130cf85eca5c884393cdc48770358bd80bba41aa28f62e4",
+   "full_source_once_in_readback": true,
+   "actual_current_source_equals_frozen": true
+  },
+  "agreement": {
+   "source_bytes": true,
+   "source_sha256": true,
+   "readback_bytes": true
+  },
+  "scope_note": "root 獨立驗的是 native/post/index.html（本輪發布體），確認目前來源在其中恰完整出現一次、bytes／sha 相符。交叉只涵蓋 bytes／sha 與出現次數；版本號（1789881369-b25d）由我兩次 path 讀回（lane A／B）所報，root 未獨立確認版本號。",
+  "note": "該檔由 root 直接寫進本目錄，非我產出；我未修改它。",
+  "target_file": "native/post/index.html"
+ }
+}

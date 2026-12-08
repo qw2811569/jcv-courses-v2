@@ -1,0 +1,108 @@
+{
+  "status": "DIAGNOSTIC_ONLY_NOT_ACCEPTED",
+  "failures": [
+    {
+      "case": "null-value-firefox-1920-normal",
+      "id": "keyboard.tab-focus",
+      "evidence": {
+        "stage": "focus-move",
+        "error": "page.waitForFunction: Timeout 3000ms exceeded.",
+        "previous": 225,
+        "focus": {
+          "rect": {
+            "x": 420,
+            "y": 654.7999877929688,
+            "width": 1080,
+            "height": 21
+          },
+          "documentFocused": true,
+          "key": 225,
+          "label": "SUMMARY#:\u6280\u8853\u9644\u8a3b",
+          "visible": true,
+          "inView": true
+        },
+        "seen": 107,
+        "expectedControls": 107,
+        "missingControls": []
+      }
+    },
+    {
+      "case": "null-value-firefox-390-reduce",
+      "id": "keyboard.tab-focus",
+      "evidence": {
+        "stage": "focus-move",
+        "error": "page.waitForFunction: Timeout 3000ms exceeded.",
+        "previous": 225,
+        "focus": {
+          "rect": {
+            "x": 16,
+            "y": 591.6666870117188,
+            "width": 358,
+            "height": 21
+          },
+          "documentFocused": true,
+          "key": 225,
+          "label": "SUMMARY#:\u6280\u8853\u9644\u8a3b",
+          "visible": true,
+          "inView": true
+        },
+        "seen": 87,
+        "expectedControls": 87,
+        "missingControls": []
+      }
+    },
+    {
+      "case": "null-value-firefox-1920-normal",
+      "id": "keyboard.tab-focus",
+      "evidence": {
+        "stage": "focus-move",
+        "error": "page.waitForFunction: Timeout 3000ms exceeded.",
+        "previous": 225,
+        "focus": {
+          "rect": {
+            "x": 420,
+            "y": 654.7999877929688,
+            "width": 1080,
+            "height": 21
+          },
+          "documentFocused": true,
+          "key": 225,
+          "label": "SUMMARY#:\u6280\u8853\u9644\u8a3b",
+          "visible": true,
+          "inView": true
+        },
+        "seen": 107,
+        "expectedControls": 107,
+        "missingControls": []
+      }
+    },
+    {
+      "case": "null-value-firefox-390-reduce",
+      "id": "keyboard.tab-focus",
+      "evidence": {
+        "stage": "focus-move",
+        "error": "page.waitForFunction: Timeout 3000ms exceeded.",
+        "previous": 225,
+        "focus": {
+          "rect": {
+            "x": 16,
+            "y": 591.6666870117188,
+            "width": 358,
+            "height": 21
+          },
+          "documentFocused": true,
+          "key": 225,
+          "label": "SUMMARY#:\u6280\u8853\u9644\u8a3b",
+          "visible": true,
+          "inView": true
+        },
+        "seen": 87,
+        "expectedControls": 87,
+        "missingControls": []
+      }
+    }
+  ],
+  "log": ".tmp/imap-v32-keyboard-firefox-diagnostic.log",
+  "logSha256": "6495ce545c6c650424a95b89d149e600577dfa4d08c73f50960040d5a2cd4307",
+  "qualifiedClaim": "Every eligible page control was visited; the extra forward Tab retained the final activeElement. No claim about hidden browser chrome or the old generic details failure root cause."
+}

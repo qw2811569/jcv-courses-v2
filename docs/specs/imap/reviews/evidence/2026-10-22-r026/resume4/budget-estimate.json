@@ -1,0 +1,291 @@
+{
+  "networkCalls": 0,
+  "datesFromCalendar": true,
+  "scenarios": [
+    {
+      "scenario": "rebuild-now",
+      "evaluationDate": "2026-10-21",
+      "evaluationDateLabel": "2026-10-21(Wed)",
+      "planFinmindEndpoints": 16,
+      "fullReplayComplete": false,
+      "missingReplayUrls": [
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-24&end_date=2026-07-24",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-24&end_date=2026-07-24",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-18&end_date=2026-09-18",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-18&end_date=2026-09-18",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-14&end_date=2026-10-14",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-14&end_date=2026-10-14",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-20&end_date=2026-10-20",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-20&end_date=2026-10-20",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-21&end_date=2026-10-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-21&end_date=2026-10-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDelisting&start_date=2026-07-24&end_date=2026-10-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSuspended&start_date=2026-07-24&end_date=2026-10-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2026-07-24&end_date=2026-10-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2026-07-24&end_date=2026-10-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2026-07-24&end_date=2026-10-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TPEx&start_date=2026-07-24&end_date=2026-10-21"
+      ],
+      "estimatedCalls": 17,
+      "accountPreflightCalls": 1,
+      "finmind": [
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-24&end_date=2026-07-24",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-24&end_date=2026-07-24",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-18&end_date=2026-09-18",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-18&end_date=2026-09-18",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-14&end_date=2026-10-14",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-14&end_date=2026-10-14",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-20&end_date=2026-10-20",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-20&end_date=2026-10-20",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-21&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-21&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDelisting&start_date=2026-07-24&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSuspended&start_date=2026-07-24&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2026-07-24&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2026-07-24&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2026-07-24&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TPEx&start_date=2026-07-24&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        }
+      ]
+    },
+    {
+      "scenario": "tonight-full",
+      "evaluationDate": "2026-10-22",
+      "evaluationDateLabel": "2026-10-22(Thu)",
+      "planFinmindEndpoints": 16,
+      "fullReplayComplete": false,
+      "missingReplayUrls": [
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-27&end_date=2026-07-27",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-27&end_date=2026-07-27",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-21&end_date=2026-09-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-21&end_date=2026-09-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-15&end_date=2026-10-15",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-15&end_date=2026-10-15",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-21&end_date=2026-10-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-21&end_date=2026-10-21",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-22&end_date=2026-10-22",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-22&end_date=2026-10-22",
+        "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20261022&type=ALLBUT0999",
+        "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/10/22&response=json",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDelisting&start_date=2026-07-27&end_date=2026-10-22",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSuspended&start_date=2026-07-27&end_date=2026-10-22",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2026-07-27&end_date=2026-10-22",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2026-07-27&end_date=2026-10-22",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2026-07-27&end_date=2026-10-22",
+        "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TPEx&start_date=2026-07-27&end_date=2026-10-22"
+      ],
+      "estimatedCalls": 17,
+      "accountPreflightCalls": 1,
+      "finmind": [
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-27&end_date=2026-07-27",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-27&end_date=2026-07-27",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-21&end_date=2026-09-21",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-21&end_date=2026-09-21",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-15&end_date=2026-10-15",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-15&end_date=2026-10-15",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-21&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-21&end_date=2026-10-21",
+          "cacheExists": true,
+          "rawHashValid": true,
+          "validationStatus": "unverified",
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-22&end_date=2026-10-22",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-22&end_date=2026-10-22",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDelisting&start_date=2026-07-27&end_date=2026-10-22",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSuspended&start_date=2026-07-27&end_date=2026-10-22",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2026-07-27&end_date=2026-10-22",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2026-07-27&end_date=2026-10-22",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2026-07-27&end_date=2026-10-22",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TPEx&start_date=2026-07-27&end_date=2026-10-22",
+          "cacheExists": false,
+          "rawHashValid": false,
+          "validationStatus": null,
+          "requiresRequest": true
+        }
+      ]
+    }
+  ],
+  "at": "2026-10-22(Thu) 10:59:33 +0800"
+}

@@ -1,0 +1,17 @@
+{
+  "args": [
+    "gcloud",
+    "compute",
+    "instances",
+    "describe",
+    "jcv-staging",
+    "--zone=asia-east1-b",
+    "--account=joyce.lee@cctech-support.com",
+    "--project=jcv-code-dev-20261005",
+    "--format=json(name,id,status,networkInterfaces)"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "ERROR: (gcloud.compute.instances.describe) There was a problem refreshing your current auth tokens: Reauthentication failed. cannot prompt during non-interactive execution.\nPlease run:\n\n  $ gcloud auth login\n\nto obtain new credentials.\n\nIf you have already logged in with a different account, run:\n\n  $ gcloud config set account ACCOUNT\n\nto select an already authenticated account to use.\n",
+  "clock": "2026-10-13(Tue) 08:18:54 +0800"
+}

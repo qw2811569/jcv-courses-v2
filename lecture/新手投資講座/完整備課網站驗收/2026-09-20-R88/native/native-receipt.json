@@ -1,0 +1,271 @@
+{
+ "round": "R88",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "把 R88 私人講稿同步到既有同一個 Artifact。未新建、未改權限、未動 VM、未改 source／manifest／memory、未 commit／push。",
+ "pre_publish_review": {
+  "asked": "針對 R87 review 的五個反例，看真實 HTML 是否修正；反駁任何尚有錯誤的地方",
+  "method": "對 R87 凍結稿 token 級 diff（13 個 hunk 全讀）；再把全部 40 個 score-verification 區塊解析出來，逐式重算，並與全精度原值交叉。",
+  "diff_hunks": 13,
+  "R87_F1_five_counterexamples": [
+   {
+    "no": 1,
+    "before": "base EPS 28.60 × 40倍 = 1143.8371元",
+    "after": "28.60 × 40倍 ≈ 1143.84元",
+    "verdict": "修正",
+    "why": "四位小數的假精度消失；28.60×40=1144.00 與 1143.84 差 0.16，落在 2dp 捨入包絡內（0.005×40=0.20），且已用 ≈ 標示。全精度 28.5959281138×40=1143.83712 → 1143.84 四捨五入正確。"
+   },
+   {
+    "no": 2,
+    "before": "情境EPS 7.35 × 16.9倍＝124.26元（零壹3029）",
+    "after": "…≈124.26元",
+    "verdict": "修正",
+    "why": "差 0.05 ≤ 包絡 0.0845；全精度 7.352766487278464×16.9=124.26175 → 124.26 正確"
+   },
+   {
+    "no": 3,
+    "before": "9/16國泰金112.50÷69.37＝1.62倍；凱基金25.28×1.62＝40.99元",
+    "after": "…≈1.62倍；…≈40.99元",
+    "verdict": "部分修正 — 見 R88-F2",
+    "why": "等號已改 ≈、差 0.0364 在包絡內；但印出的 40.99 本身仍是截斷，正確四捨五入為 41.00"
+   },
+   {
+    "no": 4,
+    "before": "情境EPS 18.48 × 26倍＝480.49元（國巨2327）",
+    "after": "…≈480.49元",
+    "verdict": "修正",
+    "why": "差 0.01；全精度 480.48695 → 480.49 正確"
+   },
+   {
+    "no": 5,
+    "before": "情境EPS 62.31 × 18.49倍＝1152.10元",
+    "after": "…≈1152.10元",
+    "verdict": "修正",
+    "why": "差 0.01；全精度 1152.09516 → 1152.10 正確"
+   }
+  ],
+  "systematic_recheck_on_published_copy": {
+   "score_verification_spans": 40,
+   "equals_sign_remaining": 0,
+   "long_decimal_remaining_in_spans": [],
+   "equations_parsed": 8,
+   "all_within_rounding_envelope": true,
+   "rounding_direction_audit": "八式的全精度乘積逐一驗算，八式的印出值都是正確的四捨五入（見 review.md §2 表）。唯一例外是凱基金那條（R88-F2）。"
+  },
+  "R88-F2_residual": {
+   "severity": "殘留小瑕（不阻擋）",
+   "introduced_in": "非本輪 — R85／R86／R87 皆同",
+   "what": "估值驗算列印 `25.28×1.62≈40.99元`。全精度 25.28×(112.50/69.37)=40.99755，正確 2dp 為 41.00；40.99 是截斷。",
+   "second_anchor": "同一份教材的 9/18 重評表對同一個模型價印的是 **41.00**（`凱基金 2883 39.30 41.00 +4.32% PB比較`）。**兩處對同一個數字差 0.01，而 9/18 表那個才是對的。**",
+   "not_a_price_basis_conflict": "兩處的分母不同但都有宣告且都是官方收盤：估值驗算用 9/16 收 39.15、重評表表頭 literal 是「9/18收盤」用 39.30。FinMind 覆核：2883 2026-09-16(Wed)=39.15、2026-09-18(Fri)=39.30，兩者皆相符。**所以這不是 R84 缺陷三那種未宣告換基準的問題。**",
+   "derived_percentages_correct": "+4.72%（40.99755/39.15=4.7192%）與 +4.32%（41.00/39.30=4.3257%、全精度 40.99755/39.30=4.3195%）兩者都正確",
+   "why_not_blocking": "單一顯示值差 0.01；派生百分比在兩處都正確；且非本輪引入。建議下一輪把該格改成 41.00 以與 9/18 表一致。"
+  },
+  "regression_sweep": {
+   "扣分列": "60/60",
+   "±X.XX%": "294/294",
+   "N分字樣": "96/96",
+   "空間欄": "20/20",
+   "倍數性質": "20/20",
+   "coverage段": "research-coverage×1、先進封裝｜台積電 2330×1、不加到台積電評分×1、已登記的14家公司之外×1 全部保留",
+   "模型數": "13 個方向完成 14 家×1、13 家有可比倍數×1、7 個方向仍待補×1 未變",
+   "遊戲手填": "由現場人員填入本輪成交價×5 未回退；8、12、20、16、10 與 固定的教學劇本 各 0",
+   "verdict": "無回歸，本輪只有 13 個格式化 hunk"
+  },
+  "blocking_verdict": "無阻擋"
+ },
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 94",
+  "version_id": "1789883290-ce5b",
+  "prev_version_label": "Version 93",
+  "prev_version_id": "1789882773-73a6",
+  "prev_verified": "發布前以 path 讀回，回報版本 1789882773-73a6、sha 3e07619e…2cab，與 R87 收據逐字相同，期間未被他處覆蓋",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "sharing": "private（owner only）；本輪未碰 Share 選單",
+  "publish_call": "Artifact action=publish 帶 url（不帶 icon／title／description／files／capabilities）",
+  "separately_published_files": "無 — single page，24 張圖全為 inline data: URI"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R88/native/frozen-source.html",
+  "bytes": 2539185,
+  "sha256": "751173779e3ad3425268e58f394e505bd190a7ccc2bbb36ef7476b4820bc6e7c",
+  "freeze_json_declared": {
+   "content_release": "R88",
+   "visual_revision": "R83",
+   "source_bytes": 2539185,
+   "source_sha256": "751173779e3ad3425268e58f394e505bd190a7ccc2bbb36ef7476b4820bc6e7c",
+   "note": "修 R87-F1：估值驗算列顯示數字統一 ≤2 位小數、等號改約等號（≈）。評分、空間％、倍數性質、coverage 段、遊戲手填文案全部未動。殘留：凱基金 40.99 應為 41.00（截斷非四捨五入，非本輪引入）"
+  },
+  "matches_freeze_json": true,
+  "equals_live_private_html": "凍結時 cmp 對 奎叔完整備課-2026-09-15.html 逐 byte 相同",
+  "rebuild_policy": "直接用凍結檔發布，未從主稿重建、未改一個 byte",
+  "size_note": "R87 2,539,196 → R88 2,539,185 bytes（−11）"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "Artifact action=read 帶 path=index.html + out_dir=post/（本輪全新回讀，未沿用 R87 任何檔；pre/ 與 post/ 分開不互蓋）",
+   "executed": true,
+   "bytes": 2539555,
+   "sha256": "c7b11e537b25caec98477e54091c2ae3d61a742ced18b420c5a2562fa16f1367",
+   "saved_as": "native/post/index.html",
+   "raw_full_copy": true,
+   "served_version": "1789883290-ce5b",
+   "served_version_matches_published": true
+  }
+ ],
+ "byte_verification": {
+  "method": "在回讀全文定位來源前200/後200 bytes，各 assert 恰1次，扣除前後綴後逐 byte 比對",
+  "source_bytes": 2539185,
+  "source_sha256": "751173779e3ad3425268e58f394e505bd190a7ccc2bbb36ef7476b4820bc6e7c",
+  "readback_bytes": 2539555,
+  "readback_sha256": "c7b11e537b25caec98477e54091c2ae3d61a742ced18b420c5a2562fa16f1367",
+  "marker_bytes": 200,
+  "marker_head_occurrences": 1,
+  "marker_tail_occurrences": 1,
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "measured_prefix_sha256": "e31337138497e60f14bd7cf04bac72f75eec8a64666fcbee2b21afb15bc08f02",
+  "core_bytes": 2539185,
+  "core_sha256": "751173779e3ad3425268e58f394e505bd190a7ccc2bbb36ef7476b4820bc6e7c",
+  "core_equals_source_bytewise": true,
+  "arithmetic_check": true,
+  "result": "PASS",
+  "core_sha_equals_freeze_json": true
+ },
+ "wrapper_note": "本輪實測 prefix 355 ＋ suffix 15。前綴一律實測（R85 曾在一次帶警告的讀回量到 36,707）。",
+ "embedded_image_audit": {
+  "embedded_count": 24,
+  "unique_count": 23,
+  "data_uri_count": 24,
+  "file_ref_count": 0,
+  "all_inline": true
+ },
+ "content_spotcheck_on_published_copy": {
+  "must_exist": {
+   "id=\"research-coverage\"": 1,
+   "先進封裝｜台積電 2330": 1,
+   "不加到台積電評分": 1,
+   "已登記的14家公司之外": 1,
+   "13 個方向完成 14 家": 1,
+   "7 個方向仍待補": 1,
+   "由現場人員填入本輪成交價，再確認公布": 5
+  },
+  "must_be_zero_global": {
+   "Bearer": 0,
+   "GAME_ADMIN_TOKEN": 0,
+   "token": 0,
+   "8、12、20、16、10": 0,
+   "固定的教學劇本": 0
+  },
+  "coverage_no_overclaim": {
+   "完整模型": 0,
+   "已建模型": 0,
+   "已完成模型": 0,
+   "保證": 0,
+   "一定": 0
+  },
+  "kgi_residual": {
+   "printed": "25.28×1.62≈40.99元",
+   "true_value": 40.99755,
+   "correct_2dp": 41.0,
+   "note": "印 40.99 是截斷；正確四捨五入為 41.00。非本輪引入（R85/R86/R87 皆同）。派生的 +4.72% 由全精度算出，正確。",
+   "occurrences_of_40.99": 1,
+   "occurrences_of_41.00": 3
+  },
+  "note": "直接對 post/index.html（＝線上那一份）計算，不是對本機來源"
+ },
+ "f1_recheck_on_published_copy": {
+  "score_verification_spans": 40,
+  "equals_sign_remaining": 0,
+  "long_decimal_remaining": [],
+  "equations": [
+   {
+    "shown": "27.57 × 25倍 ≈ 689.17元",
+    "recompute": 689.25,
+    "printed": 689.17,
+    "gap": 0.08,
+    "within_rounding_envelope": true
+   },
+   {
+    "shown": "30.18 × 8倍 ≈ 241.41元",
+    "recompute": 241.44,
+    "printed": 241.41,
+    "gap": 0.03,
+    "within_rounding_envelope": true
+   },
+   {
+    "shown": "29.43 × 8倍 ≈ 235.42元",
+    "recompute": 235.44,
+    "printed": 235.42,
+    "gap": 0.02,
+    "within_rounding_envelope": true
+   },
+   {
+    "shown": "52.69 × 35倍 ≈ 1843.99元",
+    "recompute": 1844.15,
+    "printed": 1843.99,
+    "gap": 0.16,
+    "within_rounding_envelope": true
+   },
+   {
+    "shown": "28.60 × 40倍 ≈ 1143.84元",
+    "recompute": 1144.0,
+    "printed": 1143.84,
+    "gap": 0.16,
+    "within_rounding_envelope": true
+   },
+   {
+    "shown": "18.48 × 26倍 ≈ 480.49元",
+    "recompute": 480.48,
+    "printed": 480.49,
+    "gap": 0.01,
+    "within_rounding_envelope": true
+   },
+   {
+    "shown": "62.31 × 18.49倍 ≈ 1152.10元",
+    "recompute": 1152.1119,
+    "printed": 1152.1,
+    "gap": 0.01,
+    "within_rounding_envelope": true
+   },
+   {
+    "shown": "7.35 × 16.9倍 ≈ 124.26元",
+    "recompute": 124.215,
+    "printed": 124.26,
+    "gap": 0.05,
+    "within_rounding_envelope": true
+   }
+  ],
+  "all_within_rounding_envelope": true
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "未在 viewer 開頁、未點連結、未在行動寬度檢視、未看 ≈ 在畫面上的呈現。前輪自動瀏覽遭 Cloudflare 人機驗證攔下，本輪未再嘗試。",
+  "what_is_verified": "線上那份 bytes 與凍結來源逐 byte 相同；40 個驗算區塊在線上副本上逐式重算；coverage 段與遊戲文案存在性抽查。"
+ },
+ "known_limits": [
+  "viewer 互動 UNVERIFIED——≈ 在投影與手機寬度上的呈現沒有看過。",
+  "R88-F2（凱基金 40.99 應為 41.00）未修，已隨 V94 上線。",
+  "版本號取自發布與回讀所報，未用第二條獨立管道交叉驗證。",
+  "未執行 root 改過的 pipeline/score-view.mjs，也未跑任何 model／評分 gate；brief 的相關宣稱未由我複驗。",
+  "視覺層仍是 R83。未 commit／push。"
+ ],
+ "not_touched": [
+  "奎叔完整備課-2026-09-15.html（只讀＋凍結複本）",
+  "research-model-manifest.json",
+  "任何研究檔",
+  "pipeline/*",
+  "game-live/*",
+  "VM",
+  "Artifact 權限",
+  "memory"
+ ],
+ "verified_at": "2026-09-20T05:49:04.705069+00:00"
+}

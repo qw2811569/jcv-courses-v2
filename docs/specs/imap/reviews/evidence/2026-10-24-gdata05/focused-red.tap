@@ -1,0 +1,38 @@
+✖ G-DATA-05 ingests byte-bound IPO-day exception for TWSE (430.158561ms)
+✖ G-DATA-05 ingests byte-bound IPO-day exception for TPEx (241.31612ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 860.679431
+
+✖ failing tests:
+
+test at lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:269:40
+✖ G-DATA-05 ingests byte-bound IPO-day exception for TWSE (430.158561ms)
+  Error [GateError]: G-DATA-05: price limit exception lacks official record
+      at requireGate (file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/lib/core-data.mjs:18:78)
+      at validateMarket (file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/market-ingest.mjs:135:48)
+      at ingestMarket (file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/market-ingest.mjs:260:3)
+      at async file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/ingest.test.mjs:277:24
+      at async withRoot (file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/ingest.test.mjs:18:16)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    code: 'G-DATA-05'
+  }
+
+test at lecture/新手投資講座/industry-map/pipeline/ingest.test.mjs:269:40
+✖ G-DATA-05 ingests byte-bound IPO-day exception for TPEx (241.31612ms)
+  Error [GateError]: G-DATA-05: price limit exception lacks official record
+      at requireGate (file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/lib/core-data.mjs:18:78)
+      at validateMarket (file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/market-ingest.mjs:135:48)
+      at ingestMarket (file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/market-ingest.mjs:260:3)
+      at async file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/ingest.test.mjs:277:24
+      at async withRoot (file:///mnt/data/worktrees/jcv-courses-gdata05/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/industry-map/pipeline/ingest.test.mjs:18:16)
+      at async Test.run (node:internal/test_runner/test:1110:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    code: 'G-DATA-05'
+  }

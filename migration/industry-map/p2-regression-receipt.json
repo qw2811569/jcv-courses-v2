@@ -1,0 +1,54 @@
+{
+  "schema": "imap.p2-regression/v1",
+  "checks": [
+    {
+      "command": "npm run test:imap",
+      "exitCode": 0,
+      "tests": 151,
+      "passed": 151,
+      "failed": 0,
+      "log": ".tmp/imap-p2/test-imap.log"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "log": ".tmp/imap-p2/npm-test.log",
+      "tests": 64,
+      "passed": 64,
+      "failed": 0
+    },
+    {
+      "command": "npm run check:frozen",
+      "exitCode": 0,
+      "log": ".tmp/imap-p2/check-frozen.log",
+      "files": 105
+    },
+    {
+      "command": "npm run verify:build",
+      "exitCode": 0,
+      "log": ".tmp/imap-p2/verify-build.log"
+    }
+  ],
+  "dependency": {
+    "name": "ajv",
+    "version": "8.20.0",
+    "kind": "devDependency",
+    "use": "local JSON Schema 2020-12 validation"
+  },
+  "status": "IMPLEMENTED_AWAITING_CLAUDE_REVIEW",
+  "prePush": {
+    "repo": "qw2811569/jcv-courses",
+    "webhookCount": 0,
+    "observedAt": "2026-10-08T16:16:04.183321+00:00",
+    "protectedPathsUnchanged": [
+      "lecture/新手投資講座/industry-map/archive",
+      "lecture/新手投資講座/industry-map/research/legacy-929",
+      "frozen-inputs",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "migration/p4-release-readiness.md"
+    ],
+    "t0ByteIdenticalFiles": 21,
+    "valuationMathSha256": "eb64333d3644d72982888d2c3ec369fb912cdaa1ed0c802eddb62c4956031aaf"
+  }
+}

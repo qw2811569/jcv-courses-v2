@@ -1,0 +1,142 @@
+{
+  "renderer": {
+    "path": "render-event-candles.py",
+    "sha256": "1fcf431c9821e4da8111e8ce5e8cef6147db331c045631117234c09ebc389200"
+  },
+  "data": {
+    "path": "event-candles-data.json",
+    "source_path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/assets/factor-event-study/event-candles-data.json",
+    "sha256": "0d8c6ae789446c790041968fbfe07bf899916ce671d989c843915ced05e3dd25"
+  },
+  "font": {
+    "path": "/System/Library/Fonts/STHeiti Light.ttc",
+    "sha256": "a57b0316cc0544f682b8fb9855e14ade79ae77340ef6a01ba9210e25b4c5a5b7"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "pillow": "11.3.0"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 800
+  },
+  "byte_reproducible": true,
+  "files": [
+    {
+      "asset": "events-candles-e01.png",
+      "event_id": "E01",
+      "symbol": "2337",
+      "sha256": "a68eb241cac1cb43d824a9ce6e0a3da84db6ccbaf2327d0a1dca9fd9dde5579d",
+      "bytes": 55608,
+      "candles": 64,
+      "statistics_end": "2026-07-27",
+      "display_end": "2026-07-27",
+      "owner_marks": []
+    },
+    {
+      "asset": "events-candles-e02.png",
+      "event_id": "E02",
+      "symbol": "2408",
+      "sha256": "0c74a8469c64e780ab716d7718875ad16ba2bb2304f1bf8dfdffb26dff17d293",
+      "bytes": 58827,
+      "candles": 64,
+      "statistics_end": "2026-07-13",
+      "display_end": "2026-07-13",
+      "owner_marks": []
+    },
+    {
+      "asset": "events-candles-e03.png",
+      "event_id": "E03",
+      "symbol": "6669",
+      "sha256": "94a7e67be55b8f886b469215df9e9f4a67b0e8be0bae8cf6209b438a25d2ee5b",
+      "bytes": 59100,
+      "candles": 66,
+      "statistics_end": "2026-08-07",
+      "display_end": "2026-08-07",
+      "owner_marks": []
+    },
+    {
+      "asset": "events-candles-e04.png",
+      "event_id": "E04",
+      "symbol": "2408",
+      "sha256": "59d44ad27603373e5ce4ca9ae0db38c752de551ea631e5435ef6119bf553bca4",
+      "bytes": 52973,
+      "candles": 56,
+      "statistics_end": "2026-04-17",
+      "display_end": "2026-04-17",
+      "owner_marks": []
+    },
+    {
+      "asset": "events-candles-e05.png",
+      "event_id": "E05",
+      "symbol": "3481",
+      "sha256": "9325f80158878a2d4151435b6ec2733d35862ad8d037af191d7e48e2af3cc25c",
+      "bytes": 68843,
+      "candles": 75,
+      "statistics_end": "2026-04-30",
+      "display_end": "2026-06-01",
+      "owner_marks": [
+        {
+          "date": "2026-05-26",
+          "label": "買入"
+        },
+        {
+          "date": "2026-06-01",
+          "label": "賣出"
+        }
+      ]
+    },
+    {
+      "asset": "events-candles-e06.png",
+      "event_id": "E06",
+      "symbol": "2344",
+      "sha256": "7f81b32e698acd5f1c5554c03af78e1b2254a784d8e008faa72e7570e9b45e9a",
+      "bytes": 77757,
+      "candles": 80,
+      "statistics_end": "2026-05-08",
+      "display_end": "2026-06-15",
+      "owner_marks": [
+        {
+          "date": "2026-05-18",
+          "label": "買入"
+        },
+        {
+          "date": "2026-06-08",
+          "label": "買入"
+        },
+        {
+          "date": "2026-06-15",
+          "label": "賣出"
+        }
+      ]
+    },
+    {
+      "asset": "events-candles-e07.png",
+      "event_id": "E07",
+      "symbol": "1301",
+      "sha256": "5d9593057822eb0f9cbcfcd2d66885f4f55ce1912966b82093bbf5c38e176ac8",
+      "bytes": 47830,
+      "candles": 64,
+      "statistics_end": "2026-07-09",
+      "display_end": "2026-07-09",
+      "owner_marks": []
+    },
+    {
+      "asset": "events-candles-e08.png",
+      "event_id": "E08",
+      "symbol": "2449",
+      "sha256": "e68eaeb9c2e1fa19676c9f3d13bc2a54026a352458502ee77bbf9a69de68f2af",
+      "bytes": 55040,
+      "candles": 66,
+      "statistics_end": "2026-08-13",
+      "display_end": "2026-08-13",
+      "owner_marks": []
+    }
+  ],
+  "verification": {
+    "mode": "independent-subprocess",
+    "files": 8,
+    "sha_match": true
+  },
+  "proof": "Independent subprocess verification is only claimed when --verify-again completes and every compact PNG hash matches."
+}

@@ -1,0 +1,55 @@
+{
+  "observedAt": "2026-10-09(Fri) 21:13:09+0800",
+  "host": "jcv-dev",
+  "vm": "jcv-dev",
+  "project": "jcv-dev-joyce-20260605",
+  "backupRoot": "/opt/jcv-imap/backups/v2-window2-20261009T211309",
+  "programBefore": "/opt/jcv-imap/releases/c78bf19260b89f626003f050931b251854823b4756a4997de9f4596f166caee2",
+  "siteBefore": "/srv/jcv-imap/site/releases/20261008-0000-a5eea5b3",
+  "files": {
+    "timer": {
+      "source": "/etc/systemd/system/jcv-imap.timer",
+      "sha256": "8ed9dbb92370c5c4871d77dc2949d63872534b1a1a564bc596280324b9a64f7c"
+    },
+    "nginx": {
+      "source": "/etc/nginx/snippets/industry-map-location.conf",
+      "sha256": "41b51005f221847ba9c73bd149d36020e5bd643448b951be79ec9bdbfed66f9e"
+    },
+    "approved-bundles": {
+      "source": "/opt/jcv-imap/approved-bundles.json",
+      "sha256": "c74074b71c9db9fc338a0458b3ef21a39f35fe17beeeffcf579978a37df3539c"
+    },
+    "selector": {
+      "source": "/opt/jcv-imap/active-judgment-id",
+      "sha256": "b3eedd454845dc44193c2f3e595e43fe0d0771dc1306f964a2b2338ac8c610c0"
+    },
+    "packet-before": {
+      "source": "/srv/jcv-imap/site/current/packet.json",
+      "sha256": "97a47e97ac192a50018ee7cf338bd5c9fa1c95af0536f45eb2bccb6649eadb90"
+    },
+    "packet-reference": {
+      "source": "/srv/jcv-imap/site/releases/20261008-0000-d5024cee/packet.json",
+      "sha256": "6be166798e40a95300cb2120da29e4d7ce2c932f5988349fb78e2e0b0a4db2bb"
+    },
+    "status-before": {
+      "source": "/srv/jcv-imap/site/status.json",
+      "sha256": "56be56e100e6908c4099fe6fb619afdbc053050fff88f2442e7a1d8be8129708"
+    },
+    "release-before": {
+      "source": "/srv/jcv-imap/site/current/release.json",
+      "sha256": "66c008690d7c09f54ccf2a29436d70eedf471ee7249e49c154d1b7fe055697cf"
+    }
+  },
+  "service": "MainPID=0\nControlPID=0\nExecMainStatus=0\nActiveState=inactive",
+  "timer": "NextElapseUSecRealtime=Fri 2026-10-09 14:40:00 UTC\nActiveState=active\nUnitFileState=enabled",
+  "watchdog": "active",
+  "dfRoot": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root        49G   32G   18G  65% /",
+  "runLockAvailable": true,
+  "health": {
+    "bridge": "200",
+    "p1": "200",
+    "course": "200",
+    "podcast": "401",
+    "imap": "401"
+  }
+}

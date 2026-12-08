@@ -1,0 +1,43 @@
+--- Pi-original/charts.mjs
++++ Claude-adopted/charts.mjs
+@@ -8,3 +8,3 @@
+-  '實心大點＝收盤；細虛線＝合理價；短刻度＝門檻價。',
+-  '越過後的估值分數：負分用空心框；→ 表示越過後。',
+-  '手機價格梯由高至低等距排列（列距不代表價差）。',
++  '實心大點＝收盤價；虛線＝合理價；短刻度＝門檻價。',
++  '「價格 →分數」＝股價越過該價格後的估值分；負分用空心框。',
++  '手機版由高到低等距排列，列距不代表價差。',
+@@ -13,3 +13,3 @@
+-  '大點＝優先席；中點＝追蹤席；空心小點＝未入席。',
+-  '虛線點框＝負估值空間或負總分；小箭頭＝估值空間超出 ±60%。',
+-  '虛線參考線依輸入門檻；名稱限優先、追蹤及總分前五名，碰撞時省略。',
++  '大點＝優先研究席；中點＝條件追蹤席；空心小點＝暫不列入。',
++  '虛線點框＝估值空間或總分為負；小箭頭＝估值空間超出 ±60%，畫在邊緣。',
++  '兩條虛線是門檻；只標席位與總分前五名的名稱，其餘見下方明細表。',
+@@ -18,2 +18,2 @@
+-  '一格＝pointsPerTick 分（由輸入指定）；不足一格按比例顯示；每五格一點。',
+-  '實心格＝正總分；後接空心格＝負估值分數的絕對值。',
++  '一格＝{pointsPerTick} 分，不足一格按比例畫；每五格下方一個小點。',
++  '實心格＝總分；後面接的空心格＝被估值扣掉的分數。',
+@@ -26,2 +26,2 @@
+-  '點面積＝數值絕對值（全圖最大值半徑 10）；實心＝正；空心＝負。',
+-  '— 與極淡空格＝未取得資料。',
++  '點面積越大＝相對大盤的超額報酬絕對值越大；實心＝正；空心＝負。',
++  '「—」與淡色空格＝沒有資料。',
+@@ -391 +391,3 @@
+-    if (row.valuation < 0) parts.push(text(x0, y + 19, `估值 ${row.valuation}`, { 'font-size': 13, fill: C.data }));
++    // 標在本列空心格正下方、靠右對齊，避免被讀成下一列的標籤。
++    if (row.valuation < 0) parts.push(text(Math.min(348, start + Math.ceil(row.negativeUnits) * pitch), y + 19,
++      `估值 ${row.valuation}`, { 'font-size': 13, fill: C.data, 'text-anchor': 'end' }));
+--- Pi-original/charts.test.mjs
++++ Claude-adopted/charts.test.mjs
+@@ -208 +208 @@
+-  assert.match(charts.scoreValueScatterLegend.join(''), /空心小點.*未入席/);
++  assert.match(charts.scoreValueScatterLegend.join(''), /空心小點.*暫不列入/);
+@@ -210 +210 @@
+-  assert.match(charts.topTickRowsLegend.join(''), /pointsPerTick/);
++  assert.equal(charts.topTickRowsLegend.join('').split('{pointsPerTick}').length, 2); // 頁面以實際格分取代佔位字
+@@ -340 +340,2 @@
+-    assert.ok(byClass(wide, 'threshold-label').some(n => n.text.startsWith('→')));
++    // 價格完全相同時才必然碰撞；價格相異時橫軸依範圍展開，標籤放得下完整價格。
++    if (equal) assert.ok(byClass(wide, 'threshold-label').some(n => n.text.startsWith('→')));

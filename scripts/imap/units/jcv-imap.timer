@@ -1,0 +1,16 @@
+[Unit]
+Description=JCV IMAP critical early and full continuous early and full schedule
+[Timer]
+OnCalendar=Mon..Fri *-*-* 15:10:00 Asia/Taipei
+OnCalendar=Mon..Fri *-*-* 15:40:00 Asia/Taipei
+OnCalendar=Mon..Fri *-*-* 16:10:00 Asia/Taipei
+OnCalendar=Mon..Fri *-*-* 16:40:00 Asia/Taipei
+OnCalendar=Mon..Fri *-*-* 18:30:00 Asia/Taipei
+OnCalendar=Mon..Fri *-*-* 20:00:00 Asia/Taipei
+OnCalendar=Mon..Fri *-*-* 22:40:00 Asia/Taipei
+OnCalendar=Sat *-*-* 10:00:00 Asia/Taipei
+Persistent=false
+AccuracySec=1s
+Unit=jcv-imap.service
+[Install]
+WantedBy=timers.target

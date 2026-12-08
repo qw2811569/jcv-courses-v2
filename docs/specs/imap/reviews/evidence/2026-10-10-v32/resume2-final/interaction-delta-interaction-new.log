@@ -1,0 +1,20 @@
+✔ frame synchronization uses original RAF while the audit Date stays fixed (797.474744ms)
+✔ registered audit clock rejects missing native builtins instead of using fake RAF (399.664382ms)
+✔ visible center receives exactly one trusted native input (837.921971ms)
+✔ disabled and covered controls receive no native input (1011.117459ms)
+✔ control moving on original timer tasks fails stability rather than forcing a click (594.492288ms)
+✔ unemulated noscript capture uses native RAF without inventing audit-clock proof (833.319052ms)
+✔ 3s center deadline rejects a stalled scroll and prevents a later input (3390.141872ms)
+✔ near-point rejects a trusted click whose handler leaves a correct stale readout (499.211426ms)
+✔ near-point rejects correct names with incorrect separate valuations (557.870431ms)
+✔ near-point accepts a same-value full readout written by this trusted input (599.744328ms)
+✔ default layout synchronization uses original timer tasks, not replaced main-world APIs (448.811979ms)
+✔ failed replay native input leaves no observer registered on the chart (631.110366ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11355.741134

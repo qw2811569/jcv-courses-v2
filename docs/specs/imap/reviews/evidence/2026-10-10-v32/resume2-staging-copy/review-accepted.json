@@ -1,0 +1,48 @@
+{
+  "status": "STATIC_PASS_ACCEPTED",
+  "scope": "N60 staging replay copy delta and native tiny helper guard only; full service/HTTPS pending",
+  "reviewBaseCommit": "80ee8c60636074545392e7e681d89b71e65038bb",
+  "sourceFiles": [
+    {
+      "path": "scripts/imap/staging-replay.mjs",
+      "sha256": "1a8c1f904ccac5db81d577fccba354d09e2999cb23e35a90530dd6e48e438e73"
+    },
+    {
+      "path": "scripts/imap/staging-v32-tools.py",
+      "sha256": "3c9355ce89154b82fc325d378cb639d4d010a0802b02887add35d061ec139e8d"
+    },
+    {
+      "path": "scripts/imap/jcv-imap-staging.service",
+      "sha256": "8df55fb590934b93ccce6019f840224e1c6240c0fa220569147f9a27ef949aba"
+    },
+    {
+      "path": "scripts/imap/staging-site-permissions.py",
+      "sha256": "c5cad3f840129da5865571b3d9366e1ceebd390c2c656ffc673180f5f42dbb17"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-resume2-claude-staging-copy-terminal.md",
+      "sha256": "a6df3aaf8e7a1abe6236fe86e3cf375ce13f426a4d5c560575013112043882fa"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-10-v32-resume2-pi-staging-copy-terminal.md",
+      "sha256": "52b31e1cc59d814bf62fa623e825ebd1b340e4be38f5f9127b9d02ecd5eba30e"
+    }
+  ],
+  "claudeExit": 0,
+  "piExit": 0,
+  "piReceipt": "/home/chenkuichen/app/jcv-agent-bridge/.tmp/pi-tasks/imap-v32-resume2-staging-copy-terminal/20261010T141146Z-ede973/receipt.json",
+  "piReceiptSha256": "8372869553c49417581f56abc48895dcf9d4e0d43850a5b690542ce3e5d03b50",
+  "piScope": "same model as root; not independent cross-model signature",
+  "nativeGuardSha256": "1890eafab101815d6a04b791d09984bf1a5e93edb42915d3791c116746868ec8",
+  "preflightSyntaxFailurePreserved": "/home/chenkuichen/.local/share/jcv-imap-v32-resume2-evidence/stage-early-stopped/native-copy-guard-first-preflight-syntax.log",
+  "rootInventoryBefore": {
+    "counts": {
+      "calculations": 9,
+      "releases": 9
+    },
+    "missingOrInvalidMarkers": [],
+    "status": "PASS"
+  }
+}

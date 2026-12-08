@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jcv.invalid/imap/rotation-state/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "provenance",
+    "policySha",
+    "poolSha",
+    "priorStateSha",
+    "priorStateRef",
+    "seedRef",
+    "calendarRef",
+    "inputRefs",
+    "selectionRef",
+    "directions",
+    "canonicalInputRef"
+  ],
+  "properties": {
+    "schema": {
+      "const": "imap.rotation-state/v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "provenance": {
+      "enum": [
+        "TEST/SYNTHETIC",
+        "RESEARCH_CANDIDATE",
+        "PRODUCTION"
+      ]
+    },
+    "policySha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "poolSha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "priorStateSha": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "priorStateRef": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "seedRef": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "calendarRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    },
+    "inputRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+      },
+      "minItems": 1
+    },
+    "selectionRef": {
+      "anyOf": [
+        {
+          "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "directions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "directionId",
+          "incumbent",
+          "selectedAt",
+          "eligibleHoldingSessions",
+          "challenger",
+          "streak",
+          "lastEvaluatedDate",
+          "pinRef",
+          "pendingDecisionRef",
+          "route",
+          "streakKey",
+          "streakKeySha",
+          "pendingDecision"
+        ],
+        "properties": {
+          "directionId": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "incumbent": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          },
+          "selectedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "eligibleHoldingSessions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "challenger": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "streak": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lastEvaluatedDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "pinRef": {
+            "anyOf": [
+              {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pendingDecisionRef": {
+            "anyOf": [
+              {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "route": {
+            "enum": [
+              "none",
+              "normal",
+              "replacement"
+            ]
+          },
+          "streakKey": {
+            "anyOf": [
+              {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/streakKey"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "streakKeySha": {
+            "anyOf": [
+              {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/sha"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pendingDecision": {
+            "anyOf": [
+              {
+                "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/pendingDecision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 20,
+      "maxItems": 20
+    },
+    "canonicalInputRef": {
+      "$ref": "https://schemas.jcv.invalid/imap/rotation-policy/v1#/$defs/ref"
+    }
+  }
+}

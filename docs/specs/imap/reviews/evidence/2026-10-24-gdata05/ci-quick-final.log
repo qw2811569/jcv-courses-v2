@@ -1,0 +1,459 @@
+quick-checks	Set up job	﻿2026-10-24T03:07:25.9332765Z Current runner version: '2.338.0'
+quick-checks	Set up job	2026-10-24T03:07:25.9340094Z Runner name: 'jcv-ci-1-p4'
+quick-checks	Set up job	2026-10-24T03:07:25.9340993Z Runner group name: 'Default'
+quick-checks	Set up job	2026-10-24T03:07:25.9341991Z Machine name: 'jcv-ci-1'
+quick-checks	Set up job	2026-10-24T03:07:25.9345004Z ##[group]GITHUB_TOKEN Permissions
+quick-checks	Set up job	2026-10-24T03:07:25.9347088Z Contents: read
+quick-checks	Set up job	2026-10-24T03:07:25.9347856Z Metadata: read
+quick-checks	Set up job	2026-10-24T03:07:25.9348546Z ##[endgroup]
+quick-checks	Set up job	2026-10-24T03:07:25.9350999Z Secret source: Actions
+quick-checks	Set up job	2026-10-24T03:07:25.9352227Z Cache mode: write
+quick-checks	Set up job	2026-10-24T03:07:25.9353015Z Prepare workflow directory
+quick-checks	Set up job	2026-10-24T03:07:25.9814744Z Prepare all required actions
+quick-checks	Set up job	2026-10-24T03:07:25.9860993Z Getting action download info
+quick-checks	Set up job	2026-10-24T03:07:26.6329484Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+quick-checks	Set up job	2026-10-24T03:07:27.2218033Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+quick-checks	Set up job	2026-10-24T03:07:28.0211981Z Complete job name: quick-checks
+quick-checks	Record workflow and runner provenance	﻿2026-10-24T03:07:28.0915395Z ##[group]Run printf 'runner=%s user=%s\nworkflow_ref=%s\nworkflow_sha=%s\ncheckout_sha=%s\n' "$RUNNER_NAME" "$(id -un)" "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" "$GITHUB_SHA"
+quick-checks	Record workflow and runner provenance	2026-10-24T03:07:28.0919254Z ^[[36;1mprintf 'runner=%s user=%s\nworkflow_ref=%s\nworkflow_sha=%s\ncheckout_sha=%s\n' "$RUNNER_NAME" "$(id -un)" "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" "$GITHUB_SHA"^[[0m
+quick-checks	Record workflow and runner provenance	2026-10-24T03:07:28.0938065Z shell: /usr/bin/bash -e {0}
+quick-checks	Record workflow and runner provenance	2026-10-24T03:07:28.0939523Z env:
+quick-checks	Record workflow and runner provenance	2026-10-24T03:07:28.0940444Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+quick-checks	Record workflow and runner provenance	2026-10-24T03:07:28.0941462Z ##[endgroup]
+quick-checks	Record workflow and runner provenance	2026-10-24T03:07:28.1076966Z runner=jcv-ci-1-p4 user=jcvp4ci
+quick-checks	Record workflow and runner provenance	2026-10-24T03:07:28.1097372Z workflow_ref=qw2811569/jcv-courses/.github/workflows/p4-ci.yml@refs/heads/ci/imap-gdata05-listing-day
+quick-checks	Record workflow and runner provenance	2026-10-24T03:07:28.1100941Z workflow_sha=0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23
+quick-checks	Record workflow and runner provenance	2026-10-24T03:07:28.1102358Z checkout_sha=0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-10-24T03:07:28.1479361Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1480771Z with:
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1481582Z   persist-credentials: false
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1482606Z   fetch-depth: 0
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1483491Z   repository: qw2811569/jcv-courses
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1491373Z   token: ***
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1492179Z   ssh-strict: true
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1493079Z   ssh-user: git
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1493869Z   clean: true
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1494708Z   sparse-checkout-cone-mode: true
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1495665Z   fetch-tags: false
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1496480Z   show-progress: true
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1497301Z   lfs: false
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1498070Z   submodules: false
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1498910Z   set-safe-directory: true
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1500044Z   allow-unsafe-pr-checkout: false
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1501021Z env:
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1501823Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.1502883Z ##[endgroup]
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2546851Z Syncing repository: qw2811569/jcv-courses
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2549653Z ##[group]Getting Git version info
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2551041Z Working directory is '/srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses'
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2553029Z [command]/usr/bin/git version
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2569339Z git version 2.43.0
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2592734Z ##[endgroup]
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2606310Z Temporarily overriding HOME='/srv/jcv-p4-ci/job/work/_temp/e076267e-bea8-401b-bc87-1ef6b70ad41d' before making global git config changes
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2609420Z Adding repository directory to the temporary git global config as a safe directory
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2612540Z [command]/usr/bin/git config --global --add safe.directory /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2654378Z Deleting the contents of '/srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses'
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2658651Z ##[group]Initializing the repository
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2664542Z [command]/usr/bin/git init /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2704509Z hint: Using 'master' as the name for the initial branch. This default branch name
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2712365Z hint: is subject to change. To configure the initial branch name to use in all
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2714774Z hint: of your new repositories, which will suppress this warning, call:
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2716454Z hint: 
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2718876Z hint: 	git config --global init.defaultBranch <name>
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2720415Z hint: 
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2721824Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2723694Z hint: 'development'. The just-created branch can be renamed via this command:
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2725142Z hint: 
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2726012Z hint: 	git branch -m <name>
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2727594Z Initialized empty Git repository in /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses/.git/
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2733922Z [command]/usr/bin/git remote add origin https://github.com/qw2811569/jcv-courses
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2797303Z ##[endgroup]
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2798925Z ##[group]Disabling automatic garbage collection
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2800906Z [command]/usr/bin/git config --local gc.auto 0
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2841632Z ##[endgroup]
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2843185Z ##[group]Setting up auth
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2847551Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.2894777Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.3156808Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.3192503Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.3453340Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.3481228Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.3738236Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.3778667Z ##[endgroup]
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.3780892Z ##[group]Fetching the repository
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:28.3788412Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3281680Z From https://github.com/qw2811569/jcv-courses
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3287068Z  * [new branch]      chore/merge-imap-v33-into-main -> origin/chore/merge-imap-v33-into-main
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3293668Z  * [new branch]      chore/p4-daily-backup-script -> origin/chore/p4-daily-backup-script
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3294305Z  * [new branch]      chore/p4-docs-20261015-b -> origin/chore/p4-docs-20261015-b
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3294870Z  * [new branch]      chore/p4-sync-20261015  -> origin/chore/p4-sync-20261015
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3295440Z  * [new branch]      ci/imap-calendar-on-cap40 -> origin/ci/imap-calendar-on-cap40
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3296053Z  * [new branch]      ci/imap-emergency-closure-20261023 -> origin/ci/imap-emergency-closure-20261023
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3296652Z  * [new branch]      ci/imap-finmind-cap-40  -> origin/ci/imap-finmind-cap-40
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3297188Z  * [new branch]      ci/imap-gdata05-listing-day -> origin/ci/imap-gdata05-listing-day
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3297736Z  * [new branch]      ci/imap-hosted-pilot    -> origin/ci/imap-hosted-pilot
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3298907Z  * [new branch]      ci/p4-dedicated-vm      -> origin/ci/p4-dedicated-vm
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3300036Z  * [new branch]      ci/p4-parallel-variable-20261017 -> origin/ci/p4-parallel-variable-20261017
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3301330Z  * [new branch]      claude/imap-fingerprint-reuse-zpikt8 -> origin/claude/imap-fingerprint-reuse-zpikt8
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3302866Z  * [new branch]      claude/imap-v34-evidence-seat-notes-4tky8m -> origin/claude/imap-v34-evidence-seat-notes-4tky8m
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3306145Z  * [new branch]      claude/imap-v34-runlock-k2z8mj -> origin/claude/imap-v34-runlock-k2z8mj
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3330585Z  * [new branch]      data/imap-daily         -> origin/data/imap-daily
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3331574Z  * [new branch]      docs/imap-v35-staging-plan-20261022 -> origin/docs/imap-v35-staging-plan-20261022
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3332846Z  * [new branch]      docs/r024-ruling        -> origin/docs/r024-ruling
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3333592Z  * [new branch]      docs/r025-v34-deploy    -> origin/docs/r025-v34-deploy
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3334698Z  * [new branch]      feat/finmind-research-gate-p4 -> origin/feat/finmind-research-gate-p4
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3337179Z  * [new branch]      feat/imap-charts-v3     -> origin/feat/imap-charts-v3
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3337672Z  * [new branch]      feat/imap-early-run     -> origin/feat/imap-early-run
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3338177Z  * [new branch]      feat/imap-fingerprint   -> origin/feat/imap-fingerprint
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3338763Z  * [new branch]      feat/imap-fingerprint-v34-20261018 -> origin/feat/imap-fingerprint-v34-20261018
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3339856Z  * [new branch]      feat/imap-p0.5-archive  -> origin/feat/imap-p0.5-archive
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3340387Z  * [new branch]      feat/imap-p1-reproduce  -> origin/feat/imap-p1-reproduce
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3340930Z  * [new branch]      feat/imap-p2-judgment-v2 -> origin/feat/imap-p2-judgment-v2
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3341454Z  * [new branch]      feat/imap-p3a-core      -> origin/feat/imap-p3a-core
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3341946Z  * [new branch]      feat/imap-p3b1-periodend -> origin/feat/imap-p3b1-periodend
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3342590Z  * [new branch]      feat/imap-p3b2-live     -> origin/feat/imap-p3b2-live
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3343211Z  * [new branch]      feat/imap-p3c0-approval-dates -> origin/feat/imap-p3c0-approval-dates
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3344051Z  * [new branch]      feat/imap-p3c1-data-tiers -> origin/feat/imap-p3c1-data-tiers
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3344553Z  * [new branch]      feat/imap-page-v2       -> origin/feat/imap-page-v2
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3345808Z  * [new branch]      feat/imap-r020-rolling-20261018 -> origin/feat/imap-r020-rolling-20261018
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3346761Z  * [new branch]      feat/imap-rubric-v2     -> origin/feat/imap-rubric-v2
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3347792Z  * [new branch]      feat/imap-v2-release    -> origin/feat/imap-v2-release
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3350235Z  * [new branch]      feat/imap-v3-audit      -> origin/feat/imap-v3-audit
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3350713Z  * [new branch]      feat/imap-v32           -> origin/feat/imap-v32
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3351797Z  * [new branch]      feat/imap-v33-continuous -> origin/feat/imap-v33-continuous
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3354790Z  * [new branch]      feat/imap-v34           -> origin/feat/imap-v34
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3356321Z  * [new branch]      feat/imap-v35-cap-decision-20261022 -> origin/feat/imap-v35-cap-decision-20261022
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3359550Z  * [new branch]      feat/imap-v35-s1-20261022 -> origin/feat/imap-v35-s1-20261022
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3361103Z  * [new branch]      feat/imap-v35-s1-free-gates-20261023 -> origin/feat/imap-v35-s1-free-gates-20261023
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3364299Z  * [new branch]      feat/imap-v35-s2-20261022 -> origin/feat/imap-v35-s2-20261022
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3365840Z  * [new branch]      feat/imap-v35-s2-aligned-20261023 -> origin/feat/imap-v35-s2-aligned-20261023
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3368911Z  * [new branch]      feat/imap-v35-s3-20261022 -> origin/feat/imap-v35-s3-20261022
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3370779Z  * [new branch]      feat/imap-v35-stability -> origin/feat/imap-v35-stability
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3373453Z  * [new branch]      feat/imap-v35-stability-ruling5-input -> origin/feat/imap-v35-stability-ruling5-input
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3376240Z  * [new branch]      feat/imap-v35-status-20261018 -> origin/feat/imap-v35-status-20261018
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3379498Z  * [new branch]      fix/imap-8908-market-migration -> origin/fix/imap-8908-market-migration
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3380735Z  * [new branch]      fix/imap-calendar-on-cap40 -> origin/fix/imap-calendar-on-cap40
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3383519Z  * [new branch]      fix/imap-emergency-closure-20261023 -> origin/fix/imap-emergency-closure-20261023
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3400592Z  * [new branch]      fix/imap-finmind-cap-40 -> origin/fix/imap-finmind-cap-40
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3401479Z  * [new branch]      fix/imap-gdata05-listing-day -> origin/fix/imap-gdata05-listing-day
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3402729Z  * [new branch]      migration/standalone-20261007 -> origin/migration/standalone-20261007
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3403605Z  * [new branch]      research/imap-backtest  -> origin/research/imap-backtest
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3404650Z  * [new tag]         imap-artifacts-20261015 -> imap-artifacts-20261015
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3405444Z  * [new tag]         imap-artifacts-20261018 -> imap-artifacts-20261018
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3406450Z  * [new tag]         imap-artifacts-20261022 -> imap-artifacts-20261022
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3408639Z  * [new tag]         imap-artifacts-20261023 -> imap-artifacts-20261023
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3409232Z  * [new tag]         imap-artifacts-20261024 -> imap-artifacts-20261024
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3409757Z  * [new tag]         uncommitted-snapshot-20261015 -> uncommitted-snapshot-20261015
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3440206Z [command]/usr/bin/git branch --list --remote origin/ci/imap-gdata05-listing-day
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3489809Z   origin/ci/imap-gdata05-listing-day
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3499401Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/imap-gdata05-listing-day
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3515391Z 0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3534069Z ##[endgroup]
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3534798Z ##[group]Determining the checkout info
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3535422Z ##[endgroup]
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3535902Z [command]/usr/bin/git sparse-checkout disable
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3565446Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3596926Z ##[group]Checking out the ref
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:50.3599973Z [command]/usr/bin/git checkout --progress --force -B ci/imap-gdata05-listing-day refs/remotes/origin/ci/imap-gdata05-listing-day
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.4243625Z Updating files:  27% (1984/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.4431493Z Updating files:  28% (2028/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.4741695Z Updating files:  29% (2100/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.4980848Z Updating files:  30% (2172/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.5314858Z Updating files:  31% (2245/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.6023312Z Updating files:  32% (2317/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.6790983Z Updating files:  33% (2390/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.6849477Z Updating files:  34% (2462/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.7364734Z Updating files:  35% (2534/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.7937502Z Updating files:  36% (2607/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.8653768Z Updating files:  37% (2679/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.9316191Z Updating files:  38% (2752/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.9391469Z Updating files:  39% (2824/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.9515860Z Updating files:  40% (2896/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.9653648Z Updating files:  41% (2969/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.9833994Z Updating files:  42% (3041/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:51.9918446Z Updating files:  43% (3114/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:52.0483553Z Updating files:  44% (3186/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:52.0537183Z Updating files:  45% (3258/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:52.0802849Z Updating files:  46% (3331/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:52.0918086Z Updating files:  47% (3403/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:52.1152758Z Updating files:  48% (3476/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:52.1212365Z Updating files:  49% (3548/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.2324479Z Updating files:  50% (3620/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.2385601Z Updating files:  50% (3661/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.2864227Z Updating files:  51% (3693/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.3720470Z Updating files:  52% (3765/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.3763073Z Updating files:  52% (3835/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.4071711Z Updating files:  53% (3838/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.4273301Z Updating files:  54% (3910/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.4507083Z Updating files:  55% (3982/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.4679752Z Updating files:  56% (4055/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.5280497Z Updating files:  57% (4127/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.5804546Z Updating files:  58% (4200/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.6142588Z Updating files:  59% (4272/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.6432848Z Updating files:  60% (4344/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.7246609Z Updating files:  61% (4417/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.7625101Z Updating files:  62% (4489/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.8412343Z Updating files:  63% (4562/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.8728008Z Updating files:  64% (4634/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.8959496Z Updating files:  65% (4706/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.9115275Z Updating files:  66% (4779/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.9486269Z Updating files:  67% (4851/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:54.9831730Z Updating files:  68% (4924/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.0072164Z Updating files:  69% (4996/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.0244709Z Updating files:  70% (5068/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.0387408Z Updating files:  71% (5141/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.0503708Z Updating files:  72% (5213/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.0998364Z Updating files:  73% (5286/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.2076401Z Updating files:  74% (5358/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.3486481Z Updating files:  75% (5430/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.3782906Z Updating files:  76% (5503/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.4709685Z Updating files:  76% (5529/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.6995740Z Updating files:  77% (5575/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:55.8737533Z Updating files:  78% (5648/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:56.1369837Z Updating files:  79% (5720/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:58.1516642Z Updating files:  80% (5792/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:58.1563876Z Updating files:  80% (5839/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:58.2055773Z Updating files:  81% (5865/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:58.2248280Z Updating files:  82% (5937/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:58.3911351Z Updating files:  83% (6010/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:58.6885895Z Updating files:  83% (6060/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.2121448Z Updating files:  84% (6082/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.3443510Z Updating files:  85% (6154/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.3707201Z Updating files:  86% (6227/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.3851376Z Updating files:  86% (6274/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.4017499Z Updating files:  87% (6299/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.5204674Z Updating files:  88% (6372/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.5954783Z Updating files:  89% (6444/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.6589582Z Updating files:  90% (6516/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.6951131Z Updating files:  91% (6589/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.7906682Z Updating files:  92% (6661/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.8260768Z Updating files:  93% (6734/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.8761086Z Updating files:  94% (6806/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.9216711Z Updating files:  95% (6878/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.9256254Z Updating files:  96% (6951/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.9577823Z Updating files:  97% (7023/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.9663585Z Updating files:  98% (7096/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.9732946Z Updating files:  99% (7168/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.9734217Z Updating files: 100% (7240/7240)
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:07:59.9734846Z Updating files: 100% (7240/7240), done.
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.3611450Z Switched to a new branch 'ci/imap-gdata05-listing-day'
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.3616432Z branch 'ci/imap-gdata05-listing-day' set up to track 'origin/ci/imap-gdata05-listing-day'.
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.3816545Z ##[endgroup]
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.3887283Z [command]/usr/bin/git log -1 --format=%H
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.3916421Z 0a71fdc49816c71fc1163f0dc9e8b6456dd5cd23
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.3932302Z ##[group]Removing auth
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.3932950Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.3983248Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.4246938Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.4272325Z http.https://github.com/.extraheader
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.4308927Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.4911933Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.5170020Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.5212203Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quick-checks	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:00.5475454Z ##[endgroup]
+quick-checks	Detect IMAP changes	﻿2026-10-24T03:08:00.5769967Z ##[group]Run if [ "$EVENT_NAME" = workflow_dispatch ]; then
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5770567Z ^[[36;1mif [ "$EVENT_NAME" = workflow_dispatch ]; then^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5771072Z ^[[36;1m  echo 'imap=true' >> "$GITHUB_OUTPUT"^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5771488Z ^[[36;1m  exit 0^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5771767Z ^[[36;1mfi^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5772125Z ^[[36;1mbase="${PR_BASE:-$PUSH_BASE}"^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5772531Z ^[[36;1mhead="${PR_HEAD:-$GITHUB_SHA}"^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5773428Z ^[[36;1mif git diff --quiet "$base" "$head" -- 'lecture/新手投資講座/industry-map/' 'scripts/imap/' '.github/workflows/p4-ci.yml' 'scripts/ci/'; then^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5774325Z ^[[36;1m  echo 'imap=false' >> "$GITHUB_OUTPUT"^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5774732Z ^[[36;1melse^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5775006Z ^[[36;1m  result=$?^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5775377Z ^[[36;1m  if [ "$result" -ne 1 ]; then exit "$result"; fi^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5775855Z ^[[36;1m  echo 'imap=true' >> "$GITHUB_OUTPUT"^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5776245Z ^[[36;1mfi^[[0m
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5787968Z shell: /usr/bin/bash -e {0}
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5788216Z env:
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5788433Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5788722Z   PR_BASE: 
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5788918Z   PR_HEAD: 
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5789220Z   PUSH_BASE: 
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5789438Z   EVENT_NAME: workflow_dispatch
+quick-checks	Detect IMAP changes	2026-10-24T03:08:00.5789688Z ##[endgroup]
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-10-24T03:08:00.6166547Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.6166958Z with:
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.6167160Z   node-version: 24
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.6167367Z   cache: npm
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.6167573Z   always-auth: false
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.6167796Z   check-latest: false
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.6170344Z   token: ***
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.6170554Z env:
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.6170769Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.6171055Z ##[endgroup]
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.7699757Z Attempting to download 24...
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.7805076Z (node:80850) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:00.7806352Z (Use `node --trace-deprecation ...` to show where the warning was created)
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:02.5607413Z Acquiring 24.22.1 - x64 from https://github.com/actions/node-versions/releases/download/24.22.1-39619001896/node-24.22.1-linux-x64.tar.gz
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:03.5693821Z Extracting ...
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:03.5813010Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /srv/jcv-p4-ci/job/work/_temp/e38f4447-64a6-4ac3-91e0-442443c2a51a -f /srv/jcv-p4-ci/job/work/_temp/f4c34ff4-34c2-42bf-89d6-b15918e184b8
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:05.3530043Z Adding to the cache ...
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:10.5913876Z ##[group]Environment details
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:10.7198081Z node: v24.22.1
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:10.7199148Z npm: 11.19.1
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:10.7199398Z yarn: 
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:10.7200016Z ##[endgroup]
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:10.7237656Z [command]/srv/jcv-p4-ci/job/toolcache/node/24.22.1/x64/bin/npm config get cache
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:10.8258488Z /srv/jcv-p4-ci/job/home/.npm
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:11.4157255Z Cache hit for: node-cache-Linux-x64-npm-4df21d1ac8f5f8cb85eb85cfae0c1e5d3c73f4c757d7f3375d73e244fe27b2ef
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:11.4264429Z (node:80850) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:13.1906688Z Received 0 of 7654418 (0.0%), 0.0 MBs/sec
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:14.1912419Z Received 0 of 7654418 (0.0%), 0.0 MBs/sec
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:15.1915744Z Received 4194304 of 7654418 (54.8%), 1.3 MBs/sec
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:15.3576898Z Received 7654418 of 7654418 (100.0%), 2.3 MBs/sec
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:15.3578209Z Cache Size: ~7 MB (7654418 B)
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:15.3593716Z [command]/usr/bin/tar -xf /srv/jcv-p4-ci/job/work/_temp/99ef9fde-aee2-4bd7-b4b6-a9784043c7cc/cache.tzst -P -C /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses --use-compress-program unzstd
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:15.3895052Z Cache restored successfully
+quick-checks	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:15.3936107Z Cache restored from key: node-cache-Linux-x64-npm-4df21d1ac8f5f8cb85eb85cfae0c1e5d3c73f4c757d7f3375d73e244fe27b2ef
+quick-checks	Install locked dependencies without lifecycle scripts	﻿2026-10-24T03:08:15.4122402Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+quick-checks	Install locked dependencies without lifecycle scripts	2026-10-24T03:08:15.4122912Z ^[[36;1mnpm ci --ignore-scripts --no-audit --no-fund^[[0m
+quick-checks	Install locked dependencies without lifecycle scripts	2026-10-24T03:08:15.4137708Z shell: /usr/bin/bash -e {0}
+quick-checks	Install locked dependencies without lifecycle scripts	2026-10-24T03:08:15.4137979Z env:
+quick-checks	Install locked dependencies without lifecycle scripts	2026-10-24T03:08:15.4138212Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+quick-checks	Install locked dependencies without lifecycle scripts	2026-10-24T03:08:15.4138502Z ##[endgroup]
+quick-checks	Install locked dependencies without lifecycle scripts	2026-10-24T03:08:16.7328202Z 
+quick-checks	Install locked dependencies without lifecycle scripts	2026-10-24T03:08:16.7335277Z added 45 packages in 1s
+quick-checks	Check P4 CI admission and bootstrap syntax	﻿2026-10-24T03:08:16.7953218Z ##[group]Run python3 -B scripts/ci/p4-wake.test.py
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.7953658Z ^[[36;1mpython3 -B scripts/ci/p4-wake.test.py^[[0m
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.7954018Z ^[[36;1mpython3 -B scripts/ci/p4-prepare.test.py^[[0m
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.7954515Z ^[[36;1mbash -n scripts/ci/p4-install.sh scripts/ci/p4-register.sh scripts/ci/p4-network.sh^[[0m
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.7969236Z shell: /usr/bin/bash -e {0}
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.7969743Z env:
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.7969974Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.7970272Z ##[endgroup]
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.8936944Z ...........
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.8937816Z ----------------------------------------------------------------------
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.8938935Z Ran 11 tests in 0.013s
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.8939666Z 
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:16.8940290Z OK
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:17.0232398Z ....
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:17.0233365Z ----------------------------------------------------------------------
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:17.0237494Z Ran 4 tests in 0.063s
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:17.0237974Z 
+quick-checks	Check P4 CI admission and bootstrap syntax	2026-10-24T03:08:17.0238643Z OK
+quick-checks	Run game server tests and frozen-input integrity checks	﻿2026-10-24T03:08:17.0393815Z ##[group]Run npm test
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.0394172Z ^[[36;1mnpm test^[[0m
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.0407540Z shell: /usr/bin/bash -e {0}
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.0407807Z env:
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.0408036Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.0408328Z ##[endgroup]
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.1595195Z 
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.1610050Z > jcv-courses@0.0.0 test
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.1687453Z > npm run test:games && npm run check:frozen
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.1688000Z 
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.2685904Z 
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.2687174Z > jcv-courses@0.0.0 test:games
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.2693292Z > node --test --test-concurrency=1 "lecture/新手投資講座/game-live/server.test.mjs" "lecture/新手投資講座/stock-game-929/server.test.mjs" "lecture/新手投資講座/stock-game-929/live-mode/server.test.mjs" "lecture/新手投資講座/stock-game-929/real-mode/server.test.mjs" "lecture/新手投資講座/stock-game-929/v2-mode/server.test.mjs" "lecture/新手投資講座/presenter-sync/server.test.mjs"
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.2696232Z 
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.4529931Z ✔ public state does not leak options, future prices, or unchosen news (51.323347ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.4646359Z ✔ teacher control and actions work without a login or bearer token (17.740029ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.4927866Z ✔ opening price can be set only while ready and reset restores the rounds initial price (27.233928ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.5336433Z ✔ invalid opening prices are rejected without advancing revision (37.156158ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.5844939Z ✔ five rounds publish news before settlement, stale revisions conflict, final reveal exposes both sides (54.737677ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.6425783Z ✔ settlement price is required and must be a positive number without advancing revision on rejection (54.181716ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.6600547Z ✔ state survives restart and reset advances revision (19.298369ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.6710036Z ✔ same-origin CORS and body limit are enforced (8.75131ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.7660664Z ✔ direct entry through a symlink starts the real HTTP server (99.228924ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.9102488Z ✔ requires the server invite to create a room, then only the room key (58.971656ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.9139091Z ✔ refuses to start without a valid invite (1.34598ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.9337341Z ✔ requires the room and write key for state and private notes (26.803408ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:17.9600510Z ✔ isolates multiple rooms and reclaims expired rooms (24.370689ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.0228842Z ✔ caps active rooms at 16 without changing existing rooms (62.627696ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.0501379Z ✔ accepts only 1–44 and persists revisions across restart (28.745349ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.0614326Z ✔ rejects oversized, malformed, query credentials and cross-origin requests (11.521299ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.0677807Z ✔ serves deck and notes shell with self-connect CSP and no-store (7.231049ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.2829806Z ✔ five rounds publish teacher-selected news and quoted price together; other news stays private until finish (126.923342ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.3140378Z ✔ five-by-two suggested prices are host-only, manual, and include two counter-news moves (30.447059ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.3429248Z ✔ quoted price is visible before order and is its exact fill; quarter uses 250,000 starting capital (28.892798ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.3758557Z ✔ 20% warning is server enforced; unaffordable quarter buy is rejected without spending an action (33.916058ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.4580358Z ✔ four executed buy/sell actions total; hold is free, with no groups or public scoreboard (71.131706ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.4738232Z ✔ mounted /live routes reuse existing 8794 server and isolate files/state (27.642968ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.5040890Z ✔ live player record survives service restart; reset requires explicit typed confirmation (28.330458ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.5796816Z ✔ one current-round reopen restores every ledger, clears orders, then permits corrected quote and resubmission (74.066656ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.6623043Z ✔ corrupt live-state in a separate server process gives only /live 503 while six-round API still serves (87.340804ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.9245014Z ✔ five stages are r1, r2, r4, r5, r6 and every trade price equals the TWSE bar (169.62369ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:18.9246809Z ✔ a price that drifts from the TWSE bar stops the game from starting (2.18289ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:19.0824056Z ✔ no future price, stock identity, main identity or undisclosed news leaks before its time (154.239271ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:21.9089550Z ✔ 20 lots are conserved in randomized games, across three independent views (2830.166779ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:21.9284966Z ✔ a state file that breaks the 20-lot total is refused at startup (20.270149ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:22.1110600Z ✔ four trades counts only filled trades; a lost lottery or missing cash does not consume one (182.305389ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:22.8397067Z ✔ lottery clears in one batch, puts last round losers first, and sells the main release before the pool (727.890836ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:22.9017177Z ✔ unsold main release returns to the main player; sells refill the pool for same-round buyers (63.224556ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:22.9793496Z ✔ delayed news: hidden in its own stage, labelled when published next stage, capped at two, never in the last stage (76.713826ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.0421130Z ✔ the last stage cannot be delayed even when delays are left (63.482346ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.1062303Z ✔ host proxies an absent main player: publish, release nothing, and the main player cannot act afterwards (64.671806ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.1345566Z ✔ main draw: needs two players, happens once, uses the random source, and roles cannot cross (28.436218ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2103333Z ✔ reopen restores the exact pre-settlement books once; reset needs typed confirmation (73.614886ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2919670Z ✔ ranking excludes the main player and late joiners and shows lottery luck (72.543286ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2986424Z real-mode initialization failed; other games remain available Error: invalid state
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2990555Z     at validateState (file:///srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:94:274)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2992819Z     at createRealGameHandler (file:///srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.mjs:296:3)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2994913Z     at createStockGameServer (file:///srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/server.mjs:250:17)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2996589Z     at TestContext.<anonymous> (file:///srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses/lecture/%E6%96%B0%E6%89%8B%E6%8A%95%E8%B3%87%E8%AC%9B%E5%BA%A7/stock-game-929/real-mode/server.test.mjs:344:18)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2997835Z     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2998604Z     at async Test.run (node:internal/test_runner/test:1409:7)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.2999474Z     at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.4751119Z ✔ mounted beside the other games: a broken real-mode state or module leaves six-round and live games running (196.758388ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.6793034Z ✔ public API and static whitelist hide all future prices and verdicts before settlement (100.795264ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.7227010Z ✔ join, reconnect, one current allocation, and unauthenticated host rejection (44.880047ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.8205787Z ✔ six rounds execute at hidden next open; hold is default; final delayed mark determines wealth winner (97.988544ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.8560736Z ✔ quarter actions spend available cash and sell existing shares at the next open (35.668168ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.8934414Z ✔ buying a quarter with no available cash records zero shares traded (37.526588ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:23.9600551Z ✔ quarter actions also update the normalized comeback book without whole-share rounding (65.513086ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.0570352Z ✔ cash target sells at open, late joins are unranked, and false answer wins the separate fact award (95.798884ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.1278468Z ✔ a correct rumor answer alone does not earn the fact award without six explicit orders (71.207246ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.2190471Z ✔ comeback baseline uses R4 execution open before orders, so an upward gap cannot favor existing holders (91.286394ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.3276727Z ✔ real Wan Hai prices: identical R4–R6 decisions tie on the normalized comeback book despite earlier holdings (106.711234ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.3711050Z ✔ comeback half means half cash and half fractional shares; reset clears both comeback records (46.906887ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.4123204Z ✔ R4+ persisted state missing comeback book fails closed instead of inventing results (39.475508ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.4454574Z ✔ state persists through restart and host action rejects stale phase without a revision race from player orders (31.529988ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.5357094Z ✔ the shipped Wan Hai case reveals six real executions only after each decision closes (92.528364ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.5383867Z ✔ older pre-R4 lobby state migrates without losing its revision or players (9.54766ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.6926029Z ✔ reset replaces a legacy state without carrying poolLots into the new lobby (5.82968ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.6926896Z ✔ scenario gate verifies every branch, next session, initial cash and chronology (3.81582ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.6927667Z ✔ four-factor labels are validated but hidden until the final reveal (2.41763ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.6928854Z ✔ all 32 branch paths advance with nonnegative accounts and use the next trading day after round five (31.655128ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.6930645Z ✔ orders require integer lots, use cash and holdings, and record partial fills (2.14963ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.6941225Z ✔ phase conflicts, main-only choice, and concurrent guesses (1.357719ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:24.7592909Z ✔ HTTP responses and static assets do not expose unchosen/future card before finish (77.677995ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.0011442Z ✔ 20 simultaneous orders and guesses accept one shared revision; settled public state has no rankings (250.815865ms)
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.0137048Z ℹ tests 64
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.0137631Z ℹ suites 0
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.0139537Z ℹ pass 64
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.0139967Z ℹ fail 0
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.0140358Z ℹ cancelled 0
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.0140708Z ℹ skipped 0
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.0141918Z ℹ todo 0
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.0142377Z ℹ duration_ms 7708.828626
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.1277828Z 
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.1278672Z > jcv-courses@0.0.0 check:frozen
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.1279799Z > node scripts/check-frozen-inputs.mjs
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.1280284Z 
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.3246091Z {
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.3248440Z  "result": "PASS",
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.3249537Z  "files": 105,
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.3250314Z  "sourceHead": "84e7cbdfbbe5c045e184841a3e41385f6236322b",
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.3251263Z  "failures": []
+quick-checks	Run game server tests and frozen-input integrity checks	2026-10-24T03:08:25.3251715Z }
+quick-checks	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-10-24T03:08:25.3510041Z Post job cleanup.
+quick-checks	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:25.4911117Z (node:81178) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+quick-checks	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:25.4913117Z (Use `node --trace-deprecation ...` to show where the warning was created)
+quick-checks	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-10-24T03:08:25.4914655Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-4df21d1ac8f5f8cb85eb85cfae0c1e5d3c73f4c757d7f3375d73e244fe27b2ef, not saving cache.
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-10-24T03:08:25.5098006Z Post job cleanup.
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.6022164Z [command]/usr/bin/git version
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.6062389Z git version 2.43.0
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.6102753Z Temporarily overriding HOME='/srv/jcv-p4-ci/job/work/_temp/f837f0aa-50b6-4902-b99a-acf03d1e6540' before making global git config changes
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.6104307Z Adding repository directory to the temporary git global config as a safe directory
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.6106746Z [command]/usr/bin/git config --global --add safe.directory /srv/jcv-p4-ci/job/work/jcv-courses/jcv-courses
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.6147901Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.6188145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.6487812Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.6532242Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.7055216Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quick-checks	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-10-24T03:08:25.7086284Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quick-checks	Complete job	﻿2026-10-24T03:08:25.7631256Z Evaluate and set job outputs
+quick-checks	Complete job	2026-10-24T03:08:25.7638669Z Set output 'imap-changed'
+quick-checks	Complete job	2026-10-24T03:08:25.7641305Z Cleaning up orphan processes
+quick-checks	Complete job	2026-10-24T03:08:25.7809135Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

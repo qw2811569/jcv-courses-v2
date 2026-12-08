@@ -1,0 +1,255 @@
+{
+  "commit": "eace082a317b696c5570c25826a53a7fa113e984",
+  "baseCommit": "6121ce1c8dd89ad3445e13da305d06fd48296602",
+  "sources": {
+    "packet": "372e295498a193a84010d0e36ff626a7f07abc13c6018c94a092d58a4299e09f",
+    "summaryPage": "a6837d4470fb1388f074ccf75293b6139b273d2af21965c14a7dcbe202f1dba0"
+  },
+  "candidates": [
+    {
+      "id": "A1",
+      "number": "L7",
+      "name": "Brand Spectrum",
+      "gallery": "lupi-gallery.html",
+      "cardTitle": "Where the brand sits",
+      "block": "1 · brand spectrum",
+      "status": "refused",
+      "reason": "資料是股價（元）跨八條評分門檻，不是雙極特質與競品位置。沒有兩個合法端點與競品量表；把門檻壓成 0–1 會改變原編碼。",
+      "htmlSha256": "7fbbeac78adca238184545d8a8b29ed6179131a6c7e77f79d23b466235596c5c",
+      "scriptSha256": "50fc36c88da82367d90980a14b3607bdd6321a78ef328cc79969f9b61f7483ad",
+      "adaptations": []
+    },
+    {
+      "id": "A2",
+      "number": "F11",
+      "name": "Tick Gauge",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "How far to the quarter's goal",
+      "block": "C7 · tick gauge",
+      "status": "refused",
+      "reason": "資料沒有 100% 完成目標，股價可超過最後門檻，估值分也可為負。把股價／合理價當進度會捏造目標與範圍。",
+      "htmlSha256": "33e7cd8c5e4c1a55bdb1d05d53d33dfd821aec601c5ab239e98fbae9c6da6485",
+      "scriptSha256": "7cca7c26a2656219f1c0f2174e5126ce5b1940b5ef46d0763fef61006fa1656f",
+      "adaptations": []
+    },
+    {
+      "id": "B1",
+      "number": "F8",
+      "name": "Plumb Scatter",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "Price against satisfaction, twelve products",
+      "block": "C4 · plumb scatter",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "cb38f70ddce45af4078d445c30b60bca72d45dd3c490fbef61301959b3573370",
+      "scriptSha256": "ffa2dcb27e8e3651e13cfa69e73f3198352bc7fdb843707f724c1d9e3f7a7271",
+      "adaptations": [
+        "const P=[['Editor',72,86],['Boards',58,74],['Docs',44,79],['Chat',38,62],['Flows',66,58],\n         [",
+        "mapX=p=>X0+p/100*(X1-X0),mapY=v=>base-(v-20)*2.6",
+        "'CHEAP'",
+        "'PREMIUM'",
+        "fill:hero?INK:'#55554F'",
+        "`${name} — price ${px} · satisfaction ${sat}`",
+        "`${name} · ${sat}`",
+        "'HAPPIER ↑'",
+        "'EVERY DOT HANGS A PLUMB LINE · READ X AT THE FLOOR'",
+        "  const best=P.reduce"
+      ]
+    },
+    {
+      "id": "C1",
+      "number": "L2",
+      "name": "Dot Cascade",
+      "gallery": "lupi-gallery.html",
+      "cardTitle": "What breaks, stacked and ranked",
+      "block": "4 · dot cascade on dark",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "dd79e10d4053066e014ffe9447ce59a2638d56d940f945beb7bf774a27ac5666",
+      "scriptSha256": "9e5950827f744a7c14e4edbfb20b2f692adf221061c00172e5defe6b248f0fc7",
+      "adaptations": [
+        "const CAUSE=['DNS','CDN','QUOTA','DISK','CERT','CACHE','QUEUE','LOCK','OOM','NET','3P API','CONFIG',",
+        "const COUNT=[1,1,2,3,3,4,5,6,7,9,11,13,15,18,22,27];",
+        "34+i*22.2",
+        "x(15)",
+        "Math.ceil(COUNT[i]/2)",
+        "r:2.2",
+        "k*8.8",
+        "(n-1)*8.8",
+        "`${name} — ${COUNT[i]} incidents`"
+      ]
+    },
+    {
+      "id": "C2",
+      "number": "F5",
+      "name": "Tick Rows",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "Six teams, shipped and counted",
+      "block": "C1 · tick rows",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "d6c551e588c2cdaad57b3818933b4aed8bb03821e533da68f7767902c4c9fb0a",
+      "scriptSha256": "80648efe5ead92b7276c9adf14c15daed9903ed8bd6c23124bab897da4ff7843",
+      "adaptations": [
+        "const D=[['PLATFORM',34],['GROWTH',28],['MOBILE',22],['INFRA',17],['ML',11],['DESIGN',8]];",
+        "52+i*44",
+        "PX=6.9",
+        "X0+34*PX",
+        "y:308",
+        "`${name} — ${v} releases`",
+        "'ONE TICK = ONE RELEASE · DOT MARKS EVERY FIFTH'"
+      ]
+    },
+    {
+      "id": "C3",
+      "number": "F1",
+      "name": "Rung Bars",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "Revenue by plan, rung by rung",
+      "block": "B1 · rung bars",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "ee5daed400e55f39cc6122363761bddea130f522580adf254aaee8aa5ba39e49",
+      "scriptSha256": "f3cff6cb30f8157b57b996bbca5579de2b8c92be22cc4594de8d5373b4a132ca",
+      "adaptations": [
+        "const D=[['FREE',38],['STARTER',27],['PRO',22],['TEAM',16],['SCALE',11],['ENT',7]];",
+        "56+i*56",
+        "step=5.6",
+        "HW=14",
+        "`${name} — $${v}k MRR`",
+        "'ONE RUNG = $1K · DOT MARKS EVERY FIFTH'"
+      ]
+    },
+    {
+      "id": "D1",
+      "number": "F9",
+      "name": "Rung Waterfall",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "From gross to net, step by step",
+      "block": "C5 · rung waterfall",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "e179bf02fe2ac3aae3102be629a4de479fbf4105fe502ded18dcae5f2d713038",
+      "scriptSha256": "21c0973e00b14cbb6c0d8f187621e3b115fc181e1b2e52664d394d1de4ac03f9",
+      "adaptations": [
+        "const D=[['GROSS',42,null],['REFUNDS',-6,null],['COGS',-11,null],['OPS',-8,null],['NET',17,'total']]",
+        "58+i*72",
+        "step=5.2",
+        "  let run=0;\n  const levels=[];\n  D.forEach(([name,v],i)=>{levels.push([name,v,run]);if(v!==17||name",
+        "isTotal=name==='GROSS'||name==='NET'",
+        "const lvl=isTotal?v:(neg?lo:hi);",
+        "`${name} — ${neg?'−':''}$${Math.abs(v)}k`",
+        "'SOLID RUNGS ADD · DASHED RUNGS TAKE AWAY · ONE RUNG = $1K'"
+      ]
+    },
+    {
+      "id": "E1",
+      "number": "L20",
+      "name": "Parallel Coordinates",
+      "gallery": "lupi-gallery.html",
+      "cardTitle": "Twelve products, four dimensions",
+      "block": "L20 · parallel coordinates",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "2a58472f70118061b2fe12030d02072f2c682a9b8e60d251169f0d5156b5643a",
+      "scriptSha256": "d2998c6fec6b8cdd8b9885bbdf7d62aeb1c03979020483c3e32de261dba499ac",
+      "adaptations": [
+        "const DIMS=[['PRICE $',8,30],['CSAT',6,9.6],['RETENTION %',55,95],['GROWTH %',-5,40]];",
+        "const P=[['Editor',12,9.1,91,22],['Boards',18,8.4,86,18],['Forms',9,8.8,78,31],\n  ['Docs',15,8.0,82,",
+        "AX=[64,156,248,340]",
+        "const score=p=>(p[2]-6)/3.6+(p[3]-55)/40+(p[4]+5)/45;",
+        "const ys=[mapY(0,p[1]),mapY(1,p[2]),mapY(2,p[3]),mapY(3,p[4])];",
+        "k<3",
+        "AX[3]+12",
+        "ys[3]+3",
+        "'font-size':9,'font-weight':800,fill:INK",
+        "`${p[0]} — $${p[1]} · CSAT ${p[2]} · ${p[3]}% retained · ${p[4]}% growth`",
+        "fill:isHero?INK:'#8F8E88',opacity:isHero?1:.7",
+        "'ONE HAIRLINE = ONE PRODUCT · INK = BEST ACROSS THE BOARD'"
+      ]
+    },
+    {
+      "id": "F1",
+      "number": "F10",
+      "name": "Dot Heat",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "When support gets loud",
+      "block": "C6 · dot heat",
+      "status": "refused",
+      "reason": "36 格超額報酬含負值；原程式用 Math.sqrt(t)，沒有負值符號通道。取絕對值再添空心語法會改動所選核心編碼；本候選不硬套。",
+      "htmlSha256": "d3504db4c4188bd8dc5e3a922952ccd8f24bd160d5b747609477e9ac0faf514e",
+      "scriptSha256": "df76f74ff441303c6ac40f45f10e94e0f15712af6cda75de3a76d8320d30bc56",
+      "adaptations": []
+    },
+    {
+      "id": "F2",
+      "number": "L4",
+      "name": "Arc Matrix",
+      "gallery": "lupi-gallery.html",
+      "cardTitle": "Eight products land in twelve cities",
+      "block": "3 · arc bubble matrix",
+      "status": "refused",
+      "reason": "原模板是分類×分類的非負量，圓面積不能為負；資料是有正負的百分點。硬刪負數、移動零點或只取絕對值都會失真；保留候選位置供辨識。",
+      "htmlSha256": "b5e87774560313f4f3311924d4d4b8acf3fce3936e5b848f80624e08407f7a2b",
+      "scriptSha256": "b828f1cb6df7160483f24be26236178a67c8a7688dd5df37f183a2fd0a84c459",
+      "adaptations": []
+    },
+    {
+      "id": "F3",
+      "number": "G10",
+      "name": "Diverging Bar",
+      "gallery": "glance-gallery.html",
+      "cardTitle": "Where we gained, where we bled",
+      "block": "mono-fancy2 · 2: diverging bar",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "a8e9ec07b01495e6224caa5af8f9ef863eed3e942ba5278d5b16bee989295a77",
+      "scriptSha256": "b595cdf54ed5bfeade4daae8fd949d7d3e0b33e86b90d0ca911fe27ff7fa1040",
+      "adaptations": [
+        "const D=[\n  ['Enterprise',86],['Team',54],['Pro',31],['Starter',12],\n  ['Legacy Basic',-18],['Trial ",
+        "+' accounts'",
+        "left:96,right:52",
+        "itemStyle:{color:v>0?INK:'#B0AFA9'",
+        "position:'outside'",
+        "eReveal('negbar'"
+      ]
+    },
+    {
+      "id": "G1",
+      "number": "L14",
+      "name": "Hundred Field",
+      "gallery": "lupi-gallery.html",
+      "cardTitle": "A hundred of us, four minds",
+      "block": "14 · hundred field",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "b03809557bd83a4f02ee00e04d5131a202028a04886f7887d27ba875abcaa738",
+      "scriptSha256": "2215efbcb02d878452c1233b127fbcdde533a0eda965352f980e0b17558b0df2",
+      "adaptations": [
+        "const SEG=[['CHARGED',41,INK],['TORN',35,'#55554F'],['ADRIFT',12,'#8F8E88'],['AVERSE',12,'#B0AFA9']]",
+        "const POS=[[132,140],[276,116],[186,252],[322,238]];",
+        "[[0,1],[0,2],[1,3],[2,3]]",
+        "`${name} — one of ${v} in 100`",
+        "'ONE DOT = ONE PERSON · 41 + 35 + 12 + 12 = 100'"
+      ]
+    },
+    {
+      "id": "G2",
+      "number": "F4",
+      "name": "Tick Donut",
+      "gallery": "basics-gallery.html",
+      "cardTitle": "Where the traffic comes from",
+      "block": "B4 · tick donut",
+      "status": "rendered",
+      "reason": null,
+      "htmlSha256": "ce6227701e437c57dc85a53cabdf4aae362ef62e2aedcec80edd13c2f1a8e2ab",
+      "scriptSha256": "5baae7b8cc14ef691c9c305a6207bb48b1797fad74a078196bc20fb3f5204fba",
+      "adaptations": [
+        "const D=[['ORGANIC',37,INK],['PAID',28,'#55554F'],['REFERRAL',21,'#8F8E88'],['SOCIAL',14,'#B0AFA9']]",
+        "`${name} — ${v}% of traffic`",
+        "'TICKS · ONE = 1%'",
+        "'TWELVE O’CLOCK IS ZERO · DOT MARKS EVERY TENTH · READS CLOCKWISE'"
+      ]
+    }
+  ]
+}

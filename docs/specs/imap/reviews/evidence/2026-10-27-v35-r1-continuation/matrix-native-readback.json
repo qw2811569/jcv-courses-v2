@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "completeJsonBytesEqual": true,
+  "rounds": [
+    {
+      "path": "/home/chenkuichen/.local/share/imap-v35-r1-attempt5-acceptance-20261027/evidence/full-matrix/run-1/results.json",
+      "sha256": "758d8a75a6aadb217d7b155cc1c79cdb8fa3e248961658a28a3f443d1eca7f21",
+      "bytes": 21794781,
+      "summary": {
+        "cases": 543,
+        "matrixCases": 540,
+        "checks": 58797,
+        "fail": 0
+      },
+      "recountChecks": 58797,
+      "recountNotPass": 0,
+      "faults": [
+        {
+          "id": "probes-chromium",
+          "checks": 41,
+          "fail": 0
+        },
+        {
+          "id": "probes-firefox",
+          "checks": 41,
+          "fail": 0
+        },
+        {
+          "id": "probes-webkit",
+          "checks": 41,
+          "fail": 0
+        }
+      ]
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/imap-v35-r1-attempt5-acceptance-20261027/evidence/full-matrix/run-2/results.json",
+      "sha256": "758d8a75a6aadb217d7b155cc1c79cdb8fa3e248961658a28a3f443d1eca7f21",
+      "bytes": 21794781,
+      "summary": {
+        "cases": 543,
+        "matrixCases": 540,
+        "checks": 58797,
+        "fail": 0
+      },
+      "recountChecks": 58797,
+      "recountNotPass": 0,
+      "faults": [
+        {
+          "id": "probes-chromium",
+          "checks": 41,
+          "fail": 0
+        },
+        {
+          "id": "probes-firefox",
+          "checks": 41,
+          "fail": 0
+        },
+        {
+          "id": "probes-webkit",
+          "checks": 41,
+          "fail": 0
+        }
+      ]
+    }
+  ],
+  "sharedCheckExit": 0,
+  "sharedCheck": {
+    "status": "PASS",
+    "revision": 103,
+    "stateSha256": "792e02bb0ee545cdeefe8cbc63c1357b8e91b1b9758f9ebffd572ad651b762f1",
+    "root": "/home/chenkuichen/.config/jcv-development",
+    "verifiedAt": "2026-10-15T17:02:13.931312+00:00"
+  },
+  "checkedAt": "2026-10-27(Tue) 06:06:19 UTC"
+}

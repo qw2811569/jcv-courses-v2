@@ -1,0 +1,174 @@
+{
+ "round": "R79",
+ "date": "2026-09-20",
+ "model": "claude-opus-5",
+ "verifier": "claude-opus-5（Claude Code 原生 Artifact 工具）",
+ "scope": "R79 凍結私人教材發布到既有同一個 Artifact。只涵蓋發布與原文回讀；未改 source、未重建、未改 master／builder／HTML／圖檔。",
+ "pre_publish_gate": {
+  "requirement": "brief：『完成R79投影互審，若有阻擋問題先列出，不發布』；本輪另依使用者指示看第 9 個消費頁 consumer-39",
+  "consumer_list": ".tmp/course-r79/slide-consumers.json（9 個實際消費頁：5／7／14／15／16／17／18／19／39）",
+  "screenshots_viewed": [
+   "R79/screenshots/consumer-5.png（p5 機器接手了其中一段工作・human）",
+   "R79/screenshots/consumer-7.png（p7 算得多，就會熱…・memory 全寬）",
+   "R79/screenshots/consumer-14.png（p14 緯創・server）",
+   "R79/screenshots/consumer-15.png（p15 智邦・network）",
+   "R79/screenshots/consumer-16.png（p16 奇鋐・cooling）",
+   "R79/screenshots/consumer-17.png（p17 華邦・memory 重用）",
+   "R79/screenshots/consumer-18.png（p18 AES-KY・power）",
+   "R79/screenshots/consumer-19.png（p19 聯茂・materials）",
+   "R79/screenshots/consumer-39.png（p39 先釘住期間，再談價格・server 重用）"
+  ],
+  "coverage_method": "consumer-5/7/14/15/16/17/18/19 以 SHA-256 與我先前逐張審過的 r79-*-1280.png 比對，**8 個 hash 全等**，故不重審；consumer-39 為本輪唯一新頁，單獨實看。",
+  "verdict": "NO BLOCKER",
+  "what_i_checked": [
+   "九頁全部正確渲染、無裁切、無缺圖",
+   "圖框放大已生效：六張產業圖 783×440、memory 1040×355、human 維持 533×299",
+   "圖內具名標籤字高 13–18px（human 例外 10px），皆 ≥ 或接近同頁 caption 字級",
+   "五頁投影數字對 canonical score-engine 實跑全對：緯創 +47.05%／智邦 56 分 +39.39%／奇鋐 42 分 +28.24%／AES-KY 42 分 +35.64%／聯茂 66 分 +25.30%",
+   "p17 華邦 30.176×8=241.408≈241.41、canonical basis 載 9/16 收 169 元 → +42.84% 三者互洽；57 分、缺 Q4 具名事件、不進名單，與 canonical 相符",
+   "奇鋐與 AES-KY 同為 42 分但 eligible 不同，兩頁各自寫明理由，沒有把 42 當門檻"
+  ],
+  "non_blocking_observations": [
+   "**p39 的圖與 caption 與 p14 逐像素相同**（caption 區塊與圖區塊 np.array_equal 皆 True）。p39 講的是『獲利×倍數＝合理價格』，但圖與 caption 講的是伺服器整櫃硬體，對這一頁的主題是裝飾性的；左欄文字承接教學，無錯誤陳述，故不阻擋。",
+   "**華城 1519 在頁面上有兩套口徑未對帳**：score card 的估值驗算已同步增資後（同窗EPS 14.27×30倍、增資後 347,468,929 股、空間 −39.4%，與 canonical −39.38 相符）；但『追加比較：八檔已算過的條件估值』（標 9/16）用 EPS 15.69×30 倍＝470.78 元 → −33.32%，以及 reprice 表（標 9/18收盤 721.00）→ −34.70%，兩者皆由**增資前** EPS 導出（15.69/14.27 = 1.0995）。同表其餘各列（台積電 +16.73、欣興 −42.74、昇達科 −60.88）與 canonical 相符，**只有華城這一列沒跟上**。三個數字同為負、結論同為『基準估值低於現價』，分數 38、不 eligible 皆未改變，故不阻擋；但若要兩表一致需另行 freeze，本輪依 brief 不改 source。",
+   "human 圖內最小標籤 10px，低於該頁最小正文 12px，是九頁唯一的離群值；其七個圖內標籤在 caption（13px）中皆有對應文字，資訊不遺失。",
+   "network／power／server 框內構圖仍留 18–22% 上下空白（有效畫面佔框 55.4%／62.8%／63.7%），放大的是圖框不是構圖。"
+  ]
+ },
+ "artifact": {
+  "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "code_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+  "viewer_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+  "short": "3WjbBEXSTA64UWSrJWL1Qm",
+  "version_label": "Version 85",
+  "version_id": "1789862271-248d",
+  "prev_version_label": "Version 84",
+  "prev_version_id": "1789859992-d947",
+  "prev_matches_brief": "brief 宣稱『目前 Version84』；發布前回讀確認現行版本 id 為 1789859992-d947，其 core sha 2e05f764… 與 R78 收據記錄的發布值完全相同 → 期間未被他處覆蓋",
+  "created_new_artifact": false,
+  "permissions_changed": false,
+  "permissions_note": "仍為 private，沿用既有 URL 與短碼；本輪未動 Share 設定",
+  "publish_call": "Artifact action=publish 帶 url（不帶 favicon/title），file_path 指向 R79/native/frozen-source.html",
+  "version_id_provenance": "1789862271-248d 取自發布後回讀結果所回報的版本；未用第二條獨立管道交叉驗證"
+ },
+ "source": {
+  "path": "完整備課網站驗收/2026-09-20-R79/native/frozen-source.html",
+  "bytes": 2496053,
+  "sha256": "f1eb4e3c9766d916300d2d06abd0832097baa0adffea92b9ac2e6dc2992cbe46",
+  "brief_declared": {
+   "bytes": 2496053,
+   "sha256": "f1eb4e3c9766d916300d2d06abd0832097baa0adffea92b9ac2e6dc2992cbe46"
+  },
+  "matches_brief": true,
+  "freeze_json": "native/freeze.json",
+  "rebuild_policy": "**直接用凍結檔發布，未從主稿重建、未改內容**（brief 明令『不要改 source 或重建』）",
+  "unchanged_across_publish": "發布前後各重算一次，bytes 與 sha 相同",
+  "size_note": "R78 2,495,637 → R79 2,496,053 bytes（+416）。首個相異 offset 230949：figure class=\"ink\" → class=\"ink figure-deck-wide figure-human-ai\"，即本輪的圖框放大改動。"
+ },
+ "readback": [
+  {
+   "lane": "A",
+   "mode": "Artifact action=read（發布後），完整 HTML 由工具存成本機檔後複製為 readback.html",
+   "executed": true,
+   "bytes": 2496423,
+   "sha256": "8845909626699748e394aa4a6f2d22e92570e8126ff7cadcbe1d306ec936834f",
+   "saved_as": "readback.html",
+   "file_kept": true,
+   "raw_full_copy": true,
+   "served_version": "1789862271-248d",
+   "served_version_matches_published": true
+  }
+ ],
+ "pre_publish_readback": [
+  {
+   "lane": "pre-publish",
+   "mode": "發布前回讀，存於 native/pre-publish-readback-v84.html",
+   "bytes": 2496007,
+   "sha256": "b66f30804635ddd125d1faf2b84884af2e9ee39760f9a57af10baa28c6528cc9",
+   "core_bytes": 2495637,
+   "core_sha256": "2e05f76477f709a2579bd2440f21726628e9dfced4ecf8133de2c9f44213bcb4",
+   "version": "1789859992-d947",
+   "purpose": "確認覆蓋的是預期的 R78 版本（Version 84）；core sha 2e05f764… 與 R78 收據一致"
+  }
+ ],
+ "byte_verification": {
+  "method": "**在回讀檔中搜尋凍結來源的前 64 與後 64 bytes 取得實際偏移，再由偏移反推 wrapper 長度。未預設 355/15。**兩個標記在回讀中各出現恰 1 次（已斷言）。",
+  "marker_head_occurrences": 1,
+  "marker_tail_occurrences": 1,
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "measured_suffix_content": "\n</body></html>",
+  "measured_prefix_tail": "…[hidden=until-found i]){display:none!important}</style></head><body>\\n",
+  "delta_bytes": 370,
+  "core_bytes": 2496053,
+  "core_sha256": "f1eb4e3c9766d916300d2d06abd0832097baa0adffea92b9ac2e6dc2992cbe46",
+  "core_equals_source_bytewise": true,
+  "verdict": "PASS"
+ },
+ "embedded_image_audit": {
+  "note": "自線上回讀檔抽出 data:image、逐一 SHA-256 比對本機 assets/industry-ink",
+  "embedded_count": 24,
+  "unique_count": 23,
+  "unmatched_in_display_dir": 0,
+  "industry_images_published": [
+   "cooling-r78.jpg",
+   "human-ai-r78.jpg",
+   "materials-r78.jpg",
+   "memory-r78.jpg",
+   "power-r78.jpg",
+   "server-r78.jpg",
+   "network-r76.jpg"
+  ],
+  "art_unchanged_from_r78": true,
+  "art_note": "**R79 沒有換圖檔**：內嵌的 7 張產業圖與 R78 收據記錄的同一組 SHA 相同。本輪的放大是 CSS／figure class 改動（figure-deck-wide 等），不是重畫或重新編碼影像。我審查用的 r79-*-1280.png 是**渲染後的投影截圖**，不是來源美術檔。"
+ },
+ "content_spotcheck_on_published_copy": {
+  "note": "直接對 readback.html（＝線上那份）計算",
+  "brief_declared_changes": {
+   "紅框是教學標記": 1,
+   "紅圈是教學標記（R78 舊用詞）": 0,
+   "以增資後股數重算": 1,
+   "347,468,929": 1,
+   "verdict": "brief 宣稱的兩項改動（紅框 caption、1519 增資後估值）皆在已發布副本中確認到位"
+  },
+  "html_text_layer": {
+   "共同中介層": 1,
+   "BBU 電池模組": 1,
+   "紅色箭頭是液體的流動方向": 1,
+   "800G 交換器": 1,
+   "光交換器": 0,
+   "結構示意": 3
+  },
+  "image_internal_text_expected_zero": {
+   "AI 影像辨識": 0,
+   "覆銅板 CCL": 0,
+   "玻纖織布結構": 0,
+   "泵浦｜推動液流": 0,
+   "伺服器｜執行運算": 0,
+   "why": "這些是**圖檔內的文字**，不在 HTML 文字層，計數 0 是預期值不是缺陷"
+  }
+ },
+ "viewer_interaction": {
+  "status": "UNVERIFIED",
+  "what_was_not_done": "未在 viewer 開啟頁面、未點擊、未翻頁、未在行動寬度檢視。",
+  "what_is_verified": "回讀 bytes 與凍結來源逐 byte 相同；內嵌影像 23/23 SHA 與本機資產相符、0 未比對到；**9 個實際消費頁的 1280×720 截圖全部實看**（8 個以 hash 證明等同先前逐張審過者，1 個新頁單獨看），但那是 build 產物不是 viewer。"
+ },
+ "known_limits": [
+  "未用 viewer 目視開頁，互動與渲染標 UNVERIFIED。",
+  "截圖只涵蓋 slide-consumers.json 列的 9 頁，**其餘 46 頁未看**；清單本身由整合者提供，我未獨立從主稿反推消費面。",
+  "55 頁五 viewport 的 fit gate 是整合者跑的，我未複跑，也未引用它作為本收據任何結論的依據。",
+  "版本號取自回讀結果所報，未用第二條獨立管道交叉驗證。",
+  "未 build、未重建；凍結檔由整合者產出，我只核對 bytes/sha 與 brief 宣稱相符後原樣上傳。",
+  "華城 1519 兩套口徑未對帳（見 pre_publish_gate.non_blocking_observations），本輪依 brief 未改 source。",
+  "VM 部署與其回讀不在本收據內。"
+ ],
+ "not_touched": [
+  "native/frozen-source.html（未改）",
+  "docs/self-media/lecture/新手投資講座/課堂主稿.json",
+  "build-course-materials.mjs 與三份產出 HTML",
+  "docs/self-media/stock-reports/.../pipeline/（評分輸入與 rubric）",
+  "assets/industry-ink/*（任何圖檔）",
+  "R78 產物（未覆寫）"
+ ],
+ "verified_at": "2026-09-19T23:58:46.096689+00:00"
+}

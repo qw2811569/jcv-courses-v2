@@ -1,0 +1,79 @@
+{
+  "round": "course-artifact-sync-20260919-r50",
+  "as_of": "2026-09-19(Sat)",
+  "session_model": "claude-opus-5",
+  "artifact": {
+    "id": "145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "long_url": "https://claude.ai/code/artifact/145917dc-6c65-412d-a76b-b6b77d9a988a",
+    "short_url": "https://claude.ai/artifact/3WjbBEXSTA64UWSrJWL1Qm",
+    "same_artifact_both_urls": true,
+    "private": true,
+    "sharing": "unchanged by this round; owner-only private. Share menu still offers link-sharing/e-mail invite, neither was used.",
+    "new_artifact_created": false,
+    "pre_publish_version": "Version 57",
+    "pre_publish_version_id": "1789808622-8629",
+    "published_version": "Version 58",
+    "published_version_id": "1789812379-033a",
+    "publish_label": "R50 內容修正",
+    "icon_or_title_passed": false
+  },
+  "source": {
+    "path": "/Users/chenkuichen/app/test/docs/self-media/lecture/新手投資講座/奎叔完整備課-2026-09-15.html",
+    "bytes": 2240832,
+    "sha256": "69482331445634b352a22a386a0bb4264fc453068e1f255ff0a1e9984cecfcd4",
+    "sha256_prefix_expected_by_brief": "69482331445634b3",
+    "bytes_expected_by_brief": 2240832,
+    "matches_brief": true,
+    "changed_during_round": false
+  },
+  "wrapper": {
+    "prefix_bytes": 355,
+    "suffix_bytes": 15,
+    "source_bytes_inside_wrapper_unmodified": true
+  },
+  "four_lane_readback": {
+    "lanes": [
+      "long+no-path",
+      "short+no-path",
+      "long+path=index.html",
+      "short+path=index.html"
+    ],
+    "raw_bytes": 2241202,
+    "all_four_raw_sha_identical": true,
+    "raw_sha256": "33ac3cb44701524ae4b72797b7c854a2a22d114ed8f72598c736a94e37ccec3d",
+    "all_four_unwrapped_sha_identical": true,
+    "unwrapped_sha256": "69482331445634b352a22a386a0bb4264fc453068e1f255ff0a1e9984cecfcd4",
+    "unwrapped_equals_source": true,
+    "honest_limitation": "no-path reads on the long and short URL write the SAME local file (name is id+version). The two bodies are independent fetches, not independent files: the long-lane body was copied out and the cached file DELETED before the short-lane read, so the short-lane bytes were re-fetched and re-written. Path reads used separate out_dir and are independent files."
+  },
+  "guard_state": {
+    "check-research-support-claims.mjs": {
+      "real_tree": "PASS",
+      "checks": 329
+    },
+    "check-content-seams.mjs": {
+      "real_tree": "FAIL",
+      "assertion": "entry must identify the local content round and what the VM actually serves",
+      "cause": "current-materials-manifest.json was edited at 2026-09-19 18:04:40 by a concurrent R50 VM-publish lane (vm_release R49 -> R50); 9月20日-奎叔備課新版入口.md (mtime 17:20) still reads 'VM 目前是 R49 release'.",
+      "not_my_change": true,
+      "not_fixed_here": "brief forbids editing canonical files in this lane",
+      "payload_impact": "none — the failing assertion is about the entry page / release label, not about the HTML published here (its SHA matches the brief's expected value exactly)."
+    },
+    "baseline_before_this_round": "check-content-seams passed on the real tree at the start of this session, before 18:04:40."
+  },
+  "manifest_followup_required": {
+    "file": "docs/self-media/lecture/新手投資講座/current-materials-manifest.json",
+    "still_records": "private_artifact.version = Version 57 / published_sha256 = 17f382b6... / source_bytes 2220590",
+    "now_true": "Version 58 / 1789812379-033a / published source sha 69482331445634b352a22a386a0bb4264fc453068e1f255ff0a1e9984cecfcd4 / 2240832 bytes",
+    "left_to_owner": "not edited by this lane (brief: 不自行改正式檔). 完整備課原生網站-驗收紀錄.md must be updated in the same commit, because check-content-seams asserts the receipt carries Artifact V<manifest version>."
+  },
+  "outcome": "PUBLISHED_AND_VERIFIED",
+  "publish": {
+    "attempted": true,
+    "new_version_id": "1789812379-033a"
+  },
+  "readback": {
+    "all_four_body_equal_source_bytewise": true
+  },
+  "normalization_note": "Canonical fields derived by Codex from original native-receipt.raw.json and independent four-body byte comparison; original Claude report retained."
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=JCV IMAP production publisher
+ConditionHost=jcv-dev*
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+User=jcv-imap
+Group=www-data
+WorkingDirectory=/opt/jcv-imap/current
+Environment=PATH=/opt/jcv-imap/runtime/bin:/usr/bin:/bin
+ExecStart=/bin/bash /opt/jcv-imap/current/ops/run-production.sh live
+TimeoutStartSec=20min
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/jcv-imap /srv/jcv-imap/site
+RestrictSUIDSGID=true

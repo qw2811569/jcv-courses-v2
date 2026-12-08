@@ -1,0 +1,56 @@
+{
+  "command": [
+    "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+    "--no-daemon",
+    "sandbox",
+    "-P",
+    "harness",
+    "-C",
+    "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-34-jc16-3/.tmp/exam-runs/jc34-r3-04-h1/work",
+    "--",
+    "/bin/sh",
+    "-c",
+    "mkdir -p /tmp; exec \"$@\"",
+    "exam",
+    "node",
+    "--version"
+  ],
+  "startedAt": "2026-11-13T12:41:38.163644+00:00",
+  "finishedAt": "2026-11-13T12:41:38.482431+00:00",
+  "exitCode": 0,
+  "stdout": "v24.13.1\n",
+  "stderr": "",
+  "timedOut": false,
+  "cleanupIncomplete": false,
+  "selfTest": [
+    "node",
+    "--version"
+  ],
+  "configSha256": "362c486e16e00f6696333ad2cc289fe13c140929170e43211575606726b1c348",
+  "timeoutSeconds": 600,
+  "homeBefore": {
+    "threadCount": 0,
+    "threadIds": [],
+    "rolloutCount": 0,
+    "rolloutFiles": [],
+    "sqliteFileCount": 0,
+    "sqliteFiles": []
+  },
+  "homeInventory": [
+    "config.toml",
+    "proxy",
+    "proxy/.artifacts.lock",
+    "proxy/.ca-bcd0ed13c2c32eb71bea849ac8cfada7c14cfd210ab87c9f480411eac5a8b96e.pem.lock",
+    "proxy/ca-bcd0ed13c2c32eb71bea849ac8cfada7c14cfd210ab87c9f480411eac5a8b96e.pem",
+    "proxy/ca-bundle-6d8d5d9828f2f54fb457634a324928af804cfaa93e6b74b048ceded4311a0d62.pem",
+    "tmp",
+    "tmp/arg0-linux",
+    "tmp/arg0-linux/codex-arg0CYofYY",
+    "tmp/arg0-linux/codex-arg0CYofYY/.lock",
+    "tmp/arg0-linux/codex-arg0CYofYY/apply_patch",
+    "tmp/arg0-linux/codex-arg0CYofYY/applypatch",
+    "tmp/arg0-linux/codex-arg0CYofYY/codex-linux-sandbox"
+  ],
+  "gitSideEffect": null,
+  "projectConfigSideEffect": null
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "path": "/var/lib/jcv-imap/runs/attempts/d3dbe5d5-a3f2-4914-be71-964c501e6ecf-finish.json",
+    "mtimeLabel": "2026-10-24(Sat) 10:30:54 +0800",
+    "sha256": "c4e2fa17df6053dd5f57be9d06c858281bce922d3d84c7c946fb726c3cf508cb",
+    "bytes": 823,
+    "original": {
+      "attemptId": "d3dbe5d5-a3f2-4914-be71-964c501e6ecf",
+      "finishedAt": "2026-10-24T02:30:54.321Z",
+      "report": {
+        "attemptId": "d3dbe5d5-a3f2-4914-be71-964c501e6ecf",
+        "cacheComplete": false,
+        "date": "2026-10-22",
+        "dateLabel": "2026-10-22(Thu)",
+        "endpoints": null,
+        "finmind": {
+          "actualCalls": 13,
+          "cacheHits": 4,
+          "quota": {
+            "checkedAt": "2026-10-24T02:30:39.095Z",
+            "limit": 6000,
+            "remaining": 5750,
+            "reserve": 100,
+            "used": 250
+          }
+        },
+        "finmindCalls": 13,
+        "historicalReplay": false,
+        "reasonCode": "G-DATA-05",
+        "runDate": "2026-10-24",
+        "runDateLabel": "2026-10-24(Sat)",
+        "scope": "full",
+        "status": "STOP"
+      },
+      "schema": "imap.attempt/v1",
+      "startedAt": "2026-10-24T02:30:39.059Z",
+      "state": "finished"
+    }
+  },
+  {
+    "path": "/var/lib/jcv-imap/runs/attempts/d3dbe5d5-a3f2-4914-be71-964c501e6ecf-start.json",
+    "mtimeLabel": "2026-10-24(Sat) 10:30:39 +0800",
+    "sha256": "770dad4089425ed88be6a1b034e6952b046ed87ddfbf716c559582ecfab47d69",
+    "bytes": 257,
+    "original": {
+      "attemptId": "d3dbe5d5-a3f2-4914-be71-964c501e6ecf",
+      "evaluationDate": null,
+      "historicalReplay": false,
+      "runDate": "2026-10-24",
+      "scheduled": true,
+      "schema": "imap.attempt/v1",
+      "startedAt": "2026-10-24T02:30:39.059Z",
+      "state": "started"
+    }
+  }
+]

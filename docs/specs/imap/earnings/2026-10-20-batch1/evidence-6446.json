@@ -1,0 +1,164 @@
+{
+  "privacy": "private，禁止公開；本索引與原件須供Claude逐欄閱讀並在審查檔綁hash",
+  "quarter": "2026Q3",
+  "method": "manual",
+  "author": "codex",
+  "requiredRole": "claude",
+  "sourceCutoff": "2026-10-19(Mon) 本批各URL實際capture時刻；非全天收盤後或23:59完整掃描",
+  "adoptedAt": null,
+  "reviewStatus": "待核閱",
+  "serviceAdopted": false,
+  "baseBundleSha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+  "rubricSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+  "candidateSha256": "d29e7b3b7e9560506518d0878b37a4c63e8a2537c8842d6be7795f7b200930a2",
+  "financialFactor": "整個財因子object不變；仍為2026Q1→Q2；R020候選工程不在本批啟用",
+  "validity": "所有validUntil逐值不變；不縮短、不展延，不以取得新檔全面續期",
+  "formalQ3ReviewedFilingDate": "未知；不能以公司自結／法說／財報摘要發布等同完整核閱季報申報",
+  "companyCode": "6446",
+  "companyName": "藥華藥",
+  "directionId": 15,
+  "direction": "藥品／CDMO",
+  "firstOfficialAnnouncement": "中國ET：2026-10-15(Thu)18:11:16 +0800；核准日為2026-10-13(Tue)，正式收證日為2026-10-15(Thu)",
+  "originalScope": "公司藥證／商業化事件公告，非Q3季報，沒有新增已實現獲利數字",
+  "sources": [
+    {
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=2&SPOKE_TIME=181116&SPOKE_DATE=20261015&COMPANY_ID=6446",
+      "capturedAt": "2026-10-19(Mon) 09:04:53 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=2&SPOKE_TIME=181116&SPOKE_DATE=20261015&COMPANY_ID=6446",
+      "contentType": "text/html; charset=UTF-8",
+      "file": "raw/6446-china-mops.html",
+      "bytes": 7832,
+      "sha256": "2edd04d00a35b3d4249a035bcb00386bab2cdad33ed46c72c6f7d7da60392941",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/6446-china-mops.html",
+      "role": "official-original",
+      "scope": "中國ET適應症核准日／收證日／開始銷售"
+    },
+    {
+      "url": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=6446",
+      "capturedAt": "2026-10-19(Mon) 09:03:45 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://www.twse.com.tw/rwd/zh/IIH/company/events?code=6446",
+      "contentType": "application/json;charset=UTF-8",
+      "file": "raw/6446-events.json",
+      "bytes": 9374,
+      "sha256": "ec13edaca9ee8483898016e353063b436b96b3be12f7e01b8bb94fb66f0248ad",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/6446-events.json",
+      "role": "official-discovery",
+      "scope": "兩件新藥證相關公告"
+    },
+    {
+      "url": "https://www.cna.com.tw/news/afe/202610150318.aspx",
+      "capturedAt": "2026-10-19(Mon) 09:08:22 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://www.cna.com.tw/news/afe/202610150318.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "file": "raw/6446-cna.html",
+      "bytes": 122245,
+      "sha256": "af6e5305445eeb08e8ebfb23a8f9528b8a0cc6df2bb064174c7f5895cee02e32",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/6446-cna.html",
+      "role": "same-day-news",
+      "scope": "2026-10-15(Thu)19:29採訪報導，核對公告與商業化"
+    },
+    {
+      "url": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E8%97%A5%E8%8F%AF%E8%97%A5%E6%96%B0%E8%97%A5besremi-ropeginterferon-alfa-2b-103156309.html",
+      "capturedAt": "2026-10-19(Mon) 09:05:40 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E8%97%A5%E8%8F%AF%E8%97%A5%E6%96%B0%E8%97%A5besremi-ropeginterferon-alfa-2b-103156309.html",
+      "contentType": "text/html; charset=utf-8",
+      "file": "raw/6446-second-source.html",
+      "bytes": 495738,
+      "sha256": "efa2850ca070291144665a3bf003c91ae1b44177103417e787effbbd19f871bb",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/6446-second-source.html",
+      "role": "same-day-republication",
+      "scope": "2026-10-15(Thu)中央社公告轉載，核對核准及收證兩日"
+    },
+    {
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=2&SPOKE_TIME=210110&SPOKE_DATE=20261012&COMPANY_ID=6446",
+      "capturedAt": "2026-10-19(Mon) 09:04:53 +0800",
+      "httpStatus": 200,
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05sr01_1?firstin=true&stp=1&step=1&SEQ_NO=2&SPOKE_TIME=210110&SPOKE_DATE=20261012&COMPANY_ID=6446",
+      "contentType": "text/html; charset=UTF-8",
+      "file": "raw/6446-singapore-mops.html",
+      "bytes": 7264,
+      "sha256": "b04044431f7861adcddff337cc5b3e900b6f6870da8e2fdf619ffe7f439efb2a",
+      "path": "docs/specs/imap/earnings/2026-10-20-batch1/raw/6446-singapore-mops.html",
+      "role": "official-supplement-not-applied",
+      "scope": "2026-10-12(Mon)21:01:10，僅申請ET新適應症；無核准日及當日獨立新聞雙證，不納入變更"
+    }
+  ],
+  "checkedFacts": [
+    {
+      "metric": "中國ET核准／收證",
+      "value": [
+        "2026-10-13(Tue)",
+        "2026-10-15(Thu)"
+      ],
+      "crosscheck": [
+        "6446-china-mops.html",
+        "6446-second-source.html",
+        "6446-cna.html"
+      ],
+      "scope": "CNA報導確認收證公告，核准日逐日細節另由當日公告轉載確認；非營收／獲利認列日期"
+    }
+  ],
+  "modelBranch": "既有2026H2–2027H1情境模型不動；藥證不能自動轉為EPS",
+  "missing": [
+    "Q3核閱季報",
+    "中國ET新增銷售／費用及利潤拆分",
+    "Q4收入認列時點",
+    "新加坡核准與當日新聞雙證"
+  ],
+  "expectedEvents": [
+    "中國ET開始銷售後實際營收及獲利認列",
+    "Q3核閱報告",
+    "新加坡申請審查結果（不推估日期）"
+  ],
+  "overturnConditions": [
+    "核准範圍／日期有更正就重新核對",
+    "出現新增獲利拆分才審轉1或profitLink，未達前維持原值"
+  ],
+  "proposedDecision": "轉仍0.5、pending；催化true／true／false，窗口為實際核准至收證；取代原預計11月字樣",
+  "originalValuation": {
+    "method": "pe",
+    "comparable": true,
+    "quality": "research",
+    "sources": [
+      {
+        "label": "pec-common-window.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/pec-common-window.json"
+      },
+      {
+        "label": "latest-comparison.json",
+        "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+      },
+      {
+        "label": "02-pec-6446-model.json",
+        "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/02-pec-6446-model.json"
+      }
+    ],
+    "validUntil": "2026-11-14",
+    "legacyBasis": "同窗模型基準價：同窗EPS 28.60 × 40.00倍 ≈ 1143.84元；1143.84 ÷ 2026-09-18(Fri)收盤 1180.00 − 1 ≈ -3.06%",
+    "eps": {
+      "value": "28.59592811379899",
+      "window": "2026H2-2027H1-scenario",
+      "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+      "periodEnd": "2026-06-30"
+    },
+    "multiple": {
+      "value": "40.0",
+      "sourceTier": "具名2027FY倍數，跨窗口研究採用"
+    }
+  },
+  "proposalIds": [
+    "IMAP-E20261020-6446-01",
+    "IMAP-E20261020-6446-02",
+    "IMAP-E20261020-6446-03",
+    "IMAP-E20261020-6446-04",
+    "IMAP-E20261020-6446-05",
+    "IMAP-E20261020-6446-06",
+    "IMAP-E20261020-6446-07"
+  ],
+  "noChange": false,
+  "modelBridge": "docs/specs/imap/earnings/2026-10-20-batch1/model-window-status.json"
+}

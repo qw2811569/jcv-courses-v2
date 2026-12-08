@@ -1,0 +1,97 @@
+{
+  "sourceCommit": "23049d12d463ef56193e40bb554d543f4c171448",
+  "cleanAtStart": true,
+  "sourceFiles": {
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/assemble.mjs": "99e788c0340239dc1eee7581821e72432a3d3a5ae940a7379f2c5076e898ad5c",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/finmind-budget.mjs": "d71ad42a51007aca54b5a6c453e91d600313efd5de001775a2685c9ad2596b57",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/watchdog.mjs": "6aebe448efc92da4ea84004c2afb75facc34b4fe00f06fd6d18bcc0f6b25c0c2",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/run-lock.mjs": "22e2941de06f8dcb325e17816b89d6bff82058e6afab92159f2b8ed3f9abff4e",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/early-market.mjs": "23a9362da57421526d705537309acf3a705027ee30de83725e4365bd51e37775",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/filings.mjs": "6e797e84e11f2cd96ae2febe269bd8956e01f6a8e99a3eea848ed031dfa3caf6",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/publish.mjs": "9ada9e40f7614362db8d78b84c8aaa969012c80a77b4e859e7ec40a1a189a8dd",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/run-core.mjs": "d1045dbd6457010df8aa53559262fdedbda985f6a4b0150185d12972c3dde3b0",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/run-mode.mjs": "4946885fdbed00b771ed0cdbbbaa71e8a812decd41cdeede363190da17a21392",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/run-live.mjs": "df206c9321ec0cd495ac146773cebe2316d9e1c84df65595e543f67a4c80ac70",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/cache-validation.mjs": "adb7862cbfeca142bd37f53d75484dc09b9250b48e83d0f11af2787867ef05ba",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/approval-gate.mjs": "1fddec6709da37fae7affca2d07899d847997316470d9db79ae289559cd98eaa",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/early-reconcile.mjs": "e69814de88f69d2bcd47e5248c1a9b75b9c6dab1f922c6c2911396b336298472",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/rollback.mjs": "696e345df52b9a9339dc71681a7efa2c70dd9ffb1a72c1c86f05a5abe07f967a",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/fixture-adapter.mjs": "74ac2f5a120cc7c06e85c4efe591555bbf37dd98c3e08f1b4dc3ad0830410b13",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/critical-codes.mjs": "9a8418c92f0ac0c288a517a20efd35038e2ae0ffe114abd70e7b49c569488986",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/market-ingest.mjs": "3c430c172d48678c174244bb9b02dfc3ffd1824fa0016f95d58a7c550ce78521",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/finmind-credential.mjs": "08513b89d873f9590f80a02b4431b68031692ef844192ba47a4357206a263071",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/calendar.mjs": "343268af3d3901821917787c853a0f5828c89d442e3fa38917a8eb2377432df9",
+    "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/pipeline/raw-store.mjs": "bb2fe5b1b407e5c8f524c26e2b39ef149bdee67a291e18be24bb88b0207c495f",
+    "scripts/imap/monitor.mjs": "823a31dcf917fffe7f0283a00bfaef2c519103fcc202865f02c36bb68c9c4136",
+    "scripts/imap/monitor.test.mjs": "777bea9d3924f15367bcbef6324d2c3ed08f3d0c01b7c3845fbd37784eb2aa89",
+    "scripts/imap/audit-p0-offline.mjs": "b6005c66cd14686b54d86af8930f96ea99b0b5a20eba98592b3a589773257769",
+    "scripts/imap/install-monitor-development.sh": "6804292885f401af55bdcbd4e1cdf55a7b098d70be9bd719e6f7e5912eab838b",
+    "scripts/imap/run-monitor-development.sh": "dbfb9dfcba95c9623138a30712e33a6a1d066952f45467e16788a9ebf90e0e63",
+    "scripts/imap/freeze-monitor-program.py": "7e5f6478986cc0df511ec7c5826b0054fab7b65da2147ea6cb0b93b91342751e",
+    "scripts/imap/verify-monitor-program.py": "f04d03ea04247b59cae5f5ca9313f8e835c26b59854f2412eb14c483a0b3825b"
+  },
+  "startedAt": "2026-10-12T18:19:01.170158+00:00",
+  "phases": [
+    {
+      "name": "admission-p0",
+      "args": [
+        "node",
+        "scripts/imap/admit-development.mjs"
+      ],
+      "exit": 0,
+      "log": "admission-p0.log"
+    },
+    {
+      "name": "p0",
+      "args": [
+        "node",
+        "scripts/imap/audit-p0-offline.mjs",
+        "/home/chenkuichen/app/jcv-courses.worktrees/imap-charts-v3/.tmp/imap-v33-r2/p0-receipt.json"
+      ],
+      "exit": 0,
+      "log": "p0.log"
+    },
+    {
+      "name": "admission-regression",
+      "args": [
+        "node",
+        "scripts/imap/admit-development.mjs"
+      ],
+      "exit": 0,
+      "log": "admission-regression.log"
+    },
+    {
+      "name": "imap-regression",
+      "args": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "lecture/\u65b0\u624b\u6295\u8cc7\u8b1b\u5ea7/industry-map/**/*.test.mjs"
+      ],
+      "exit": 0,
+      "log": "imap-regression.log"
+    },
+    {
+      "name": "monitor",
+      "args": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "scripts/imap/monitor.test.mjs"
+      ],
+      "exit": 0,
+      "log": "monitor.log"
+    },
+    {
+      "name": "frozen-inputs",
+      "args": [
+        "node",
+        "scripts/check-frozen-inputs.mjs"
+      ],
+      "exit": 0,
+      "log": "frozen-inputs.log"
+    }
+  ],
+  "status": "PASS_LOCAL_CODE_STAGING_NO_GO",
+  "finishedAt": "2026-10-12T18:24:25.919784+00:00"
+}

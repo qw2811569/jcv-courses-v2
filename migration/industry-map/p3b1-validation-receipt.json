@@ -1,0 +1,65 @@
+{
+  "schema": "imap.p3b1-validation-receipt/v1",
+  "recordedAt": "2026-10-08T18:27:21.116783+00:00",
+  "branch": "feat/imap-p3b1-periodend",
+  "baseCommit": "97d94c4bdb9ddcc261e0b9f87fbd5f8b7dbf63dc",
+  "executionScope": "development/local/offline",
+  "status": "pending-claude-review",
+  "proposedFieldCount": 18,
+  "manualItemCount": 0,
+  "unchangedExistingPbPeriodEndCount": 2,
+  "noneSkippedCodes": [
+    "3491"
+  ],
+  "validation": {
+    "judgmentSchema": "PASS",
+    "proposalSchema": "PASS",
+    "onlyPeriodEndAndBundleAncestryChanged": "PASS",
+    "sourceHashAndPointerReadback": "PASS",
+    "regenerationByteIdentical": "PASS",
+    "candidateApprovalGate": "BLOCKED G-ENG-02: missing or ambiguous adopted approval (expected)",
+    "testImap": {
+      "command": "npm run test:imap",
+      "tests": 287,
+      "pass": 287,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "historicalComparison": {
+    "date": "2026-09-18(Fri)",
+    "directions": 20,
+    "scoreRankGapCellsEqualLegacy": true,
+    "valuationBandsEqualLegacy": true,
+    "allCalculationOutputsEqual20261009a": true,
+    "allRawValuationOutputsEqualLegacy": false,
+    "maximumRawUpsideDifferencePP": 0.016643550624131365,
+    "displayedUpsideMismatches": [
+      {
+        "code": "1519",
+        "candidatePct": "-40.62",
+        "legacyPct": "-40.64",
+        "sameMismatchInBaseBundle": true,
+        "reason": "基底既有 EPS 遷移精度差異；本包 periodEnd 未改變任何計算。不可宣稱全部估值數字逐格相等。"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-b.json",
+      "sha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-periodend.json",
+      "sha256": "375948e55207a0b273f400d893642620367f56b09e92a964f44a791a008d3dd5"
+    },
+    {
+      "path": "migration/industry-map/p3b1-periodend-provenance.json",
+      "sha256": "a86b90a81fe72cff452251bc80b64fe5c5d27063395a6f20897403d2d2161d36"
+    },
+    {
+      "path": "migration/industry-map/p3b1-manual-items.json",
+      "sha256": "0e10dacac671f0edfef4a1d5719049c42cbd038e435a3a92cbf7b1d02ff44fa7"
+    }
+  ]
+}

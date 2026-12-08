@@ -1,0 +1,46 @@
+✔ one-time probe scroll tool failure aborts the worker group and never reaches fallback/success receipt (4.758169ms)
+✔ one-time probe evaluate tool failure aborts the worker group and never reaches fallback/success receipt (0.87103ms)
+✔ one-time probe screenshot tool failure aborts the worker group and never reaches fallback/success receipt (0.56759ms)
+✔ ordinary probe assertion exception records a failed suite; a fallback capture error still rejects (0.48478ms)
+✔ frame synchronization uses original RAF while the audit Date stays fixed (672.393652ms)
+✔ registered audit clock rejects missing native builtins instead of using fake RAF (325.628336ms)
+✔ visible center receives exactly one trusted native input (551.315301ms)
+✔ disabled and covered controls receive no native input (743.269397ms)
+✔ control moving on native frames fails stability rather than forcing a click (521.196033ms)
+✔ unemulated noscript capture uses native RAF without inventing audit-clock proof (665.490273ms)
+✔ 3s center deadline rejects a stalled scroll and prevents a later input (3293.477906ms)
+✔ near-point rejects a trusted click whose handler leaves a correct stale readout (465.417747ms)
+✔ near-point rejects correct names with incorrect separate valuations (494.421994ms)
+✔ near-point accepts a same-value full readout written by this trusted input (515.551933ms)
+✔ late near-point input does not dispatch a readout after deadline (3015.855876ms)
+✔ near-point listener is cleaned when touch detection fails before input (1.279911ms)
+✔ redaction handles escaped credentials while preserving numeric data and object keys (2.37852ms)
+✔ offline clock is fixed, URL audit clock uses invocation time, explicit ISO clock is validated (0.96169ms)
+✔ offline server keeps exact redirect/status/current/font allowlist and cache/MIME contracts (48.696357ms)
+✔ offline Basic Auth challenges anonymous requests and accepts supplied credentials (11.363109ms)
+✔ all seven frozen inputs regenerate identically; dates have year/weekday; synthetic metadata hashes match (3020.850485ms)
+✔ rejects permissive auth files without leaking their contents, and rejects URL credentials (1511.289503ms)
+✔ v3.2 synthetic fixtures recompute factors, exact valuation, ranks, seats and signed boundaries; damaged inputs reject (1246.405941ms)
+✔ matrix evidence distinguishes partial/mixed fixtures, HTTP, credentials and actual case clocks (1.26966ms)
+✔ worker start failure rejects the group and closes every initialized resource (3.594569ms)
+✔ worker launch failure rejects the group and closes every initialized resource (0.35055ms)
+✔ worker task failure rejects the group and closes every initialized resource (0.59144ms)
+✔ worker disk failure rejects the group and closes every initialized resource (0.41008ms)
+✔ worker browser-close failure rejects the group and closes every initialized resource (0.49867ms)
+✔ worker server-close failure rejects the group and closes every initialized resource (0.4993ms)
+✔ deferred tasks obey concurrency and stop admitting work after a failure (68.945765ms)
+✔ every deferred engine rechecks capacity before launch and cleans its server on denial (1.29806ms)
+✔ page admission rechecks headroom at each batch and never exceeds the requested limit (8.02666ms)
+✔ admission failure publishes abort and closes the engine before any page task starts (1.445569ms)
+✔ resource gate admits no browser under memory pressure or excessive load, then samples again before launch (0.86624ms)
+✔ unresponsive resource sampling times out, closes the initialized server, and never launches a browser (9.48734ms)
+✔ stalled page handshake exceeds its outer deadline, waits for admitted peers, then closes resources and blocks the next engine (14.948658ms)
+✔ peer at its last case observes a cleanup failure before probes; both cleanup attempts still run (1.138251ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8799.627424

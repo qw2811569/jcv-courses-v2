@@ -1,0 +1,18 @@
+{
+  "schema": "p4-exec-context-check/v1",
+  "source": "exec-acceptance-inventory-final.json#catalog.firstContext",
+  "sourceSha256": "338f206857bb7fb92fcf95c8fcc5e3bafb17733a2cb878856a9f27669d804d73",
+  "patterns": {
+    "skillsCatalog": "^### Available skills\\s*$",
+    "skillsPayload": "<skills_instructions>",
+    "memoryPayload": "MEMORY_SUMMARY BEGINS|<memory_summary>|<memories>",
+    "hooksPayload": "<(?:hook_context|hook_payload|hooks)>|(?:SessionStart|UserPromptSubmit) hook"
+  },
+  "counts": {
+    "skillsCatalog": 0,
+    "skillsPayload": 0,
+    "memoryPayload": 0,
+    "hooksPayload": 0
+  },
+  "inspection": "Full initial text checked; generic skill usage instructions are not a catalog. No skill entries, memory payload or hooks payload."
+}

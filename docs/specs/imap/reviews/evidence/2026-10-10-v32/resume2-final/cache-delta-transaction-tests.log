@@ -1,0 +1,15 @@
+test_apply_rollback_reapply (__main__.CacheTransaction.test_apply_rollback_reapply) ... ok
+test_drift_before_apply_has_no_backup_or_reload (__main__.CacheTransaction.test_drift_before_apply_has_no_backup_or_reload) ... ok
+test_exact_patch_and_drift_rejection (__main__.CacheTransaction.test_exact_patch_and_drift_rejection) ... ok
+test_neighbor_drift_restores_original (__main__.CacheTransaction.test_neighbor_drift_restores_original) ... ok
+test_reload_failure_restores_original (__main__.CacheTransaction.test_reload_failure_restores_original) ... ok
+test_rollback_neighbor_drift_restores_entry (__main__.CacheTransaction.test_rollback_neighbor_drift_restores_entry) ... ok
+test_rollback_receipt_failure_restores_entry (__main__.CacheTransaction.test_rollback_receipt_failure_restores_entry) ... ok
+test_rollback_recovery_failure_reports_backup (__main__.CacheTransaction.test_rollback_recovery_failure_reports_backup) ... ok
+test_rollback_rejects_external_target_drift (__main__.CacheTransaction.test_rollback_rejects_external_target_drift) ... ok
+test_rollback_reload_failure_restores_entry (__main__.CacheTransaction.test_rollback_reload_failure_restores_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.175s
+
+OK

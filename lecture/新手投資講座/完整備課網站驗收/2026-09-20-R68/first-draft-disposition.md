@@ -1,0 +1,1 @@
+平行整合時agent提前以未審草稿build。保留原輸入；未發布。root來源更正於計分前已逐筆提出，規則未依排名調整。正式版以reviewed-inputs與source-review決議為準。

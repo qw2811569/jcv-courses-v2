@@ -1,0 +1,155 @@
+{
+  "schema": "r82-ase-source-manifest/1",
+  "frozen_at": "2026-09-20(Sun)",
+  "files": [
+    {
+      "id": "primary_input",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/ase-primary-inputs-20260919.json",
+      "bytes": 12750,
+      "sha256": "bb64b2fdecd3a46ce35356db2111c659887de9a2f3cdf391a3fbd88a66389353",
+      "role": "frozen structured research input",
+      "source_date": "2026-09-19(Sat)",
+      "retrieved_date": "2026-09-20(Sun)"
+    },
+    {
+      "id": "q2_presentation",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/3711/2026Q2-presentation.pdf",
+      "bytes": 704206,
+      "sha256": "2cb26bc6f977c4fe48323ec1f1ea6aea2085ae2297f8566ba46ae88f1abfa524",
+      "role": "official Q2 presentation and Q3 guidance",
+      "source_url": "https://mopsov.twse.com.tw/nas/STR/371120260730M001.pdf",
+      "source_date": "2026-07-30(Thu)",
+      "retrieved_date": "2026-09-19(Sat)"
+    },
+    {
+      "id": "q2_financial",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/3711/2026Q2-financial.pdf",
+      "bytes": 3492234,
+      "sha256": "3549d3be7d389935ce1bf357021a2454ab85a3d430582e3f36ce07ce1ae704de",
+      "role": "official reviewed Q2 statements",
+      "source_url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=A&co_id=3711&filename=202602_3711_AI1.pdf",
+      "source_date": "2026-08-10(Mon)",
+      "retrieved_date": "2026-09-19(Sat)"
+    },
+    {
+      "id": "price_20260916",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+      "bytes": 244816,
+      "sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff",
+      "role": "official 9/16 close",
+      "source_url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
+      "source_date": "2026-09-16(Wed)",
+      "retrieved_date": "2026-09-17(Thu)"
+    },
+    {
+      "id": "company_basics_20260918",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/r73-twse-company-basics-listed-20260918.json",
+      "bytes": 1326320,
+      "sha256": "1055ea955680058ff68c913882124e7fddd2815182f8b62503deb10c6c090439",
+      "role": "official company basics snapshot",
+      "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "source_date": "2026-09-18(Fri)",
+      "retrieved_date": "2026-09-18(Fri)"
+    },
+    {
+      "id": "assumption_provenance",
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/3711/claude-research-reviewed-20260919.md",
+      "bytes": 45331,
+      "sha256": "1829d08906ed856f3c406980755f6ef2f0ea75a12f16feef1a8ad194e242dc45",
+      "role": "reviewed assumption derivations and official-field transcript",
+      "source_date": "2026-09-19(Sat)",
+      "retrieved_date": "2026-09-20(Sun)"
+    },
+    {
+      "id": "cb_terms",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/ase-cb-offering-memorandum.pdf",
+      "bytes": 304569,
+      "sha256": "b3f3ba04051cf6899f9716df4d31463c365fb8e724fdf1a3ede1061f815ec179",
+      "role": "SGX offering memorandum original",
+      "source_url": "https://links.sgx.com/FileOpen/ASE%20Technology%20Holding%20Co%2C%20Ltd.%20-%20Offering%20Memorandum.ashx?App=Prospectus&FileID=70711",
+      "source_date": "2026-08-03(Mon)",
+      "retrieved_date": "2026-09-20(Sun)",
+      "date_basis": "Offering Memorandum cover date; SGX retrieval completed 2026-09-20(Sun)"
+    },
+    {
+      "id": "pe_8131",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-8131-202609.json",
+      "bytes": 1028,
+      "sha256": "fac42a9691af611a93e54c46b64485dc7e00e565c253b285fa947e7ad0139c7a",
+      "role": "official 9/16 TTM PE",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=8131&response=json",
+      "source_date": "2026-09-16(Wed)",
+      "retrieved_date": "2026-09-20(Sun)"
+    },
+    {
+      "id": "pe_2441",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-2441-202609.json",
+      "bytes": 1027,
+      "sha256": "479d4fd8e8a4c7b01cfbdc91711238a0abc43069fb95b194bdd38ef15de2f0ec",
+      "role": "official 9/16 TTM PE",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=2441&response=json",
+      "source_date": "2026-09-16(Wed)",
+      "retrieved_date": "2026-09-20(Sun)"
+    },
+    {
+      "id": "pe_6271",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-6271-202609.json",
+      "bytes": 1028,
+      "sha256": "d2733849f03c617269a269eeed4a3a198ec7e5a88129f5ebb6cfa97836110bc2",
+      "role": "official 9/16 TTM PE",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=6271&response=json",
+      "source_date": "2026-09-16(Wed)",
+      "retrieved_date": "2026-09-20(Sun)"
+    },
+    {
+      "id": "pe_6239",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-6239-202609.json",
+      "bytes": 1027,
+      "sha256": "b8911bc4c180c1469b8e501d98447cd5bc9b4b7bffa115fe80344cf71b4754ed",
+      "role": "official 9/16 TTM PE",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=6239&response=json",
+      "source_date": "2026-09-16(Wed)",
+      "retrieved_date": "2026-09-20(Sun)"
+    },
+    {
+      "id": "pe_8150",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-8150-202609.json",
+      "bytes": 1027,
+      "sha256": "fe6cf5cbbd9e232667f84061f88def74cbaf55c36ec63c2f063a728dfdcfcffd",
+      "role": "official 9/16 TTM PE",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=8150&response=json",
+      "source_date": "2026-09-16(Wed)",
+      "retrieved_date": "2026-09-20(Sun)"
+    },
+    {
+      "id": "pe_2449",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-2449-202609.json",
+      "bytes": 1029,
+      "sha256": "398c1e452cd47e025da91a9b4a3fc3456e3e905cf82ea1b97c5fbd120e3b6124",
+      "role": "official 9/16 TTM PE",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=2449&response=json",
+      "source_date": "2026-09-16(Wed)",
+      "retrieved_date": "2026-09-20(Sun)"
+    },
+    {
+      "id": "pe_3711",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/twse-bwibbu-3711-202609.json",
+      "bytes": 1030,
+      "sha256": "ee44224127108fcfff47dac0e77890dbc9a84652acd5ff438e48e27ebd12a072",
+      "role": "official 9/16 TTM PE",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU?date=20260916&stockNo=3711&response=json",
+      "source_date": "2026-09-16(Wed)",
+      "retrieved_date": "2026-09-20(Sun)"
+    },
+    {
+      "id": "tpex_pe_20260916",
+      "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/raw/tpex-pe-20260916.json",
+      "bytes": 69762,
+      "sha256": "4fe3f653e22a32afead49456ecfba8833abb84fa3df05aabfd89e29d259c03a7",
+      "role": "official TPEx 9/16 TTM PE table",
+      "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026%2F09%2F16&response=json",
+      "source_date": "2026-09-16(Wed)",
+      "retrieved_date": "2026-09-20(Sun)"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "imap.calendar/v1",
+  "year": 2027,
+  "status": "source-verified",
+  "source": {
+    "url": "https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?response=json&queryYear=116",
+    "acquiredOn": "2026-11-15",
+    "sha256": "ccbe3f7cb3635133b053eaec34ebacb10db5d3ed2016aef1e4683c65b1ffcd9f",
+    "bytes": "{\"stat\":\"ok\",\"queryYear\":2027,\"title\":\"SYNTHETIC OFFLINE FIXTURE - NOT OFFICIAL\",\"data\":[[\"2027-01-01\",\"合成元旦休市\",\"僅供離線測試\"],[\"2027-01-04\",\"國曆新年開始交易日\",\"合成測試，不代表官方公布\"]]}"
+  },
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "label": "2027-01-01(Fri)",
+      "name": "合成元旦休市"
+    }
+  ]
+}

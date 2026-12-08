@@ -1,0 +1,26 @@
+{
+ "method": "在回讀檔中搜尋凍結來源完整 bytes 取得實際偏移，由偏移反推 wrapper 長度；未預設 355/15、未硬宣稱。",
+ "source": {
+  "path": "frozen-source.html",
+  "bytes": 3472271,
+  "sha256": "b63497a48388f587a1cc7c5b534dc590ab7a103b75819f79f0f4a3e48881fd98"
+ },
+ "readback": {
+  "path": "readback.html",
+  "bytes": 3472641,
+  "sha256": "0aeb8ae3cdfaf1bdb271e1cc4c0e915859ddf147204dc042c30fe63cf7fa8c77"
+ },
+ "wrapper": {
+  "measured_prefix_bytes": 355,
+  "measured_suffix_bytes": 15,
+  "delta_bytes": 370,
+  "suffix": "\n</body></html>",
+  "prefix_head": "<!doctype html><html><head><meta charset=utf8><meta name=viewport content=\"width"
+ },
+ "core": {
+  "bytes": 3472271,
+  "sha256": "b63497a48388f587a1cc7c5b534dc590ab7a103b75819f79f0f4a3e48881fd98",
+  "equals_source_bytewise": true
+ },
+ "verdict": "PASS"
+}
