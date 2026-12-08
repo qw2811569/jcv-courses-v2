@@ -756,7 +756,7 @@ test('oauth static pages: strict CSP, anonymous GET/HEAD 200, contactEmail valid
       assert.ok(html.includes(`mailto:${validEmail}`), `${route} renders mailto link`);
     }
 
-    for (const badEmail of ['', 'not-an-email', `a${at}b`, `a${at}b.`, `a${at}${at}b.c`, `<script>${at}b.c`, `a b${at}c.d`, `a${at}b.c\n`]) {
+    for (const badEmail of ['', 'not-an-email', `a${at}b`, `a${at}b.`, `a${at}${at}b.c`, `<script>${at}b.c`, `a b${at}c.d`, `a${at}b.c\n`, `a?x=1${at}b.c`, `a#frag${at}b.c`, `a$&${at}b.c`]) {
       const badCfg = path.join(roots.dirs.etc, 'bad-email-install.json');
       fs.writeFileSync(badCfg, JSON.stringify({...rawInstall, contactEmail: badEmail}, null, 2));
       assert.throws(() => loadInstallConfig(badCfg), /contactEmail/);

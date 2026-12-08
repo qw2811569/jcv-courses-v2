@@ -37,8 +37,9 @@
 - 不新增 launchd 排程、不使用 `sudo`、不動 Tailscale Funnel 443 設定，也不讀取或印出任何 OAuth 憑證（`oauth.json`、client secret 或 token）。
 
 ### 前置備份與確認
-1. 確認目標程式碼已合併進 `migration/standalone-20261007`，取得完整 40 碼 commit SHA（以下以 `<已合併SHA>` 表示），並拉取至 `/Volumes/JCV-Projects/app/jcv-courses`（不在主工作目錄內直接修改）。
-2. 建立本次備份目錄（保留舊版 symlink、路由表與站台設定供秒級回退）：
+1. 確認已完成 **W2-2** SSD 對齊換版（`ops-app` 已套用 `ops-app-w2-2.patch` 具備 `publish` 子命令，且 `/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json` 已啟用）。
+2. 確認目標程式碼已合併進 `migration/standalone-20261007`，取得完整 40 碼 commit SHA（以下以 `<已合併SHA>` 表示），並拉取至 `/Volumes/JCV-Projects/app/jcv-courses`（不在主工作目錄內直接修改）。
+3. 建立本次備份目錄（保留舊版 symlink、路由表與站台設定供秒級回退）：
    ```sh
    BACKUP="/Volumes/JCV-Projects/runtime/live-edit/backups/oauth-pages-$(date +%Y%m%d-%H%M%S)"
    mkdir -m 700 -p "$BACKUP"
@@ -61,7 +62,7 @@
 ```
 
 ### 階段二：在 `site-install.json` 填入聯絡信箱
-編輯 `/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json`，加入 `"contactEmail"` 欄位（與 `allowedHosts` 同層級，值為本人指定的聯絡信箱，不可含空格或 `< > " ' &` 等 HTML 特殊字元）：
+編輯 `/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json`，加入 `"contactEmail"` 欄位（與 `allowedHosts` 同層級，值為本人指定的聯絡信箱，僅限標準 ASCII Email 字元）：
 ```json
   "contactEmail": "<本人聯絡信箱>"
 ```
@@ -85,25 +86,26 @@
    ]
   }
 ```
-先跑設定驗證，確認外層路由格式無誤：
+先跑設定驗證，並重載 Ops MCP 與外層路由器讓新 `routes.json` 載入生效（必須在執行 `deploy.py publish` 之前完成，否則 `com.jcv.live-edit.mcp` 仍持有啟動時的舊白名單）：
 ```sh
 /opt/homebrew/opt/python@3.14/bin/python3.14 -B \
   /Volumes/JCV-Projects/runtime/live-edit/ops-app/deploy.py \
   check-config ~/.config/jcv-live-edit/config.json
+launchctl kickstart -k "gui/$(id -u)/com.jcv.live-edit.mcp"
+launchctl kickstart -k "gui/$(id -u)/com.jcv.live-edit.router"
 ```
 
-### 階段四：經 Ops 受鎖通道執行 `publish` 並重載服務
+### 階段四：經 Ops 受鎖通道執行 `publish` 並重載課程閘道
 1. 執行 `publish`（透過 Ops 全域鎖切換 `course-public` 發布版；若回傳 `rebuild_required`，先對回報的目標跑 `deploy.py build` 再重試 `publish`）：
    ```sh
    /opt/homebrew/opt/python@3.14/bin/python3.14 -B \
      /Volumes/JCV-Projects/runtime/live-edit/ops-app/deploy.py \
      publish --config ~/.config/jcv-live-edit/config.json --repo courses --target course-public
    ```
-   確認回傳 JSON 的 `"ok": true` 且 `"public_paths"` 包含 `/invest-class/oauth/index.html` 與 `/invest-class/oauth/privacy.html`。
-2. 重載既有的課程閘道與 Ops 外層路由器（讓新路由表與新健康探針設定生效，不新增任何 plist）：
+   確認回傳 JSON 的 `"ok": true`、具備非空 `"release_id"`，且 `"urls"` 包含 `https://mac-mini.taila0e378.ts.net/invest-class/oauth/index.html` 與 `https://mac-mini.taila0e378.ts.net/invest-class/oauth/privacy.html`。
+2. 重載既有的課程閘道（讓新 `site-config.json` 與新健康探針設定生效，不新增任何 plist）：
    ```sh
    launchctl kickstart -k "gui/$(id -u)/tw.jcv.course-site.gateway"
-   launchctl kickstart -k "gui/$(id -u)/com.jcv.live-edit.router"
    ```
 
 ---
@@ -116,9 +118,9 @@
 | --- | --- |
 | Application home page（應用程式首頁） | `https://mac-mini.taila0e378.ts.net/invest-class/oauth/index.html` |
 | Application privacy policy link（應用程式隱私權政策連結） | `https://mac-mini.taila0e378.ts.net/invest-class/oauth/privacy.html` |
-| Authorized domains（已授權網域） | 依 Console 網域驗證規則填寫 `taila0e378.ts.net` 或 `mac-mini.taila0e378.ts.net` |
+| Authorized domains（已授權網域） | `taila0e378.ts.net` |
 
-待外網 curl 驗收通過後，再到 **Google Auth Platform → Audience** 將發佈狀態由 Testing 切換為 Production。
+待外網 curl 驗收通過後，再到 **Google Auth Platform → Audience** 將發布狀態由 Testing 切換為 Production。
 
 ---
 
@@ -138,16 +140,22 @@
    curl -fsS -D - -o /dev/null https://mac-mini.taila0e378.ts.net/invest-class/oauth/index.html
    curl -fsS -D - -o /dev/null https://mac-mini.taila0e378.ts.net/invest-class/oauth/privacy.html
    ```
-2. 確認首頁內容含工具說明、隱私權連結，且已不含佔位字 `{{CONTACT_EMAIL}}`：
+2. 確認首頁內容含全部必要段落，且已無佔位字或腳本標籤（以下每條皆須通過）：
    ```sh
-   curl -fsS https://mac-mini.taila0e378.ts.net/invest-class/oauth/index.html | grep -E '個人 Podcast Google Drive 同步工具|privacy\.html|\{\{CONTACT_EMAIL\}\}|<script'
+   HOME_HTML="$(curl -fsS https://mac-mini.taila0e378.ts.net/invest-class/oauth/index.html)"
+   for term in '個人 Podcast Google Drive 同步工具' 'privacy.html' 'mailto:'; do
+     printf '%s' "$HOME_HTML" | grep -Fq "$term"
+   done
+   ! printf '%s' "$HOME_HTML" | grep -Eiq '\{\{CONTACT_EMAIL\}\}|<script'
    ```
-   預期命中 `個人 Podcast Google Drive 同步工具` 與 `privacy.html`，不應出現 `{{CONTACT_EMAIL}}` 或 `<script`。
-3. 確認隱私權政策頁含政策關鍵段落（Google Drive API、不分享、不販售、撤銷授權網址、Limited Use 原文聲明），且已不含佔位字 `{{CONTACT_EMAIL}}`：
+3. 確認隱私權政策頁含全部政策關鍵段落，且已無佔位字或腳本標籤（以下每條皆須通過）：
    ```sh
-   curl -fsS https://mac-mini.taila0e378.ts.net/invest-class/oauth/privacy.html | grep -E 'Google Drive API|不分享給第三方|不販售資料|myaccount\.google\.com/permissions|Limited Use|Google API Services User Data Policy|\{\{CONTACT_EMAIL\}\}|<script'
+   PRIVACY_HTML="$(curl -fsS https://mac-mini.taila0e378.ts.net/invest-class/oauth/privacy.html)"
+   for term in 'Google Drive API' '不分享給第三方' '不販售資料' 'myaccount.google.com/permissions' 'Limited Use' 'Google API Services User Data Policy' 'mailto:'; do
+     printf '%s' "$PRIVACY_HTML" | grep -Fq "$term"
+   done
+   ! printf '%s' "$PRIVACY_HTML" | grep -Eiq '\{\{CONTACT_EMAIL\}\}|<script'
    ```
-   預期命中全部政策關鍵詞，且不應出現 `{{CONTACT_EMAIL}}` 或 `<script`。
 4. 確認未開放的路徑維持 404（例如目錄結尾斜線與未列檔案）：
    ```sh
    curl -s -o /dev/null -w '%{http_code}\n' https://mac-mini.taila0e378.ts.net/invest-class/oauth/
@@ -158,11 +166,12 @@
 
 ## 6. 秒級回退方式
 
-若需撤回本次上線，執行下列步驟還原設定與 adapter 版本：
+若需撤回本次上線，執行下列步驟還原設定與 adapter 版本（須先重載 `com.jcv.live-edit.mcp` 使舊 `routes.json` 生效，再執行 `publish`）：
 ```sh
 cp "$BACKUP/routes.json.bak" ~/.config/jcv-live-edit/routes.json
 cp "$BACKUP/site-install.json.bak" /Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json
 ln -sfn "$(cat "$BACKUP/old-adapter-current.txt")" /Volumes/JCV-Projects/runtime/live-edit/course-adapters/courses/current
+launchctl kickstart -k "gui/$(id -u)/com.jcv.live-edit.mcp"
 /opt/homebrew/opt/python@3.14/bin/python3.14 -B /Volumes/JCV-Projects/runtime/live-edit/ops-app/deploy.py publish --config ~/.config/jcv-live-edit/config.json --repo courses --target course-public
 launchctl kickstart -k "gui/$(id -u)/tw.jcv.course-site.gateway"
 launchctl kickstart -k "gui/$(id -u)/com.jcv.live-edit.router"

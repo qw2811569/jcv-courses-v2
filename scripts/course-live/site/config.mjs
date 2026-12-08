@@ -147,10 +147,9 @@ export function loadInstallConfig(file) {
     if (
       typeof install.contactEmail !== 'string' ||
       install.contactEmail.length > 254 ||
-      /[\u0000-\u001f\u007f]/.test(install.contactEmail) ||
-      !/^[^\s<>"'&@]+@[^\s<>"'&@.]+(?:\.[^\s<>"'&@.]+)+$/.test(install.contactEmail)
+      !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(install.contactEmail)
     ) {
-      fail('install.contactEmail must be a valid email address without HTML metacharacters');
+      fail('install.contactEmail must be a valid ASCII email address');
     }
   } else {
     install.contactEmail = null;

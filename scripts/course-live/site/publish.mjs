@@ -163,7 +163,7 @@ function publishBound(site, install, target, entries, root, lockFd) {
     if (entry.trusted && entry.path.endsWith('.html') && install.contactEmail) {
       const text = bytes.toString('utf8');
       if (text.includes('{{CONTACT_EMAIL}}')) {
-        bytes = Buffer.from(text.replaceAll('{{CONTACT_EMAIL}}', install.contactEmail), 'utf8');
+        bytes = Buffer.from(text.replaceAll('{{CONTACT_EMAIL}}', () => install.contactEmail), 'utf8');
       }
     }
     if (entry.path.endsWith('.html')) {
