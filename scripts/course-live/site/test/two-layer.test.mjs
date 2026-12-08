@@ -94,7 +94,7 @@ test('two real entries: Ops public router → P4 course origin (+ optional JC-12
     fs.writeFileSync(notes, JSON.stringify({pages: Array.from({length: 44}, (_, i) => ({slide: i + 1, title: '合成', notes: ['合成']}))}), {mode: 0o600});
     for (const name of ['game-929', 'game-929-v2']) fs.writeFileSync(path.join(dirs.secrets, `${name}.env`), `HOST_TOKEN=${secrets.host}\n`, {mode: 0o600});
     fs.writeFileSync(path.join(dirs.secrets, 'presenter-sync.env'), `PRESENTER_INVITE=${secrets.invite}\nNOTES_FILE=${notes}\n`, {mode: 0o600});
-    const install = {version: 1, codeRoot, contentRoot: dirs.content, publicRoot: dirs.public, runtimeRoot: dirs.runtime, stateRoot: dirs.state, secretsDir: dirs.secrets, logsDir: dirs.logs, node, mapRoot: null, forwardedProto: 'https', allowedHosts: [PUBLIC_HOST, `127.0.0.1:${ports.gateway}`], ports};
+    const install = {version: 1, codeRoot, contentRoot: dirs.content, publicRoot: dirs.public, runtimeRoot: dirs.runtime, stateRoot: dirs.state, secretsDir: dirs.secrets, logsDir: dirs.logs, opsLockPath: path.join(base, 'ops-state', 'locks', 'global.lock'), node, mapRoot: null, forwardedProto: 'https', allowedHosts: [PUBLIC_HOST, `127.0.0.1:${ports.gateway}`], ports};
     const cfg = path.join(dirs.etc, 'site-install.json');
     fs.writeFileSync(cfg, JSON.stringify(install, null, 2));
     const pass = {presenter: crypto.randomBytes(12).toString('base64url'), host: crypto.randomBytes(12).toString('base64url'), map: crypto.randomBytes(12).toString('base64url')};
@@ -119,7 +119,7 @@ test('two real entries: Ops public router → P4 course origin (+ optional JC-12
     };
     const publishOnce = label => {
       const refused = publishDirect();
-      assert.deepEqual(refused, {code: 1, body: {ok: false, error: 'publish_lock_required'}});
+      assert.deepEqual(refused, {code: 1, body: {ok: false, error: 'not_via_ops_lock'}});
       const result = publishInTest();
       assert.equal(result.code, 0, JSON.stringify(result.body));
       receipt.releases[label] = {...JSON.parse(sh(node, [siteTool, 'status', '--config', cfg])).public, releaseId: result.body.release_id};

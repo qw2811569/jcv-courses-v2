@@ -78,7 +78,12 @@ def make_install(dst):
         shutil.copyfile(REPO / rel, dst / rel)
     os.symlink(REPO / "node_modules", dst / "node_modules")
     (dst / "live-edit" / "runtime.json").write_text(json.dumps(
-        {"node": NODE, "scratch": str(WORK / "scratch"), "installed_from": "test-copy"}), "utf-8")
+        {
+            "node": NODE,
+            "scratch": str(WORK / "scratch"),
+            "playwright_browsers": os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or str(Path.home() / "Library" / "Caches" / "ms-playwright"),
+            "installed_from": "test-copy",
+        }), "utf-8")
     return dst
 
 
@@ -343,7 +348,7 @@ class ManagedBuild(unittest.TestCase):
             files.append(str(f))
         res = subprocess.run(["swift", str(HERE.parent / "qr-decode.swift")] + files, stdout=subprocess.PIPE, check=True, timeout=300)
         payloads = sorted(p for v in json.loads(res.stdout).values() for p in v)
-        self.assertEqual(payloads, [ORIGIN + "/invest-class/game-929/real-v2/player.html", ORIGIN + "/invest-class/materials/after-class-929.html"])
+        self.assertEqual(payloads, [ORIGIN + "/invest-class/game-929/real-v2/player.html", ORIGIN + "/invest-class/materials/after-class.html"])
         self.assertEqual(receipt(root, "deck-929")["qr"]["stock-game-929/v2-mode/join-qr.png"], ORIGIN + "/invest-class/game-929/real-v2/player.html")
 
     @unittest.skipUnless(GS, "ghostscript (gs) needed to read PDF text")
@@ -387,7 +392,8 @@ class ManagedBuild(unittest.TestCase):
         self.assertGreater(len(uris), 0)
         self.assertEqual(links.check_pdf_links(uris, policy), [])
         self.assertFalse(any(u.startswith("file:") or LEGACY in u for u in uris))
-        self.assertIn(ORIGIN + "/invest-class/materials/after-class-929.html", uris)
+        self.assertNotIn(ORIGIN + "/invest-class/materials/after-class-929.html", uris)
+        self.assertIn(ORIGIN + "/invest-class/game-929/real-v2/projection.html", uris)
         # 9/20 主稿 → 課後講義；一支筆 rounds.json → 私人教案（prep-920）
         master = course / "課堂主稿.json"
         data = json.loads(master.read_text("utf-8"))

@@ -7,7 +7,7 @@ stdout：單一 JSON。成功 exit 0 {"ok":true,"artifacts":[...],"public_paths"
 失敗 exit 1 {"ok":false,"error":"<固定代碼>"}。不回 traceback、秘密或 log。
 
 只執行與本檔同目錄、安裝於內容樹外的 site-tool.mjs；不載入內容根任何程式。
-安裝設定預設 ~/app/jcv-course-site/etc/site-install.json，Ops 可用 JCV_COURSE_SITE_CONFIG 指定絕對路徑。
+安裝設定預設 /Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json，Ops 可用 JCV_COURSE_SITE_CONFIG 指定絕對路徑。
 JC-120 的 live-edit/adapter.py 可 import 本模組呼叫 handle(raw_bytes)。
 """
 import json
@@ -17,10 +17,11 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
-from lock_verify import LOCK_PATH, verify_inherited_lock  # noqa: E402  同目錄受信模組
+from lock_verify import resolve_lock_path, verify_inherited_lock  # noqa: E402  同目錄受信模組
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 TOOL = os.path.join(HERE, "site-tool.mjs")
+DEFAULT_SITE_CONFIG = "/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json"
 MAX_STDIN = 64 * 1024
 MAX_STDOUT = 256 * 1024
 TIMEOUT_SECONDS = 180
@@ -39,7 +40,7 @@ def config_path():
     value = os.environ.get("JCV_COURSE_SITE_CONFIG")
     if value:
         return value
-    return os.path.join(os.path.expanduser("~"), "app", "jcv-course-site", "etc", "site-install.json")
+    return DEFAULT_SITE_CONFIG
 
 
 def parse_request(raw):
@@ -99,7 +100,7 @@ def handle(raw):
     if not os.path.isabs(request["content_root"]) or "\x00" in request["content_root"]:
         return fail("bad_request")
     cfg = config_path()
-    if not os.path.isabs(cfg):
+    if not os.path.isabs(cfg) or os.path.islink(cfg):
         return fail("not_installed")
     try:
         with open(cfg, "r", encoding="utf-8") as handle_file:
@@ -107,13 +108,16 @@ def handle(raw):
         node = install["node"]
     except (OSError, ValueError, KeyError, TypeError):
         return fail("not_installed")
+    lock_path = resolve_lock_path(install)
+    if lock_path is None:
+        return fail("not_installed")
     if not isinstance(node, str) or not os.path.isabs(node) or not os.path.isfile(node) or not os.path.isfile(TOOL):
         return fail("not_installed")
     argv = [node, TOOL, "op", "--config", cfg, "--op", request["op"], "--target", request["target"], "--content-root", request["content_root"]]
     pass_fds = ()
     if request["op"] == "publish":
         # 先在這一層照 Ops 參考實作驗明（不 flock、不掃 fd、不讀寫該 fd）；驗不過就不往下派。
-        error = verify_inherited_lock(request.get("lock_fd"), LOCK_PATH)
+        error = verify_inherited_lock(request.get("lock_fd"), lock_path)
         if error:
             return fail(error)
         # 只把這一個 fd 顯式交給 site-tool（它在切版前、切換前再各驗一次）；qr 不傳。

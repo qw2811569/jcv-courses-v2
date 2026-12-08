@@ -1,6 +1,6 @@
 # 課程公開站：HA 安裝、健康讀回與回退（草稿）
 
-給 MacBook Home Assistant 在 mac-mini 執行。本檔是草稿，正式結果由 HA 寫收據補登；開發端沒有在正式位置安裝或啟動任何東西。
+給 MacBook Home Assistant 在 mac-mini 執行。本檔為初版安裝草稿；**W2-2 SSD 搬遷與工具鏈對齊請以專案根目錄 [DEPLOY.md](../../../DEPLOY.md) 與 [ops-app-w2-2-proposal.md](ops-app-w2-2-proposal.md) 為準**。正式結果由 HA 寫收據補登；開發端沒有在正式位置安裝或啟動任何東西。
 
 - **不要在 12/4 15:00–16:30（台北）做**：那段是 Podcast EP78 驗收，不重啟服務、不跑重工作。
 - 公開入口是 Ops 的 Funnel 443 → `127.0.0.1:18200`，由 Ops／HA 開關。本檔只裝課程自己的 5 個 launchd 服務；不綁 18200，不動、不探測 18080、18081、3000、8088、8443（Q002），也不碰 Podcast、IMAP、PD。
@@ -88,7 +88,7 @@ mkdir -m 700 -p "$BASE"/{state,secrets,private}
 
 6. **第一次發布教材**：只能經 Ops 連接器的 `publish`（Ops 持全域鎖的那條路）。直接呼叫 adapter 或 `site-tool.mjs op` 發布一律回 `not_via_ops_lock`，不切版。
    - 在連接器先 `build` `student-pages`、`materials-920`，再 `publish` `course-public`。Ops 與 P4 依「Ops→P4 publish 可信交接 v1」交接鎖；Ops 回 `busy_try_later` 表示另一個修改／建置／發布正在進行，稍後再試，什麼都沒做。
-   - P4 驗鎖用的路徑是固定常數 `~/.local/state/jcv-live-edit/locks/global.lock`（與 Ops 預設 `state_dir` 同一處），Ops 設定的 `state_dir` 不可改到別處；`site-install.json` 的 `python` 要填絕對路徑（預設 `/usr/bin/python3`）。
+   - P4 驗鎖用的路徑從受信 `site-install.json` 的 `opsLockPath` 讀取（預設 `/Volumes/JCV-Projects/runtime/live-edit/state/locks/global.lock`，須與 Ops 設定的 `state_dir/locks/global.lock` 一致）；`site-install.json` 的 `python` 要填絕對路徑（預設 `/usr/bin/python3`）。
    - publish 成功的回覆帶 `release_id`（這次發布產生的版號），請記進收據。回 `missing_build`／`build_rejected`／`build_mismatch`／`rebuild_required` 表示成品不合，舊版照常；重新 build 後再 publish，不要改讀舊頁。
    - build 仍可直接跑（不切版）：
 

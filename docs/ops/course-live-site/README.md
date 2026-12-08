@@ -57,7 +57,7 @@ node --test scripts/course-live/site/test/two-layer.test.mjs
 ## publish／qr 介面（OPS-54 契約 v1）
 
 **只有 Ops 受鎖入口能切版**（HA 12/3 裁決；OPS-54「Ops→P4 publish 可信交接 v1」）：Ops 持唯一全域鎖到整次 publish 完成，只對 publish 以 `pass_fds` 交下那一個鎖 fd，request 附 `lock_fd` 號碼（號碼不是授權）。P4 不取第二把鎖：
-- `site/adapter.py` 在派工前、`site-tool.mjs` 在讀成品前與切換前，各自照 Ops 參考實作驗（`lock_verify.py`）：該 fd 與固定常數 `~/.local/state/jcv-live-edit/locks/global.lock` 同 inode、鎖檔 marker > 0、該 fd 的共用 offset 等於 marker。不呼叫 flock、不掃 fd、不讀寫該 fd、不接受請求提供的路徑。
+- `site/adapter.py` 在派工前、`site-tool.mjs` 在讀成品前與切換前，各自照 Ops 參考實作驗（`lock_verify.py`）：該 fd 與受信 `site-install.json` 的 `opsLockPath`（預設 `/Volumes/JCV-Projects/runtime/live-edit/state/locks/global.lock`）同 inode、鎖檔 marker > 0、該 fd 的共用 offset 等於 marker。不呼叫 flock、不掃 fd、不讀寫該 fd、不接受請求提供的路徑。
 - 驗不過回 `not_via_ops_lock`／`lock_not_held`／`not_same_open_file`，不切版。直接呼叫 adapter、`site-tool.mjs op`（只報號碼、沒繼承 fd）都被擋；`rollback --root public` 停用。
 - site adapter 只把這個 fd 顯式交給 site-tool，site-tool 只交給驗證程式；qr 不收也不傳 fd。QR 不受影響，指固定公開網址、不綁版號。教材回退＝內容 git 恢復到目標版本後再經 Ops publish，取得新的 `release_id`；遊戲執行版回退是另一件 HA 維運。
 

@@ -71,6 +71,7 @@ export function seedContent(contentRoot, entries = site.publish['course-public']
   // 內容根是獨立 git（同 JC-120 init：live-build 不進版控）；成品收據綁目前 HEAD。
   if (!fs.existsSync(path.join(contentRoot, '.git'))) {
     git(contentRoot, 'init', '--quiet', '-b', 'live');
+    fs.mkdirSync(path.join(contentRoot, '.git/info'), {recursive: true});
     fs.appendFileSync(path.join(contentRoot, '.git/info/exclude'), '/live-build/\n/site-output/\n');
   }
   commitAll(contentRoot, 'seed');
@@ -80,11 +81,12 @@ export function seedContent(contentRoot, entries = site.publish['course-public']
 export async function makeRoots({forwardedProto = 'https', extraHosts = []} = {}) {
   const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'jc121-site-')));
   const dirs = {};
-  for (const name of ['content', 'public', 'runtime', 'state', 'secrets', 'private', 'etc', 'logs']) {
+  for (const name of ['content', 'public', 'runtime', 'state', 'secrets', 'private', 'etc', 'logs', 'ops-state']) {
     dirs[name] = path.join(base, name);
-    fs.mkdirSync(dirs[name], {mode: name === 'secrets' || name === 'private' ? 0o700 : 0o755});
+    fs.mkdirSync(dirs[name], {mode: name === 'secrets' || name === 'private' || name === 'ops-state' ? 0o700 : 0o755});
   }
   fs.chmodSync(dirs.secrets, 0o700);
+  const opsLockPath = path.join(dirs['ops-state'], 'locks', 'global.lock');
   const ports = {gateway: await freePort(), 'game-929': await freePort(), 'game-929-v2': await freePort(), 'pen-game': await freePort(), 'presenter-sync': await freePort()};
   const secrets = {
     host: `test-host-${crypto.randomBytes(16).toString('hex')}`,
@@ -99,7 +101,7 @@ export async function makeRoots({forwardedProto = 'https', extraHosts = []} = {}
   const install = {
     version: 1, python: PYTHON,
     contentRoot: dirs.content, publicRoot: dirs.public, runtimeRoot: dirs.runtime, stateRoot: dirs.state,
-    secretsDir: dirs.secrets, logsDir: dirs.logs, node: process.execPath, mapRoot: null,
+    secretsDir: dirs.secrets, logsDir: dirs.logs, opsLockPath, node: process.execPath, mapRoot: null,
     forwardedProto, allowedHosts: [PUBLIC_HOST, `127.0.0.1:${ports.gateway}`, ...extraHosts], ports,
   };
   const configFile = path.join(dirs.etc, 'site-install.json');

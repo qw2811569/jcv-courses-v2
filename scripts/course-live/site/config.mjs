@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 export const SITE_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const CODE_ROOT = path.resolve(SITE_DIR, '../../..');
 export const COURSE_DIR = 'lecture/新手投資講座';
+export const DEFAULT_OPS_LOCK_PATH = '/Volumes/JCV-Projects/runtime/live-edit/state/locks/global.lock';
 
 const fail = message => { throw Error(message); };
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
@@ -115,6 +116,19 @@ export function loadInstallConfig(file) {
     if (!ABS(install[key])) fail(`install.${key} must be an absolute normalized path`);
   }
   if (install.mapRoot != null && !ABS(install.mapRoot)) fail('install.mapRoot must be absolute or null');
+  if (install.opsLockPath != null) {
+    if (!ABS(install.opsLockPath) || install.opsLockPath === '/') fail('install.opsLockPath must be an absolute normalized path');
+    if (inside(install.opsLockPath, install.contentRoot)) fail('install.opsLockPath must not be inside contentRoot');
+    if (fs.existsSync(install.contentRoot)) {
+      const realRoot = fs.realpathSync(install.contentRoot);
+      if (fs.existsSync(install.opsLockPath) && inside(fs.realpathSync(install.opsLockPath), realRoot)) fail('install.opsLockPath must not be inside contentRoot');
+      const lockParent = path.dirname(install.opsLockPath);
+      if (fs.existsSync(lockParent) && inside(path.join(fs.realpathSync(lockParent), path.basename(install.opsLockPath)), realRoot)) fail('install.opsLockPath must not be inside contentRoot');
+    }
+  } else {
+    install.opsLockPath = DEFAULT_OPS_LOCK_PATH;
+  }
+  install.configFile = path.resolve(file);
   install.python ??= '/usr/bin/python3'; // 驗 Ops 交接用；固定在受信安裝設定，不由請求或命令列指定
   if (!ABS(install.python)) fail('install.python must be absolute');
   const roots = ['contentRoot', 'publicRoot', 'runtimeRoot', 'stateRoot', 'secretsDir'];

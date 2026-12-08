@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import test from 'node:test';
-import {CODE_ROOT, servicePort, SITE_DIR} from '../config.mjs';
+import {CODE_ROOT, DEFAULT_OPS_LOCK_PATH, loadInstallConfig, servicePort, SITE_DIR} from '../config.mjs';
 import {addCredential, credentialsPath} from '../credentials.mjs';
 import {createGateway} from '../gateway.mjs';
 import {renderPlist, UNITS} from '../launchd.mjs';
@@ -213,6 +213,25 @@ test('adapter.py: strict stdin/stdout/exit contract', async t => {
   assert.deepEqual([bad.code, bad.body], [1, {ok: false, error: 'content_root_mismatch'}]);
   // lock_fd 只收 publish；qr 帶它就是不合法輸入
   assert.equal(adapter(req({op: 'qr', target: 'course-hub', lock_fd: 5}), env).body.error, 'bad_request');
+  // adapter.py 預設路徑對齊 SSD runtime，不再指向舊內碟 app 目錄
+  const defaultCfgProbe = spawnSync('python3', ['-c', `import importlib.util;s=importlib.util.spec_from_file_location('a',${JSON.stringify(ADAPTER)});m=importlib.util.module_from_spec(s);s.loader.exec_module(m);print(m.DEFAULT_SITE_CONFIG)`], {encoding: 'utf8'});
+  assert.equal(defaultCfgProbe.stdout.trim(), '/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json');
+  // loadInstallConfig 驗證 opsLockPath：省略時用 SSD 預設值，相對路徑或落在 contentRoot 內則拒絕
+  const rawInstall = JSON.parse(fs.readFileSync(roots.configFile, 'utf8'));
+  const omitCfg = path.join(roots.dirs.etc, 'omit-lock.json');
+  const {opsLockPath: _dropped, ...withoutLock} = rawInstall;
+  fs.writeFileSync(omitCfg, JSON.stringify(withoutLock));
+  assert.equal(loadInstallConfig(omitCfg).opsLockPath, DEFAULT_OPS_LOCK_PATH);
+  for (const badLock of ['/', 'relative/global.lock', path.join(roots.dirs.content, 'global.lock')]) {
+    const badCfg = path.join(roots.dirs.etc, 'bad-lock.json');
+    fs.writeFileSync(badCfg, JSON.stringify({...rawInstall, opsLockPath: badLock}));
+    assert.throws(() => loadInstallConfig(badCfg), /opsLockPath/);
+  }
+  const linkDir = path.join(roots.base, 'lock-link');
+  fs.symlinkSync(roots.dirs.content, linkDir);
+  const linkCfg = path.join(roots.dirs.etc, 'link-lock.json');
+  fs.writeFileSync(linkCfg, JSON.stringify({...rawInstall, opsLockPath: path.join(linkDir, 'global.lock')}));
+  assert.throws(() => loadInstallConfig(linkCfg), /opsLockPath/);
 });
 
 test('adapter.py passes the publish release_id through unchanged; qr keeps its old success shape', async t => {

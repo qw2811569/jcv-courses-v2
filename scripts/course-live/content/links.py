@@ -80,6 +80,15 @@ def classify(raw, policy, base_path, attr="href"):
         return "keep", raw
     resolved = urlsplit(urljoin("https://site" + base_path, value))
     path = unquote(resolved.path)
+    aliased = policy["aliases"].get(path, path)
+    if aliased != path and aliased in policy["_approved"]:
+        new = (
+            policy["_origin"]
+            + quote(aliased, safe="/")
+            + ("?" + resolved.query if resolved.query else "")
+            + ("#" + resolved.fragment if resolved.fragment else "")
+        )
+        return "rewrite", html.escape(new, quote=True)
     if path in policy["_approved"]:
         return "keep", raw
     return "drop", None
@@ -130,12 +139,21 @@ def normalize_html(text, policy, base_path):
         stats["bad_src"].append(html.unescape(raw)[:120])
         return m.group(0)
 
+    legacy_hosts = "|".join(re.escape(h) for h in sorted(policy["legacy_hosts"]))
+    removed_legacy_anchor = re.compile(
+        r"<a\b[^>]*\bdata-link-removed\b[^>]*>\s*(?:https?:)?(?://)?(?:%s)(?::\d+)?/[^\s<]*\s*</a>"
+        % legacy_hosts,
+        re.I,
+    ) if legacy_hosts else None
+
     text = text.replace(SAFE_BASE, SAFE_TOKEN)
     pieces = BLOCK.split(text)
     out = []
     for i, piece in enumerate(pieces):
         if i % 2 == 0:
             piece = ATTR.sub(attr, piece)
+            if removed_legacy_anchor is not None:
+                piece = removed_legacy_anchor.sub("<span>連結待核准</span>", piece)
         out.append(_rewrite_strings(piece, policy, stats))
     return "".join(out).replace(SAFE_TOKEN, SAFE_BASE), stats
 
