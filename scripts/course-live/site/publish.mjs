@@ -106,8 +106,9 @@ export function publish(site, install, target, contentRoot, {lockFd = null} = {}
 
 // 正式切版只准經 Ops 已持全域鎖的 publish 入口（HA 12/3 裁決 JC-121 情境 1；OPS-54 Ops→P4 可信交接 v1）。
 // 呼叫端（site adapter）以 pass_fds 顯式交下 Ops 的鎖 fd，並告知號碼；號碼不是授權。
-// 這裡把同一個 fd 原號交給 lock_verify.py（照 Ops 參考實作驗：同 inode、marker>0、共用 offset＝marker），
-// 不呼叫 flock、不掃 fd、不讀寫該 fd、不接受請求提供的鎖路徑。沒交 fd 或驗不過就不切版。
+// 這裡把同一個 fd 原號與受信 site-install.json 路徑交給 lock_verify.py（從 opsLockPath 讀鎖路徑，
+// 照 Ops 參考實作驗：同 inode、marker>0、共用 offset＝marker），不呼叫 flock、不掃 fd、不讀寫該 fd、
+// 不接受請求提供的鎖路徑。沒交 fd 或驗不過就不切版。
 let handoverVerifier = null;
 export function setHandoverVerifierForTests(fn) { handoverVerifier = fn; }
 export function requirePublishHandover(install, lockFd) {
@@ -117,10 +118,11 @@ export function requirePublishHandover(install, lockFd) {
     return;
   }
   if (!Number.isInteger(lockFd) || lockFd < 3 || lockFd > 1023) throw new SiteError('not_via_ops_lock');
+  if (!install?.configFile || !path.isAbsolute(install.configFile)) throw new SiteError('not_via_ops_lock');
   // 只把這一個 fd 原號交給驗證程式；其餘位置一律 ignore（陣列不能留空洞，否則 Node 不會傳）。
   const stdio = Array.from({length: lockFd + 1}, (_, i) => (i === 1 ? 'pipe' : 'ignore'));
   stdio[lockFd] = lockFd;
-  const run = spawnSync(install.python, ['-B', path.join(SITE_DIR, 'lock_verify.py'), String(lockFd)], {stdio, encoding: 'utf8', timeout: 30_000, env: {PATH: '/usr/bin:/bin', HOME: os.homedir(), LANG: 'C'}});
+  const run = spawnSync(install.python, ['-B', path.join(SITE_DIR, 'lock_verify.py'), String(lockFd), '--config', install.configFile], {stdio, encoding: 'utf8', timeout: 30_000, env: {PATH: '/usr/bin:/bin', HOME: os.homedir(), LANG: 'C'}});
   let result = null;
   try { result = JSON.parse(run.stdout); } catch {}
   if (!result || result.ok !== true) {

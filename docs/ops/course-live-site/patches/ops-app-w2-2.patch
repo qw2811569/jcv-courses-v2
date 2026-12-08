@@ -1,0 +1,290 @@
+--- a/store.py	2026-12-08 23:52:33
++++ b/store.py	2026-12-08 23:53:15
+@@ -29,6 +29,13 @@
+ 
+ REPO_IDS = ('courses', 'self-media')
+ ADAPTER_OPS = ('build', 'publish', 'qr')
++ADAPTER_ENV_ALLOW = frozenset({
++    'JCV_COURSE_SITE_CONFIG',
++    'PLAYWRIGHT_BROWSERS_PATH',
++    'LIVE_EDIT_NODE',
++    'JCV_LIVE_NODE',
++    'JCV_LIVE_SCRATCH',
++})
+ GUIDE_FILE = 'LIVE-GUIDE.md'
+ MAX_WRITE_BYTES = 4 * 1024 * 1024
+ MAX_TEXT_SCAN_BYTES = 2 * 1024 * 1024
+@@ -133,20 +140,47 @@
+     return data
+ 
+ 
+-def resolve_interpreter(value):
+-    """唯一受信 interpreter：設定值必須是已解析（不含 symlink）的絕對路徑、可執行的一般檔。"""
+-    if not isinstance(value, str) or not value.startswith('/'):
+-        raise ValueError('server.python must be an absolute path')
+-    if os.path.realpath(value) != value:
+-        raise ValueError('server.python must already be resolved (realpath, no symlinks)')
++def validate_adapter_env(raw):
++    """只允許白名單內的非秘密絕對路徑環境鍵傳給受管 adapter。"""
++    if raw is None:
++        return {}
++    if not isinstance(raw, dict):
++        raise ValueError('adapter_env must be an object')
++    cleaned = {}
++    for key, value in raw.items():
++        if not isinstance(key, str) or key not in ADAPTER_ENV_ALLOW:
++            raise ValueError(f'adapter_env key not allowed: {key!r}')
++        if (not isinstance(value, str) or not value or any(c in value for c in ('\x00', '\r', '\n'))
++                or not value.startswith('/') or value.startswith('//')
++                or os.path.normpath(value) != value or (value != '/' and value.endswith('/'))
++                or '..' in value.split('/')):
++            raise ValueError(f'adapter_env[{key}] must be an absolute normalized path')
++        cleaned[key] = value
++    return cleaned
++
++
++def configured_interpreter(value):
++    """驗證設定裡的 interpreter（可為穩定的 Homebrew symlink，指向已解析可執行檔）。"""
++    if (not isinstance(value, str) or not value.startswith('/') or value.startswith('//')
++            or '\x00' in value or os.path.normpath(value) != value or '..' in value.split('/')):
++        raise ValueError('server.python must be an absolute normalized path')
+     info = os.stat(value)
+     if not stat.S_ISREG(info.st_mode) or not os.access(value, os.X_OK):
+         raise ValueError('server.python must be an executable regular file')
++    resolved = os.path.realpath(value)
++    resolved_info = os.stat(resolved)
++    if not stat.S_ISREG(resolved_info.st_mode) or not os.access(resolved, os.X_OK):
++        raise ValueError('server.python target must be an executable regular file')
+     return value
++
++
++def resolve_interpreter(value):
++    """唯一受信 interpreter 的已解析（realpath）可執行路徑；mcp_server 啟動驗身用。"""
++    return os.path.realpath(configured_interpreter(value))
+ 
+ 
+ class Repo:
+-    def __init__(self, name, spec, state_dir, public_origin, python=None, lock_path=None):
++    def __init__(self, name, spec, state_dir, public_origin, python=None, lock_path=None, adapter_env=None):
+         if name not in REPO_IDS:
+             raise ValueError('unknown repo id')
+         self.name = name
+@@ -192,6 +226,7 @@
+                 raise ValueError(f'{name}: adapter must live outside the content root')
+         self.adapter_timeout = int(spec.get('adapter_timeout', 600))
+         self.adapter_path_env = spec.get('adapter_path_env', SAFE_PATH)
++        self.adapter_env = validate_adapter_env(adapter_env)
+         self.state_dir = Path(state_dir)
+         # 全服務單一全域鎖（所有 repo 共用同一個檔）；P4 adapter 依此驗證 publish 經 Ops。
+         self.lock_path = Path(lock_path) if lock_path else self.state_dir / 'locks' / GLOBAL_LOCK_NAME
+@@ -438,6 +473,9 @@
+         for value in (r.adapter, r.adapter_python):
+             if value:
+                 trusted.append(os.path.realpath(os.path.expanduser(value)))
++        for value in r.adapter_env.values():
++            trusted.append(os.path.normpath(value))
++            trusted.append(os.path.realpath(value))
+     for key in ('token_file', 'state_dir', 'routes_file'):
+         if server.get(key):
+             trusted.append(os.path.realpath(os.path.expanduser(server[key])))
+@@ -470,8 +508,10 @@
+         self.public_origin = server.get('public_origin', 'https://mac-mini.taila0e378.ts.net')
+         self.python = resolve_interpreter(server.get('python'))
+         self.lock_path = state_dir / 'locks' / GLOBAL_LOCK_NAME
++        server_adapter_env = validate_adapter_env(server.get('adapter_env'))
+         # enabled:false 的 repo（例如 P5 HOLD）完全不載入：工具回 unknown_repo，不建 adapter。
+-        self.repos = {name: Repo(name, spec, state_dir, self.public_origin, self.python, self.lock_path)
++        self.repos = {name: Repo(name, spec, state_dir, self.public_origin, self.python, self.lock_path,
++                                 adapter_env={**server_adapter_env, **validate_adapter_env(spec.get('adapter_env'))})
+                       for name, spec in config['repos'].items() if spec.get('enabled', True) is not False}
+         validate_deployment(config, self.repos)
+         self.public_paths = load_public_paths(server.get('routes_file'))
+@@ -889,6 +929,7 @@
+             raise ToolError('adapter_not_installed')
+         env = {'PATH': r.adapter_path_env, 'HOME': os.path.expanduser('~'), 'LANG': 'C.UTF-8',
+                'LC_ALL': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1'}
++        env.update(r.adapter_env)
+         published_problem = None
+         with r.transaction() as lock_fd:
+             # 三種 op 都由 Ops 父程序持同一把全域鎖。只有 publish 把鎖交給子程序：JSON 附 lock_fd、
+--- a/deploy.py	2026-12-08 23:52:33
++++ b/deploy.py	2026-12-08 23:54:13
+@@ -98,8 +98,8 @@
+     out = Path(args.out)
+     out.mkdir(parents=True, exist_ok=True)
+     import store
+-    # 唯一 interpreter：從設定讀出並驗過（已解析絕對路徑），launchd、驗證與 adapter 執行都用它。
+-    python = store.resolve_interpreter(store.load_config(args.config).get('server', {}).get('python'))
++    # 唯一 interpreter：從設定讀出並驗過（可為穩定 Homebrew symlink），launchd 保留設定路徑。
++    python = store.configured_interpreter(store.load_config(args.config).get('server', {}).get('python'))
+     agents = launch_agents(python, args.install_dir, args.config, args.routes, args.log_dir)
+     for key, plist in agents.items():
+         target = out / (LABELS[key] + '.plist')
+@@ -131,7 +131,8 @@
+             problems.append(f'{label}: ProgramArguments must be [python, -B, script, ...]')
+         elif install_dir and not argv[2].startswith(install_dir.rstrip('/') + '/'):
+             problems.append(f'{label}: script outside install dir')
+-        if python and (not argv or argv[0] != python):
++        if python and (not argv or not argv[0].startswith('/') or not os.access(argv[0], os.X_OK)
++                       or os.path.realpath(argv[0]) != os.path.realpath(python)):
+             problems.append(f'{label}: interpreter differs from server.python')
+         if SECRET_HINT.search(raw):
+             problems.append(f'{label}: looks like it contains a secret')
+@@ -188,7 +189,8 @@
+         if repo.adapter and not os.path.isfile(repo.adapter):
+             problems.append(f'{name}: adapter not installed')
+         print(f'{name}: root ok, public={repo.public}, targets=' +
+-              json.dumps({k: list(v) for k, v in repo.targets.items()}))
++              json.dumps({k: list(v) for k, v in repo.targets.items()}) +
++              f', adapter_env_keys={json.dumps(sorted(repo.adapter_env))}')
+     return problems
+ 
+ 
+@@ -230,8 +232,108 @@
+         results.append({k: v for k, v in entry.items() if v is not None})
+     del token
+     return results
++
++
++MCP_TOKEN_RE = re.compile(r'^[A-Za-z0-9_-]{32,256}$')
++
++
++def _read_mcp_token(config, token_file=None):
++    import store
++    path = os.path.expanduser(token_file or config.get('server', {}).get('token_file', ''))
++    if not path:
++        raise SystemExit('server.token_file missing')
++    store._same_owner_private(path)
++    with open(path, encoding='ascii') as handle:
++        value = handle.read().strip()
++    if not MCP_TOKEN_RE.fullmatch(value):
++        raise SystemExit('token file content is not a valid token')
++    return value
++
++
++def _call_mcp_tool(config, tool_name, arguments, endpoint=None, token_file=None, timeout=600):
++    import http.client
++    from urllib.parse import urlsplit
++    server = config.get('server', {})
++    configured_port = int(server.get('port', 18209))
++    target = endpoint or f"{server.get('listen', '127.0.0.1')}:{configured_port}"
++    address, sep, port_str = target.rpartition(':')
++    if not sep or address not in ('127.0.0.1', 'localhost') or not port_str.isdigit():
++        raise SystemExit('refuse: mcp target must be loopback host:port')
++    port = int(port_str)
++    if port < 1 or port > 65535 or port in public_router.FORBIDDEN_PORTS:
++        raise SystemExit('refuse: mcp target must be the loopback entry, never PD / Q002 ports')
++    if endpoint is None and port != configured_port:
++        raise SystemExit('refuse: mcp port mismatch')
++    host = urlsplit(server.get('public_origin', 'https://mac-mini.taila0e378.ts.net')).netloc or 'mac-mini.taila0e378.ts.net'
++    secret = _read_mcp_token(config, token_file=token_file)
++    message = {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': tool_name, 'arguments': arguments}}
++    connection = http.client.HTTPConnection(address, port, timeout=timeout)
++    try:
++        connection.request('POST', '/mcp/' + secret, body=json.dumps(message).encode('utf-8'),
++                           headers={'Host': host, 'Content-Type': 'application/json',
++                                    'Accept': 'application/json'})
++        response = connection.getresponse()
++        body = response.read()
++    except OSError as error:
++        return 2, {'ok': False, 'error': 'mcp_unreachable', 'kind': type(error).__name__,
++                   'hint': 'mcp daemon unavailable; retry with --via store if daemon is stopped'}
++    finally:
++        del secret
++        connection.close()
++    if response.status != 200:
++        return 2, {'ok': False, 'error': 'mcp_http_error', 'status': response.status}
++    try:
++        rpc = json.loads(body.decode('utf-8'))
++    except (UnicodeDecodeError, ValueError):
++        return 2, {'ok': False, 'error': 'mcp_bad_response'}
++    if isinstance(rpc.get('error'), dict):
++        return 1, {'ok': False, 'error': 'rpc_error', 'code': rpc['error'].get('code'),
++                   'message': rpc['error'].get('message')}
++    res = rpc.get('result') if isinstance(rpc.get('result'), dict) else {}
++    blocks = res.get('content') if isinstance(res.get('content'), list) else []
++    texts = [b.get('text', '') for b in blocks if isinstance(b, dict) and b.get('type') == 'text']
++    images = sum(1 for b in blocks if isinstance(b, dict) and b.get('type') == 'image')
++    text = '\n'.join(t for t in texts if t)
++    if res.get('isError'):
++        return 1, {'ok': False, 'error': text or 'tool_error'}
++    try:
++        parsed = json.loads(text)
++    except ValueError:
++        parsed = {'ok': True, 'output': text}
++    if isinstance(parsed, dict) and images:
++        parsed['image_count'] = images
++    return 0, parsed
+ 
+ 
++def run_local_tool(config_path, command, args):
++    import store
++    config = store.load_config(config_path)
++    repo = args.repo
++    if command in ('publish', 'qr') and repo != 'courses':
++        return 2, {'ok': False, 'error': 'repo_not_public'}
++    if command == 'undo':
++        tool_args = {'repo': repo, 'commit': args.commit, 'mode': args.mode}
++    else:
++        tool_args = {'repo': repo, 'target': args.target}
++    if args.via == 'store':
++        try:
++            content = store.Store(config)
++            if command == 'undo':
++                payload = content.undo(repo, args.commit, mode=args.mode)
++            else:
++                payload = content.run_adapter(repo, command, args.target)
++            return 0, payload
++        except store.ToolError as error:
++            out = {'ok': False, 'error': error.code}
++            if error.detail:
++                out['detail'] = error.detail
++            return 1, out
++    repo_cfg = config.get('repos', {}).get(repo, {})
++    timeout = max(30, int(repo_cfg.get('adapter_timeout', 600)) + 15)
++    return _call_mcp_tool(config, command, tool_args, endpoint=args.mcp,
++                          token_file=args.token_file, timeout=timeout)
++
++
+ def _port_free(host, port):
+     family = socket.AF_INET6 if ':' in host else socket.AF_INET
+     with socket.socket(family, socket.SOCK_STREAM) as probe:
+@@ -386,6 +488,18 @@
+     p = sub.add_parser('funnel-status', help='唯讀：即時讀 serve status，只印指紋與 443 歸屬判斷')
+     p.add_argument('--tailscale', required=True, help='tailscale CLI 絕對路徑')
+     p.add_argument('--host', default='mac-mini.taila0e378.ts.net')
++    for tool_cmd in ('build', 'publish', 'qr', 'undo'):
++        tp = sub.add_parser(tool_cmd, help=f'無 AI 本機受鎖 {tool_cmd}')
++        tp.add_argument('--config', required=True)
++        tp.add_argument('--repo', default='courses', choices=('courses', 'self-media'))
++        tp.add_argument('--via', default='mcp', choices=('mcp', 'store'))
++        tp.add_argument('--mcp', help='覆寫本機 loopback MCP host:port（預設讀 config server）')
++        tp.add_argument('--token-file', help='覆寫 token 檔路徑（僅測試／維運用，絕不印值）')
++        if tool_cmd == 'undo':
++            tp.add_argument('--commit', required=True)
++            tp.add_argument('--mode', default='revert', choices=('revert', 'restore'))
++        else:
++            tp.add_argument('--target', required=True)
+     p = sub.add_parser('preflight')
+     p.add_argument('--serve-json', default='-')
+     p.add_argument('--host', default='mac-mini.taila0e378.ts.net')
+@@ -412,7 +526,7 @@
+         python = None
+         if args.config:
+             import store
+-            python = store.resolve_interpreter(store.load_config(args.config).get('server', {}).get('python'))
++            python = store.configured_interpreter(store.load_config(args.config).get('server', {}).get('python'))
+         problems = check_plists(args.directory, args.install_dir, python)
+         print('\n'.join(problems) if problems else 'plists OK')
+         return 1 if problems else 0
+@@ -435,6 +549,10 @@
+         return code
+     elif args.command == 'preflight':
+         return preflight(args)
++    elif args.command in ('build', 'publish', 'qr', 'undo'):
++        code, payload = run_local_tool(args.config, args.command, args)
++        print(json.dumps(payload, ensure_ascii=False))
++        return code
+     return 0
+ 
+ 

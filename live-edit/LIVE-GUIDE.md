@@ -17,13 +17,13 @@
 | 9/29 現場簡報 44 頁 | `分享教材/classroom.html`（70 頁母版的底稿）、`stock-game-929/scenario.json`、`assets/factor-event-study/*.json` | 講者用，不在公開清單 | `deck-929` → `presenter-deck.html`（講者登入）、`classroom-929-route.html`、`classroom-929.html`（內部）、`9月29日-現場簡報頁碼對照.md`（私人） |
 | 現場簡報 PDF | 同上 | 內部 | `deck-929-pdf` → `classroom-929-route.pdf`（每頁 16:9） |
 | 學員教材「估值三把尺」 | `估值三把尺_九堂互動課.html` | 公開候選 | `student-pages` → `valuation-ai-ccl.html`、`course-hub.html`；`student-pdf` → `valuation-ai-ccl.pdf`（A4） |
-| 9/29 學員分享頁 | `分享教材/after-class-929.html`、`course-hub-929.html`、`market-observer-929.html` | 公開候選 | 沒有產生器，直接改 HTML |
+| 9/29 學員分享頁 | `分享教材/after-class-929.html`、`course-hub-929.html`、`market-observer-929.html` | 未核准公開（不在現行 publish 清單） | 沒有產生器，直接改 HTML |
 | 9/29 四因子 20 例 | `assets/factor-event-study/*.json`（`path` 欄位只能指向同資料夾內的檔） | 不在公開清單 | `factor-929` → `factor-929.html` |
 | 招生頁 | `新手投資講座-對外招生版.html`、`新手投資講座-報名資訊.html`、`新手投資講座-課程內容.html`、`新手投資講座-講師介紹.html` | 公開候選 | 直接改 HTML |
 | 招生簡章 PDF | `新手投資講座-招生簡章-PDF版.html` | 公開候選 | `enrollment-pdf` → `新手投資講座-招生簡章.pdf` |
-| 私人講稿與備課 | `奎叔完整備課-2026-09-15.html`、`presenter-sync/notes-private.json`（講者平板口條，`pages[].notes` 每頁一組字串）、`stock-game-929/現場操作.md`、`9月*.md` | 私人，絕不公開 | 沒有 `build`，直接改 |
-| 一支筆遊戲題材 | `game-live/rounds.json`（`rounds[]` 每輪 `good`／`bad` 兩則消息） | 投影公開 | 跑 `materials-920` 確認講義、`prep-920` 確認教案；遊戲服務重新載入由 `publish` 處理 |
-| 萬海十輪遊戲 v2 | `stock-game-929/v2-mode/scenario-v2.json`（消息卡） | 學員看得到 | 沒有 `build`；`ohlc-2615-v2.json` 是真實歷史價，不改數字 |
+| 私人講稿與備課 | `奎叔完整備課-2026-09-15.html`、`presenter-sync/notes-private.json`（講者平板口條，`pages[].notes` 每頁一組字串）、`stock-game-929/現場操作.md`、`9月*.md` | 私人，絕不公開 | 沒有 `build`，直接改；但 `presenter-sync/notes-private.json` 修改後不會經 `publish` 自動同步到線上服務，須由 HA 複製到受控 `NOTES_FILE` 並重啟服務 |
+| 一支筆遊戲題材 | `game-live/rounds.json`（`rounds[]` 每輪 `good`／`bad` 兩則消息） | 投影公開 | 跑 `materials-920` 確認講義、`prep-920` 確認教案；`publish` 只發布靜態教材，不會更新或重載 `pen-game` 線上服務（遊戲題材更新須走 repo PR、HA 執行 `site-tool.mjs runtime` 通過相容性檢查後重啟服務） |
+| 萬海十輪遊戲 v2 | `stock-game-929/v2-mode/scenario-v2.json`（消息卡） | 學員看得到 | 沒有 `build`；`publish` 不會更新線上 `game-929-v2` 服務（更新消息卡須走 repo PR、HA 執行 `site-tool.mjs runtime` 並重啟服務）；`ohlc-2615-v2.json` 是真實歷史價，不改數字 |
 | 產業地圖 | 不在可編範圍；研究判斷走提案簽核 | 要登入 | 沒有 `build`，不抓價、不跑地圖更新 |
 
 `分享教材/classroom.html` 是 9/29 簡報的底稿，和 `materials-920` 從主稿產生的 `live-build/materials-920/classroom.html` 是兩個不同版本，不會自動同步。

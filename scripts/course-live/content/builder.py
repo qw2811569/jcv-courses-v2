@@ -188,6 +188,11 @@ def install_root():
     return Path(__file__).resolve().parents[3]
 
 
+DEFAULT_NODE = "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node"
+DEFAULT_SCRATCH = "/Volumes/JCV-Projects/runtime/live-edit/course-site/scratch"
+DEFAULT_PLAYWRIGHT_BROWSERS = "/Volumes/JCV-Projects/cache/ms-playwright"
+
+
 def runtime_config(root):
     """讀安裝樹內 live-edit/runtime.json（由 HA 安裝時寫入；內容根改不到）。"""
     cfg = {}
@@ -197,11 +202,17 @@ def runtime_config(root):
             cfg = json.loads(p.read_text("utf-8"))
         except (OSError, ValueError):
             raise BuildError("bad_runtime_config")
-    node = cfg.get("node") or os.environ.get("JCV_LIVE_NODE") or shutil.which("node")
+    node = (
+        cfg.get("node")
+        or os.environ.get("LIVE_EDIT_NODE")
+        or os.environ.get("JCV_LIVE_NODE")
+        or (DEFAULT_NODE if os.access(DEFAULT_NODE, os.X_OK) else None)
+        or shutil.which("node")
+    )
     if not node or not os.path.isabs(node) or not os.access(node, os.X_OK):
         raise BuildError("node_missing")
-    scratch = cfg.get("scratch") or os.environ.get("JCV_LIVE_SCRATCH") or str(Path.home() / ".cache" / "jcv-live" / "courses-build")
-    browsers = cfg.get("playwright_browsers") or os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or str(Path.home() / "Library" / "Caches" / "ms-playwright")
+    scratch = cfg.get("scratch") or os.environ.get("JCV_LIVE_SCRATCH") or DEFAULT_SCRATCH
+    browsers = cfg.get("playwright_browsers") or os.environ.get("PLAYWRIGHT_BROWSERS_PATH") or DEFAULT_PLAYWRIGHT_BROWSERS
     return {"node": node, "scratch": scratch, "browsers": browsers, "installed_from": cfg.get("installed_from"),
             "allow_unconfined": cfg.get("allow_unconfined") is True}
 

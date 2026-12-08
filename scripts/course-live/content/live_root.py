@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """JC-120：courses 正式內容根的初始化、驗證，以及受信 adapter 安裝（HA 執行；只用標準函式庫）。
 
-  python3 live_root.py init    --source <repo 路徑或 URL> --commit <已審 SHA> --root ~/app/jcv-live/courses
-  python3 live_root.py verify  --root ~/app/jcv-live/courses [--commit <基準 SHA>]
-  python3 live_root.py install --source <repo> --commit <已審 SHA> --dest ~/app/jcv-live-adapters/courses --node <node 絕對路徑>
+  python3 live_root.py init    --source <repo 路徑或 URL> --commit <已審 SHA> --root /Volumes/JCV-Projects/runtime/live-edit/content/courses
+  python3 live_root.py verify  --root /Volumes/JCV-Projects/runtime/live-edit/content/courses [--commit <基準 SHA>]
+  python3 live_root.py install --source <repo> --commit <已審 SHA> --dest /Volumes/JCV-Projects/runtime/live-edit/course-adapters/courses [--node <node 絕對路徑>]
 
 init：從 source 完整 clone（保留真實歷史），在 commit 上開 live 分支，放 LIVE-GUIDE.md 並 commit。
       根已存在時絕不覆蓋：只回報狀態（ok／dirty／divergent／not_git…），exit 非零的情況不做任何寫入。
@@ -37,6 +37,9 @@ INSTALL_PATHS = ["package.json", "package-lock.json", "live-edit", "scripts/cour
 INSTALL_EXCLUDES = [COURSE_REL + "/" + d for d in ("完整備課網站驗收", "industry-map", "industry-map-rotation", "archive")]
 # 產生器讀的 9/20 研究原始資料（只取 JSON），另外一包。
 INSTALL_RESEARCH = ":(glob)" + COURSE_REL + "/完整備課網站驗收/*/research/**/*.json"
+DEFAULT_NODE = "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node"
+DEFAULT_SCRATCH = "/Volumes/JCV-Projects/runtime/live-edit/course-site/scratch"
+DEFAULT_PLAYWRIGHT_BROWSERS = "/Volumes/JCV-Projects/cache/ms-playwright"
 
 
 def git(args, cwd=None, check=True):
@@ -189,11 +192,16 @@ def cmd_install(a):
                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if p.returncode:
             return out(14, error="npm_ci_failed", tail=p.stdout.decode("utf-8", "replace")[-400:])
-        runtime = {"node": node, "installed_from": a.commit}
-        if a.scratch:
-            runtime["scratch"] = os.path.expanduser(a.scratch)
-        if a.browsers:
-            runtime["playwright_browsers"] = os.path.expanduser(a.browsers)
+        scratch = os.path.expanduser(a.scratch or DEFAULT_SCRATCH)
+        browsers = os.path.expanduser(a.browsers or DEFAULT_PLAYWRIGHT_BROWSERS)
+        if not os.path.isabs(scratch) or not os.path.isabs(browsers):
+            return out(64, error="runtime_paths_must_be_absolute")
+        runtime = {
+            "node": node,
+            "scratch": scratch,
+            "playwright_browsers": browsers,
+            "installed_from": a.commit,
+        }
         (tree / "live-edit" / "runtime.json").write_text(json.dumps(runtime, indent=2) + "\n", "utf-8")
         os.rename(tree, release)
     finally:
@@ -221,9 +229,9 @@ def main(argv=None):
     p.add_argument("--source", required=True)
     p.add_argument("--commit", required=True)
     p.add_argument("--dest", required=True)
-    p.add_argument("--node", required=True)
-    p.add_argument("--scratch")
-    p.add_argument("--browsers")
+    p.add_argument("--node", default=DEFAULT_NODE)
+    p.add_argument("--scratch", default=DEFAULT_SCRATCH)
+    p.add_argument("--browsers", default=DEFAULT_PLAYWRIGHT_BROWSERS)
     a = ap.parse_args(argv)
     try:
         return {"init": cmd_init, "verify": cmd_verify, "install": cmd_install}[a.cmd](a)
