@@ -90,7 +90,7 @@ export function createGateway({site, install, verify = createVerifier(credential
       // 只比對路徑字串；不做 URL 正規化、不落到檔案系統。瀏覽器會把中文檔名百分比編碼，只做一次嚴格解碼。
       const route = site.routes.get(`${req.method} ${rawPath}`) ?? site.routes.get(`${req.method} ${decodedPath(rawPath)}`);
       if (!route) return send(res, 404, '找不到頁面');
-      if (route.access === 'login' && !verify(route.realm, req.headers.authorization)) {
+      if (route.access === 'login' && !verify(route.realms ?? route.realm, req.headers.authorization)) {
         return send(res, 401, '需要登入', {'www-authenticate': `Basic realm="jcv-${route.realm}", charset="UTF-8"`});
       }
       if (route.kind === 'redirect') return send(res, 302, '', {location: route.location});

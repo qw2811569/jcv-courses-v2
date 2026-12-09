@@ -320,7 +320,9 @@
     }
   ],
   "map": {
-    "realm": "industry-map",
+    "realm": "presenter",
+    "acceptRealms": ["presenter", "host"],
+    "acceptRealmsNote": "地圖登入沿用課程站的講者／主持台帳密（同一份 credentials.json），本人 12/9 裁示；industry-map realm 不再用於地圖。",
     "files": {
       "/industry-map/": "index.html",
       "/industry-map/index.html": "index.html",

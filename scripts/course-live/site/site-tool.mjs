@@ -5,6 +5,7 @@
 //   rollback  --config <cfg> --root runtime [--to <release id>]   遊戲／翻頁執行版維運回退（教材不在此回退）
 //   status    --config <cfg>
 //   credential --config <cfg> --realm <realm> --user <name>  （密碼從 stdin 第一行讀，不回顯）
+//   credential-remove --config <cfg> --realm <realm> --user <name>  刪帳號（驗收暫時帳號用）
 //   launchd   --config <cfg> --out <dir>                   產生 plist
 //   health    --config <cfg>                               只讀探針（經 gateway）
 import fs from 'node:fs';
@@ -12,7 +13,7 @@ import http from 'node:http';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadInstallConfig, loadSiteConfig, servicePort} from './config.mjs';
-import {addCredential, credentialsPath} from './credentials.mjs';
+import {addCredential, credentialsPath, removeCredential} from './credentials.mjs';
 import {LABEL_PREFIX, renderPlist, UNITS} from './launchd.mjs';
 import {publish, qr} from './publish.mjs';
 import {currentId, readState, rollback, SiteError} from './release.mjs';
@@ -137,6 +138,11 @@ async function main(argv) {
     addCredential(credentialsPath(install), a.realm, a.user, input, site.realms);
     console.log(JSON.stringify({ok: true, realm: a.realm, user: a.user}));
     return 0;
+  }
+  if (command === 'credential-remove') {
+    const removed = removeCredential(credentialsPath(install), a.realm, a.user, site.realms);
+    console.log(JSON.stringify({ok: removed, realm: a.realm, user: a.user, removed}));
+    return removed ? 0 : 1;
   }
   if (command === 'launchd') {
     if (!a.out || !path.isAbsolute(a.out)) throw Error('--out must be absolute');

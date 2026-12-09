@@ -64,9 +64,12 @@ export function loadSiteConfig(file = path.join(SITE_DIR, 'site-config.json')) {
     }
   }
   if (!Object.hasOwn(config.realms, config.map.realm)) fail('map realm missing');
+  // 地圖可接受多個 realm 的帳密（同一份 credentials.json）；挑戰用 map.realm，讓已登入講者頁的瀏覽器直接帶上。
+  const mapRealms = config.map.acceptRealms ?? [config.map.realm];
+  if (!Array.isArray(mapRealms) || !mapRealms.length || !mapRealms.includes(config.map.realm) || mapRealms.some(r => !Object.hasOwn(config.realms, r))) fail('map acceptRealms invalid');
   for (const [route, file] of Object.entries(config.map.files)) {
     if (!route.startsWith('/industry-map/')) fail(`bad map route ${route}`);
-    for (const method of ['GET', 'HEAD']) add(method, route, {kind: 'map', file, access: 'login', realm: config.map.realm});
+    for (const method of ['GET', 'HEAD']) add(method, route, {kind: 'map', file, access: 'login', realm: config.map.realm, realms: [...mapRealms]});
   }
   // 公開入口只有 /invest-class/ 與 /industry-map/（Ops 18200 依此分流）；根層其他路徑一律不收。
   for (const key of routes.keys()) {

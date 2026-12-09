@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {CODE_ROOT, DEFAULT_OPS_LOCK_PATH, loadInstallConfig, servicePort, SITE_DIR} from '../config.mjs';
-import {addCredential, credentialsPath} from '../credentials.mjs';
+import {CODE_ROOT, DEFAULT_OPS_LOCK_PATH, loadInstallConfig, loadSiteConfig, servicePort, SITE_DIR} from '../config.mjs';
+import {addCredential, credentialsPath, removeCredential} from '../credentials.mjs';
 import {createGateway} from '../gateway.mjs';
 import {renderPlist, UNITS} from '../launchd.mjs';
 import {publish, qr, QR_DIR} from '../publish.mjs';
@@ -15,7 +16,7 @@ import {rewriteLegacyUrls} from '../rewrite.mjs';
 import {packageRuntime} from '../runtime.mjs';
 import {startService} from '../services.mjs';
 import {HEALTH, health, runOp} from '../site-tool.mjs';
-import {allowPublishInThisProcess, basic, close, commitAll, git, gitHead, makeRoots, PUBLIC_HOST, request, seedContent, site, writeBuild} from './helpers.mjs';
+import {allowPublishInThisProcess, basic, close, commitAll, git, gitHead, listen, makeRoots, PUBLIC_HOST, request, seedContent, site, writeBuild} from './helpers.mjs';
 
 // 合成「重新 build」：成品內容不變，收據改綁目前 HEAD。
 function rebuildAll(root) {
@@ -387,8 +388,13 @@ test('gateway end to end: static, games, presenter, login gates, publish switch,
     for (const route of ['/invest-class/materials/%E6%8B%9B', '/invest-class/materials/%2e%2e%2frelease.json', '/invest-class/materials/%ZZ.pdf', '/invest-class/materials/brochure-2026-09-20%2Epdf']) assert.equal((await request(gw, {path: route})).status, 404, route);
 
     // 地圖：匿名 401；登入後沒有核准快照 → 503（不以 demo 代替）
-    assert.equal((await get('/industry-map/')).status, 401);
-    assert.equal((await get('/industry-map/', {headers: {authorization: basic('map', 'map-pass-123456')}})).status, 503);
+    // 12/9 本人：地圖沿用課程站講者／主持台帳密（同一份 credentials.json），舊 industry-map 帳號不再能進地圖。
+    const anonMap = await get('/industry-map/');
+    assert.equal(anonMap.status, 401);
+    assert.match(anonMap.headers['www-authenticate'], /realm="jcv-presenter"/);
+    assert.equal((await get('/industry-map/', {headers: {authorization: basic('teacher', 'presenter-pass-123')}})).status, 503);
+    assert.equal((await get('/industry-map/', {headers: {authorization: basic('host', 'host-pass-12345')}})).status, 503);
+    assert.equal((await get('/industry-map/', {headers: {authorization: basic('map', 'map-pass-123456')}})).status, 401);
 
     // 發布切換即時生效；缺檔發布失敗仍服務舊版
     const built = name => fs.readFileSync(path.join(roots.dirs.content, 'live-build/student-pages', name));
@@ -762,4 +768,51 @@ test('oauth static pages: strict CSP, anonymous GET/HEAD 200, contactEmail valid
       assert.throws(() => loadInstallConfig(badCfg), /contactEmail/);
     }
   } finally { await close(gateway); }
+});
+
+test("地圖登入與課程站登入讀同一份 credentials.json：暫時帳號加進講者 realm 後地圖與講者頁都過，刪掉後立即 401（gateway 預設快取）", async () => {
+  const roots = await makeRoots();
+  const file = credentialsPath(roots.install);
+  addCredential(file, 'presenter', 'teacher', 'presenter-pass-123', site.realms);
+  addCredential(file, 'host', 'teacher', 'host-pass-123456', site.realms);
+  const gateway = createGateway({site, install: roots.install});
+  gateway.port = roots.ports.gateway;
+  await listen(gateway);
+  try {
+    const get = (route, auth) => request(gateway.port, {path: route, host: `127.0.0.1:${gateway.port}`, headers: auth ? {authorization: auth} : {}});
+    const tmp = basic('tmp-proof', 'tmp-proof-pass-123');
+    assert.equal((await get('/industry-map/', tmp)).status, 401);
+    addCredential(file, 'presenter', 'tmp-proof', 'tmp-proof-pass-123', site.realms);
+    assert.equal((await get('/industry-map/', tmp)).status, 503, '登入過了；沒有核准快照所以 503');
+    assert.equal((await get('/invest-class/presenter-sync/deck.html', tmp)).status !== 401, true);
+    assert.equal(removeCredential(file, 'presenter', 'tmp-proof', site.realms), true);
+    assert.equal((await get('/industry-map/', tmp)).status, 401, '刪掉後不靠快取放行');
+    assert.equal((await get('/invest-class/presenter-sync/deck.html', tmp)).status, 401);
+    // 同名帳號在講者與主持台：主持台密碼也能進地圖
+    assert.equal((await get('/industry-map/', basic('teacher', 'host-pass-123456'))).status, 503);
+    assert.equal((await get('/industry-map/', basic('teacher', 'presenter-pass-123'))).status, 503);
+  } finally { await close(gateway); }
+});
+
+test('site-tool credential-remove：成功、不存在、未知 realm、缺 user；輸出不含雜湊', async () => {
+  const roots = await makeRoots();
+  addCredential(credentialsPath(roots.install), 'presenter', 'tmp-proof', 'tmp-proof-pass-123', site.realms);
+  const cli = (...args) => spawnSync(process.execPath, [path.join(SITE_DIR, 'site-tool.mjs'), 'credential-remove', '--config', roots.configFile, ...args], {encoding: 'utf8'});
+  const ok = cli('--realm', 'presenter', '--user', 'tmp-proof');
+  assert.equal(ok.status, 0); assert.deepEqual(JSON.parse(ok.stdout), {ok: true, realm: 'presenter', user: 'tmp-proof', removed: true});
+  assert.ok(!/hash|salt/.test(ok.stdout + ok.stderr));
+  const again = cli('--realm', 'presenter', '--user', 'tmp-proof');
+  assert.equal(again.status, 1); assert.equal(JSON.parse(again.stdout).removed, false);
+  assert.equal(cli('--realm', 'nope', '--user', 'tmp-proof').status, 2);
+  assert.equal(cli('--realm', 'presenter').status, 2);
+});
+
+test('map.acceptRealms 不合法就拒絕載入站台設定', () => {
+  const base = JSON.parse(fs.readFileSync(path.join(SITE_DIR, 'site-config.json'), 'utf8'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'map-realms-'));
+  for (const acceptRealms of [[], ['host'], ['presenter', 'nope'], 'presenter']) {
+    const file = path.join(dir, 'site-config.json');
+    fs.writeFileSync(file, JSON.stringify({...base, map: {...base.map, acceptRealms}}));
+    assert.throws(() => loadSiteConfig(file), /map acceptRealms invalid/, JSON.stringify(acceptRealms));
+  }
 });
