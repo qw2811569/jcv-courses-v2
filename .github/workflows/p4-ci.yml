@@ -8,10 +8,10 @@ on:
       runner:
         description: Explicit runner override (hosted consumes GitHub minutes)
         type: choice
-        options: [self-hosted, hosted]
-        default: self-hosted
+        options: [hosted, self-hosted]
+        default: hosted
   push:
-    branches: [chore/p4-sync-20261015]
+    branches: [migration/standalone-20261007]
 
 permissions:
   contents: read
