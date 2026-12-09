@@ -3,15 +3,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import {fileURLToPath} from 'node:url';
 import {applyV2,freshState,leaderboardV2,loadMarketV2,publicStateV2,RULES,selfViewV2,validateStateV2} from './engine.mjs';
 import {BASE,createV2Server} from './server.mjs';
 
+const here=path.dirname(fileURLToPath(import.meta.url));
+const baseScenario=JSON.parse(fs.readFileSync(path.join(here,'scenario-v2.json'),'utf8'));
 const HOST='synthetic-v2-host-token-longer-than-24';
 function fixture(){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'929-v2-'));
   const bars=Array.from({length:25},(_,i)=>{const date=new Date(Date.UTC(2020,0,1+i)).toISOString().slice(0,10);const open=50+i*2,close=open+1;return {date,open,high:close+1,low:open-1,close,volumeShares:1000000+i*10000};});
   const cards=i=>Object.fromEntries(['good','bad'].map((direction,j)=>{const b=bars[1+i*4+j],execution=bars[2+i*4+j];return [direction,{id:`${direction}-${i}`,direction,levelLabel:direction==='good'?'樂觀':'擔憂',publishedAt:`${b.date}T17:00:00+08:00`,playHeadline:direction==='good'?`產業需求傳出增加第${i+1}輪`:`市場傳聞第${i+1}輪`,playBody:direction==='good'?'產業消息受到關注。':'有人傳出市場限制，尚未核實。',category:direction==='good'?'產業':'傳聞',verificationResult:direction==='good'?'有資料可查':'當時未證實',sourceUrl:'https://example.org/source',sourceType:'media',reference:{date:b.date,close:b.close},execution:{date:execution.date,open:execution.open,close:execution.close}}];}));
-  const scenario={schema:'stock-game-branches/2',ticker:'9999',name:'合成公司',pricePolicy:'synthetic',corporateActionPolicy:'none',costPolicy:'zero',initialMark:{date:bars[0].date,close:bars[0].close},rounds:Array.from({length:5},(_,i)=>({cards:cards(i)})),finalMark:{date:bars[24].date,close:bars[24].close}};
+  const scenario={schema:'stock-game-branches/2',ticker:'9999',name:'合成公司',pricePolicy:'synthetic',corporateActionPolicy:'none',costPolicy:'zero',settings:structuredClone(baseScenario.settings),text:structuredClone(baseScenario.text),initialMark:{date:bars[0].date,close:bars[0].close},rounds:Array.from({length:5},(_,i)=>({cards:cards(i)})),finalMark:{date:bars[24].date,close:bars[24].close}};
   const sf=path.join(dir,'scenario.json'),of=path.join(dir,'ohlc.json');fs.writeFileSync(sf,JSON.stringify(scenario));fs.writeFileSync(of,JSON.stringify({ticker:'9999',bars}));
   return {dir,bars,scenario,sf,of,market:loadMarketV2({scenarioFile:sf,ohlcFile:of}),close:()=>fs.rmSync(dir,{recursive:true,force:true})};
 }
@@ -22,15 +25,15 @@ function ready(m){let s=freshState();s=player(s,m,'甲','a');s=player(s,m,'乙',
 test('reset replaces a legacy state without carrying poolLots into the new lobby',()=>{const f=fixture();try{const previous={...ready(f.market),poolLots:10},reset=action(previous,f.market,'host','reset',{confirm:'重新開局'});assert.deepEqual(reset,{...freshState(),revision:previous.revision+1});assert.ok(!('poolLots' in reset));}finally{f.close();}});
 
 test('scenario gate verifies every branch, next session, initial cash and chronology',()=>{const f=fixture();try{
-  const edited=structuredClone(f.scenario);edited.rounds[3].cards.bad.execution.open+=.25;fs.writeFileSync(f.sf,JSON.stringify(edited));assert.throws(()=>loadMarketV2({scenarioFile:f.sf,ohlcFile:f.of}),/differs from OHLC/);
-  edited.rounds[3].cards.bad.execution.open=f.scenario.rounds[3].cards.bad.execution.open;edited.rounds[3].cards.bad.execution.date=f.bars[18].date;fs.writeFileSync(f.sf,JSON.stringify(edited));assert.throws(()=>loadMarketV2({scenarioFile:f.sf,ohlcFile:f.of}),/differs from OHLC|decision-day open/);
-  edited.rounds[3].cards.bad.execution=f.scenario.rounds[3].cards.bad.execution;edited.initialMark.close=200;fs.writeFileSync(f.sf,JSON.stringify(edited));assert.throws(()=>loadMarketV2({scenarioFile:f.sf,ohlcFile:f.of}),/differs from OHLC/);
+  const edited=structuredClone(f.scenario);edited.rounds[3].cards.bad.execution.open+=.25;fs.writeFileSync(f.sf,JSON.stringify(edited));assert.throws(()=>loadMarketV2({scenarioFile:f.sf,ohlcFile:f.of}),/與股價檔（.*）不符/);
+  edited.rounds[3].cards.bad.execution.open=f.scenario.rounds[3].cards.bad.execution.open;edited.rounds[3].cards.bad.execution.date=f.bars[18].date;fs.writeFileSync(f.sf,JSON.stringify(edited));assert.throws(()=>loadMarketV2({scenarioFile:f.sf,ohlcFile:f.of}),/與股價檔（.*）不符|參照日／成交日與發布時間不符/);
+  edited.rounds[3].cards.bad.execution=f.scenario.rounds[3].cards.bad.execution;edited.initialMark.close=200;fs.writeFileSync(f.sf,JSON.stringify(edited));assert.throws(()=>loadMarketV2({scenarioFile:f.sf,ohlcFile:f.of}),/與股價檔（.*）不符/);
 }finally{f.close();}});
 
 test('four-factor labels are validated but hidden until the final reveal',()=>{const f=fixture();try{
   const marked=structuredClone(f.scenario);marked.rounds[0].cards.good.factors=['缺'];marked.rounds[0].cards.good.factorTag='缺？';marked.rounds[0].cards.good.factorRead='交期還要確認';marked.rounds[0].cards.good.playBody='合成供給短缺消息';fs.writeFileSync(f.sf,JSON.stringify(marked));
   const market=loadMarketV2({scenarioFile:f.sf,ohlcFile:f.of});let s=ready(market);s=action(s,market,s.mainId,'choice',{cardId:'good-0'});const open=publicStateV2(s,market);assert.ok(!('factors' in open.card)&&!('factorTag' in open.card));assert.ok(!JSON.stringify(open).includes('交期還要確認'));
-  marked.rounds[0].cards.good.factors=['缺','缺'];fs.writeFileSync(f.sf,JSON.stringify(marked));assert.throws(()=>loadMarketV2({scenarioFile:f.sf,ohlcFile:f.of}),/invalid factor tags/);
+  marked.rounds[0].cards.good.factors=['缺','缺'];fs.writeFileSync(f.sf,JSON.stringify(marked));assert.throws(()=>loadMarketV2({scenarioFile:f.sf,ohlcFile:f.of}),/factors 格式不合法/);
 }finally{f.close();}});
 
 test('all 32 branch paths advance with nonnegative accounts and use the next trading day after round five',()=>{const f=fixture();try{for(let mask=0;mask<32;mask++){let s=ready(f.market);const main=s.mainId;assert.equal(s.players.find(p=>p.id===main).lots,10);assert.equal(s.players.find(p=>p.id===main).cashCents,RULES.mainCashCents);assert.ok(s.players.filter(p=>p.id!==main).every(p=>p.cashCents===RULES.initialCents));for(let k=0;k<5;k++){const direction=mask&(1<<k)?'bad':'good';s=action(s,f.market,main,'choice',{cardId:`${direction}-${k}`});s=action(s,f.market,'host','lock');s=action(s,f.market,'host','settle');assert.ok(s.players.every(p=>p.cashCents>=0&&p.lots>=0));assert.equal(s.rounds[k].result.open,f.scenario.rounds[k].cards[direction].execution.open);s=action(s,f.market,'host',k===4?'finish':'next');}assert.equal(s.phase,'finished');const view=publicStateV2(s,f.market),board=view.leaderboard;assert.equal(board.length,3);assert.equal(view.reveal.finalMark.date,f.bars.find(b=>b.date>f.scenario.rounds.at(-1).cards[mask&(1<<4)?'bad':'good'].execution.date).date);assert.equal(view.reveal.priceHistory.at(-1).date,view.reveal.finalMark.date);}}finally{f.close();}});
