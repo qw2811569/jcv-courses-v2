@@ -4,12 +4,15 @@
   python3 live_root.py init    --source <repo 路徑或 URL> --commit <已審 SHA> --root /Volumes/JCV-Projects/runtime/live-edit/content/courses
   python3 live_root.py verify  --root /Volumes/JCV-Projects/runtime/live-edit/content/courses [--commit <基準 SHA>]
   python3 live_root.py install --source <repo> --commit <已審 SHA> --dest /Volumes/JCV-Projects/runtime/live-edit/course-adapters/courses [--node <node 絕對路徑>]
+  python3 live_root.py prepare --source-dir <乾淨匯出> --release-dir <runtime_root>/releases/<sha> --sha <已審 SHA> [--node …]
 
 init：從 source 完整 clone（保留真實歷史），在 commit 上開 live 分支，放 LIVE-GUIDE.md 並 commit。
       根已存在時絕不覆蓋：只回報狀態（ok／dirty／divergent／not_git…），exit 非零的情況不做任何寫入。
 verify：只讀檢查（git 指令都加 -c core.fsmonitor= -c core.hooksPath=/dev/null）。
 install：git archive 已審 SHA 的必要路徑到 <dest>/releases/<sha>，npm ci --ignore-scripts，
          寫 live-edit/runtime.json，再把 <dest>/current 換成新版；舊版保留可退回。
+prepare：CD-2 拉取式 CD 用。從 cd_puller 匯出的乾淨原始碼複製與 install 相同的路徑，npm ci，寫 runtime.json；
+         只建 release 目錄，不碰 current（切換由 cd-release.mjs activate 做）。
 不 push、不改任何遠端、不碰開發 repo 的工作樹。輸出一行 JSON。
 """
 
@@ -167,6 +170,10 @@ def cmd_install(a):
     if not dest.is_absolute():
         return out(64, error="dest_must_be_absolute")
     release = dest / "releases" / a.commit
+    # CD-2 切換後舊 current 指向 CD 的 runtime_root/current；這時 install 會把它換回舊目錄（等於退回切換），一律拒絕。
+    cur = dest / "current"
+    if cur.is_symlink() and Path(os.readlink(cur)).parent != dest / "releases":
+        return out(66, error="current_managed_by_cd", current=os.readlink(cur))
     if release.exists():
         return out(13, error="release_exists", release=str(release))
     (dest / "releases").mkdir(parents=True, exist_ok=True)
@@ -215,6 +222,73 @@ def cmd_install(a):
                adapter=str(current / "live-edit" / "adapter.py"))
 
 
+def _prepare_ignore(source):
+    """copytree ignore：沿用 INSTALL_EXCLUDES（相對 source 的路徑）。"""
+    excluded = {os.path.normpath(os.path.join(source, x)) for x in INSTALL_EXCLUDES}
+
+    def ignore(directory, names):
+        return {n for n in names if os.path.normpath(os.path.join(directory, n)) in excluded}
+    return ignore
+
+
+def cmd_prepare(a):
+    if not sha_ok(a.sha):
+        return out(64, error="commit_must_be_full_sha")
+    node = a.node
+    if not node or not os.path.isabs(node) or not os.access(node, os.X_OK):
+        return out(64, error="node_must_be_absolute_executable")
+    source = Path(a.source_dir)
+    release = Path(a.release_dir)
+    if not source.is_absolute() or not release.is_absolute():
+        return out(64, error="paths_must_be_absolute")
+    if source.is_symlink() or not source.is_dir() or (source / ".git").exists():
+        return out(64, error="source_dir_must_be_clean_export")
+    # 一般版目錄名＝完整 SHA；HA 第一次切換用 bootstrap-<sha12>（同 CD-1），避免日後 CD 撞到已存在的 releases/<sha>。
+    if release.name not in (a.sha, "bootstrap-" + a.sha[:12]) or release.parent.name != "releases":
+        return out(64, error="release_dir_must_be_releases_sha")
+    if os.path.lexists(release):
+        return out(13, error="release_exists", release=str(release))
+    release.parent.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix="." + a.sha[:12] + "-", dir=str(release.parent)))
+    try:
+        tree = tmp / "tree"
+        tree.mkdir()
+        for rel in INSTALL_PATHS:
+            src = source / rel
+            if src.is_symlink():
+                os.symlink(os.readlink(src), tree / rel)
+            elif src.is_dir():
+                shutil.copytree(src, tree / rel, symlinks=True, ignore=_prepare_ignore(str(source)))
+            elif src.is_file():
+                (tree / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, tree / rel)
+            else:
+                return out(65, error="missing_install_path", path=rel)
+        pattern = INSTALL_RESEARCH.split(":(glob)", 1)[1]
+        for src in sorted(source.glob(pattern)):
+            if src.is_symlink() or not src.is_file():
+                continue
+            rel = src.relative_to(source)
+            (tree / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, tree / rel)
+        npm = Path(node).parent / "npm"
+        env = {"PATH": str(Path(node).parent) + ":/usr/bin:/bin", "HOME": os.environ.get("HOME", "")}
+        p = subprocess.run([str(npm), "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=str(tree), env=env,
+                           stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if p.returncode:
+            return out(14, error="npm_ci_failed", tail=p.stdout.decode("utf-8", "replace")[-400:])
+        scratch = os.path.expanduser(a.scratch or DEFAULT_SCRATCH)
+        browsers = os.path.expanduser(a.browsers or DEFAULT_PLAYWRIGHT_BROWSERS)
+        if not os.path.isabs(scratch) or not os.path.isabs(browsers):
+            return out(64, error="runtime_paths_must_be_absolute")
+        runtime = {"node": node, "scratch": scratch, "playwright_browsers": browsers, "installed_from": a.sha}
+        (tree / "live-edit" / "runtime.json").write_text(json.dumps(runtime, indent=2) + "\n", "utf-8")
+        os.rename(tree, release)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return out(0, release=str(release), installed_from=a.sha)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -232,9 +306,16 @@ def main(argv=None):
     p.add_argument("--node", default=DEFAULT_NODE)
     p.add_argument("--scratch", default=DEFAULT_SCRATCH)
     p.add_argument("--browsers", default=DEFAULT_PLAYWRIGHT_BROWSERS)
+    p = sub.add_parser("prepare")
+    p.add_argument("--source-dir", required=True)
+    p.add_argument("--release-dir", required=True)
+    p.add_argument("--sha", required=True)
+    p.add_argument("--node", default=DEFAULT_NODE)
+    p.add_argument("--scratch", default=DEFAULT_SCRATCH)
+    p.add_argument("--browsers", default=DEFAULT_PLAYWRIGHT_BROWSERS)
     a = ap.parse_args(argv)
     try:
-        return {"init": cmd_init, "verify": cmd_verify, "install": cmd_install}[a.cmd](a)
+        return {"init": cmd_init, "verify": cmd_verify, "install": cmd_install, "prepare": cmd_prepare}[a.cmd](a)
     except RuntimeError as e:
         return out(20, error="git_or_io_failed", detail=str(e)[:300])
 
