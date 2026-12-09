@@ -8,22 +8,22 @@ on:
       runner:
         description: Explicit runner override (hosted consumes GitHub minutes)
         type: choice
-        options: [self-hosted, hosted]
-        default: self-hosted
+        options: [hosted, self-hosted]
+        default: hosted
   push:
-    branches: [chore/p4-sync-20261015]
+    branches: [migration/standalone-20261007]
 
 permissions:
   contents: read
 
 concurrency:
   group: p4-ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quick-checks:
     # Fork PRs always use hosted; dispatch overrides the repo variable.
-    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 'ubuntu-24.04' || fromJSON('["self-hosted","jcv-ci-1","p4"]') }}
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 'ubuntu-24.04' || fromJSON('["self-hosted","jcv-ci-1","p4"]') }}
     outputs:
       imap-changed: ${{ steps.changes.outputs.imap }}
     timeout-minutes: 10
@@ -78,9 +78,9 @@ jobs:
     needs: quick-checks
     if: needs.quick-checks.outputs.imap-changed == 'true'
     # Fork PRs always use hosted; dispatch overrides the repo variable.
-    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 'ubuntu-24.04' || fromJSON('["self-hosted","jcv-ci-1","p4"]') }}
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 'ubuntu-24.04' || fromJSON('["self-hosted","jcv-ci-1","p4"]') }}
     # Allow cold hosted OS/browser setup; keep self-hosted under 30 min on the shared 4-core runner.
-    timeout-minutes: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 25 || 30 }}
+    timeout-minutes: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 25 || 30 }}
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       TZ: Asia/Taipei
@@ -92,42 +92,73 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - name: Check public-snapshot excluded IMAP inputs
+        id: imap_inputs
+        run: |
+          missing=""
+          for path in \
+            'lecture/新手投資講座/industry-map/lib/packet-projector.mjs' \
+            'lecture/新手投資講座/industry-map/lib/packet-projector.test.mjs' \
+            'lecture/新手投資講座/industry-map/lib/valuation-math.mjs' \
+            'lecture/新手投資講座/industry-map/lib/valuation-math.test.mjs' \
+            'lecture/新手投資講座/industry-map/render/charts.mjs' \
+            'lecture/新手投資講座/industry-map/render/charts.test.mjs'; do
+            if [ ! -f "$path" ]; then
+              missing="${missing}${missing:+, }$path"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice::IMAP tests skipped: licensed/third-party inputs excluded from public snapshot (missing: $missing; see .gitignore lines 54-59 and docs/ops/2026-11-14-public-readiness-inventory.md)"
+            echo 'available=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: steps.imap_inputs.outputs.available == 'true'
         with:
           node-version: '24'
           cache: npm
       - name: Install locked dependencies without lifecycle scripts
+        if: steps.imap_inputs.outputs.available == 'true'
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install Chromium, OS dependencies and CJK fonts on hosted
-        if: runner.environment == 'github-hosted'
+        if: steps.imap_inputs.outputs.available == 'true' && runner.environment == 'github-hosted'
         run: npx --no-install playwright install --with-deps chromium
       - name: Install Chromium only on self-hosted
-        if: runner.environment != 'github-hosted'
+        if: steps.imap_inputs.outputs.available == 'true' && runner.environment != 'github-hosted'
         run: npx --no-install playwright install chromium
       - name: Check historical boundary receipts before tests
+        if: steps.imap_inputs.outputs.available == 'true'
         run: git diff --exit-code HEAD -- 'migration/industry-map/page-v3-preview/boundary-*-receipt.json'
       - name: Run offline IMAP fixtures and Chromium checks
+        if: steps.imap_inputs.outputs.available == 'true'
         run: npm run test:imap
       - name: Run offline monitor fake transport tests
+        if: steps.imap_inputs.outputs.available == 'true'
         run: node --test --test-concurrency=1 scripts/imap/monitor.test.mjs scripts/imap/production-monitor.test.mjs scripts/imap/monitor-reader.test.mjs
       - name: Run standalone monitor package and permission controls
+        if: steps.imap_inputs.outputs.available == 'true'
         run: python3 scripts/imap/monitor-package.test.py
       - name: Run offline release bundle dependency tests
+        if: steps.imap_inputs.outputs.available == 'true'
         run: python3 -B scripts/imap/test-release-bundle-dependencies.py
       - name: Run offline season readiness tests
+        if: steps.imap_inputs.outputs.available == 'true'
         run: node --test --test-concurrency=1 scripts/imap/season-readiness.test.mjs
       - name: Run offline candidate preflight scan tests
+        if: steps.imap_inputs.outputs.available == 'true'
         run: python3 -B scripts/imap/test-preflight-candidate.py
       - name: Run offline JC-91 universe removal probe tests
+        if: steps.imap_inputs.outputs.available == 'true'
         run: node --test --test-isolation=none scripts/imap/probe-universe-removal.test.mjs
       - name: Check historical boundary receipts after tests
-        if: always()
+        if: always() && steps.imap_inputs.outputs.available == 'true'
         run: git diff --exit-code HEAD -- 'migration/industry-map/page-v3-preview/boundary-*-receipt.json'
 
   games-node20:
     needs: quick-checks
     # Fork PRs always use hosted; dispatch overrides the repo variable.
-    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && github.event.inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 'ubuntu-24.04' || fromJSON('["self-hosted","jcv-ci-1","p4"]') }}
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'workflow_dispatch' && inputs.runner == 'hosted' || github.event_name != 'workflow_dispatch' && vars.CI_HOSTED_AVAILABLE == 'true') && 'ubuntu-24.04' || fromJSON('["self-hosted","jcv-ci-1","p4"]') }}
     timeout-minutes: 10
     env:
       TZ: Asia/Taipei
