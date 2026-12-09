@@ -35,7 +35,7 @@ if(VIEW==='host'&&hostToken)show('host-help',false);
 async function call(route,{token,body}={}){const response=await fetch(API+route,{method:body?'POST':'GET',cache:'no-store',headers:{...(token?{authorization:`Bearer ${token}`}:{}) ,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});const result=await response.json();if(!response.ok)throw Object.assign(Error(result.error??'連線失敗'),{status:response.status});return result;}
 const version=()=>({expectedRevision:state.revision,round:state.round,phase:state.phase});
 async function submit(route,body,token){if(busy)return;busy=true;try{const result=await call(route,{body,token});state=result.state;me=result.me??me;hostChoices=result.choices??null;hostError='';render();set('receipt','已送出。');}catch(e){set('receipt',e.message);set('status',e.message);}finally{busy=false;}}
-function render(){if(!state)return;set('status',`${PHASE_LABEL[state.phase]??state.phase}｜${state.playerCount} 人`);set('round',state.round?`第 ${state.round} / ${state.roundCount} 輪`:'等待加入');
+function render(){if(!state)return;if(!['order','locked'].includes(state.phase))hostError='';set('status',`${PHASE_LABEL[state.phase]??state.phase}｜${state.playerCount} 人`);set('round',state.round?`第 ${state.round} / ${state.roundCount} 輪`:'等待加入');
   if(VIEW==='projection'){show('join',state.phase==='lobby');renderOrderClock();}
   if(VIEW==='player'){show('join',!me);show('game',!!me);if(me){set('account',`${me.nickname}｜${me.isMain?'主力（可保密身分）':'玩家'}｜現金 ${money(me.cashCents)}｜持股 ${position(me.shares)}｜總資產 ${money(me.wealthCents)}｜已成交 ${me.actionsUsed} 次`);const trade=me.trades?.at(-1);set('trade-receipt',trade&&trade.round===state.round&&['settled','finished'].includes(state.phase)?`本輪${trade.action==='buy'?'買進':'賣出'}：申請 ${position(trade.requestedShares)}，${trade.filledShares?`成交 ${position(trade.filledShares)}${trade.filledShares<trade.requestedShares?'（部分成交）':''}`:'未成交，帳戶不變'}。`:null);show('choices',state.phase==='choose'&&me.isMain);const choices=$('choice-buttons');choices.replaceChildren();for(const c of me.choices??[]){const b=elem('button',`${c.direction==='good'?'好消息':'壞消息'}｜${c.levelLabel}`);b.onclick=()=>submit('main/choice',{...version(),cardId:c.id},playerToken);choices.append(b);}}}
   show('news',!!state.card);if(state.card){show('factors',false);set('headline',state.card.headline);set('body',state.card.body);if($('price'))$('price').classList.toggle('timing-warning',state.card.intradayReplay);set('price',`${state.card.intradayReplay?'⚠️ 此開盤價早於盤中消息，僅供歷史回看。 ':''}下單時提供${state.card.decisionTiming}開盤價 ${state.card.decisionOpen} 元；上一個已知收盤 ${state.card.referenceClose} 元。${state.gapSessions===null?'':`距上輪收盤 ${state.gapSessions} 個交易日：${state.previousClose} → ${state.card.referenceClose} 元。`}此價是歷史情境提示，盤中發文時開盤已過，盤後發文時次日開盤尚未發生。`);show('order-form',VIEW==='player'&&state.phase==='order');}
@@ -73,7 +73,7 @@ function renderMainPath(box,rounds){
   wrap.append(list,elem('p','每輪主力從兩張剪報挑一張給全班看；紅框是主力實際選的，淡色是「如果選另一張」的對照。','main-path-note'));box.append(wrap);
 }
 function renderReveal(){
-  show('reveal',Boolean(state.reveal));if(!state.reveal)return;
+  show('reveal',Boolean(state.reveal));if(!state.reveal){set('reveal-title','');for(const id of ['reveal-cards','chart'])$(id)?.replaceChildren();return;}
   const r=state.reveal;
   set('reveal-title',`${r.name}（${r.ticker}）｜主力是「${r.mainNickname}」｜第十輪成交後下一交易日 ${r.finalMark.date} 收盤 ${r.finalMark.close} 元。`);
   const box=$('reveal-cards');box.replaceChildren();
