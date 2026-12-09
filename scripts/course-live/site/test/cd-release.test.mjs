@@ -178,7 +178,7 @@ test('deploy/cd.json：v2 正式分支、CI 必要檢查、12/14–12/21 禁止�
   assert.deepEqual(c.required_checks, ['quick-checks', 'games-node20']);
   const w = c.blackout_windows.find(x => x.kind === 'once');
   assert.ok(Date.parse(w.start_iso) <= Date.parse('2026-12-16T00:00:00+08:00') && Date.parse(w.end_iso) >= Date.parse('2026-12-20T23:59:00+08:00'));
-  assert.ok(c.manual_gate_paths.includes('deploy/cd.json') && c.manual_gate_paths.includes('scripts/course-live/site/cd-release.mjs'));
+  assert.ok(['deploy/cd.json', 'scripts/course-live/site/cd-release.mjs', 'scripts/course-live/site/adapter.py', 'scripts/course-live/site/lock_verify.py'].every(x => c.manual_gate_paths.includes(x)));
   assert.equal(c.components.length, 1);
   const comp = c.components[0];
   assert.equal(comp.runtime_root, '/Volumes/JCV-Projects/runtime/jcv-courses-v2/course-site');
@@ -237,8 +237,17 @@ test('rollback：執行版退不回去回 runtime_rollback_failed；人工退到
   const env = await setup();
   cutover({...args(env), releaseDir: env.boot}, fakeSystem(env));
   activate({...args(env), releaseDir: env.relB}, fakeSystem(env));
+  const bRuntime = currentId(env.roots.install.runtimeRoot);
   assert.throws(() => rollback({...args(env), target: env.boot}, fakeSystem(env, {rollbackFail: true})), {code: 'runtime_rollback_failed'});
   assert.equal(fs.readlinkSync(env.link), env.boot);
+  assert.equal(readCdState(env.runtimeRoot).phase, 'rollback_failed');
+  await assert.rejects(healthcheck({...args(env), attempts: 1}, fakeSystem(env)), {code: 'cd_state_not_done'});
+  // 原因排除後重跑同一條 rollback：執行版真的退回，健檢通過。
+  const retry = fakeSystem(env);
+  rollback({...args(env), target: env.boot}, retry);
+  assert.notEqual(currentId(env.roots.install.runtimeRoot), bRuntime);
+  assert.equal(readCdState(env.runtimeRoot).phase, 'rolled_back');
+  assert.equal((await healthcheck({...args(env), attempts: 1}, retry)).sha, SHA_A);
   const relC = fakeRelease(path.join(env.runtimeRoot, 'releases', 'd'.repeat(40)), 'd'.repeat(40));
   const sys = fakeSystem(env);
   const before = currentId(env.roots.install.runtimeRoot);

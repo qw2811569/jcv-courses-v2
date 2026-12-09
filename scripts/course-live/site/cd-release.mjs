@@ -214,13 +214,15 @@ export function rollback({config, target, link, legacyLink}, sys) {
   const cur = currentId(install.runtimeRoot);
   if (state?.previousRelease === target && back && state.newRuntime) {
     // cd_puller 的正常回退：紀錄的前一版就是 target，執行版退回 activate 前那一版。
-    if (cur === state.newRuntime) runtimeOk = rollbackRuntime(sys, target, config, back);
+    if (cur !== back) runtimeOk = rollbackRuntime(sys, target, config, back);
   } else if (!(state?.release === target && state.runtime === cur)) {
     // 人工退回更早的版本或連續退回：紀錄對不上 target，改用 target 的程式重打包執行版，避免程式與執行版錯配。
     try { packageRuntime(sys, target, config, rel.sha); } catch { runtimeOk = false; }
   }
   const failed = kickAll(sys);
-  writeState(rel.runtimeRoot, {phase: 'rolled_back', release: target, sha: rel.sha, runtime: currentId(install.runtimeRoot), rolledBackFrom: from, oldPids, at: new Date().toISOString()});
+  if (runtimeOk && !failed.length) writeState(rel.runtimeRoot, {phase: 'rolled_back', release: target, sha: rel.sha, runtime: currentId(install.runtimeRoot), rolledBackFrom: from, oldPids, at: new Date().toISOString()});
+  // 失敗時保留原本的前後版紀錄，修好原因後重跑同一條 rollback 會再試；健檢也不會把它當成功。
+  else writeState(rel.runtimeRoot, {...(state ?? {}), phase: 'rollback_failed', release: target, sha: rel.sha, runtime: runtimeOk ? currentId(install.runtimeRoot) : null, rolledBackFrom: from, oldPids, reason: runtimeOk ? 'kickstart_failed' : 'runtime_rollback_failed', at: new Date().toISOString()});
   if (!runtimeOk) stop('runtime_rollback_failed', `執行版沒對齊 ${target}；程式已指回 ${target}`);
   if (failed.length) stop('kickstart_failed', failed.join(','));
   return {ok: true, release: target, runtime: currentId(install.runtimeRoot), rolledBackFrom: from};
@@ -275,6 +277,7 @@ export async function healthcheck({config, link, legacyLink, attempts = 20, dela
   const rel = releaseInfo(target, link);
   const state = readCdState(rel.runtimeRoot);
   if (!state || state.release !== target) stop('cd_state_mismatch', `${STATE_FILE} 不是這一版的紀錄`);
+  if (!['activated', 'rolled_back'].includes(state.phase)) stop('cd_state_not_done', `${STATE_FILE} phase=${state.phase}`);
   if (currentId(install.runtimeRoot) !== state.runtime) stop('runtime_mismatch', `${currentId(install.runtimeRoot)} vs ${state.runtime}`);
   let last = null;
   for (let i = 0; i < attempts; i++) {
