@@ -74,12 +74,17 @@ test('checkContent catches every negative category individually',()=>{
   expectErr(sc=>{sc.rounds[2].cards.good.playBody='主力先拿十張與十萬';},/主力張數|主力現金/);
   expectErr(sc=>{sc.rounds[0].cards.good.execution.date=sc.rounds[0].cards.bad.execution.date;},/跳到不同交易日/);
   expectErr(sc=>{sc.rounds[0].cards.good.publishedAt='2021-05-11T19:32:00Z';},/\+08:00/);
+  expectErr(sc=>{sc.rounds[0].cards.good.publishedAt='2021-05-08T19:32:00+08:00';},/不是股價檔裡的交易日/);
+  expectErr(sc=>{sc.settings.mainLots=2;sc.rounds[0].cards.good.playBody='主力先拿兩張操作';},/主力張數/);
   expectErr(sc=>{sc.rounds[1].cards.good.publishedAt=sc.rounds[0].cards.good.publishedAt;sc.rounds[1].cards.good.reference=structuredClone(sc.rounds[0].cards.good.reference);sc.rounds[1].cards.good.execution=structuredClone(sc.rounds[0].cards.good.execution);},/時間順序倒退/);
   expectErr(sc=>{delete sc.rounds[0].cards.good.truthStatus;},/truthStatus/);
   expectErr(sc=>{delete sc.rounds[0].cards.good.factorTag;},/factorTag/);
   expectErr(sc=>{sc.rounds[0].cards.good.factorRead='';},/factorRead/);
   expectErr((_,ohlc)=>{delete ohlc.bars[5].volumeShares;},/volumeShares/);
   expectErr((_,ohlc)=>{ohlc.bars[5].high=ohlc.bars[4].close*1.2;},/漲跌幅 ±10%/);
+  const {sc:okSc,ohlc:okOhlc}=makeValid();
+  okSc.text.player.intro='起手最高可準備 2000000 元或 20210 股練習，{輪數中文}輪共玩';
+  assert.equal(checkContent(okSc,okOhlc,{editorial:true}).ok,true);
 });
 
 test('7-round trimmed scenario passes check:game CLI and plays all 128 paths',()=>{
@@ -183,6 +188,31 @@ test('stale state file is renamed and preserved when content changes',async()=>{
     }finally{console.warn=origWarn;}
     assert.equal(fs.readdirSync(dir).filter(f=>f.startsWith('state.json.stale-')).length,2);
     assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).phase,'lobby');
+
+    // Finished 5-round state against expanded 7-round scenario -> must rename stale state, not 500
+    const m5=loadMarketV2({scenarioFile:scPath,ohlcFile:realOhlcPath});
+    let s5=freshState();
+    s5=applyV2(s5,m5,null,'join',{nickname:'甲',id:'p1',tokenHash:'h1'});
+    s5=applyV2(s5,m5,null,'join',{nickname:'乙',id:'p2',tokenHash:'h2'});
+    s5=applyV2(s5,m5,'host','draw',{round:0,phase:'lobby'},()=>0);
+    s5=applyV2(s5,m5,'host','start',{round:0,phase:'lobby'});
+    for(let i=0;i<5;i++){
+      s5=applyV2(s5,m5,'p1','choice',{round:s5.round,phase:s5.phase,cardId:m5.scenario.rounds[i].cards.good.id});
+      s5=applyV2(s5,m5,'host','lock',{round:s5.round,phase:s5.phase});
+      s5=applyV2(s5,m5,'host','settle',{round:s5.round,phase:s5.phase});
+      s5=applyV2(s5,m5,'host',i===4?'finish':'next',{round:s5.round,phase:s5.phase});
+    }
+    fs.writeFileSync(stateFile,JSON.stringify(s5));
+    const expanded=structuredClone(baseScenario);expanded.rounds=expanded.rounds.slice(0,7);
+    fs.writeFileSync(scPath,JSON.stringify(expanded));
+    console.warn=msg=>warned.push(String(msg));
+    let handler;
+    try{
+      handler=createV2Server({scenarioFile:scPath,ohlcFile:realOhlcPath,stateFile,hostToken});
+    }finally{console.warn=origWarn;}
+    assert.equal(fs.readdirSync(dir).filter(f=>f.startsWith('state.json.stale-')).length,3);
+    assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).phase,'lobby');
+    void handler;
     void server;
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });

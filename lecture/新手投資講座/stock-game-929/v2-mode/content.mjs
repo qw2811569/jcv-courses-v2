@@ -266,7 +266,17 @@ function buildMainResourceMatchers(settings) {
       label: `主力張數（${lots} 張）`,
       re: new RegExp(`(?<!\\d)${lots}\\s*張`),
     });
-    if (lots <= 10 && CHINESE_NUMS[lots]) {
+    if (lots === 1) {
+      matchers.push({
+        label: '主力張數（一張）',
+        re: /(?<![選挑這那另一二三四五六七八九十百千萬])一\s*張(?!剪報|卡|消息)/,
+      });
+    } else if (lots === 2) {
+      matchers.push({
+        label: '主力張數（二張／兩張）',
+        re: /(?<![一二三四五六七八九十百千萬])(?:二|兩)\s*張/,
+      });
+    } else if (lots <= 10 && CHINESE_NUMS[lots]) {
       matchers.push({
         label: `主力張數（${CHINESE_NUMS[lots]}張）`,
         re: new RegExp(`(?<![一二三四五六七八九十百千萬])${CHINESE_NUMS[lots]}\\s*張`),
@@ -320,7 +330,7 @@ function checkPreRevealLeaks(issues, where, str, context) {
       fix: `請移除股票代號「${ticker}」。`,
     });
   }
-  if (/(?:19|20)\d{2}|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}/.test(str)) {
+  if (/(?<!\d)(?:19|20)\d{2}(?!\d)|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}/.test(str)) {
     issues.push({
       where,
       reason: '揭曉前可見文字不可出現年份或西元日期',
@@ -862,7 +872,13 @@ export function checkContent(scenario, ohlc, options = {}) {
           const expectedReference = dates.filter(d => d < publishedDay || (postClose && d === publishedDay)).at(-1);
           const expectedExecution = postClose ? dates.find(d => d > publishedDay) : publishedDay;
 
-          if (!expectedExecution || !bars.has(expectedExecution)) {
+          if (!bars.has(publishedDay)) {
+            issues.push({
+              where: `${cardWhere}.publishedAt`,
+              reason: `發布日期 ${publishedDay} 不是股價檔裡的交易日（可用交易日範圍：${dates[0]} 至 ${dates.at(-1)}）`,
+              fix: `請將 publishedAt 日期改為 ${dates[0]} 至 ${dates.at(-1)} 內的真實交易日。`,
+            });
+          } else if (!expectedExecution || !bars.has(expectedExecution)) {
             issues.push({
               where: `${cardWhere}.publishedAt`,
               reason: `依發布時間 ${c.publishedAt} 推算的模擬成交日不在股價檔交易日內（可用交易日範圍：${dates[0]} 至 ${dates.at(-1)}）`,

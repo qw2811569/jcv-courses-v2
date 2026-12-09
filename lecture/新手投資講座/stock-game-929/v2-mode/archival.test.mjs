@@ -5,8 +5,8 @@ import path from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
-import {formatText} from './content.mjs';
-import {applyV2,freshState,loadMarketV2,publicStateV2} from './engine.mjs';
+import {chineseRoundCount,formatText} from './content.mjs';
+import {applyV2,freshState,leaderboardV2,loadMarketV2,publicStateV2} from './engine.mjs';
 import {BASE,createV2Server} from './server.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -55,7 +55,8 @@ test('all archival paths keep chronology, nonnegative accounts, trade rounds and
     let s=freshState();for(const [nickname,id] of [['甲','a'],['乙','b'],['丙','c']])s=applyV2(s,market,null,'join',{nickname,id,tokenHash:`hash-${id}`});
     s=act(s,'host','draw');assert.equal(s.mainId,'a');assert.equal(s.players.find(p=>p.id==='a').lots,rules.mainLots);
     assert.equal(s.players.find(p=>p.id==='a').cashCents,rules.mainCashCents);
-    assert.equal(s.players.find(p=>p.id==='a').cashCents+rules.mainLots*rules.sharesPerLot*Math.round(scenario.initialMark.close*100),rules.mainCashCents+rules.mainLots*1000*Math.round(scenario.initialMark.close*100));
+    const initialBoard=leaderboardV2(s,market,scenario.initialMark.close);
+    assert.equal(initialBoard.find(p=>p.id==='a').initialWealthCents,scenario.settings.mainCash*100+scenario.settings.mainLots*1000*Math.round(scenario.initialMark.close*100));
     assert.ok(s.players.filter(p=>p.id!=='a').every(p=>p.cashCents===rules.initialCents));
     s=act(s,'host','start');
     for(let i=0;i<roundCount;i++){
@@ -184,6 +185,9 @@ test('archival browser round flow: main anonymity, selected news only, actual fi
     const xs=points.map(p=>Number(p.split(',')[0]));const dates=picks.map(c=>c.execution.date);for(let i=1;i<roundCount;i++)assert.equal(Math.sign(xs[i]-xs[i-1]),Math.sign(dates[i].localeCompare(dates[i-1])),`path x order round ${i+1}`);
     assert.ok((await projection.locator('#reveal-cards').innerText()).includes(firstGood.factorRead));
     assert.ok((await projection.locator('#reveal-title').innerText()).includes('主力甲'));
+    assert.ok((await projection.locator('#reveal-title').innerText()).includes(`第${chineseRoundCount(roundCount)}輪`));
+    assert.ok((await projection.locator('#ranking-note').innerText()).includes(`第${chineseRoundCount(roundCount)}輪`));
+    assert.ok((await projection.locator('.factor-bridge').innerText()).includes(`${chineseRoundCount(roundCount)}輪`));
     assert.equal(await projection.locator('#chart svg .volume').count(),ohlc.bars.filter(b=>b.date>=scenario.initialMark.date&&b.date<=nextDay).length);
     assert.equal(await projection.locator('#chart details').getAttribute('open'),null);
     assert.equal(await projection.locator('#chart details div').count(),ohlc.bars.filter(b=>b.date<=nextDay).length);

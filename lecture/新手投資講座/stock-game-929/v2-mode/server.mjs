@@ -34,6 +34,7 @@ function renderHtml(name,rawHtml,market){
 }
 function stateMatchesMarket(s,m){
   if(s.round>m.scenario.rounds.length||s.rounds.length>m.scenario.rounds.length)return false;
+  if(s.phase==='finished'&&s.round!==m.scenario.rounds.length)return false;
   for(let i=0;i<s.rounds.length;i++){
     const selectedId=s.rounds[i].selectedCardId;
     if(selectedId!==null){
