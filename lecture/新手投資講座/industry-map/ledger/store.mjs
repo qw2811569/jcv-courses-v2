@@ -10,20 +10,44 @@ export const defaultLedgerRoot = runtimeRoot => runtimeRoot ? join(runtimeRoot, 
 export async function withLedgerWriter(root, action) {
   await mkdir(root, { recursive: true });
   const lock = join(root, '.writer');
-  await mkdir(lock); // EEXIST fails closed; the main pipeline still completes.
+  // EEXIST fails closed; the main pipeline still completes. ledgerBusy marks "another writer holds it" so
+  // callers (ledgerSidecar fallback) can refuse to write anything rather than write without the lock.
+  try { await mkdir(lock); } catch (error) { if (error?.code === 'EEXIST') error.ledgerBusy = true; throw error; }
   try { return await action(); } finally { await rmdir(lock); }
 }
 export async function appendRecord(root, kind, value) {
+  const result = await appendRecordResult(root, kind, value);
+  if (result.cleanupError) throw result.cleanupError; // unchanged contract for every existing caller
+  return result.hash;
+}
+/** JC-124 close: same append, plus whether THIS call created the content-addressed file (link succeeded)
+ * or found identical bytes already present (EEXIST + equal bytes). Never overwrites either way.
+ * A failure to remove the private temporary file AFTER the final link/compare is returned as
+ * `cleanupError` (the final file outcome stands and the caller re-verifies it); it is never folded into
+ * "not written". `ops` exists only so tests can inject link/unlink faults. */
+export async function appendRecordResult(root, kind, value, ops = {}) {
   if (!kinds.has(kind)) throw new TypeError('unknown ledger record kind');
+  const doLink = ops.link ?? link, doUnlink = ops.unlink ?? unlink;
   const bytes = canonicalJson(value); const hash = sha256(bytes);
   const dir = join(root, kind); await mkdir(dir, { recursive: true });
   const path = join(dir, hash + '.json'); const temporary = join(dir, '.' + randomUUID());
   await writeFile(temporary, bytes, { flag: 'wx', mode: 0o600 });
+  let created = true;
   try {
-    try { await link(temporary, path); }
-    catch (error) { if (error.code !== 'EEXIST' || (await readFile(path, 'utf8')) !== bytes) throw error; }
-  } finally { await unlink(temporary); }
-  return hash;
+    try { await doLink(temporary, path); }
+    catch (error) { if (error.code !== 'EEXIST' || (await readFile(path, 'utf8')) !== bytes) throw error; created = false; }
+  } catch (error) {
+    await doUnlink(temporary).catch(() => {}); // the original link error is what the caller must see
+    throw error;
+  }
+  let cleanupError = null;
+  try { await doUnlink(temporary); } catch (error) { cleanupError = error; }
+  return { hash, created, cleanupError };
+}
+/** Re-read a content-addressed record and confirm its bytes still hash to its name. */
+export async function verifyRecord(root, kind, hash) {
+  if (!kinds.has(kind) || !/^[a-f0-9]{64}$/.test(hash ?? '')) return false;
+  try { return sha256(await readFile(join(root, kind, hash + '.json'))) === hash; } catch { return false; }
 }
 export async function readRecords(root, kind) {
   if (!kinds.has(kind)) throw new TypeError('unknown ledger record kind');

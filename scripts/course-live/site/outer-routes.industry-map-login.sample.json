@@ -1,0 +1,17 @@
+{
+ "_comment": "JC-124 樣本，預設不載入：現役 outer-routes.json 的 industry-map 維持 closed（外層 404）。只有 HA 對某一核准版明確選用時，才把下面這一條換進 Ops routes.json 的 industry-map 條目。access=app：Ops 原樣轉送 Authorization，由 P4 課程入口以 jcv-industry-map 的 Basic 登入驗證；不可用 login（Ops 會先拿掉 Authorization，P4 永遠 401）。只列學員檔，不含 packet.json、release.json 或目錄。撤回：把這一條換回現役 closed 條目。",
+ "route": {
+  "id": "industry-map",
+  "upstream": "courses",
+  "methods": ["GET", "HEAD"],
+  "access": "app",
+  "paths": [
+   "/industry-map/",
+   "/industry-map/index.html",
+   "/industry-map/status.json",
+   "/industry-map/data/stocks.json",
+   "/industry-map/assets/fonts/InterVariable.woff2",
+   "/industry-map/assets/fonts/OFL.txt"
+  ]
+ }
+}

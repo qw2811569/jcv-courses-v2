@@ -118,11 +118,13 @@ test('stopped day and holiday still report expiry, missing contracts, undetermin
 });
 test('single writer rejects concurrency; ledger failure is reported and never throws to caller', async t => {
   const f = await fixture(t); await mkdir(join(f.ledgerRoot, '.writer'));
-  const result = await ledgerSidecar(f); assert.equal(result.reportStatus, 'ledger_failed');
+  // JC-124: a busy writer lock means this caller writes nothing (it does not hold the lock).
+  const result = await ledgerSidecar(f); assert.equal(result.reportStatus, 'ledger_busy'); assert.equal(result.written, false);
   assert.equal(result.accuracy.status, '量測中斷');
   await assert.rejects(withLedgerWriter(f.ledgerRoot, () => assert.fail('must not enter')));
   const { rmdir } = await import('node:fs/promises'); await rmdir(join(f.ledgerRoot, '.writer'));
-  const report = await runLedgerDaily(f); assert.ok(report.issues.some(row => row.code === 'ledger_failed'));
+  // Nothing was recorded by the busy attempt, so the next report carries no ledger_failed from it.
+  const report = await runLedgerDaily(f); assert.ok(!report.issues.some(row => row.code === 'ledger_failed'));
 });
 test('no-network process runs complete reconciliation; attempted network is denied', async t => {
   const f = await fixture(t); const script = fileURLToPath(new URL('./offline-proof.mjs', import.meta.url));
@@ -198,12 +200,37 @@ test('malformed pending adoption does not prevent good claims and the daily repo
   assert.ok(result.issues.some(i => i.code === 'ledger_failed'));
   assert.equal((await readRecords(f.ledgerRoot, 'daily')).length, 1);
 });
-test('writer failure still leaves a dated daily blindspot report', async t => {
+// JC-124 P1: the old contract ("writer failure still leaves a dated daily") wrote failure + daily records into a
+// ledger whose .writer lock belonged to someone else. Now: busy lock => no ledger/runs files added or changed.
+test('busy writer lock: sidecar writes nothing to the ledger or runs/ledger-failures and never removes the lock', async t => {
   const f = await ledgerFixture(); t.after(f.clean);
   await mkdir(join(f.ledgerRoot, '.writer'));
+  const tree = async () => { const { readdir, stat } = await import('node:fs/promises'); const out = {};
+    const walk = async d => { for (const e of await readdir(d, { withFileTypes: true }).catch(() => [])) { const p = join(d, e.name); if (e.isDirectory()) await walk(p); else out[p] = (await stat(p)).mtimeMs + ':' + (await stat(p)).size; } };
+    await walk(f.ledgerRoot); await walk(join(f.root, 'runs')); return out; };
+  const before = await tree();
   const result = await ledgerSidecar(f);
-  assert.equal(result.schema, 'imap.daily-blindspot/v1'); assert.equal(result.reportStatus, 'ledger_failed');
-  assert.ok((await readRecords(f.ledgerRoot, 'daily')).some(row => row.value.asOfDate === f.asOfDate));
+  assert.equal(result.reportStatus, 'ledger_busy'); assert.equal(result.schema, 'imap.ledger-busy/v1');
+  assert.deepEqual(await tree(), before);
+  assert.ok(!(await readRecords(f.ledgerRoot, 'daily')).some(row => row.value.asOfDate === f.asOfDate));
+  const failing = async () => { throw new Error('synthetic daily failure'); };
+  assert.equal((await ledgerSidecar(f, failing)).reportStatus, 'ledger_busy', 'fallback also refuses while another writer holds the lock');
+  assert.deepEqual(await tree(), before);
+  const { stat } = await import('node:fs/promises'); assert.ok((await stat(join(f.ledgerRoot, '.writer'))).isDirectory(), 'foreign lock left in place');
+});
+test('genuine daily failure: fallback acquires its own lock, writes failure + ledger_failed daily, then releases', async t => {
+  const f = await ledgerFixture(); t.after(f.clean);
+  const { stat } = await import('node:fs/promises');
+  let heldDuringWrite = null;
+  const failing = async () => { throw new Error('synthetic daily failure'); };
+  const result = await ledgerSidecar(f, async options => {
+    try { await failing(); } finally { /* lock is free when the fallback starts */ heldDuringWrite = await stat(join(f.ledgerRoot, '.writer')).then(() => true, () => false); }
+  });
+  assert.equal(heldDuringWrite, false);
+  assert.equal(result.reportStatus, 'ledger_failed'); assert.notEqual(result.written, false);
+  assert.ok((await readRecords(f.ledgerRoot, 'daily')).some(row => row.value.asOfDate === f.asOfDate && row.value.reportStatus === 'ledger_failed'));
+  assert.ok((await readRecords(f.ledgerRoot, 'failure')).some(row => row.value.asOfDate === f.asOfDate));
+  await assert.rejects(stat(join(f.ledgerRoot, '.writer')), { code: 'ENOENT' }, 'own lock released');
 });
 test('next-day diagnostic waits for the current day deadline', async t => {
   const f = await ledgerFixture(); t.after(f.clean);

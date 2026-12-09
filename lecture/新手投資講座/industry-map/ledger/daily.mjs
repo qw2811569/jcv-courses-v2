@@ -3,7 +3,7 @@ import { readFile, mkdir, writeFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { canonicalJson, sha256, dateValue, offsetDate } from '../lib/core-data.mjs';
 import { validateSnapshot } from '../lib/snapshot-validation.mjs';
-import { appendRecord, readRecords, withLedgerWriter, defaultLedgerRoot } from './store.mjs';
+import { appendRecord, appendRecordResult, verifyRecord, readRecords, withLedgerWriter, defaultLedgerRoot } from './store.mjs';
 import { readAcceptedSnapshot, hashObject } from './accepted-snapshot.mjs';
 import { registerDiagnostics, captureAdoption } from './registration.mjs';
 import { adoptionRetryError } from './adoption-retry-errors.mjs';
@@ -12,7 +12,7 @@ import { ruleSupported, expirySubjects, getSubject, defaultConfig, diagnosticWin
 import { recomputeF, fComparable, recomputeG, valuationInput } from './recompute.mjs';
 import { recomputeRenewalF } from './recompute-2027.mjs';
 import { RENEWAL_VERSION } from '../lib/rubric-contract.mjs';
-import { calendarReadiness, defaultCalendar, snapshotCalendar } from '../pipeline/calendar.mjs';
+import { calendarReadiness, defaultCalendar, snapshotCalendar, isTradeDate } from '../pipeline/calendar.mjs';
 
 const knownReasons = new Set(['missing_snapshot', 'missing_metric', 'stale_snapshot', 'ambiguous_period', 'identity_change', 'unsupported_rule', 'source_revision', 'incomplete_window', 'missing_baseline', 'calendar_unavailable']);
 function reasonOf(error) { return knownReasons.has(error.message) ? error.message : 'missing_snapshot'; }
@@ -24,6 +24,45 @@ export function latestSnapshotFor(records, date) {
   return records.filter(row => row.value.input.evaluationDate === date).sort((a, b) => (Date.parse(a.value.observedAt ?? '') || -Infinity) - (Date.parse(b.value.observedAt ?? '') || -Infinity) || a.value.input.releaseId.localeCompare(b.value.input.releaseId) || a.hash.localeCompare(b.hash)).at(-1)?.value;
 }
 export function reportDate(date, closePreviousDay = false) { dateValue(date); return closePreviousDay ? offsetDate(date, -1) : date; }
+/** JC-124 close: the approved trading calendar's view of asOfDate (diagnostic only; never fabricates a session).
+ * isTradeDate/lastTradeDateOnOrBefore are null when the calendar does not cover the date (e.g. 2027 not yet adopted). */
+export function marketDay(asOfDate, calendar) {
+  let selected;
+  try { selected = calendar ?? defaultCalendar(); } catch { return { asOfDate, calendar: 'unavailable', isTradeDate: null, lastTradeDateOnOrBefore: null }; }
+  let isTrade = null, last = null, status = 'ok';
+  try { isTrade = isTradeDate(asOfDate, selected); } catch { return { asOfDate, calendar: 'unavailable', isTradeDate: null, lastTradeDateOnOrBefore: null }; }
+  try { for (let i = 0, d = asOfDate; i < 32; i++, d = offsetDate(d, -1)) if (isTradeDate(d, selected)) { last = d; break; } }
+  catch { status = 'partial'; }
+  return { asOfDate, calendar: status, isTradeDate: isTrade, lastTradeDateOnOrBefore: last };
+}
+const errorCode = error => (typeof error?.code === 'string' && /^[A-Z0-9_]{1,32}$/.test(error.code) ? error.code : 'ERROR');
+/** JC-124 close: map one daily append to the caller-facing write state. Only codes are kept (no paths/bytes).
+ * - append returned: created+verified => true; identical bytes already there+verified => false/already_present;
+ *   final file not re-verifiable => null/unverified. A temp-file cleanup failure is kept as tempCleanupError and
+ *   does not change the final-file outcome.
+ * - append threw: if the expected final file nevertheless exists and verifies, whether THIS call created it is
+ *   unknown => null/unverified; otherwise nothing was written => false/write_failed. */
+export function dailyWriteOutcome({ created, verified, cleanupError, error, finalVerified }) {
+  if (error) return finalVerified ? { written: null, writeOutcome: 'unverified', writeError: errorCode(error) } : { written: false, writeOutcome: 'write_failed', writeError: errorCode(error) };
+  const cleanup = cleanupError ? { tempCleanupError: errorCode(cleanupError) } : {};
+  if (!verified) return { written: null, writeOutcome: 'unverified', ...cleanup };
+  return created ? { written: true, writeOutcome: 'created', ...cleanup } : { written: false, writeOutcome: 'already_present', ...cleanup };
+}
+/** JC-124 close: four separate facts, returned to the caller only (the persisted daily report bytes are unchanged).
+ * publishedMarket = what runs/latest.json says was last published; marketDay = calendar view of asOfDate;
+ * settlementEvidence = whether a full snapshot was accepted FOR asOfDate under the unchanged same-day rule. */
+export function closeContext({ asOfDate, receipt, snapshot, snapshotReason, snapshotSource, calendar }) {
+  return {
+    schema: 'imap.ledger-close-context/v1',
+    publishedMarket: { status: receipt?.status ?? null, scope: receipt?.scope ?? null, releaseId: receipt?.releaseId ?? null,
+      marketTradeDate: receipt?.date ?? null, runDate: receipt?.runDate ?? null, historicalReplay: receipt?.historicalReplay === true, receiptSha256: hashObject(receipt ?? null) },
+    marketDay: marketDay(asOfDate, calendar),
+    settlementEvidence: snapshot
+      ? { accepted: true, source: snapshotSource, evaluationDate: snapshot.input.evaluationDate, marketTradeDate: snapshot.input.market?.tradeDate ?? null,
+        releaseId: snapshot.input.releaseId ?? null, inputSha256: snapshot.inputSha256, manifestSha256: snapshot.manifestSha256 }
+      : { accepted: false, reason: snapshotReason ?? 'missing_snapshot' }
+  };
+}
 export async function reconcilePrediction({ prediction, snapshot, original, asOfDate, now, receipt, prior = [], baseline = null }) {
   const p = prediction;
   const window = p.purpose === 'calculation-check' ? diagnosticWindow(asOfDate) : p.window;
@@ -117,15 +156,15 @@ export async function runLedgerDaily({ root, ledgerRoot = defaultLedgerRoot(root
   }
   return withLedgerWriter(ledgerRoot, async () => {
     const snapshots = await readRecords(ledgerRoot, 'snapshot');
-    let snapshot = null, snapshotReason = null;
-    try { snapshot = await readAcceptedSnapshot(root, receipt, asOfDate); }
+    let snapshot = null, snapshotReason = null, snapshotSource = null;
+    try { snapshot = await readAcceptedSnapshot(root, receipt, asOfDate); snapshotSource = 'receipt'; }
     catch (error) { snapshotReason = reasonOf(error); }
     if (!snapshot && snapshotReason !== 'source_revision') {
       const priorFull = latestSnapshotFor(snapshots.filter(row => row.value.receipt), asOfDate);
       if (priorFull) {
         try {
           const reopened = await readAcceptedSnapshot(root, priorFull.receipt, asOfDate);
-          if (reopened.inputSha256 === priorFull.inputSha256 && reopened.assembledSha256 === priorFull.assembledSha256 && reopened.manifestSha256 === priorFull.manifestSha256) snapshot = reopened;
+          if (reopened.inputSha256 === priorFull.inputSha256 && reopened.assembledSha256 === priorFull.assembledSha256 && reopened.manifestSha256 === priorFull.manifestSha256) { snapshot = reopened; snapshotSource = 'reopened_prior_full'; }
         } catch { /* Keep the failure visible; never reuse unverified stored bytes. */ }
       }
     }
@@ -209,28 +248,51 @@ export async function runLedgerDaily({ root, ledgerRoot = defaultLedgerRoot(root
       conclusion: accuracy.n === 0 ? '尚無樣本' : accuracy.n < 10 ? '樣本不足，不下結論' : '僅供描述性對照', independentSamples: accuracy.n,
       historicalShadow: { status: '影子，不計入準確度', rows: predictions.filter(row => row.value.backfill === 'historical-shadow').length },
       externalCalls: { finmind: 0, other: 0, ai: 0 } };
-    const hash = await appendRecord(ledgerRoot, 'daily', report);
-    return { ...report, sha256: hash };
+    // JC-124 close: `written` is true only when THIS call created the hash-named file under the writer lock it
+    // holds and the re-read bytes still hash to that name; identical bytes already present are not a new write.
+    const appended = await appendRecordResult(ledgerRoot, 'daily', report);
+    const verified = await verifyRecord(ledgerRoot, 'daily', appended.hash);
+    return { ...report, sha256: appended.hash, ...dailyWriteOutcome({ ...appended, verified }),
+      close: closeContext({ asOfDate, receipt, snapshot, snapshotReason, snapshotSource, calendar }) };
   });
 }
-/** Never reject the mechanical caller, even if the ledger directory is unavailable. */
+/** Never reject the mechanical caller, even if the ledger directory is unavailable.
+ * JC-124: every fallback write (failure record, runs/ledger-failures receipt, ledger_failed daily) happens only
+ * inside a writer lock this call actually holds. If another writer holds `.writer`, nothing is written at all
+ * (no lock removal, no substitute daily report) and the caller gets reportStatus 'ledger_busy'. */
+function busyResult(options) {
+  return { schema: 'imap.ledger-busy/v1', asOfDate: options.asOfDate, generatedAt: options.now, reportStatus: 'ledger_busy', written: false, writeOutcome: 'ledger_busy',
+    accuracy: { status: '量測中斷', n: null, value: null }, issues: [{ code: 'ledger_busy' }] };
+}
 export async function ledgerSidecar(options, daily = runLedgerDaily) {
   try { return await daily(options); }
-  catch {
+  catch (error) {
+    if (error?.ledgerBusy) return busyResult(options);
+    const ledgerRoot = options.ledgerRoot ?? defaultLedgerRoot(options.root);
     const failure = { schema: 'imap.ledger-failure/v1', asOfDate: options.asOfDate, generatedAt: options.now, code: 'ledger_failed' };
-    await appendRecord(options.ledgerRoot ?? defaultLedgerRoot(options.root), 'failure', failure).catch(() => {});
-    const dir = join(options.root, 'runs/ledger-failures');
-    await mkdir(dir, { recursive: true }).then(() => writeFile(join(dir, hashObject(failure) + '.json'), canonicalJson(failure), { flag: 'wx', mode: 0o600 })).catch(() => {});
     let aEnabled = null;
     try { aEnabled = (options.config ?? defaultConfig()).enableA === true; } catch { /* Configuration is unavailable too. */ }
     const report = { schema: 'imap.daily-blindspot/v1', asOfDate: options.asOfDate, generatedAt: options.now,
       lastSuccessfulFullRunAt: null, reportStatus: 'ledger_failed', coverage: null, diagnostics: null,
       accuracy: { status: aEnabled === false ? '尚無樣本' : '量測中斷', n: aEnabled === false ? 0 : null, value: null, aEnabled }, conclusion: '量測中斷，無法下結論',
       issues: [{ code: 'ledger_failed' }], externalCalls: { finmind: 0, other: 0, ai: 0 } };
-    await appendRecord(options.ledgerRoot ?? defaultLedgerRoot(options.root), 'daily', report).catch(() => {});
-    const reports = join(options.root, 'runs/ledger-failures');
-    await mkdir(reports, { recursive: true }).then(() => writeFile(join(reports, hashObject(report) + '.json'), canonicalJson(report), { flag: 'wx', mode: 0o600 })).catch(() => {});
-    return report;
+    let dailyWrite = null;
+    try {
+      await withLedgerWriter(ledgerRoot, async () => {
+        await appendRecord(ledgerRoot, 'failure', failure).catch(() => {});
+        const dir = join(options.root, 'runs/ledger-failures');
+        await mkdir(dir, { recursive: true }).then(() => writeFile(join(dir, hashObject(failure) + '.json'), canonicalJson(failure), { flag: 'wx', mode: 0o600 })).catch(() => {});
+        const expected = hashObject(report);
+        try { dailyWrite = await appendRecordResult(ledgerRoot, 'daily', report); dailyWrite.verified = await verifyRecord(ledgerRoot, 'daily', dailyWrite.hash); }
+        catch (error) { dailyWrite = { hash: expected, error, finalVerified: await verifyRecord(ledgerRoot, 'daily', expected) }; }
+        await writeFile(join(dir, hashObject(report) + '.json'), canonicalJson(report), { flag: 'wx', mode: 0o600 }).catch(() => {});
+      });
+    } catch (lockError) {
+      if (lockError?.ledgerBusy) return busyResult(options);
+      return { ...report, written: false, writeOutcome: 'ledger_unavailable' }; // ledger directory unavailable: nothing could be written under a lock
+    }
+    if (!dailyWrite) return { ...report, written: false, writeOutcome: 'write_failed' };
+    return { ...report, sha256: dailyWrite.hash, ...dailyWriteOutcome(dailyWrite) };
   }
 }
 if (isMainModule(import.meta.url)) {
@@ -238,5 +300,5 @@ if (isMainModule(import.meta.url)) {
   const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
   if (!process.argv.includes('--root')) throw new TypeError('--root required');
   const result = await ledgerSidecar({ root: value('--root'), ledgerRoot: process.argv.includes('--ledger-root') ? value('--ledger-root') : defaultLedgerRoot(value('--root')), asOfDate: process.argv.includes('--as-of-date') ? value('--as-of-date') : reportDate(date, process.argv.includes('--close-previous-day')), now: new Date().toISOString() });
-  console.log(canonicalJson(result)); if (result.reportStatus === 'ledger_failed') process.exitCode = 1;
+  console.log(canonicalJson(result)); if (result.reportStatus === 'ledger_failed' || result.reportStatus === 'ledger_busy') process.exitCode = 1;
 }

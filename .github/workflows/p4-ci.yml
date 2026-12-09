@@ -151,6 +151,8 @@ jobs:
       - name: Run offline JC-91 universe removal probe tests
         if: steps.imap_inputs.outputs.available == 'true'
         run: node --test --test-isolation=none scripts/imap/probe-universe-removal.test.mjs
+      - name: Run offline JC-124 macOS producer entry tests (plutil lint is macOS-only)
+        run: node --test --test-concurrency=1 scripts/imap/macos/test/macos-producer.test.mjs
       - name: Check historical boundary receipts after tests
         if: always() && steps.imap_inputs.outputs.available == 'true'
         run: git diff --exit-code HEAD -- 'migration/industry-map/page-v3-preview/boundary-*-receipt.json'
