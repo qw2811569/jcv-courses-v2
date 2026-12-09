@@ -37,7 +37,7 @@ async function setup() {
 }
 
 // 假 launchd：kickstart 換新 pid；listeners 回該 pid 聽 127.0.0.1。siteTool 直接用 repo 內的 runtime.mjs／release.mjs。
-function fakeSystem(env, {incompatible = false, kickFail = null, probeFail = null, staleListener = false} = {}) {
+function fakeSystem(env, {incompatible = false, kickFail = null, probeFail = null, staleListener = false, rollbackFail = false} = {}) {
   let next = 1000;
   const pid = Object.fromEntries(UNITS.map(u => [u, ++next]));
   const calls = {kick: [], siteTool: []};
@@ -52,11 +52,13 @@ function fakeSystem(env, {incompatible = false, kickFail = null, probeFail = nul
     siteTool(codeDir, args) {
       calls.siteTool.push([codeDir, ...args]);
       if (args[0] === 'runtime') {
+        // 執行版版號是「秒＋內容雜湊」；同一秒同內容會撞號，測試裡先等到下一秒，模擬實際換版間隔。
+        const sec = Math.floor(Date.now() / 1000); while (Math.floor(Date.now() / 1000) === sec) { /* wait */ }
         if (incompatible) return {code: 1, stdout: JSON.stringify({ok: false, error: 'state_incompatible', incompatible: ['pen-game']}), stderr: ''};
         const r = packageRuntime(site, env.roots.install, {sourceSha: args[args.indexOf('--source-sha') + 1]});
         return {code: 0, stdout: JSON.stringify({ok: true, runtime: r.id, previous: r.previous}), stderr: ''};
       }
-      if (args[0] === 'rollback') { rollbackRelease(env.roots.install.runtimeRoot, args[args.indexOf('--to') + 1]); return {code: 0, stdout: '{"ok":true}', stderr: ''}; }
+      if (args[0] === 'rollback') { if (rollbackFail) return {code: 1, stdout: '{"ok":false}', stderr: 'refused'}; rollbackRelease(env.roots.install.runtimeRoot, args[args.indexOf('--to') + 1]); return {code: 0, stdout: '{"ok":true}', stderr: ''}; }
       return {code: 2, stdout: '', stderr: 'unexpected'};
     },
     probe: async (port, route) => { const hit = CD_HEALTH.find(([r]) => encodeURI(r) === route); return probeFail?.(route) ? 500 : hit[1]; },
@@ -110,6 +112,7 @@ test('activate 新版 → 健檢通過；rollback 把程式與執行版都退回
   const r = activate({...args(env), releaseDir: env.relB}, sys);
   assert.equal(fs.readlinkSync(env.link), env.relB);
   assert.equal(r.previousRuntime, bootRuntime);
+  assert.notEqual(currentId(env.roots.install.runtimeRoot), bootRuntime, '執行版換成新版打包');
   assert.equal(sys.calls.siteTool.at(-1)[0], env.relB, '用新版程式打包');
   assert.equal((await healthcheck({...args(env), attempts: 1}, sys)).sha, SHA_B);
   const pidsB = {...sys.pidMap};
@@ -211,4 +214,36 @@ test('uncutover：CD 換過版之後仍能把舊 $CODE 指回切換前那版、�
   assert.equal(sys.calls.kick.length - kicks, UNITS.length);
   assert.throws(() => uncutover(args(env), sys), {code: 'not_cut_over'});
   assert.throws(() => preflight(args(env), sys), {code: 'cutover_pending'});
+});
+
+test('重啟後退回也失敗：不標 reverted；cd_puller 的 rollback 會重試執行版退回與重啟', async () => {
+  const env = await setup();
+  cutover({...args(env), releaseDir: env.boot}, fakeSystem(env));
+  const bootRuntime = currentId(env.roots.install.runtimeRoot);
+  const sys = fakeSystem(env, {kickFail: unit => unit === 'pen-game', rollbackFail: true});
+  assert.throws(() => activate({...args(env), releaseDir: env.relB}, sys), {code: 'kickstart_failed'});
+  const st = readCdState(env.runtimeRoot);
+  assert.equal(st.phase, 'revert_failed');
+  assert.equal(fs.readlinkSync(env.link), env.boot);
+  assert.notEqual(currentId(env.roots.install.runtimeRoot), bootRuntime, '執行版退回失敗、仍是新版');
+  const ok = fakeSystem(env);
+  const back = rollback({...args(env), target: env.boot}, ok);
+  assert.notEqual(back.restarted, false);
+  assert.equal(currentId(env.roots.install.runtimeRoot), bootRuntime);
+  assert.deepEqual(ok.calls.kick.sort(), [...UNITS].sort());
+});
+
+test('rollback：執行版退不回去回 runtime_rollback_failed；人工退到更早版本改用該版程式重打包', async () => {
+  const env = await setup();
+  cutover({...args(env), releaseDir: env.boot}, fakeSystem(env));
+  activate({...args(env), releaseDir: env.relB}, fakeSystem(env));
+  assert.throws(() => rollback({...args(env), target: env.boot}, fakeSystem(env, {rollbackFail: true})), {code: 'runtime_rollback_failed'});
+  assert.equal(fs.readlinkSync(env.link), env.boot);
+  const relC = fakeRelease(path.join(env.runtimeRoot, 'releases', 'd'.repeat(40)), 'd'.repeat(40));
+  const sys = fakeSystem(env);
+  const before = currentId(env.roots.install.runtimeRoot);
+  rollback({...args(env), target: relC}, sys);
+  assert.equal(sys.calls.siteTool.at(-1)[0], relC);
+  assert.equal(sys.calls.siteTool.at(-1)[1], 'runtime');
+  assert.notEqual(currentId(env.roots.install.runtimeRoot), before);
 });

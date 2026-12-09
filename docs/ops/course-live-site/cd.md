@@ -37,13 +37,14 @@
 
 - 沒有課、沒有彩排。
 - JC-125 已換版、讀回過。
-- 正式機 `installed_from` 是舊私有庫的 SHA；切換後改跑 v2，會帶進 W2-2 的 oauth 靜態頁。地圖服務程式（gateway 的 mapRoot）兩邊相同。
+- **W2-2 已完成**（`ops-app-w2-2-proposal.md`）。v2 的程式預設讀 SSD 上的 `/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json`、鎖在 `/Volumes/JCV-Projects/runtime/live-edit/state/locks/global.lock`。12/9 讀回時正式機兩者都還沒有：設定在內碟 `~/app/jcv-course-site/etc/`，plist 也指內碟。沒先做 W2-2 就切換，Ops 的 publish／qr 會回 `not_installed`／`not_via_ops_lock`。所以 W2-2（Ops 的 `JCV_COURSE_SITE_CONFIG`、SSD 設定與鎖、五個 plist 的 `--config`）要排在切換前。
+- 正式機 `installed_from` 是舊私有庫的 SHA；切換後改跑 v2，會帶進 oauth 靜態頁（W2-8）。地圖服務程式（gateway 的 mapRoot）兩邊相同。
 
 在同一個 shell 依序執行：
 
 ```sh
 NODE=/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node
-CFG=/Users/chenkuichen/app/jcv-course-site/etc/site-install.json
+CFG=/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json
 RT=/Volumes/JCV-Projects/runtime/jcv-courses-v2/course-site
 LEGACY=/Volumes/JCV-Projects/runtime/live-edit/course-adapters/courses/current
 V2=/Volumes/JCV-Projects/app/jcv-courses                 # 主 checkout（v2）；只讀

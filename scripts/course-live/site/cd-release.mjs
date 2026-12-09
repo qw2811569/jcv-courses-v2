@@ -173,7 +173,9 @@ function switchAndRestart({config, install, runtimeRoot, codeDir, sha, oldPids, 
     const back = prevRuntime && built.runtime !== prevRuntime ? rollbackRuntime(sys, revertCodeDir, config, prevRuntime) : true;
     unswap();
     const again = kickAll(sys);
-    writeState(runtimeRoot, {phase: 'reverted', release: revertCodeDir, runtime: currentId(install.runtimeRoot), reason: 'kickstart_failed', oldPids: null, at: new Date().toISOString(), ...extra});
+    // 退回不完整就不能標 reverted：cd_puller 接著叫的 rollback 要看得到前後執行版，才會重試退回與重啟。
+    if (back && !again.length) writeState(runtimeRoot, {phase: 'reverted', release: revertCodeDir, runtime: currentId(install.runtimeRoot), reason: 'kickstart_failed', oldPids: null, at: new Date().toISOString(), ...extra});
+    else writeState(runtimeRoot, {phase: 'revert_failed', release: codeDir, sha, previousRelease: revertCodeDir, previousRuntime: prevRuntime, newRuntime: built.runtime, runtime: currentId(install.runtimeRoot), reason: 'kickstart_failed', oldPids: null, at: new Date().toISOString(), ...extra});
     stop('kickstart_failed', `${failed.join(',')}${back ? '' : '；執行版退回失敗'}${again.length ? `；退回後重啟失敗 ${again.join(',')}` : ''}`);
   }
   writeState(runtimeRoot, {phase: 'activated', release: codeDir, sha, previousRuntime: prevRuntime, newRuntime: built.runtime, runtime: built.runtime, oldPids, at: new Date().toISOString(), ...extra});
@@ -209,10 +211,17 @@ export function rollback({config, target, link, legacyLink}, sys) {
   if (from !== target) swapLink(link, target);
   let runtimeOk = true;
   const back = state?.previousRuntime;
-  if (back && state.newRuntime && currentId(install.runtimeRoot) === state.newRuntime) runtimeOk = rollbackRuntime(sys, target, config, back);
+  const cur = currentId(install.runtimeRoot);
+  if (state?.previousRelease === target && back && state.newRuntime) {
+    // cd_puller 的正常回退：紀錄的前一版就是 target，執行版退回 activate 前那一版。
+    if (cur === state.newRuntime) runtimeOk = rollbackRuntime(sys, target, config, back);
+  } else if (!(state?.release === target && state.runtime === cur)) {
+    // 人工退回更早的版本或連續退回：紀錄對不上 target，改用 target 的程式重打包執行版，避免程式與執行版錯配。
+    try { packageRuntime(sys, target, config, rel.sha); } catch { runtimeOk = false; }
+  }
   const failed = kickAll(sys);
   writeState(rel.runtimeRoot, {phase: 'rolled_back', release: target, sha: rel.sha, runtime: currentId(install.runtimeRoot), rolledBackFrom: from, oldPids, at: new Date().toISOString()});
-  if (!runtimeOk) stop('runtime_rollback_failed', `執行版沒退回 ${back}；程式已指回 ${target}`);
+  if (!runtimeOk) stop('runtime_rollback_failed', `執行版沒對齊 ${target}；程式已指回 ${target}`);
   if (failed.length) stop('kickstart_failed', failed.join(','));
   return {ok: true, release: target, runtime: currentId(install.runtimeRoot), rolledBackFrom: from};
 }
