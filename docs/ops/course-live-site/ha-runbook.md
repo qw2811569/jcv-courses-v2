@@ -112,7 +112,7 @@ mkdir -m 700 -p "$SITE/state" "$HOSTCFG"/{secrets,private}
 4. **登入帳密**（每個 realm 一組；密碼 12 字以上，從 stdin 讀，不回顯）：
 
    ```sh
-   for realm in presenter host industry-map; do
+   for realm in presenter host; do
      read -rs -p "$realm 密碼：" P; echo; printf '%s\n' "$P" | "$NODE" "$TOOL" credential --config "$CFG" --realm "$realm" --user teacher; unset P
    done
    ```

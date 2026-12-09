@@ -140,8 +140,7 @@ async function main(argv) {
     return 0;
   }
   if (command === 'credential-remove') {
-    if (!Object.hasOwn(site.realms, a.realm)) throw Error('unknown realm');
-    const removed = removeCredential(credentialsPath(install), a.realm, a.user);
+    const removed = removeCredential(credentialsPath(install), a.realm, a.user, site.realms);
     console.log(JSON.stringify({ok: removed, realm: a.realm, user: a.user, removed}));
     return removed ? 0 : 1;
   }
