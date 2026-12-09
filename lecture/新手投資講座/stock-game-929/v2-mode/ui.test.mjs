@@ -45,6 +45,19 @@ test('phone, host and projection reveal only the selected card, then a reset pho
     for(let round=2;round<=5;round++){
       await post('host/action','v2-ui-host-token-longer-than-24',{action:'next'});
       await post('main/choice',mainToken,{cardId:`good-${round-1}`});
+      if(round===4){
+        await host.locator('#status').getByText('下單中',{exact:false}).waitFor();
+        const failSettle=route=>{const body=route.request().postDataJSON();return body?.action==='settle'?route.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'測試用結算失敗'})}):route.continue();};
+        await host.route('**/api/host/action',failSettle);
+        await host.getByRole('button',{name:'鎖單並結算'}).click();
+        await host.locator('#host-count').getByText('鎖單並結算沒完成：測試用結算失敗',{exact:false}).waitFor();
+        await host.locator('#status').getByText('已鎖單',{exact:false}).waitFor();
+        await host.unroute('**/api/host/action',failSettle);
+        await host.getByRole('button',{name:'按開盤價結算'}).click();
+        await host.locator('#status').getByText('本輪已結算',{exact:false}).waitFor();
+        assert.ok(!(await host.locator('#host-count').innerText()).includes('沒完成'));
+        continue;
+      }
       if(round===5){
         await projection.locator('#order-clock').waitFor({state:'visible'});await projection.locator('#order-count').getByText('已下單 0 / 2 人').waitFor();
         await projection.locator('#order-seconds').getByText('秒',{exact:false}).waitFor();
