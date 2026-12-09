@@ -45,11 +45,21 @@ test('phone, host and projection reveal only the selected card, then a reset pho
     for(let round=2;round<=5;round++){
       await post('host/action','v2-ui-host-token-longer-than-24',{action:'next'});
       await post('main/choice',mainToken,{cardId:`good-${round-1}`});
+      if(round===5){
+        await projection.locator('#order-clock').waitFor({state:'visible'});await projection.locator('#order-count').getByText('已下單 0 / 2 人').waitFor();
+        await projection.locator('#order-seconds').getByText('秒',{exact:false}).waitFor();
+        await host.locator('#status').getByText('下單中',{exact:false}).waitFor();
+        await host.getByRole('button',{name:'鎖單並結算'}).click();
+        await host.locator('#status').getByText('本輪已結算',{exact:false}).waitFor();
+        await projection.locator('#order-clock').waitFor({state:'hidden'});await projection.locator('#result').waitFor({state:'visible'});
+        for(const page of [projection,other,main])for(const text of ['主力選了這張','主力這一局走過的路','如果選這張'])assert.ok(!(await page.locator('body').innerText()).includes(text),`${text} leaked before finish`);
+        continue;
+      }
       await post('host/action','v2-ui-host-token-longer-than-24',{action:'lock'});
       await post('host/action','v2-ui-host-token-longer-than-24',{action:'settle'});
     }
     await post('host/action','v2-ui-host-token-longer-than-24',{action:'finish'});
-    await host.locator('#status').getByText('finished',{exact:false}).waitFor();
+    await host.locator('#status').getByText('已揭曉',{exact:false}).waitFor();
     await projection.locator('#rank-list li').first().waitFor();assert.equal(await projection.locator('#rank-list li').count(),2);
     await host.getByRole('button',{name:'重新開局'}).waitFor();
     host.once('dialog',dialog=>dialog.accept('重新開局'));
