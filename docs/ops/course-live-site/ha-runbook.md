@@ -117,7 +117,7 @@ mkdir -m 700 -p "$SITE/state" "$HOSTCFG"/{secrets,private}
    done
    ```
 
-   帳密交給本人存私人備忘錄。`presenter` 給講者筆電與平板；`host` 給一支筆主持台；`industry-map` 給地圖（快照接上前用不到）。
+   帳密交給本人存私人備忘錄。`presenter` 給講者筆電與平板；`host` 給一支筆主持台；地圖（12/9 本人裁示起）直接用 `presenter` 或 `host` 的帳密登入，同一份 `credentials.json`；`industry-map` realm 不再用於地圖，可以不設。
 
 5. **遊戲／翻頁執行版**（換新 QR 與網址；repo 原件不動）。`--source-sha` 只是寫進發行清單的來源標籤，不會選程式檔；程式一律取 `$CODE` 實際指到的版本。所以先核連結與 `installed_from`，兩者都是這個 SHA 才打包。全新安裝與現役更新都要在同一個 shell 先跑 JC-120 的 `course_install`（`docs/ops/course-live-content/README.md`），下面最後一段先核這個 shell 有沒有 `INSTALLED_SHA=$SHA`，沒有就不打包：
 

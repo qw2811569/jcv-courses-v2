@@ -34,6 +34,19 @@ export function addCredential(file, realm, user, password, realms) {
   fs.renameSync(temp, file);
 }
 
+// 刪一個帳號（例如驗收用的暫時帳號）。不讀出、不印任何雜湊；帳號不存在回 false。
+export function removeCredential(file, realm, user) {
+  const data = loadCredentials(file);
+  const before = data.realms[realm] ?? [];
+  const after = before.filter(entry => entry.user !== user);
+  if (after.length === before.length) return false;
+  data.realms[realm] = after;
+  const temp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(temp, JSON.stringify(data, null, 2) + '\n', {mode: 0o600, flag: 'wx'});
+  fs.renameSync(temp, file);
+  return true;
+}
+
 // 成功驗證結果短暫快取（只存 header 的 SHA-256），避免每個請求都跑 PBKDF2。
 export function createVerifier(file, {ttlMs = 10 * 60 * 1000, now = Date.now} = {}) {
   const cache = new Map();

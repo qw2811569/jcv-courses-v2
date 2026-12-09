@@ -5,7 +5,7 @@ import http from 'node:http';
 import path from 'node:path';
 import test from 'node:test';
 import {CODE_ROOT, DEFAULT_OPS_LOCK_PATH, loadInstallConfig, servicePort, SITE_DIR} from '../config.mjs';
-import {addCredential, credentialsPath} from '../credentials.mjs';
+import {addCredential, createVerifier, credentialsPath, removeCredential} from '../credentials.mjs';
 import {createGateway} from '../gateway.mjs';
 import {renderPlist, UNITS} from '../launchd.mjs';
 import {publish, qr, QR_DIR} from '../publish.mjs';
@@ -387,8 +387,13 @@ test('gateway end to end: static, games, presenter, login gates, publish switch,
     for (const route of ['/invest-class/materials/%E6%8B%9B', '/invest-class/materials/%2e%2e%2frelease.json', '/invest-class/materials/%ZZ.pdf', '/invest-class/materials/brochure-2026-09-20%2Epdf']) assert.equal((await request(gw, {path: route})).status, 404, route);
 
     // 地圖：匿名 401；登入後沒有核准快照 → 503（不以 demo 代替）
-    assert.equal((await get('/industry-map/')).status, 401);
-    assert.equal((await get('/industry-map/', {headers: {authorization: basic('map', 'map-pass-123456')}})).status, 503);
+    // 12/9 本人：地圖沿用課程站講者／主持台帳密（同一份 credentials.json），舊 industry-map 帳號不再能進地圖。
+    const anonMap = await get('/industry-map/');
+    assert.equal(anonMap.status, 401);
+    assert.match(anonMap.headers['www-authenticate'], /realm="jcv-presenter"/);
+    assert.equal((await get('/industry-map/', {headers: {authorization: basic('teacher', 'presenter-pass-123')}})).status, 503);
+    assert.equal((await get('/industry-map/', {headers: {authorization: basic('host', 'host-pass-12345')}})).status, 503);
+    assert.equal((await get('/industry-map/', {headers: {authorization: basic('map', 'map-pass-123456')}})).status, 401);
 
     // 發布切換即時生效；缺檔發布失敗仍服務舊版
     const built = name => fs.readFileSync(path.join(roots.dirs.content, 'live-build/student-pages', name));
@@ -762,4 +767,19 @@ test('oauth static pages: strict CSP, anonymous GET/HEAD 200, contactEmail valid
       assert.throws(() => loadInstallConfig(badCfg), /contactEmail/);
     }
   } finally { await close(gateway); }
+});
+
+test("地圖登入與課程站登入讀同一份 credentials.json：暫時帳號加進講者 realm 後兩邊都過，刪掉後兩邊都 401", async () => {
+  const roots = await makeRoots();
+  roots.install.mapRoot = null;
+  const file = credentialsPath(roots.install);
+  addCredential(file, 'presenter', 'tmp-proof', 'tmp-proof-pass-123', site.realms);
+  const verify = createVerifier(file, {ttlMs: 0});
+  const mapRoute = site.routes.get('GET /industry-map/'), deckRoute = site.routes.get('GET /invest-class/presenter-sync/deck.html');
+  const auth = basic('tmp-proof', 'tmp-proof-pass-123');
+  const ok = route => (route.realms ?? [route.realm]).some(realm => verify(realm, auth));
+  assert.equal(ok(mapRoute), true); assert.equal(ok(deckRoute), true);
+  assert.equal(removeCredential(file, 'presenter', 'tmp-proof'), true);
+  assert.equal(ok(mapRoute), false); assert.equal(ok(deckRoute), false);
+  assert.equal(removeCredential(file, 'presenter', 'tmp-proof'), false);
 });
