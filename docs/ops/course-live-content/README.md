@@ -18,7 +18,7 @@
 Ops 以固定 interpreter 執行 `<安裝位置>/current/live-edit/adapter.py`，不經 shell、不帶參數，stdin 一個 JSON：
 
 ```json
-{"version":1,"op":"build","target":"student-pdf","content_root":"/Users/<user>/app/jcv-live/courses"}
+{"version":1,"op":"build","target":"student-pdf","content_root":"/Volumes/JCV-Projects/runtime/live-edit/content/courses"}
 ```
 
 - 只接受 `version`、`op`、`target`、`content_root` 四個鍵，多一個鍵就回 `bad_request`。`content_root` 必須是絕對路徑，根目錄要有 `.git`、`LIVE-GUIDE.md` 與 `lecture/新手投資講座/`，而且不能和安裝樹互相包含。
@@ -51,7 +51,7 @@ Ops 以固定 interpreter 執行 `<安裝位置>/current/live-edit/adapter.py`�
 
 ## 隔離方式
 
-1. 在 `runtime.json` 的 `scratch`（預設 `~/.cache/jcv-live/courses-build`）開一個新 sandbox；同一時間只跑一個建置（`flock`，最多等 300 秒，逾時回 `busy`）。
+1. 在 `runtime.json` 的 `scratch`（沒寫時用預設 `~/.cache/jcv-live/courses-build`，在內碟）開一個新 sandbox；同一時間只跑一個建置（`flock`，最多等 300 秒，逾時回 `busy`）。
 2. 程式只從安裝樹複製：`lecture/新手投資講座/` 底下非內容副檔名的檔、`package.json`、`frozen-inputs/` 與 `stock-reports`／`podcast` symlink、`完整備課網站驗收/*/research/**/*.json`（產生器讀的 9/20 研究原始資料，視同凍結輸入）、受管工具 `render-pdf.mjs`、`qr-png.mjs`、`public-links.json`；`node_modules` 指向安裝樹。
 3. 內容只從內容根複製上表的核准輸入（內容副檔名才算），不跟隨 symlink、不取隱藏檔。複製前後讀內容根 HEAD，並在複製完重讀一次內容根的輸入集合與內容；HEAD、檔案集合或內容有變就整份重來，三次都不穩回 `source_changed`。再拿該 commit tree 裡符合清單的完整預期集合（固定唯讀 `git ls-tree`，關 hooks／fsmonitor）比對：缺少、多出（未追蹤）、內容不同任何一項都讓 `source_matches_commit` 為 false，分列在 `source_vs_commit`。
 4. 資料檔裡的檔案路徑（`event-study-results-929.json` 的 `path`、`source_receipt`）先驗證：必須是相對路徑、不含 `..`、解析後在 `assets/factor-event-study/` 內，否則在執行產生器前回 `unsafe_input_reference`。
@@ -67,28 +67,114 @@ Ops 以固定 interpreter 執行 `<安裝位置>/current/live-edit/adapter.py`�
 
 ## 安裝、初始化與驗證（HA）
 
+12/3 起現役布局在 SSD（收據：`/Volumes/JCV-Projects/tools/prod-requests/jcv-courses-JC-121-public-site.md`「12/3 路徑已搬到 SSD」）。受信程式和正式內容都在 `/Volumes/JCV-Projects/runtime/live-edit/` 底下，彼此分開。開發 repo（`$REPO`）只當 Git 來源，不是正式根；任何開發 worktree 都不當正式根。
+
+| 類別 | 位置 | 說明 |
+| --- | --- | --- |
+| 受信程式（SSD） | `$DEST/releases/<SHA>/`、`$DEST/current` | `install` 產生；連接器不可寫 |
+| 正式內容（SSD） | `$ROOT`（獨立 Git，分支 `live`） | Ops 連接器寫；成品在 `$ROOT/live-build/` |
+| 建置暫存、瀏覽器 | `runtime.json` 的 `scratch`、`playwright_browsers`；沒寫時是內碟 `~/.cache/jcv-live/courses-build`、`~/Library/Caches/ms-playwright` | 不是 repo 內容；sandbox 建完即刪，`<scratch>/logs/` 留原始紀錄。`scratch` 必須在內容根外 |
+| Ops 鎖與設定（內碟） | `~/.local/state/jcv-live-edit/locks/global.lock`、`~/.config/jcv-live-edit/` | Ops 擁有；W2-2 前鎖路徑是 P4 驗鎖的固定常數，W2-2 換版後改讀 `site-install.json` 的 `opsLockPath`（見根目錄 DEPLOY.md） |
+| 站台安裝設定（內碟） | `~/app/jcv-course-site/etc/site-install.json` | `publish`／`qr` 轉交的 site adapter 讀這個預設路徑；見 `docs/ops/course-live-site/ha-runbook.md`「位置」 |
+
+共用變數（下面 A、B 兩條都先設）：
+
 ```bash
-REPO=/Volumes/JCV-Projects/app/jcv-courses          # 只讀 Git 物件，不動工作樹
-SHA=<已審合併後的 commit>
+REPO=/Volumes/JCV-Projects/app/jcv-courses          # 主 checkout 的 Git 物件；只讀，不動工作樹，不是正式根
+SHA=<要安裝的已審合併 commit（40 位）>              # 只代表受信程式版本，不是現役內容根的基準
 NODE=/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node
-
-# 1. 受信 adapter：裝到內容樹外，連接器不可寫（直接從已審 commit 取工具執行，不另存檔）
-git -C $REPO show $SHA:scripts/course-live/content/live_root.py | python3 - install --source $REPO --commit $SHA \
-  --dest ~/app/jcv-live-adapters/courses --node $NODE
-#   → <dest>/releases/<SHA>/（git archive 必要路徑 ＋ npm ci --ignore-scripts ＋ live-edit/runtime.json）
-#   → <dest>/current 指向新版；輸出裡的 previous 是上一版，退回就把 current 指回去
-
-# 2. 正式內容根（完整 clone，保留真實歷史；分支 live；live-build/ 寫進 .git/info/exclude）
-python3 ~/app/jcv-live-adapters/courses/current/scripts/course-live/content/live_root.py init \
-  --source $REPO --commit $SHA --root ~/app/jcv-live/courses
-git -C ~/app/jcv-live/courses remote set-url origin https://github.com/qw2811569/jcv-courses.git
-
-# 3. 只讀驗證（可隨時重跑）
-python3 ~/app/jcv-live-adapters/courses/current/scripts/course-live/content/live_root.py verify \
-  --root ~/app/jcv-live/courses --commit $SHA
+LE=/Volumes/JCV-Projects/runtime/live-edit
+DEST=$LE/course-adapters/courses                 # 受信程式（install 的 --dest）
+ROOT=$LE/content/courses                         # 正式內容根（init／verify 的 --root）
+set -o pipefail                                  # bash、zsh 都有：管線任一段失敗，整條就算失敗
 ```
 
-`init` 重跑不會覆蓋：根已存在就只回報（exit 0＝狀態正常；10＝有未 commit 修改、不在 `live`、缺 guide 或與基準分歧；11＝路徑存在但不是 Git 根）。分歧或未 commit 的修改都原樣保留，由人決定怎麼收。
+路徑裡的 `${SHA}:` 一律加大括號：macOS 預設 zsh 會把 `"$SHA:l…"`、`"$SHA:s…"` 的 `:l`、`:s` 當變數修飾字：前者取錯 Git 路徑，後者直接 `bad substitution`。緊接中文字的變數也一律寫成 `${var}`：macOS 內建的 bash 3.2 會把後面的中文位元組當成變數名稱的一部分，整個變數連同那個字一起消失。
+
+### 安裝受信程式（A、B 共用）
+
+下面的區塊定義 `course_install`，最後一行才呼叫，整段貼上即可。任何一關不過，函式就印 `STOP(...)`、回非零。只有回 0 並印 `INSTALL_OK <SHA>`，才會在這個 shell 設 `INSTALLED_SHA=<SHA>`；後面的 A、站台 `runtime` 與更新區塊都先核這個變數，不會再跑一次 `install`，因為同一版再跑會得到 13 `release_exists`。
+
+```bash
+# 0.（只有 B 現役更新要做）讀使用中版本有沒有自訂 scratch／playwright_browsers（只讀）。
+#    有值就在呼叫時加 --scratch <同值>／--browsers <同值>；是 null 就不加。
+#    新版 runtime.json 只寫這次帶的參數，漏帶等於改回內碟預設。
+python3 -c 'import json,sys;c=json.load(open(sys.argv[1]));print({k:c.get(k) for k in ("scratch","playwright_browsers","installed_from")})' \
+  "$DEST/current/live-edit/runtime.json"
+```
+
+```bash
+course_install() {   # 額外參數（--scratch／--browsers）原樣交給 install；成功才設 INSTALLED_SHA
+  local out rc
+  INSTALLED_SHA=
+  git -C "$REPO" cat-file -e "${SHA}^{commit}" 2>/dev/null ||
+    { echo "STOP(來源)：$REPO 沒有 ${SHA}，沒有安裝"; return 20; }
+  out=$(set -o pipefail
+        git -C "$REPO" show "${SHA}:scripts/course-live/content/live_root.py" |
+          python3 - install --source "$REPO" --commit "$SHA" --dest "$DEST" --node "$NODE" "$@")
+  rc=$?
+  printf '%s\n' "$out"                      # 記進收據：release、previous
+  [ "$rc" -eq 0 ] ||
+    { echo "STOP(install)：exit=${rc}（13＝release_exists：這版已裝過，不算這次安裝成功）"; return 21; }
+  printf '%s' "$out" | python3 -c 'import json,sys;sys.exit(json.load(sys.stdin).get("release")!=sys.argv[1])' "$DEST/releases/$SHA" ||
+    { echo "STOP(install)：回覆的 release 不是 $DEST/releases/$SHA"; return 22; }
+  [ "$(readlink "$DEST/current")" = "$DEST/releases/$SHA" ] ||
+    { echo "STOP(連結)：current 沒指到 releases/$SHA"; return 23; }
+  python3 -c 'import json,sys;sys.exit(json.load(open(sys.argv[1])).get("installed_from")!=sys.argv[2])' "$DEST/current/live-edit/runtime.json" "$SHA" ||
+    { echo "STOP(連結)：runtime.json 的 installed_from 不是 $SHA"; return 24; }
+  INSTALLED_SHA=$SHA
+  echo "INSTALL_OK $SHA"
+}
+course_install
+```
+
+`install` 對已存在的 `releases/$SHA` 回 exit 13 `release_exists`、不覆蓋，回覆沒有 `previous`；這時就算 `current` 本來就指這版，也不印 `INSTALL_OK`。要重做同一版的站台步驟，先由人確認那一版當初的安裝收據，不靠重跑 `install` 過關。
+
+### A. 首次建立內容根（`$ROOT` 還不存在）
+
+`origin` 只在三件事都成立時才改：一開始 `$ROOT` 不存在、`init` 退出 0、回覆 `"action": "created"`。根已存在、`kept_existing`、`refused` 或任何錯誤都不動既有的 `origin`。
+
+```bash
+course_init() {
+  local out rc
+  [ ! -e "$ROOT" ] || { echo "STOP(已存在)：$ROOT 已存在，改走 B；不動 origin"; return 40; }
+  # 完整 clone，保留真實歷史；分支 live 從 $SHA 開出；live-build/ 寫進 .git/info/exclude
+  out=$(python3 "$DEST/current/scripts/course-live/content/live_root.py" init \
+          --source "$REPO" --commit "$SHA" --root "$ROOT")
+  rc=$?
+  printf '%s\n' "$out"                      # baseline_commit 記進收據
+  [ "$rc" -eq 0 ] || { echo "STOP(init)：exit=${rc}；不設 origin"; return 41; }
+  printf '%s' "$out" | python3 -c 'import json,sys;sys.exit(json.load(sys.stdin).get("action")!="created")' ||
+    { echo "STOP(init)：沒有回 action=created；不設 origin"; return 42; }
+  git -C "$ROOT" remote set-url origin https://github.com/qw2811569/jcv-courses.git ||
+    { echo "STOP(origin)：設定失敗"; return 43; }
+  [ "$(git -C "$ROOT" config --bool core.ignorecase || echo false)" = false ] ||
+    { echo "STOP(大小寫)：core.ignorecase 不是 false"; return 44; }   # SSD 是大小寫有別的 APFS
+  python3 "$DEST/current/scripts/course-live/content/live_root.py" verify --root "$ROOT" --commit "$SHA" ||
+    { echo "STOP(verify)：有 problems"; return 45; }   # 首次建立時 $SHA 就是內容基準
+  echo "INIT_OK $SHA"
+}
+if [ "${INSTALLED_SHA:-}" = "$SHA" ]; then course_init
+else echo "STOP(安裝)：這個 shell 沒有 $SHA 的 INSTALL_OK，不建內容根"; false; fi
+```
+
+`init` 輸出的 `baseline_commit` 是這個內容根的基準，記進收據；之後只有它能當 `verify --commit` 的值。
+
+### B. 現役更新（`$ROOT` 已存在，只換受信程式）
+
+只跑上面的 `course_install`（看到 `INSTALL_OK`），**不跑 `init`、不改 `origin`、不碰 `live`**。然後只讀驗內容根：
+
+```bash
+python3 "$DEST/current/scripts/course-live/content/live_root.py" verify --root "$ROOT"
+#   不帶 --commit：只驗在 live、無未 commit 修改、有 guide 與課程資料夾、live-build/ 已排除；要 "problems": []
+#   要核基準只能帶當初 init 的 baseline_commit，不能帶這次的程式 $SHA
+```
+
+現役 `live` 是從當初基準分出的獨立內容歷史，不會因為換了受信程式就包含新提交。把新的程式 `$SHA` 傳給 `verify --commit` 只會得到 `baseline_unknown_commit`（內容根沒有這個提交）或 `baseline_divergent`（有但沒整合）；這不是故障，不要為了讓驗證過關去重建、merge 或改寫 `live`。`verify` 有其他 problems 時，程式已換好（`verify` 不影響 `current`）；先停 build／publish，回報後由人決定，不動內容根。站台執行版要不要跟著換，照 `docs/ops/course-live-site/ha-runbook.md`「更新」。
+
+Ops 設定裡 courses 的 adapter 入口要是 `$DEST/current/live-edit/adapter.py`，`content_root` 要是 `$ROOT`，和 `site-install.json` 的 `contentRoot` 一字不差。
+
+`init` 遇到已存在的根不會覆蓋，只回報（exit 0＝狀態正常；10＝有未 commit 修改、不在 `live`、缺 guide 或與基準分歧；11＝路徑存在但不是 Git 根）。分歧或未 commit 的修改都原樣保留，由人決定怎麼收。
 
 ## 內容 Git 與取回（現版不推遠端）
 
@@ -97,7 +183,7 @@ python3 ~/app/jcv-live-adapters/courses/current/scripts/course-live/content/live
 - 推送（日後核准才用）：只推 `refs/heads/live:refs/heads/live`，不加 `+`、不推其他 ref、不改 `migration/standalone-20261007` 或 `main`。
 - 內容：與開發 repo 同一批檔案，多一個根目錄 `LIVE-GUIDE.md`；`live-build/` 不進 Git。repo 原本就含私人備課，推到同一私有 repo 不擴大可見範圍。
 - 被拒（非 fast-forward）：保留本地 commit，不 force，回報「遠端 live 有內容根沒有的 commit」。收回方式二選一：在內容根 `git fetch origin live` 後 `git merge origin/live`（沒有衝突才自動完成），或交開發端處理。
-- 開發端手動取回（現版做法）：在任務 worktree `git fetch <正式內容根路徑> live && git merge FETCH_HEAD`，照一般 PR 流程進 `migration/standalone-20261007`；不在內容根做開發。
+- 開發端手動取回（現版做法）：在任務 worktree `git fetch /Volumes/JCV-Projects/runtime/live-edit/content/courses live && git merge FETCH_HEAD`（只讀正式內容根），照一般 PR 流程進 `migration/standalone-20261007`；不在內容根做開發。
 
 ## 交給 JC-121 的介面
 
@@ -109,13 +195,15 @@ python3 ~/app/jcv-live-adapters/courses/current/scripts/course-live/content/live
 ## smoke（HA 安裝後，正式根）
 
 ```bash
-A=~/app/jcv-live-adapters/courses/current/live-edit/adapter.py
-echo '{"version":1,"op":"build","target":"student-pdf","content_root":"'$HOME'/app/jcv-live/courses"}' | python3 $A
+# DEST、ROOT 同上一節
+A=$DEST/current/live-edit/adapter.py
+echo '{"version":1,"op":"build","target":"student-pdf","content_root":"'"$ROOT"'"}' | python3 "$A"
 # 期待 {"ok":true,"artifacts":["live-build/student-pdf/valuation-ai-ccl.pdf", ...]}
 python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print(r["pdf"]["pages"],r["source_commit"])' \
-  ~/app/jcv-live/courses/live-build/student-pdf/build-receipt.json
-echo '{"version":1,"op":"publish","target":"x","content_root":"'$HOME'/app/jcv-live/courses"}' | python3 $A
-# JC-121 未安裝時期待 {"ok":false,"error":"site_module_missing"}
+  "$ROOT/live-build/student-pdf/build-receipt.json"
+echo '{"version":1,"op":"publish","target":"course-public","content_root":"'"$ROOT"'"}' | python3 "$A"
+# JC-121 已安裝：直接呼叫沒有 Ops 交下的鎖，期待 {"ok":false,"error":"not_via_ops_lock"}，不切版
+# （JC-121 未安裝時是 {"ok":false,"error":"site_module_missing"}）
 ```
 
 ## 驗證
