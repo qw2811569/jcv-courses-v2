@@ -4,15 +4,57 @@ import http from 'node:http';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import qrEncoder from './qr-encode.cjs';
+import {chineseRoundCount,formatText} from './content.mjs';
 import {applyV2,freshState,loadMarketV2,publicStateV2,selfViewV2,validateStateV2} from './engine.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 export const BASE='/invest-class/game-929/real-v2';
 const types=new Map([['player.html','text/html; charset=utf-8'],['host.html','text/html; charset=utf-8'],['projection.html','text/html; charset=utf-8'],['game.js','text/javascript; charset=utf-8'],['game.css','text/css; charset=utf-8']]);
+const htmlViews=new Set(['player.html','host.html','projection.html']);
 const fail=(status,message)=>Object.assign(Error(message),{status});
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const token=req=>/^Bearer (\S+)$/.exec(String(req.headers.authorization??''))?.[1]??null;
 function json(res,status,value){const body=JSON.stringify(value);res.writeHead(status,{'content-type':'application/json; charset=utf-8','content-length':Buffer.byteLength(body),'cache-control':'no-store','x-content-type-options':'nosniff'});res.end(body);}
+const escapeHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const safeJsonForScript=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+function renderHtml(name,rawHtml,market){
+  const view=name.replace('.html','');
+  const roundCount=market.scenario.rounds.length;
+  const roundCountZh=chineseRoundCount(roundCount);
+  const vars={輪數:roundCount,輪數中文:roundCountZh};
+  const config={orderSeconds:market.rules.orderSeconds,roundCount,roundCountZh,text:{common:market.text.common,[view]:market.text[view]}};
+  const rendered=rawHtml.replace(/\{\{([a-zA-Z0-9_.]+)\}\}/g,(match,key)=>{
+    if(key==='CONFIG_JSON')return safeJsonForScript(config);
+    const [section,field]=key.split('.');
+    const source=section==='common'?market.text.common:section===view?market.text[view]:null;
+    if(!source||typeof source[field]!=='string')return match;
+    return escapeHtml(formatText(source[field],vars));
+  });
+  return Buffer.from(rendered,'utf8');
+}
+function stateMatchesMarket(s,m){
+  if(s.round>m.scenario.rounds.length||s.rounds.length>m.scenario.rounds.length)return false;
+  if(s.phase==='finished'&&s.round!==m.scenario.rounds.length)return false;
+  for(let i=0;i<s.rounds.length;i++){
+    const selectedId=s.rounds[i].selectedCardId;
+    if(selectedId!==null){
+      const cards=Object.values(m.scenario.rounds[i].cards);
+      if(!cards.some(c=>c.id===selectedId))return false;
+    }
+  }
+  for(const p of s.players){
+    let initCash=p.cashCents;
+    let initShares=Math.round(p.lots*m.rules.sharesPerLot);
+    for(const t of p.trades){
+      if(!t.filledShares)continue;
+      if(t.action==='buy'){initCash+=t.filledShares*t.priceCents;initShares-=t.filledShares;}
+      else if(t.action==='sell'){initCash-=t.filledShares*t.priceCents;initShares+=t.filledShares;}
+    }
+    const isMain=p.id===s.mainId;
+    if(initCash!==(isMain?m.rules.mainCashCents:m.rules.initialCents)||initShares!==(isMain?m.rules.mainLots*m.rules.sharesPerLot:0))return false;
+  }
+  return true;
+}
 function joinQr(req){
   const scheme=req.headers['x-forwarded-proto']==='https'||req.socket.encrypted?'https':'http';
   const target=new URL(`${BASE}/player.html`,`${scheme}://${req.headers.host}`).href;
@@ -23,11 +65,33 @@ function joinQr(req){
 async function body(req){if(!String(req.headers['content-type']??'').startsWith('application/json'))throw fail(415,'請送出 JSON');const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>8192)throw fail(413,'資料過大');chunks.push(chunk);}try{const result=JSON.parse(Buffer.concat(chunks).toString('utf8'));if(!result||Array.isArray(result)||typeof result!=='object')throw Error();return result;}catch{throw fail(400,'JSON 格式錯誤');}}
 function write(file,value){fs.mkdirSync(path.dirname(file),{recursive:true});const temp=`${file}.${process.pid}.tmp`;try{const fd=fs.openSync(temp,'w',0o600);try{fs.writeFileSync(fd,JSON.stringify(value,null,2)+'\n');fs.fsyncSync(fd);}finally{fs.closeSync(fd);}fs.renameSync(temp,file);const dir=fs.openSync(path.dirname(file),'r');try{fs.fsyncSync(dir);}finally{fs.closeSync(dir);}}finally{if(fs.existsSync(temp))fs.rmSync(temp);}}
 
-export function createV2Handler({scenarioFile,ohlcFile,stateFile,hostToken,random=crypto.randomInt}={}){
+export function createV2Handler({scenarioFile,ohlcFile,stateFile,hostToken,random=crypto.randomInt,onStaleState='archive'}={}){
   if(!stateFile)throw Error('STATE_FILE is required');
   if(typeof hostToken!=='string'||hostToken.length<24)throw Error('HOST_TOKEN of at least 24 characters is required');
+  if(!['archive','reject'].includes(onStaleState))throw Error('invalid onStaleState option');
   const market=loadMarketV2({scenarioFile,ohlcFile});
-  let state=fs.existsSync(stateFile)?JSON.parse(fs.readFileSync(stateFile,'utf8')):freshState();validateStateV2(state);if(!fs.existsSync(stateFile))write(stateFile,state);
+  let state;
+  if(fs.existsSync(stateFile)){
+    const loaded=JSON.parse(fs.readFileSync(stateFile,'utf8'));
+    validateStateV2(loaded);
+    if(stateMatchesMarket(loaded,market)){
+      state=loaded;
+    }else if(onStaleState==='reject'){
+      throw Error('state incompatible with scenario');
+    }else{
+      const stamp=new Date().toISOString().replace(/[:.]/g,'-');
+      let stalePath=`${stateFile}.stale-${stamp}`;
+      let n=1;
+      while(fs.existsSync(stalePath))stalePath=`${stateFile}.stale-${stamp}-${n++}`;
+      fs.renameSync(stateFile,stalePath);
+      state=freshState();
+      write(stateFile,state);
+      console.warn(`[v2-mode] 舊存檔與目前內容不相符，已改名留存為 ${path.basename(stalePath)} 並開啟新大廳`);
+    }
+  }else{
+    state=freshState();
+    write(stateFile,state);
+  }
   const hostHash=hash(hostToken);
   const player=req=>{const t=token(req);return t?state.players.find(p=>p.tokenHash===hash(t))??null:null;};
   const host=req=>{const t=token(req);return Boolean(t)&&crypto.timingSafeEqual(Buffer.from(hash(t),'hex'),Buffer.from(hostHash,'hex'));};
@@ -53,7 +117,11 @@ export function createV2Handler({scenarioFile,ohlcFile,stateFile,hostToken,rando
       if(req.method==='POST'&&route===`${BASE}/api/host/action`){if(!host(req))throw fail(403,'主持權限不足');const input=await body(req);const operation=input.action;if(!['draw','start','proxy','lock','settle','next','finish','reset'].includes(operation))throw fail(400,'未知操作');commit('host',operation,input);return json(res,200,hostView());}
       if(['GET','HEAD'].includes(req.method)){
         const name=route===BASE||route===`${BASE}/`?'player.html':route.startsWith(`${BASE}/`)?route.slice(BASE.length+1):'';
-        if(types.has(name)){const data=fs.readFileSync(path.join(here,name));res.writeHead(200,{'content-type':types.get(name),'content-length':data.length,'cache-control':'no-store','x-content-type-options':'nosniff','content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'self'"});return res.end(req.method==='HEAD'?undefined:data);}
+        if(types.has(name)){
+          const data=htmlViews.has(name)?renderHtml(name,fs.readFileSync(path.join(here,name),'utf8'),market):fs.readFileSync(path.join(here,name));
+          res.writeHead(200,{'content-type':types.get(name),'content-length':data.length,'cache-control':'no-store','x-content-type-options':'nosniff','content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'self'"});
+          return res.end(req.method==='HEAD'?undefined:data);
+        }
       }
       throw fail(404,'not found');
     }catch(cause){json(res,cause.status??500,{error:cause.status?cause.message:'伺服器暫時無法處理'});if(!cause.status)console.error('v2 request failed',cause);}

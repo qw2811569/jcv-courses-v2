@@ -3,16 +3,19 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {applyV2,freshState,loadMarketV2,publicStateV2,RULES} from './engine.mjs';
 import {BASE,createV2Server} from './server.mjs';
 
+const here=path.dirname(fileURLToPath(import.meta.url));
+const baseScenario=JSON.parse(fs.readFileSync(path.join(here,'scenario-v2.json'),'utf8'));
 const act=(s,m,actor,operation,extra={})=>applyV2(s,m,actor,operation,{round:s.round,phase:s.phase,...extra},()=>0);
 function fixture(){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'929-ten-round-'));
   const bars=Array.from({length:32},(_,i)=>{const date=new Date(Date.UTC(2021,0,1+i)).toISOString().slice(0,10);const open=50+i,close=open+.5;return {date,open,high:open+1,low:open-.5,close,volumeShares:1000000};});
   const rounds=Array.from({length:10},(_,i)=>({cards:Object.fromEntries(['good','bad'].map((direction,j)=>{const ref=bars[1+i*3+j],execution=bars[2+i*3+j],intraday=i===1&&j===0,prior=bars[i*3];return [direction,{id:`r${i+1}-${direction}`,direction,levelLabel:direction,playHeadline:'合成消息',playBody:'合成消息內文',sourceUrl:'https://example.org/',sourceType:'test',category:'公司',verificationResult:'測試',publishedAt:`${ref.date}T${intraday?'11:00:00':'17:00:00'}+08:00`,reference:{date:(intraday?prior:ref).date,close:(intraday?prior:ref).close},execution:{date:(intraday?ref:execution).date,open:(intraday?ref:execution).open,close:(intraday?ref:execution).close}}];}))}));
-  const scenario={schema:'stock-game-branches/2',ticker:'9999',name:'測試公司',pricePolicy:'test',corporateActionPolicy:'none',costPolicy:'none',initialMark:{date:bars[0].date,close:bars[0].close},finalMark:{date:bars.at(-1).date,close:bars.at(-1).close},rounds};
+  const scenario={schema:'stock-game-branches/2',ticker:'9999',name:'測試公司',pricePolicy:'test',corporateActionPolicy:'none',costPolicy:'none',settings:structuredClone(baseScenario.settings),text:structuredClone(baseScenario.text),initialMark:{date:bars[0].date,close:bars[0].close},finalMark:{date:bars.at(-1).date,close:bars.at(-1).close},rounds};
   const scenarioFile=path.join(dir,'scenario.json'),ohlcFile=path.join(dir,'ohlc.json');fs.writeFileSync(scenarioFile,JSON.stringify(scenario));fs.writeFileSync(ohlcFile,JSON.stringify({ticker:'9999',bars}));
   return {dir,bars,scenario,scenarioFile,ohlcFile,market:loadMarketV2({scenarioFile,ohlcFile}),close:()=>fs.rmSync(dir,{recursive:true,force:true})};
 }
@@ -34,7 +37,7 @@ test('quarter actions use available cash or held lots and still count only succe
 }finally{f.close();}});
 
 test('daily-limit gate rejects a price outside prior close ±10% without rewriting OHLC',()=>{const f=fixture();try{
-  const changed=JSON.parse(fs.readFileSync(f.ohlcFile));changed.bars[2].high=changed.bars[1].close*1.11;fs.writeFileSync(f.ohlcFile,JSON.stringify(changed));assert.throws(()=>loadMarketV2({scenarioFile:f.scenarioFile,ohlcFile:f.ohlcFile}),/daily limit differs/);
+  const changed=JSON.parse(fs.readFileSync(f.ohlcFile));changed.bars[2].high=changed.bars[1].close*1.11;fs.writeFileSync(f.ohlcFile,JSON.stringify(changed));assert.throws(()=>loadMarketV2({scenarioFile:f.scenarioFile,ohlcFile:f.ohlcFile}),/漲跌幅 ±10% 限制/);
 }finally{f.close();}});
 
 test('every one of 24 joined players can be drawn as main by the uniform index selection',()=>{const f=fixture();try{
