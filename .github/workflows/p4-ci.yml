@@ -73,6 +73,10 @@ jobs:
           bash -n scripts/ci/p4-install.sh scripts/ci/p4-register.sh scripts/ci/p4-network.sh
       - name: Run game server tests and frozen-input integrity checks
         run: npm test
+      - name: Run CD-2 course-site release step tests
+        run: |
+          node --test --test-concurrency=1 scripts/course-live/site/test/cd-release.test.mjs
+          python3 -B -m unittest scripts/course-live/content/tests/test_live_root_prepare.py
 
   imap-tests:
     needs: quick-checks

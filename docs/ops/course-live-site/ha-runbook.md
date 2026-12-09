@@ -197,6 +197,7 @@ done   # 期望 200 200 200 200 200 401 404 404 404 404（地圖外層 closed、
   - 回 `rebuild_required`：有目標沒重建，或重建失敗只剩舊成品。`"$NODE" "$TOOL" status --config "$CFG"` 的 `lastPublish.rebuildTargets` 列出要重建的目標；重建成功後再 publish。
   - 回 `source_uncommitted`：`lecture/` 有沒 commit 的改動；回 `source_changed`：發布途中來源又變了。都不切換。
   - 失敗時舊版照常服務、回退目標不變。
+- **CD-2 切換後（`cd.md`）**：程式變更合併、CI 綠後由 jcv-ops `cd_puller` 自動換版。切換後**不要再跑下面的 `course_install`**：它會把舊 `$CODE` 換回舊目錄，等於退回切換。要人工換版，照 `cd.md`「人工換版」。下面的流程只適用切換前。
 - **遊戲程式、題目或講者 deck**：屬程式變更，走 repo PR。合併後在同一個 shell 先貼 JC-120 的 `course_install` 區塊（會執行安裝，要印 `INSTALL_OK`），再貼第 5 步 `course_runtime` 的定義（只貼函式本體，不貼最後的 if 段）和下面「服務重新載入與讀回」的函式定義，最後貼這段：`runtime` 會先用新版程式對現有盤面的副本試開每個服務：
   - 回 `RUNTIME_OK` 才 `kickstart -k` 讓服務載入新版（服務沒被 `bootout`、仍在 launchd 裡，`kickstart` 就夠），再用下面「服務重新載入與讀回」的 `course_readback` 讀回：
 

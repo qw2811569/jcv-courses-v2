@@ -1,0 +1,131 @@
+{
+  "schema": "jcv.cd-contract/v1",
+  "repo": "qw2811569/jcv-courses-v2",
+  "release_branch": "migration/standalone-20261007",
+  "required_checks": [
+    "quick-checks",
+    "games-node20"
+  ],
+  "blackout_windows": [
+    {
+      "kind": "once",
+      "start_iso": "2026-12-14T00:00:00+08:00",
+      "end_iso": "2026-12-21T00:00:00+08:00",
+      "reason": "JC-125 遊戲換版（12/16–17）、彩排（12/18）、12/19 上課與 12/20 第一次切換；期間 CD 不換正式機"
+    }
+  ],
+  "manual_gate_paths": [
+    "deploy/cd.json",
+    "scripts/course-live/site/cd-release.mjs",
+    "scripts/course-live/content/live_root.py",
+    "scripts/course-live/site/adapter.py",
+    "scripts/course-live/site/lock_verify.py",
+    "scripts/course-live/site/config.mjs",
+    "scripts/course-live/site/credentials.mjs",
+    "scripts/course-live/site/launchd.mjs",
+    "scripts/course-live/site/site-config.json",
+    "scripts/course-live/site/outer-routes*.json",
+    "live-edit/**"
+  ],
+  "components": [
+    {
+      "id": "course-site",
+      "runtime_root": "/Volumes/JCV-Projects/runtime/jcv-courses-v2/course-site",
+      "path_filters": [
+        "package.json",
+        "package-lock.json",
+        "live-edit/**",
+        "scripts/course-live/**",
+        "frozen-inputs/**",
+        "lecture/新手投資講座/*.mjs",
+        "lecture/新手投資講座/stock-game-929/**",
+        "lecture/新手投資講座/game-live/**",
+        "lecture/新手投資講座/presenter-sync/**",
+        "lecture/新手投資講座/assets/after-class-929-qr.png"
+      ],
+      "budget_sec": 600,
+      "keep_releases": 5,
+      "maintenance_marker": true,
+      "lock_files": [
+        "/Volumes/JCV-Projects/runtime/live-edit/state/locks/global.lock"
+      ],
+      "preflight": [
+        [
+          "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node",
+          "{source_dir}/scripts/course-live/site/cd-release.mjs",
+          "preflight",
+          "--config",
+          "/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json",
+          "--link",
+          "{current_link}",
+          "--legacy-link",
+          "/Volumes/JCV-Projects/runtime/live-edit/course-adapters/courses/current"
+        ]
+      ],
+      "prepare_release": [
+        [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "{source_dir}/scripts/course-live/content/live_root.py",
+          "prepare",
+          "--source-dir",
+          "{source_dir}",
+          "--release-dir",
+          "{release_dir}",
+          "--sha",
+          "{sha}",
+          "--node",
+          "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node"
+        ]
+      ],
+      "activate": [
+        [
+          "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node",
+          "{release_dir}/scripts/course-live/site/cd-release.mjs",
+          "activate",
+          "--config",
+          "/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json",
+          "--link",
+          "{current_link}",
+          "--legacy-link",
+          "/Volumes/JCV-Projects/runtime/live-edit/course-adapters/courses/current",
+          "--release-dir",
+          "{release_dir}"
+        ]
+      ],
+      "healthcheck": [
+        [
+          "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node",
+          "{current_link}/scripts/course-live/site/cd-release.mjs",
+          "healthcheck",
+          "--config",
+          "/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json",
+          "--link",
+          "{current_link}",
+          "--legacy-link",
+          "/Volumes/JCV-Projects/runtime/live-edit/course-adapters/courses/current"
+        ]
+      ],
+      "rollback": [
+        [
+          "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node",
+          "{prev_release_dir}/scripts/course-live/site/cd-release.mjs",
+          "rollback",
+          "--config",
+          "/Volumes/JCV-Projects/runtime/live-edit/course-site/etc/site-install.json",
+          "--link",
+          "{current_link}",
+          "--legacy-link",
+          "/Volumes/JCV-Projects/runtime/live-edit/course-adapters/courses/current",
+          "--target",
+          "{prev_release_dir}"
+        ]
+      ],
+      "natural_acceptance": [
+        "手機開 https://mac-mini.taila0e378.ts.net/invest-class/game-929/real-v2/player.html 看得到大廳",
+        "主持台登入後能開局、下一輪；講者翻頁能同步"
+      ]
+    }
+  ]
+}
