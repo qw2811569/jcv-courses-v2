@@ -24,6 +24,7 @@ test('phone, host and projection reveal only the selected card, then a reset pho
     assert.equal(await projection.locator('#join-link').getAttribute('href'),'player.html');
     const qr=await fetch(`${root}/join-qr.svg`);assert.equal(qr.status,200);assert.ok(!(await qr.text()).includes('v2-ui-host-token'));
     for(const [page,name] of [[main,'甲'],[other,'乙']]){await page.goto(`${root}/player.html`);await page.locator('#nickname').fill(name);await page.locator('#join-form button').click();await page.locator('#game').waitFor();}
+    assert.deepEqual(await other.evaluate(()=>[0,40,49,50,1000,2665,10000].map(position)),['0 股','40 股（未滿 0.1 張）','49 股（未滿 0.1 張）','50 股（約 0.1 張）','1,000 股（1 張）','2,665 股（約 2.7 張）','10,000 股（10 張）']);
     await host.getByRole('button',{name:'重新開局'}).waitFor();
     host.once('dialog',dialog=>dialog.accept('重新開局'));
     await host.getByRole('button',{name:'重新開局'}).click();

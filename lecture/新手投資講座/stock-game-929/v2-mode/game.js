@@ -3,7 +3,7 @@ const PLAYER_KEY='jcv.game-929-real-v2.player',HOST_KEY='jcv.game-929-real-v2.ho
 const $=id=>document.getElementById(id),set=(id,value)=>{if($(id))$(id).textContent=value??'';},show=(id,on)=>{if($(id))$(id).hidden=!on;};
 const elem=(tag,text,className)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
 const money=c=>`${new Intl.NumberFormat('zh-TW').format(c/100)} 元`;
-const position=shares=>{const lots=shares/1000,text=`${new Intl.NumberFormat('zh-TW').format(shares)} 股`;return !shares?text:Number.isInteger(lots)?`${text}（${lots} 張）`:`${text}（約 ${lots.toFixed(1).replace(/\.0$/,'')} 張）`;};
+const position=shares=>{const lots=shares/1000,text=`${new Intl.NumberFormat('zh-TW').format(shares)} 股`;return !shares?text:Number.isInteger(lots)?`${text}（${lots} 張）`:lots<0.05?`${text}（未滿 0.1 張）`:`${text}（約 ${lots.toFixed(1).replace(/\.0$/,'')} 張）`;};
 const PHASE_LABEL={lobby:'等待加入',choose:'主力選卡中',order:'下單中',locked:'已鎖單',settled:'本輪已結算',finished:'已揭曉'};
 const ORDER_SECONDS=30;let hostError='',orderTimer=null,orderKey=null,orderStartedAt=0;
 const dayLabel=date=>`${date}(${new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'UTC'}).format(new Date(`${date}T12:00:00Z`))})`;
