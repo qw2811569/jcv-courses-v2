@@ -89,4 +89,4 @@ OAuth 同意畫面用靜態頁的發布與外網驗收手冊見 [oauth-pages/DEP
 5. 招生 PDF 的公開路徑改 ASCII：`/invest-class/materials/brochure-2026-09-20.pdf`。
 6. 地圖沒有可核版本：外層 `closed`，內層登入門保留、`mapRoot` 未設時登入後 503。接上前需要 HA／Ops 提供已核准的只讀快照位置。
 
-操作與回退見 [ha-runbook.md](ha-runbook.md)。
+操作與回退見 [ha-runbook.md](ha-runbook.md)。正式位置（12/3 起）：受信程式、內容根、發布根、執行版、盤面與日誌在 SSD `/Volumes/JCV-Projects/runtime/live-edit/`；安裝設定、秘密、私人講稿與 Ops 鎖留在內碟，清單與理由見 runbook「位置」。
