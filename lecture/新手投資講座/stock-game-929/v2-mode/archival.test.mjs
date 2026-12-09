@@ -106,7 +106,7 @@ test('archival browser first round: main anonymity, selected news only, actual f
     await host.getByRole('button',{name:'按開盤價結算'}).click();await projection.locator('#result').getByText('93.8 元；同日收盤記帳 88.9 元',{exact:false}).waitFor();
     assert.equal(await projection.locator('#rank-list li').count(),0);
     assert.ok(!(await projection.locator('body').innerText()).includes('重要航線報價單週下滑'));
-    await b.locator('#account').getByText('持股 1 張',{exact:false}).waitFor();
+    await b.locator('#account').getByText('持股 1,000 股（1 張）',{exact:false}).waitFor();
     assert.equal(await projection.locator('#leaderboard').isVisible(),false);
     const mainToken=await a.evaluate(()=>localStorage.getItem('jcv.game-929-real-v2.player'));
     const post=async(route,who,action,extra={})=>{const current=await (await fetch(`${root}/api/state`)).json();const response=await fetch(`${root}/api/${route}`,{method:'POST',headers:{'content-type':'application/json',authorization:`Bearer ${who}`},body:JSON.stringify({expectedRevision:current.revision,round:current.round,phase:current.phase,...(action?{action}:{}),...extra})});assert.equal(response.status,200,await response.text());};
@@ -123,6 +123,16 @@ test('archival browser first round: main anonymity, selected news only, actual f
     assert.equal(await projection.locator('#chart circle[data-selected="true"]').count(),10);
     assert.equal(await projection.locator('#chart circle[data-selected="false"]').count(),10);
     assert.equal(await projection.locator('#chart .selected-dates li').count(),10);
+    const picks=scenario.rounds.map((round,i)=>round.cards[[2,7].includes(i+1)?'bad':'good']);
+    assert.equal(await projection.locator('#reveal-cards .chosen-label').count(),10);assert.equal(await projection.locator('#reveal-cards .alt-label').count(),10);
+    const pairs=projection.locator('#reveal-cards .round-pair');assert.equal(await pairs.count(),10);
+    for(let i=0;i<10;i++){const first=pairs.nth(i).locator('.card').first();assert.ok(await first.evaluate(e=>e.classList.contains('chosen-card')));assert.match(await first.innerText(),/主力選了這張/);assert.ok((await first.innerText()).includes(picks[i].playHeadline),`round ${i+1} chosen card`);const alt=pairs.nth(i).locator('.card').nth(1);assert.ok(await alt.evaluate(e=>e.classList.contains('alt-card')));assert.ok(!(await alt.innerText()).includes(picks[i].playHeadline));}
+    const steps=projection.locator('.main-path-steps .main-step');assert.equal(await steps.count(),10);
+    for(let i=0;i<10;i++){assert.equal(await steps.nth(i).locator('.main-step-dot').innerText(),[2,7].includes(i+1)?'壞':'好');assert.ok((await steps.nth(i).innerText()).includes(picks[i].playHeadline));}
+    const points=(await projection.locator('#chart polyline.main-path').getAttribute('points')).trim().split(/\s+/);assert.equal(points.length,10);
+    assert.equal(await projection.locator('#chart circle.main-point').count(),10);// 第 10 輪沒選的壞卡在 2021-08-06 成交，晚於本分支終值日 2021-08-05，不在圖上。
+    assert.equal(await projection.locator('#chart circle.alt-point').count(),9);assert.equal(await projection.locator('#chart line.alt-path').count(),9);
+    const xs=points.map(p=>Number(p.split(',')[0]));const dates=picks.map(c=>c.execution.date);for(let i=1;i<10;i++)assert.equal(Math.sign(xs[i]-xs[i-1]),Math.sign(dates[i].localeCompare(dates[i-1])),`path x order round ${i+1}`);
     assert.match(await projection.locator('#reveal-cards .timing-warning').innerText(),/第 2 輪/);
     assert.match(await projection.locator('#chart .selected-dates').innerText(),/消息 2021-05-11\(Tue\).*模擬下單 2021-05-12\(Wed\)/);
     assert.match(await projection.locator('.factor-bridge').innerText(),/每一輪兩卡會跳到不同真實交易日/);
