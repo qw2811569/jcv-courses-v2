@@ -61,7 +61,15 @@ test('phone, host and projection reveal only the selected card, then a reset pho
       }
       if(round===5){
         await projection.locator('#order-clock').waitFor({state:'visible'});await projection.locator('#order-count').getByText('已下單 0 / 2 人').waitFor();
-        await projection.locator('#order-seconds').getByText('秒',{exact:false}).waitFor();
+        await projection.locator('#order-seconds').getByText('還有',{exact:false}).waitFor();
+        const orderRevision=(await (await fetch(`${root}/api/state`)).json()).revision;await other.waitForFunction(r=>state?.revision===r,orderRevision);await other.locator('#order-form button').waitFor({state:'visible'});
+        await other.locator('#action').selectOption('buy');await other.locator('#order-form button').click();
+        await projection.locator('#order-count').getByText('已下單 1 / 2 人').waitFor();
+        await projection.evaluate(()=>{orderStartedAt=Date.now()-(ORDER_SECONDS+1)*1000;tickOrderClock();});
+        await projection.locator('#order-seconds').getByText('時間到，等老師鎖單').waitFor();
+        await projection.waitForTimeout(1500);
+        assert.equal((await (await fetch(`${root}/api/state`)).json()).phase,'order','countdown must not lock orders');
+        await projection.locator('#order-seconds').getByText('時間到，等老師鎖單').waitFor();
         await host.locator('#status').getByText('下單中',{exact:false}).waitFor();
         await host.getByRole('button',{name:'鎖單並結算'}).click();
         await host.locator('#status').getByText('本輪已結算',{exact:false}).waitFor();
@@ -80,6 +88,8 @@ test('phone, host and projection reveal only the selected card, then a reset pho
     await host.getByRole('button',{name:'重新開局'}).click();
     await main.locator('#join').waitFor({state:'visible'});
     assert.equal(await main.locator('#game').isVisible(),false);
+    await projection.locator('#status').getByText('0 人',{exact:false}).waitFor();
+    for(const page of [projection,host])assert.deepEqual(await page.evaluate(()=>[document.getElementById('reveal-cards').childElementCount,document.getElementById('chart').childElementCount,document.getElementById('reveal-title').textContent]),[0,0,''],'reset must clear stale reveal DOM');
     assert.equal(await main.evaluate(()=>localStorage.getItem('jcv.game-929-real-v2.player')),null);
     await main.locator('#nickname').fill('甲重新加入');await main.locator('#join-form button').click();
     await main.locator('#game').waitFor({state:'visible'});
