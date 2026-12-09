@@ -15,7 +15,7 @@ const CHECKS = [
   {service: 'game-929', files: ['stock-game-929/state.json'], open: async dir => (await load('stock-game-929/server.mjs')).createStockGameServer({stateFile: path.join(dir, 'state.json'), hostToken: dummyToken})},
   {service: 'game-929-v2', files: ['stock-game-929/real-v2-state.json'], open: async dir => {
     const v2 = path.join(releaseDir, 'stock-game-929/v2-mode');
-    return (await load('stock-game-929/v2-mode/server.mjs')).createV2Handler({scenarioFile: path.join(v2, 'scenario-v2.json'), ohlcFile: path.join(v2, 'ohlc-2615-v2.json'), stateFile: path.join(dir, 'real-v2-state.json'), hostToken: dummyToken});
+    return (await load('stock-game-929/v2-mode/server.mjs')).createV2Handler({scenarioFile: path.join(v2, 'scenario-v2.json'), ohlcFile: path.join(v2, 'ohlc-2615-v2.json'), stateFile: path.join(dir, 'real-v2-state.json'), hostToken: dummyToken, onStaleState: 'reject'});
   }},
   {service: 'presenter-sync', files: ['presenter-sync/state.json'], open: async dir => {
     const notes = path.join(dir, 'notes.json');

@@ -42,6 +42,17 @@ function stateMatchesMarket(s,m){
       if(!cards.some(c=>c.id===selectedId))return false;
     }
   }
+  for(const p of s.players){
+    let initCash=p.cashCents;
+    let initShares=Math.round(p.lots*m.rules.sharesPerLot);
+    for(const t of p.trades){
+      if(!t.filledShares)continue;
+      if(t.action==='buy'){initCash+=t.filledShares*t.priceCents;initShares-=t.filledShares;}
+      else if(t.action==='sell'){initCash-=t.filledShares*t.priceCents;initShares+=t.filledShares;}
+    }
+    const isMain=p.id===s.mainId;
+    if(initCash!==(isMain?m.rules.mainCashCents:m.rules.initialCents)||initShares!==(isMain?m.rules.mainLots*m.rules.sharesPerLot:0))return false;
+  }
   return true;
 }
 function joinQr(req){
@@ -54,9 +65,10 @@ function joinQr(req){
 async function body(req){if(!String(req.headers['content-type']??'').startsWith('application/json'))throw fail(415,'請送出 JSON');const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>8192)throw fail(413,'資料過大');chunks.push(chunk);}try{const result=JSON.parse(Buffer.concat(chunks).toString('utf8'));if(!result||Array.isArray(result)||typeof result!=='object')throw Error();return result;}catch{throw fail(400,'JSON 格式錯誤');}}
 function write(file,value){fs.mkdirSync(path.dirname(file),{recursive:true});const temp=`${file}.${process.pid}.tmp`;try{const fd=fs.openSync(temp,'w',0o600);try{fs.writeFileSync(fd,JSON.stringify(value,null,2)+'\n');fs.fsyncSync(fd);}finally{fs.closeSync(fd);}fs.renameSync(temp,file);const dir=fs.openSync(path.dirname(file),'r');try{fs.fsyncSync(dir);}finally{fs.closeSync(dir);}}finally{if(fs.existsSync(temp))fs.rmSync(temp);}}
 
-export function createV2Handler({scenarioFile,ohlcFile,stateFile,hostToken,random=crypto.randomInt}={}){
+export function createV2Handler({scenarioFile,ohlcFile,stateFile,hostToken,random=crypto.randomInt,onStaleState='archive'}={}){
   if(!stateFile)throw Error('STATE_FILE is required');
   if(typeof hostToken!=='string'||hostToken.length<24)throw Error('HOST_TOKEN of at least 24 characters is required');
+  if(!['archive','reject'].includes(onStaleState))throw Error('invalid onStaleState option');
   const market=loadMarketV2({scenarioFile,ohlcFile});
   let state;
   if(fs.existsSync(stateFile)){
@@ -64,6 +76,8 @@ export function createV2Handler({scenarioFile,ohlcFile,stateFile,hostToken,rando
     validateStateV2(loaded);
     if(stateMatchesMarket(loaded,market)){
       state=loaded;
+    }else if(onStaleState==='reject'){
+      throw Error('state incompatible with scenario');
     }else{
       const stamp=new Date().toISOString().replace(/[:.]/g,'-');
       let stalePath=`${stateFile}.stale-${stamp}`;

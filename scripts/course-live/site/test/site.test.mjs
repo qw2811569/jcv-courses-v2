@@ -574,6 +574,62 @@ test('runtime refuses to switch when the new pen-game rounds no longer fit the s
   assert.ok(fs.readFileSync(boardFile).equals(board));
 });
 
+test('runtime refuses to switch when the new game-929-v2 scenario no longer fits the saved board; board untouched', async () => {
+  const roots = await makeRoots();
+  packageRuntime(site, roots.install);
+  const firstRuntime = currentId(roots.dirs.runtime);
+  const server = await startService('game-929-v2', site, {...roots.install, ports: {...roots.install.ports}});
+  try {
+    const hostHdr = {authorization: `Bearer ${roots.secrets.host}`};
+    const join = async nickname => {
+      const r = await request(roots.ports['game-929-v2'], {method: 'POST', path: '/invest-class/game-929/real-v2/api/join', host: `127.0.0.1:${roots.ports['game-929-v2']}`, body: {nickname}});
+      assert.equal(r.status, 201, r.body.toString());
+      return JSON.parse(r.body.toString());
+    };
+    await join('甲');
+    await join('乙');
+    const act = async (action, extra = {}) => {
+      const r = await request(roots.ports['game-929-v2'], {method: 'POST', path: '/invest-class/game-929/real-v2/api/host/action', host: `127.0.0.1:${roots.ports['game-929-v2']}`, headers: hostHdr, body: {action, ...extra}});
+      assert.equal(r.status, 200, r.body.toString());
+    };
+    await act('draw', {round: 0, phase: 'lobby'});
+    await act('start', {round: 0, phase: 'lobby'});
+    await act('proxy', {round: 1, phase: 'choose', cardId: 'r1-good'});
+  } finally { await close(server); }
+  const boardFile = path.join(roots.dirs.state, 'stock-game-929/real-v2-state.json');
+  const board = fs.readFileSync(boardFile);
+  const code = path.join(roots.base, 'code-v2');
+  for (const rel of ['stock-game-929', 'game-live', 'presenter-sync']) fs.cpSync(path.join(CODE_ROOT, 'lecture/新手投資講座', rel), path.join(code, 'lecture/新手投資講座', rel), {recursive: true});
+  fs.mkdirSync(path.join(code, 'lecture/新手投資講座/assets'), {recursive: true});
+  fs.copyFileSync(path.join(CODE_ROOT, 'lecture/新手投資講座/assets/after-class-929-qr.png'), path.join(code, 'lecture/新手投資講座/assets/after-class-929-qr.png'));
+  const scFile = path.join(code, 'lecture/新手投資講座/stock-game-929/v2-mode/scenario-v2.json');
+  const origScenario = JSON.parse(fs.readFileSync(scFile, 'utf8'));
+
+  // 1) 已選卡片 id 改掉 -> state_incompatible，原盤面與執行版不動
+  const incompatibleCard = structuredClone(origScenario);
+  incompatibleCard.rounds[0].cards.good.id = 'changed-r1-good';
+  fs.writeFileSync(scFile, JSON.stringify(incompatibleCard));
+  assert.throws(() => packageRuntime(site, roots.install, {codeRoot: code}), error => error.code === 'state_incompatible' && error.compat.incompatible[0].service === 'game-929-v2');
+  assert.equal(currentId(roots.dirs.runtime), firstRuntime, 'old runtime keeps serving');
+  assert.ok(fs.readFileSync(boardFile).equals(board), 'board untouched');
+  assert.deepEqual(fs.readdirSync(roots.dirs.state).filter(name => name.startsWith('.compat-')), []);
+  assert.deepEqual(fs.readdirSync(path.dirname(boardFile)).filter(name => name.includes('.stale-')), []);
+
+  // 2) 起始資金改掉 -> 同樣判定不相容、原盤面不動
+  const incompatibleCash = structuredClone(origScenario);
+  incompatibleCash.settings.playerCash = 500000;
+  fs.writeFileSync(scFile, JSON.stringify(incompatibleCash));
+  assert.throws(() => packageRuntime(site, roots.install, {codeRoot: code}), error => error.code === 'state_incompatible' && error.compat.incompatible[0].service === 'game-929-v2');
+  assert.ok(fs.readFileSync(boardFile).equals(board), 'board untouched');
+
+  // 3) 對得上的十輪（及只刪未玩到輪次）→ 照常切換，盤面仍可讀
+  fs.writeFileSync(scFile, JSON.stringify(origScenario));
+  const okTen = packageRuntime(site, roots.install, {codeRoot: code});
+  assert.deepEqual(okTen.compat.checked, ['game-929-v2']);
+  assert.notEqual(currentId(roots.dirs.runtime), firstRuntime);
+  assert.ok(fs.readFileSync(boardFile).equals(board));
+});
+
 test('pointer replaced but not yet synced: failure is reported, old release served, rollback target unchanged, recovery is consistent', async () => {
   const roots = await makeRoots();
   const root = roots.dirs.public;

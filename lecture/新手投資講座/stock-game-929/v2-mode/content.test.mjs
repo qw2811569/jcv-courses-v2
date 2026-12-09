@@ -7,7 +7,7 @@ import test from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {checkContent,fillPrices,OHLC_2615_SHA256,parseJsonWithLine} from './content.mjs';
 import {applyV2,freshState,loadMarketV2,publicStateV2} from './engine.mjs';
-import {BASE,createV2Server} from './server.mjs';
+import {BASE,createV2Handler,createV2Server} from './server.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const realScenarioPath=path.join(here,'scenario-v2.json');
@@ -212,6 +212,31 @@ test('stale state file is renamed and preserved when content changes',async()=>{
     }finally{console.warn=origWarn;}
     assert.equal(fs.readdirSync(dir).filter(f=>f.startsWith('state.json.stale-')).length,3);
     assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).phase,'lobby');
+
+    // onStaleState: 'reject' (used by compat-check) throws without renaming or modifying stateFile
+    fs.writeFileSync(stateFile,JSON.stringify(s5));
+    const s5Raw=fs.readFileSync(stateFile,'utf8');
+    assert.throws(()=>createV2Handler({scenarioFile:scPath,ohlcFile:realOhlcPath,stateFile,hostToken,onStaleState:'reject'}),/state incompatible/);
+    assert.equal(fs.readdirSync(dir).filter(f=>f.startsWith('state.json.stale-')).length,3);
+    assert.equal(fs.readFileSync(stateFile,'utf8'),s5Raw);
+
+    // Minor 1: lobby player starting cash/lots mismatch vs changed settings -> archive on startup, reject when onStaleState:'reject'
+    const m7=loadMarketV2({scenarioFile:scPath,ohlcFile:realOhlcPath});
+    let lobbyWithPlayer=freshState();
+    lobbyWithPlayer=applyV2(lobbyWithPlayer,m7,null,'join',{nickname:'甲',id:'p1',tokenHash:'h1'});
+    fs.writeFileSync(stateFile,JSON.stringify(lobbyWithPlayer));
+    const changedCash=structuredClone(expanded);
+    changedCash.settings={...changedCash.settings,playerCash:500000};
+    fs.writeFileSync(scPath,JSON.stringify(changedCash));
+    const lobbyRaw=fs.readFileSync(stateFile,'utf8');
+    assert.throws(()=>createV2Handler({scenarioFile:scPath,ohlcFile:realOhlcPath,stateFile,hostToken,onStaleState:'reject'}),/state incompatible/);
+    assert.equal(fs.readFileSync(stateFile,'utf8'),lobbyRaw);
+    console.warn=msg=>warned.push(String(msg));
+    try{
+      handler=createV2Handler({scenarioFile:scPath,ohlcFile:realOhlcPath,stateFile,hostToken});
+    }finally{console.warn=origWarn;}
+    assert.equal(fs.readdirSync(dir).filter(f=>f.startsWith('state.json.stale-')).length,4);
+    assert.deepEqual(JSON.parse(fs.readFileSync(stateFile,'utf8')).players,[]);
     void handler;
     void server;
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
