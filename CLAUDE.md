@@ -16,6 +16,7 @@
   - 審查最多 2 輪；第 2 輪結束時沒有 blocker、只剩 major，自動准第 3 輪。第 2 輪還有 blocker，或第 3 輪仍未達合併門檻，就停下並把未解的問題列給本人。
   - 合併的完整條件（確認最新 base 是 head 的祖先、head 改變要重跑 CI 並重做必要審查等）以下方生成段為準。仍禁止部署、force push、關閉原驗收門或擴大 scope。
 - 正式機的事交 MacBook Home Assistant：照 README 把請求寫成檔案，放在 `/Volumes/JCV-Projects/tools/prod-requests/`。
+- **12/12 起課程正式機一律派 t8（jcv-ops）**（本人：「課程這條線今天起止損」）。安裝、換版、退回、launchd、改正式機設定都由 t8 動手；課程助理（t10）只寫施工卡、回答 t8 的問題，不碰正式機。JC-129 12/16 安裝也由 t8 做。
 
 <!-- jcv-shared-context:begin v1 -->
 ## 共用環境資料（開工必讀）
