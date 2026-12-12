@@ -16,7 +16,7 @@ import {CODE_ROOT, SITE_DIR} from '../config.mjs';
 import {addCredential} from '../credentials.mjs';
 import {loadInstallConfig} from '../config.mjs';
 import {publish} from '../publish.mjs';
-import {allowPublishInThisProcess, basic, freePort, PUBLIC_HOST, seedContent, site} from './helpers.mjs';
+import {allowPublishInThisProcess, basic, freePort, PUBLIC_HOST, seedContent, site, tempBase} from './helpers.mjs';
 
 allowPublishInThisProcess();
 
@@ -57,7 +57,7 @@ async function waitPort(port, pathName = '/', host = PUBLIC_HOST) {
 }
 
 test('two real entries: Ops public router → P4 course origin (+ optional JC-120 build → publish)', {skip: !ready && 'set JC121_OPS_REPO/JC121_OPS_SHA', timeout: 30 * 60 * 1000}, async () => {
-  const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'jc121-2layer-')));
+  const base = tempBase('jc121-2layer-');
   const node = process.execPath;
   const children = [];
   const receipt = {schema: 'jc121-two-layer/1', at: new Date().toISOString(), p4Head: sh('git', ['-C', CODE_ROOT, 'rev-parse', 'HEAD']).trim(), p4SiteDirty: sh('git', ['-C', CODE_ROOT, 'status', '--porcelain', '--', 'scripts/course-live/site']).trim() !== '', opsSha: OPS_SHA, jc120Sha: JC120_SHA, ports: {}, build: null, releases: {}, rows: []};

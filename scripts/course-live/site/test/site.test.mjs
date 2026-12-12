@@ -16,7 +16,7 @@ import {rewriteLegacyUrls} from '../rewrite.mjs';
 import {packageRuntime} from '../runtime.mjs';
 import {startService} from '../services.mjs';
 import {HEALTH, health, runOp} from '../site-tool.mjs';
-import {allowPublishInThisProcess, basic, close, commitAll, git, gitHead, listen, makeRoots, PUBLIC_HOST, request, seedContent, site, writeBuild} from './helpers.mjs';
+import {allowPublishInThisProcess, basic, close, commitAll, git, gitHead, listen, makeRoots, PUBLIC_HOST, request, seedContent, site, tempBase, writeBuild} from './helpers.mjs';
 
 // 合成「重新 build」：成品內容不變，收據改綁目前 HEAD。
 function rebuildAll(root) {
@@ -865,7 +865,7 @@ test('site-tool credential-remove：成功、不存在、未知 realm、缺 user
 
 test('map.acceptRealms 不合法就拒絕載入站台設定', () => {
   const base = JSON.parse(fs.readFileSync(path.join(SITE_DIR, 'site-config.json'), 'utf8'));
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'map-realms-'));
+  const dir = tempBase('map-realms-');
   for (const acceptRealms of [[], ['host'], ['presenter', 'nope'], 'presenter']) {
     const file = path.join(dir, 'site-config.json');
     fs.writeFileSync(file, JSON.stringify({...base, map: {...base.map, acceptRealms}}));
