@@ -16,6 +16,21 @@ export const allowPublishInThisProcess = (on = true) => setHandoverVerifierForTe
 export const PUBLIC_HOST = site.publicHost;
 export const PYTHON = spawnSync('/bin/sh', ['-c', 'command -v python3'], {encoding: 'utf8'}).stdout.trim() || '/usr/bin/python3';
 
+// 測試暫存根：建在 TMPDIR，程序結束時一律刪掉（12/12 t8：沒刪的 jc121-site-* 一小時吃掉內碟約 2 GiB）。
+// 有些測試把檔案設成唯讀，所以先 chmod -R u+w 才刪得掉。要留現場除錯就設 KEEP_TEST_TMP=1。
+const tempBases = new Set();
+export function removeTempBase(base) {
+  if (!tempBases.delete(base)) return;
+  spawnSync('chmod', ['-R', 'u+w', base]);
+  try { fs.rmSync(base, {recursive: true, force: true}); } catch (error) { process.stderr.write(`test tmp cleanup failed: ${base}: ${error.code ?? error.message}\n`); }
+}
+process.on('exit', () => { if (process.env.KEEP_TEST_TMP !== '1') for (const base of [...tempBases]) removeTempBase(base); });
+export function tempBase(prefix) {
+  const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
+  tempBases.add(base);
+  return base;
+}
+
 export async function freePort() {
   return new Promise((resolve, reject) => {
     const server = net.createServer();
@@ -79,7 +94,7 @@ export function seedContent(contentRoot, entries = site.publish['course-public']
 }
 
 export async function makeRoots({forwardedProto = 'https', extraHosts = []} = {}) {
-  const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'jc121-site-')));
+  const base = tempBase('jc121-site-');
   const dirs = {};
   for (const name of ['content', 'public', 'runtime', 'state', 'secrets', 'private', 'etc', 'logs', 'ops-state']) {
     dirs[name] = path.join(base, name);
@@ -106,7 +121,7 @@ export async function makeRoots({forwardedProto = 'https', extraHosts = []} = {}
   };
   const configFile = path.join(dirs.etc, 'site-install.json');
   fs.writeFileSync(configFile, JSON.stringify(install, null, 2));
-  return {base, dirs, ports, secrets, notesFile, configFile, install: loadInstallConfig(configFile)};
+  return {base, dirs, ports, secrets, notesFile, configFile, install: loadInstallConfig(configFile), cleanup: () => removeTempBase(base)};
 }
 
 export function request(port, {method = 'GET', path: route, host = PUBLIC_HOST, headers = {}, body} = {}) {

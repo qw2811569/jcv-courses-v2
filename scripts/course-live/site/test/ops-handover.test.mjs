@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {CODE_ROOT} from '../config.mjs';
-import {freePort, PUBLIC_HOST, PYTHON} from './helpers.mjs';
+import {freePort, PUBLIC_HOST, PYTHON, tempBase} from './helpers.mjs';
 
 const env = process.env;
 const OPS_REPO = env.JC121_OPS_REPO, OPS_SHA = env.JC121_OPS_SHA, JC120_SHA = env.JC121_JC120_SHA;
@@ -111,7 +111,7 @@ print(json.dumps({'steps': steps}), flush=True)
 `;
 
 test('real Ops run_adapter → #153 front door → #154 site adapter: direct/unlocked refused, Ops publish ok with original release_id, busy not dispatched', {skip: !ready && 'set JC121_OPS_REPO/JC121_OPS_SHA/JC121_JC120_SHA', timeout: 30 * 60 * 1000}, async () => {
-  const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'jc121-opshandover-')));
+  const base = tempBase('jc121-opshandover-');
   const home = path.join(base, 'home');
   fs.mkdirSync(home, {mode: 0o700});
   const node = process.execPath;
